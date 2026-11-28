@@ -568,3 +568,42 @@ Real phone numbers (US):
 
 Production deployment, secrets, CI, and the KSA path:
 `docs/voice-agent-deployment.md`.
+
+## Quality loop: reviews, training suggestions, search, usage (#354, #200, #308)
+
+Control-plane migration `0088_phone_agent_quality`, tenant migration
+`0078_phone_agent_quality`. No second call store, transcript store, scheduler or
+notification system: everything extends `voice_calls`, the Knowledge settings,
+the daily `/resources/jobs/voice-retention` slot and the `Notification` engine.
+
+- **Call reviews (#354).** `voice_call_reviews` (regional): one row per member
+  and call, a verdict (`good` / `needs_improvement`), up to seven reasons and a
+  note. Read and written through `/operator/calls/:id/review` with the
+  `phone_calls` token (`canUpdate`); the list filters by
+  `review=needs_improvement` or `unreviewed`. Deleting or purging a call clears
+  its notes by a trigger and by the purge. Control plane never sees a note, only
+  counts.
+- **Training suggestions (#200, flag `phone_agent.learning`, default off).**
+  Weekly, on the voice-retention slot, the App asks the region to draft
+  suggestions (`POST /api/voice/learning/run`, internal token). The region reads
+  its own transcripts, removes caller numbers and names, and drafts with the
+  node's in-region model (`MAILBOX_AI_*`); a node without one drafts nothing.
+  Suggestions are `faq`, `pronunciation` or `rule` rows with the calls they came
+  from; at most 10 are open, they expire after 30 days and a rejected one is
+  remembered for 90. Approving one calls the same Knowledge writers as typing it
+  in. New setting `saveTranscripts` (default on): off means no transcript is
+  kept and nothing is drafted.
+- **Transcript search (#200).** `GET /operator/calls/search` matches a phrase in
+  the kept transcripts of one organization inside the retention window, with
+  snippets; nothing outside retention is ever searched.
+- **Usage and cost (#308).** `PhoneAgentUsageDaily` holds minutes and calls per
+  day and location (numbers only), synced from the region
+  (`POST /api/voice/usage`) at most once a minute. The Usage tab shows minutes
+  used, included in the plan, extra and the estimate for the calendar month
+  (UTC); it is always an estimate until the month is over. Plan minutes are per
+  location and pooled; override with the flags `phone_agent.included_minutes`
+  and `phone_agent.extra_minute_minor`. An alert at a chosen percentage
+  (`PhoneAgentUsageSettings`) goes to members with `update:settings:any` once a
+  month per threshold, in the bell and by email. A cap sends calls to staff (the
+  runtime-config passthrough) once the month's included plus allowed extra
+  minutes are used.
