@@ -56,6 +56,7 @@ import {
 	type AppliedOrderDiscount,
 	type Order,
 	type OrderRefundBody,
+	type OrderPhoneCall,
 	type OrderTimelineEntry,
 	paymentDisplayStatus,
 	providerRefundableCents,
@@ -66,7 +67,10 @@ import { customersHref } from '#app/utils/people/customers-link.ts'
 import { AcceptanceCountdown, RejectOrderDialog } from './acceptance.tsx'
 import { CateringDetails } from './catering-details.tsx'
 import { OrderStatusLabel, PaymentStatusLabel } from './order-status.tsx'
-import { stepActivityEvents } from './order-steps-activity.ts'
+import {
+	phoneCallActivityEvents,
+	stepActivityEvents,
+} from './order-steps-activity.ts'
 import {
 	ProviderRefundDialog,
 	type ProviderRefundOutcome,
@@ -189,9 +193,12 @@ export function OrderDetail({
 	onPushBack,
 	backHref,
 	steps,
+	phoneCalls,
 	memberNames,
 	reprint = false,
 }: {
+	/** The calls made about this order when nobody started it (#258). */
+	phoneCalls?: readonly OrderPhoneCall[]
 	/** The order's recorded steps (#243), shown in the Activity list with who did each. */
 	steps?: readonly OrderTimelineEntry[]
 	/** Cloud printers are on and the member may change them: show Reprint (#117). */
@@ -440,6 +447,7 @@ export function OrderDetail({
 		...(recorded
 			? stepActivityEvents(steps, memberNames ?? {}, (message) => _(message))
 			: [{ key: 'placed', label: _(msg`Placed`), at: order.createdAt }]),
+		...phoneCallActivityEvents(phoneCalls ?? [], (message) => _(message)),
 		{ key: 'paid', label: _(msg`Payment received`), at: order.paidAt ?? null },
 		...(recorded
 			? []

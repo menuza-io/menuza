@@ -14,6 +14,7 @@ import { forEachWithBudget } from '../lib/concurrency.ts'
 import { errorLogFields } from '../lib/error-log.ts'
 import { drainFormResponseOutbox } from './form-response-outbox.ts'
 import { runOrderAlertsTickForOrg } from './order-alerts.ts'
+import { runUnstartedCallTickForOrg } from './order-calls.ts'
 import { kickOrderRefundExecute } from '../lib/order-refund-kick.ts'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import {
@@ -222,6 +223,20 @@ export async function runOrdersTickForOrg(
 			return null
 		},
 	)
+	// "Call us if an order is not started" (#258): an online order still New past
+	// its wait is asked about and, when the App agrees, called about. Counts only;
+	// a failure never stops the rest of the tick.
+	const unstartedCalls = await runUnstartedCallTickForOrg(orgId, {
+		now,
+		db,
+	}).catch((error: unknown) => {
+		console.error(
+			'Unstarted order calls tick failed',
+			orgId,
+			errorLogFields(error),
+		)
+		return null
+	})
 	// Form response alerts the App could not take earlier (#142). Ids only.
 	await drainFormResponseOutbox(orgId, { now, db }).catch((error: unknown) => {
 		console.error(
@@ -279,6 +294,7 @@ export async function runOrdersTickForOrg(
 		messages.nextDueAt,
 		acceptance.nextDeadlineAt,
 		alerts?.nextDueAt ?? null,
+		unstartedCalls?.nextDueAt ?? null,
 		prints.nextDueAt,
 		catering?.nextDueAt ?? null,
 		testOrders?.nextDueAt ?? null,

@@ -813,6 +813,26 @@
       "import": "./src/short-links.ts",
       "default": "./src/short-links.ts"
     },
+    "./order-calls": {
+      "types": "./src/order-calls.ts",
+      "import": "./src/order-calls.ts",
+      "default": "./src/order-calls.ts"
+    },
+    "./phone-usage": {
+      "types": "./src/phone-usage.ts",
+      "import": "./src/phone-usage.ts",
+      "default": "./src/phone-usage.ts"
+    },
+    "./assistant-speech": {
+      "types": "./src/assistant-speech.ts",
+      "import": "./src/assistant-speech.ts",
+      "default": "./src/assistant-speech.ts"
+    },
+    "./assistant-feedback": {
+      "types": "./src/assistant-feedback.ts",
+      "import": "./src/assistant-feedback.ts",
+      "default": "./src/assistant-feedback.ts"
+    },
     "./marketing-allowance": {
       "types": "./src/marketing-allowance.ts",
       "import": "./src/marketing-allowance.ts",

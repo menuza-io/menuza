@@ -1,4 +1,5 @@
 import { getPhoneCallPermissions } from './access.server.ts'
+import { isLearningEnabled } from './learning.server.ts'
 import { getPhoneAgent } from './phone-agent.server.ts'
 import { phoneAgentServerVertical } from './vertical.server.ts'
 
@@ -8,17 +9,22 @@ import { phoneAgentServerVertical } from './vertical.server.ts'
  * from the regional tenant-api.
  */
 export async function loadCallsViewData(request: Request, orgId: string) {
-	const [scopes, { canUpdate, canDelete }, agent] = await Promise.all([
-		phoneAgentServerVertical.listScopes(orgId),
-		getPhoneCallPermissions(request, orgId),
-		getPhoneAgent(orgId),
-	])
+	const [scopes, { canUpdate, canDelete }, agent, learning] = await Promise.all(
+		[
+			phoneAgentServerVertical.listScopes(orgId),
+			getPhoneCallPermissions(request, orgId),
+			getPhoneAgent(orgId),
+			isLearningEnabled(orgId),
+		],
+	)
 	return {
 		scopeNames: Object.fromEntries(
 			scopes.map((scope) => [scope.id, scope.name]),
 		) as Record<string, string>,
 		canUpdate,
 		canDelete,
+		/** Transcript search and the weekly summary (#200). */
+		learning,
 		tags: agent.settings.tags.map(({ id, name, important }) => ({
 			id,
 			name,

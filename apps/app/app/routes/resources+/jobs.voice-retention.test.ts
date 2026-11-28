@@ -1,4 +1,5 @@
-import { db, eq, Organization, PhoneAgent } from '@repo/database'
+import { ConfigFlag, db, eq, Organization, PhoneAgent } from '@repo/database'
+import { LEARNING_FLAG } from '@repo/phone-agent'
 import { RouterContextProvider } from 'react-router'
 import { ENV } from 'varlock/env'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -7,6 +8,7 @@ import { createTestOrganization, createTestUser } from '#tests/test-utils.ts'
 import { action, VOICE_PURGE_BATCH_SIZE } from './jobs.voice-retention.ts'
 
 const PURGE_PATH = '/api/voice/retention/purge'
+const LEARNING_PATH = '/api/voice/learning/run'
 
 function args(init: { method?: string; authorized?: boolean } = {}) {
 	const url = new URL('http://localhost:3001/resources/jobs/voice-retention')
@@ -55,11 +57,15 @@ type PurgeCall = { url: string; orgId: string; dataRegion: string }
 
 describe('voice retention job', () => {
 	let calls: PurgeCall[]
+	let learningCalls: PurgeCall[]
+	let learningStatus: string
 	let respond: (orgId: string) => Promise<Response>
 	let fetchSpy: ReturnType<typeof vi.spyOn>
 
 	beforeEach(() => {
 		calls = []
+		learningCalls = []
+		learningStatus = 'drafted'
 		respond = async () =>
 			Response.json({
 				success: true,
@@ -74,6 +80,14 @@ describe('voice retention job', () => {
 			.spyOn(globalThis, 'fetch')
 			.mockImplementation(async (input, init) => {
 				const url = String(input)
+				if (url.endsWith(LEARNING_PATH)) {
+					const body = JSON.parse(String(init?.body)) as {
+						orgId: string
+						dataRegion: string
+					}
+					learningCalls.push({ url, ...body })
+					return Response.json({ status: learningStatus })
+				}
 				if (!url.endsWith(PURGE_PATH)) {
 					throw new Error(`Unexpected fetch ${url}`)
 				}
@@ -183,5 +197,73 @@ describe('voice retention job', () => {
 			expect.objectContaining({ organizationId: broken }),
 		)
 		errorSpy.mockRestore()
+	})
+
+	describe('weekly training suggestions (#200)', () => {
+		beforeEach(async () => {
+			// Organizations of earlier tests stay in the database: start unflagged.
+			await db.delete(ConfigFlag).where(eq(ConfigFlag.key, LEARNING_FLAG))
+		})
+
+		async function enableLearning(orgId: string) {
+			await db.insert(ConfigFlag).values({
+				key: LEARNING_FLAG,
+				value: true,
+				level: 'organization',
+				organizationId: orgId,
+			})
+		}
+
+		it('asks the region to draft only for organizations that have the flag on', async () => {
+			const on = await createOrganization()
+			const off = await createOrganization()
+			await enableLearning(on)
+
+			const response = await action(args())
+			expect(response.status).toBe(200)
+			expect(learningCalls.map((call) => call.orgId)).toEqual([on])
+			expect(learningCalls[0]).toMatchObject({
+				dataRegion: 'us',
+				url: `${resolveRegionalTenantApiUrls('us').tenantApiUrl}${LEARNING_PATH}`,
+			})
+			expect(learningCalls.some((call) => call.orgId === off)).toBe(false)
+			expect(await response.json()).toMatchObject({
+				learningDrafted: 1,
+				learningFailed: 0,
+			})
+		})
+
+		it('skips an organization that keeps no transcripts, however the flag is set', async () => {
+			const orgId = await createOrganization()
+			await enableLearning(orgId)
+			await db
+				.update(PhoneAgent)
+				.set({ settings: JSON.stringify({ saveTranscripts: false }) })
+				.where(eq(PhoneAgent.organizationId, orgId))
+			const response = await action(args())
+			expect(response.status).toBe(200)
+			expect(learningCalls).toEqual([])
+		})
+
+		it('does not fail the purge when a draft fails, and says so in the counts', async () => {
+			const orgId = await createOrganization()
+			await enableLearning(orgId)
+			const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+			const baseFetch = fetchSpy.getMockImplementation()!
+			fetchSpy.mockImplementation(
+				async (input: RequestInfo | URL, init?: RequestInit) =>
+					String(input).endsWith(LEARNING_PATH)
+						? new Response('down', { status: 500 })
+						: baseFetch(input, init),
+			)
+			const response = await action(args())
+			expect(response.status).toBe(200)
+			expect(await response.json()).toMatchObject({
+				success: true,
+				learningDrafted: 0,
+				learningFailed: 1,
+			})
+			error.mockRestore()
+		})
 	})
 })

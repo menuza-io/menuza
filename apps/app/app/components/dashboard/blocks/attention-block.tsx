@@ -74,6 +74,7 @@ function useRegionalItems(
 	const {
 		paymentReview,
 		orderProblems,
+		orderCalls,
 		callFollowUps,
 		inventoryCounts,
 		offlineTablets,
@@ -84,7 +85,7 @@ function useRegionalItems(
 		const { signal } = controller
 		const byId = new Map(locations.map((location) => [location.id, location]))
 		const sources: Array<Promise<AttentionItem[]>> = []
-		if (paymentReview || orderProblems) {
+		if (paymentReview || orderProblems || orderCalls) {
 			sources.push(
 				regionalGet(
 					`/${orgSlug}/orders-token`,
@@ -119,7 +120,21 @@ function useRegionalItems(
 									: []
 							})
 						: []
-					return [...reviews, ...problems]
+					// Orders nobody picked up, even after two calls (#258): urgent.
+					const calls = orderCalls
+						? counts.unansweredCalls.flatMap((row) => {
+								const location = byId.get(row.locationId)
+								return location && row.count > 0
+									? [
+											attentionItem('order_call_unanswered', location, {
+												count: row.count,
+												href: '/orders',
+											}),
+										]
+									: []
+							})
+						: []
+					return [...reviews, ...problems, ...calls]
 				}),
 			)
 		}
@@ -264,6 +279,16 @@ function useItemText() {
 						}),
 					),
 					detail: _(msg`Answer with a refund, a credit or a reply.`),
+				}
+			case 'order_call_unanswered':
+				return {
+					title: _(
+						plural(count, {
+							one: `# order at ${location} has not been started, and nobody answered our calls`,
+							other: `# orders at ${location} have not been started, and nobody answered our calls`,
+						}),
+					),
+					detail: _(msg`Open Orders and start or decline it.`),
 				}
 			case 'ordering_paused': {
 				const since = time(item.since)

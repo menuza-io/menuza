@@ -1116,3 +1116,13 @@ export async function deleteScopeData(
 			),
 		)
 }
+
+/** Whether the organization has set up a phone agent at all (a row, on or off). */
+export async function hasPhoneAgentRow(organizationId: string) {
+	const [row] = await db
+		.select({ id: PhoneAgent.organizationId })
+		.from(PhoneAgent)
+		.where(eq(PhoneAgent.organizationId, organizationId))
+		.limit(1)
+	return Boolean(row)
+}

@@ -46,6 +46,12 @@ export function CallInsightBadges({
 			{showFollowUp && call.followUpStatus === 'open' ? (
 				<Badge variant="default">{_(FOLLOW_UP_LABELS.open)}</Badge>
 			) : null}
+			{call.reviewVerdict === 'needs_improvement' ? (
+				<Badge variant="destructive">
+					<Icon name="frown" />
+					<Trans>Needs improvement</Trans>
+				</Badge>
+			) : null}
 			{call.voicemail ? (
 				<Badge variant="outline">
 					<Icon name="mic" />

@@ -1,10 +1,11 @@
-import { getFeatureFlag } from '@repo/common/feature-flags'
-import { ORDER_EDITS_FLAG_KEY } from '@repo/common/order-edits'
-import { ORDER_PAY_LINKS_FLAG_KEY } from '@repo/common/order-pay-links'
-import { PRINTING_FLAG_KEY } from '@repo/common/print-devices'
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { isImpersonating, userHasOrganizationPermission } from '@repo/auth'
+import { getFeatureFlag } from '@repo/common/feature-flags'
+import { ORDER_EDITS_FLAG_KEY } from '@repo/common/order-edits'
+import { ORDER_PAY_LINKS_FLAG_KEY } from '@repo/common/order-pay-links'
+import { ORDER_PROBLEMS_FLAG } from '@repo/common/order-problems'
+import { PRINTING_FLAG_KEY } from '@repo/common/print-devices'
 import { db, eq, User, UserOrganization } from '@repo/database'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -18,13 +19,12 @@ import {
 	useLoaderData,
 } from 'react-router'
 import { z } from 'zod'
+import { OrderActionsPanels } from '#app/components/orders/order-actions-panels.tsx'
 import {
 	type CancelOptions,
 	OrderDetail,
 } from '#app/components/orders/order-detail.tsx'
-import { OrderActionsPanels } from '#app/components/orders/order-actions-panels.tsx'
 import { OrderProblemsPanel } from '#app/components/orders/order-problems.tsx'
-import { ORDER_PROBLEMS_FLAG } from '@repo/common/order-problems'
 import { useOrdersClient } from '#app/hooks/use-orders-client.ts'
 import { requireMenuRead } from '#app/utils/menu/access.server.ts'
 import {
@@ -37,8 +37,10 @@ import { getOrderCustomerLinkAccess } from '#app/utils/orders/customer-link.serv
 import {
 	type Order,
 	type OrderRefundBody,
+	orderPhoneCallSchema,
 	orderSchema,
 	orderTimelineEntrySchema,
+	type OrderPhoneCall,
 	type OrderTimelineEntry,
 	type PushBackMinutes,
 } from '#app/utils/orders/order-model.ts'
@@ -139,6 +141,7 @@ export default function OrderPage() {
 	const request = useOrdersClient(orgSlug)
 	const [order, setOrder] = useState<Order | null>(null)
 	const [timeline, setTimeline] = useState<OrderTimelineEntry[]>([])
+	const [phoneCalls, setPhoneCalls] = useState<OrderPhoneCall[]>([])
 	const [state, setState] = useState<State>('loading')
 	const [busy, setBusy] = useState(false)
 	const [actionError, setActionError] = useState<string | null>(null)
@@ -151,11 +154,13 @@ export default function OrderPage() {
 					.object({
 						order: orderSchema,
 						timeline: z.array(orderTimelineEntrySchema).default([]),
+						phoneCalls: z.array(orderPhoneCallSchema).default([]),
 					})
 					.parse(await request(`/${encodeURIComponent(orderId)}`, { signal }))
 				if (signal?.aborted) return
 				setOrder(payload.order)
 				setTimeline(payload.timeline)
+				setPhoneCalls(payload.phoneCalls)
 				setState('ready')
 			} catch (error) {
 				if (signal?.aborted) return
@@ -365,6 +370,7 @@ export default function OrderPage() {
 			<OrderDetail
 				order={order}
 				steps={timeline}
+				phoneCalls={phoneCalls}
 				memberNames={memberNames}
 				orgSlug={orgSlug}
 				canWrite={canWrite}

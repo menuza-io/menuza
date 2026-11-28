@@ -175,9 +175,14 @@ describe('home attention and launch routes', () => {
 			expect(await res.json()).toEqual({
 				locations: [{ locationId: 'loc_b', paymentReview: 1 }],
 				problems: [],
+				unansweredCalls: [],
 			})
 			const none = await attention(await operatorJwt({ locationIds: [] }))
-			expect(await none.json()).toEqual({ locations: [], problems: [] })
+			expect(await none.json()).toEqual({
+				locations: [],
+				problems: [],
+				unansweredCalls: [],
+			})
 		})
 
 		it('refuses a forged token', async () => {
@@ -190,7 +195,11 @@ describe('home attention and launch routes', () => {
 		it('answers another organization only with its own counts', async () => {
 			const res = await attention(await operatorJwt({ tokenOrgId: otherOrgId }))
 			expect(res.status).toBe(200)
-			expect(await res.json()).toEqual({ locations: [], problems: [] })
+			expect(await res.json()).toEqual({
+				locations: [],
+				problems: [],
+				unansweredCalls: [],
+			})
 		})
 	})
 

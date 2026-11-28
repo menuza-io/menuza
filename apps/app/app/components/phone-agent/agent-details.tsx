@@ -57,6 +57,7 @@ const SETTING_LABELS: Record<keyof PhoneAgentSettings, MessageDescriptor> = {
 	tags: msg`Tags`,
 	followUp: msg`Follow-up`,
 	csatEnabled: msg`Call ratings`,
+	saveTranscripts: msg`Call transcripts`,
 	business: msg`Business details`,
 	vertical: msg`Business type settings`,
 }

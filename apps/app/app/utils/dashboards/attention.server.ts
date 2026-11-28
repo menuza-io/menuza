@@ -50,6 +50,7 @@ import {
 } from '#app/utils/location-name.server.ts'
 import { loadMenuHealth } from '#app/utils/menu/menu-health.server.ts'
 import { menuHealthMeetsGrade } from '#app/utils/menu/menu-health.ts'
+import { isUnstartedCallEnabled } from '#app/utils/orders/unstarted-call.server.ts'
 import { ORG_PERMISSIONS } from '#app/utils/organization/permissions.server.ts'
 import { loadCachedReviewRecords } from '#app/utils/reports/review-records.server.ts'
 import { resolveReservationsLocationIds } from '#app/utils/reservations/access.server.ts'
@@ -973,6 +974,7 @@ export async function loadAttention({
 			regional: {
 				paymentReview: false,
 				orderProblems: false,
+				orderCalls: false,
 				callFollowUps: false,
 				inventoryCounts: false,
 				offlineTablets: false,
@@ -988,7 +990,7 @@ export async function loadAttention({
 		has,
 		now,
 	}
-	const [items, inventory, tabletsWatched, problemReportsOn] =
+	const [items, inventory, tabletsWatched, problemReportsOn, orderCallsOn] =
 		await Promise.all([
 			runAttentionDetectors(ctx),
 			getInventoryNavAccess(userId, organizationId).catch(() => null),
@@ -997,6 +999,8 @@ export async function loadAttention({
 			getFeatureFlag(ORDER_PROBLEMS_FLAG, { organizationId }).catch(
 				() => false,
 			),
+			// "Call us if an order is not started" (#258): its own flag and kill switch.
+			isUnstartedCallEnabled(organizationId).catch(() => false),
 		])
 	const scoped = hasLocations && locations.length > 0
 	return {
@@ -1008,6 +1012,7 @@ export async function loadAttention({
 			paymentReview: has(ORG_PERMISSIONS.READ_MENU_ANY),
 			orderProblems:
 				has(ORG_PERMISSIONS.READ_MENU_ANY) && problemReportsOn === true,
+			orderCalls: has(ORG_PERMISSIONS.READ_MENU_ANY) && orderCallsOn === true,
 			callFollowUps: has(ORG_PERMISSIONS.READ_PHONE_CALL_ANY),
 			inventoryCounts: Boolean(inventory?.counts) && scoped,
 			offlineTablets: tabletsWatched && has(ORG_PERMISSIONS.READ_MENU_ANY),

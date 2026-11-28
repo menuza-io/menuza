@@ -181,7 +181,9 @@ export function buildFinishInput(
 		purpose: classifyPurpose(state, options.vertical),
 		outcome: resolveOutcome(state),
 		summary: buildSummary(state, options),
-		transcript: state.transcript,
+		// With transcripts switched off the call is still logged, without the words.
+		transcript:
+			config.settings.saveTranscripts === false ? [] : state.transcript,
 		durationSeconds: state.durationSeconds(options.now),
 		recordingKey: state.recordingKey,
 		recordingRetentionDays: config.settings.recordingRetentionDays,

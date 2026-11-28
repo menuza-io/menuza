@@ -58,6 +58,10 @@ import { mailboxRoutes } from './routes/mailbox.ts'
 import { emailDomainRoutes } from './routes/email-domains.ts'
 import { alertTextRoutes } from './routes/alert-texts.ts'
 import { phoneLookupRoutes } from './routes/phone-lookup.ts'
+import {
+	orderCallSystemRoutes,
+	orderCallWebhookRoutes,
+} from './routes/order-calls.ts'
 import { smsStatusWebhookRoutes } from './routes/sms-status.ts'
 import { provisionRoutes } from './routes/provision.ts'
 import { groupOrderRoutes } from './routes/group-orders.ts'
@@ -513,6 +517,8 @@ export function createTenantApiApp() {
 	app.route('/webhooks/invoice-mail', invoiceMailWebhookRoutes)
 	app.route('/webhooks/sms', smsWebhookRoutes)
 	app.route('/webhooks/sms-status', smsStatusWebhookRoutes)
+	app.route('/webhooks/order-call', orderCallWebhookRoutes)
+	app.route('/api/order-calls', orderCallSystemRoutes)
 	app.route('/api/staff', staffTickRoutes)
 	app.route('/api/journeys', journeySystemRoutes)
 	app.route('/api/menu', menuAvailabilityEventRoutes)

@@ -242,3 +242,33 @@ kind, a slot and the due time, never a name. Recipients and the email follow the
 other inventory kinds (members who may see inventory at the location, the
 member's own preferences under `inventory.count_overdue`). The phone app lists
 the same rows in its Alerts tab (`GET /api/alerts`).
+
+## Call us if an order is not started (#258)
+
+An online order still New past a per-location wait (default 5 minutes, counted
+from the kitchen fire time for a scheduled order) makes the **US tenant-api**
+place one recorded call (Twilio lives on that node only; KSA locations never see
+the switch). The call says the order number, pickup or delivery and the time,
+then asks for a 1. Nothing about the guest is in the call or in any event.
+
+- Flag `orders.unstarted_call` (default off, only a literal `true`), kill switch
+  `ORDER_UNSTARTED_CALL_ENABLED` (App; unset or `true` is on). Setting per
+  location at Settings, Locations, Order alerts
+  (`OrganizationLocation.unstartedOrderCall`: on/off, number, wait), "Call me
+  now" (3 an hour per member and location) rings the number with a sample order.
+- The orders tick finds the order and asks the App
+  (`POST /resources/orders/call-events`, `order_still_new`); the App answers
+  with the number and language, or a reason (`disabled`, `paused`,
+  `outside_hours` (hours plus 30 minutes), `capped` (6 an hour per location),
+  `no_number`, `unsupported_region`). The region places the call, verifies the
+  provider's signed webhooks (`/webhooks/order-call/:provider/gather|status`)
+  and reports the outcome with `order_call_status`. At most two calls per order,
+  three minutes apart; an order accepted, cancelled or confirmed is never
+  called.
+- Region: `order_call_attempts` (tenant `0078`), shown in the order's Activity
+  ("Called the restaurant", "Confirmed by phone", "Nobody answered"). Control
+  plane: `OrderAttentionCall` (ids, order number, attempt, status, times) and an
+  activity-log entry for each call. After two unanswered calls the order shows
+  in Needs attention (`order_call_unanswered`).
+- Deploy order: tenant-api first (webhooks, tick), then the App and migration
+  `0088`, then Admin and the voice agent.

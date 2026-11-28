@@ -3,6 +3,7 @@ import {
 	ordersAlertSettingsSchema,
 	type OrdersAlertSettings,
 } from '@repo/common/operator-alerts'
+import { readUnstartedOrderCall } from '@repo/common/order-calls'
 import { and, db, eq, OrganizationLocation } from '@repo/database'
 import { type LoaderFunctionArgs } from 'react-router'
 import { z } from 'zod'
@@ -11,6 +12,11 @@ import { loadAlertOrganization } from '#app/utils/alerts/order-alerts.server.ts'
 import { isOrderAlertsEnabled } from '#app/utils/alerts/switches.server.ts'
 import { openIntervalsAround } from '#app/utils/alerts/window.ts'
 import { requireInternalCommandAuth } from '#app/utils/internal-command-auth.server.ts'
+import {
+	callTarget,
+	isCallRegionSupported,
+	isUnstartedCallEnabled,
+} from '#app/utils/orders/unstarted-call.server.ts'
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' }
 const query = z.object({ orgId: z.string().min(1).max(64) })
@@ -47,30 +53,40 @@ export async function loader({ request }: LoaderFunctionArgs) {
 		)
 	}
 	const enabled = await isOrderAlertsEnabled(organization.id)
+	// "Call us if an order is not started" (#258) has its own flag and kill
+	// switch, and needs a supported region: the region only looks for orders to
+	// call about at locations that are listed here with it on.
+	const callsEnabled =
+		isCallRegionSupported(organization.dataRegion) &&
+		(await isUnstartedCallEnabled(organization.id))
 	const now = Date.now()
-	const rows = enabled
-		? await db
-				.select({
-					id: OrganizationLocation.id,
-					timezone: OrganizationLocation.timezone,
-					isActive: OrganizationLocation.isActive,
-					storeHours: OrganizationLocation.storeHours,
-					onlineHours: OrganizationLocation.onlineHours,
-					specialHours: OrganizationLocation.specialHours,
-					orderAlertMinutes: OrganizationLocation.orderAlertMinutes,
-					largeOrderAlert: OrganizationLocation.largeOrderAlert,
-					onlineOrderingSettings: OrganizationLocation.onlineOrderingSettings,
-					largeOrderThreshold: OrganizationLocation.largeOrderThreshold,
-					largeOrderThresholdType: OrganizationLocation.largeOrderThresholdType,
-				})
-				.from(OrganizationLocation)
-				.where(
-					and(
-						eq(OrganizationLocation.organizationId, organization.id),
-						eq(OrganizationLocation.isActive, true),
-					),
-				)
-		: []
+	const rows =
+		enabled || callsEnabled
+			? await db
+					.select({
+						id: OrganizationLocation.id,
+						timezone: OrganizationLocation.timezone,
+						isActive: OrganizationLocation.isActive,
+						storeHours: OrganizationLocation.storeHours,
+						onlineHours: OrganizationLocation.onlineHours,
+						specialHours: OrganizationLocation.specialHours,
+						orderAlertMinutes: OrganizationLocation.orderAlertMinutes,
+						largeOrderAlert: OrganizationLocation.largeOrderAlert,
+						onlineOrderingSettings: OrganizationLocation.onlineOrderingSettings,
+						largeOrderThreshold: OrganizationLocation.largeOrderThreshold,
+						largeOrderThresholdType:
+							OrganizationLocation.largeOrderThresholdType,
+						phone: OrganizationLocation.phone,
+						unstartedOrderCall: OrganizationLocation.unstartedOrderCall,
+					})
+					.from(OrganizationLocation)
+					.where(
+						and(
+							eq(OrganizationLocation.organizationId, organization.id),
+							eq(OrganizationLocation.isActive, true),
+						),
+					)
+			: []
 	const body: OrdersAlertSettings = {
 		enabled,
 		locations: rows.map((row) => {
@@ -80,13 +96,25 @@ export async function loader({ request }: LoaderFunctionArgs) {
 				waitingMinutes: row.orderAlertMinutes ?? DEFAULT_ORDER_ALERT_MINUTES,
 				openIntervals: openIntervalsAround(row, now),
 				largeOrder:
-					alert?.enabled && rule
+					enabled && alert?.enabled && rule
 						? { ...rule, remindMinutes: alert.remindMinutes }
 						: null,
+				unstartedCall: unstartedCallFor(row, callsEnabled),
 			}
 		}),
 	}
 	return Response.json(ordersAlertSettingsSchema.parse(body), {
 		headers: NO_STORE,
 	})
+}
+
+/** The wait, when the call is on for this location and there is a number to ring. */
+function unstartedCallFor(
+	row: Parameters<typeof callTarget>[0],
+	callsEnabled: boolean,
+) {
+	if (!callsEnabled) return null
+	const setting = readUnstartedOrderCall(row.unstartedOrderCall)
+	if (!setting.enabled || !callTarget(row)) return null
+	return { waitMinutes: setting.waitMinutes }
 }

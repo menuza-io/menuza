@@ -25,6 +25,7 @@ import {
 	getPublishedFlow,
 	listTrainingRules,
 } from './phone-agent.server.ts'
+import { checkPhoneUsage } from './usage.server.ts'
 import { phoneAgentServerVertical } from './vertical.server.ts'
 import { businessMessageVariables, phoneAgentVertical } from './vertical.ts'
 
@@ -114,6 +115,8 @@ function passthroughFailure(input: {
 }
 
 const SCOPE_UNAVAILABLE_ERROR = 'This line is not in service right now'
+/** The owner's monthly cap on AI answering is reached (#308): calls go to staff. */
+export const USAGE_CAP_ERROR = 'The phone agent reached its monthly limit'
 
 /**
  * Assembles everything the voice worker needs for one call. Phone calls only
@@ -220,6 +223,26 @@ export async function buildRuntimeConfig(
 			return passthroughFailure({
 				error: SCOPE_UNAVAILABLE_ERROR,
 				phone: pickSafeTransferTarget([escalationPhone], agentLines),
+				agentLines,
+				settings: agent.settings,
+				business: organization.name,
+			})
+		}
+		// The owner's cap (#308): past the limit the agent stops answering and the
+		// call goes to the staff number, like a paused agent. This is also where
+		// the spending alert is checked, so it fires without anyone opening a page.
+		// A usage check that fails never stops a call (it answers "not reached").
+		const usage = await checkPhoneUsage(
+			{ id: orgId, dataRegion: organization.dataRegion },
+			{ guardedOnly: true },
+		)
+		if (usage.capReached) {
+			return passthroughFailure({
+				error: USAGE_CAP_ERROR,
+				phone: pickSafeTransferTarget(
+					[businessPhone, escalationPhone],
+					agentLines,
+				),
 				agentLines,
 				settings: agent.settings,
 				business: organization.name,

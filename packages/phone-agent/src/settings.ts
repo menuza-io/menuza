@@ -237,6 +237,12 @@ export const PhoneAgentSettingsSchema = z.object({
 	followUp: PhoneAgentFollowUpSchema.default(DEFAULT_FOLLOW_UP),
 	/** Ask callers to rate the call from 1 to 5 before it ends. */
 	csatEnabled: z.boolean().default(false),
+	/**
+	 * Keep the written transcript of each call. Off: calls are logged with a
+	 * summary and no transcript, and the call search and the training
+	 * suggestions (#200) are not offered, since they read transcripts.
+	 */
+	saveTranscripts: z.boolean().default(true),
 	/** Hours and contact details for verticals that don't supply their own. */
 	business: BusinessProfileSettingsSchema.default(DEFAULT_BUSINESS_PROFILE),
 	/** Settings owned by the vertical, parsed by its own schema. */
@@ -269,6 +275,7 @@ export const DEFAULT_PHONE_AGENT_SETTINGS: PhoneAgentSettings = {
 	tags: DEFAULT_CALL_TAGS,
 	followUp: DEFAULT_FOLLOW_UP,
 	csatEnabled: false,
+	saveTranscripts: true,
 	business: DEFAULT_BUSINESS_PROFILE,
 	vertical: {},
 }

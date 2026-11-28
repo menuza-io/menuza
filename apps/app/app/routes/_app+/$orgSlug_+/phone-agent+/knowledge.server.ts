@@ -1,9 +1,13 @@
-import { FAQ_QUESTION_MAX } from '@repo/phone-agent'
+import { approveSuggestionSchema, FAQ_QUESTION_MAX } from '@repo/phone-agent'
 import { type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router'
 import { z } from 'zod'
 import { ORG_PERMISSIONS } from '#app/utils/organization/permissions.server.ts'
 import { requirePhoneAgentAccess } from '#app/utils/phone-agent/access.server.ts'
 import { generateFaqDrafts } from '#app/utils/phone-agent/faq-generate.server.ts'
+import {
+	applySuggestion,
+	isLearningEnabled,
+} from '#app/utils/phone-agent/learning.server.ts'
 import { listTrainingRules } from '#app/utils/phone-agent/phone-agent.server.ts'
 import { buildRuntimeConfig } from '#app/utils/phone-agent/runtime-config.server.ts'
 import { settingsError } from '#app/utils/phone-agent/settings-errors.ts'
@@ -34,6 +38,12 @@ const draftSchema = z.object({
 		)
 		.min(1)
 		.max(60),
+})
+
+const applySuggestionIntentSchema = z.object({
+	intent: z.literal('apply-suggestion'),
+	suggestionId: z.string().min(1).max(64),
+	suggestion: approveSuggestionSchema,
 })
 
 async function verticalPageData(orgId: string, scopeId: string | null) {
@@ -67,6 +77,8 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		scopes: scopes.map(({ id, name }) => ({ id, name })),
 		versions: page.versions,
 		canUpdate: page.canUpdate,
+		/** Training suggestions from calls (#200): flag on and transcripts kept. */
+		learning: await isLearningEnabled(page.orgId),
 	})
 }
 
@@ -86,6 +98,26 @@ export async function action({
 			userId,
 			request,
 			body,
+		})
+	}
+	const apply = applySuggestionIntentSchema.safeParse(body)
+	if (apply.success) {
+		const { orgId, userId } = await requirePhoneAgentAccess(
+			request,
+			params.orgSlug,
+			ORG_PERMISSIONS.UPDATE_PHONE_AGENT_ANY,
+		)
+		// The feature does not exist for an organization without the flag.
+		if (!(await isLearningEnabled(orgId))) {
+			throw new Response('Not found', { status: 404 })
+		}
+		return applySuggestion({
+			organizationId: orgId,
+			userId,
+			request,
+			suggestionId: apply.data.suggestionId,
+			kind: apply.data.suggestion.kind,
+			payload: apply.data.suggestion.payload,
 		})
 	}
 	const draft = draftSchema.safeParse(body)

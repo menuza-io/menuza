@@ -27,6 +27,7 @@ const CALLS_VIEW = {
 	scopeNames: { loc_1: 'Downtown' },
 	canUpdate: true,
 	canDelete: false,
+	learning: false,
 	tags: [],
 }
 

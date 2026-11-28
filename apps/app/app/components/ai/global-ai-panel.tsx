@@ -1,6 +1,12 @@
 'use client'
 
 import { Trans, useLingui } from '@lingui/react/macro'
+import { type AIChatFeedback, type AIChatVoice } from '@repo/ai'
+import { ASSISTANT_FEEDBACK_PATH } from '@repo/common/assistant-feedback'
+import {
+	ASSISTANT_SPEECH_PATH,
+	type AssistantSpeechConfig,
+} from '@repo/common/assistant-speech'
 import { cn, useIsMobile } from '@repo/ui'
 import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
@@ -309,6 +315,93 @@ function PanelBody() {
 		],
 	)
 
+	// Thumbs on answers (#321): each rating is one request; a failure rejects so
+	// the chat keeps what the member chose and offers to try again.
+	const feedback = useMemo<AIChatFeedback | undefined>(() => {
+		if (!orgSlug) return undefined
+		const send = async (method: 'PUT' | 'DELETE', body: unknown) => {
+			const response = await fetch(ASSISTANT_FEEDBACK_PATH, {
+				method,
+				headers: { 'Content-Type': 'application/json' },
+				credentials: 'same-origin',
+				body: JSON.stringify(body),
+			})
+			if (!response.ok) throw new Error(`Feedback failed: ${response.status}`)
+		}
+		return {
+			save: ({ conversationId, messageId, value, context }) =>
+				send('PUT', {
+					orgSlug,
+					conversationId,
+					messageId,
+					rating: value.rating,
+					reasons: value.reasons,
+					note: value.note,
+					tools: context.tools,
+					question: context.question,
+					answer: context.answer,
+					sensitiveTerms: context.sensitiveTerms,
+				}),
+			withdraw: (messageId) => send('DELETE', { orgSlug, messageId }),
+		}
+	}, [orgSlug])
+
+	// Voice input (#320): what speech may be used depends on the organization's
+	// region. Until the answer arrives, or when it cannot be read, the microphone
+	// is on-device only: the safe choice for every region.
+	const [speechConfig, setSpeechConfig] = useState<AssistantSpeechConfig>({
+		policy: 'on-device',
+		upload: false,
+	})
+	useEffect(() => {
+		if (!orgSlug) return
+		const controller = new AbortController()
+		const load = async () => {
+			const response = await fetch(
+				`${ASSISTANT_SPEECH_PATH}?orgSlug=${encodeURIComponent(orgSlug)}`,
+				{ credentials: 'same-origin', signal: controller.signal },
+			)
+			if (!response.ok) return
+			const config = (await response.json()) as Partial<AssistantSpeechConfig>
+			if (config.policy === 'cloud' || config.policy === 'on-device') {
+				setSpeechConfig({
+					policy: config.policy,
+					upload: config.upload === true,
+				})
+			}
+		}
+		// A failure leaves the microphone on-device only.
+		void load().catch(() => {})
+		return () => controller.abort()
+	}, [orgSlug])
+	const voice = useMemo<AIChatVoice | undefined>(() => {
+		if (!orgSlug) return undefined
+		return {
+			policy: speechConfig.policy,
+			transcribe: speechConfig.upload
+				? async (audio, language) => {
+						// The recording goes to the App for this one request and is
+						// not kept; only the words come back.
+						const form = new FormData()
+						form.append('language', language)
+						form.append('audio', audio, 'speech.webm')
+						const response = await fetch(
+							`${ASSISTANT_SPEECH_PATH}?orgSlug=${encodeURIComponent(orgSlug)}`,
+							{
+								method: 'POST',
+								credentials: 'same-origin',
+								body: form,
+							},
+						)
+						if (!response.ok)
+							throw new Error(`Speech failed: ${response.status}`)
+						const body = (await response.json()) as { text?: unknown }
+						return typeof body.text === 'string' ? body.text : ''
+					}
+				: undefined,
+		}
+	}, [orgSlug, speechConfig])
+
 	const resolveDestinationLabel = useCallback(
 		(toolName: string, input: Record<string, unknown>) => {
 			if (toolName === 'navigateToAppPage') {
@@ -365,6 +458,8 @@ function PanelBody() {
 							resolveDestinationLabel={resolveDestinationLabel}
 							pendingMessage={pendingMessage}
 							onPendingMessageSent={clearPendingMessage}
+							feedback={feedback}
+							voice={voice}
 						/>
 					</Suspense>
 				</PanelErrorBoundary>

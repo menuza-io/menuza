@@ -48,6 +48,10 @@ import {
 	updateOperatorOrderWithRefund,
 } from '../services/order-service.ts'
 import {
+	listOrderPhoneCalls,
+	unansweredCallCounts,
+} from '../services/order-calls.ts'
+import {
 	adjustDailyDish,
 	getOperatorDailyDishStatus,
 } from '../services/order-dish-daily-operator.ts'
@@ -1010,13 +1014,19 @@ operatorOrderRoutes.get('/attention', async (c) => {
 	if (denied) return denied.error
 	const { locationIds } = auth.auth
 	if (locationIds !== null && locationIds.length === 0) {
-		return c.json({ locations: [], problems: [] }, 200, noStoreHeaders())
+		return c.json(
+			{ locations: [], problems: [], unansweredCalls: [] },
+			200,
+			noStoreHeaders(),
+		)
 	}
 	try {
 		const db = await getTenantDb(auth.auth.orgId)
 		// Open and unanswered guest problem reports (#191): counts per location,
 		// the same ids-and-numbers-only shape as the payment review figure.
 		const problems = await problemAttentionByLocation(db, locationIds)
+		// Orders still New after both "order not started" calls went unanswered (#258).
+		const unansweredCalls = await unansweredCallCounts(db, locationIds)
 		const conditions = [
 			eq(restaurantOrders.orgId, auth.auth.orgId),
 			eq(restaurantOrders.status, 'payment_review'),
@@ -1040,6 +1050,7 @@ operatorOrderRoutes.get('/attention', async (c) => {
 						paymentReview: Number(row.paymentReview),
 					})),
 				problems,
+				unansweredCalls,
 			},
 			200,
 			noStoreHeaders(),
@@ -1223,11 +1234,14 @@ operatorOrderRoutes.get('/:id', async (c) => {
 		const [order] = await withCustomerKeys(auth.auth, [result.data])
 		// Order steps (#243): when each step happened and who or which screen did
 		// it (an opaque id and a screen, never a name), with the promised time.
+		const orderDb = await getTenantDb(auth.auth.orgId)
 		const timeline = orderTimeline(
-			await loadOrderSteps(await getTenantDb(auth.auth.orgId), result.data.id),
+			await loadOrderSteps(orderDb, result.data.id),
 		)
+		// Calls placed because the order sat New (#258): attempt, status and times.
+		const phoneCalls = await listOrderPhoneCalls(orderDb, result.data.id)
 		return c.json(
-			{ order, timeline, serverNow: Date.now() },
+			{ order, timeline, phoneCalls, serverNow: Date.now() },
 			200,
 			noStoreHeaders(),
 		)

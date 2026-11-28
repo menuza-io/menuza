@@ -13135,3 +13135,207 @@ export const groupCartLines = sqliteTable(
 	],
 )
 export type GroupCartLine = typeof groupCartLines.$inferSelect
+
+// ==========================================
+// Phone agent quality loop (#354, #200) and the unstarted-order call (#258)
+// ==========================================
+
+export const VOICE_CALL_REVIEW_VERDICT_VALUES = [
+	'good',
+	'needs_improvement',
+] as const
+
+/**
+ * An operator's judgement of how the agent handled a call (#354). One row per
+ * member per call (unique), editable. `note` is free text that may hold guest
+ * details: it lives only here and is never sent to the control plane or logs.
+ * A trigger (migration 0078) clears `call_id`, `note` and `transcript_offset`
+ * when the call is deleted, so the reason counts stay for statistics and the
+ * note goes with the call; the retention purge clears the same two fields when
+ * it clears the transcript.
+ */
+export const voiceCallReviews = sqliteTable(
+	'voice_call_reviews',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		callId: text('call_id').references(() => voiceCalls.id, {
+			onDelete: 'set null',
+		}),
+		// The control-plane member who wrote it: an opaque id, never a name.
+		reviewerUserId: text('reviewer_user_id').notNull(),
+		verdict: text('verdict', {
+			enum: [...VOICE_CALL_REVIEW_VERDICT_VALUES],
+		}).notNull(),
+		reasons: text('reasons', { mode: 'json' })
+			.$type<string[]>()
+			.notNull()
+			.default(sql`'[]'`),
+		note: text('note'),
+		// Index of the transcript turn the review refers to.
+		transcriptOffset: integer('transcript_offset'),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		updatedAt: integer('updated_at').notNull().default(nowMs),
+	},
+	(table) => [
+		uniqueIndex('voice_call_reviews_call_reviewer_unique').on(
+			table.callId,
+			table.reviewerUserId,
+		),
+		index('idx_voice_call_reviews_call').on(table.callId),
+		index('idx_voice_call_reviews_created').on(table.createdAt),
+		check(
+			'chk_voice_call_reviews_verdict',
+			sql`${table.verdict} in ('good', 'needs_improvement')`,
+		),
+		check(
+			'chk_voice_call_reviews_note',
+			sql`${table.note} is null or length(${table.note}) <= 1000`,
+		),
+	],
+)
+export type VoiceCallReview = typeof voiceCallReviews.$inferSelect
+
+export const PHONE_AGENT_SUGGESTION_KIND_VALUES = [
+	'faq',
+	'term',
+	'rule',
+] as const
+export const PHONE_AGENT_SUGGESTION_STATUS_VALUES = [
+	'open',
+	'approved',
+	'rejected',
+	'expired',
+] as const
+
+/**
+ * A change to the agent's knowledge drafted from real calls (#200): a question
+ * and answer, a key term or a training rule. Drafted in this region from
+ * transcripts with caller numbers and names removed, shown to an operator, and
+ * applied only when approved (through the App's existing knowledge action).
+ * `fingerprint` is a hash of the normalised subject, so a rejected one is not
+ * proposed again for 90 days. `source_call_ids` are the calls it came from.
+ */
+export const phoneAgentSuggestions = sqliteTable(
+	'phone_agent_suggestions',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		kind: text('kind', {
+			enum: [...PHONE_AGENT_SUGGESTION_KIND_VALUES],
+		}).notNull(),
+		payload: text('payload', { mode: 'json' })
+			.$type<Record<string, unknown>>()
+			.notNull(),
+		sourceCallIds: text('source_call_ids', { mode: 'json' })
+			.$type<string[]>()
+			.notNull()
+			.default(sql`'[]'`),
+		status: text('status', { enum: [...PHONE_AGENT_SUGGESTION_STATUS_VALUES] })
+			.notNull()
+			.default('open'),
+		fingerprint: text('fingerprint').notNull(),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		expiresAt: integer('expires_at').notNull(),
+		decidedAt: integer('decided_at'),
+		decidedByUserId: text('decided_by_user_id'),
+	},
+	(table) => [
+		index('idx_phone_agent_suggestions_status').on(
+			table.status,
+			table.createdAt,
+		),
+		index('idx_phone_agent_suggestions_fingerprint').on(
+			table.fingerprint,
+			table.decidedAt,
+		),
+		check(
+			'chk_phone_agent_suggestions_kind',
+			oneOf(table.kind, PHONE_AGENT_SUGGESTION_KIND_VALUES),
+		),
+		check(
+			'chk_phone_agent_suggestions_status',
+			oneOf(table.status, PHONE_AGENT_SUGGESTION_STATUS_VALUES),
+		),
+	],
+)
+export type PhoneAgentSuggestion = typeof phoneAgentSuggestions.$inferSelect
+
+/**
+ * One row per week the training suggestions were drafted (#200): the claim that
+ * keeps the daily job from drafting twice in a week. Counts only.
+ */
+export const phoneAgentLearningRuns = sqliteTable('phone_agent_learning_runs', {
+	// ISO week, `2026-W48`.
+	weekKey: text('week_key').primaryKey(),
+	ranAt: integer('ran_at').notNull().default(nowMs),
+	callsRead: integer('calls_read').notNull().default(0),
+	drafted: integer('drafted').notNull().default(0),
+})
+
+export const ORDER_CALL_ATTEMPT_STATUS_VALUES = [
+	// Asked for; the telephony provider has the call or is about to.
+	'requested',
+	// Held back (outside opening hours, location cap): tried again later.
+	'deferred',
+	// Never to be placed (paused location, order moved on, setting off).
+	'skipped',
+	'answered',
+	'confirmed',
+	'unanswered',
+	'failed',
+] as const
+
+/**
+ * One row per phone call placed (or held back) because an online order sat New
+ * past its wait (#258), at most two per order. Holds ids, a status and times:
+ * no guest data, no phone number. `call_ref` is the opaque id the signed
+ * telephony webhooks carry back.
+ */
+export const orderCallAttempts = sqliteTable(
+	'order_call_attempts',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		orderId: text('order_id')
+			.notNull()
+			.references(() => restaurantOrders.id, { onDelete: 'cascade' }),
+		locationId: text('location_id').notNull(),
+		attempt: integer('attempt').notNull(),
+		callRef: text('call_ref').notNull(),
+		status: text('status', { enum: [...ORDER_CALL_ATTEMPT_STATUS_VALUES] })
+			.notNull()
+			.default('requested'),
+		// The provider's call id, for the signed status callbacks.
+		providerCallId: text('provider_call_id'),
+		nextAttemptAt: integer('next_attempt_at'),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		updatedAt: integer('updated_at').notNull().default(nowMs),
+		endedAt: integer('ended_at'),
+		confirmedAt: integer('confirmed_at'),
+	},
+	(table) => [
+		uniqueIndex('order_call_attempts_order_attempt_unique').on(
+			table.orderId,
+			table.attempt,
+		),
+		uniqueIndex('order_call_attempts_call_ref_unique').on(table.callRef),
+		index('idx_order_call_attempts_location').on(
+			table.locationId,
+			table.createdAt,
+		),
+		index('idx_order_call_attempts_status').on(
+			table.status,
+			table.nextAttemptAt,
+		),
+		check(
+			'chk_order_call_attempts_status',
+			oneOf(table.status, ORDER_CALL_ATTEMPT_STATUS_VALUES),
+		),
+		check('chk_order_call_attempts_attempt', sql`${table.attempt} in (1, 2)`),
+	],
+)
+export type OrderCallAttempt = typeof orderCallAttempts.$inferSelect

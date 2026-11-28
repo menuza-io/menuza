@@ -35,9 +35,45 @@ import {
 } from './chat-attachments.js'
 import { ChatAttachmentList } from './chat-attachment-list.js'
 import { useChatAttachments } from './use-chat-attachments.js'
+import { AnswerFeedback, type AnswerFeedbackValue } from './answer-feedback.js'
+import {
+	speechLanguageFor,
+	type SpeechLanguage,
+	type SpeechPolicy,
+} from './speech-input.js'
+import { useSpeechInput } from './use-speech-input.js'
+import { type AnswerContext, answerContext } from './answer-feedback-context.js'
 import { Response } from './ai-elements/response.js'
 import { Suggestions, Suggestion } from './ai-elements/suggestion.js'
 import { brand } from '@repo/config/brand'
+
+/** Voice input (#320). Omitted, the chat has no microphone. */
+export interface AIChatVoice {
+	/**
+	 * Where speech may be processed for this organization: `cloud` when a cloud
+	 * speech service is allowed for its region, `on-device` otherwise.
+	 */
+	policy: SpeechPolicy
+	/**
+	 * Turns a recording into text through the App, for browsers without a
+	 * recogniser. Omit it where no speech service is allowed.
+	 */
+	transcribe?: (audio: Blob, language: SpeechLanguage) => Promise<string>
+}
+
+/** Rating of assistant answers (#321). Omitted, the chat shows no thumbs. */
+export interface AIChatFeedback {
+	/** Saves a rating; rejects when it could not be saved. */
+	save: (input: {
+		/** One id per chat, so the rated answers of a conversation read together. */
+		conversationId: string
+		messageId: string
+		value: AnswerFeedbackValue
+		context: AnswerContext
+	}) => Promise<void>
+	/** Withdraws a saved rating; rejects when it could not be removed. */
+	withdraw: (messageId: string) => Promise<void>
+}
 
 export interface AIChatProps {
 	/**
@@ -77,6 +113,8 @@ export interface AIChatProps {
 	 */
 	pendingMessage?: { text: string; files?: ChatAttachment[] } | null
 	onPendingMessageSent?: () => void
+	feedback?: AIChatFeedback
+	voice?: AIChatVoice
 }
 
 function loadPersistedMessages(storageKey: string): UIMessage[] | undefined {
@@ -93,6 +131,38 @@ function loadPersistedMessages(storageKey: string): UIMessage[] | undefined {
 
 function buildPersistStorageKey(persistKey: string) {
 	return `ai-chat:${persistKey}`
+}
+
+type StoredRatings = Record<string, AnswerFeedbackValue>
+
+function loadRatings(persistKey: string | undefined): StoredRatings {
+	if (!persistKey || typeof window === 'undefined') return {}
+	try {
+		const raw = window.sessionStorage.getItem(`ai-chat-ratings:${persistKey}`)
+		const parsed: unknown = raw ? JSON.parse(raw) : {}
+		return parsed && typeof parsed === 'object' ? (parsed as StoredRatings) : {}
+	} catch {
+		return {}
+	}
+}
+
+/** One id per chat, kept for the session so every rated answer of it reads together. */
+function loadConversationId(persistKey: string | undefined): string {
+	const fresh = () =>
+		typeof crypto !== 'undefined' && 'randomUUID' in crypto
+			? crypto.randomUUID()
+			: `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+	if (!persistKey || typeof window === 'undefined') return fresh()
+	try {
+		const key = `ai-chat-conversation:${persistKey}`
+		const existing = window.sessionStorage.getItem(key)
+		if (existing) return existing
+		const id = fresh()
+		window.sessionStorage.setItem(key, id)
+		return id
+	} catch {
+		return fresh()
+	}
 }
 
 function buildChatApiUrl({
@@ -116,6 +186,13 @@ function hasReplyContent(message: UIMessage | undefined) {
 			(part.type === 'text' && part.text.trim().length > 0) ||
 			part.type === 'dynamic-tool' ||
 			part.type.startsWith('tool-'),
+	)
+}
+
+/** An answer with words in it: a reply that only ran a tool has nothing to rate. */
+function hasReplyText(message: UIMessage) {
+	return message.parts.some(
+		(part) => part.type === 'text' && part.text.trim().length > 0,
 	)
 }
 
@@ -585,8 +662,14 @@ export function AIChat({
 	persistKey,
 	pendingMessage,
 	onPendingMessageSent,
+	feedback,
+	voice,
 }: AIChatProps) {
 	const [input, setInput] = useState('')
+	const [ratings, setRatings] = useState<StoredRatings>(() =>
+		loadRatings(persistKey),
+	)
+	const conversationIdRef = useRef<string | null>(null)
 	const {
 		attachments,
 		error: attachmentError,
@@ -614,7 +697,7 @@ export function AIChat({
 	currentPathRef.current = currentPath
 	routeParamsRef.current = routeParams
 	onToolCallRef.current = onToolCall
-	const { _ } = useLingui()
+	const { _, i18n } = useLingui()
 	const errorMessageId = useId()
 	// Id of the last message when the user pressed Stop, so a reply they cut
 	// off is not reported as a failed one.
@@ -703,6 +786,47 @@ export function AIChat({
 		}
 	}, [messages, persistKey])
 
+	useEffect(() => {
+		if (!persistKey || typeof window === 'undefined') return
+		try {
+			window.sessionStorage.setItem(
+				`ai-chat-ratings:${persistKey}`,
+				JSON.stringify(ratings),
+			)
+		} catch {
+			// sessionStorage may be unavailable; the ratings are already saved.
+		}
+	}, [ratings, persistKey])
+
+	const rateAnswer = useCallback(
+		async (messageId: string, value: AnswerFeedbackValue) => {
+			if (!feedback) return
+			const context = answerContext(messages, messageId)
+			if (!context) throw new Error('Answer not found')
+			conversationIdRef.current ??= loadConversationId(persistKey)
+			await feedback.save({
+				conversationId: conversationIdRef.current,
+				messageId,
+				value,
+				context,
+			})
+			setRatings((current) => ({ ...current, [messageId]: value }))
+		},
+		[feedback, messages, persistKey],
+	)
+
+	const withdrawRating = useCallback(
+		async (messageId: string) => {
+			if (!feedback) return
+			await feedback.withdraw(messageId)
+			setRatings((current) => {
+				const { [messageId]: ignoredRemoved, ...rest } = current
+				return rest
+			})
+		},
+		[feedback],
+	)
+
 	const smartSuggestions = useSmartSuggestions(messages, Boolean(noteId))
 	const [showFollowUpSuggestions, setShowFollowUpSuggestions] = useState(true)
 
@@ -718,6 +842,58 @@ export function AIChat({
 			textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 160)}px`
 		}
 	}, [input])
+
+	// Voice input: speech becomes text in the box, never a message by itself.
+	const [speechLanguage, setSpeechLanguage] = useState<SpeechLanguage>(() =>
+		speechLanguageFor(i18n.locale),
+	)
+	const inputRef = useRef(input)
+	inputRef.current = input
+	const getInput = useCallback(() => inputRef.current, [])
+	const speech = useSpeechInput({
+		policy: voice?.policy ?? 'on-device',
+		language: speechLanguage,
+		getText: getInput,
+		setText: setInput,
+		transcribe: voice?.policy === 'cloud' ? voice.transcribe : undefined,
+	})
+	// What the member is told when they press the microphone and it cannot work.
+	const [voiceNotice, setVoiceNotice] = useState<
+		'unsupported' | 'on-device' | null
+	>(null)
+	const speechMessage =
+		voiceNotice === 'on-device'
+			? _(
+					t`Your organization keeps speech on this device, and this browser can't recognise speech on the device. Type your request instead.`,
+				)
+			: voiceNotice === 'unsupported'
+				? _(
+						t`Voice input isn't available in this browser. Type your request, or try a recent version of Chrome, Edge or Safari.`,
+					)
+				: speech.error === 'denied'
+					? _(
+							t`The microphone is blocked. Allow it in your browser settings to dictate.`,
+						)
+					: speech.error === 'no-speech'
+						? _(t`I didn't hear anything. Press the microphone and try again.`)
+						: speech.error === 'failed'
+							? _(t`That couldn't be turned into text. Try again, or type it.`)
+							: null
+
+	const handleMicrophone = () => {
+		setVoiceNotice(null)
+		if (speech.state !== 'idle') return
+		if (!speech.support.supported) {
+			setVoiceNotice(
+				speech.support.reason === 'on-device-unavailable'
+					? 'on-device'
+					: 'unsupported',
+			)
+			return
+		}
+		speech.start()
+		textareaRef.current?.focus()
+	}
 
 	const handleSuggestionClick = (suggestion: string) => {
 		setInput(suggestion)
@@ -948,6 +1124,17 @@ export function AIChat({
 											onCancelTool={handleCancelTool}
 											resolveDestinationLabel={resolveDestinationLabel}
 										/>
+										{feedback &&
+										message.role === 'assistant' &&
+										hasReplyText(message) &&
+										!(isBusy && message.id === lastMessage?.id) ? (
+											<AnswerFeedback
+												key={message.id}
+												saved={ratings[message.id] ?? null}
+												onSave={(value) => rateAnswer(message.id, value)}
+												onWithdraw={() => withdrawRating(message.id)}
+											/>
+										) : null}
 									</MessageContent>
 								</Message>
 							))}
@@ -1053,6 +1240,14 @@ export function AIChat({
 								</Trans>
 							</p>
 						) : null}
+						{speechMessage ? (
+							<p
+								role="status"
+								className="text-muted-foreground px-1 pt-1.5 text-xs"
+							>
+								{speechMessage}
+							</p>
+						) : null}
 						<textarea
 							ref={textareaRef}
 							value={input}
@@ -1101,6 +1296,84 @@ export function AIChat({
 							>
 								<Icon name="image" className="size-4" />
 							</button>
+							{voice ? (
+								<>
+									<button
+										type="button"
+										onClick={
+											speech.state === 'listening'
+												? () => speech.stop()
+												: handleMicrophone
+										}
+										disabled={isBusy || speech.state === 'transcribing'}
+										aria-pressed={speech.state === 'listening'}
+										className={cn(
+											'text-muted-foreground flex cursor-pointer items-center gap-1.5 rounded-lg p-2',
+											'transition-colors duration-160',
+											'hover:bg-muted hover:text-foreground',
+											'focus-visible:ring-primary/30 focus-visible:ring-2 focus-visible:outline-none',
+											'disabled:cursor-not-allowed disabled:opacity-50',
+											speech.state === 'listening' &&
+												'bg-destructive/10 text-destructive hover:text-destructive',
+										)}
+										title={
+											speech.state === 'listening'
+												? _(t`Stop and keep the text`)
+												: _(t`Speak your request`)
+										}
+										aria-label={
+											speech.state === 'listening'
+												? _(t`Stop and keep the text`)
+												: _(t`Speak your request`)
+										}
+									>
+										<Icon
+											name={speech.state === 'listening' ? 'stop' : 'mic'}
+											className="size-4"
+										/>
+										{speech.state === 'listening' ? (
+											<span className="text-xs font-medium">
+												<Trans>Stop and keep the text</Trans>
+											</span>
+										) : null}
+									</button>
+									{speech.state === 'idle' ? (
+										<button
+											type="button"
+											onClick={() =>
+												setSpeechLanguage((current) =>
+													current === 'en' ? 'ar' : 'en',
+												)
+											}
+											className={cn(
+												'text-muted-foreground cursor-pointer rounded-lg px-2 py-1 text-xs font-medium',
+												'hover:bg-muted hover:text-foreground',
+												'focus-visible:ring-primary/30 focus-visible:ring-2 focus-visible:outline-none',
+											)}
+											aria-label={
+												speechLanguage === 'en'
+													? _(t`Speaking English. Switch to Arabic`)
+													: _(t`Speaking Arabic. Switch to English`)
+											}
+											title={
+												speechLanguage === 'en'
+													? _(t`Speaking English. Switch to Arabic`)
+													: _(t`Speaking Arabic. Switch to English`)
+											}
+										>
+											{speechLanguage === 'en' ? 'EN' : 'ع'}
+										</button>
+									) : null}
+									{speech.state === 'transcribing' ? (
+										<span
+											role="status"
+											className="text-muted-foreground text-xs"
+										>
+											<Trans>Turning speech into text…</Trans>
+										</span>
+									) : null}
+								</>
+							) : null}
 							<span className="flex-1" />
 							{canRegenerate ? (
 								<button

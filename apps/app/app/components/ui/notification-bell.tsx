@@ -84,6 +84,11 @@ import {
 	occasionAlertPath,
 } from '#app/utils/marketing/occasion-alerts.ts'
 import {
+	PHONE_USAGE_NOTICE_COPY,
+	phoneUsageNoticeKind,
+	phoneUsageNoticePath,
+} from '#app/utils/phone-agent/usage-alert-copy.ts'
+import {
 	PRINT_ALERT_COPY,
 	printAlertKindFromNotificationType,
 } from '#app/utils/print/print-notifications.ts'
@@ -291,6 +296,15 @@ function NotificationItem({
 			}
 		: null
 
+	// The phone agent's monthly spending alert and cap (#308): numbers only.
+	const phoneUsageKind = phoneUsageNoticeKind(notification.type)
+	const phoneUsageAlert = phoneUsageKind
+		? {
+				subject: _(PHONE_USAGE_NOTICE_COPY[phoneUsageKind].subject),
+				body: _(PHONE_USAGE_NOTICE_COPY[phoneUsageKind].body),
+			}
+		: null
+
 	const websiteKind = websiteAlertKindFromNotificationType(notification.type)
 	const websiteAlert = websiteKind
 		? websiteAlertCopy(
@@ -354,6 +368,7 @@ function NotificationItem({
 
 	const subject =
 		ssoAlert?.subject ??
+		phoneUsageAlert?.subject ??
 		orderAlert?.subject ??
 		menuSyncAlert?.subject ??
 		customerAppAlert?.subject ??
@@ -373,6 +388,7 @@ function NotificationItem({
 			: `**${payload?.commenterName || 'Someone'}** commented on your note`)
 	const body =
 		ssoAlert?.body ??
+		phoneUsageAlert?.body ??
 		orderAlert?.body ??
 		menuSyncAlert?.body ??
 		customerAppAlert?.body ??
@@ -396,6 +412,8 @@ function NotificationItem({
 		}
 		if (ssoFailure && typeof payload?.orgSlug === 'string') {
 			void navigate(`/${payload.orgSlug}${ssoAlertPath()}`)
+		} else if (phoneUsageKind && typeof payload?.orgSlug === 'string') {
+			void navigate(`/${payload.orgSlug}${phoneUsageNoticePath()}`)
 		} else if (
 			formKind &&
 			typeof payload?.orgSlug === 'string' &&
@@ -504,7 +522,9 @@ function NotificationItem({
 			<div className="flex items-start border-b border-dashed p-2">
 				<Avatar className="mr-2 h-8 w-8">
 					<AvatarFallback>
-						{orderAlertKind === 'station_offline' ? (
+						{phoneUsageKind ? (
+							<Icon name="phone" className="h-4 w-4" />
+						) : orderAlertKind === 'station_offline' ? (
 							<Icon name="tablet" className="h-4 w-4" />
 						) : orderAlertKind ? (
 							<Icon name="shopping-bag" className="h-4 w-4" />

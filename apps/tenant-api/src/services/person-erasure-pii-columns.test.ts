@@ -77,6 +77,8 @@ const COVERED: Record<string, string> = {
 	'voice_calls.caller_phone': 'call deleted by phone or customer id',
 	'voice_calls.summary': 'call deleted',
 	'voice_calls.transcript': 'call deleted',
+	'voice_call_reviews.note':
+		'cleared by the voice_calls delete trigger (migration 0078) when the call is deleted by phone or customer id; the retention purge clears it with the transcript (#354)',
 	'voice_call_requests.caller_name': 'deleted by phone',
 	'voice_call_requests.caller_phone': 'deleted by phone',
 	'voice_call_requests.details': 'deleted by phone',

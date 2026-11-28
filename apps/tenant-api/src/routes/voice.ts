@@ -25,6 +25,11 @@ import {
 	CALL_FOLLOW_UP_STATUSES,
 	CALL_OUTCOMES,
 	CALL_REQUEST_STATUSES,
+	CALL_REVIEW_FILTERS,
+	type CallReviewReason,
+	type CallReviewStats,
+	callReviewInputSchema,
+	isCallReviewReason,
 	type CallFacts,
 	type CallFinishExtras,
 	CallFinishExtrasSchema,
@@ -41,12 +46,19 @@ import {
 	MAX_CALL_TAGS,
 	SitePathSchema,
 } from '@repo/phone-agent'
+import {
+	approveSuggestionSchema,
+	mentionsCallerDetails,
+	payloadStrings,
+} from '@repo/phone-agent'
 import { sendSms } from '@repo/sms'
 import {
 	customers,
 	getTenantDb,
 	type TenantDatabase,
 	voiceCallRequests,
+	phoneAgentSuggestions,
+	voiceCallReviews,
 	voiceCalls,
 	voiceLineVerifications,
 	voiceLinkHandoffs,
@@ -80,6 +92,20 @@ import {
 	voiceAgentTokenProblem,
 } from '../lib/secrets.ts'
 import { getVoiceLinkFragmentVerifier } from '../services/voice-actions.ts'
+import { searchCalls, callSearchSchema } from '../services/call-search.ts'
+import {
+	decideSuggestion,
+	DRAFT_SYSTEM_PROMPT,
+	extractJsonObject,
+	listOpenSuggestions,
+	type LearningModel,
+	runWeeklyDraft,
+	weeklyCallSummary,
+} from '../services/phone-agent-learning.ts'
+import {
+	generateMailboxDraft,
+	isMailboxAIConfigured,
+} from '../lib/mailbox-ai.ts'
 import { sendTenantEmail } from '../lib/tenant-email.ts'
 import { placeVerificationCall } from '../lib/twilio-voice.ts'
 import { authenticateOperator } from './operator.ts'
@@ -1398,6 +1424,21 @@ voiceSystemRoutes.post('/retention/purge', requireInternal, async (c) => {
 			),
 		)
 		.returning({ id: voiceCalls.id })
+	// A review's note and transcript reference follow the transcript (#354); the
+	// verdict and reasons stay for the counts.
+	await db
+		.update(voiceCallReviews)
+		.set({ note: null, transcriptOffset: null })
+		.where(
+			and(
+				// bounded: expired calls come from a subquery, never bound values
+				inArray(voiceCallReviews.callId, expiredCalls),
+				or(
+					isNotNull(voiceCallReviews.note),
+					isNotNull(voiceCallReviews.transcriptOffset),
+				),
+			),
+		)
 	const requestsCleared = await db
 		.update(voiceCallRequests)
 		.set({ callerName: null, callerPhone: null, details: {} })
@@ -1461,6 +1502,97 @@ voiceSystemRoutes.post('/retention/purge', requireInternal, async (c) => {
 		requestsCleared: requestsCleared.length,
 		handoffsDeleted: handoffsDeleted.length,
 		followUpsResolved: autoResolved.length,
+	})
+})
+
+const learningRunSchema = z.object({
+	orgId: orgIdSchema,
+	dataRegion: z.enum(['us', 'ksa']),
+})
+
+/**
+ * App's daily voice job (INTERNAL_COMMAND_TOKEN): drafts this week's training
+ * suggestions for an organization that has the learning flag on. The App only
+ * calls it for those organizations; the region never reads transcripts for
+ * anyone else. Counts come back, never content. A node without an in-region
+ * model drafts nothing.
+ */
+voiceSystemRoutes.post('/learning/run', requireInternal, async (c) => {
+	const parsed = learningRunSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) return c.json({ error: 'Invalid request' }, 400)
+	if (!orgMatchesNodeRegion(parsed.data.dataRegion)) return regionUnavailable(c)
+	const model = getLearningModel()
+	if (!model) return c.json({ status: 'model_unavailable' })
+	let db: TenantDatabase
+	try {
+		db = await getTenantDb(parsed.data.orgId)
+	} catch {
+		return c.json({ error: 'Tenant database not found' }, 404)
+	}
+	return c.json(await runWeeklyDraft(db, { model }))
+})
+
+const usageSchema = z.object({
+	orgId: orgIdSchema,
+	dataRegion: z.enum(['us', 'ksa']),
+	/** `YYYY-MM-DD`, UTC, inclusive. */
+	from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+	to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+})
+const USAGE_MAX_DAYS = 62
+
+/**
+ * App (INTERNAL_COMMAND_TOKEN): this organization's phone agent usage per UTC
+ * day and location, for the Usage page, the spending alert and the cap (#308).
+ * Counts and seconds with the location's id and nothing else: no caller number,
+ * no name, no transcript. Test calls count too: they bill speech minutes.
+ */
+voiceSystemRoutes.post('/usage', requireInternal, async (c) => {
+	const parsed = usageSchema.safeParse(await c.req.json().catch(() => null))
+	if (!parsed.success) return c.json({ error: 'Invalid usage request' }, 400)
+	if (!orgMatchesNodeRegion(parsed.data.dataRegion)) return regionUnavailable(c)
+	const from = Date.parse(`${parsed.data.from}T00:00:00Z`)
+	const toExclusive = Date.parse(`${parsed.data.to}T00:00:00Z`) + 86_400_000
+	if (
+		Number.isNaN(from) ||
+		Number.isNaN(toExclusive) ||
+		toExclusive <= from ||
+		(toExclusive - from) / 86_400_000 > USAGE_MAX_DAYS
+	) {
+		return c.json({ error: 'Invalid usage range' }, 400)
+	}
+	let db: TenantDatabase
+	try {
+		db = await getTenantDb(parsed.data.orgId)
+	} catch {
+		return c.json({ error: 'Tenant database not found' }, 404)
+	}
+	const rows = await db.all<{
+		day: string
+		scopeId: string | null
+		calls: number
+		seconds: number
+	}>(sql`
+		select strftime('%Y-%m-%d', started_at, 'unixepoch') as day,
+			scope_id as scopeId,
+			count(*) as calls,
+			coalesce(sum(duration_seconds), 0) as seconds
+		from voice_calls
+		where duration_seconds is not null
+			and started_at >= ${Math.floor(from / 1000)}
+			and started_at < ${Math.floor(toExclusive / 1000)}
+		group by day, scope_id
+		order by day, scope_id`)
+	c.header('Cache-Control', 'private, no-store')
+	return c.json({
+		days: rows.map((row) => ({
+			day: row.day,
+			scopeId: row.scopeId,
+			calls: Number(row.calls),
+			seconds: Number(row.seconds),
+		})),
 	})
 })
 
@@ -1584,7 +1716,7 @@ const PHONE_CALLS_SCOPE = 'phone_calls'
  * the system routes, that the org lives on this node with a provisioned
  * database. Throws the error response.
  */
-async function operatorOrgId(
+async function operatorContext(
 	c: Context,
 	permission: 'read' | 'update' | 'delete' = 'read',
 ) {
@@ -1615,7 +1747,38 @@ async function operatorOrgId(
 			409,
 		)
 	}
-	return organization.id
+	return {
+		orgId: organization.id,
+		/** The control-plane member the token was minted for. */
+		userId: typeof operator.sub === 'string' ? operator.sub : null,
+		/** The organization has call learning on and keeps transcripts (#200). */
+		learning: operator.learning === true,
+		/** May approve or reject training suggestions. */
+		canEditAgent: operator.canEditAgent === true,
+	}
+}
+
+async function operatorOrgId(
+	c: Context,
+	permission: 'read' | 'update' | 'delete' = 'read',
+) {
+	return (await operatorContext(c, permission)).orgId
+}
+
+type ReviewRow = typeof voiceCallReviews.$inferSelect
+
+/** A review as the browser sees it: the member is only "you" or "a teammate". */
+function publicReview(row: ReviewRow, userId: string | null) {
+	return {
+		id: row.id,
+		verdict: row.verdict,
+		reasons: (row.reasons ?? []).filter(isCallReviewReason),
+		note: row.note,
+		transcriptOffset: row.transcriptOffset,
+		mine: userId !== null && row.reviewerUserId === userId,
+		createdAt: new Date(row.createdAt).toISOString(),
+		updatedAt: new Date(row.updatedAt).toISOString(),
+	}
 }
 
 /** Follow-up and review fields shared by the call list and detail. */
@@ -1650,12 +1813,22 @@ const updateCallSchema = z
 		'Nothing to update',
 	)
 
+/** Whether any member marked the call, or marked it Needs improvement (#354). */
+const hasNeedsImprovementReview = sql`exists (select 1 from voice_call_reviews r where r.call_id = ${voiceCalls.id} and r.verdict = 'needs_improvement')`
+const hasAnyReview = sql`exists (select 1 from voice_call_reviews r where r.call_id = ${voiceCalls.id})`
+/** `needs_improvement` beats `good`; no review at all is null. */
+const reviewVerdictColumn = sql<
+	'needs_improvement' | 'good' | null
+>`case when ${hasNeedsImprovementReview} then 'needs_improvement' when ${hasAnyReview} then 'good' else null end`
+
 const CURSOR_PATTERN = /^(\d{1,12})\.([0-9a-f-]{36})$/
 
 const listQuerySchema = z.object({
 	purpose: DefinitionIdSchema.optional(),
 	channel: z.enum(CALL_CHANNELS).optional(),
 	followUp: z.enum(CALL_FOLLOW_UP_STATUSES).optional(),
+	/** `needs_improvement`: marked by a member; `unreviewed`: a finished call nobody reviewed. */
+	review: z.enum(CALL_REVIEW_FILTERS).optional(),
 	tag: z
 		.string()
 		.regex(/^[a-z0-9_]{1,60}$/u)
@@ -1694,6 +1867,11 @@ voiceOperatorRoutes.get('/', async (c) => {
 		query.data.tag
 			? sql`exists (select 1 from json_each(${voiceCalls.tags}) where json_each.value = ${query.data.tag})`
 			: undefined,
+		query.data.review === 'needs_improvement'
+			? hasNeedsImprovementReview
+			: query.data.review === 'unreviewed'
+				? and(isNotNull(voiceCalls.endedAt), sql`not ${hasAnyReview}`)
+				: undefined,
 		cursorCondition(query.data.cursor),
 	].filter((value) => value !== undefined)
 
@@ -1710,6 +1888,7 @@ voiceOperatorRoutes.get('/', async (c) => {
 			startedAt: voiceCalls.startedAt,
 			durationSeconds: voiceCalls.durationSeconds,
 			hasRecording: sql<number>`${voiceCalls.recordingKey} is not null`,
+			reviewVerdict: reviewVerdictColumn,
 			...callReviewColumns,
 		})
 		.from(voiceCalls)
@@ -1749,6 +1928,212 @@ voiceOperatorRoutes.get('/', async (c) => {
 		openRequests: openRequests?.total ?? 0,
 		openFollowUps: openFollowUps?.total ?? 0,
 	})
+})
+
+const REVIEW_STATS_MAX_DAYS = 90
+
+/**
+ * Counts only, for the weekly line on the overview (#354): how many calls
+ * members marked for improvement in the last `days` days and for which
+ * reasons. A call several members marked counts once. Notes never leave here.
+ */
+voiceOperatorRoutes.get('/review-stats', async (c) => {
+	let orgId: string
+	try {
+		orgId = await operatorOrgId(c)
+	} catch (response) {
+		return response as Response
+	}
+	const parsed = z
+		.object({
+			days: z.coerce
+				.number()
+				.int()
+				.min(1)
+				.max(REVIEW_STATS_MAX_DAYS)
+				.default(7),
+		})
+		.safeParse(c.req.query())
+	if (!parsed.success) return c.json({ error: 'Invalid filters' }, 400)
+	const { days } = parsed.data
+	const since = Date.now() - days * 86_400_000
+	const db = await getTenantDb(orgId)
+	const [totals] = await db.all<{ needs: number | null; good: number | null }>(
+		sql`select
+			count(distinct case when verdict = 'needs_improvement' then coalesce(call_id, id) end) as needs,
+			count(distinct case when verdict = 'good' then coalesce(call_id, id) end) as good
+		from voice_call_reviews where updated_at >= ${since}`,
+	)
+	const reasonRows = await db.all<{ reason: string; total: number }>(
+		sql`select j.value as reason, count(distinct coalesce(r.call_id, r.id)) as total
+		from voice_call_reviews r, json_each(r.reasons) j
+		where r.verdict = 'needs_improvement' and r.updated_at >= ${since}
+		group by j.value`,
+	)
+	const byReason: Partial<Record<CallReviewReason, number>> = {}
+	for (const row of reasonRows) {
+		if (isCallReviewReason(row.reason)) byReason[row.reason] = Number(row.total)
+	}
+	const stats: CallReviewStats = {
+		days,
+		needsImprovement: Number(totals?.needs ?? 0),
+		good: Number(totals?.good ?? 0),
+		byReason,
+	}
+	c.header('Cache-Control', 'private, no-store')
+	return c.json(stats)
+})
+
+// ---------------------------------------------------------------------------
+// Training suggestions and transcript search (#200)
+// ---------------------------------------------------------------------------
+
+/**
+ * The calls token carries `learning` only while the organization has the
+ * `phone_agent.learning` flag on and keeps transcripts. Without it these
+ * routes do not exist as far as the caller can tell.
+ */
+async function learningContext(
+	c: Context,
+	permission: 'read' | 'update' = 'read',
+) {
+	const context = await operatorContext(c, permission)
+	if (!context.learning) throw c.json({ error: 'Not found' }, 404)
+	return context
+}
+
+/** Test seam: a model that never leaves the process. */
+let learningModelOverride: LearningModel | null = null
+export function setLearningModelForTest(model: LearningModel | null) {
+	learningModelOverride = model
+}
+
+/** The node's own in-region model, or null where none is configured. */
+export function getLearningModel(): LearningModel | null {
+	if (learningModelOverride) return learningModelOverride
+	if (!isMailboxAIConfigured()) return null
+	return async (input) =>
+		extractJsonObject(
+			await generateMailboxDraft(
+				DRAFT_SYSTEM_PROMPT,
+				{ limit: input.limit, calls: input.calls },
+				60_000,
+			),
+		)
+}
+
+voiceOperatorRoutes.get('/search', async (c) => {
+	let orgId: string
+	try {
+		orgId = (await learningContext(c)).orgId
+	} catch (response) {
+		return response as Response
+	}
+	const parsed = callSearchSchema.safeParse(c.req.query())
+	if (!parsed.success) return c.json({ error: 'Invalid search' }, 400)
+	c.header('Cache-Control', 'private, no-store')
+	return c.json(
+		await searchCalls(await getTenantDb(orgId), parsed.data, Date.now()),
+	)
+})
+
+voiceOperatorRoutes.get('/suggestions', async (c) => {
+	let orgId: string
+	try {
+		orgId = (await learningContext(c)).orgId
+	} catch (response) {
+		return response as Response
+	}
+	c.header('Cache-Control', 'private, no-store')
+	return c.json({
+		suggestions: await listOpenSuggestions(
+			await getTenantDb(orgId),
+			Date.now(),
+		),
+	})
+})
+
+voiceOperatorRoutes.get('/learning-summary', async (c) => {
+	let orgId: string
+	try {
+		orgId = (await learningContext(c)).orgId
+	} catch (response) {
+		return response as Response
+	}
+	const days = z.coerce
+		.number()
+		.int()
+		.min(1)
+		.max(30)
+		.catch(7)
+		.parse(c.req.query('days'))
+	c.header('Cache-Control', 'private, no-store')
+	return c.json(
+		await weeklyCallSummary(await getTenantDb(orgId), Date.now(), days),
+	)
+})
+
+const decideSuggestionSchema = z.union([
+	z.object({ status: z.literal('rejected') }),
+	z.object({
+		status: z.literal('approved'),
+		/** The operator's edited suggestion; omitted: approve as drafted. */
+		edited: approveSuggestionSchema.optional(),
+	}),
+])
+
+/**
+ * Approve (optionally with the operator's edits) or reject a suggestion. The
+ * token must carry `canEditAgent`: the same permission the knowledge action
+ * checks. Approving here only records the decision; the App applies the text
+ * to the agent's knowledge through its existing action.
+ */
+voiceOperatorRoutes.patch('/suggestions/:id', async (c) => {
+	let context: Awaited<ReturnType<typeof learningContext>>
+	try {
+		context = await learningContext(c)
+	} catch (response) {
+		return response as Response
+	}
+	if (!context.canEditAgent || !context.userId) {
+		return c.json({ error: 'Forbidden' }, 403)
+	}
+	const parsed = decideSuggestionSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) return c.json({ error: 'Invalid decision' }, 400)
+	const db = await getTenantDb(context.orgId)
+	const [existing] = await db
+		.select({ kind: phoneAgentSuggestions.kind })
+		.from(phoneAgentSuggestions)
+		.where(eq(phoneAgentSuggestions.id, c.req.param('id')))
+		.limit(1)
+	if (!existing) return c.json({ error: 'Suggestion not found' }, 404)
+
+	let payload: Record<string, unknown> | undefined
+	if (parsed.data.status === 'approved' && parsed.data.edited) {
+		if (parsed.data.edited.kind !== existing.kind) {
+			return c.json({ error: 'Invalid decision' }, 400)
+		}
+		payload = parsed.data.edited.payload
+		// An edit is held to the same rule as a draft: no caller number or name.
+		if (payloadStrings(payload).some((value) => mentionsCallerDetails(value))) {
+			return c.json({ error: 'caller_details' }, 422)
+		}
+	}
+	const result = await decideSuggestion(db, {
+		id: c.req.param('id'),
+		decision: parsed.data.status,
+		userId: context.userId,
+		...(payload ? { payload } : {}),
+		now: Date.now(),
+	})
+	if (!result.ok) {
+		return result.reason === 'not_found'
+			? c.json({ error: 'Suggestion not found' }, 404)
+			: c.json({ error: 'Suggestion is no longer open' }, 409)
+	}
+	return c.json({ success: true, kind: result.kind, payload: result.payload })
 })
 
 const requestsQuerySchema = z.object({
@@ -1804,6 +2189,89 @@ voiceOperatorRoutes.patch('/requests/:requestId', async (c) => {
 })
 
 /**
+ * A member's review of one call (#354): one per member per call, editable.
+ * Needs the phone call update permission (the token's `canUpdate`). The note
+ * may hold guest details, so it is stored here and nowhere else.
+ */
+voiceOperatorRoutes.put('/:callId/review', async (c) => {
+	let context: Awaited<ReturnType<typeof operatorContext>>
+	try {
+		context = await operatorContext(c, 'update')
+	} catch (response) {
+		return response as Response
+	}
+	// A review belongs to a member: a token without one cannot write it.
+	if (!context.userId) return c.json({ error: 'Forbidden' }, 403)
+	const parsed = callReviewInputSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) return c.json({ error: 'Invalid review' }, 400)
+	const db = await getTenantDb(context.orgId)
+	const callId = c.req.param('callId')
+	const [call] = await db
+		.select({ id: voiceCalls.id, transcript: voiceCalls.transcript })
+		.from(voiceCalls)
+		.where(eq(voiceCalls.id, callId))
+		.limit(1)
+	if (!call) return c.json({ error: 'Call not found' }, 404)
+	const { verdict, reasons, note, transcriptOffset } = parsed.data
+	// The reference points at a line that exists; once retention has cleared
+	// the transcript there is nothing to point at.
+	if (
+		transcriptOffset !== null &&
+		transcriptOffset >= (call.transcript?.length ?? 0)
+	) {
+		return c.json({ error: 'Invalid transcript reference' }, 400)
+	}
+	const now = Date.now()
+	const [review] = await db
+		.insert(voiceCallReviews)
+		.values({
+			callId,
+			reviewerUserId: context.userId,
+			verdict,
+			reasons,
+			note,
+			transcriptOffset,
+			createdAt: now,
+			updatedAt: now,
+		})
+		.onConflictDoUpdate({
+			target: [voiceCallReviews.callId, voiceCallReviews.reviewerUserId],
+			set: { verdict, reasons, note, transcriptOffset, updatedAt: now },
+		})
+		.returning()
+	return c.json({
+		success: true,
+		review: publicReview(review!, context.userId),
+	})
+})
+
+/** Withdraws the caller's own review of a call. */
+voiceOperatorRoutes.delete('/:callId/review', async (c) => {
+	let context: Awaited<ReturnType<typeof operatorContext>>
+	try {
+		context = await operatorContext(c, 'update')
+	} catch (response) {
+		return response as Response
+	}
+	if (!context.userId) return c.json({ error: 'Forbidden' }, 403)
+	const db = await getTenantDb(context.orgId)
+	const removed = await db
+		.delete(voiceCallReviews)
+		.where(
+			and(
+				eq(voiceCallReviews.callId, c.req.param('callId')),
+				eq(voiceCallReviews.reviewerUserId, context.userId),
+			),
+		)
+		.returning({ id: voiceCallReviews.id })
+	return removed.length
+		? c.json({ success: true })
+		: c.json({ error: 'Review not found' }, 404)
+})
+
+/**
  * A short-lived link to play a call's recording. The browser fetches the
  * audio from the bucket itself; this only checks access and signs. Recordings
  * past their retention (awaiting the daily purge) or queued for deletion are
@@ -1850,12 +2318,13 @@ voiceOperatorRoutes.get('/:callId/recording', async (c) => {
 })
 
 voiceOperatorRoutes.get('/:callId', async (c) => {
-	let orgId: string
+	let context: Awaited<ReturnType<typeof operatorContext>>
 	try {
-		orgId = await operatorOrgId(c)
+		context = await operatorContext(c)
 	} catch (response) {
 		return response as Response
 	}
+	const orgId = context.orgId
 	const db = await getTenantDb(orgId)
 	const [row] = await db
 		.select({
@@ -1883,7 +2352,7 @@ voiceOperatorRoutes.get('/:callId', async (c) => {
 		.limit(1)
 	if (!row) return c.json({ error: 'Call not found' }, 404)
 	const call = { ...row, hasRecording: Boolean(row.hasRecording) }
-	const [handoffs, requests] = await Promise.all([
+	const [handoffs, requests, reviewRows] = await Promise.all([
 		db
 			.select({
 				id: voiceLinkHandoffs.id,
@@ -1903,8 +2372,18 @@ voiceOperatorRoutes.get('/:callId', async (c) => {
 			.select()
 			.from(voiceCallRequests)
 			.where(eq(voiceCallRequests.callId, call.id)),
+		db
+			.select()
+			.from(voiceCallReviews)
+			.where(eq(voiceCallReviews.callId, call.id))
+			.orderBy(voiceCallReviews.createdAt),
 	])
-	return c.json({ call, handoffs, requests })
+	return c.json({
+		call,
+		handoffs,
+		requests,
+		reviews: reviewRows.map((row) => publicReview(row, context.userId)),
+	})
 })
 
 voiceOperatorRoutes.patch('/:callId', async (c) => {

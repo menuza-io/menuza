@@ -132,6 +132,12 @@ export function AdminSidebar({
 			icon: MessageSquareMoreIcon,
 		},
 		{
+			title: _(msg`Assistant feedback`),
+			url: '/assistant-feedback',
+			isActive: location.pathname.startsWith('/assistant-feedback'),
+			icon: MessageSquareMoreIcon,
+		},
+		{
 			title: _(msg`Sign-in help`),
 			url: '/sign-in-help',
 			isActive: location.pathname.startsWith('/sign-in-help'),

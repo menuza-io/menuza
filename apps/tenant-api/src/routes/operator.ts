@@ -114,6 +114,14 @@ export async function authenticateOperator(
 		area?: string
 		canUpdate?: boolean
 		canDelete?: boolean
+		/**
+		 * `phone_calls` scope (#200): minted only while the organization has the
+		 * `phone_agent.learning` flag on and keeps call transcripts. Without it
+		 * the search and suggestion routes answer 404.
+		 */
+		learning?: boolean
+		/** `phone_calls` scope: may approve or reject suggestions (`update:phone_agent:any`). */
+		canEditAgent?: boolean
 		/** `people` scope: holds the Customers (contact, orders, consent) facet. */
 		peopleCustomers?: boolean
 		/** `people` scope: reservation guest facet, `flags` (counters) or `full`. */
