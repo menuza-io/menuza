@@ -158,7 +158,8 @@ describe('POST /resources/orders/call-events (#258)', () => {
 			.mock.calls.map(([input]) => input)
 			.find((input) => input.action === AuditAction.ORDER_UNSTARTED_CALL_EVENT)
 		expect(entry).toBeTruthy()
-		expect(entry!.details).toContain('A-1042')
+		expect(entry!.details).not.toContain('A-1042')
+		expect(entry!.metadata).toMatchObject({ orderNumber: 'A-1042' })
 		expect(JSON.stringify(entry)).not.toMatch(/guest|customer|\+1415/i)
 	})
 
@@ -274,6 +275,34 @@ describe('POST /resources/orders/call-events (#258)', () => {
 			allowed: false,
 			reason: 'capped',
 		})
+	})
+
+	it('never lets a rush of orders past the hourly cap, and a retried call keeps its slot', async () => {
+		const { org, location } = await setup()
+		const events = Array.from({ length: 12 }, () => stillNew(org, location))
+		const answers = await Promise.all(
+			events.map(async (event) => {
+				const res = await send(event)
+				return (await res.json()) as { allowed: boolean }
+			}),
+		)
+		expect(answers.filter((answer) => answer.allowed)).toHaveLength(6)
+		const rows = await db
+			.select()
+			.from(OrderAttentionCall)
+			.where(eq(OrderAttentionCall.locationId, location.id))
+		expect(rows).toHaveLength(6)
+		// The same call asked again is answered, not counted twice.
+		const granted = events.find((_event, index) => answers[index]!.allowed)!
+		expect(
+			((await (await send(granted)).json()) as { allowed: boolean }).allowed,
+		).toBe(true)
+		expect(
+			await db
+				.select()
+				.from(OrderAttentionCall)
+				.where(eq(OrderAttentionCall.locationId, location.id)),
+		).toHaveLength(6)
 	})
 
 	it('records how a call went, and a later no-answer never undoes a confirmation', async () => {

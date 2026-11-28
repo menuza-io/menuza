@@ -31,6 +31,28 @@ export async function action({ request }: ActionFunctionArgs) {
 		return new Response('Method Not Allowed', { status: 405 })
 	}
 	const userId = await requireUserId(request)
+	// Both writes share one limit, taken before anything is read or looked up.
+	const limit = await checkRateLimit(
+		{ type: 'user', value: userId },
+		ASSISTANT_FEEDBACK_RATE_LIMIT,
+	)
+	if (!limit.allowed) {
+		return Response.json(
+			{ error: 'rate_limited' },
+			{
+				status: 429,
+				headers: {
+					...NO_STORE,
+					'Retry-After': String(
+						Math.max(
+							1,
+							Math.ceil((limit.resetAt.getTime() - Date.now()) / 1000),
+						),
+					),
+				},
+			},
+		)
+	}
 	const body: unknown = await request.json().catch(() => null)
 
 	if (request.method === 'DELETE') {
@@ -73,28 +95,6 @@ export async function action({ request }: ActionFunctionArgs) {
 	const organization = await requireUserOrganization(request, input.orgSlug, {
 		id: true,
 	})
-	const limit = await checkRateLimit(
-		{ type: 'user', value: userId },
-		ASSISTANT_FEEDBACK_RATE_LIMIT,
-	)
-	if (!limit.allowed) {
-		return Response.json(
-			{ error: 'rate_limited' },
-			{
-				status: 429,
-				headers: {
-					...NO_STORE,
-					'Retry-After': String(
-						Math.max(
-							1,
-							Math.ceil((limit.resetAt.getTime() - Date.now()) / 1000),
-						),
-					),
-				},
-			},
-		)
-	}
-
 	const values = {
 		organizationId: organization.id!,
 		conversationId: input.conversationId,

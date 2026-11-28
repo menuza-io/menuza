@@ -37,7 +37,8 @@ const SECRET_BYTES = new Uint8Array([7, 7, 7, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 
 function post(fields: Record<string, string>, audio?: Blob | null) {
 	const form = new FormData()
-	for (const [key, value] of Object.entries(fields)) form.append(key, value)
+	const { orgSlug, ...rest } = fields
+	for (const [key, value] of Object.entries(rest)) form.append(key, value)
 	if (audio !== null) {
 		form.append(
 			'audio',
@@ -45,10 +46,22 @@ function post(fields: Record<string, string>, audio?: Blob | null) {
 			'speech.webm',
 		)
 	}
+	const url = `http://localhost:3001/resources/assistant-speech?orgSlug=${orgSlug ?? ''}`
+	// A multipart body is sent with its length, as a browser's form upload is.
+	return multipart(url, form)
+}
+
+async function multipart(url: string, form: FormData) {
+	const probe = new Request(url, { method: 'POST', body: form })
+	const bytes = new Uint8Array(await probe.arrayBuffer())
 	return action({
-		request: new Request('http://localhost:3001/resources/assistant-speech', {
+		request: new Request(url, {
 			method: 'POST',
-			body: form,
+			headers: {
+				'content-type': probe.headers.get('content-type')!,
+				'content-length': String(bytes.byteLength),
+			},
+			body: bytes,
 		}),
 		params: {},
 		context: {},
@@ -263,6 +276,65 @@ describe('assistant speech route (#320)', () => {
 				).status,
 			).toBe(415)
 			expect(fetchSpy).not.toHaveBeenCalled()
+		})
+
+		it('refuses a body with no length, and a body bigger than it said, without buffering it', async () => {
+			const url = `http://localhost:3001/resources/assistant-speech?orgSlug=${org.slug}`
+			const stream = (chunks: number, size: number) => {
+				let sent = 0
+				let pulled = 0
+				const body = new ReadableStream<Uint8Array>({
+					pull(controller) {
+						if (sent === chunks) return controller.close()
+						sent++
+						pulled += size
+						controller.enqueue(new Uint8Array(size))
+					},
+				})
+				return { body, pulled: () => pulled }
+			}
+			const send = (headers: Record<string, string>, body: ReadableStream) =>
+				action({
+					request: new Request(url, {
+						method: 'POST',
+						headers: {
+							'content-type': 'multipart/form-data; boundary=x',
+							...headers,
+						},
+						body,
+						duplex: 'half',
+					} as RequestInit),
+					params: {},
+					context: {},
+				} as never)
+			// Chunked: no Content-Length at all.
+			expect((await send({}, stream(2, 1000).body)).status).toBe(411)
+			// A lying Content-Length: the read stops at the cap, not at the end.
+			const big = stream(1000, 100_000)
+			const res = await send({ 'content-length': '500' }, big.body)
+			expect(res.status).toBe(413)
+			expect(big.pulled()).toBeLessThan(5_000_000)
+		})
+
+		it('checks the organization and the region before it reads the body', async () => {
+			await db
+				.update(Organization)
+				.set({ dataRegion: 'ksa' })
+				.where(eq(Organization.id, org.id))
+			const url = `http://localhost:3001/resources/assistant-speech?orgSlug=${org.slug}`
+			const request = new Request(url, {
+				method: 'POST',
+				headers: {
+					'content-type': 'multipart/form-data; boundary=x',
+					'content-length': '1000',
+				},
+				body: new ReadableStream<Uint8Array>({ start() {} }),
+				duplex: 'half',
+			} as RequestInit)
+			const res = await action({ request, params: {}, context: {} } as never)
+			expect(res.status).toBe(403)
+			expect(request.bodyUsed).toBe(false)
+			expect(request.body?.locked).toBe(false)
 		})
 
 		it('says so when the speech service fails, and sends nothing back but the error', async () => {

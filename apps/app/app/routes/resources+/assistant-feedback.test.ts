@@ -177,6 +177,12 @@ describe('assistant feedback', () => {
 		}
 		expect(last!.status).toBe(429)
 		expect(Number(last!.headers.get('Retry-After'))).toBeGreaterThan(0)
+		// Withdrawing a rating is the same write path and held to the same limit.
+		const withdrawn = await send('DELETE', {
+			orgSlug: org.slug,
+			messageId: 'msg_1',
+		})
+		expect(withdrawn.status).toBe(429)
 		// Someone else is not held back by it.
 		const other = await setupTestOrgWithUser('admin')
 		auth.userId = other.user.id

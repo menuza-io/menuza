@@ -6,7 +6,7 @@ import { type ActionFunctionArgs } from 'react-router'
 import { requireInternalCommandAuth } from '#app/utils/internal-command-auth.server.ts'
 import {
 	decideOrderCall,
-	recordOrderCallPlaced,
+	reserveOrderCall,
 	recordOrderCallStatus,
 } from '#app/utils/orders/unstarted-call.server.ts'
 
@@ -51,8 +51,32 @@ export async function action({ request }: ActionFunctionArgs) {
 	}
 	const event = parsed.data
 	if (event.kind === 'order_still_new') {
-		const decision = orderCallDecisionSchema.parse(await decideOrderCall(event))
-		if (decision.allowed) await recordOrderCallPlaced(event)
+		// Fail closed: a decision that cannot be built or a slot that cannot be
+		// taken is "not now", never a call.
+		const parsedDecision = orderCallDecisionSchema.safeParse(
+			await decideOrderCall(event),
+		)
+		const decision = parsedDecision.success
+			? parsedDecision.data
+			: ({ allowed: false, reason: 'disabled' } as const)
+		if (decision.allowed) {
+			const reserved = await reserveOrderCall(event).catch((error: unknown) => {
+				console.error(
+					'Order call reservation failed',
+					error instanceof Error ? error.message : String(error),
+				)
+				return null
+			})
+			if (reserved !== true) {
+				return Response.json(
+					{
+						allowed: false,
+						reason: reserved === false ? 'capped' : 'disabled',
+					},
+					{ headers: NO_STORE },
+				)
+			}
+		}
 		return Response.json(decision, { headers: NO_STORE })
 	}
 	const recorded = await recordOrderCallStatus(event)

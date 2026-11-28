@@ -383,14 +383,16 @@ function PanelBody() {
 						// The recording goes to the App for this one request and is
 						// not kept; only the words come back.
 						const form = new FormData()
-						form.append('orgSlug', orgSlug)
 						form.append('language', language)
 						form.append('audio', audio, 'speech.webm')
-						const response = await fetch(ASSISTANT_SPEECH_PATH, {
-							method: 'POST',
-							credentials: 'same-origin',
-							body: form,
-						})
+						const response = await fetch(
+							`${ASSISTANT_SPEECH_PATH}?orgSlug=${encodeURIComponent(orgSlug)}`,
+							{
+								method: 'POST',
+								credentials: 'same-origin',
+								body: form,
+							},
+						)
 						if (!response.ok)
 							throw new Error(`Speech failed: ${response.status}`)
 						const body = (await response.json()) as { text?: unknown }

@@ -17,7 +17,6 @@ import {
 	and,
 	db,
 	eq,
-	gte,
 	OrderAttentionCall,
 	Organization,
 	OrganizationLocation,
@@ -121,21 +120,6 @@ export function isLocationPaused(location: CallLocation, now: number): boolean {
 	return until === null || until > now
 }
 
-/** Calls this location placed in the last hour (tests do not count). */
-async function callsInLastHour(locationId: string, now: number) {
-	const [row] = await db
-		.select({ total: sql<number>`count(*)` })
-		.from(OrderAttentionCall)
-		.where(
-			and(
-				eq(OrderAttentionCall.locationId, locationId),
-				eq(OrderAttentionCall.test, false),
-				gte(OrderAttentionCall.createdAt, new Date(now - 60 * 60_000)),
-			),
-		)
-	return Number(row?.total ?? 0)
-}
-
 async function loadCallOrganization(organizationId: string) {
 	const [organization] = await db
 		.select({
@@ -153,7 +137,8 @@ async function loadCallOrganization(organizationId: string) {
 /**
  * May the region call about this order, and where? The setting must be on, the
  * feature enabled, the region supported, the location in service, not paused,
- * inside its opening hours plus 30 minutes and under its hourly cap. A reason
+ * inside its opening hours plus 30 minutes. The hourly cap is taken with the
+ * slot itself (`reserveOrderCall`), not read here. A reason
  * means "not now": the region asks again later.
  */
 export async function decideOrderCall(
@@ -184,9 +169,6 @@ export async function decideOrderCall(
 	) {
 		return { allowed: false, reason: 'outside_hours' }
 	}
-	if ((await callsInLastHour(location.id, now)) >= UNSTARTED_CALL_HOURLY_CAP) {
-		return { allowed: false, reason: 'capped' }
-	}
 	return {
 		allowed: true,
 		phone,
@@ -211,9 +193,10 @@ async function audit(input: {
 			organizationId: input.organizationId,
 			resourceType: 'organization_location',
 			resourceId: input.locationId,
+			// The words are fixed; the variable parts are in the metadata only.
 			details: input.test
-				? `Test call about an order that is not started: ${input.status}`
-				: `Call about order ${input.orderNumber}, attempt ${input.attempt}: ${input.status}`,
+				? 'Test call about an order that is not started'
+				: 'Call about an order that is not started',
 			// Ids, an order number, a status and an attempt: no guest field exists here.
 			metadata: {
 				orderNumber: input.orderNumber,
@@ -230,24 +213,37 @@ async function audit(input: {
 		})
 }
 
-/** The call was allowed: one log row, the first line of the order's call history. */
-export async function recordOrderCallPlaced(
+/**
+ * The call was allowed: take the slot and write the first line of the order's
+ * call history in ONE statement, so a rush of orders cannot all see the same
+ * count and each be told yes. The row is inserted only while the location has
+ * fewer than the hourly cap of calls in the last hour; the answer is whether it
+ * was. The same `callRef` asked twice (a retry) keeps its one slot.
+ */
+export async function reserveOrderCall(
 	event: OrderStillNewEvent,
 	now: number = Date.now(),
-) {
-	await db
-		.insert(OrderAttentionCall)
-		.values({
-			organizationId: event.orgId,
-			locationId: event.locationId,
-			orderId: event.orderId,
-			orderNumber: event.orderNumber,
-			attempt: event.attempt,
-			callRef: event.callRef,
-			status: 'requested',
-			createdAt: new Date(now),
-		})
-		.onConflictDoNothing()
+): Promise<boolean> {
+	const [existing] = await db
+		.select({ id: OrderAttentionCall.id })
+		.from(OrderAttentionCall)
+		.where(eq(OrderAttentionCall.callRef, event.callRef))
+		.limit(1)
+	if (existing) return true
+	const since = now - 60 * 60_000
+	const rows = await db.all<{ id: string }>(sql`
+		INSERT INTO "OrderAttentionCall"
+			("id", "organizationId", "locationId", "orderId", "orderNumber", "attempt",
+			 "callRef", "status", "test", "createdAt", "updatedAt")
+		SELECT ${crypto.randomUUID()}, ${event.orgId}, ${event.locationId}, ${event.orderId},
+			${event.orderNumber}, ${event.attempt}, ${event.callRef}, 'requested', 0, ${now}, ${now}
+		WHERE (
+			SELECT count(*) FROM "OrderAttentionCall"
+			WHERE "locationId" = ${event.locationId} AND "test" = 0 AND "createdAt" >= ${since}
+		) < ${UNSTARTED_CALL_HOURLY_CAP}
+		RETURNING "id"
+	`)
+	if (rows.length === 0) return false
 	await audit({
 		organizationId: event.orgId,
 		locationId: event.locationId,
@@ -255,6 +251,7 @@ export async function recordOrderCallPlaced(
 		attempt: event.attempt,
 		status: 'requested',
 	})
+	return true
 }
 
 /** The region says how the call went: answered, confirmed, unanswered or failed. */
