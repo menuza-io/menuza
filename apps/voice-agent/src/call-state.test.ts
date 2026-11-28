@@ -239,6 +239,23 @@ describe('buildFinishInput', () => {
 		})
 	})
 
+	it('keeps the transcript unless the business switched transcripts off (#200)', () => {
+		const state = new CallState(1_000)
+		state.addTurn('caller', 'Do you have a kids menu?', 2_000)
+		const base = testConfig()
+		expect(
+			buildFinishInput(state, base, summaryOptions).transcript,
+		).toHaveLength(1)
+		const off = {
+			...base,
+			settings: { ...base.settings, saveTranscripts: false },
+		}
+		const input = buildFinishInput(state, off, summaryOptions)
+		// The call is still logged, with its summary, but without the words.
+		expect(input.transcript).toEqual([])
+		expect(input.summary).toBeTruthy()
+	})
+
 	it('records a call hung up as a transfer loop as failed, with the reason', () => {
 		const state = new CallState()
 		state.failed = true

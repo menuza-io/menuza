@@ -1,7 +1,7 @@
 {
 	"version": "6",
 	"dialect": "sqlite",
-	"id": "8158f5bc-efe9-46f9-a4ec-81c70692661d",
+	"id": "1635c147-9766-472b-8ef4-3c19ba87e5ea",
 	"prevId": "f3e0fd6a-bc90-4c11-990e-01b7158ae11f",
 	"tables": {
 		"catering_payments": {
@@ -18421,6 +18421,47 @@
 					"isUnique": false
 				}
 			},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"checkConstraints": {}
+		},
+		"phone_agent_learning_runs": {
+			"name": "phone_agent_learning_runs",
+			"columns": {
+				"week_key": {
+					"name": "week_key",
+					"type": "text",
+					"primaryKey": true,
+					"notNull": true,
+					"autoincrement": false
+				},
+				"ran_at": {
+					"name": "ran_at",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true,
+					"autoincrement": false,
+					"default": "(cast(strftime('%s', 'now') as integer) * 1000)"
+				},
+				"calls_read": {
+					"name": "calls_read",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true,
+					"autoincrement": false,
+					"default": 0
+				},
+				"drafted": {
+					"name": "drafted",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true,
+					"autoincrement": false,
+					"default": 0
+				}
+			},
+			"indexes": {},
 			"foreignKeys": {},
 			"compositePrimaryKeys": {},
 			"uniqueConstraints": {},

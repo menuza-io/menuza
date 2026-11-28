@@ -22,7 +22,17 @@ const completionSchema = z.object({
 		.min(1),
 })
 
-async function generateMailboxDraft(systemPrompt: string, context: unknown) {
+/**
+ * One completion from the node's own in-region model. The phone agent's
+ * training suggestions (#200) read call transcripts through it too: same
+ * endpoint, same rule (`MAILBOX_AI_DATA_REGION` must equal this node's
+ * `DATA_REGION`, no public fallback).
+ */
+export async function generateMailboxDraft(
+	systemPrompt: string,
+	context: unknown,
+	timeoutMs = 30000,
+) {
 	if (!isMailboxAIConfigured()) throw new Error('Mailbox AI is not configured')
 	const baseUrl = ENV.MAILBOX_AI_BASE_URL
 	if (!baseUrl) throw new Error('Mailbox AI is not configured')
@@ -34,7 +44,7 @@ async function generateMailboxDraft(systemPrompt: string, context: unknown) {
 				Authorization: `Bearer ${ENV.MAILBOX_AI_API_KEY}`,
 				'Content-Type': 'application/json',
 			},
-			signal: AbortSignal.timeout(30000),
+			signal: AbortSignal.timeout(timeoutMs),
 			body: JSON.stringify({
 				model: ENV.MAILBOX_AI_MODEL,
 				messages: [

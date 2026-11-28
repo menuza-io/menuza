@@ -25,9 +25,10 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@repo/ui/tabs'
 import { Textarea } from '@repo/ui/textarea'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useFetcher, useLoaderData } from 'react-router'
+import { useFetcher, useLoaderData, useParams } from 'react-router'
 import { GeneralErrorBoundary } from '#app/components/error-boundary.tsx'
 import { BusinessDetailsSection } from '#app/components/phone-agent/business-details-section.tsx'
+import { CallSuggestionsSection } from '#app/components/phone-agent/call-suggestions.tsx'
 import { type PhoneAgentSettingsHandle } from '#app/components/phone-agent/settings-nav.tsx'
 import {
 	FieldErrorText,
@@ -88,6 +89,7 @@ export const handle: PhoneAgentSettingsHandle = {
 export default function PhoneAgentKnowledge() {
 	const data = useLoaderData<LoaderData>()
 	const { faq, pronunciations, keyterms, scopes, canUpdate, versions } = data
+	const { orgSlug = '' } = useParams()
 	const [businessDirty, setBusinessDirty] = useState(false)
 	const [faqDirty, setFaqDirty] = useState(false)
 	const [speechDirty, setSpeechDirty] = useState(false)
@@ -115,6 +117,20 @@ export default function PhoneAgentKnowledge() {
 					canUpdate={canUpdate}
 					onDirtyChange={setFaqDirty}
 				/>
+				{data.learning ? (
+					<AnnotatedSection
+						title={<Trans>Suggestions from your calls</Trans>}
+						description={
+							<Trans>
+								Each week, questions callers keep asking and calls your team
+								marked for improvement become suggestions. Caller numbers and
+								names are removed first, and nothing changes until you approve.
+							</Trans>
+						}
+					>
+						<CallSuggestionsSection orgSlug={orgSlug} canEdit={canUpdate} />
+					</AnnotatedSection>
+				) : null}
 				<TrainingRulesSection
 					rules={data.rules}
 					scopes={scopes}

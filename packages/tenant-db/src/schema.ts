@@ -13263,6 +13263,18 @@ export const phoneAgentSuggestions = sqliteTable(
 )
 export type PhoneAgentSuggestion = typeof phoneAgentSuggestions.$inferSelect
 
+/**
+ * One row per week the training suggestions were drafted (#200): the claim that
+ * keeps the daily job from drafting twice in a week. Counts only.
+ */
+export const phoneAgentLearningRuns = sqliteTable('phone_agent_learning_runs', {
+	// ISO week, `2026-W48`.
+	weekKey: text('week_key').primaryKey(),
+	ranAt: integer('ran_at').notNull().default(nowMs),
+	callsRead: integer('calls_read').notNull().default(0),
+	drafted: integer('drafted').notNull().default(0),
+})
+
 export const ORDER_CALL_ATTEMPT_STATUS_VALUES = [
 	// Asked for; the telephony provider has the call or is about to.
 	'requested',

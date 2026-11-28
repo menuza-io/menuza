@@ -20,6 +20,13 @@ CREATE UNIQUE INDEX `order_call_attempts_order_attempt_unique` ON `order_call_at
 CREATE UNIQUE INDEX `order_call_attempts_call_ref_unique` ON `order_call_attempts` (`call_ref`);--> statement-breakpoint
 CREATE INDEX `idx_order_call_attempts_location` ON `order_call_attempts` (`location_id`,`created_at`);--> statement-breakpoint
 CREATE INDEX `idx_order_call_attempts_status` ON `order_call_attempts` (`status`,`next_attempt_at`);--> statement-breakpoint
+CREATE TABLE `phone_agent_learning_runs` (
+	`week_key` text PRIMARY KEY NOT NULL,
+	`ran_at` integer DEFAULT (cast(strftime('%s', 'now') as integer) * 1000) NOT NULL,
+	`calls_read` integer DEFAULT 0 NOT NULL,
+	`drafted` integer DEFAULT 0 NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE `phone_agent_suggestions` (
 	`id` text PRIMARY KEY NOT NULL,
 	`kind` text NOT NULL,
@@ -54,7 +61,8 @@ CREATE TABLE `voice_call_reviews` (
 --> statement-breakpoint
 CREATE UNIQUE INDEX `voice_call_reviews_call_reviewer_unique` ON `voice_call_reviews` (`call_id`,`reviewer_user_id`);--> statement-breakpoint
 CREATE INDEX `idx_voice_call_reviews_call` ON `voice_call_reviews` (`call_id`);--> statement-breakpoint
-CREATE INDEX `idx_voice_call_reviews_created` ON `voice_call_reviews` (`created_at`);--> statement-breakpoint
+CREATE INDEX `idx_voice_call_reviews_created` ON `voice_call_reviews` (`created_at`);
+--> statement-breakpoint
 -- A review's note and transcript reference go with its call (#354). The row
 -- stays, detached, so the reason counts survive for statistics. Hand-written:
 -- drizzle-kit cannot express triggers, so regenerating this migration loses it.

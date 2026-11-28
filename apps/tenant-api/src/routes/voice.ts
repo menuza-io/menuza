@@ -46,12 +46,18 @@ import {
 	MAX_CALL_TAGS,
 	SitePathSchema,
 } from '@repo/phone-agent'
+import {
+	approveSuggestionSchema,
+	mentionsCallerDetails,
+	payloadStrings,
+} from '@repo/phone-agent'
 import { sendSms } from '@repo/sms'
 import {
 	customers,
 	getTenantDb,
 	type TenantDatabase,
 	voiceCallRequests,
+	phoneAgentSuggestions,
 	voiceCallReviews,
 	voiceCalls,
 	voiceLineVerifications,
@@ -86,6 +92,20 @@ import {
 	voiceAgentTokenProblem,
 } from '../lib/secrets.ts'
 import { getVoiceLinkFragmentVerifier } from '../services/voice-actions.ts'
+import { searchCalls, callSearchSchema } from '../services/call-search.ts'
+import {
+	decideSuggestion,
+	DRAFT_SYSTEM_PROMPT,
+	extractJsonObject,
+	listOpenSuggestions,
+	type LearningModel,
+	runWeeklyDraft,
+	weeklyCallSummary,
+} from '../services/phone-agent-learning.ts'
+import {
+	generateMailboxDraft,
+	isMailboxAIConfigured,
+} from '../lib/mailbox-ai.ts'
 import { sendTenantEmail } from '../lib/tenant-email.ts'
 import { placeVerificationCall } from '../lib/twilio-voice.ts'
 import { authenticateOperator } from './operator.ts'
@@ -1485,6 +1505,35 @@ voiceSystemRoutes.post('/retention/purge', requireInternal, async (c) => {
 	})
 })
 
+const learningRunSchema = z.object({
+	orgId: orgIdSchema,
+	dataRegion: z.enum(['us', 'ksa']),
+})
+
+/**
+ * App's daily voice job (INTERNAL_COMMAND_TOKEN): drafts this week's training
+ * suggestions for an organization that has the learning flag on. The App only
+ * calls it for those organizations; the region never reads transcripts for
+ * anyone else. Counts come back, never content. A node without an in-region
+ * model drafts nothing.
+ */
+voiceSystemRoutes.post('/learning/run', requireInternal, async (c) => {
+	const parsed = learningRunSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) return c.json({ error: 'Invalid request' }, 400)
+	if (!orgMatchesNodeRegion(parsed.data.dataRegion)) return regionUnavailable(c)
+	const model = getLearningModel()
+	if (!model) return c.json({ status: 'model_unavailable' })
+	let db: TenantDatabase
+	try {
+		db = await getTenantDb(parsed.data.orgId)
+	} catch {
+		return c.json({ error: 'Tenant database not found' }, 404)
+	}
+	return c.json(await runWeeklyDraft(db, { model }))
+})
+
 type EraseResult =
 	| { error: 'recording_failed' }
 	| {
@@ -1640,6 +1689,10 @@ async function operatorContext(
 		orgId: organization.id,
 		/** The control-plane member the token was minted for. */
 		userId: typeof operator.sub === 'string' ? operator.sub : null,
+		/** The organization has call learning on and keeps transcripts (#200). */
+		learning: operator.learning === true,
+		/** May approve or reject training suggestions. */
+		canEditAgent: operator.canEditAgent === true,
 	}
 }
 
@@ -1869,6 +1922,158 @@ voiceOperatorRoutes.get('/review-stats', async (c) => {
 	return c.json(stats)
 })
 
+// ---------------------------------------------------------------------------
+// Training suggestions and transcript search (#200)
+// ---------------------------------------------------------------------------
+
+/**
+ * The calls token carries `learning` only while the organization has the
+ * `phone_agent.learning` flag on and keeps transcripts. Without it these
+ * routes do not exist as far as the caller can tell.
+ */
+async function learningContext(
+	c: Context,
+	permission: 'read' | 'update' = 'read',
+) {
+	const context = await operatorContext(c, permission)
+	if (!context.learning) throw c.json({ error: 'Not found' }, 404)
+	return context
+}
+
+/** Test seam: a model that never leaves the process. */
+let learningModelOverride: LearningModel | null = null
+export function setLearningModelForTest(model: LearningModel | null) {
+	learningModelOverride = model
+}
+
+/** The node's own in-region model, or null where none is configured. */
+export function getLearningModel(): LearningModel | null {
+	if (learningModelOverride) return learningModelOverride
+	if (!isMailboxAIConfigured()) return null
+	return async (input) =>
+		extractJsonObject(
+			await generateMailboxDraft(
+				DRAFT_SYSTEM_PROMPT,
+				{ limit: input.limit, calls: input.calls },
+				60_000,
+			),
+		)
+}
+
+voiceOperatorRoutes.get('/search', async (c) => {
+	let orgId: string
+	try {
+		orgId = (await learningContext(c)).orgId
+	} catch (response) {
+		return response as Response
+	}
+	const parsed = callSearchSchema.safeParse(c.req.query())
+	if (!parsed.success) return c.json({ error: 'Invalid search' }, 400)
+	c.header('Cache-Control', 'private, no-store')
+	return c.json(
+		await searchCalls(await getTenantDb(orgId), parsed.data, Date.now()),
+	)
+})
+
+voiceOperatorRoutes.get('/suggestions', async (c) => {
+	let orgId: string
+	try {
+		orgId = (await learningContext(c)).orgId
+	} catch (response) {
+		return response as Response
+	}
+	c.header('Cache-Control', 'private, no-store')
+	return c.json({
+		suggestions: await listOpenSuggestions(
+			await getTenantDb(orgId),
+			Date.now(),
+		),
+	})
+})
+
+voiceOperatorRoutes.get('/learning-summary', async (c) => {
+	let orgId: string
+	try {
+		orgId = (await learningContext(c)).orgId
+	} catch (response) {
+		return response as Response
+	}
+	const days = z.coerce
+		.number()
+		.int()
+		.min(1)
+		.max(30)
+		.catch(7)
+		.parse(c.req.query('days'))
+	c.header('Cache-Control', 'private, no-store')
+	return c.json(
+		await weeklyCallSummary(await getTenantDb(orgId), Date.now(), days),
+	)
+})
+
+const decideSuggestionSchema = z.union([
+	z.object({ status: z.literal('rejected') }),
+	z.object({
+		status: z.literal('approved'),
+		/** The operator's edited suggestion; omitted: approve as drafted. */
+		edited: approveSuggestionSchema.optional(),
+	}),
+])
+
+/**
+ * Approve (optionally with the operator's edits) or reject a suggestion. The
+ * token must carry `canEditAgent`: the same permission the knowledge action
+ * checks. Approving here only records the decision; the App applies the text
+ * to the agent's knowledge through its existing action.
+ */
+voiceOperatorRoutes.patch('/suggestions/:id', async (c) => {
+	let context: Awaited<ReturnType<typeof learningContext>>
+	try {
+		context = await learningContext(c)
+	} catch (response) {
+		return response as Response
+	}
+	if (!context.canEditAgent || !context.userId) {
+		return c.json({ error: 'Forbidden' }, 403)
+	}
+	const parsed = decideSuggestionSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) return c.json({ error: 'Invalid decision' }, 400)
+	const db = await getTenantDb(context.orgId)
+	const [existing] = await db
+		.select({ kind: phoneAgentSuggestions.kind })
+		.from(phoneAgentSuggestions)
+		.where(eq(phoneAgentSuggestions.id, c.req.param('id')))
+		.limit(1)
+	if (!existing) return c.json({ error: 'Suggestion not found' }, 404)
+
+	let payload: Record<string, unknown> | undefined
+	if (parsed.data.status === 'approved' && parsed.data.edited) {
+		if (parsed.data.edited.kind !== existing.kind) {
+			return c.json({ error: 'Invalid decision' }, 400)
+		}
+		payload = parsed.data.edited.payload
+		// An edit is held to the same rule as a draft: no caller number or name.
+		if (payloadStrings(payload).some((value) => mentionsCallerDetails(value))) {
+			return c.json({ error: 'caller_details' }, 422)
+		}
+	}
+	const result = await decideSuggestion(db, {
+		id: c.req.param('id'),
+		decision: parsed.data.status,
+		userId: context.userId,
+		...(payload ? { payload } : {}),
+		now: Date.now(),
+	})
+	if (!result.ok) {
+		return result.reason === 'not_found'
+			? c.json({ error: 'Suggestion not found' }, 404)
+			: c.json({ error: 'Suggestion is no longer open' }, 409)
+	}
+	return c.json({ success: true, kind: result.kind, payload: result.payload })
+})
+
 const requestsQuerySchema = z.object({
 	status: z.enum(CALL_REQUEST_STATUSES).optional(),
 })
@@ -1927,7 +2132,7 @@ voiceOperatorRoutes.patch('/requests/:requestId', async (c) => {
  * may hold guest details, so it is stored here and nowhere else.
  */
 voiceOperatorRoutes.put('/:callId/review', async (c) => {
-	let context: { orgId: string; userId: string | null }
+	let context: Awaited<ReturnType<typeof operatorContext>>
 	try {
 		context = await operatorContext(c, 'update')
 	} catch (response) {
@@ -1982,7 +2187,7 @@ voiceOperatorRoutes.put('/:callId/review', async (c) => {
 
 /** Withdraws the caller's own review of a call. */
 voiceOperatorRoutes.delete('/:callId/review', async (c) => {
-	let context: { orgId: string; userId: string | null }
+	let context: Awaited<ReturnType<typeof operatorContext>>
 	try {
 		context = await operatorContext(c, 'update')
 	} catch (response) {
@@ -2051,7 +2256,7 @@ voiceOperatorRoutes.get('/:callId/recording', async (c) => {
 })
 
 voiceOperatorRoutes.get('/:callId', async (c) => {
-	let context: { orgId: string; userId: string | null }
+	let context: Awaited<ReturnType<typeof operatorContext>>
 	try {
 		context = await operatorContext(c)
 	} catch (response) {

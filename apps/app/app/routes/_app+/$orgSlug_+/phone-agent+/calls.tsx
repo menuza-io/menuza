@@ -43,6 +43,10 @@ import { CallDetailSheet } from '#app/components/phone-agent/call-detail-sheet.t
 import { CallInsightBadges } from '#app/components/phone-agent/call-follow-up.tsx'
 import { CallRequestCard } from '#app/components/phone-agent/call-request-card.tsx'
 import { ReviewWeekSummary } from '#app/components/phone-agent/call-review-panel.tsx'
+import {
+	CallSearch,
+	LearningSummaryCard,
+} from '#app/components/phone-agent/call-search.tsx'
 import { usePhoneAgentLayoutData } from '#app/components/phone-agent/settings-nav.tsx'
 import { useTestCallHref } from '#app/components/phone-agent/test-call-sheet.tsx'
 import { useVerticalLabels } from '#app/components/phone-agent/vertical-labels.ts'
@@ -73,7 +77,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 }
 
 export default function PhoneAgentCallsRoute() {
-	const { scopeNames, canUpdate, canDelete, tags } =
+	const { scopeNames, canUpdate, canDelete, tags, learning } =
 		useLoaderData<typeof loader>()
 	const labels = useVerticalLabels()
 	const { orgSlug = '' } = useParams()
@@ -83,7 +87,7 @@ export default function PhoneAgentCallsRoute() {
 	const { _, i18n } = useLingui()
 	const request = usePhoneCallsClient(orgSlug)
 
-	const [tab, setTab] = useState<'calls' | 'requests'>('calls')
+	const [tab, setTab] = useState<'calls' | 'requests' | 'search'>('calls')
 	const [purpose, setPurpose] = useState<PurposeFilter>('all')
 	const [channel, setChannel] = useState<ChannelFilter>('all')
 	const [followUp, setFollowUp] = useState<FollowUpFilter>('all')
@@ -406,6 +410,8 @@ export default function PhoneAgentCallsRoute() {
 				</div>
 			</section>
 
+			{learning ? <LearningSummaryCard request={request} /> : null}
+
 			<ReviewWeekSummary
 				request={request}
 				revision={reviewRevision}
@@ -417,7 +423,9 @@ export default function PhoneAgentCallsRoute() {
 
 			<Tabs
 				value={tab}
-				onValueChange={(value) => setTab(value as 'calls' | 'requests')}
+				onValueChange={(value) =>
+					setTab(value as 'calls' | 'requests' | 'search')
+				}
 				className="gap-4"
 			>
 				<div className="flex flex-wrap items-center justify-between gap-3">
@@ -439,6 +447,11 @@ export default function PhoneAgentCallsRoute() {
 								<Badge variant="secondary">{openRequests}</Badge>
 							) : null}
 						</TabsTrigger>
+						{learning ? (
+							<TabsTrigger value="search">
+								<Trans>Search</Trans>
+							</TabsTrigger>
+						) : null}
 					</TabsList>
 					{tab === 'calls' ? (
 						<div className="flex flex-wrap items-center gap-1.5">
@@ -550,7 +563,7 @@ export default function PhoneAgentCallsRoute() {
 								</SelectContent>
 							</Select>
 						</div>
-					) : (
+					) : tab === 'requests' ? (
 						<ToggleGroup
 							aria-label={_(msg`Status`)}
 							value={[requestStatus]}
@@ -569,7 +582,7 @@ export default function PhoneAgentCallsRoute() {
 								<Trans>Done</Trans>
 							</ToggleGroupItem>
 						</ToggleGroup>
-					)}
+					) : null}
 				</div>
 
 				<TabsContent value="calls" aria-busy={loading}>
@@ -720,6 +733,16 @@ export default function PhoneAgentCallsRoute() {
 						</div>
 					)}
 				</TabsContent>
+
+				{learning ? (
+					<TabsContent value="search">
+						<CallSearch
+							request={request}
+							scopeNames={scopeNames}
+							onOpenCall={selectCall}
+						/>
+					</TabsContent>
+				) : null}
 
 				<TabsContent value="requests" aria-busy={requestsLoading}>
 					{toggleError ? (

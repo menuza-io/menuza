@@ -108,6 +108,7 @@ type AgentFields = Pick<
 	| 'closing'
 	| 'recordCalls'
 	| 'recordingRetentionDays'
+	| 'saveTranscripts'
 	| 'afterHoursMode'
 	| 'maxCallMinutes'
 	| 'phrases'
@@ -123,6 +124,7 @@ function agentFields(settings: PhoneAgentSettings): AgentFields {
 		closing: settings.closing,
 		recordCalls: settings.recordCalls,
 		recordingRetentionDays: settings.recordingRetentionDays,
+		saveTranscripts: settings.saveTranscripts,
 		afterHoursMode: settings.afterHoursMode,
 		maxCallMinutes: settings.maxCallMinutes,
 		phrases: settings.phrases,
@@ -501,6 +503,9 @@ function SettingsForm({
 	const [retentionDays, setRetentionDays] = useState(
 		String(settings.recordingRetentionDays),
 	)
+	const [saveTranscripts, setSaveTranscripts] = useState(
+		settings.saveTranscripts,
+	)
 	const [afterHoursMode, setAfterHoursMode] = useState<AfterHoursMode>(
 		settings.afterHoursMode,
 	)
@@ -521,6 +526,7 @@ function SettingsForm({
 			closing,
 			recordCalls,
 			retentionDays,
+			saveTranscripts,
 			afterHoursMode,
 			maxCallMinutes,
 			phrases.drafts,
@@ -534,6 +540,7 @@ function SettingsForm({
 			setClosing(saved.closing)
 			setRecordCalls(saved.recordCalls)
 			setRetentionDays(String(saved.recordingRetentionDays))
+			setSaveTranscripts(saved.saveTranscripts)
 			setAfterHoursMode(saved.afterHoursMode)
 			setMaxCallMinutes(String(saved.maxCallMinutes))
 			phrases.reset(saved.phrases)
@@ -572,6 +579,7 @@ function SettingsForm({
 					closing,
 					recordCalls,
 					recordingRetentionDays: Number(retentionDays),
+					saveTranscripts,
 					afterHoursMode,
 					maxCallMinutes: Number(maxCallMinutes),
 					...phrases.patch(AGENT_PHRASE_KEYS),
@@ -831,6 +839,31 @@ function SettingsForm({
 									<FieldErrorText error={fieldErrors.recordingRetentionDays} />
 								</div>
 							) : null}
+						</div>
+
+						<div className="flex flex-col gap-3">
+							<div className="flex items-center justify-between gap-4">
+								<Label htmlFor="phone-agent-transcripts">
+									<Trans>Keep call transcripts</Trans>
+								</Label>
+								<Switch
+									id="phone-agent-transcripts"
+									checked={saveTranscripts}
+									disabled={disabled}
+									aria-describedby="phone-agent-transcripts-hint"
+									onCheckedChange={(checked) => setSaveTranscripts(checked)}
+								/>
+							</div>
+							<p
+								id="phone-agent-transcripts-hint"
+								className="text-muted-foreground text-xs"
+							>
+								<Trans>
+									Calls are still logged with a summary. Without transcripts you
+									cannot search what callers said or get training suggestions
+									from your calls.
+								</Trans>
+							</p>
 						</div>
 
 						<div className="flex flex-col gap-1.5">
