@@ -19,6 +19,7 @@ export const ATTENTION_KINDS = [
 	'payment_account_action_needed',
 	'payment_review',
 	'order_problems',
+	'order_call_unanswered',
 	'ordering_paused',
 	'no_active_menu',
 	'site_unpublished',
@@ -53,6 +54,9 @@ export const ATTENTION_URGENCY: Record<AttentionKind, AttentionUrgency> = {
 	payment_review: 'urgent',
 	// A guest's order problem report waited 24 hours for an answer (#191).
 	order_problems: 'todo',
+	// An online order still New after both "order not started" calls went
+	// unanswered (#258): nobody has seen it, so it cannot be dismissed.
+	order_call_unanswered: 'urgent',
 	ordering_paused: 'urgent',
 	no_active_menu: 'urgent',
 	site_unpublished: 'todo',
@@ -152,6 +156,8 @@ export type RegionalAttentionAccess = {
 	paymentReview: boolean
 	/** Guest order problem reports waiting 24 hours (orders token, flag on, #191). */
 	orderProblems: boolean
+	/** Orders still New after both "order not started" calls went unanswered (#258). */
+	orderCalls: boolean
 	/** Phone calls with an open follow-up (calls token). */
 	callFollowUps: boolean
 	/** Inventory counts waiting for review (inventory token). */
@@ -232,6 +238,15 @@ export const paymentReviewCountsSchema = z.object({
 				locationId: z.string(),
 				open: z.number().int().nonnegative(),
 				unanswered: z.number().int().nonnegative(),
+			}),
+		)
+		.catch([]),
+	/** Orders still New after both "order not started" calls went unanswered (#258). */
+	unansweredCalls: z
+		.array(
+			z.object({
+				locationId: z.string(),
+				count: z.number().int().nonnegative(),
 			}),
 		)
 		.catch([]),

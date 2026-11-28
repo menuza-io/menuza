@@ -1,3 +1,4 @@
+import { UNSTARTED_CALL_FLAG } from '@repo/common/order-calls'
 import { ORDER_PROBLEMS_FLAG } from '@repo/common/order-problems'
 import {
 	_OrganizationPermissionToRole,
@@ -455,6 +456,43 @@ describe('loadAttention', () => {
 		expect(on.regional.orderProblems).toBe(true)
 	})
 
+	it('reads unanswered "order not started" calls only while the feature is on (#258)', async () => {
+		const { organization, user } = await setupTestOrgWithUser('admin')
+		const off = await loadAttention({
+			userId: user.id,
+			organization: { id: organization.id },
+			now,
+		})
+		expect(off.regional.orderCalls).toBe(false)
+		await db.insert(ConfigFlag).values({
+			key: UNSTARTED_CALL_FLAG,
+			value: true,
+			level: 'organization',
+			organizationId: organization.id,
+		})
+		const on = await loadAttention({
+			userId: user.id,
+			organization: { id: organization.id },
+			now,
+		})
+		expect(on.regional.orderCalls).toBe(true)
+		// The kill switch turns it off at once, whatever the flag says.
+		const previous = process.env.ORDER_UNSTARTED_CALL_ENABLED
+		process.env.ORDER_UNSTARTED_CALL_ENABLED = 'false'
+		try {
+			const killed = await loadAttention({
+				userId: user.id,
+				organization: { id: organization.id },
+				now,
+			})
+			expect(killed.regional.orderCalls).toBe(false)
+		} finally {
+			if (previous === undefined)
+				delete process.env.ORDER_UNSTARTED_CALL_ENABLED
+			else process.env.ORDER_UNSTARTED_CALL_ENABLED = previous
+		}
+	})
+
 	it('shows a member without the right permissions nothing to act on', async () => {
 		const { organization } = await setupTestOrgWithUser('admin')
 		const viewer = await createMember(organization.id, [])
@@ -467,6 +505,7 @@ describe('loadAttention', () => {
 		expect(data.regional).toEqual({
 			paymentReview: false,
 			orderProblems: false,
+			orderCalls: false,
 			callFollowUps: false,
 			inventoryCounts: false,
 			offlineTablets: false,

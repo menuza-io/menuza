@@ -1,7 +1,10 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/macro'
 import { type OrderStep } from '@repo/common/order-steps'
-import { type OrderTimelineEntry } from '#app/utils/orders/order-model.ts'
+import {
+	type OrderPhoneCall,
+	type OrderTimelineEntry,
+} from '#app/utils/orders/order-model.ts'
 
 const STEP_LABELS: Record<OrderStep, MessageDescriptor> = {
 	placed: msg`Placed`,
@@ -69,4 +72,45 @@ export function stepActivityEvents(
 			detail: `${who}${offline}`,
 		}
 	})
+}
+
+/**
+ * The calls made about an order nobody had started (#258) as rows of the
+ * Activity list: "Called the restaurant (attempt 1)", then either "Confirmed by
+ * phone" (a 1 was pressed) or "Nobody answered". A call still ringing or never
+ * placed shows nothing yet.
+ */
+export function phoneCallActivityEvents(
+	calls: readonly OrderPhoneCall[],
+	translate: (message: MessageDescriptor) => string,
+): ActivityEvent[] {
+	const events: ActivityEvent[] = []
+	for (const call of calls) {
+		const attempt = call.attempt
+		events.push({
+			key: `call:${attempt}`,
+			label: translate(msg`Called the restaurant (attempt ${attempt})`),
+			at: new Date(call.at).toISOString(),
+		})
+		if (call.status === 'confirmed' && call.confirmedAt) {
+			events.push({
+				key: `call:${attempt}:confirmed`,
+				label: translate(msg`Confirmed by phone`),
+				at: new Date(call.confirmedAt).toISOString(),
+			})
+		} else if (call.status === 'unanswered' && call.endedAt) {
+			events.push({
+				key: `call:${attempt}:unanswered`,
+				label: translate(msg`Nobody answered`),
+				at: new Date(call.endedAt).toISOString(),
+			})
+		} else if (call.status === 'failed' && call.endedAt) {
+			events.push({
+				key: `call:${attempt}:failed`,
+				label: translate(msg`The call could not be placed`),
+				at: new Date(call.endedAt).toISOString(),
+			})
+		}
+	}
+	return events
 }

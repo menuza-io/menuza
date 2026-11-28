@@ -77,6 +77,10 @@ msgstr "({upcomingCount} قادمة)"
 msgid "(${annualPrice} billed annually per user)"
 msgstr "(${annualPrice} يُفوتر سنوياً لكل مستخدم)"
 
+#: app/components/locations/location-unstarted-call-card.tsx:137
+msgid "(415) 555-0123"
+msgstr "(415) 555-0123"
+
 #: app/components/chat/chat-message.tsx:115
 msgid "(edited)"
 msgstr "(تم التعديل)"
@@ -1460,7 +1464,7 @@ msgstr "{changed} معدّلة"
 msgid "{changedCount} of {totalCount} prices change."
 msgstr "يتغير {changedCount} من أصل {totalCount} من الأسعار."
 
-#: app/components/dashboard/blocks/attention-block.tsx:317
+#: app/components/dashboard/blocks/attention-block.tsx:342
 msgid "{channels} switched off at {location}"
 msgstr "{channels} متوقف في {location}"
 
@@ -1504,11 +1508,11 @@ msgstr "{count, plural, one {تم حفظ تغيير واحد} two {تم حفظ �
 msgid "{count, plural, one {# cover booked} other {# covers booked}}"
 msgstr "{count, plural, one {حجز واحد لضيف} two {حجزان لضيفين} few {# حجوزات للضيوف} many {# حجزًا للضيوف} other {# حجز للضيوف}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:325
+#: app/components/dashboard/blocks/attention-block.tsx:350
 msgid "{count, plural, one {# dish is sold out at {location}} other {# dishes are sold out at {location}}}"
 msgstr "{count, plural, one {طبق واحد نفد في {location}} other {# أطباق نفدت في {location}}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:331
+#: app/components/dashboard/blocks/attention-block.tsx:356
 msgid "{count, plural, one {# dish is sold out} other {# dishes are sold out}}"
 msgstr "{count, plural, one {طبق واحد نفد} other {# أطباق نفدت}}"
 
@@ -1516,7 +1520,7 @@ msgstr "{count, plural, one {طبق واحد نفد} other {# أطباق نفد�
 msgid "{count, plural, one {# finished} other {# finished}}"
 msgstr "{count, plural, zero {# منتهية} one {# منتهية} two {# منتهيتان} few {# منتهية} many {# منتهية} other {# منتهية}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:417
+#: app/components/dashboard/blocks/attention-block.tsx:442
 msgid "{count, plural, one {# Google listing difference at {location}} other {# Google listing differences at {location}}}"
 msgstr "{count, plural, one {اختلاف واحد في ملف Google التجاري في {location}} other {# اختلافات في ملف Google التجاري في {location}}}"
 
@@ -1524,7 +1528,7 @@ msgstr "{count, plural, one {اختلاف واحد في ملف Google التجا
 msgid "{count, plural, one {# guest left} other {# guests left}}"
 msgstr "{count, plural, one {بقي ضيف واحد} two {بقي ضيفان} few {بقي # ضيوف} many {بقي # ضيفًا} other {بقي # ضيف}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:261
+#: app/components/dashboard/blocks/attention-block.tsx:276
 msgid "{count, plural, one {# guest report at {location} has waited a day for an answer} other {# guest reports at {location} have waited a day for an answer}}"
 msgstr "{count, plural, zero {لا بلاغات} one {بلاغ واحد من ضيف في {location} ينتظر ردًا منذ يوم} two {بلاغان من ضيوف في {location} ينتظران ردًا منذ يوم} few {# بلاغات من ضيوف في {location} تنتظر ردًا منذ يوم} many {# بلاغًا من ضيوف في {location} ينتظر ردًا منذ يوم} other {# بلاغ من ضيوف في {location} ينتظر ردًا منذ يوم}}"
 
@@ -1548,7 +1552,11 @@ msgstr "{count, plural, one {فرع واحد} two {فرعان} few {# فروع} 
 msgid "{count, plural, one {# modifier choice} other {# modifier choices}}"
 msgstr "{count, plural, zero {# خيارات إضافة} one {خيار إضافة واحد} two {خياران إضافيان} few {# خيارات إضافة} many {# خيار إضافة} other {# خيار إضافة}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:251
+#: app/components/dashboard/blocks/attention-block.tsx:286
+msgid "{count, plural, one {# order at {location} has not been started, and nobody answered our calls} other {# orders at {location} have not been started, and nobody answered our calls}}"
+msgstr "{count, plural, zero {لا طلبات في {location} لم يبدأ العمل عليها ولم يرد أحد على مكالماتنا} one {طلب واحد في {location} لم يبدأ العمل عليه ولم يرد أحد على مكالماتنا} two {طلبان في {location} لم يبدأ العمل عليهما ولم يرد أحد على مكالماتنا} few {# طلبات في {location} لم يبدأ العمل عليها ولم يرد أحد على مكالماتنا} many {# طلبًا في {location} لم يبدأ العمل عليها ولم يرد أحد على مكالماتنا} other {# طلب في {location} لم يبدأ العمل عليها ولم يرد أحد على مكالماتنا}}"
+
+#: app/components/dashboard/blocks/attention-block.tsx:266
 msgid "{count, plural, one {# order at {location} needs a payment review} other {# orders at {location} need a payment review}}"
 msgstr "{count, plural, one {طلب واحد في {location} يحتاج مراجعة الدفع} other {# طلبات في {location} تحتاج مراجعة الدفع}}"
 
@@ -1564,7 +1572,7 @@ msgstr "{count, plural, zero {# حجز بحساسية} one {# حجز بحساس�
 msgid "{count, plural, one {# party} other {# parties}}"
 msgstr "{count, plural, one {مجموعة واحدة} two {مجموعتان} few {# مجموعات} many {# مجموعة} other {# مجموعة}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:368
+#: app/components/dashboard/blocks/attention-block.tsx:393
 msgid "{count, plural, one {# phone call has an open follow-up} other {# phone calls have an open follow-up}}"
 msgstr "{count, plural, one {مكالمة واحدة لها متابعة مفتوحة} other {# مكالمات لها متابعة مفتوحة}}"
 
@@ -1572,7 +1580,7 @@ msgstr "{count, plural, one {مكالمة واحدة لها متابعة مفت�
 msgid "{count, plural, one {# request needs approval} other {# requests need approval}}"
 msgstr "{count, plural, zero {# طلب بانتظار الموافقة} one {# طلب بانتظار الموافقة} two {# طلبان بانتظار الموافقة} few {# طلبات بانتظار الموافقة} many {# طلبًا بانتظار الموافقة} other {# طلب بانتظار الموافقة}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:358
+#: app/components/dashboard/blocks/attention-block.tsx:383
 msgid "{count, plural, one {# review has no reply after 48 hours} other {# reviews have no reply after 48 hours}}"
 msgstr "{count, plural, one {تقييم واحد بلا رد بعد 48 ساعة} other {# تقييمات بلا رد بعد 48 ساعة}}"
 
@@ -1584,11 +1592,11 @@ msgstr "{count, plural, zero {# جالس} one {# جالس} two {# جالسان} 
 msgid "{count, plural, one {# special / closed day} other {# special / closed days}}"
 msgstr "{count, plural, one {يوم خاص / مغلق واحد} two {يومان خاصان / مغلقان} few {# أيام خاصة / مغلقة} many {# يومًا خاصًا / مغلقًا} other {# يوم خاص / مغلق}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:388
+#: app/components/dashboard/blocks/attention-block.tsx:413
 msgid "{count, plural, one {# Station tablet at {location} has been offline for a while} other {# Station tablets at {location} have been offline for a while}}"
 msgstr "{count, plural, one {جهاز Station واحد في {location} غير متصل منذ فترة} other {# أجهزة Station في {location} غير متصلة منذ فترة}}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:378
+#: app/components/dashboard/blocks/attention-block.tsx:403
 msgid "{count, plural, one {# stock count at {location} is waiting for review} other {# stock counts at {location} are waiting for review}}"
 msgstr "{count, plural, one {جرد واحد في {location} بانتظار المراجعة} other {# عمليات جرد في {location} بانتظار المراجعة}}"
 
@@ -1732,7 +1740,7 @@ msgstr "{count} عمليات إعادة توجيه ترسل الزوار إلى 
 msgid "{count} terminals"
 msgstr "{count} أجهزة بيع"
 
-#: app/components/dashboard/blocks/attention-block.tsx:303
+#: app/components/dashboard/blocks/attention-block.tsx:328
 msgid "{count} things to check, like a very short day or online hours outside store hours."
 msgstr "{count} أشياء للتحقق منها، مثل يوم قصير جدًا أو ساعات الطلب عبر الإنترنت خارج ساعات المتجر."
 
@@ -2291,15 +2299,15 @@ msgstr "{lo} د"
 msgid "{lo}–{hi} min"
 msgstr "{lo}–{hi} د"
 
-#: app/components/dashboard/blocks/attention-block.tsx:280
+#: app/components/dashboard/blocks/attention-block.tsx:305
 msgid "{location} has no menu on sale"
 msgstr "لا توجد قائمة متاحة للبيع في {location}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:295
+#: app/components/dashboard/blocks/attention-block.tsx:320
 msgid "{location} has no opening hours"
 msgstr "لا توجد ساعات عمل لـ {location}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:301
+#: app/components/dashboard/blocks/attention-block.tsx:326
 msgid "{location} has opening hours that may be wrong"
 msgstr "قد تكون ساعات العمل في {location} خاطئة"
 
@@ -3086,7 +3094,7 @@ msgstr "{referenceCount, plural, zero {لا أماكن} one {مكان واحد} 
 msgid "{referralCount, plural, one {# person joined using your link!} other {# people joined using your link!}}"
 msgstr "{referralCount, plural, one {شخص واحد انضم باستخدام رابطك!} other {# أشخاص انضموا باستخدام رابطك!}}"
 
-#: app/components/orders/order-detail.tsx:1269
+#: app/components/orders/order-detail.tsx:1277
 msgid "{refundedMoney} of {totalMoney}"
 msgstr "{refundedMoney} من {totalMoney}"
 
@@ -3407,15 +3415,15 @@ msgstr "{totalIncluded, plural, zero {إنشاء # أصناف} one {إنشاء �
 msgid "{totalLimit, plural, one {Up to # use} other {Up to # uses}}"
 msgstr "{totalLimit, plural, zero {حتى # استخدامات} one {حتى استخدام واحد} two {حتى استخدامين} few {حتى # استخدامات} many {حتى # استخدامًا} other {حتى # استخدام}}"
 
-#: app/components/orders/order-detail.tsx:1484
+#: app/components/orders/order-detail.tsx:1492
 msgid "{totalMoney} was received for this order. Cancelling does not refund it: give the money back at the counter, then record the refund on this order."
 msgstr "تم استلام {totalMoney} مقابل هذا الطلب. الإلغاء لا يردّ المبلغ: أعد المال للضيف عند الكاشير، ثم سجّل الاسترداد على هذا الطلب."
 
-#: app/components/orders/order-detail.tsx:1480
+#: app/components/orders/order-detail.tsx:1488
 msgid "{totalMoney} was received for this order. Cancelling does not refund it. The order moves to Cancelled and cannot be reopened."
 msgstr "تم استلام {totalMoney} مقابل هذا الطلب. الإلغاء لا يردّ المبلغ. سينتقل الطلب إلى «ملغى» ولا يمكن إعادة فتحه."
 
-#: app/components/orders/order-detail.tsx:1476
+#: app/components/orders/order-detail.tsx:1484
 msgid "{totalMoney} was received for this order. The order is cancelled right away. Choose whether the guest gets their money back."
 msgstr "تم استلام {totalMoney} مقابل هذا الطلب. سيُلغى الطلب فورًا. اختر ما إذا كان الضيف سيسترد أمواله."
 
@@ -3523,7 +3531,7 @@ msgstr "{warningCount} تحذيرات للمراجعة"
 msgid "{weekText} of {limitText}"
 msgstr "{weekText} من {limitText}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:349
+#: app/components/dashboard/blocks/attention-block.tsx:374
 msgid "{what} in force at {location}"
 msgstr "{what} سارية في {location}"
 
@@ -3652,11 +3660,11 @@ msgstr "**حساب المطوّر لتطبيقك** ينتهي خلال 7 أيا�
 msgid "**Your app’s developer account** has expired"
 msgstr "**حساب المطوّر لتطبيقك** انتهت صلاحيته"
 
-#: app/utils/phone-agent/usage-alert-copy.ts:22
+#: app/utils/phone-agent/usage-alert-copy.ts:24
 msgid "**Your phone agent has used most of its included minutes**"
 msgstr "**استخدم وكيل الهاتف معظم دقائقه المشمولة**"
 
-#: app/utils/phone-agent/usage-alert-copy.ts:26
+#: app/utils/phone-agent/usage-alert-copy.ts:28
 msgid "**Your phone agent reached its limit**"
 msgstr "**بلغ وكيل الهاتف حدّه**"
 
@@ -3702,7 +3710,7 @@ msgstr "→ العودة إلى تسجيل الدخول بـ SSO"
 msgid "+{lateMin}m late"
 msgstr "متأخر +{lateMin} د"
 
-#: app/components/orders/order-detail.tsx:940
+#: app/components/orders/order-detail.tsx:948
 msgid "+{minutes} min"
 msgstr "+{minutes} دقيقة"
 
@@ -4327,7 +4335,7 @@ msgstr "يُطبَّق التغيير عند تحديث جلستهم في الم
 msgid "A change to a bill that was already settled"
 msgstr "تعديل على فاتورة تمت تسويتها بالفعل"
 
-#: app/components/dashboard/blocks/attention-block.tsx:406
+#: app/components/dashboard/blocks/attention-block.tsx:431
 msgid "A check on the developer account failed. Open the app page for the steps."
 msgstr "فشل فحص حساب المطوّر. افتح صفحة التطبيق لمعرفة الخطوات."
 
@@ -4436,7 +4444,7 @@ msgstr "مدة جلوس نطاق حجمها معكوس."
 msgid "A discount can have up to 90 codes. Make another discount for more."
 msgstr "يمكن أن يحتوي الخصم على 90 رمزًا كحد أقصى. أنشئ خصمًا آخر للمزيد."
 
-#: app/components/orders/order-detail.tsx:426
+#: app/components/orders/order-detail.tsx:433
 msgid "A discount on this order reached its use limit before the payment arrived. The customer was charged the discounted price, so honoring the order means accepting that overrun."
 msgstr "وصل خصم في هذا الطلب إلى حد استخدامه قبل وصول الدفعة. تم تحصيل السعر بعد الخصم من العميل، لذا فإن تنفيذ الطلب يعني قبول هذا التجاوز."
 
@@ -4828,7 +4836,7 @@ msgstr "يوجد منصب بهذا الاسم بالفعل."
 msgid "A premium name; we do not sell those."
 msgstr "اسم مميز؛ لا نبيع هذا النوع."
 
-#: app/components/dashboard/blocks/attention-block.tsx:344
+#: app/components/dashboard/blocks/attention-block.tsx:369
 msgid "A prep-time change"
 msgstr "تغيير في وقت التحضير"
 
@@ -4900,6 +4908,10 @@ msgstr "وصفة"
 #: app/components/inventory/change-unit-dialog.tsx:435
 msgid "A recipe line"
 msgstr "سطر وصفة"
+
+#: app/components/locations/location-unstarted-call-card.tsx:108
+msgid "A recorded voice rings your phone when an online order has not been started in time. It says the order number, whether it is pickup or delivery, and the time, then asks you to press 1. It never says the guest's name, phone, address or what they ordered."
+msgstr "يرن هاتفك بصوت مسجل عندما لا يبدأ العمل على طلب عبر الإنترنت في الوقت المناسب. يذكر رقم الطلب، وهل هو استلام أو توصيل، والوقت، ثم يطلب منك الضغط على 1. لا يذكر أبدًا اسم الضيف أو هاتفه أو عنوانه أو ما طلبه."
 
 #: app/utils/loyalty/loyalty-errors.ts:38
 msgid "A referral has already been claimed on this account or device."
@@ -5148,7 +5160,7 @@ msgstr "الجهاز المرتبط بموقع يبيع فيه فقط ويمكن
 msgid "A terminal sent something the server could not apply, such as a change to a closed bill or an order from an out-of-date terminal. Nothing was lost: check it against the terminal, enter it by hand if needed, then mark it settled."
 msgstr "أرسلت إحدى نقاط البيع شيئًا لم يتمكن الخادم من تطبيقه، مثل تعديل على فاتورة مغلقة أو طلب من نقطة بيع بإصدار قديم. لم يُفقد أي شيء: راجعه على نقطة البيع، وأدخله يدويًا عند الحاجة، ثم ضع علامة على أنه تمت تسويته."
 
-#: app/components/orders/order-detail.tsx:849
+#: app/components/orders/order-detail.tsx:857
 msgid "A test order: nothing was charged, and it is not a sale."
 msgstr "طلب تجريبي: لم يُحاسَب أي مبلغ ولا يُحتسب كعملية بيع."
 
@@ -5271,7 +5283,7 @@ msgstr "لون التمييز"
 
 #: app/components/menu/menu-review-card.tsx:567
 #: app/components/menu/menu-review-stack.tsx:1443
-#: app/components/orders/order-detail.tsx:688
+#: app/components/orders/order-detail.tsx:696
 #: app/components/orders/waiting-lane.tsx:204
 #: app/components/privacy-banner.tsx:60
 #: app/routes/_app+/organizations.tsx:302
@@ -5282,7 +5294,7 @@ msgstr "قبول"
 msgid "Accept all"
 msgstr "قبول الكل"
 
-#: app/components/orders/order-detail.tsx:498
+#: app/components/orders/order-detail.tsx:506
 msgid "Accept and start preparing"
 msgstr "قبول وبدء التحضير"
 
@@ -5323,7 +5335,7 @@ msgid "Accept within {clock}"
 msgstr "اقبله خلال {clock}"
 
 #: app/components/orders/order-history-tab.tsx:241
-#: app/components/orders/order-steps-activity.ts:8
+#: app/components/orders/order-steps-activity.ts:11
 #: app/routes/_app+/$orgSlug_+/orders_.disputes.tsx:204
 msgid "Accepted"
 msgstr "تم القبول"
@@ -5555,7 +5567,7 @@ msgstr "يجب أن تكون قيمة «نشط» نعم أو لا."
 
 #: app/components/app-sidebar.tsx:643
 #: app/components/loyalty/loyalty-chrome.tsx:72
-#: app/components/orders/order-detail.tsx:1376
+#: app/components/orders/order-detail.tsx:1384
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:690
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:151
 #: app/routes/_app+/$orgSlug_+/website+/activity.tsx:71
@@ -5825,6 +5837,10 @@ msgstr "إضافة رقم"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1388
 msgid "Add a number or email to start sending alerts."
 msgstr "أضف رقمًا أو بريدًا إلكترونيًا لبدء إرسال التنبيهات."
+
+#: app/components/locations/location-unstarted-call-card.tsx:35
+msgid "Add a number to ring: this location has no phone number."
+msgstr "أضف رقمًا للاتصال به: هذا الفرع ليس له رقم هاتف."
 
 #: app/components/customers/person-marketing-card.tsx:336
 #: app/components/customers/person-marketing-card.tsx:489
@@ -7502,7 +7518,7 @@ msgstr "كل الوظائف"
 msgid "All kitchen tickets"
 msgstr "جميع تذاكر المطبخ"
 
-#: app/components/dashboard/blocks/attention-block.tsx:489
+#: app/components/dashboard/blocks/attention-block.tsx:514
 #: app/components/dashboard/blocks/today-block.tsx:228
 #: app/components/discounts/discount-form.tsx:1877
 #: app/components/hiring/job-summary.tsx:55
@@ -8392,7 +8408,7 @@ msgstr "أجب عن الأسئلة التي يطرحها عليك المتصلو
 msgid "Answer window (minutes)"
 msgstr "مهلة الرد (بالدقائق)"
 
-#: app/components/dashboard/blocks/attention-block.tsx:266
+#: app/components/dashboard/blocks/attention-block.tsx:281
 msgid "Answer with a refund, a credit or a reply."
 msgstr "ردّ باسترداد أو رصيد أو رسالة."
 
@@ -8950,7 +8966,7 @@ msgstr "هل أنت مفتوح الآن؟"
 msgid "Are you sure you want to delete \"{journeyName}\"?"
 msgstr "هل أنت متأكد أنك تريد حذف \"{journeyName}\"؟"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1110
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1118
 msgid "Are you sure you want to delete \"{locationName}\"? This action cannot be undone and will remove operating hours and delivery zones."
 msgstr "هل أنت متأكد أنك تريد حذف \"{locationName}\"؟ لا يمكن التراجع عن هذا الإجراء وسيؤدي إلى إزالة ساعات العمل ومناطق التوصيل."
 
@@ -9036,11 +9052,11 @@ msgstr "وصل، في الانتظار"
 msgid "Arrives {arrivalDateLabel}"
 msgstr "يصل في {arrivalDateLabel}"
 
-#: app/components/orders/order-detail.tsx:356
+#: app/components/orders/order-detail.tsx:363
 msgid "Arriving {promisedFrom} to {promisedTo}"
 msgstr "الوصول من {promisedFrom} إلى {promisedTo}"
 
-#: app/components/orders/order-detail.tsx:358
+#: app/components/orders/order-detail.tsx:365
 msgid "Arriving around {promisedFrom}"
 msgstr "الوصول تقريبًا في {promisedFrom}"
 
@@ -9351,7 +9367,7 @@ msgstr "عند وقت الموعد"
 msgid "At the limit, new calls go to your staff phone instead of the agent, and the people who manage billing are told. It starts again next month."
 msgstr "عند بلوغ الحد، تُحوَّل المكالمات الجديدة إلى هاتف موظفيك بدلاً من الوكيل، ويُبلَّغ المسؤولون عن الفوترة. يبدأ من جديد في الشهر القادم."
 
-#: app/components/orders/order-detail.tsx:795
+#: app/components/orders/order-detail.tsx:803
 #: app/routes/_app+/$orgSlug_+/orders.tsx:532
 msgid "At the table"
 msgstr "على الطاولة"
@@ -9754,7 +9770,7 @@ msgstr "استرداد"
 #: app/components/website/create-page-dialog.tsx:197
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.add-many.tsx:210
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.lists.tsx:332
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:901
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:902
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:254
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:141
 #: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:284
@@ -9867,7 +9883,7 @@ msgstr "العودة إلى العُقد"
 msgid "Back to options"
 msgstr "العودة إلى الخيارات"
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:342
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:347
 #: app/routes/_app+/$orgSlug_+/orders_.disputes.tsx:91
 #: app/routes/_app+/$orgSlug_+/orders_.problems.tsx:78
 msgid "Back to orders"
@@ -10620,7 +10636,7 @@ msgstr "بدأت الاستراحة"
 msgid "Break started, {firstName}"
 msgstr "بدأت استراحتك، {firstName}"
 
-#: app/components/orders/order-detail.tsx:1230
+#: app/components/orders/order-detail.tsx:1238
 msgid "Breakdown"
 msgstr "التفصيل"
 
@@ -10888,7 +10904,7 @@ msgstr "تنظيف الطاولة"
 msgid "Busy mode"
 msgstr "وضع الانشغال"
 
-#: app/components/dashboard/blocks/attention-block.tsx:343
+#: app/components/dashboard/blocks/attention-block.tsx:368
 msgid "Busy mode (+{minutes} min prep)"
 msgstr "وضع الانشغال (+{minutes} دقيقة تحضير)"
 
@@ -11021,7 +11037,7 @@ msgstr "بواسطة {confirmedByName}"
 msgid "by {createdByName}"
 msgstr "بواسطة {createdByName}"
 
-#: app/components/orders/order-steps-activity.ts:57
+#: app/components/orders/order-steps-activity.ts:60
 msgid "By {name} on the Orders page"
 msgstr "بواسطة {name} في صفحة الطلبات"
 
@@ -11062,7 +11078,7 @@ msgstr "حسب الصنف"
 msgid "By location"
 msgstr "حسب الموقع"
 
-#: app/components/orders/order-steps-activity.ts:46
+#: app/components/orders/order-steps-activity.ts:49
 msgid "By Menuza, automatically"
 msgstr "بواسطة مينوزا، تلقائيًا"
 
@@ -11087,11 +11103,11 @@ msgstr "حسب السبب"
 msgid "By road (driving distance)"
 msgstr "عبر الطريق (مسافة القيادة)"
 
-#: app/components/orders/order-steps-activity.ts:40
+#: app/components/orders/order-steps-activity.ts:43
 msgid "By the guest"
 msgstr "بواسطة الضيف"
 
-#: app/components/orders/order-steps-activity.ts:43
+#: app/components/orders/order-steps-activity.ts:46
 msgid "By the payment confirmation"
 msgstr "بواسطة تأكيد الدفع"
 
@@ -11191,6 +11207,10 @@ msgstr "التعامل مع المكالمات"
 msgid "Call history is unavailable right now. Try again."
 msgstr "سجل المكالمات غير متاح حاليًا. حاول مرة أخرى."
 
+#: app/components/locations/location-unstarted-call-card.tsx:205
+msgid "Call me now"
+msgstr "اتصل بي الآن"
+
 #: app/components/phone-agent/agent-details.tsx:59
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1165
 msgid "Call ratings"
@@ -11213,9 +11233,18 @@ msgstr "دعوة لاتخاذ إجراء"
 msgid "Call transcripts"
 msgstr "نصوص المكالمات"
 
+#: app/components/locations/location-unstarted-call-card.tsx:105
+#: app/components/locations/location-unstarted-call-card.tsx:125
+msgid "Call us if an order is not started"
+msgstr "اتصلوا بنا إذا لم يبدأ العمل على طلب"
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:432
 msgid "Call views"
 msgstr "طرق عرض المكالمات"
+
+#: app/components/locations/location-unstarted-call-card.tsx:156
+msgid "Call when an order has not been started after"
+msgstr "الاتصال عندما لا يبدأ العمل على طلب بعد"
 
 #: app/components/phone-agent/vertical-labels.ts:22
 msgid "Callback"
@@ -11232,6 +11261,10 @@ msgstr "ستظهر هنا طلبات معاودة الاتصال والشكاو�
 #: app/components/phone-agent/call-follow-up.tsx:196
 msgid "Called"
 msgstr "وقت الاتصال"
+
+#: app/components/orders/order-steps-activity.ts:92
+msgid "Called the restaurant (attempt {attempt})"
+msgstr "تم الاتصال بالمطعم (المحاولة {attempt})"
 
 #: app/components/phone-agent/call-detail-sheet.tsx:491
 msgid "Caller"
@@ -11252,6 +11285,10 @@ msgstr "يمكن للمتصلين الضغط على 0 في أي وقت لتحو�
 #: app/components/phone-agent/flow-editor/node-palette.tsx:35
 msgid "Callers hear each step in order. A keypad menu waits for them to press a key or say their choice, then follows that option."
 msgstr "يسمع المتصلون كل خطوة بالترتيب. تنتظر قائمة لوحة المفاتيح أن يضغطوا مفتاحًا أو ينطقوا اختيارهم، ثم تتبع ذلك الخيار."
+
+#: app/components/locations/location-unstarted-call-card.tsx:211
+msgid "Calling you now with a sample order. Press 1 to hear what confirming sounds like."
+msgstr "نتصل بك الآن بطلب تجريبي. اضغط 1 لتسمع كيف يبدو التأكيد."
 
 #: app/components/phone-agent/test-call-phone.tsx:224
 msgid "Calling…"
@@ -11322,7 +11359,7 @@ msgstr "السعرات الحرارية (كيلو كالوري)"
 msgid "Calories are hidden on this menu."
 msgstr "السعرات مخفية في هذه القائمة."
 
-#: app/components/orders/order-detail.tsx:839
+#: app/components/orders/order-detail.tsx:847
 msgid "Came from: "
 msgstr "جاء من: "
 
@@ -11406,7 +11443,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/customers/person-notes-panel.tsx:119
 #: app/components/customers/person-profile-screen.tsx:1119
 #: app/components/customers/person-profile-screen.tsx:1209
-#: app/components/dashboard/blocks/attention-block.tsx:773
+#: app/components/dashboard/blocks/attention-block.tsx:798
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:41
 #: app/components/dashboard/dashboard-name-dialog.tsx:149
 #: app/components/dashboard/dashboard-options-menu.tsx:78
@@ -11616,7 +11653,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:428
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:486
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1244
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1121
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1129
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:614
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:484
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.rehire.tsx:130
@@ -11687,13 +11724,13 @@ msgstr "طلب الإلغاء أو التخفيض"
 
 #: app/components/inventory/review-order-screen.tsx:1183
 #: app/components/inventory/review-order-screen.tsx:1335
-#: app/components/orders/order-detail.tsx:1434
+#: app/components/orders/order-detail.tsx:1442
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:399
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:429
 msgid "Cancel order"
 msgstr "إلغاء الطلب"
 
-#: app/components/orders/order-detail.tsx:1471
+#: app/components/orders/order-detail.tsx:1479
 msgid "Cancel order {orderNumber}?"
 msgstr "إلغاء الطلب {orderNumber}؟"
 
@@ -11780,9 +11817,9 @@ msgstr "الإلغاءات حسب الجهة"
 #: app/components/inventory/repeat-orders-panel.tsx:86
 #: app/components/my-schedule/status-badge.tsx:17
 #: app/components/orders/catering-panel.tsx:151
-#: app/components/orders/order-detail.tsx:455
-#: app/components/orders/order-detail.tsx:608
-#: app/components/orders/order-detail.tsx:623
+#: app/components/orders/order-detail.tsx:463
+#: app/components/orders/order-detail.tsx:616
+#: app/components/orders/order-detail.tsx:631
 #: app/components/orders/order-history-tab.tsx:245
 #: app/components/print/print-order-labels.ts:20
 #: app/components/reservations/status-style.tsx:144
@@ -11934,7 +11971,7 @@ msgid "Caption"
 msgstr "التسمية التوضيحية"
 
 #: app/components/media-library/focal-point-editor.tsx:216
-#: app/components/orders/order-detail.tsx:1218
+#: app/components/orders/order-detail.tsx:1226
 #: app/components/pos/pos-day-report.tsx:278
 #: app/routes/_app+/$orgSlug_+/gift-cards+/_index.tsx:146
 #: app/routes/_app+/$orgSlug_+/settings+/payments-calculator.tsx:294
@@ -12797,7 +12834,7 @@ msgstr "تم تقديم الفاتورة"
 msgid "Check Dropped"
 msgstr "تم تقديم الحساب"
 
-#: app/components/orders/order-detail.tsx:866
+#: app/components/orders/order-detail.tsx:874
 msgid "Check ID"
 msgstr "تحقق من الهوية"
 
@@ -12809,7 +12846,7 @@ msgstr "راجع الإعلان"
 msgid "Check it, then match it to an order or make a delivery."
 msgstr "راجعها ثم طابقها مع طلب أو أنشئ منها توصيلة."
 
-#: app/components/dashboard/blocks/attention-block.tsx:393
+#: app/components/dashboard/blocks/attention-block.tsx:418
 msgid "Check its power and its internet connection."
 msgstr "تحقق من الطاقة واتصال الإنترنت."
 
@@ -12864,7 +12901,7 @@ msgstr "تحقق من التاريخ أو المبلغ وحاول مرة أخر�
 msgid "Check the details and try again."
 msgstr "راجع التفاصيل وحاول مرة أخرى."
 
-#: app/components/dashboard/blocks/attention-block.tsx:291
+#: app/components/dashboard/blocks/attention-block.tsx:316
 msgid "Check the domain settings on your website page."
 msgstr "تحقق من إعدادات النطاق في صفحة موقعك."
 
@@ -13321,7 +13358,7 @@ msgid "Choose a real date."
 msgstr "اختر تاريخًا صحيحًا."
 
 #: app/components/orders/acceptance.tsx:113
-#: app/components/orders/order-detail.tsx:1502
+#: app/components/orders/order-detail.tsx:1510
 msgid "Choose a reason"
 msgstr "اختر سببًا"
 
@@ -14283,7 +14320,7 @@ msgstr "تم تسجيل انصرافك، {firstName}"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
 #: ../../packages/marketing/src/components/email/email-templates.tsx:329
 #: app/components/chat/chat-group-settings-dialog.tsx:181
-#: app/components/dashboard/blocks/attention-block.tsx:773
+#: app/components/dashboard/blocks/attention-block.tsx:798
 #: app/components/hiring/job-editor.tsx:974
 #: app/components/inventory/accountant-export-dialog.tsx:293
 #: app/components/inventory/invoice-inbox-panel.tsx:644
@@ -14790,7 +14827,7 @@ msgstr "إكمال المكالمات والطلبات وإعادة فتحها،
 msgid "Complete authentication"
 msgstr "إكمال المصادقة"
 
-#: app/components/orders/order-detail.tsx:502
+#: app/components/orders/order-detail.tsx:510
 msgid "Complete order"
 msgstr "إكمال الطلب"
 
@@ -14835,7 +14872,7 @@ msgstr "أكمل التسجيل للانضمام إلى المنظمة"
 #: ../../packages/ai/src/components/ai-elements/tool.tsx:46
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:9
 #: app/components/onboarding-checklist.tsx:249
-#: app/components/orders/order-detail.tsx:449
+#: app/components/orders/order-detail.tsx:457
 #: app/components/orders/order-history-tab.tsx:244
 #: app/components/reservations/status-style.tsx:143
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:156
@@ -14888,7 +14925,7 @@ msgstr "اضبط المناطق المسموح بها والممنوعة عبر 
 msgid "Configure delivery rules, pricing, provider, and boundary areas."
 msgstr "اضبط قواعد التوصيل والأسعار ومزود الخدمة ومناطق الحدود."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:988
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:989
 msgid "Configure dining areas, floor plan tables, service periods, turn times, and online booking rules for this location."
 msgstr "إعداد مناطق الطعام وطاولات مخطط الصالة وفترات الخدمة وأوقات الدوران وقواعد الحجز عبر الإنترنت لهذا الفرع."
 
@@ -14924,7 +14961,7 @@ msgstr "أكد «هذه قائمة مطعمي» قبل الاستيراد من �
 msgid "Confirm accepting all translations"
 msgstr "تأكيد قبول كل الترجمات"
 
-#: app/components/orders/order-detail.tsx:1553
+#: app/components/orders/order-detail.tsx:1561
 msgid "Confirm cancellation"
 msgstr "تأكيد الإلغاء"
 
@@ -14936,7 +14973,7 @@ msgstr "تأكيد الإغلاق"
 msgid "Confirm contact details"
 msgstr "تأكيد بيانات التواصل"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1128
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1136
 msgid "Confirm Delete"
 msgstr "تأكيد الحذف"
 
@@ -15076,6 +15113,10 @@ msgstr "مؤكّد"
 msgid "Confirmed"
 msgstr "مؤكد"
 
+#: app/components/orders/order-steps-activity.ts:98
+msgid "Confirmed by phone"
+msgstr "تم التأكيد عبر الهاتف"
+
 #: app/components/inventory/review-order-screen.tsx:1055
 msgid "Confirmed by supplier"
 msgstr "مؤكد من المورّد"
@@ -15213,7 +15254,7 @@ msgstr "ربط حساب المدفوعات"
 msgid "Connect Search Console"
 msgstr "ربط Search Console"
 
-#: app/components/dashboard/blocks/attention-block.tsx:238
+#: app/components/dashboard/blocks/attention-block.tsx:253
 msgid "Connect Stripe or Checkout.com to take card payments online."
 msgstr "اربط Stripe أو Checkout.com لقبول الدفع بالبطاقة عبر الإنترنت."
 
@@ -15661,7 +15702,7 @@ msgstr "نسخ التصنيفات كتصنيفات جديدة"
 msgid "Copy code"
 msgstr "نسخ الكود"
 
-#: app/components/orders/order-detail.tsx:752
+#: app/components/orders/order-detail.tsx:760
 msgid "Copy email address"
 msgstr "نسخ البريد الإلكتروني"
 
@@ -15686,12 +15727,12 @@ msgstr "نسخ الرابط"
 msgid "Copy modifier groups as new groups"
 msgstr "نسخ مجموعات الإضافات كمجموعات جديدة"
 
-#: app/components/orders/order-detail.tsx:570
+#: app/components/orders/order-detail.tsx:578
 msgid "Copy order number"
 msgstr "نسخ رقم الطلب"
 
 #: app/components/menu/copy-location-overrides-dialog.tsx:127
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1042
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1043
 msgid "Copy overrides"
 msgstr "نسخ التجاوزات"
 
@@ -15703,7 +15744,7 @@ msgstr "نسخ التجاوزات إلى موقع آخر"
 msgid "Copy pay link"
 msgstr "نسخ رابط الدفع"
 
-#: app/components/orders/order-detail.tsx:738
+#: app/components/orders/order-detail.tsx:746
 msgid "Copy phone number"
 msgstr "نسخ رقم الهاتف"
 
@@ -15738,7 +15779,7 @@ msgstr "نسخ الورديات"
 msgid "Copy the text"
 msgstr "نسخ النص"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1030
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1031
 msgid "Copy this location's menu prices and availability overrides to another location."
 msgstr "انسخ أسعار القائمة وتجاوزات التوفر من هذا الموقع إلى موقع آخر."
 
@@ -16346,7 +16387,7 @@ msgstr "تعذّر تحميل الاقتراحات."
 msgid "Couldn't load the assistant."
 msgstr "تعذر تحميل المساعد."
 
-#: app/components/dashboard/blocks/attention-block.tsx:700
+#: app/components/dashboard/blocks/attention-block.tsx:725
 msgid "Couldn't load the dishes that are sold out."
 msgstr "تعذّر تحميل الأطباق غير المتوفرة."
 
@@ -16370,7 +16411,7 @@ msgstr "تعذر تحميل الإجماليات"
 msgid "Couldn't load voices"
 msgstr "تعذّر تحميل الأصوات"
 
-#: app/components/dashboard/blocks/attention-block.tsx:766
+#: app/components/dashboard/blocks/attention-block.tsx:791
 msgid "Couldn't mark the dishes available. Try again."
 msgstr "تعذر جعل الأطباق متاحة. حاول مرة أخرى."
 
@@ -16538,6 +16579,10 @@ msgstr "تم الجرد <0>{lastCountedLabel}</0>"
 #: app/components/pos/pos-day-report.tsx:517
 msgid "Counted cash"
 msgstr "النقد المعدود"
+
+#: app/components/locations/location-unstarted-call-card.tsx:174
+msgid "Counted from when the kitchen should have started it. We call at most twice for an order, only while you are open, and never for an order that was already accepted."
+msgstr "تُحسب من الوقت الذي كان ينبغي أن يبدأ فيه المطبخ العمل عليه. نتصل مرتين على الأكثر لكل طلب، وفقط أثناء ساعات العمل، ولا نتصل أبدًا بشأن طلب تم قبوله بالفعل."
 
 #: app/components/inventory/count-review-screen.tsx:564
 msgid "Counted more than a fifth away from what you should have. Check these before you approve."
@@ -17451,7 +17496,7 @@ msgstr "نموذج مخصص"
 msgid "Custom Hours"
 msgstr "ساعات مخصصة"
 
-#: app/components/orders/order-detail.tsx:1039
+#: app/components/orders/order-detail.tsx:1047
 msgid "Custom item"
 msgstr "صنف مخصّص"
 
@@ -17509,8 +17554,8 @@ msgstr "مخصص: ما لديك الآن"
 msgid "customer"
 msgstr "عميل"
 
-#: app/components/orders/order-detail.tsx:698
-#: app/components/orders/order-detail.tsx:722
+#: app/components/orders/order-detail.tsx:706
+#: app/components/orders/order-detail.tsx:730
 #: app/components/workspace-breadcrumb.tsx:110
 #: app/routes/_app+/$orgSlug_+/orders.tsx:508
 msgid "Customer"
@@ -18027,7 +18072,7 @@ msgstr "رفض هذا الطلب؟"
 #: app/components/hiring/applicant-labels.ts:27
 #: app/components/hiring/applicant-labels.ts:98
 #: app/components/hiring/candidate-parts.tsx:457
-#: app/components/orders/order-steps-activity.ts:9
+#: app/components/orders/order-steps-activity.ts:12
 #: app/components/reservations/requests-panel.tsx:276
 #: app/components/reservations/status-style.tsx:146
 #: app/components/staff/schedule/availability-page.tsx:150
@@ -18417,7 +18462,7 @@ msgid "Delete link"
 msgstr "حذف الرابط"
 
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1247
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:924
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:925
 msgid "Delete Location"
 msgstr "حذف الفرع"
 
@@ -18493,7 +18538,7 @@ msgid "Delete restaurant"
 msgstr "حذف المطعم"
 
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1227
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1104
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1112
 msgid "Delete restaurant location?"
 msgstr "حذف فرع المطعم؟"
 
@@ -18646,7 +18691,7 @@ msgstr "تسليم الأحداث المنتظرة"
 #: app/components/inventory/stock-on-date-dialog.tsx:97
 #: app/components/inventory/variance-screen.tsx:215
 #: app/components/orders/deliveries-panel.tsx:187
-#: app/components/orders/order-steps-activity.ts:14
+#: app/components/orders/order-steps-activity.ts:17
 #: app/components/print/print-order-labels.ts:17
 #: app/utils/inventory/labels.ts:83
 msgid "Delivered"
@@ -18682,7 +18727,7 @@ msgid "Delivers orders"
 msgstr "يوصّل الطلبات"
 
 #: app/components/customers/person-orders-panel.tsx:221
-#: app/components/dashboard/blocks/attention-block.tsx:225
+#: app/components/dashboard/blocks/attention-block.tsx:240
 #: app/components/inventory/review-order-screen.tsx:1124
 #: app/components/inventory/supplier-products.tsx:60
 #: app/components/inventory/variance-screen.tsx:432
@@ -18694,7 +18739,7 @@ msgstr "يوصّل الطلبات"
 #: app/components/orders/catering-panel.tsx:789
 #: app/components/orders/catering-panel.tsx:934
 #: app/components/orders/catering-panel.tsx:1007
-#: app/components/orders/order-detail.tsx:793
+#: app/components/orders/order-detail.tsx:801
 #: app/components/orders/order-history-tab.tsx:259
 #: app/components/orders/slot-limits-panel.tsx:172
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:26
@@ -18746,8 +18791,8 @@ msgstr "تم تحديث تاريخ التسليم."
 msgid "Delivery days"
 msgstr "أيام التوصيل"
 
-#: app/components/orders/order-detail.tsx:1108
-#: app/components/orders/order-detail.tsx:1617
+#: app/components/orders/order-detail.tsx:1116
+#: app/components/orders/order-detail.tsx:1625
 msgid "Delivery discount"
 msgstr "خصم التوصيل"
 
@@ -18755,7 +18800,7 @@ msgstr "خصم التوصيل"
 msgid "Delivery discounts"
 msgstr "خصومات التوصيل"
 
-#: app/components/orders/order-detail.tsx:1125
+#: app/components/orders/order-detail.tsx:1133
 #: app/utils/discounts/labels.ts:370
 #: app/utils/discounts/summary.ts:222
 msgid "Delivery fee"
@@ -18797,7 +18842,7 @@ msgstr "الحد الأقصى لإجمالي التوصيل ({currency})"
 msgid "Delivery menus out of sync"
 msgstr "قوائم التوصيل غير متزامنة"
 
-#: app/components/orders/order-detail.tsx:976
+#: app/components/orders/order-detail.tsx:984
 msgid "Delivery notes:"
 msgstr "ملاحظات التوصيل:"
 
@@ -19510,8 +19555,8 @@ msgstr "غير متصلة"
 #: app/components/discounts/discount-form.tsx:1713
 #: app/components/discounts/discount-performance.tsx:246
 #: app/components/loyalty/reward-dialog.tsx:554
-#: app/components/orders/order-detail.tsx:1100
-#: app/components/orders/order-detail.tsx:1619
+#: app/components/orders/order-detail.tsx:1108
+#: app/components/orders/order-detail.tsx:1627
 #: app/components/print/restaurant/vertical-ui.tsx:143
 #: app/routes/_app+/$orgSlug_+/discounts+/_index.tsx:453
 msgid "Discount"
@@ -19707,11 +19752,11 @@ msgstr "الأطباق أو الأسعار أو التوفر على منصة ا�
 msgid "Dismiss"
 msgstr "تجاهل"
 
-#: app/components/dashboard/blocks/attention-block.tsx:624
+#: app/components/dashboard/blocks/attention-block.tsx:649
 msgid "Dismiss for a week"
 msgstr "إخفاء لمدة أسبوع"
 
-#: app/components/dashboard/blocks/attention-block.tsx:622
+#: app/components/dashboard/blocks/attention-block.tsx:647
 msgid "Dismiss for a week: {itemTitle}"
 msgstr "إخفاء لمدة أسبوع: {itemTitle}"
 
@@ -19764,7 +19809,7 @@ msgstr "رسوم النزاع"
 msgid "Dispute fees: <0>{feesFormatted}</0> · {openCount} open · {wonCount} won · {lostCount} lost"
 msgstr "رسوم النزاعات: <0>{feesFormatted}</0> · {openCount} مفتوح · {wonCount} مكسوب · {lostCount} مفقود"
 
-#: app/components/orders/order-detail.tsx:555
+#: app/components/orders/order-detail.tsx:563
 msgid "Dispute lost"
 msgstr "نزاع مفقود"
 
@@ -19776,11 +19821,11 @@ msgstr "نزاع مفقود"
 msgid "Dispute status: {disputeStatusLabel}."
 msgstr "حالة النزاع: {disputeStatusLabel}."
 
-#: app/components/orders/order-detail.tsx:565
+#: app/components/orders/order-detail.tsx:573
 msgid "Dispute won"
 msgstr "نزاع مكسوب"
 
-#: app/components/orders/order-detail.tsx:557
+#: app/components/orders/order-detail.tsx:565
 #: app/components/reservations/status-style.tsx:148
 #: app/components/settings/cards/organization/shop-card.tsx:63
 #: app/routes/_app+/$orgSlug_+/orders.tsx:547
@@ -19973,7 +20018,7 @@ msgstr "أُنجزت في {when}"
 msgid "Done selecting"
 msgstr "تم التحديد"
 
-#: app/components/dashboard/blocks/attention-block.tsx:710
+#: app/components/dashboard/blocks/attention-block.tsx:735
 msgid "Done. The dishes are back on the menu."
 msgstr "تم. عادت الأطباق إلى القائمة."
 
@@ -20352,7 +20397,7 @@ msgstr "صفحة الإصدار"
 msgid "Drop title"
 msgstr "عنوان الطرح"
 
-#: app/components/orders/order-detail.tsx:983
+#: app/components/orders/order-detail.tsx:991
 msgid "Drop:"
 msgstr "الإطلاق:"
 
@@ -20979,7 +21024,7 @@ msgstr "تعديل العنصر"
 msgid "Edit layout"
 msgstr "تعديل التخطيط"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:906
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:907
 msgid "Edit Location"
 msgstr "تعديل الفرع"
 
@@ -21599,7 +21644,7 @@ msgstr "تنتهي"
 msgid "Ends {end}"
 msgstr "تنتهي {end}"
 
-#: app/components/dashboard/blocks/attention-block.tsx:351
+#: app/components/dashboard/blocks/attention-block.tsx:376
 msgid "Ends {ends}."
 msgstr "ينتهي {ends}."
 
@@ -24384,7 +24429,7 @@ msgstr "إصلاح عبر الإرسال"
 msgid "Fix in photo studio"
 msgstr "إصلاح في استوديو الصور"
 
-#: app/components/dashboard/blocks/attention-block.tsx:610
+#: app/components/dashboard/blocks/attention-block.tsx:635
 #: app/components/inventory/setup-checks-panel.tsx:292
 msgid "Fix it"
 msgstr "أصلحه"
@@ -24421,7 +24466,7 @@ msgstr "أصلح الصفوف المذكورة أدناه أولًا. لم يت�
 msgid "Fix the size"
 msgstr "صحّح الحجم"
 
-#: app/components/dashboard/blocks/attention-block.tsx:311
+#: app/components/dashboard/blocks/attention-block.tsx:336
 msgid "Fix the top issues to reach 60 or more."
 msgstr "أصلح أهم المشكلات للوصول إلى 60 أو أكثر."
 
@@ -24613,7 +24658,7 @@ msgstr "لـ"
 #~ msgid "For {0}"
 #~ msgstr "لـ {0}"
 
-#: app/components/orders/order-detail.tsx:173
+#: app/components/orders/order-detail.tsx:177
 msgid "For {name}"
 msgstr "لـ {name}"
 
@@ -24861,7 +24906,7 @@ msgstr "التوصيل المجاني يخصم رسوم التوصيل من ال
 msgid "Free item"
 msgstr "عنصر مجاني"
 
-#: app/components/orders/order-detail.tsx:549
+#: app/components/orders/order-detail.tsx:557
 msgid "Free order"
 msgstr "طلب مجاني"
 
@@ -25090,7 +25135,7 @@ msgid "Frying oil"
 msgstr "زيت القلي"
 
 #: app/components/customers/person-orders-panel.tsx:169
-#: app/components/orders/order-detail.tsx:781
+#: app/components/orders/order-detail.tsx:789
 #: app/routes/_app+/$orgSlug_+/orders_.disputes.$disputeId.tsx:308
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:977
 msgid "Fulfillment"
@@ -25146,7 +25191,7 @@ msgstr "الاسم الكامل"
 msgid "Full Name"
 msgstr "الاسم الكامل"
 
-#: app/components/orders/order-detail.tsx:1518
+#: app/components/orders/order-detail.tsx:1526
 msgid "Full refund"
 msgstr "استرداد كامل"
 
@@ -25398,7 +25443,7 @@ msgstr "أعطِ المجموعة اسمًا."
 msgid "Give the job a title."
 msgstr "أعطِ الوظيفة مسمى."
 
-#: app/components/orders/order-detail.tsx:1359
+#: app/components/orders/order-detail.tsx:1367
 msgid "Give the money back at the counter first, then record it here."
 msgstr "أعد المال للضيف عند الكاشير أولًا، ثم سجّله هنا."
 
@@ -25574,7 +25619,7 @@ msgstr "مبادرة حسن نية"
 
 #: app/components/mailbox/reviews-tab.tsx:71
 #: app/components/social/social-labels.ts:23
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:957
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:958
 msgid "Google"
 msgstr "Google"
 
@@ -25590,7 +25635,7 @@ msgstr "سمات Google"
 msgid "Google Business Profile"
 msgstr "ملف Google التجاري"
 
-#: app/components/dashboard/blocks/attention-block.tsx:397
+#: app/components/dashboard/blocks/attention-block.tsx:422
 msgid "Google Business Profile needs attention at {location}"
 msgstr "ملف Google التجاري يحتاج إلى انتباه في {location}"
 
@@ -25854,7 +25899,7 @@ msgstr "أضاف الضيف"
 msgid "Guest asked"
 msgstr "طلب الضيف"
 
-#: app/components/orders/order-detail.tsx:723
+#: app/components/orders/order-detail.tsx:731
 #: app/components/settings/cards/organization/shop-card.tsx:553
 #: app/routes/_app+/$orgSlug_+/orders.tsx:509
 msgid "Guest checkout"
@@ -25998,7 +26043,7 @@ msgstr "شاشة الضيف"
 msgid "Guest screen image"
 msgstr "صورة شاشة الضيف"
 
-#: app/components/orders/order-detail.tsx:879
+#: app/components/orders/order-detail.tsx:887
 msgid "Guest stated an allergy"
 msgstr "ذكر الضيف وجود حساسية"
 
@@ -26127,7 +26172,7 @@ msgstr "يمكن للضيوف الإلغاء والتعديل بحرية حتى 
 msgid "Guests cannot book until this is fixed"
 msgstr "لا يمكن للضيوف الحجز حتى يتم إصلاح هذا"
 
-#: app/components/dashboard/blocks/attention-block.tsx:286
+#: app/components/dashboard/blocks/attention-block.tsx:311
 msgid "Guests cannot find you or order online yet."
 msgstr "لا يستطيع الضيوف العثور عليك أو الطلب عبر الإنترنت بعد."
 
@@ -26135,7 +26180,7 @@ msgstr "لا يستطيع الضيوف العثور عليك أو الطلب ع�
 msgid "Guests cannot order on that day."
 msgstr "لا يستطيع الضيوف الطلب في ذلك اليوم."
 
-#: app/components/dashboard/blocks/attention-block.tsx:296
+#: app/components/dashboard/blocks/attention-block.tsx:321
 msgid "Guests cannot see when you are open."
 msgstr "لا يرى الضيوف أوقات عملك."
 
@@ -26263,7 +26308,7 @@ msgstr "يرى الضيوف يومًا قصيرًا جدًا. هل هذا مقص
 msgid "Guests see how many are left once there are only a few. Sold out is always shown."
 msgstr "يرى الضيوف عدد ما تبقّى عندما يبقى القليل فقط. وتظهر عبارة «نفدت الكمية» دائمًا."
 
-#: app/components/dashboard/blocks/attention-block.tsx:281
+#: app/components/dashboard/blocks/attention-block.tsx:306
 msgid "Guests see nothing to order."
 msgstr "لا يرى الضيوف شيئًا لطلبه."
 
@@ -26342,7 +26387,7 @@ msgstr "وزّع عرضك: الرمز والشروط ورمز QR يفتح قائ
 msgid "Hand the call to your AI assistant to help the caller."
 msgstr "سلّم المكالمة إلى مساعد الذكاء الاصطناعي لمساعدة المتصل."
 
-#: app/components/orders/order-steps-activity.ts:12
+#: app/components/orders/order-steps-activity.ts:15
 msgid "Handed over"
 msgstr "تم التسليم"
 
@@ -27323,7 +27368,7 @@ msgstr "وجدت ما هو أرخص"
 msgid "I have a question"
 msgstr "لديّ سؤال"
 
-#: app/components/orders/order-detail.tsx:1420
+#: app/components/orders/order-detail.tsx:1428
 msgid "I have received payment at handoff"
 msgstr "لقد استلمت الدفع عند التسليم"
 
@@ -28533,7 +28578,7 @@ msgstr "عنصر"
 #: app/components/inventory/supplier-products.tsx:557
 #: app/components/inventory/variance-screen.tsx:209
 #: app/components/orders/catering-panel.tsx:810
-#: app/components/orders/order-detail.tsx:1006
+#: app/components/orders/order-detail.tsx:1014
 #: app/components/workspace-breadcrumb.tsx:123
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:144
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:158
@@ -28606,7 +28651,7 @@ msgstr "عناصر"
 #: app/components/inventory/transfer-terms-dialog.tsx:85
 #: app/components/loyalty/promotion-dialog.tsx:671
 #: app/components/menu/menu-review-card.tsx:103
-#: app/components/orders/order-detail.tsx:992
+#: app/components/orders/order-detail.tsx:1000
 #: app/components/pos/ticket-settings.tsx:74
 #: app/routes/_app+/$orgSlug_+/inventory+/counts.tsx:356
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.add-many.tsx:458
@@ -28947,7 +28992,7 @@ msgstr "الإبقاء على نصي"
 msgid "Keep my text"
 msgstr "الإبقاء على نصي"
 
-#: app/components/orders/order-detail.tsx:1539
+#: app/components/orders/order-detail.tsx:1547
 msgid "Keep order"
 msgstr "الاحتفاظ بالطلب"
 
@@ -29444,7 +29489,7 @@ msgstr "كبير"
 msgid "Large order"
 msgstr "طلب كبير"
 
-#: app/components/orders/order-detail.tsx:857
+#: app/components/orders/order-detail.tsx:865
 msgid "Large order +{largeOrderExtraMinutes} min"
 msgstr "طلب كبير +{largeOrderExtraMinutes} د"
 
@@ -29783,7 +29828,7 @@ msgstr "آخر مزامنة <0>{synced}</0>"
 msgid "Last test {when}"
 msgstr "آخر اختبار {when}"
 
-#: app/components/orders/order-detail.tsx:1396
+#: app/components/orders/order-detail.tsx:1404
 msgid "Last updated"
 msgstr "آخر تحديث"
 
@@ -30083,6 +30128,10 @@ msgstr "اتركه فارغًا لاستخدام نفس مدة الطلبات ا
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:537
 msgid "Leave empty to use the staff number from Call handling. If the transfer fails, the call follows \"No answer\"."
 msgstr "اتركه فارغًا لاستخدام رقم الفريق من التعامل مع المكالمات. إذا فشل التحويل، تتبع المكالمة مسار \"لا يوجد رد\"."
+
+#: app/components/locations/location-unstarted-call-card.tsx:144
+msgid "Leave empty to use this location's phone, {fallback}. US and Canadian numbers only."
+msgstr "اتركه فارغًا لاستخدام هاتف هذا الفرع، {fallback}. أرقام الولايات المتحدة وكندا فقط."
 
 #: app/routes/_app+/$orgSlug_+/menu+/import.$importId.tsx:1312
 msgid "Leave existing dishes that are not in this import as they are."
@@ -30781,7 +30830,7 @@ msgstr "جارٍ تحميل التهيئة"
 msgid "Loading order history…"
 msgstr "جاري تحميل سجل الطلبات…"
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:316
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:321
 msgid "Loading order…"
 msgstr "جارٍ تحميل الطلب…"
 
@@ -31045,7 +31094,7 @@ msgstr "محاكي محلي"
 msgid "Local search keywords"
 msgstr "كلمات البحث المحلي"
 
-#: app/components/dashboard/blocks/attention-block.tsx:487
+#: app/components/dashboard/blocks/attention-block.tsx:512
 #: app/components/dashboard/blocks/bookings-today-block.tsx:138
 #: app/components/dashboard/blocks/today-block.tsx:226
 #: app/components/inventory/accountant-export-dialog.tsx:223
@@ -31162,7 +31211,7 @@ msgstr "وسوم المواقع والاستيراد"
 msgid "Location time zone changed"
 msgstr "تغيرت المنطقة الزمنية للفرع"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1011
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1012
 msgid "Location time zone is used to compute reservation seating slots. Changing the time zone will prompt you to re-derive future reservation times in Reservations Settings."
 msgstr "تُستخدم المنطقة الزمنية للفرع لحساب فترات الجلوس للحجوزات. سيؤدي تغيير المنطقة الزمنية إلى مطالبتك بإعادة احتساب أوقات الحجوزات المستقبلية في إعدادات الحجوزات."
 
@@ -31535,7 +31584,7 @@ msgstr "برنامج الولاء والأعضاء والنقاط وعمليات
 msgid "Loyalty promotions"
 msgstr "العروض الترويجية للولاء"
 
-#: app/components/orders/order-detail.tsx:1120
+#: app/components/orders/order-detail.tsx:1128
 msgid "Loyalty reward"
 msgstr "مكافأة الولاء"
 
@@ -31885,7 +31934,7 @@ msgstr "إدارة دفتر الحجوزات وقائمة الانتظار"
 msgid "Manage reservation settings & experiences"
 msgstr "إدارة إعدادات الحجوزات والتجارب"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1006
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1007
 msgid "Manage reservations settings"
 msgstr "إدارة إعدادات الحجوزات"
 
@@ -32130,8 +32179,8 @@ msgstr "تحديد كمحلول"
 msgid "Mark at least two tables as combinable to create one."
 msgstr "حدّد طاولتين على الأقل كقابلتين للدمج لإنشاء دمج."
 
-#: app/components/dashboard/blocks/attention-block.tsx:593
-#: app/components/dashboard/blocks/attention-block.tsx:786
+#: app/components/dashboard/blocks/attention-block.tsx:618
+#: app/components/dashboard/blocks/attention-block.tsx:811
 msgid "Mark available"
 msgstr "اجعله متاحًا"
 
@@ -32151,7 +32200,7 @@ msgstr "وضع علامة مكتمل تلقائيًا"
 msgid "Mark delivered"
 msgstr "تحديد كمُسلَّم"
 
-#: app/components/dashboard/blocks/attention-block.tsx:693
+#: app/components/dashboard/blocks/attention-block.tsx:718
 msgid "Mark dishes available"
 msgstr "اجعل الأطباق متاحة"
 
@@ -32217,7 +32266,7 @@ msgstr "تحديد الأكثر طلباً تلقائياً"
 msgid "Mark read"
 msgstr "تحديد كمقروء"
 
-#: app/components/orders/order-detail.tsx:501
+#: app/components/orders/order-detail.tsx:509
 msgid "Mark ready"
 msgstr "تمييز كجاهز"
 
@@ -32697,7 +32746,7 @@ msgstr "معلومات القائمة"
 msgid "Menu item"
 msgstr "عنصر القائمة"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1027
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1028
 msgid "Menu location overrides"
 msgstr "تجاوزات موقع القائمة"
 
@@ -33035,7 +33084,7 @@ msgstr "لم تؤكد Meta هذا المنشور، لذا قد يكون منشو
 msgid "Meta no longer accepts this account’s access. Connect it again, then retry."
 msgstr "لم تعد Meta تقبل صلاحية الوصول لهذا الحساب. أعد ربطه ثم حاول مرة أخرى."
 
-#: app/components/orders/order-detail.tsx:1206
+#: app/components/orders/order-detail.tsx:1214
 msgid "Method"
 msgstr "الطريقة"
 
@@ -33135,6 +33184,7 @@ msgstr "الحد الأدنى للمستوى"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:380
 #: app/components/locations/location-order-alerts-card.tsx:166
+#: app/components/locations/location-unstarted-call-card.tsx:170
 #: app/components/staff/labor-core-rules.tsx:363
 #: app/components/staff/labor-policy-fields.tsx:194
 msgid "minutes"
@@ -34116,7 +34166,7 @@ msgstr "يحتاج إلى اعتماد"
 msgid "Needs at least {minimum} orders"
 msgstr "يحتاج إلى {minimum} طلبات على الأقل"
 
-#: app/components/dashboard/blocks/attention-block.tsx:483
+#: app/components/dashboard/blocks/attention-block.tsx:508
 #: app/components/reservations/conflict-panel.tsx:123
 #: app/components/reservations/host-subnav.tsx:163
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1117
@@ -34362,7 +34412,7 @@ msgstr "تتوقف الحجوزات الجديدة عن استخدامها. ال
 msgid "New broadcast"
 msgstr "بث جديد"
 
-#: app/utils/phone-agent/usage-alert-copy.ts:27
+#: app/utils/phone-agent/usage-alert-copy.ts:29
 msgid "New calls now go to your staff until next month, or until you raise the limit."
 msgstr "تُحوَّل المكالمات الجديدة الآن إلى موظفيك حتى الشهر القادم أو حتى ترفع الحد."
 
@@ -35210,7 +35260,7 @@ msgstr "لا توجد ملاحظة مخصصة. هذا هو النص الافتر
 msgid "No custom roles created yet."
 msgstr "لم يتم إنشاء أدوار مخصصة بعد."
 
-#: app/components/orders/order-detail.tsx:771
+#: app/components/orders/order-detail.tsx:779
 msgid "No customer profile"
 msgstr "لا يوجد ملف عميل"
 
@@ -35338,7 +35388,7 @@ msgstr "لا يذكر أي طبق مسببات الحساسية أو السعر�
 msgid "No dish, option or made item uses this yet."
 msgstr "لا يستخدمه أي طبق أو خيار أو صنف مُحضَّر بعد."
 
-#: app/components/dashboard/blocks/attention-block.tsx:728
+#: app/components/dashboard/blocks/attention-block.tsx:753
 msgid "No dishes are sold out here now."
 msgstr "لا توجد أطباق نافدة هنا الآن."
 
@@ -36047,11 +36097,11 @@ msgstr "بدون دفع"
 msgid "No payment disputes."
 msgstr "لا توجد نزاعات دفع."
 
-#: app/components/orders/order-detail.tsx:1487
+#: app/components/orders/order-detail.tsx:1495
 msgid "No payment has been received, so there is nothing to refund. The order moves to Cancelled and cannot be reopened."
 msgstr "لم يتم استلام أي دفعة، لذا لا يوجد ما يُسترد. سيصبح الطلب ملغى ولا يمكن إعادة فتحه."
 
-#: app/components/orders/order-detail.tsx:1248
+#: app/components/orders/order-detail.tsx:1256
 #: app/components/orders/order-status.tsx:37
 msgid "No payment needed"
 msgstr "لا حاجة للدفع"
@@ -36265,7 +36315,7 @@ msgstr "لا توجد عمليات إعادة توجيه بعد"
 msgid "No redirects match that search"
 msgstr "لا توجد عمليات إعادة توجيه تطابق هذا البحث"
 
-#: app/components/orders/order-detail.tsx:1522
+#: app/components/orders/order-detail.tsx:1530
 #: app/utils/reservations/policies-view.ts:40
 msgid "No refund"
 msgstr "بدون استرداد"
@@ -36680,7 +36730,7 @@ msgid "No upcoming shifts are published."
 msgstr "لا توجد ورديات قادمة منشورة."
 
 #: app/components/locations/checkout-rules-cards.tsx:150
-#: app/components/orders/order-detail.tsx:888
+#: app/components/orders/order-detail.tsx:896
 msgid "No utensils"
 msgstr "بدون أدوات"
 
@@ -36791,6 +36841,7 @@ msgstr "عدم الحضور والإلغاءات"
 msgid "Nobody"
 msgstr "لا أحد"
 
+#: app/components/orders/order-steps-activity.ts:104
 #: app/components/phone-agent/call-data.ts:184
 #: app/components/phone-agent/phrase-fields.tsx:63
 msgid "Nobody answered"
@@ -36944,7 +36995,7 @@ msgstr "ليست صورة"
 msgid "Not a problem"
 msgstr "ليست مشكلة"
 
-#: app/components/orders/order-detail.tsx:612
+#: app/components/orders/order-detail.tsx:620
 #: app/components/orders/refund-labels.ts:25
 msgid "Not accepted in time"
 msgstr "لم يُقبل في الوقت المحدد"
@@ -37713,7 +37764,7 @@ msgstr "لا شيء يحتاج إلى مراجعة"
 msgid "Nothing needs you right now"
 msgstr "لا شيء يحتاجك الآن"
 
-#: app/components/dashboard/blocks/attention-block.tsx:506
+#: app/components/dashboard/blocks/attention-block.tsx:531
 msgid "Nothing needs your attention."
 msgstr "لا شيء يحتاج انتباهك."
 
@@ -37967,6 +38018,10 @@ msgstr "عدد الزيارات"
 #: app/components/kiosk/pin-pad.tsx:77
 msgid "Number pad"
 msgstr "لوحة الأرقام"
+
+#: app/components/locations/location-unstarted-call-card.tsx:131
+msgid "Number to ring"
+msgstr "الرقم المراد الاتصال به"
 
 #: app/components/hiring/description-editor.tsx:130
 msgid "Numbered list"
@@ -38232,7 +38287,7 @@ msgstr "عند التمرير"
 msgid "On shifts longer than"
 msgstr "في الورديات الأطول من"
 
-#: app/components/orders/order-steps-activity.ts:52
+#: app/components/orders/order-steps-activity.ts:55
 msgid "On Station online orders"
 msgstr "في طلبات ستيشن عبر الإنترنت"
 
@@ -38252,7 +38307,7 @@ msgstr "في الأول من كل شهر الساعة {hour} ({zone})"
 msgid "On the 1st of the month"
 msgstr "في الأول من الشهر"
 
-#: app/components/orders/order-steps-activity.ts:58
+#: app/components/orders/order-steps-activity.ts:61
 msgid "On the Orders page"
 msgstr "في صفحة الطلبات"
 
@@ -38268,7 +38323,7 @@ msgstr "في التاريخ نفسه"
 msgid "On the same weekday (for example the second Friday)"
 msgstr "في يوم الأسبوع نفسه (مثل الجمعة الثانية)"
 
-#: app/components/orders/order-steps-activity.ts:49
+#: app/components/orders/order-steps-activity.ts:52
 msgid "On the Station kitchen screen"
 msgstr "على شاشة مطبخ ستيشن"
 
@@ -38496,7 +38551,7 @@ msgstr "بصل"
 
 #: app/components/chat/chat-view.tsx:609
 #: app/components/kiosk/kiosk-chrome.tsx:126
-#: app/components/orders/order-detail.tsx:1213
+#: app/components/orders/order-detail.tsx:1221
 #: app/components/orders/order-history-tab.tsx:273
 #: app/components/pos/printers-manager.tsx:89
 #: app/components/pos/terminal-health.tsx:400
@@ -38510,7 +38565,7 @@ msgstr "بصل"
 msgid "Online"
 msgstr "متصل"
 
-#: app/components/orders/order-detail.tsx:1212
+#: app/components/orders/order-detail.tsx:1220
 msgid "Online ({processor})"
 msgstr "عبر الإنترنت ({processor})"
 
@@ -38605,7 +38660,7 @@ msgstr "الطلب عبر الإنترنت مغلق كل يوم"
 msgid "Online ordering is on."
 msgstr "الطلب عبر الإنترنت مفعّل."
 
-#: app/components/dashboard/blocks/attention-block.tsx:272
+#: app/components/dashboard/blocks/attention-block.tsx:297
 msgid "Online ordering is paused at {location}"
 msgstr "الطلب عبر الإنترنت متوقف مؤقتًا في {location}"
 
@@ -38692,7 +38747,7 @@ msgstr "أُوقف الدفع عبر الإنترنت. يمكنك إغلاق ا�
 msgid "Online payments"
 msgstr "المدفوعات عبر الإنترنت"
 
-#: app/components/dashboard/blocks/attention-block.tsx:236
+#: app/components/dashboard/blocks/attention-block.tsx:251
 msgid "Online payments are not connected"
 msgstr "المدفوعات الإلكترونية غير مربوطة"
 
@@ -39213,6 +39268,10 @@ msgstr "فتح الطلب #{orderNumber}"
 msgid "Open orders"
 msgstr "الطلبات المفتوحة"
 
+#: app/components/dashboard/blocks/attention-block.tsx:291
+msgid "Open Orders and start or decline it."
+msgstr "افتح الطلبات وابدأ العمل عليه أو ارفضه."
+
 #: app/components/roles/tenant-role-access-manager.tsx:220
 msgid "Open pages, forms, and themes in the site builder."
 msgstr "فتح الصفحات والنماذج والسمات في منشئ الموقع."
@@ -39351,7 +39410,7 @@ msgstr "فتح النموذج"
 msgid "Open the Mailbox to read it."
 msgstr "افتح صندوق الوارد لقراءته."
 
-#: app/components/dashboard/blocks/attention-block.tsx:608
+#: app/components/dashboard/blocks/attention-block.tsx:633
 msgid "Open the menu"
 msgstr "افتح القائمة"
 
@@ -39440,7 +39499,7 @@ msgstr "افتح «اليوم» للاطمئنان على الضيوف المت�
 msgid "Open Today to review the bookings."
 msgstr "افتح «اليوم» لمراجعة الحجوزات."
 
-#: app/utils/phone-agent/usage-alert-copy.ts:23
+#: app/utils/phone-agent/usage-alert-copy.ts:25
 msgid "Open Usage to see this month's minutes and the estimated cost."
 msgstr "افتح «الاستخدام» لمعرفة دقائق هذا الشهر والتكلفة التقديرية."
 
@@ -39853,7 +39912,7 @@ msgid "Orange juice"
 msgstr "عصير برتقال"
 
 #: app/components/customers/person-orders-panel.tsx:160
-#: app/components/orders/order-detail.tsx:583
+#: app/components/orders/order-detail.tsx:591
 #: app/components/orders/order-history-tab.tsx:372
 #: app/components/pos/ticket-settings.tsx:653
 #: app/components/workspace-breadcrumb.tsx:127
@@ -39907,7 +39966,7 @@ msgid "Order acceptance"
 msgstr "قبول الطلبات"
 
 #: app/components/orders/waiting-lane.tsx:93
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:294
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:299
 msgid "Order accepted."
 msgstr "تم قبول الطلب."
 
@@ -39971,7 +40030,7 @@ msgstr "اطلب قبل <0>{cutoff}</0>"
 msgid "Order cancelled"
 msgstr "تم إلغاء الطلب"
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:245
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:250
 msgid "Order cancelled, but the refund could not be started. Refund it from this order."
 msgstr "تم إلغاء الطلب، لكن تعذّر بدء الاسترداد. استرد المبلغ من هذا الطلب."
 
@@ -39979,19 +40038,19 @@ msgstr "تم إلغاء الطلب، لكن تعذّر بدء الاسترداد
 msgid "Order cancelled."
 msgstr "تم إلغاء الطلب."
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:239
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:244
 msgid "Order cancelled. Another refund is still being processed, so none was started."
 msgstr "تم إلغاء الطلب. هناك عملية استرداد أخرى قيد المعالجة، لذا لم تبدأ عملية جديدة."
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:242
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:247
 msgid "Order cancelled. It was already fully refunded."
 msgstr "تم إلغاء الطلب. وقد سبق استرداد مبلغه بالكامل."
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:235
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:240
 msgid "Order cancelled. It was not refunded because the payment is disputed."
 msgstr "تم إلغاء الطلب. لم يُسترد المبلغ لأن الدفعة محل نزاع."
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:226
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:231
 msgid "Order cancelled. Refund pending: it is being sent to the guest's card."
 msgstr "تم إلغاء الطلب. الاسترداد قيد الانتظار: يجري إرساله إلى بطاقة الضيف."
 
@@ -40019,7 +40078,7 @@ msgstr "موعد إغلاق الطلب"
 msgid "Order cutoff"
 msgstr "موعد إيقاف الطلب"
 
-#: app/components/orders/order-detail.tsx:518
+#: app/components/orders/order-detail.tsx:526
 msgid "Order details"
 msgstr "تفاصيل الطلب"
 
@@ -40250,7 +40309,7 @@ msgstr "طلبات"
 #: app/components/locations/ordering-settings-cards.tsx:199
 #: app/components/menu/photo-test-panel.tsx:213
 #: app/components/orders/catering-panel.tsx:315
-#: app/components/orders/order-detail.tsx:526
+#: app/components/orders/order-detail.tsx:534
 #: app/components/reports/monthly-results-screen.tsx:25
 #: app/components/roles/tenant-role-access-manager.tsx:167
 #: app/components/workspace-breadcrumb.tsx:12
@@ -40595,7 +40654,7 @@ msgctxt "inventory stock status"
 msgid "Out"
 msgstr "نافد"
 
-#: app/components/orders/order-steps-activity.ts:13
+#: app/components/orders/order-steps-activity.ts:16
 msgid "Out for delivery"
 msgstr "في الطريق للتوصيل"
 
@@ -40944,7 +41003,7 @@ msgstr "تغليف"
 
 #: app/components/locations/checkout-rules-cards.tsx:239
 #: app/components/locations/location-setting-labels.ts:22
-#: app/components/orders/order-detail.tsx:1149
+#: app/components/orders/order-detail.tsx:1157
 msgid "Packaging fee"
 msgstr "رسوم التغليف"
 
@@ -41028,7 +41087,7 @@ msgstr "مدفوع"
 msgid "Paid · Cash"
 msgstr "مدفوع · نقدًا"
 
-#: app/components/orders/order-detail.tsx:1246
+#: app/components/orders/order-detail.tsx:1254
 msgid "Paid {totalMoney}"
 msgstr "تم دفع {totalMoney}"
 
@@ -41036,7 +41095,7 @@ msgstr "تم دفع {totalMoney}"
 msgid "Paid <0>{paid}</0>"
 msgstr "مدفوع <0>{paid}</0>"
 
-#: app/components/orders/order-detail.tsx:1258
+#: app/components/orders/order-detail.tsx:1266
 msgid "Paid at"
 msgstr "تاريخ الدفع"
 
@@ -41096,7 +41155,7 @@ msgstr "الوقت المدفوع <0>{totalLabel}</0>"
 msgid "Paid time off"
 msgstr "إجازة مدفوعة"
 
-#: app/components/orders/order-detail.tsx:810
+#: app/components/orders/order-detail.tsx:818
 msgid "Paid when the tab closes"
 msgstr "يُدفع عند إغلاق الحساب"
 
@@ -41482,11 +41541,11 @@ msgstr "متوقف بعد إخفاقات"
 msgid "Paused by staff"
 msgstr "أوقفه الموظفون"
 
-#: app/components/dashboard/blocks/attention-block.tsx:274
+#: app/components/dashboard/blocks/attention-block.tsx:299
 msgid "Paused since {since}, until {until}."
 msgstr "متوقف منذ {since} حتى {until}."
 
-#: app/components/dashboard/blocks/attention-block.tsx:275
+#: app/components/dashboard/blocks/attention-block.tsx:300
 msgid "Paused since {since}, until someone resumes it."
 msgstr "متوقف منذ {since} حتى يستأنفه أحد."
 
@@ -41547,7 +41606,7 @@ msgstr "الأجر والمعدلات"
 msgid "Pay and register"
 msgstr "ادفع وسجّل"
 
-#: app/components/orders/order-detail.tsx:1210
+#: app/components/orders/order-detail.tsx:1218
 #: app/components/orders/order-history-tab.tsx:289
 msgid "Pay at handoff"
 msgstr "الدفع عند التسليم"
@@ -41626,14 +41685,14 @@ msgid "Paying online"
 msgstr "يدفع إلكترونيًا"
 
 #: app/components/locations/location-catering-card.tsx:313
-#: app/components/orders/order-detail.tsx:595
-#: app/components/orders/order-detail.tsx:1200
+#: app/components/orders/order-detail.tsx:603
+#: app/components/orders/order-detail.tsx:1208
 #: app/components/orders/order-history-tab.tsx:280
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:219
 msgid "Payment"
 msgstr "الدفعة"
 
-#: app/components/dashboard/blocks/attention-block.tsx:243
+#: app/components/dashboard/blocks/attention-block.tsx:258
 msgid "Payment account needs action"
 msgstr "حساب الدفع يتطلب إجراءً"
 
@@ -41641,7 +41700,7 @@ msgstr "حساب الدفع يتطلب إجراءً"
 msgid "Payment account status by location"
 msgstr "حالة حساب الدفع حسب الموقع"
 
-#: app/components/orders/order-detail.tsx:416
+#: app/components/orders/order-detail.tsx:423
 msgid "Payment arrived after the hold on this order ran out, so it was not confirmed automatically. The money was received: start preparing to honor the order, or cancel it, refund it through your payment processor and record the refund on this order."
 msgstr "وصل الدفع بعد انتهاء مهلة الحجز لهذا الطلب، لذا لم يُؤكَّد تلقائيًا. تم استلام المبلغ: ابدأ التحضير للوفاء بالطلب، أو ألغِه واسترد المبلغ عبر معالج الدفع ثم سجّل الاسترداد في هذا الطلب."
 
@@ -41663,7 +41722,7 @@ msgstr "انتهت صلاحية الدفع"
 msgid "Payment failed"
 msgstr "فشل الدفع"
 
-#: app/components/orders/order-detail.tsx:1250
+#: app/components/orders/order-detail.tsx:1258
 msgid "Payment failed. Nothing was charged."
 msgstr "فشل الدفع. لم يتم خصم أي مبلغ."
 
@@ -41703,7 +41762,7 @@ msgstr "الدفع يحتاج إلى مراجعة"
 msgid "Payment not finished"
 msgstr "لم يكتمل الدفع"
 
-#: app/components/orders/order-detail.tsx:1253
+#: app/components/orders/order-detail.tsx:1261
 msgid "Payment not yet received"
 msgstr "لم يُستلم الدفع بعد"
 
@@ -41722,7 +41781,7 @@ msgid "Payment policy"
 msgstr "سياسة الدفع"
 
 #: app/components/billing/past-due-card.tsx:229
-#: app/components/orders/order-detail.tsx:443
+#: app/components/orders/order-detail.tsx:451
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:230
 msgid "Payment received"
 msgstr "تم استلام الدفعة"
@@ -41741,7 +41800,7 @@ msgstr "الدفع غير مؤكد"
 msgid "Payment under review"
 msgstr "الدفع قيد المراجعة"
 
-#: app/components/orders/order-detail.tsx:1252
+#: app/components/orders/order-detail.tsx:1260
 msgid "Payment window expired before it was paid."
 msgstr "انتهت مهلة الدفع قبل إتمامه."
 
@@ -42588,13 +42647,13 @@ msgid "Pickles"
 msgstr "مخللات"
 
 #: app/components/customers/person-orders-panel.tsx:222
-#: app/components/dashboard/blocks/attention-block.tsx:223
+#: app/components/dashboard/blocks/attention-block.tsx:238
 #: app/components/locations/checkout-rules-cards.tsx:301
 #: app/components/locations/checkout-settings-cards.tsx:52
 #: app/components/locations/checkout-settings-cards.tsx:357
 #: app/components/locations/location-catering-card.tsx:348
 #: app/components/orders/catering-panel.tsx:788
-#: app/components/orders/order-detail.tsx:796
+#: app/components/orders/order-detail.tsx:804
 #: app/components/orders/order-history-tab.tsx:258
 #: app/components/orders/slot-limits-panel.tsx:164
 #: app/routes/_app+/$orgSlug_+/orders.tsx:533
@@ -42760,8 +42819,8 @@ msgstr "ضع حقل اختيار واحد فوق هذا الحقل لإظهار�
 msgid "Place a test order"
 msgstr "قدّم طلبًا تجريبيًا"
 
-#: app/components/orders/order-detail.tsx:442
-#: app/components/orders/order-steps-activity.ts:7
+#: app/components/orders/order-detail.tsx:449
+#: app/components/orders/order-steps-activity.ts:10
 msgid "Placed"
 msgstr "تم الطلب"
 
@@ -43577,7 +43636,7 @@ msgstr "الأسبوع السابق"
 #: app/components/inventory/transfer-terms-dialog.tsx:341
 #: app/components/menu/location-overrides-card.tsx:181
 #: app/components/menu/menu-review-card.tsx:432
-#: app/components/orders/order-detail.tsx:1009
+#: app/components/orders/order-detail.tsx:1017
 #: app/components/reservations/experiences/experiences-screen.tsx:295
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:374
 #: app/routes/_app+/$orgSlug_+/menu+/import.$importId.tsx:965
@@ -44527,11 +44586,11 @@ msgstr "الإشعارات الفورية إلى هاتفك غير مفعلة ل
 msgid "Push now"
 msgstr "إرسال التحديث الآن"
 
-#: app/components/orders/order-detail.tsx:928
+#: app/components/orders/order-detail.tsx:936
 msgid "Push the promised time back"
 msgstr "تأجيل الوقت الموعود"
 
-#: app/components/orders/order-detail.tsx:948
+#: app/components/orders/order-detail.tsx:956
 msgid "Push the time back. The guest's page updates, and 10 minutes or more also sends them the new time."
 msgstr "أجّل الوقت. تتحدّث صفحة الضيف، وإذا كان التأجيل 10 دقائق أو أكثر يصله الوقت الجديد أيضًا."
 
@@ -44657,7 +44716,7 @@ msgstr "طاولات QR"
 msgid "qt"
 msgstr "ربع غالون"
 
-#: app/components/orders/order-detail.tsx:1000
+#: app/components/orders/order-detail.tsx:1008
 msgid "Qty"
 msgstr "الكمية"
 
@@ -45082,7 +45141,7 @@ msgid "Reading…"
 msgstr "جارٍ القراءة…"
 
 #: app/components/orders/order-history-tab.tsx:243
-#: app/components/orders/order-steps-activity.ts:11
+#: app/components/orders/order-steps-activity.ts:14
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:570
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1115
 #: app/components/website/domain/buy-card.tsx:130
@@ -45090,7 +45149,7 @@ msgstr "جارٍ القراءة…"
 msgid "Ready"
 msgstr "جاهز"
 
-#: app/components/orders/order-detail.tsx:359
+#: app/components/orders/order-detail.tsx:366
 msgid "Ready around {promisedFrom}"
 msgstr "جاهز تقريبًا في {promisedFrom}"
 
@@ -45438,7 +45497,7 @@ msgid "Record a message for your team to follow up."
 msgstr "تسجيل رسالة ليتابعها فريقك."
 
 #: app/components/loyalty/record-refund-dialog.tsx:205
-#: app/components/orders/order-detail.tsx:1356
+#: app/components/orders/order-detail.tsx:1364
 #: app/components/orders/record-order-refund-dialog.tsx:227
 msgid "Record a refund"
 msgstr "تسجيل استرداد"
@@ -45764,9 +45823,9 @@ msgstr "تحديث. {updated}"
 
 #: app/components/gift-cards/gift-card-dialogs.tsx:496
 #: app/components/loyalty/record-refund-dialog.tsx:252
-#: app/components/orders/order-detail.tsx:1276
-#: app/components/orders/order-detail.tsx:1288
-#: app/components/orders/order-detail.tsx:1333
+#: app/components/orders/order-detail.tsx:1284
+#: app/components/orders/order-detail.tsx:1296
+#: app/components/orders/order-detail.tsx:1341
 #: app/components/orders/provider-refund-dialog.tsx:368
 #: app/components/orders/record-order-refund-dialog.tsx:281
 #: app/components/reservations/payment-panel.tsx:625
@@ -45788,15 +45847,15 @@ msgstr "مبلغ الاسترداد"
 msgid "Refund failed"
 msgstr "فشل الاسترداد"
 
-#: app/components/orders/order-detail.tsx:466
+#: app/components/orders/order-detail.tsx:474
 msgid "Refund failed: {amount}"
 msgstr "فشل الاسترداد: {amount}"
 
-#: app/components/orders/order-detail.tsx:1294
+#: app/components/orders/order-detail.tsx:1302
 msgid "Refund failed."
 msgstr "فشل الاسترداد."
 
-#: app/components/orders/order-detail.tsx:1578
+#: app/components/orders/order-detail.tsx:1586
 msgid "Refund failed. You can try again."
 msgstr "فشل الاسترداد. يمكنك المحاولة مرة أخرى."
 
@@ -45822,15 +45881,15 @@ msgstr "استرداد مبالغ الطلبات عبر الإنترنت"
 msgid "Refund pending"
 msgstr "استرداد قيد الانتظار"
 
-#: app/components/orders/order-detail.tsx:1280
+#: app/components/orders/order-detail.tsx:1288
 msgid "Refund pending ({refundPendingMoney})"
 msgstr "استرداد قيد الانتظار ({refundPendingMoney})"
 
-#: app/components/orders/order-detail.tsx:464
+#: app/components/orders/order-detail.tsx:472
 msgid "Refund pending: {amount}"
 msgstr "استرداد قيد الانتظار: {amount}"
 
-#: app/components/orders/order-detail.tsx:1576
+#: app/components/orders/order-detail.tsx:1584
 msgid "Refund pending. It is still being processed."
 msgstr "الاسترداد قيد الانتظار. ما زال قيد المعالجة."
 
@@ -45847,11 +45906,11 @@ msgstr "استرداد قيد المعالجة"
 msgid "Refund queued"
 msgstr "استرداد في قائمة الانتظار"
 
-#: app/components/orders/order-detail.tsx:462
+#: app/components/orders/order-detail.tsx:470
 msgid "Refund recorded: {amount}"
 msgstr "تم تسجيل استرداد: {amount}"
 
-#: app/components/orders/order-detail.tsx:1598
+#: app/components/orders/order-detail.tsx:1606
 msgid "Refund recorded."
 msgstr "تم تسجيل الاسترداد."
 
@@ -45863,7 +45922,7 @@ msgstr "تم تسجيل الاسترداد. لم تكن هناك نقاط يجب
 msgid "Refund recorded. Points taken back: {taken}."
 msgstr "تم تسجيل الاسترداد. النقاط المسحوبة: {taken}."
 
-#: app/components/orders/order-detail.tsx:1579
+#: app/components/orders/order-detail.tsx:1587
 msgid "Refund sent to the guest's card."
 msgstr "تم إرسال المبلغ المسترد إلى بطاقة الضيف."
 
@@ -45875,7 +45934,7 @@ msgstr "استرداد الأصناف المتأثرة"
 msgid "Refund the buyer"
 msgstr "استرداد المبلغ للمشتري"
 
-#: app/components/orders/order-detail.tsx:1507
+#: app/components/orders/order-detail.tsx:1515
 msgid "Refund the guest?"
 msgstr "استرداد المبلغ للضيف؟"
 
@@ -45895,7 +45954,7 @@ msgstr "استرداد إلى البطاقة"
 msgid "Refund to the card"
 msgstr "استرداد إلى البطاقة"
 
-#: app/components/orders/order-detail.tsx:1266
+#: app/components/orders/order-detail.tsx:1274
 #: app/components/orders/order-problems.tsx:202
 #: app/components/orders/order-status.tsx:39
 #: app/components/print/print-order-labels.ts:21
@@ -45934,7 +45993,7 @@ msgstr "تم استرداد <0>{amount}</0>"
 msgid "Refunded after the deadline (%)"
 msgstr "المسترد بعد الموعد النهائي (%)"
 
-#: app/components/orders/order-detail.tsx:467
+#: app/components/orders/order-detail.tsx:475
 msgid "Refunded to card: {amount}"
 msgstr "تم الاسترداد إلى البطاقة: {amount}"
 
@@ -46065,7 +46124,7 @@ msgid "Rehiring…"
 msgstr "جارٍ إعادة التوظيف…"
 
 #: app/components/inventory/review-order-screen.tsx:812
-#: app/components/orders/order-detail.tsx:680
+#: app/components/orders/order-detail.tsx:688
 #: app/components/orders/waiting-lane.tsx:196
 #: app/components/phone-agent/call-suggestions.tsx:485
 #: app/components/privacy-banner.tsx:48
@@ -46097,7 +46156,7 @@ msgstr "مرفوض"
 msgid "Rejected {refused}"
 msgstr "مرفوضة {refused}"
 
-#: app/components/orders/order-detail.tsx:615
+#: app/components/orders/order-detail.tsx:623
 msgid "Rejected: {reason}"
 msgstr "مرفوض: {reason}"
 
@@ -46797,7 +46856,7 @@ msgstr "التجديد تلقائيًا"
 msgid "Renew it now or the app can be removed from the store."
 msgstr "جدّده الآن وإلا قد يُزال التطبيق من المتجر."
 
-#: app/components/dashboard/blocks/attention-block.tsx:412
+#: app/components/dashboard/blocks/attention-block.tsx:437
 msgid "Renew it so the app stays in the store."
 msgstr "جدّده ليبقى التطبيق في المتجر."
 
@@ -47324,7 +47383,7 @@ msgstr "سيتم حذف سجلات الحجوزات أيضاً"
 #: app/components/settings/cards/organization/integrations-card.tsx:63
 #: app/components/website/action-targets-card.tsx:78
 #: app/components/workspace-breadcrumb.tsx:75
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:985
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:986
 msgid "Reservations"
 msgstr "الحجوزات"
 
@@ -47711,7 +47770,7 @@ msgstr "النتائج"
 msgid "Results are not available right now."
 msgstr "النتائج غير متاحة حاليًا."
 
-#: app/components/dashboard/blocks/attention-block.tsx:584
+#: app/components/dashboard/blocks/attention-block.tsx:609
 #: app/components/inventory/repeat-orders-panel.tsx:248
 #: app/components/inventory/setup-import-flow.tsx:524
 #: app/components/reports/report-schedules-screen.tsx:354
@@ -47786,7 +47845,7 @@ msgstr "أعد النظر"
 #: app/components/reservations/waitlist/waitlist-settings.tsx:227
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:589
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1364
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:351
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:356
 #: app/routes/_app+/$orgSlug_+/reservations+/settings._index.tsx:240
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.floor-plan.tsx:199
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:743
@@ -47946,7 +48005,7 @@ msgstr "مراجعة المسودة"
 msgid "Review extracted menu"
 msgstr "مراجعة القائمة المستخرجة"
 
-#: app/components/dashboard/blocks/attention-block.tsx:423
+#: app/components/dashboard/blocks/attention-block.tsx:448
 msgid "Review Google edits or preferred ordering link changes."
 msgstr "راجع تعديلات Google أو تغييرات رابط الطلب المفضّل."
 
@@ -48660,6 +48719,7 @@ msgstr "المملكة العربية السعودية (KSA)"
 #: app/components/inventory/item-freshness-section.tsx:221
 #: app/components/inventory/supplier-form.tsx:389
 #: app/components/inventory/supplier-products.tsx:705
+#: app/components/locations/location-unstarted-call-card.tsx:196
 #: app/components/member-location-scope.tsx:290
 #: app/components/menu/drop-wizard/drop-drawers.tsx:399
 #: app/components/menu/drop-wizard/drop-drawers.tsx:593
@@ -49130,7 +49190,7 @@ msgstr "دفعات الفواتير المحفوظة"
 msgid "Saved offline and sent more than 12 hours later. Check the times."
 msgstr "حُفظ دون اتصال وأُرسل بعد أكثر من 12 ساعة. راجع الأوقات."
 
-#: app/components/orders/order-detail.tsx:1495
+#: app/components/orders/order-detail.tsx:1503
 msgid "Saved on the order. The guest is told only when an item ran out or the kitchen is closed."
 msgstr "يُحفظ على الطلب. يُبلَّغ الضيف فقط عند نفاد صنف أو إغلاق المطبخ."
 
@@ -49270,6 +49330,7 @@ msgstr "جارٍ الحفظ..."
 #: app/components/inventory/transfer-dialogs.tsx:333
 #: app/components/inventory/transfer-dialogs.tsx:734
 #: app/components/inventory/transfer-dialogs.tsx:969
+#: app/components/locations/location-unstarted-call-card.tsx:196
 #: app/components/loyalty/adjust-dialog.tsx:281
 #: app/components/loyalty/program-form.tsx:848
 #: app/components/loyalty/promotion-dialog.tsx:916
@@ -49580,7 +49641,7 @@ msgstr "الساعات المجدولة"
 msgid "Scheduled order due soon"
 msgstr "طلب مجدول يقترب موعده"
 
-#: app/components/dashboard/blocks/attention-block.tsx:226
+#: app/components/dashboard/blocks/attention-block.tsx:241
 msgid "Scheduled ordering"
 msgstr "الطلب المجدول"
 
@@ -50432,7 +50493,7 @@ msgstr "عرض قيمة المخزون وتكاليف الأصناف وتكلف�
 msgid "See what to use first"
 msgstr "اعرض ما يُستخدم أولًا"
 
-#: app/components/orders/order-detail.tsx:1238
+#: app/components/orders/order-detail.tsx:1246
 msgid "See what you receive"
 msgstr "اعرف صافي ما تستلمه"
 
@@ -51279,7 +51340,7 @@ msgstr "تنتهي الخدمة"
 
 #: app/components/locations/checkout-settings-cards.tsx:287
 #: app/components/locations/location-setting-labels.ts:21
-#: app/components/orders/order-detail.tsx:1135
+#: app/components/orders/order-detail.tsx:1143
 msgid "Service fee"
 msgstr "رسوم الخدمة"
 
@@ -51608,7 +51669,7 @@ msgstr "إعداد DNS"
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:395
 #: app/routes/_app+/$orgSlug_+/marketing+/calendar.tsx:174
 #: app/routes/_app+/$orgSlug_+/settings+/_layout.tsx:13
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:942
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:943
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6214
 msgid "Settings"
 msgstr "الإعدادات"
@@ -52871,7 +52932,7 @@ msgstr "المباع"
 msgid "Sold out"
 msgstr "نفدت الكمية"
 
-#: app/components/dashboard/blocks/attention-block.tsx:751
+#: app/components/dashboard/blocks/attention-block.tsx:776
 msgid "Sold out by stock: undo it in Inventory"
 msgstr "نفد بسبب المخزون: تراجع عنه من المخزون"
 
@@ -53314,7 +53375,7 @@ msgstr "الأيام الخاصة والإغلاقات"
 msgid "Special days and holiday schedules"
 msgstr "الأيام الخاصة وجداول العطلات"
 
-#: app/components/dashboard/blocks/attention-block.tsx:340
+#: app/components/dashboard/blocks/attention-block.tsx:365
 msgid "Special hours"
 msgstr "ساعات خاصة"
 
@@ -53761,7 +53822,7 @@ msgstr "بدء الطلب"
 msgid "Start over"
 msgstr "البدء من جديد"
 
-#: app/components/orders/order-detail.tsx:499
+#: app/components/orders/order-detail.tsx:507
 msgid "Start preparing"
 msgstr "بدء التحضير"
 
@@ -53819,7 +53880,7 @@ msgid "Start, continue and review stock counts."
 msgstr "ابدأ جرد المخزون وتابعه وراجعه."
 
 #: app/components/my-schedule/counts-view.tsx:74
-#: app/components/orders/order-steps-activity.ts:10
+#: app/components/orders/order-steps-activity.ts:13
 #: app/routes/_app+/$orgSlug_+/menu+/import.tsx:532
 msgid "Started"
 msgstr "بدأ"
@@ -53974,7 +54035,7 @@ msgstr "الإحصائيات"
 #: app/components/dashboard/blocks/status-block.tsx:30
 #: app/components/inventory/stock-list.tsx:202
 #: app/components/menu/menu-bulk-edit-sheet.tsx:603
-#: app/components/orders/order-detail.tsx:1242
+#: app/components/orders/order-detail.tsx:1250
 #: app/components/orders/order-history-tab.tsx:233
 #: app/components/orders/order-history-tab.tsx:378
 #: app/components/reports/report-schedules-screen.tsx:277
@@ -54537,7 +54598,7 @@ msgstr "الاشتراك غير نشط"
 msgid "Subscription Started"
 msgstr "بدأ الاشتراك"
 
-#: app/components/orders/order-detail.tsx:1072
+#: app/components/orders/order-detail.tsx:1080
 #: app/components/pos/ticket-settings.tsx:84
 #: app/components/pos/ticket-settings.tsx:291
 msgid "Subtotal"
@@ -54957,7 +55018,7 @@ msgstr "الطاولة {0} مشغولة بواسطة {1} ({2} أشخاص)"
 msgid "Table {createdTableLabel} created."
 msgstr "تم إنشاء الطاولة {createdTableLabel}."
 
-#: app/components/orders/order-detail.tsx:806
+#: app/components/orders/order-detail.tsx:814
 #: app/components/qr/open-tabs.tsx:369
 #: app/components/qr/open-tabs.tsx:1059
 #: app/components/qr/open-tabs.tsx:1147
@@ -55335,7 +55396,7 @@ msgstr "أُزيل"
 msgid "Taken off a bill paid entirely in cash and shown as its own line on the receipt and in reports. Check that your state and card agreements allow it."
 msgstr "يُخصم من الفاتورة التي تُدفع بالكامل نقدًا ويظهر كسطر مستقل في الإيصال والتقارير. تأكد من أن قوانين ولايتك واتفاقيات البطاقات لديك تسمح به."
 
-#: app/components/orders/order-steps-activity.ts:63
+#: app/components/orders/order-steps-activity.ts:66
 msgid "taken offline, at the till's time"
 msgstr "تم دون اتصال، بتوقيت الصندوق"
 
@@ -55450,7 +55511,7 @@ msgstr "المهام"
 msgid "Tasks to finish when someone joins."
 msgstr "مهام يجب إنجازها عند انضمام شخص جديد."
 
-#: app/components/orders/order-detail.tsx:1157
+#: app/components/orders/order-detail.tsx:1165
 #: app/components/pos/pos-day-report.tsx:275
 #: app/components/pos/ticket-settings.tsx:86
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:384
@@ -56223,6 +56284,7 @@ msgstr "لم ينجح ذلك"
 #: app/components/locations/location-catering-card.tsx:114
 #: app/components/locations/location-catering-card.tsx:184
 #: app/components/locations/location-order-alerts-card.tsx:128
+#: app/components/locations/location-unstarted-call-card.tsx:94
 #: app/components/orders/catering-details.tsx:74
 #: app/components/orders/catering-panel.tsx:642
 #: app/components/orders/catering-panel.tsx:656
@@ -56871,6 +56933,10 @@ msgstr "تم إلغاء الرسالة الجماعية."
 msgid "The button opens your menu with the code applied in the cart. If the coupon expires or is switched off, the popup stops showing."
 msgstr "يفتح الزر قائمتك مع تطبيق الرمز في السلة. إذا انتهت القسيمة أو أُوقفت، تتوقف النافذة عن الظهور."
 
+#: app/components/orders/order-steps-activity.ts:110
+msgid "The call could not be placed"
+msgstr "تعذّر إجراء المكالمة"
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:125
 msgid "The call got a tag you marked important."
 msgstr "حصلت المكالمة على وسم حددته كمهم."
@@ -57487,7 +57553,7 @@ msgstr "طلب الضيف تلقي الرسائل التسويقية عبر ال
 msgid "The guest attached a photo that cannot be shown right now."
 msgstr "أرفق الضيف صورة لا يمكن عرضها الآن."
 
-#: app/components/orders/order-detail.tsx:1305
+#: app/components/orders/order-detail.tsx:1313
 msgid "The guest disputed this payment with their card issuer, so it cannot be refunded here until the dispute is settled."
 msgstr "اعترض الضيف على هذه الدفعة لدى مُصدر بطاقته، لذا لا يمكن استردادها من هنا حتى تُسوّى المنازعة."
 
@@ -57846,11 +57912,11 @@ msgstr "الميكروفون محظور. اسمح به من إعدادات ال�
 msgid "The minimum and maximum don't fit this choice."
 msgstr "الحدان الأدنى والأقصى لا يناسبان هذا الخيار."
 
-#: app/components/orders/order-detail.tsx:1337
+#: app/components/orders/order-detail.tsx:1345
 msgid "The money goes back to the guest's card through your payment provider."
 msgstr "يعود المبلغ إلى بطاقة الضيف عبر مزوّد الدفع الخاص بك."
 
-#: app/components/orders/order-detail.tsx:1527
+#: app/components/orders/order-detail.tsx:1535
 #: app/components/orders/provider-refund-dialog.tsx:314
 msgid "The money goes back to the guest's card through your payment provider. Card and payment provider fees are usually not returned to you."
 msgstr "يعود المبلغ إلى بطاقة الضيف عبر مزوّد الدفع الخاص بك. وعادةً لا تُردّ إليك رسوم البطاقة ومزوّد الدفع."
@@ -58791,6 +58857,10 @@ msgstr "تنص الشروط أصلًا على أن العربون وقواعد �
 #: app/components/social/social-labels.ts:97
 msgid "The terms are at most {GOOGLE_TERMS_MAX} characters."
 msgstr "الحد الأقصى للشروط والأحكام هو {GOOGLE_TERMS_MAX} حرف."
+
+#: app/components/locations/location-unstarted-call-card.tsx:37
+msgid "The test call could not be placed. Try again in a moment."
+msgstr "تعذّر إجراء المكالمة التجريبية. حاول مرة أخرى بعد قليل."
 
 #: app/utils/marketing/campaign-send.server.ts:287
 msgid "The test could not be sent. Try again."
@@ -60027,6 +60097,10 @@ msgstr "هذه هي نقطة نهاية خادم MCP الفريدة لمنظمت
 msgid "This is your primary domain. Make another one primary first, or disconnect everything."
 msgstr "هذا هو نطاقك الأساسي. اجعل نطاقًا آخر أساسيًا أولًا، أو افصل كل شيء."
 
+#: app/components/locations/location-unstarted-call-card.tsx:38
+msgid "This isn't available for this location."
+msgstr "هذا غير متاح لهذا الفرع."
+
 #: app/routes/_app+/$orgSlug_+/menu+/tidy.tsx:151
 msgid "This isn't used anywhere."
 msgstr "هذا غير مستخدم في أي مكان."
@@ -60182,8 +60256,8 @@ msgstr "هذا يستخدم تكلفة أدخلها شخص ما يدويًا. ت
 msgid "this option"
 msgstr "هذا الخيار"
 
-#: app/components/orders/order-detail.tsx:399
-#: app/components/orders/order-detail.tsx:946
+#: app/components/orders/order-detail.tsx:406
+#: app/components/orders/order-detail.tsx:954
 msgid "This order can't be pushed back any further."
 msgstr "لا يمكن تأجيل هذا الطلب أكثر من ذلك."
 
@@ -60195,15 +60269,15 @@ msgstr "لا يمكن تغيير هذا الطلب."
 msgid "This order cannot be refunded through the payment provider."
 msgstr "لا يمكن استرداد مبلغ هذا الطلب عبر مزوّد الدفع."
 
-#: app/components/orders/order-detail.tsx:395
+#: app/components/orders/order-detail.tsx:402
 msgid "This order changed on another screen. Check the new time and try again."
 msgstr "تغيّر هذا الطلب على شاشة أخرى. تحقق من الوقت الجديد وحاول مرة أخرى."
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:336
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:341
 msgid "This order could not be loaded."
 msgstr "تعذر تحميل هذا الطلب."
 
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:334
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:339
 msgid "This order does not exist or was removed."
 msgstr "هذا الطلب غير موجود أو تمت إزالته."
 
@@ -60237,7 +60311,7 @@ msgstr "يتم إرسال هذا الطلب الآن. انتظر لحظة ثم �
 msgid "This order is changing right now. Refresh and try again."
 msgstr "هذا الطلب يتغيّر الآن. حدّث الصفحة وحاول مجددًا."
 
-#: app/components/orders/order-detail.tsx:401
+#: app/components/orders/order-detail.tsx:408
 msgid "This order is finished, so its time can't change."
 msgstr "انتهى هذا الطلب، لذا لا يمكن تغيير وقته."
 
@@ -60245,11 +60319,11 @@ msgstr "انتهى هذا الطلب، لذا لا يمكن تغيير وقته.
 msgid "This order is too long for a WhatsApp link. Copy the text and paste it into the chat."
 msgstr "هذا الطلب أطول من أن يُرسل برابط واتساب. انسخ النص والصقه في المحادثة."
 
-#: app/components/orders/order-detail.tsx:664
+#: app/components/orders/order-detail.tsx:672
 msgid "This order is waiting for you to accept it."
 msgstr "هذا الطلب ينتظر قبولك."
 
-#: app/components/orders/order-detail.tsx:419
+#: app/components/orders/order-detail.tsx:426
 msgid "This order needs a manual check before it goes ahead. Start preparing to accept it, or cancel it."
 msgstr "يحتاج هذا الطلب إلى مراجعة يدوية قبل المتابعة. ابدأ التحضير لقبوله، أو ألغِه."
 
@@ -61340,14 +61414,14 @@ msgstr "المنطقة الزمنية"
 msgid "Timing and notes"
 msgstr "التوقيت والملاحظات"
 
-#: app/components/orders/order-detail.tsx:1166
+#: app/components/orders/order-detail.tsx:1174
 #: app/components/pos/ticket-settings.tsx:87
 #: app/components/pos/ticket-settings.tsx:297
 #: app/routes/_app+/$orgSlug_+/settings+/payments-calculator.tsx:301
 msgid "Tip"
 msgstr "البقشيش"
 
-#: app/components/orders/order-detail.tsx:1165
+#: app/components/orders/order-detail.tsx:1173
 msgid "Tip ({tipPercent}%)"
 msgstr "البقشيش ({tipPercent}%)"
 
@@ -61479,7 +61553,7 @@ msgstr "لتغييره، اطلب من الإدارة العليا تغيير ا
 msgid "To divide"
 msgstr "للتقسيم"
 
-#: app/components/dashboard/blocks/attention-block.tsx:564
+#: app/components/dashboard/blocks/attention-block.tsx:589
 #: app/components/inventory/prep-screen.tsx:437
 #: app/components/inventory/prep-screen.tsx:576
 #: app/components/inventory/setup-checklist.tsx:149
@@ -61770,7 +61844,7 @@ msgstr "الإضافات والصلصات وخيارات أخرى على الع�
 #: app/components/inventory/invoice-inbox-panel.tsx:456
 #: app/components/inventory/review-order-screen.tsx:1001
 #: app/components/notes-chart.tsx:69
-#: app/components/orders/order-detail.tsx:1185
+#: app/components/orders/order-detail.tsx:1193
 #: app/components/orders/order-history-tab.tsx:384
 #: app/components/pos/ticket-settings.tsx:88
 #: app/components/pos/ticket-settings.tsx:299
@@ -62165,7 +62239,7 @@ msgstr "جرّب تعديل البحث أو الفلتر."
 #: app/components/ai/global-ai-panel.tsx:92
 #: app/components/chat/chat-view.tsx:680
 #: app/components/customers/people-list-screen.tsx:448
-#: app/components/dashboard/blocks/attention-block.tsx:703
+#: app/components/dashboard/blocks/attention-block.tsx:728
 #: app/components/hiring/applicants-page.tsx:406
 #: app/components/hiring/candidate-sheet.tsx:113
 #: app/components/inventory/compare-panel.tsx:49
@@ -62193,7 +62267,7 @@ msgstr "جرّب تعديل البحث أو الفلتر."
 #: app/components/menu/delete-effects.tsx:468
 #: app/components/menu/delete-effects.tsx:543
 #: app/components/menu/menu-review-stack.tsx:907
-#: app/components/orders/order-detail.tsx:1331
+#: app/components/orders/order-detail.tsx:1339
 #: app/components/phone-agent/call-detail-sheet.tsx:378
 #: app/components/phone-agent/call-recording-player.tsx:154
 #: app/components/phone-agent/call-suggestions.tsx:157
@@ -62787,8 +62861,8 @@ msgstr "تعذّر تحميل هذه المكالمة. حاول مرة أخرى.
 msgid "Unable to search calls. Try again."
 msgstr "تعذّر البحث في المكالمات. حاول مرة أخرى."
 
-#: app/components/orders/order-detail.tsx:404
-#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:207
+#: app/components/orders/order-detail.tsx:411
+#: app/routes/_app+/$orgSlug_+/orders_.$orderId.tsx:212
 #: app/utils/orders/acceptance.ts:63
 msgid "Unable to update this order. Refresh and try again."
 msgstr "تعذّر تحديث هذا الطلب. حدّث الصفحة وحاول مرة أخرى."
@@ -63301,7 +63375,7 @@ msgstr "حتى أعيد تشغيله"
 msgid "Until I turn it off"
 msgstr "حتى أوقفه بنفسي"
 
-#: app/components/dashboard/blocks/attention-block.tsx:352
+#: app/components/dashboard/blocks/attention-block.tsx:377
 msgid "Until someone turns it off."
 msgstr "حتى يوقفه أحد."
 
@@ -63451,7 +63525,7 @@ msgstr "التحديث من Canva"
 msgid "Update from menu"
 msgstr "التحديث من القائمة"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:909
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:910
 msgid "Update location details, hours, and fulfillment preferences."
 msgstr "حدّث تفاصيل الفرع وساعاته وتفضيلات التنفيذ."
 
@@ -63759,7 +63833,7 @@ msgid "Uptime"
 msgstr "مدة التشغيل"
 
 #: ../../packages/marketing/src/components/ai/ai-draft-dialog.tsx:133
-#: app/components/dashboard/blocks/attention-block.tsx:562
+#: app/components/dashboard/blocks/attention-block.tsx:587
 msgid "Urgent"
 msgstr "عاجل"
 
@@ -63788,6 +63862,10 @@ msgstr "الرابط:"
 #: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:379
 msgid "US (oz, lb, fl oz, qt, gal)"
 msgstr "أمريكي (أونصة، رطل، أونصة سائلة، كوارت، جالون)"
+
+#: app/components/locations/location-unstarted-call-card.tsx:149
+msgid "US and Canadian numbers only."
+msgstr "أرقام الولايات المتحدة وكندا فقط."
 
 #: app/components/inventory/recipe-lines.tsx:270
 msgid "Usable %"
@@ -63958,6 +64036,10 @@ msgstr "استخدم اسم منطقة زمنية مثل America/New_York."
 #: app/components/phone-agent/settings-page.tsx:137
 msgid "Use a US or Canada phone number."
 msgstr "استخدم رقم هاتف من الولايات المتحدة أو كندا."
+
+#: app/components/locations/location-unstarted-call-card.tsx:34
+msgid "Use a US or Canadian number, like (415) 555-0123."
+msgstr "استخدم رقمًا أمريكيًا أو كنديًا، مثل (415) 555-0123."
 
 #: app/components/dashboard/dashboard-empty-state.tsx:37
 msgid "Use Add block to put stats, charts and reports on it."
@@ -64394,7 +64476,7 @@ msgstr "أدوات الأكل والمناديل"
 msgid "Utensils answer"
 msgstr "إجابة أدوات الطعام"
 
-#: app/components/orders/order-detail.tsx:884
+#: app/components/orders/order-detail.tsx:892
 #: app/components/pos/ticket-settings.tsx:235
 msgid "Utensils: yes"
 msgstr "أدوات: نعم"
@@ -64574,7 +64656,7 @@ msgstr "إثبات ملكية هذا الملف على Google"
 msgid "Verify your business line"
 msgstr "تحقق من خط نشاطك التجاري"
 
-#: app/components/dashboard/blocks/attention-block.tsx:399
+#: app/components/dashboard/blocks/attention-block.tsx:424
 msgid "Verify, reconnect, or retry syncing this Google listing."
 msgstr "أثبت الملكية أو أعد الربط أو أعد محاولة مزامنة ملف Google هذا."
 
@@ -64658,7 +64740,7 @@ msgstr "عرض"
 msgid "View all"
 msgstr "عرض الكل"
 
-#: app/components/orders/order-detail.tsx:764
+#: app/components/orders/order-detail.tsx:772
 msgid "View all orders"
 msgstr "عرض كل الطلبات"
 
@@ -64702,7 +64784,7 @@ msgstr "عرض الاختلافات"
 msgid "View discounts"
 msgstr "عرض الخصومات"
 
-#: app/components/orders/order-detail.tsx:1313
+#: app/components/orders/order-detail.tsx:1321
 msgid "View disputes"
 msgstr "عرض النزاعات"
 
@@ -65171,7 +65253,7 @@ msgstr "بانتظار الجهاز اللوحي…"
 msgid "Waiting for the terminal…"
 msgstr "في انتظار الجهاز…"
 
-#: app/components/orders/order-detail.tsx:659
+#: app/components/orders/order-detail.tsx:667
 #: app/components/orders/order-problems.tsx:196
 #: app/components/orders/waiting-lane.tsx:121
 msgid "Waiting for you"
@@ -65762,7 +65844,7 @@ msgstr "تعذّر التحقق من السجلات"
 msgid "We could not write a draft right now. Please try again."
 msgstr "تعذرت كتابة مسودة الآن. يرجى المحاولة مرة أخرى."
 
-#: app/components/dashboard/blocks/attention-block.tsx:758
+#: app/components/dashboard/blocks/attention-block.tsx:783
 msgid "We couldn't check which dishes inventory took off. Try again in a moment."
 msgstr "تعذر التحقق من الأطباق التي أزالها المخزون. حاول بعد لحظات."
 
@@ -67121,7 +67203,7 @@ msgid "Why is it being corrected?"
 msgstr "لماذا يتم التصحيح؟"
 
 #: app/components/inventory/review-order-screen.tsx:1322
-#: app/components/orders/order-detail.tsx:1493
+#: app/components/orders/order-detail.tsx:1501
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.deliveries.$deliveryId.tsx:620
 msgid "Why is it cancelled?"
 msgstr "لماذا أُلغيت؟"
@@ -68335,6 +68417,10 @@ msgstr "تسجّل الدخول إلى Canva وتسمح بالوصول. تُنس
 msgid "You told your manager. They will look at it."
 msgstr "أخبرت مديرك. سيطّلع عليها."
 
+#: app/components/locations/location-unstarted-call-card.tsx:36
+msgid "You tried that a few times already. Wait a little and try again."
+msgstr "جرّبت ذلك عدة مرات بالفعل. انتظر قليلًا ثم حاول مرة أخرى."
+
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.levels.tsx:527
 #~ msgid "You use about <0>{weekly}</0> a week."
 #~ msgstr "تستخدم نحو <0>{weekly}</0> في الأسبوع."
@@ -68419,11 +68505,11 @@ msgstr "تم إرسال ردك."
 msgid "Your API key has been created successfully. Copy it now - you won't be able to see it again."
 msgstr "تم إنشاء مفتاح API بنجاح. انسخه الآن - لن تتمكن من رؤيته مرة أخرى."
 
-#: app/components/dashboard/blocks/attention-block.tsx:411
+#: app/components/dashboard/blocks/attention-block.tsx:436
 msgid "Your app’s developer account expires soon"
 msgstr "حساب المطوّر لتطبيقك سينتهي قريبًا"
 
-#: app/components/dashboard/blocks/attention-block.tsx:404
+#: app/components/dashboard/blocks/attention-block.tsx:429
 msgid "Your app’s store account needs attention"
 msgstr "حساب المتجر لتطبيقك يحتاج إلى انتباه"
 
@@ -68511,7 +68597,7 @@ msgstr "تم حفظ تغييراتك، لكن تعذّر تحميل رموز QR 
 msgid "Your connected POS manages menus for this delivery store."
 msgstr "نظام نقطة البيع المتصل يدير القوائم لهذا المتجر."
 
-#: app/components/dashboard/blocks/attention-block.tsx:290
+#: app/components/dashboard/blocks/attention-block.tsx:315
 msgid "Your custom domain has a problem"
 msgstr "توجد مشكلة في نطاقك الخاص"
 
@@ -68660,7 +68746,7 @@ msgstr "مكتبة الوسائط فارغة"
 msgid "Your menu has no dishes to feature yet."
 msgstr "لا توجد أطباق في قائمتك لعرضها بعد."
 
-#: app/components/dashboard/blocks/attention-block.tsx:310
+#: app/components/dashboard/blocks/attention-block.tsx:335
 msgid "Your menu health score is {score}"
 msgstr "درجة صحة قائمتك {score}"
 
@@ -68736,7 +68822,7 @@ msgstr "ستظهر صفحتك هنا"
 msgid "Your payment is being confirmed. This page updates in a moment."
 msgstr "يجري تأكيد دفعتك. ستتحدّث هذه الصفحة بعد لحظات."
 
-#: app/components/dashboard/blocks/attention-block.tsx:245
+#: app/components/dashboard/blocks/attention-block.tsx:260
 msgid "Your payment provider requires information to keep payments and payouts running."
 msgstr "يطلب مزوّد الدفع معلومات إضافية للحفاظ على استمرار المدفوعات والتحويلات."
 
@@ -68900,7 +68986,7 @@ msgstr "يعود موقعك إلى عنوانه على Menuza."
 msgid "Your site is being set up on it. This page updates as it goes live."
 msgstr "يجري إعداد موقعك عليه. تتحدث هذه الصفحة عندما يبدأ بالعمل."
 
-#: app/components/dashboard/blocks/attention-block.tsx:285
+#: app/components/dashboard/blocks/attention-block.tsx:310
 msgid "Your site is not published"
 msgstr "موقعك غير منشور"
 

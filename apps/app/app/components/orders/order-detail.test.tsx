@@ -449,6 +449,33 @@ describe('OrderDetail refunds', () => {
 		expect(activity).toHaveTextContent('Cold salmon')
 	})
 
+	it('logs the calls made about an order nobody started, with who confirmed (#258)', () => {
+		const at = Date.parse('2026-10-19T10:00:00.000Z')
+		show(handoff(), {
+			phoneCalls: [
+				{
+					attempt: 1,
+					status: 'unanswered',
+					at,
+					endedAt: at + 30_000,
+					confirmedAt: null,
+				},
+				{
+					attempt: 2,
+					status: 'confirmed',
+					at: at + 180_000,
+					endedAt: at + 200_000,
+					confirmedAt: at + 195_000,
+				},
+			],
+		})
+		const activity = screen.getByTestId('order-timeline')
+		expect(activity).toHaveTextContent('Called the restaurant (attempt 1)')
+		expect(activity).toHaveTextContent('Nobody answered')
+		expect(activity).toHaveTextContent('Called the restaurant (attempt 2)')
+		expect(activity).toHaveTextContent('Confirmed by phone')
+	})
+
 	it('reads Refunded once everything paid came back and offers no more', () => {
 		show(handoff({ refundedCents: 4583 }), { onRecordRefund: vi.fn() })
 		expect(screen.getByTestId('order-payment-status')).toHaveTextContent(

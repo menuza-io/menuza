@@ -164,3 +164,46 @@ describe('resolveOrgId for guest photos operator JWT and popular/guest-photo tic
 		}
 	})
 })
+
+describe('resolveOrgId for the unstarted-order call (#258)', () => {
+	const orgId = 'clw9x0a12000008l00call001'
+
+	it('routes the provider callbacks by the organization id in the query, and refuses a made-up one', async () => {
+		for (const kind of ['gather', 'status']) {
+			expect(
+				await resolveOrgId(
+					request(
+						`/webhooks/order-call/twilio/${kind}?o=${orgId}&ref=abcdefgh1234&l=en`,
+					),
+					env,
+				),
+			).toBe(orgId)
+		}
+		expect(
+			await resolveOrgId(
+				request(
+					'/webhooks/order-call/twilio/gather?o=%3Cscript%3E&ref=abcdefgh1234',
+				),
+				env,
+			),
+		).toBeNull()
+		expect(
+			await resolveOrgId(
+				request('/webhooks/order-call/twilio/gather?ref=abcdefgh1234'),
+				env,
+			),
+		).toBeNull()
+	})
+
+	it('routes the App\'s "Call me now" test by the organization in its body', async () => {
+		const res = await resolveOrgId(
+			new Request('https://tenant.example.test/api/order-calls/test', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ orgId }),
+			}),
+			env,
+		)
+		expect(res).toBe(orgId)
+	})
+})

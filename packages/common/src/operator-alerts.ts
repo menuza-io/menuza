@@ -355,6 +355,16 @@ export const ordersAlertSettingsSchema = z.object({
 			openIntervals: z
 				.array(z.object({ startMs: z.number(), endMs: z.number() }))
 				.nullable(),
+			/**
+			 * #258: "call us if an order is not started" is on for this location
+			 * (the flag, the switch, a number to ring and a supported region all
+			 * hold). The wait is minutes after the order should have been started.
+			 * The number and the policy stay in the App: the region asks per order.
+			 */
+			unstartedCall: z
+				.object({ waitMinutes: z.number().int().min(1).max(60) })
+				.nullable()
+				.optional(),
 			/** #300: the alert threshold, when "tell me about large orders" is on. */
 			largeOrder: z
 				.object({

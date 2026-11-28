@@ -26,6 +26,7 @@ function data(overrides: Partial<AttentionData> = {}): AttentionData {
 		regional: {
 			paymentReview: true,
 			orderProblems: false,
+			orderCalls: false,
 			callFollowUps: false,
 			inventoryCounts: false,
 			offlineTablets: false,
@@ -137,6 +138,7 @@ describe('AttentionBlock', () => {
 				regional: {
 					paymentReview: false,
 					orderProblems: true,
+					orderCalls: false,
 					callFollowUps: false,
 					inventoryCounts: false,
 					offlineTablets: false,
@@ -150,6 +152,70 @@ describe('AttentionBlock', () => {
 		expect(item.querySelector('a')?.getAttribute('href')).toContain(
 			'/orders/problems',
 		)
+	})
+
+	it('flags an order still New after both calls went unanswered, as urgent and not dismissible (#258)', async () => {
+		fetchMock.mockImplementation(async (input: unknown) => {
+			if (String(input).endsWith('/orders-token')) {
+				return new Response(
+					JSON.stringify({
+						jwt: 'orders.jwt',
+						tenantApiUrl: 'http://tenant.test',
+					}),
+				)
+			}
+			return new Response(
+				JSON.stringify({
+					locations: [],
+					problems: [],
+					unansweredCalls: [
+						{ locationId: 'loc_olaya', count: 2 },
+						{ locationId: 'loc_unknown', count: 4 },
+					],
+				}),
+			)
+		})
+		renderBlock(
+			data({
+				regional: {
+					paymentReview: false,
+					orderProblems: false,
+					orderCalls: true,
+					callFollowUps: false,
+					inventoryCounts: false,
+					offlineTablets: false,
+				},
+			}),
+		)
+		const item = await screen.findByTestId(
+			'attention-item-order_call_unanswered',
+		)
+		expect(item).toHaveTextContent(
+			'2 orders at Olaya have not been started, and nobody answered our calls',
+		)
+		expect(item.querySelector('a')?.getAttribute('href')).toContain('/orders')
+		// Urgent items have no dismiss button.
+		expect(within(item).queryByRole('button', { name: /dismiss/i })).toBeNull()
+		// A location this viewer does not have is left out.
+		expect(
+			screen.getAllByTestId('attention-item-order_call_unanswered'),
+		).toHaveLength(1)
+	})
+
+	it('does not ask for unanswered calls when the feature is off for the viewer (#258)', async () => {
+		renderBlock(
+			data({
+				regional: {
+					paymentReview: false,
+					orderProblems: false,
+					orderCalls: false,
+					callFollowUps: false,
+					inventoryCounts: false,
+					offlineTablets: false,
+				},
+			}),
+		)
+		expect(fetchMock).not.toHaveBeenCalled()
 	})
 
 	it('shows nothing for reports that are still within their first day', async () => {
@@ -174,6 +240,7 @@ describe('AttentionBlock', () => {
 				regional: {
 					paymentReview: false,
 					orderProblems: true,
+					orderCalls: false,
 					callFollowUps: false,
 					inventoryCounts: false,
 					offlineTablets: false,
@@ -224,6 +291,7 @@ describe('AttentionBlock', () => {
 				regional: {
 					paymentReview: false,
 					orderProblems: false,
+					orderCalls: false,
 					callFollowUps: false,
 					inventoryCounts: false,
 					offlineTablets: true,
@@ -271,6 +339,7 @@ describe('AttentionBlock', () => {
 				regional: {
 					paymentReview: false,
 					orderProblems: false,
+					orderCalls: false,
 					callFollowUps: false,
 					inventoryCounts: false,
 					offlineTablets: true,
@@ -296,6 +365,7 @@ describe('AttentionBlock', () => {
 				regional: {
 					paymentReview: false,
 					orderProblems: false,
+					orderCalls: false,
 					callFollowUps: false,
 					inventoryCounts: false,
 					offlineTablets: false,

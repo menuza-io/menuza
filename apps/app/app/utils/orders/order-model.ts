@@ -266,6 +266,20 @@ export const orderTimelineEntrySchema = z.object({
 })
 export type OrderTimelineEntry = z.infer<typeof orderTimelineEntrySchema>
 
+/**
+ * One call the region placed about an order nobody had started (#258), from
+ * `GET /operator/orders/:id`: the attempt, how it ended and when. No number, no
+ * name; the order's history shows it as a plain line.
+ */
+export const orderPhoneCallSchema = z.object({
+	attempt: z.number(),
+	status: z.string(),
+	at: z.number(),
+	endedAt: z.number().nullable(),
+	confirmedAt: z.number().nullable(),
+})
+export type OrderPhoneCall = z.infer<typeof orderPhoneCallSchema>
+
 export type AppliedOrderDiscount = {
 	discountId: string
 	name: string

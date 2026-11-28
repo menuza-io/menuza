@@ -456,6 +456,18 @@ export async function resolveOrgId(
 		return orgIdFromJsonBody(request)
 	}
 
+	// "Call us if an order is not started" (#258): the App's "Call me now" test
+	// names its organization in the body (INTERNAL_COMMAND_TOKEN is checked in
+	// the handler); the provider's signed callbacks name it in the query (`o`),
+	// and the handler verifies the signature before it reads anything else.
+	if (pathname === '/api/order-calls/test') {
+		return orgIdFromJsonBody(request)
+	}
+	if (pathname.startsWith('/webhooks/order-call/')) {
+		const orgId = url.searchParams.get('o') ?? ''
+		return TENANT_ORG_ID_PATTERN.test(orgId) ? orgId : null
+	}
+
 	// Hourly staff tick: a body orgId runs that organization in its Durable
 	// Object; no orgId means the edge fans out to every organization.
 	if (pathname === '/api/staff/tick') {
