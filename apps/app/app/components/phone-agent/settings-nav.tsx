@@ -10,7 +10,7 @@ import { TestCallButton } from './test-call-sheet.tsx'
 export const PHONE_AGENT_LAYOUT_ROUTE_ID =
 	'routes/_app+/$orgSlug_+/phone-agent+/_layout'
 
-export type PhoneAgentSettingsTab = 'agent' | 'knowledge' | 'handling'
+export type PhoneAgentSettingsTab = 'agent' | 'knowledge' | 'handling' | 'usage'
 
 export function usePhoneAgentLayoutData() {
 	return useRouteLoaderData<typeof layoutLoader>(PHONE_AGENT_LAYOUT_ROUTE_ID)
@@ -60,6 +60,16 @@ export function PhoneAgentSettingsHeader({
 			to: `${base}/handling`,
 			label: <Trans>Call handling</Trans>,
 		},
+		// Usage and cost are for the people who manage billing (#308).
+		...(layout?.canViewUsage
+			? [
+					{
+						id: 'usage' as const,
+						to: `${base}/usage`,
+						label: <Trans>Usage</Trans>,
+					},
+				]
+			: []),
 	]
 
 	return (

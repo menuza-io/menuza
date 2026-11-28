@@ -21,7 +21,7 @@ msgstr "Close assistant"
 
 #. js-lingui-explicit-id
 #: app/components/ai/global-ai-panel.tsx:121
-#: app/components/ai/global-ai-panel.tsx:531
+#: app/components/ai/global-ai-panel.tsx:525
 msgid "Exit full screen"
 msgstr "Exit full screen"
 
@@ -31,7 +31,7 @@ msgid "Open full screen"
 msgstr "Open full screen"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:543
+#: app/components/ai/global-ai-panel.tsx:537
 msgid "AI assistant"
 msgstr "AI assistant"
 
@@ -1103,6 +1103,10 @@ msgstr "{0} / 178 chars"
 msgid "{0} blocks · rendered in your website branding"
 msgstr "{0} blocks · rendered in your website branding"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:206
+#~ msgid "{0} calls, {included} included"
+#~ msgstr "{0} calls, {included} included"
+
 #. placeholder {0}: categoryList.length
 #. placeholder {0}: filteredCategories.length
 #: app/routes/_app+/$orgSlug_+/menu+/_index.tsx:563
@@ -1122,6 +1126,14 @@ msgstr "{0} categories"
 #: app/routes/_app+/$orgSlug_+/menu+/drops._index.tsx:414
 msgid "{0} drops"
 msgstr "{0} drops"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:215
+#~ msgid "{0} each beyond what is included"
+#~ msgstr "{0} each beyond what is included"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:61
+#~ msgid "{0} extra, about {money}"
+#~ msgstr "{0} extra, about {money}"
 
 #. placeholder {0}: pendingLockedMove.reservation.guestName
 #: app/routes/_app+/$orgSlug_+/reservations+/timeline.tsx:830
@@ -1143,10 +1155,18 @@ msgstr "{0} menus"
 msgid "{0} min"
 msgstr "{0} min"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:316
+#~ msgid "{0} minutes, {1} calls"
+#~ msgstr "{0} minutes, {1} calls"
+
 #. placeholder {0}: filteredGroups.length
 #: app/routes/_app+/$orgSlug_+/menu+/modifiers._index.tsx:573
 msgid "{0} modifier groups"
 msgstr "{0} modifier groups"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:55
+#~ msgid "{0} of {1} included minutes used"
+#~ msgstr "{0} of {1} included minutes used"
 
 #. placeholder {0}: campaign.recipients.length
 #. placeholder {1}: campaign.targetAudienceCount
@@ -1165,6 +1185,10 @@ msgstr "{0} of {1} text sends used"
 #: app/components/settings/cards/organization/marketing-texts-card.tsx:56
 msgid "{0} of {1} text sends used this month"
 msgstr "{0} of {1} text sends used this month"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:270
+#~ msgid "{0} of {included} included minutes used"
+#~ msgstr "{0} of {included} included minutes used"
 
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:759
 #~ msgid "{0} pushed"
@@ -1393,6 +1417,10 @@ msgstr "{breakCount} break rules"
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:1208
 msgid "{bucketVal} min"
 msgstr "{bucketVal} min"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:210
+msgid "{calls} calls, {included} included"
+msgstr "{calls} calls, {included} included"
 
 #: app/components/staff/schedule/publication-history.tsx:228
 msgid "{cancelled, plural, one {# removed} other {# removed}}"
@@ -1766,6 +1794,14 @@ msgstr "{date} is marked closed but still lists hours"
 msgid "{date} is marked open but has no hours"
 msgstr "{date} is marked open but has no hours"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:66
+#~ msgid "{date}: {0} minutes, {1} calls"
+#~ msgstr "{date}: {0} minutes, {1} calls"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:67
+msgid "{date}: {minutes} minutes, {calls} calls"
+msgstr "{date}: {minutes} minutes, {calls} calls"
+
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:931
 msgid "{date}: {start}–{end}"
 msgstr "{date}: {start}–{end}"
@@ -1839,7 +1875,7 @@ msgstr "{days} days"
 msgid "{days}, {from} to {to}"
 msgstr "{days}, {from} to {to}"
 
-#: app/components/ui/notification-bell.tsx:168
+#: app/components/ui/notification-bell.tsx:173
 msgid "{days}d ago"
 msgstr ""
 
@@ -1993,6 +2029,10 @@ msgstr "{excluded, plural, one {# record is left out of this ratio because it ha
 msgid "{expiringCount} certificates are expiring or have expired"
 msgstr "{expiringCount} certificates are expiring or have expired"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:218
+msgid "{extraRate} each beyond what is included"
+msgstr "{extraRate} each beyond what is included"
+
 #: app/components/staff/timesheets/review-queue.tsx:122
 #: app/components/staff/timesheets/timesheets-page.tsx:420
 msgid "{failed, plural, one {# card changed while you were looking. Reloaded.} other {# cards changed while you were looking. Reloaded.}}"
@@ -2115,7 +2155,7 @@ msgstr "{hours}h"
 msgid "{hours}h {rest}m"
 msgstr "{hours}h {rest}m"
 
-#: app/components/ui/notification-bell.tsx:164
+#: app/components/ui/notification-bell.tsx:169
 msgid "{hours}h ago"
 msgstr ""
 
@@ -2331,13 +2371,29 @@ msgstr "{minutes} min"
 msgid "{minutes} minutes"
 msgstr "{minutes} minutes"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:313
+msgid "{minutes} minutes, {locationCalls} calls"
+msgstr "{minutes} minutes, {locationCalls} calls"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:178
 msgid "{minutes}m {remainingSec}s"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:160
+#: app/components/ui/notification-bell.tsx:165
 msgid "{minutes}m ago"
 msgstr ""
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:62
+msgid "{minutesExtra} extra, about {money}"
+msgstr "{minutesExtra} extra, about {money}"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:265
+msgid "{minutesUsed} of {included} included minutes used"
+msgstr "{minutesUsed} of {included} included minutes used"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:56
+msgid "{minutesUsed} of {minutesIncluded} included minutes used"
+msgstr "{minutesUsed} of {minutesIncluded} included minutes used"
 
 #: app/routes/_app+/$orgSlug_+/menu+/items._index.tsx:641
 msgid "{missingCalorieCount} dishes are missing calories."
@@ -2346,6 +2402,10 @@ msgstr "{missingCalorieCount} dishes are missing calories."
 #: app/routes/_app+/$orgSlug_+/menu+/calories.tsx:193
 msgid "{missingCount} dishes are missing calories."
 msgstr "{missingCount} dishes are missing calories."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:176
+#~ msgid "{monthName}"
+#~ msgstr "{monthName}"
 
 #: app/components/inventory/missing-recipes-panel.tsx:137
 msgid "{more, plural, one {and # more dish without a recipe} other {and # more dishes without a recipe}}"
@@ -3129,7 +3189,7 @@ msgstr "{seconds, plural, one {Closing in # second} other {Closing in # seconds}
 msgid "{seconds} seconds"
 msgstr "{seconds} seconds"
 
-#: app/components/ui/notification-bell.tsx:156
+#: app/components/ui/notification-bell.tsx:161
 msgid "{seconds}s ago"
 msgstr ""
 
@@ -3566,7 +3626,7 @@ msgstr "**A discount reached its weekly budget**"
 msgid "**New form response**"
 msgstr "**New form response**"
 
-#: app/components/ui/notification-bell.tsx:276
+#: app/components/ui/notification-bell.tsx:281
 msgid "**New response to {safeFormName}**"
 msgstr "**New response to {safeFormName}**"
 
@@ -3593,6 +3653,14 @@ msgstr "**Your app’s developer account** expires within 7 days"
 #: app/utils/customer-apps/alerts.ts:64
 msgid "**Your app’s developer account** has expired"
 msgstr "**Your app’s developer account** has expired"
+
+#: app/utils/phone-agent/usage-alert-copy.ts:22
+msgid "**Your phone agent has used most of its included minutes**"
+msgstr "**Your phone agent has used most of its included minutes**"
+
+#: app/utils/phone-agent/usage-alert-copy.ts:26
+msgid "**Your phone agent reached its limit**"
+msgstr "**Your phone agent reached its limit**"
 
 #: app/utils/print/print-notifications.ts:27
 msgid "**Your prints are on the way**"
@@ -5171,9 +5239,17 @@ msgstr "About {0, plural, one {# minute left} other {# minutes left}}"
 msgid "About {0, plural, one {# second left} other {# seconds left}}"
 msgstr "About {0, plural, one {# second left} other {# seconds left}}"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:241
+#~ msgid "about {0} extra"
+#~ msgstr "about {0} extra"
+
 #: app/components/settings/cards/alert-settings-card.tsx:517
 msgid "About {perDay} a day would reach you at once ({held} held for quiet hours, {belowThreshold} below your threshold) in the last {days} days."
 msgstr "About {perDay} a day would reach you at once ({held} held for quiet hours, {belowThreshold} below your threshold) in the last {days} days."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:239
+msgid "about {projectedCost} extra"
+msgstr "about {projectedCost} extra"
 
 #: app/components/inventory/count-review-screen.tsx:433
 msgid "About <0>{netText}</0> less than expected if you approve now."
@@ -7207,7 +7283,7 @@ msgstr "Agreement"
 msgid "AI assistant"
 msgstr "AI assistant"
 
-#: app/components/ai/global-ai-panel.tsx:439
+#: app/components/ai/global-ai-panel.tsx:433
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:691
 msgid "AI Assistant"
 msgstr ""
@@ -7467,8 +7543,8 @@ msgstr "All messages in this channel are permanently deleted for everyone. This 
 msgid "All none left"
 msgstr "All none left"
 
-#: app/components/ui/notification-bell.tsx:745
-#: app/components/ui/notification-bell.tsx:845
+#: app/components/ui/notification-bell.tsx:765
+#: app/components/ui/notification-bell.tsx:865
 msgid "All Notifications"
 msgstr ""
 
@@ -7789,7 +7865,7 @@ msgstr "Already on order"
 msgid "Already paid"
 msgstr "Already paid"
 
-#: app/components/ui/notification-bell.tsx:573
+#: app/components/ui/notification-bell.tsx:593
 msgid "Already read"
 msgstr ""
 
@@ -8061,7 +8137,7 @@ msgstr "Amounts off aren't available yet for this currency; use a percentage."
 msgid "An account needs to be reconnected"
 msgstr "An account needs to be reconnected"
 
-#: app/components/phone-agent/settings-nav.tsx:70
+#: app/components/phone-agent/settings-nav.tsx:80
 msgid "An AI agent that answers your business's calls, answers common questions, and texts callers helpful links."
 msgstr "An AI agent that answers your business's calls, answers common questions, and texts callers helpful links."
 
@@ -8326,7 +8402,7 @@ msgstr "Answer with a refund, a credit or a reply."
 msgid "Answer within {remaining}"
 msgstr "Answer within {remaining}"
 
-#: app/components/phone-agent/settings-nav.tsx:80
+#: app/components/phone-agent/settings-nav.tsx:90
 msgid "Answering calls"
 msgstr "Answering calls"
 
@@ -8990,7 +9066,7 @@ msgstr "Ask a teammate to cover it"
 msgid "Ask about this note, or tell me where you'd like to go."
 msgstr "Ask about this note, or tell me where you'd like to go."
 
-#: app/components/ai/global-ai-panel.tsx:634
+#: app/components/ai/global-ai-panel.tsx:628
 msgid "Ask AI"
 msgstr "Ask AI"
 
@@ -9272,6 +9348,10 @@ msgstr "At sign-up"
 #: app/components/menu/drop-wizard/drop-drawers.tsx:366
 msgid "At slot time"
 msgstr "At slot time"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:375
+msgid "At the limit, new calls go to your staff phone instead of the agent, and the people who manage billing are told. It starts again next month."
+msgstr "At the limit, new calls go to your staff phone instead of the agent, and the people who manage billing are told. It starts again next month."
 
 #: app/components/orders/order-detail.tsx:795
 #: app/routes/_app+/$orgSlug_+/orders.tsx:532
@@ -10979,6 +11059,10 @@ msgstr "By hours worked"
 #: app/components/inventory/variance-screen.tsx:195
 msgid "By item"
 msgstr "By item"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:291
+msgid "By location"
+msgstr "By location"
 
 #: app/components/orders/order-steps-activity.ts:46
 msgid "By Menuza, automatically"
@@ -17784,6 +17868,10 @@ msgstr "Dates and weekly hours use each location's own time zone."
 msgid "Day"
 msgstr "Day"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:277
+msgid "Day by day"
+msgstr "Day by day"
+
 #: app/components/reservations/host-subnav.tsx:202
 msgid "Day controls"
 msgstr "Day controls"
@@ -19835,6 +19923,10 @@ msgstr "Don't send if more than this late"
 #: app/components/phone-agent/restaurant/phone-ordering-section.tsx:121
 msgid "Don't take phone orders for"
 msgstr "Don't take phone orders for"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:155
+msgid "Don't tell me"
+msgstr "Don't tell me"
 
 #: ../../packages/ai/src/components/ai-chat.tsx:272
 #: ../../packages/ai/src/components/ai-chat.tsx:319
@@ -22566,6 +22658,10 @@ msgstr "Estimate at <0>{ratePercent}</0>% commission"
 msgid "Estimate before tax"
 msgstr "Estimate before tax"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:188
+msgid "Estimated"
+msgstr "Estimated"
+
 #: app/components/locations/location-form.tsx:1115
 msgid "Estimated kitchen lead time and extra time for high-volume orders."
 msgstr "Estimated kitchen lead time and extra time for high-volume orders."
@@ -23410,6 +23506,10 @@ msgstr "Extra line"
 msgid "Extra lines on the invoice"
 msgstr "Extra lines on the invoice"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:216
+msgid "Extra minutes"
+msgstr "Extra minutes"
+
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1472
 msgid "Extra on platform"
 msgstr "Extra on platform"
@@ -23417,6 +23517,14 @@ msgstr "Extra on platform"
 #: app/components/locations/location-setting-labels.ts:33
 msgid "Extra time for large orders."
 msgstr "Extra time for large orders."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:223
+msgid "Extra usage cost"
+msgstr "Extra usage cost"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:225
+msgid "Extra usage cost (estimated)"
+msgstr "Extra usage cost (estimated)"
 
 #: app/components/reservations/booking-sheet.tsx:1020
 msgid "Extras"
@@ -24088,6 +24196,7 @@ msgid "Filters: {summary}"
 msgstr "Filters: {summary}"
 
 #: app/components/reports/accounting-screen.tsx:273
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:184
 msgid "Final"
 msgstr "Final"
 
@@ -27731,6 +27840,10 @@ msgstr "Included"
 msgid "Included ({taxRatePct}%)"
 msgstr "Included ({taxRatePct}%)"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:232
+msgid "Included in your plan"
+msgstr "Included in your plan"
+
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:425
 msgid "Included when tips are divided."
 msgstr "Included when tips are divided."
@@ -29949,6 +30062,10 @@ msgstr "Leave empty to show it right away."
 msgid "Leave empty to skip"
 msgstr "Leave empty to skip"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:398
+msgid "Leave empty to use the {included} minutes your plan includes."
+msgstr "Leave empty to use the {included} minutes your plan includes."
+
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:591
 msgid "Leave empty to use the closing line from Agent."
 msgstr "Leave empty to use the closing line from Agent."
@@ -30235,6 +30352,10 @@ msgstr "Light pastel tones, lots of space"
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.sections.tsx:93
 msgid "Lime"
 msgstr "Lime"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:384
+msgid "Limit in minutes per month"
+msgstr "Limit in minutes per month"
 
 #. placeholder {0}: data.limit ?? '—'
 #. placeholder {1}: data.exemptItems > 0 || data.exemptCategories > 0 ? ` (${data.exemptItems} dishes and ${data.exemptCategories} categories are not counted)` : ''
@@ -31969,7 +32090,7 @@ msgstr "Mark {reviewableCount} as reviewed"
 msgid "Mark Active"
 msgstr "Mark Active"
 
-#: app/components/ui/notification-bell.tsx:870
+#: app/components/ui/notification-bell.tsx:890
 msgid "Mark all as read"
 msgstr ""
 
@@ -31995,7 +32116,7 @@ msgstr "Mark as not done"
 msgid "Mark as preselected"
 msgstr "Mark as preselected"
 
-#: app/components/ui/notification-bell.tsx:575
+#: app/components/ui/notification-bell.tsx:595
 msgid "Mark as read"
 msgstr ""
 
@@ -33033,13 +33154,33 @@ msgstr "Minutes apart"
 msgid "Minutes at the table"
 msgstr "Minutes at the table"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:74
+msgid "Minutes of phone agent use per day this month"
+msgstr "Minutes of phone agent use per day this month"
+
 #: app/components/staff/labor-policy-editor.tsx:692
 msgid "Minutes past the start of a shift before a clock-in is marked late."
 msgstr "Minutes past the start of a shift before a clock-in is marked late."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:86
+msgid "Minutes per day. Hover a bar for the day."
+msgstr "Minutes per day. Hover a bar for the day."
+
 #: app/components/locations/location-setting-labels.ts:32
 msgid "Minutes to get an order ready."
 msgstr "Minutes to get an order ready."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:207
+msgid "Minutes used"
+msgstr "Minutes used"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:41
+msgid "Minutes your phone agent answered last month."
+msgstr "Minutes your phone agent answered last month."
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:43
+msgid "Minutes your phone agent has answered this month. Figures are estimates until the month closes."
+msgstr "Minutes your phone agent has answered this month. Figures are estimates until the month closes."
 
 #: app/components/staff/timesheets/issue-copy.ts:17
 msgid "Missed break"
@@ -34223,6 +34364,10 @@ msgstr "New bookings stop using it. Bookings that already accepted it keep their
 msgid "New broadcast"
 msgstr ""
 
+#: app/utils/phone-agent/usage-alert-copy.ts:27
+msgid "New calls now go to your staff until next month, or until you raise the limit."
+msgstr "New calls now go to your staff until next month, or until you raise the limit."
+
 #: app/routes/_app+/$orgSlug_+/menu+/_index.tsx:375
 msgid "New Category"
 msgstr "New Category"
@@ -34877,6 +35022,10 @@ msgstr "No calls match that search."
 #: app/components/mailbox/calls-tab.tsx:299
 msgid "No calls need follow-up"
 msgstr "No calls need follow-up"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:295
+msgid "No calls this month yet."
+msgstr "No calls this month yet."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:615
 msgid "No calls yet"
@@ -36843,7 +36992,7 @@ msgstr "Not available at the till."
 msgid "Not available for {fqdn} yet"
 msgstr "Not available for {fqdn} yet"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:68
+#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:72
 msgid "Not available in your data region yet"
 msgstr "Not available in your data region yet"
 
@@ -37156,6 +37305,10 @@ msgstr "Not there? Send again"
 msgid "Not this guest"
 msgstr "Not this guest"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:310
+msgid "Not tied to a location"
+msgstr "Not tied to a location"
+
 #: app/routes/_app+/$orgSlug_+/loyalty+/activity.tsx:561
 msgid "Not updated"
 msgstr "Not updated"
@@ -37431,7 +37584,7 @@ msgstr "Nothing has fired yet."
 msgid "Nothing has happened to this item yet."
 msgstr "Nothing has happened to this item yet."
 
-#: app/components/ui/notification-bell.tsx:628
+#: app/components/ui/notification-bell.tsx:648
 msgid "Nothing here yet!"
 msgstr ""
 
@@ -37884,7 +38037,7 @@ msgstr "Of the actual cost, <0>{noRecipeMoney}</0> is items no recipe uses."
 #: app/components/locations/order-policies-card.tsx:85
 #: app/components/marketing/programs-section.tsx:55
 #: app/components/marketing/short-links-screen.tsx:151
-#: app/components/phone-agent/settings-nav.tsx:82
+#: app/components/phone-agent/settings-nav.tsx:92
 #: app/components/pos/station-register-settings.tsx:153
 #: app/components/pos/station-register-settings.tsx:330
 #: app/components/pos/station-register-settings.tsx:347
@@ -39025,7 +39178,7 @@ msgstr ""
 msgid "Open link"
 msgstr "Open link"
 
-#: app/components/ui/notification-bell.tsx:860
+#: app/components/ui/notification-bell.tsx:880
 msgid "Open menu"
 msgstr ""
 
@@ -39288,6 +39441,10 @@ msgstr "Open Today to check on the affected guests."
 #: app/utils/reservations/alert-copy.ts:76
 msgid "Open Today to review the bookings."
 msgstr "Open Today to review the bookings."
+
+#: app/utils/phone-agent/usage-alert-copy.ts:23
+msgid "Open Usage to see this month's minutes and the estimated cost."
+msgstr "Open Usage to see this month's minutes and the estimated cost."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:300
 msgid "Open visual builder"
@@ -40376,6 +40533,7 @@ msgstr "OT {hours}"
 #: app/components/phone-agent/vertical-labels.ts:18
 #: app/components/pos/pos-day-report.tsx:279
 #: app/components/staff/onboarding/onboarding-labels.ts:52
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:309
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.special-days.tsx:119
 #: app/utils/inventory/labels.ts:28
 #: app/utils/inventory/labels.ts:61
@@ -41995,16 +42153,20 @@ msgstr "Phone (with country code)"
 
 #: app/components/app-sidebar.tsx:556
 #: app/components/command-menu.tsx:127
-#: app/components/phone-agent/settings-nav.tsx:68
+#: app/components/phone-agent/settings-nav.tsx:78
 #: app/components/reports/monthly-results-screen.tsx:51
 #: app/components/reports/monthly-results-screen.tsx:60
 #: app/components/workspace-breadcrumb.tsx:16
 msgid "Phone agent"
 msgstr "Phone agent"
 
-#: app/components/phone-agent/settings-nav.tsx:91
+#: app/components/phone-agent/settings-nav.tsx:101
 msgid "Phone agent settings"
 msgstr "Phone agent settings"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:37
+msgid "Phone agent usage"
+msgstr "Phone agent usage"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/customer-app.tsx:113
 #: app/routes/_app+/$orgSlug_+/marketing+/customer-app.tsx:167
@@ -43987,6 +44149,10 @@ msgstr "Progress"
 #: app/components/settings/cards/organization/integrations-card.tsx:33
 msgid "Project management"
 msgstr "Project management"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:237
+msgid "Projected month end"
+msgstr "Projected month end"
 
 #: app/components/inventory/profitability-screen.tsx:51
 msgid "Promote"
@@ -48534,6 +48700,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/media.tsx:2768
 #: app/routes/_app+/$orgSlug_+/menu+/calories.tsx:206
 #: app/routes/_app+/$orgSlug_+/notes-kanban-board.tsx:863
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:413
 #: app/routes/_app+/$orgSlug_+/settings+/qr-ordering.tsx:203
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:487
 #: app/routes/_app+/$orgSlug_+/website+/area-pages.tsx:340
@@ -48916,6 +49083,7 @@ msgstr "Save. It can take up to {minutes} minutes (sometimes longer) to take eff
 #: app/components/reservations/floor-plan-canvas.tsx:773
 #: app/components/settings/cards/organization/email-sending-card.tsx:131
 #: app/components/website/domain/registered-panel.tsx:28
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:417
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:422
 msgid "Saved"
 msgstr "Saved"
@@ -49138,6 +49306,7 @@ msgstr ""
 #: app/components/staff/timesheets/review-queue.tsx:428
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.lists.tsx:335
 #: app/routes/_app+/$orgSlug_+/media.tsx:2768
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:413
 #: app/routes/_app+/$orgSlug_+/reservations+/overview.tsx:460
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.sections.tsx:616
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:1468
@@ -50248,6 +50417,10 @@ msgstr "See this discount and how often it is used"
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:1230
 msgid "See unpaid"
 msgstr "See unpaid"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:73
+msgid "See usage"
+msgstr "See usage"
 
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:1310
 msgid "See what is off"
@@ -51547,6 +51720,10 @@ msgstr "Share of quantity"
 #: app/components/reports/product-mix-table.tsx:90
 msgid "Share of sales"
 msgstr "Share of sales"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:251
+msgid "Share of the included minutes used"
+msgstr "Share of the included minutes used"
 
 #: app/components/staff/labor/tip-settings-dialog.tsx:234
 msgid "Share of the pool for each position (%)"
@@ -53195,6 +53372,14 @@ msgstr "Spend at least"
 msgid "Spend on one group, get {getQuantity} from another"
 msgstr "Spend on one group, get {getQuantity} from another"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:332
+msgid "Spending alert"
+msgstr "Spending alert"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:326
+msgid "Spending alert and limit"
+msgstr "Spending alert and limit"
+
 #: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:265
 msgid "Spending limits saved."
 msgstr "Spending limits saved."
@@ -54021,6 +54206,10 @@ msgstr "Stop and keep the text"
 #: app/components/inventory/voice-count.tsx:193
 msgid "Stop and read"
 msgstr "Stop and read"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:364
+msgid "Stop answering with AI at my limit"
+msgstr "Stop answering with AI at my limit"
 
 #: app/utils/billing/cancel-request-labels.ts:15
 msgid "Stop billing for the locations you choose. The rest stays as it is."
@@ -55409,6 +55598,10 @@ msgstr "Tell managers when someone has not clocked in"
 msgid "Tell me about large orders"
 msgstr "Tell me about large orders"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:158
+msgid "Tell me at {percent}% of my included minutes"
+msgstr "Tell me at {percent}% of my included minutes"
+
 #: ../../packages/ai/src/components/ai-chat.tsx:590
 msgid "Tell me more"
 msgstr ""
@@ -55991,6 +56184,10 @@ msgstr "That conversion would round an amount to nothing. Check the numbers."
 msgid "That couldn't be added to your agent. Check the text."
 msgstr "That couldn't be added to your agent. Check the text."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:422
+msgid "That couldn't be saved. Check the numbers."
+msgstr "That couldn't be saved. Check the numbers."
+
 #: ../../packages/ai/src/components/ai-chat.tsx:880
 msgid "That couldn't be turned into text. Try again, or type it."
 msgstr "That couldn't be turned into text. Try again, or type it."
@@ -56539,7 +56736,7 @@ msgstr "The AI assistant step hands the call to your AI. It answers questions us
 msgid "The AI matches its lighting, background, and colors."
 msgstr "The AI matches its lighting, background, and colors."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:71
+#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:75
 msgid "The AI phone agent runs on US infrastructure, so it's only available to businesses whose customer data is stored in the US. You can set it up, but calls won't connect."
 msgstr "The AI phone agent runs on US infrastructure, so it's only available to businesses whose customer data is stored in the US. You can set it up, but calls won't connect."
 
@@ -57962,6 +58159,10 @@ msgstr "The phone agent is on and has an active line."
 msgid "The phone agent is on but has no active phone line for this location."
 msgstr "The phone agent is on but has no active phone line for this location."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:170
+msgid "The phone agent runs on US infrastructure, so there is nothing to show for your data region."
+msgstr "The phone agent runs on US infrastructure, so there is nothing to show for your data region."
+
 #: app/components/customers/person-profile-screen.tsx:1087
 msgid "The phone number is managed through sign-in."
 msgstr "The phone number is managed through sign-in."
@@ -58918,6 +59119,10 @@ msgstr "These dishes look the same. Keeping one avoids guests seeing it twice."
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:588
 msgid "These don't stop publishing, but callers may not get what they expect."
 msgstr "These don't stop publishing, but callers may not get what they expect."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:196
+msgid "These figures are estimates until the month closes on {resets}. Minutes are rounded up for each location."
+msgstr "These figures are estimates until the month closes on {resets}. Minutes are rounded up for each location."
 
 #: app/components/locations/hours-warnings-panel.tsx:45
 msgid "These hours may have a mistake"
@@ -59926,6 +60131,10 @@ msgstr "This month"
 #: app/components/settings/cards/organization/marketing-texts-card.tsx:81
 msgid "This month includes {0} extra sends from us."
 msgstr "This month includes {0} extra sends from us."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:194
+msgid "This month is closed and these figures are final."
+msgstr "This month is closed and these figures are final."
 
 #: app/components/menu/menu-review-card.tsx:63
 msgid "This name looks misspelled."
@@ -61368,7 +61577,7 @@ msgstr "Today's reservations by status, covers by service, and the next arrivals
 msgid "Toggle announcement visibility"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:801
+#: app/components/ui/notification-bell.tsx:821
 msgid "Toggle notifications"
 msgstr ""
 
@@ -62990,8 +63199,8 @@ msgstr "Unpublished changes"
 msgid "Unread"
 msgstr "Unread"
 
-#: app/components/ui/notification-bell.tsx:746
-#: app/components/ui/notification-bell.tsx:850
+#: app/components/ui/notification-bell.tsx:766
+#: app/components/ui/notification-bell.tsx:870
 msgid "Unread Notifications"
 msgstr ""
 
@@ -63590,6 +63799,7 @@ msgstr "Usable %"
 msgid "Usable % is a number from 1 to 100."
 msgstr "Usable % is a number from 1 to 100."
 
+#: app/components/phone-agent/settings-nav.tsx:69
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:943
 msgid "Usage"
 msgstr "Usage"
@@ -65583,6 +65793,10 @@ msgstr "We download the zone file for you and switch the domain's hosts back to 
 msgid "We email a code to the address. It is used only after you enter it."
 msgstr "We email a code to the address. It is used only after you enter it."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:354
+msgid "We email and notify the people who manage billing, once a month."
+msgstr "We email and notify the people who manage billing, once a month."
+
 #: app/components/website/domain/registered-panel.tsx:178
 msgid "We email you 30 and 7 days before. Cancelling your Menuza plan never takes the domain away."
 msgstr "We email you 30 and 7 days before. Cancelling your Menuza plan never takes the domain away."
@@ -66533,7 +66747,7 @@ msgstr "When visitors or search engines request a URL that doesn't exist, it wil
 msgid "When you close it"
 msgstr "When you close it"
 
-#: app/components/ui/notification-bell.tsx:631
+#: app/components/ui/notification-bell.tsx:651
 msgid "When you get notifications, they'll show up here."
 msgstr ""
 

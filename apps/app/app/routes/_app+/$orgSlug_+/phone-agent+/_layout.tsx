@@ -18,6 +18,7 @@ import { TestCallSheet } from '#app/components/phone-agent/test-call-sheet.tsx'
 import { requirePhoneAgentSectionAccess } from '#app/utils/phone-agent/access.server.ts'
 import { getLiveKitConfig } from '#app/utils/phone-agent/livekit.server.ts'
 import { getPhoneAgentIsOn } from '#app/utils/phone-agent/phone-agent.server.ts'
+import { canManageBilling } from '#app/utils/phone-agent/usage-access.server.ts'
 import { type Route } from './+types/_layout.ts'
 
 // Each page checks its own permission: setup pages need phone agent read,
@@ -26,7 +27,10 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 	const { dataRegion, canReadAgent, orgId } =
 		await requirePhoneAgentSectionAccess(request, params.orgSlug)
 	const agentOn = canReadAgent ? await getPhoneAgentIsOn(orgId) : null
+	const canViewUsage = canReadAgent && (await canManageBilling(request, orgId))
 	return {
+		/** The Usage tab (#308) is for the people who manage billing. */
+		canViewUsage,
 		regionSupported: dataRegion === 'us',
 		liveKitConfigured: Boolean(getLiveKitConfig()),
 		canReadAgent,

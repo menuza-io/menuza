@@ -813,6 +813,11 @@
       "import": "./src/short-links.ts",
       "default": "./src/short-links.ts"
     },
+    "./phone-usage": {
+      "types": "./src/phone-usage.ts",
+      "import": "./src/phone-usage.ts",
+      "default": "./src/phone-usage.ts"
+    },
     "./assistant-speech": {
       "types": "./src/assistant-speech.ts",
       "import": "./src/assistant-speech.ts",

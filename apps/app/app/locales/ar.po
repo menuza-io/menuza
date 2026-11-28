@@ -19,7 +19,7 @@ msgstr "إغلاق المساعد"
 
 #. js-lingui-explicit-id
 #: app/components/ai/global-ai-panel.tsx:121
-#: app/components/ai/global-ai-panel.tsx:531
+#: app/components/ai/global-ai-panel.tsx:525
 msgid "Exit full screen"
 msgstr "الخروج من ملء الشاشة"
 
@@ -29,7 +29,7 @@ msgid "Open full screen"
 msgstr "فتح بملء الشاشة"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:543
+#: app/components/ai/global-ai-panel.tsx:537
 msgid "AI assistant"
 msgstr "المساعد الذكي"
 
@@ -1101,6 +1101,10 @@ msgstr "{0} / 178 حرفًا"
 msgid "{0} blocks · rendered in your website branding"
 msgstr "{0} كتل · مُعرَّضة بعلامة موقعك التجارية"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:206
+#~ msgid "{0} calls, {included} included"
+#~ msgstr ""
+
 #. placeholder {0}: categoryList.length
 #. placeholder {0}: filteredCategories.length
 #: app/routes/_app+/$orgSlug_+/menu+/_index.tsx:563
@@ -1120,6 +1124,14 @@ msgstr "{0} تصنيفات"
 #: app/routes/_app+/$orgSlug_+/menu+/drops._index.tsx:414
 msgid "{0} drops"
 msgstr "{0} طروحات"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:215
+#~ msgid "{0} each beyond what is included"
+#~ msgstr ""
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:61
+#~ msgid "{0} extra, about {money}"
+#~ msgstr ""
 
 #. placeholder {0}: pendingLockedMove.reservation.guestName
 #: app/routes/_app+/$orgSlug_+/reservations+/timeline.tsx:830
@@ -1141,10 +1153,18 @@ msgstr "{0} قوائم"
 msgid "{0} min"
 msgstr "{0} دقيقة"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:316
+#~ msgid "{0} minutes, {1} calls"
+#~ msgstr ""
+
 #. placeholder {0}: filteredGroups.length
 #: app/routes/_app+/$orgSlug_+/menu+/modifiers._index.tsx:573
 msgid "{0} modifier groups"
 msgstr "{0} مجموعات إضافات"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:55
+#~ msgid "{0} of {1} included minutes used"
+#~ msgstr ""
 
 #. placeholder {0}: campaign.recipients.length
 #. placeholder {1}: campaign.targetAudienceCount
@@ -1163,6 +1183,10 @@ msgstr "{0} من {1} رسائل نصية مستخدمة"
 #: app/components/settings/cards/organization/marketing-texts-card.tsx:56
 msgid "{0} of {1} text sends used this month"
 msgstr "{0} من {1} عمليات إرسال نصية مستخدمة هذا الشهر"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:270
+#~ msgid "{0} of {included} included minutes used"
+#~ msgstr ""
 
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:759
 #~ msgid "{0} pushed"
@@ -1391,6 +1415,10 @@ msgstr "{breakCount} قواعد للاستراحة"
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:1208
 msgid "{bucketVal} min"
 msgstr "{bucketVal} د"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:210
+msgid "{calls} calls, {included} included"
+msgstr "{calls} مكالمة، {included} مشمولة"
 
 #: app/components/staff/schedule/publication-history.tsx:228
 msgid "{cancelled, plural, one {# removed} other {# removed}}"
@@ -1764,6 +1792,14 @@ msgstr "{date} محدد كمغلق لكنه لا يزال يعرض ساعات"
 msgid "{date} is marked open but has no hours"
 msgstr "{date} محدد كمفتوح لكن بلا ساعات"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:66
+#~ msgid "{date}: {0} minutes, {1} calls"
+#~ msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:67
+msgid "{date}: {minutes} minutes, {calls} calls"
+msgstr "{date}: {minutes} دقيقة، {calls} مكالمة"
+
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:931
 msgid "{date}: {start}–{end}"
 msgstr "{date}: {start}–{end}"
@@ -1837,7 +1873,7 @@ msgstr "{days} يومًا"
 msgid "{days}, {from} to {to}"
 msgstr "{days}، من {from} إلى {to}"
 
-#: app/components/ui/notification-bell.tsx:168
+#: app/components/ui/notification-bell.tsx:173
 msgid "{days}d ago"
 msgstr "منذ {days} يوم"
 
@@ -1991,6 +2027,10 @@ msgstr "{excluded, plural, zero {لا سجلات مستبعدة} one {تم اس�
 msgid "{expiringCount} certificates are expiring or have expired"
 msgstr "{expiringCount} شهادات توشك على الانتهاء أو انتهت صلاحيتها"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:218
+msgid "{extraRate} each beyond what is included"
+msgstr "{extraRate} لكل دقيقة تتجاوز المشمول"
+
 #: app/components/staff/timesheets/review-queue.tsx:122
 #: app/components/staff/timesheets/timesheets-page.tsx:420
 msgid "{failed, plural, one {# card changed while you were looking. Reloaded.} other {# cards changed while you were looking. Reloaded.}}"
@@ -2113,7 +2153,7 @@ msgstr "{hours} س"
 msgid "{hours}h {rest}m"
 msgstr "{hours} س {rest} د"
 
-#: app/components/ui/notification-bell.tsx:164
+#: app/components/ui/notification-bell.tsx:169
 msgid "{hours}h ago"
 msgstr "منذ {hours} ساعة"
 
@@ -2329,13 +2369,29 @@ msgstr "{minutes} د"
 msgid "{minutes} minutes"
 msgstr "{minutes} دقيقة"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:313
+msgid "{minutes} minutes, {locationCalls} calls"
+msgstr "{minutes} دقيقة، {locationCalls} مكالمة"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:178
 msgid "{minutes}m {remainingSec}s"
 msgstr "{minutes} د {remainingSec} ث"
 
-#: app/components/ui/notification-bell.tsx:160
+#: app/components/ui/notification-bell.tsx:165
 msgid "{minutes}m ago"
 msgstr "منذ {minutes} دقيقة"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:62
+msgid "{minutesExtra} extra, about {money}"
+msgstr "{minutesExtra} إضافية، حوالي {money}"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:265
+msgid "{minutesUsed} of {included} included minutes used"
+msgstr "تم استخدام {minutesUsed} من {included} دقيقة مشمولة"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:56
+msgid "{minutesUsed} of {minutesIncluded} included minutes used"
+msgstr "تم استخدام {minutesUsed} من {minutesIncluded} دقيقة مشمولة"
 
 #: app/routes/_app+/$orgSlug_+/menu+/items._index.tsx:641
 msgid "{missingCalorieCount} dishes are missing calories."
@@ -2344,6 +2400,10 @@ msgstr "{missingCalorieCount} أطباق بلا سعرات"
 #: app/routes/_app+/$orgSlug_+/menu+/calories.tsx:193
 msgid "{missingCount} dishes are missing calories."
 msgstr "{missingCount} أطباق بلا سعرات"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:176
+#~ msgid "{monthName}"
+#~ msgstr ""
 
 #: app/components/inventory/missing-recipes-panel.tsx:137
 msgid "{more, plural, one {and # more dish without a recipe} other {and # more dishes without a recipe}}"
@@ -3127,7 +3187,7 @@ msgstr "{seconds, plural, one {يُغلق خلال ثانية} two {يُغلق �
 msgid "{seconds} seconds"
 msgstr "{seconds} ثانية"
 
-#: app/components/ui/notification-bell.tsx:156
+#: app/components/ui/notification-bell.tsx:161
 msgid "{seconds}s ago"
 msgstr "منذ {seconds} ثانية"
 
@@ -3564,7 +3624,7 @@ msgstr "**بلغ أحد الخصومات ميزانيته الأسبوعية**"
 msgid "**New form response**"
 msgstr "**رد جديد على نموذج**"
 
-#: app/components/ui/notification-bell.tsx:276
+#: app/components/ui/notification-bell.tsx:281
 msgid "**New response to {safeFormName}**"
 msgstr "**رد جديد على {safeFormName}**"
 
@@ -3591,6 +3651,14 @@ msgstr "**حساب المطوّر لتطبيقك** ينتهي خلال 7 أيا�
 #: app/utils/customer-apps/alerts.ts:64
 msgid "**Your app’s developer account** has expired"
 msgstr "**حساب المطوّر لتطبيقك** انتهت صلاحيته"
+
+#: app/utils/phone-agent/usage-alert-copy.ts:22
+msgid "**Your phone agent has used most of its included minutes**"
+msgstr "**استخدم وكيل الهاتف معظم دقائقه المشمولة**"
+
+#: app/utils/phone-agent/usage-alert-copy.ts:26
+msgid "**Your phone agent reached its limit**"
+msgstr "**بلغ وكيل الهاتف حدّه**"
 
 #: app/utils/print/print-notifications.ts:27
 msgid "**Your prints are on the way**"
@@ -5169,9 +5237,17 @@ msgstr "حوالي {0, plural, one {# دقيقة متبقية} other {# دقائ
 msgid "About {0, plural, one {# second left} other {# seconds left}}"
 msgstr "حوالي {0, plural, one {# ثانية متبقية} other {# ثوانٍ متبقية}}"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:241
+#~ msgid "about {0} extra"
+#~ msgstr ""
+
 #: app/components/settings/cards/alert-settings-card.tsx:517
 msgid "About {perDay} a day would reach you at once ({held} held for quiet hours, {belowThreshold} below your threshold) in the last {days} days."
 msgstr "كان سيصلك نحو {perDay} تنبيهًا يوميًا فورًا ({held} محتجزة بسبب ساعات الهدوء، {belowThreshold} دون الحد الذي حددته) خلال آخر {days} أيام."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:239
+msgid "about {projectedCost} extra"
+msgstr "حوالي {projectedCost} إضافية"
 
 #: app/components/inventory/count-review-screen.tsx:433
 msgid "About <0>{netText}</0> less than expected if you approve now."
@@ -7205,7 +7281,7 @@ msgstr "الاتفاقية"
 msgid "AI assistant"
 msgstr "المساعد الذكي"
 
-#: app/components/ai/global-ai-panel.tsx:439
+#: app/components/ai/global-ai-panel.tsx:433
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:691
 msgid "AI Assistant"
 msgstr "مساعد الذكاء الاصطناعي"
@@ -7465,8 +7541,8 @@ msgstr "ستُحذف جميع الرسائل في هذه القناة نهائي
 msgid "All none left"
 msgstr "الكل لم يتبقَّ منه شيء"
 
-#: app/components/ui/notification-bell.tsx:745
-#: app/components/ui/notification-bell.tsx:845
+#: app/components/ui/notification-bell.tsx:765
+#: app/components/ui/notification-bell.tsx:865
 msgid "All Notifications"
 msgstr "جميع الإشعارات"
 
@@ -7787,7 +7863,7 @@ msgstr "مطلوب بالفعل"
 msgid "Already paid"
 msgstr "مدفوعة مسبقًا"
 
-#: app/components/ui/notification-bell.tsx:573
+#: app/components/ui/notification-bell.tsx:593
 msgid "Already read"
 msgstr "تمت قراءتها بالفعل"
 
@@ -8059,7 +8135,7 @@ msgstr "الخصم بمبلغ ثابت غير متاح بعد لهذه العم�
 msgid "An account needs to be reconnected"
 msgstr "يجب إعادة ربط أحد الحسابات"
 
-#: app/components/phone-agent/settings-nav.tsx:70
+#: app/components/phone-agent/settings-nav.tsx:80
 msgid "An AI agent that answers your business's calls, answers common questions, and texts callers helpful links."
 msgstr "وكيل ذكاء اصطناعي يرد على مكالمات نشاطك التجاري، ويجيب عن الأسئلة الشائعة، ويرسل للمتصلين روابط مفيدة برسائل نصية."
 
@@ -8324,7 +8400,7 @@ msgstr "ردّ باسترداد أو رصيد أو رسالة."
 msgid "Answer within {remaining}"
 msgstr "الرد خلال {remaining}"
 
-#: app/components/phone-agent/settings-nav.tsx:80
+#: app/components/phone-agent/settings-nav.tsx:90
 msgid "Answering calls"
 msgstr "يرد على المكالمات"
 
@@ -8988,7 +9064,7 @@ msgstr "اطلب من زميل تغطيتها"
 msgid "Ask about this note, or tell me where you'd like to go."
 msgstr "اسأل عن هذه الملاحظة أو أخبرني أين ترغب في الذهاب."
 
-#: app/components/ai/global-ai-panel.tsx:634
+#: app/components/ai/global-ai-panel.tsx:628
 msgid "Ask AI"
 msgstr "اسأل الذكاء الاصطناعي"
 
@@ -9270,6 +9346,10 @@ msgstr "عند التسجيل"
 #: app/components/menu/drop-wizard/drop-drawers.tsx:366
 msgid "At slot time"
 msgstr "عند وقت الموعد"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:375
+msgid "At the limit, new calls go to your staff phone instead of the agent, and the people who manage billing are told. It starts again next month."
+msgstr "عند بلوغ الحد، تُحوَّل المكالمات الجديدة إلى هاتف موظفيك بدلاً من الوكيل، ويُبلَّغ المسؤولون عن الفوترة. يبدأ من جديد في الشهر القادم."
 
 #: app/components/orders/order-detail.tsx:795
 #: app/routes/_app+/$orgSlug_+/orders.tsx:532
@@ -10977,6 +11057,10 @@ msgstr "حسب ساعات العمل"
 #: app/components/inventory/variance-screen.tsx:195
 msgid "By item"
 msgstr "حسب الصنف"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:291
+msgid "By location"
+msgstr "حسب الموقع"
 
 #: app/components/orders/order-steps-activity.ts:46
 msgid "By Menuza, automatically"
@@ -17782,6 +17866,10 @@ msgstr "التواريخ وساعات الأسبوع تتبع المنطقة ا�
 msgid "Day"
 msgstr "يوم"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:277
+msgid "Day by day"
+msgstr "يومًا بيوم"
+
 #: app/components/reservations/host-subnav.tsx:202
 msgid "Day controls"
 msgstr "عناصر التحكم في اليوم"
@@ -19833,6 +19921,10 @@ msgstr "لا ترسل إذا تأخر الموعد أكثر من"
 #: app/components/phone-agent/restaurant/phone-ordering-section.tsx:121
 msgid "Don't take phone orders for"
 msgstr "عدم قبول الطلبات الهاتفية لـ"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:155
+msgid "Don't tell me"
+msgstr "لا تُبلغني"
 
 #: ../../packages/ai/src/components/ai-chat.tsx:272
 #: ../../packages/ai/src/components/ai-chat.tsx:319
@@ -22564,6 +22656,10 @@ msgstr "تقدير بعمولة <0>{ratePercent}</0>%"
 msgid "Estimate before tax"
 msgstr "تقدير قبل الضريبة"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:188
+msgid "Estimated"
+msgstr "تقديري"
+
 #: app/components/locations/location-form.tsx:1115
 msgid "Estimated kitchen lead time and extra time for high-volume orders."
 msgstr "وقت التحضير المتوقع في المطبخ والوقت الإضافي للطلبات الكبيرة."
@@ -23408,6 +23504,10 @@ msgstr "سطر إضافي"
 msgid "Extra lines on the invoice"
 msgstr "أسطر إضافية في الفاتورة"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:216
+msgid "Extra minutes"
+msgstr "الدقائق الإضافية"
+
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1472
 msgid "Extra on platform"
 msgstr "إضافي على المنصة"
@@ -23415,6 +23515,14 @@ msgstr "إضافي على المنصة"
 #: app/components/locations/location-setting-labels.ts:33
 msgid "Extra time for large orders."
 msgstr "وقت إضافي للطلبات الكبيرة."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:223
+msgid "Extra usage cost"
+msgstr "تكلفة الاستخدام الإضافي"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:225
+msgid "Extra usage cost (estimated)"
+msgstr "تكلفة الاستخدام الإضافي (تقديرية)"
 
 #: app/components/reservations/booking-sheet.tsx:1020
 msgid "Extras"
@@ -24086,6 +24194,7 @@ msgid "Filters: {summary}"
 msgstr "عوامل التصفية: {summary}"
 
 #: app/components/reports/accounting-screen.tsx:273
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:184
 msgid "Final"
 msgstr "نهائي"
 
@@ -27729,6 +27838,10 @@ msgstr "مشمولة"
 msgid "Included ({taxRatePct}%)"
 msgstr "شاملة الضريبة ({taxRatePct}%)"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:232
+msgid "Included in your plan"
+msgstr "المشمول في خطتك"
+
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:425
 msgid "Included when tips are divided."
 msgstr "يُشمل عند تقسيم الإكراميات."
@@ -29947,6 +30060,10 @@ msgstr "اتركه فارغًا للعرض فورًا."
 msgid "Leave empty to skip"
 msgstr "اتركه فارغًا للتخطي"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:398
+msgid "Leave empty to use the {included} minutes your plan includes."
+msgstr "اتركه فارغًا لاستخدام الـ {included} دقيقة التي تشملها خطتك."
+
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:591
 msgid "Leave empty to use the closing line from Agent."
 msgstr "اتركه فارغًا لاستخدام عبارة الختام من الوكيل."
@@ -30233,6 +30350,10 @@ msgstr "ألوان باستيل فاتحة ومساحة واسعة"
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.sections.tsx:93
 msgid "Lime"
 msgstr "ليموني"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:384
+msgid "Limit in minutes per month"
+msgstr "الحد بالدقائق شهريًا"
 
 #. placeholder {0}: data.limit ?? '—'
 #. placeholder {1}: data.exemptItems > 0 || data.exemptCategories > 0 ? ` (${data.exemptItems} dishes and ${data.exemptCategories} categories are not counted)` : ''
@@ -31967,7 +32088,7 @@ msgstr "تحديد {reviewableCount} كمراجَعة"
 msgid "Mark Active"
 msgstr "تعيين كـنشط"
 
-#: app/components/ui/notification-bell.tsx:870
+#: app/components/ui/notification-bell.tsx:890
 msgid "Mark all as read"
 msgstr "تحديد الكل كمقروء"
 
@@ -31993,7 +32114,7 @@ msgstr "وضع علامة غير منجزة"
 msgid "Mark as preselected"
 msgstr "تعيين كمحدد مسبقًا"
 
-#: app/components/ui/notification-bell.tsx:575
+#: app/components/ui/notification-bell.tsx:595
 msgid "Mark as read"
 msgstr "تحديد كمقروء"
 
@@ -33031,13 +33152,33 @@ msgstr "الدقائق بين كل فترة"
 msgid "Minutes at the table"
 msgstr "الدقائق على الطاولة"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:74
+msgid "Minutes of phone agent use per day this month"
+msgstr "دقائق استخدام وكيل الهاتف في كل يوم هذا الشهر"
+
 #: app/components/staff/labor-policy-editor.tsx:692
 msgid "Minutes past the start of a shift before a clock-in is marked late."
 msgstr "الدقائق بعد بدء الوردية قبل أن يُعلَّم تسجيل الحضور متأخرًا."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:86
+msgid "Minutes per day. Hover a bar for the day."
+msgstr "الدقائق في اليوم. مرّر المؤشر فوق عمود لرؤية اليوم."
+
 #: app/components/locations/location-setting-labels.ts:32
 msgid "Minutes to get an order ready."
 msgstr "دقائق تجهيز الطلب."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:207
+msgid "Minutes used"
+msgstr "الدقائق المستخدمة"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:41
+msgid "Minutes your phone agent answered last month."
+msgstr "الدقائق التي أجاب عنها وكيل الهاتف الشهر الماضي."
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:43
+msgid "Minutes your phone agent has answered this month. Figures are estimates until the month closes."
+msgstr "الدقائق التي أجاب عنها وكيل الهاتف هذا الشهر. الأرقام تقديرية حتى نهاية الشهر."
 
 #: app/components/staff/timesheets/issue-copy.ts:17
 msgid "Missed break"
@@ -34221,6 +34362,10 @@ msgstr "تتوقف الحجوزات الجديدة عن استخدامها. ال
 msgid "New broadcast"
 msgstr "بث جديد"
 
+#: app/utils/phone-agent/usage-alert-copy.ts:27
+msgid "New calls now go to your staff until next month, or until you raise the limit."
+msgstr "تُحوَّل المكالمات الجديدة الآن إلى موظفيك حتى الشهر القادم أو حتى ترفع الحد."
+
 #: app/routes/_app+/$orgSlug_+/menu+/_index.tsx:375
 msgid "New Category"
 msgstr "تصنيف جديد"
@@ -34875,6 +35020,10 @@ msgstr "لا توجد مكالمات تطابق هذا البحث."
 #: app/components/mailbox/calls-tab.tsx:299
 msgid "No calls need follow-up"
 msgstr "لا توجد مكالمات تحتاج إلى متابعة"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:295
+msgid "No calls this month yet."
+msgstr "لا توجد مكالمات هذا الشهر بعد."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:615
 msgid "No calls yet"
@@ -36841,7 +36990,7 @@ msgstr "غير متاح عند الصندوق."
 msgid "Not available for {fqdn} yet"
 msgstr "غير متاح للنطاق {fqdn} بعد"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:68
+#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:72
 msgid "Not available in your data region yet"
 msgstr "غير متاح في منطقة بياناتك بعد"
 
@@ -37154,6 +37303,10 @@ msgstr "غير موجود؟ أرسله مرة أخرى"
 msgid "Not this guest"
 msgstr "ليس هذا الضيف"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:310
+msgid "Not tied to a location"
+msgstr "غير مرتبطة بموقع"
+
 #: app/routes/_app+/$orgSlug_+/loyalty+/activity.tsx:561
 msgid "Not updated"
 msgstr "لم يتم التحديث"
@@ -37429,7 +37582,7 @@ msgstr "لم يُطلق أي تنبيه بعد."
 msgid "Nothing has happened to this item yet."
 msgstr "لم يحدث شيء لهذا العنصر بعد."
 
-#: app/components/ui/notification-bell.tsx:628
+#: app/components/ui/notification-bell.tsx:648
 msgid "Nothing here yet!"
 msgstr "لا شيء هنا بعد!"
 
@@ -37882,7 +38035,7 @@ msgstr "من التكلفة الفعلية، <0>{noRecipeMoney}</0> لأصناف
 #: app/components/locations/order-policies-card.tsx:85
 #: app/components/marketing/programs-section.tsx:55
 #: app/components/marketing/short-links-screen.tsx:151
-#: app/components/phone-agent/settings-nav.tsx:82
+#: app/components/phone-agent/settings-nav.tsx:92
 #: app/components/pos/station-register-settings.tsx:153
 #: app/components/pos/station-register-settings.tsx:330
 #: app/components/pos/station-register-settings.tsx:347
@@ -39023,7 +39176,7 @@ msgstr "افتح إعدادات Kiro IDE"
 msgid "Open link"
 msgstr "فتح الرابط"
 
-#: app/components/ui/notification-bell.tsx:860
+#: app/components/ui/notification-bell.tsx:880
 msgid "Open menu"
 msgstr "فتح القائمة"
 
@@ -39286,6 +39439,10 @@ msgstr "افتح «اليوم» للاطمئنان على الضيوف المت�
 #: app/utils/reservations/alert-copy.ts:76
 msgid "Open Today to review the bookings."
 msgstr "افتح «اليوم» لمراجعة الحجوزات."
+
+#: app/utils/phone-agent/usage-alert-copy.ts:23
+msgid "Open Usage to see this month's minutes and the estimated cost."
+msgstr "افتح «الاستخدام» لمعرفة دقائق هذا الشهر والتكلفة التقديرية."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:300
 msgid "Open visual builder"
@@ -40374,6 +40531,7 @@ msgstr "إضافي {hours}"
 #: app/components/phone-agent/vertical-labels.ts:18
 #: app/components/pos/pos-day-report.tsx:279
 #: app/components/staff/onboarding/onboarding-labels.ts:52
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:309
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.special-days.tsx:119
 #: app/utils/inventory/labels.ts:28
 #: app/utils/inventory/labels.ts:61
@@ -41993,16 +42151,20 @@ msgstr "الهاتف (مع رمز الدولة)"
 
 #: app/components/app-sidebar.tsx:556
 #: app/components/command-menu.tsx:127
-#: app/components/phone-agent/settings-nav.tsx:68
+#: app/components/phone-agent/settings-nav.tsx:78
 #: app/components/reports/monthly-results-screen.tsx:51
 #: app/components/reports/monthly-results-screen.tsx:60
 #: app/components/workspace-breadcrumb.tsx:16
 msgid "Phone agent"
 msgstr "وكيل الهاتف"
 
-#: app/components/phone-agent/settings-nav.tsx:91
+#: app/components/phone-agent/settings-nav.tsx:101
 msgid "Phone agent settings"
 msgstr "إعدادات وكيل الهاتف"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:37
+msgid "Phone agent usage"
+msgstr "استخدام وكيل الهاتف"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/customer-app.tsx:113
 #: app/routes/_app+/$orgSlug_+/marketing+/customer-app.tsx:167
@@ -43985,6 +44147,10 @@ msgstr "التقدم"
 #: app/components/settings/cards/organization/integrations-card.tsx:33
 msgid "Project management"
 msgstr "إدارة المشاريع"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:237
+msgid "Projected month end"
+msgstr "المتوقع في نهاية الشهر"
 
 #: app/components/inventory/profitability-screen.tsx:51
 msgid "Promote"
@@ -48532,6 +48698,7 @@ msgstr "المملكة العربية السعودية (KSA)"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2768
 #: app/routes/_app+/$orgSlug_+/menu+/calories.tsx:206
 #: app/routes/_app+/$orgSlug_+/notes-kanban-board.tsx:863
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:413
 #: app/routes/_app+/$orgSlug_+/settings+/qr-ordering.tsx:203
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:487
 #: app/routes/_app+/$orgSlug_+/website+/area-pages.tsx:340
@@ -48914,6 +49081,7 @@ msgstr "احفظ. قد يستغرق التطبيق حتى {minutes} دقيقة (
 #: app/components/reservations/floor-plan-canvas.tsx:773
 #: app/components/settings/cards/organization/email-sending-card.tsx:131
 #: app/components/website/domain/registered-panel.tsx:28
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:417
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:422
 msgid "Saved"
 msgstr "تم الحفظ"
@@ -49136,6 +49304,7 @@ msgstr "جارٍ الحفظ..."
 #: app/components/staff/timesheets/review-queue.tsx:428
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.lists.tsx:335
 #: app/routes/_app+/$orgSlug_+/media.tsx:2768
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:413
 #: app/routes/_app+/$orgSlug_+/reservations+/overview.tsx:460
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.sections.tsx:616
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:1468
@@ -50246,6 +50415,10 @@ msgstr "اعرض هذا الخصم وعدد مرات استخدامه"
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:1230
 msgid "See unpaid"
 msgstr "عرض غير المدفوع"
+
+#: app/components/settings/cards/organization/phone-usage-card.tsx:73
+msgid "See usage"
+msgstr "عرض الاستخدام"
 
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:1310
 msgid "See what is off"
@@ -51545,6 +51718,10 @@ msgstr "حصة الكمية"
 #: app/components/reports/product-mix-table.tsx:90
 msgid "Share of sales"
 msgstr "حصة المبيعات"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:251
+msgid "Share of the included minutes used"
+msgstr "نسبة الدقائق المشمولة المستخدمة"
 
 #: app/components/staff/labor/tip-settings-dialog.tsx:234
 msgid "Share of the pool for each position (%)"
@@ -53193,6 +53370,14 @@ msgstr "أنفق على الأقل"
 msgid "Spend on one group, get {getQuantity} from another"
 msgstr "أنفق على مجموعة واحصل على {getQuantity} من أخرى"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:332
+msgid "Spending alert"
+msgstr "تنبيه الإنفاق"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:326
+msgid "Spending alert and limit"
+msgstr "تنبيه الإنفاق والحد"
+
 #: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:265
 msgid "Spending limits saved."
 msgstr "تم حفظ حدود الإنفاق."
@@ -54019,6 +54204,10 @@ msgstr "إيقاف والاحتفاظ بالنص"
 #: app/components/inventory/voice-count.tsx:193
 msgid "Stop and read"
 msgstr "أوقف التسجيل واقرأ"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:364
+msgid "Stop answering with AI at my limit"
+msgstr "إيقاف الرد بالذكاء الاصطناعي عند بلوغ حدي"
 
 #: app/utils/billing/cancel-request-labels.ts:15
 msgid "Stop billing for the locations you choose. The rest stays as it is."
@@ -55407,6 +55596,10 @@ msgstr "إبلاغ المديرين عندما لا يسجّل أحدهم حضو
 msgid "Tell me about large orders"
 msgstr "أبلغني بالطلبات الكبيرة"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:158
+msgid "Tell me at {percent}% of my included minutes"
+msgstr "أبلغني عند {percent}% من دقائقي المشمولة"
+
 #: ../../packages/ai/src/components/ai-chat.tsx:590
 msgid "Tell me more"
 msgstr "أخبرني المزيد"
@@ -55989,6 +56182,10 @@ msgstr "هذا التحويل سيجعل كمية تساوي صفرًا بعد �
 msgid "That couldn't be added to your agent. Check the text."
 msgstr "تعذّرت إضافة هذا إلى وكيلك. تحقق من النص."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:422
+msgid "That couldn't be saved. Check the numbers."
+msgstr "تعذّر الحفظ. تحقق من الأرقام."
+
 #: ../../packages/ai/src/components/ai-chat.tsx:880
 msgid "That couldn't be turned into text. Try again, or type it."
 msgstr "تعذّر تحويل ذلك إلى نص. حاول مرة أخرى أو اكتبه."
@@ -56537,7 +56734,7 @@ msgstr "تسلّم خطوة مساعد الذكاء الاصطناعي المك�
 msgid "The AI matches its lighting, background, and colors."
 msgstr "يطابق الذكاء الاصطناعي إضاءتها وخلفيتها وألوانها."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:71
+#: app/routes/_app+/$orgSlug_+/phone-agent+/_layout.tsx:75
 msgid "The AI phone agent runs on US infrastructure, so it's only available to businesses whose customer data is stored in the US. You can set it up, but calls won't connect."
 msgstr "يعمل وكيل الهاتف بالذكاء الاصطناعي على بنية تحتية في الولايات المتحدة، لذا فهو متاح فقط للأنشطة التجارية التي تُخزَّن بيانات عملائها في الولايات المتحدة. يمكنك إعداده، لكن المكالمات لن تتصل."
 
@@ -57960,6 +58157,10 @@ msgstr "وكيل الهاتف مفعّل ولديه خط نشط."
 msgid "The phone agent is on but has no active phone line for this location."
 msgstr "وكيل الهاتف مفعّل لكن لا يوجد خط هاتف نشط لهذا الموقع."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:170
+msgid "The phone agent runs on US infrastructure, so there is nothing to show for your data region."
+msgstr "يعمل وكيل الهاتف على بنية تحتية أمريكية، لذا لا يوجد ما يُعرض لمنطقة بياناتك."
+
 #: app/components/customers/person-profile-screen.tsx:1087
 msgid "The phone number is managed through sign-in."
 msgstr "يُدار رقم الهاتف من خلال تسجيل الدخول."
@@ -58916,6 +59117,10 @@ msgstr "هذه الأطباق تبدو متطابقة. الإبقاء على و�
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:588
 msgid "These don't stop publishing, but callers may not get what they expect."
 msgstr "لا تمنع هذه النشر، لكن قد لا يحصل المتصلون على ما يتوقعونه."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:196
+msgid "These figures are estimates until the month closes on {resets}. Minutes are rounded up for each location."
+msgstr "هذه الأرقام تقديرية حتى ينتهي الشهر في {resets}. تُقرَّب الدقائق إلى الأعلى لكل موقع."
 
 #: app/components/locations/hours-warnings-panel.tsx:45
 msgid "These hours may have a mistake"
@@ -59924,6 +60129,10 @@ msgstr "هذا الشهر"
 #: app/components/settings/cards/organization/marketing-texts-card.tsx:81
 msgid "This month includes {0} extra sends from us."
 msgstr "يتضمن هذا الشهر {0} عمليات إرسال إضافية منّا."
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:194
+msgid "This month is closed and these figures are final."
+msgstr "انتهى هذا الشهر وهذه الأرقام نهائية."
 
 #: app/components/menu/menu-review-card.tsx:63
 msgid "This name looks misspelled."
@@ -61366,7 +61575,7 @@ msgstr "حجوزات اليوم حسب الحالة وعدد الضيوف حسب
 msgid "Toggle announcement visibility"
 msgstr "تبديل ظهور الإعلان"
 
-#: app/components/ui/notification-bell.tsx:801
+#: app/components/ui/notification-bell.tsx:821
 msgid "Toggle notifications"
 msgstr "تبديل الإشعارات"
 
@@ -62988,8 +63197,8 @@ msgstr "تغييرات غير منشورة"
 msgid "Unread"
 msgstr "غير مقروء"
 
-#: app/components/ui/notification-bell.tsx:746
-#: app/components/ui/notification-bell.tsx:850
+#: app/components/ui/notification-bell.tsx:766
+#: app/components/ui/notification-bell.tsx:870
 msgid "Unread Notifications"
 msgstr "الإشعارات غير المقروءة"
 
@@ -63588,6 +63797,7 @@ msgstr "النسبة الصالحة للاستخدام %"
 msgid "Usable % is a number from 1 to 100."
 msgstr "النسبة الصالحة للاستخدام رقم من 1 إلى 100."
 
+#: app/components/phone-agent/settings-nav.tsx:69
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:943
 msgid "Usage"
 msgstr "الاستخدام"
@@ -65581,6 +65791,10 @@ msgstr "ننزّل لك ملف المنطقة ونعيد مضيفي النطاق
 msgid "We email a code to the address. It is used only after you enter it."
 msgstr "نرسل رمزًا إلى العنوان. لا يُستخدم العنوان إلا بعد إدخال الرمز."
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/usage.tsx:354
+msgid "We email and notify the people who manage billing, once a month."
+msgstr "نرسل بريدًا إلكترونيًا وإشعارًا إلى المسؤولين عن الفوترة مرة واحدة في الشهر."
+
 #: app/components/website/domain/registered-panel.tsx:178
 msgid "We email you 30 and 7 days before. Cancelling your Menuza plan never takes the domain away."
 msgstr "نراسلك قبل 30 يومًا وقبل 7 أيام. إلغاء خطتك على Menuza لا يسحب النطاق منك أبدًا."
@@ -66531,7 +66745,7 @@ msgstr "عندما يطلب الزوار أو محركات البحث عنوان
 msgid "When you close it"
 msgstr "عندما تغلقها"
 
-#: app/components/ui/notification-bell.tsx:631
+#: app/components/ui/notification-bell.tsx:651
 msgid "When you get notifications, they'll show up here."
 msgstr "عند وصول الإشعارات، ستظهر هنا."
 

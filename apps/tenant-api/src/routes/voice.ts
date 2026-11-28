@@ -1534,6 +1534,68 @@ voiceSystemRoutes.post('/learning/run', requireInternal, async (c) => {
 	return c.json(await runWeeklyDraft(db, { model }))
 })
 
+const usageSchema = z.object({
+	orgId: orgIdSchema,
+	dataRegion: z.enum(['us', 'ksa']),
+	/** `YYYY-MM-DD`, UTC, inclusive. */
+	from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+	to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+})
+const USAGE_MAX_DAYS = 62
+
+/**
+ * App (INTERNAL_COMMAND_TOKEN): this organization's phone agent usage per UTC
+ * day and location, for the Usage page, the spending alert and the cap (#308).
+ * Counts and seconds with the location's id and nothing else: no caller number,
+ * no name, no transcript. Test calls count too: they bill speech minutes.
+ */
+voiceSystemRoutes.post('/usage', requireInternal, async (c) => {
+	const parsed = usageSchema.safeParse(await c.req.json().catch(() => null))
+	if (!parsed.success) return c.json({ error: 'Invalid usage request' }, 400)
+	if (!orgMatchesNodeRegion(parsed.data.dataRegion)) return regionUnavailable(c)
+	const from = Date.parse(`${parsed.data.from}T00:00:00Z`)
+	const toExclusive = Date.parse(`${parsed.data.to}T00:00:00Z`) + 86_400_000
+	if (
+		Number.isNaN(from) ||
+		Number.isNaN(toExclusive) ||
+		toExclusive <= from ||
+		(toExclusive - from) / 86_400_000 > USAGE_MAX_DAYS
+	) {
+		return c.json({ error: 'Invalid usage range' }, 400)
+	}
+	let db: TenantDatabase
+	try {
+		db = await getTenantDb(parsed.data.orgId)
+	} catch {
+		return c.json({ error: 'Tenant database not found' }, 404)
+	}
+	const rows = await db.all<{
+		day: string
+		scopeId: string | null
+		calls: number
+		seconds: number
+	}>(sql`
+		select strftime('%Y-%m-%d', started_at, 'unixepoch') as day,
+			scope_id as scopeId,
+			count(*) as calls,
+			coalesce(sum(duration_seconds), 0) as seconds
+		from voice_calls
+		where duration_seconds is not null
+			and started_at >= ${Math.floor(from / 1000)}
+			and started_at < ${Math.floor(toExclusive / 1000)}
+		group by day, scope_id
+		order by day, scope_id`)
+	c.header('Cache-Control', 'private, no-store')
+	return c.json({
+		days: rows.map((row) => ({
+			day: row.day,
+			scopeId: row.scopeId,
+			calls: Number(row.calls),
+			seconds: Number(row.seconds),
+		})),
+	})
+})
+
 type EraseResult =
 	| { error: 'recording_failed' }
 	| {

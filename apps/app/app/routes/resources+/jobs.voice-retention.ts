@@ -3,6 +3,10 @@ import { ENV } from 'varlock/env'
 
 import { requireInternalCommandAuth } from '#app/utils/internal-command-auth.server.ts'
 import { isLearningEnabled } from '#app/utils/phone-agent/learning.server.ts'
+import {
+	checkPhoneUsage,
+	listOrganizationsWithUsageGuards,
+} from '#app/utils/phone-agent/usage.server.ts'
 import { resolveRegionalTenantApiUrls } from '#app/utils/tenant-api.server.ts'
 
 import { type Route } from './+types/jobs.voice-retention.ts'
@@ -181,6 +185,21 @@ export async function action({ request }: Route.ActionArgs) {
 		}
 	}
 
+	// Organizations that asked for a spending alert or a cap (#308) are checked
+	// here too, so the alert fires even on a month with no calls to prompt it.
+	let usageChecked = 0
+	try {
+		const guarded = await listOrganizationsWithUsageGuards()
+		for (const organization of guarded) {
+			await checkPhoneUsage(organization, { force: true })
+			usageChecked++
+		}
+	} catch (error) {
+		console.error('Phone usage check failed', {
+			error: error instanceof Error ? error.message : String(error),
+		})
+	}
+
 	return Response.json(
 		{
 			success: failed === 0 && totals.recordingsFailed === 0,
@@ -189,6 +208,7 @@ export async function action({ request }: Route.ActionArgs) {
 			organizations: organizations.length,
 			learningDrafted,
 			learningFailed,
+			usageChecked,
 		},
 		{ status: failed === 0 ? 200 : 502 },
 	)

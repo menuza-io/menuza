@@ -22,6 +22,10 @@ import {
 	type KeptByDirectView,
 } from '#app/components/settings/cards/organization/kept-by-direct-card.tsx'
 import { MarketingTextsCard } from '#app/components/settings/cards/organization/marketing-texts-card.tsx'
+import {
+	PhoneUsageCard,
+	type PhoneUsageCardView,
+} from '#app/components/settings/cards/organization/phone-usage-card.tsx'
 
 import { loadOpenChangeRequest } from '#app/utils/billing/cancel-request.server.ts'
 import { daysOverdue, isPastDueStatus } from '#app/utils/billing/past-due.ts'
@@ -40,6 +44,8 @@ import {
 	loadBillingIssue,
 	retryBillingPayment,
 } from '#app/utils/payments.server.ts'
+import { hasPhoneAgentRow } from '#app/utils/phone-agent/phone-agent.server.ts'
+import { loadUsageView } from '#app/utils/phone-agent/usage.server.ts'
 import { defaultReportingTimeZone } from '#app/utils/reports/schedules.server.ts'
 import { resolveReportTokenGrants } from '#app/utils/reports/token-grants.server.ts'
 import { resolveRegionalTenantApiUrls } from '#app/utils/tenant-api.server.ts'
@@ -172,10 +178,31 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 			? { open: await loadOpenChangeRequest(organization.id) }
 			: null
 
+	// Phone agent minutes this month and the estimated extra cost (#308), for the
+	// people who manage billing, when there is an agent to bill. Numbers only.
+	let phoneUsage: PhoneUsageCardView | null = null
+	if (
+		canManageBilling &&
+		organization.dataRegion === 'us' &&
+		(await hasPhoneAgentRow(organization.id))
+	) {
+		const { summary } = await loadUsageView(organization.id)
+		phoneUsage = {
+			orgSlug: organization.slug,
+			periodKey: summary.periodKey,
+			minutesUsed: summary.minutesUsed,
+			minutesIncluded: summary.minutesIncluded,
+			minutesExtra: summary.minutesExtra,
+			estimatedCostMinor: summary.estimatedCostMinor,
+			final: summary.final,
+		}
+	}
+
 	return {
 		organization,
 		pastDue,
 		changeRequest,
+		phoneUsage,
 		plansAndPrices,
 		plansUnavailable,
 		invoices,
@@ -280,6 +307,7 @@ export default function BillingSettings() {
 		currentPriceId,
 		smsUsage,
 		keptByDirect,
+		phoneUsage,
 	} = useLoaderData<typeof loader>()
 
 	return (
@@ -316,6 +344,12 @@ export default function BillingSettings() {
 			<AnnotatedSection>
 				<MarketingTextsCard usage={smsUsage} />
 			</AnnotatedSection>
+
+			{phoneUsage ? (
+				<AnnotatedSection>
+					<PhoneUsageCard view={phoneUsage} />
+				</AnnotatedSection>
+			) : null}
 
 			<AnnotatedSection>
 				<InvoicesCard
