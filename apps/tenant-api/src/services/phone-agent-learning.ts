@@ -5,7 +5,6 @@ import {
 	desc,
 	eq,
 	gt,
-	inArray,
 	isNotNull,
 	isNull,
 	lte,
@@ -40,6 +39,7 @@ import {
 	voiceCalls,
 } from '@repo/tenant-db'
 import { z } from 'zod'
+import { inJsonList } from '../lib/chunked-in.ts'
 
 /**
  * Training suggestions drafted from real calls (#200), the region half.
@@ -159,7 +159,7 @@ async function sourceCallsFor(
 			transcriptExpiresAt: voiceCalls.transcriptExpiresAt,
 		})
 		.from(voiceCalls)
-		.where(inArray(voiceCalls.id, unique.slice(0, 90)))
+		.where(inJsonList(voiceCalls.id, unique))
 	for (const row of rows) found.set(row.id, row)
 	return found
 }
@@ -333,7 +333,7 @@ async function requestNames(db: TenantDatabase, callIds: readonly string[]) {
 		.from(voiceCallRequests)
 		.where(
 			and(
-				inArray(voiceCallRequests.callId, callIds.slice(0, 90)),
+				inJsonList(voiceCallRequests.callId, callIds),
 				isNotNull(voiceCallRequests.callerName),
 			),
 		)
@@ -369,7 +369,7 @@ export async function prepareDraftingInput(
 				.from(voiceCallReviews)
 				.where(
 					and(
-						inArray(voiceCallReviews.callId, ids.slice(0, 90)),
+						inJsonList(voiceCallReviews.callId, ids),
 						eq(voiceCallReviews.verdict, 'needs_improvement'),
 					),
 				)
