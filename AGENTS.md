@@ -761,6 +761,18 @@ git commit --no-verify -m "fix: resolve ESLint warnings (verified manually)"
   optional. Seconds between in-process inventory ticks (default 300, minimum 60,
   `0` off). The hourly cron fan-out always runs; the Workers runtime uses
   Durable Object alarms. See `docs/inventory.md`.
+- `ASSISTANT_SPEECH_BASE_URL` / `ASSISTANT_SPEECH_API_KEY` /
+  `ASSISTANT_SPEECH_MODEL` / `ASSISTANT_SPEECH_DATA_REGION` /
+  `ASSISTANT_SPEECH_MOCK` - App only, optional. OpenAI-compatible speech-to-text
+  endpoint behind the assistant's microphone when the browser has no speech
+  recognition (#320). Used only for organizations whose data region equals
+  `ASSISTANT_SPEECH_DATA_REGION` (US); audio is never stored. See
+  `docs/assistant-quality.md`.
+- `ORDER_UNSTARTED_CALL_ENABLED` - App only, optional (unset or `true` is on).
+  Kill switch for "call us if an order is not started" (#258): `false` (also
+  `0`, `off`, `no`, `disabled`) refuses every call and hides the setting. Needs
+  the flag `orders.unstarted_call` (default off) and a US location. See
+  `docs/manager-alerts.md`.
 - `PRINT_BROWSER_ACCOUNT_ID` / `PRINT_BROWSER_API_TOKEN` - App only. Cloudflare
   Browser Rendering (REST `/pdf`) for Print shop PDFs. Empty in dev: downloads
   open a print-ready page instead. `PRINT_RENDER_LIMIT_PER_HOUR` caps new
