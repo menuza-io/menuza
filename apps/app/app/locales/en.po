@@ -15,23 +15,23 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:104
+#: app/components/ai/global-ai-panel.tsx:106
 msgid "Close assistant"
 msgstr "Close assistant"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:115
-#: app/components/ai/global-ai-panel.tsx:432
+#: app/components/ai/global-ai-panel.tsx:117
+#: app/components/ai/global-ai-panel.tsx:466
 msgid "Exit full screen"
 msgstr "Exit full screen"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:116
+#: app/components/ai/global-ai-panel.tsx:118
 msgid "Open full screen"
 msgstr "Open full screen"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:444
+#: app/components/ai/global-ai-panel.tsx:478
 msgid "AI assistant"
 msgstr "AI assistant"
 
@@ -6350,7 +6350,7 @@ msgstr "Add nested modifier group"
 msgid "Add new page"
 msgstr ""
 
-#: ../../packages/ai/src/components/ai-chat.tsx:483
+#: ../../packages/ai/src/components/ai-chat.tsx:539
 msgid "Add next steps"
 msgstr ""
 
@@ -6887,7 +6887,7 @@ msgstr "Added by a manager"
 msgid "Added by the other place."
 msgstr "Added by the other place."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:181
+#: ../../packages/ai/src/components/ai-chat.tsx:237
 msgid "Added section"
 msgstr "Added section"
 
@@ -6915,7 +6915,7 @@ msgstr "Added to the workplace."
 msgid "Adding and removing are mixed in one choice. Two choices are clearer."
 msgstr "Adding and removing are mixed in one choice. Two choices are clearer."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:180
+#: ../../packages/ai/src/components/ai-chat.tsx:236
 msgid "Adding section"
 msgstr "Adding section"
 
@@ -7207,7 +7207,7 @@ msgstr "Agreement"
 msgid "AI assistant"
 msgstr "AI assistant"
 
-#: app/components/ai/global-ai-panel.tsx:342
+#: app/components/ai/global-ai-panel.tsx:375
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:691
 msgid "AI Assistant"
 msgstr ""
@@ -8412,6 +8412,10 @@ msgstr "Anything else we should know? (optional)"
 msgid "Anything else you need done, like handing over a uniform."
 msgstr "Anything else you need done, like handing over a uniform."
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:240
+msgid "Anything else? (optional)"
+msgstr "Anything else? (optional)"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.new.tsx:378
 msgid "Apartment, suite (optional)"
 msgstr "Apartment, suite (optional)"
@@ -8982,11 +8986,11 @@ msgstr "Ask"
 msgid "Ask a teammate to cover it"
 msgstr "Ask a teammate to cover it"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:824
+#: ../../packages/ai/src/components/ai-chat.tsx:926
 msgid "Ask about this note, or tell me where you'd like to go."
 msgstr "Ask about this note, or tell me where you'd like to go."
 
-#: app/components/ai/global-ai-panel.tsx:535
+#: app/components/ai/global-ai-panel.tsx:569
 msgid "Ask AI"
 msgstr "Ask AI"
 
@@ -9002,7 +9006,7 @@ msgstr "Ask an administrator to approve suggestions."
 msgid "Ask another place to send you stock. Nothing moves until they send it and you receive it."
 msgstr "Ask another place to send you stock. Nothing moves until they send it and you receive it."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:826
+#: ../../packages/ai/src/components/ai-chat.tsx:928
 msgid "Ask anything…"
 msgstr "Ask anything…"
 
@@ -9053,7 +9057,7 @@ msgstr "Ask guests"
 msgid "Ask guests for a deposit and set when they can cancel for free."
 msgstr "Ask guests for a deposit and set when they can cancel for free."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:289
+#: ../../packages/ai/src/components/ai-chat.tsx:345
 msgid "Ask me to try again or choose a different destination."
 msgstr "Ask me to try again or choose a different destination."
 
@@ -9142,7 +9146,7 @@ msgstr "Assign as one run"
 msgid "Assign categories to this menu or create a new category to begin."
 msgstr "Assign categories to this menu or create a new category to begin."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:494
+#: ../../packages/ai/src/components/ai-chat.tsx:550
 msgid "Assign responsibilities"
 msgstr ""
 
@@ -9288,8 +9292,8 @@ msgstr "At this location's current rates. Subscription is billed separately."
 msgid "At tier <0>{topTierName}</0> (<1>{topTierMult}×</1>): <2>{topTierPct}</2> back."
 msgstr "At tier <0>{topTierName}</0> (<1>{topTierMult}×</1>): <2>{topTierPct}</2> back."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1099
-#: ../../packages/ai/src/components/ai-chat.tsx:1100
+#: ../../packages/ai/src/components/ai-chat.tsx:1212
+#: ../../packages/ai/src/components/ai-chat.tsx:1213
 #: app/components/home-prompt.tsx:345
 #: app/components/home-prompt.tsx:346
 msgid "Attach an image"
@@ -9867,6 +9871,11 @@ msgstr ""
 #: app/components/staff/region-staff-guard.tsx:159
 msgid "Backup downloaded."
 msgstr "Backup downloaded."
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:183
+#: ../../packages/ai/src/components/answer-feedback.tsx:184
+msgid "Bad answer"
+msgstr "Bad answer"
 
 #: app/components/locations/checkout-rules-cards.tsx:242
 msgid "Bag or packaging charge on takeaway and delivery. Not applied to dine-in."
@@ -10501,7 +10510,7 @@ msgstr "Break {number}"
 msgid "Break deducted"
 msgstr "Break deducted"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:495
+#: ../../packages/ai/src/components/ai-chat.tsx:551
 msgid "Break down complex tasks"
 msgstr ""
 
@@ -13465,6 +13474,7 @@ msgstr "Choose at least one modifier group or option."
 msgid "Choose at least one print and how many copies."
 msgstr "Choose at least one print and how many copies."
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:270
 #: app/components/phone-agent/call-review-panel.tsx:227
 msgid "Choose at least one reason."
 msgstr "Choose at least one reason."
@@ -16250,7 +16260,7 @@ msgstr "Couldn't load requests"
 msgid "Couldn't load suggestions."
 msgstr "Couldn't load suggestions."
 
-#: app/components/ai/global-ai-panel.tsx:83
+#: app/components/ai/global-ai-panel.tsx:85
 msgid "Couldn't load the assistant."
 msgstr "Couldn't load the assistant."
 
@@ -16286,7 +16296,7 @@ msgstr "Couldn't mark the dishes available. Try again."
 msgid "Couldn't mute your microphone. Try again."
 msgstr "Couldn't mute your microphone. Try again."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:287
+#: ../../packages/ai/src/components/ai-chat.tsx:343
 msgid "Couldn't open {routeTitle}"
 msgstr "Couldn't open {routeTitle}"
 
@@ -16734,7 +16744,7 @@ msgstr ""
 msgid "Create a password to secure your account"
 msgstr ""
 
-#: ../../packages/ai/src/components/ai-chat.tsx:506
+#: ../../packages/ai/src/components/ai-chat.tsx:562
 msgid "Create a plan"
 msgstr ""
 
@@ -16773,7 +16783,7 @@ msgstr "Create a tag and assign it"
 msgid "Create account"
 msgstr ""
 
-#: ../../packages/ai/src/components/ai-chat.tsx:454
+#: ../../packages/ai/src/components/ai-chat.tsx:510
 msgid "Create action items"
 msgstr ""
 
@@ -16840,7 +16850,7 @@ msgstr ""
 msgid "Create broadcast"
 msgstr ""
 
-#: ../../packages/ai/src/components/ai-chat.tsx:481
+#: ../../packages/ai/src/components/ai-chat.tsx:537
 msgid "Create bullet points"
 msgstr ""
 
@@ -17133,7 +17143,7 @@ msgstr "Created from a cash purchase. Review its name, category and unit, then m
 msgid "Created from the name. You can change it before saving."
 msgstr "Created from the name. You can change it before saving."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:177
+#: ../../packages/ai/src/components/ai-chat.tsx:233
 msgid "Created page"
 msgstr "Created page"
 
@@ -17141,7 +17151,7 @@ msgstr "Created page"
 msgid "Creating a site with AI is turned off."
 msgstr "Creating a site with AI is turned off."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:176
+#: ../../packages/ai/src/components/ai-chat.tsx:232
 msgid "Creating page"
 msgstr "Creating page"
 
@@ -19062,9 +19072,17 @@ msgstr "Dial pad"
 msgid "Did not show"
 msgstr "Did not show"
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:71
+msgid "Did not understand"
+msgstr "Did not understand"
+
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:895
 msgid "Did the delivery from <0>{supplier}</0> arrive? (due <1>{due}</1>)"
 msgstr "Did the delivery from <0>{supplier}</0> arrive? (due <1>{due}</1>)"
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:68
+msgid "Did the wrong thing"
+msgstr "Did the wrong thing"
 
 #: app/utils/location/hours-warnings.ts:85
 #: app/utils/location/hours-warnings.ts:94
@@ -19818,8 +19836,8 @@ msgstr "Don't send if more than this late"
 msgid "Don't take phone orders for"
 msgstr "Don't take phone orders for"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:195
-#: ../../packages/ai/src/components/ai-chat.tsx:242
+#: ../../packages/ai/src/components/ai-chat.tsx:251
+#: ../../packages/ai/src/components/ai-chat.tsx:298
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:101
 #: app/components/hiring/applicant-labels.ts:41
 #: app/components/hiring/hire-dialog.tsx:156
@@ -20077,7 +20095,7 @@ msgstr "Draft saved · v{publishedVersion} is live"
 msgid "Draft saved."
 msgstr "Draft saved."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:461
+#: ../../packages/ai/src/components/ai-chat.tsx:517
 msgid "Draft something for me"
 msgstr "Draft something for me"
 
@@ -20838,6 +20856,10 @@ msgstr "Edit dining areas, tables, combinations, services, pacing, blocks, polic
 #: app/components/menu/drop-wizard/drop-form.tsx:488
 msgid "Edit Drop"
 msgstr "Edit Drop"
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:211
+msgid "Edit feedback"
+msgstr "Edit feedback"
 
 #: app/components/inventory/group-dialog.tsx:218
 #: app/components/inventory/group-sheet.tsx:135
@@ -24093,7 +24115,7 @@ msgstr "Find and reuse images uploaded across notes, comments, your website, and
 msgid "Find card"
 msgstr "Find card"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:455
+#: ../../packages/ai/src/components/ai-chat.tsx:511
 msgid "Find potential issues"
 msgstr ""
 
@@ -25236,7 +25258,7 @@ msgstr "Give every option a name, or remove the empty row."
 msgid "Give feedback"
 msgstr ""
 
-#: ../../packages/ai/src/components/ai-chat.tsx:514
+#: ../../packages/ai/src/components/ai-chat.tsx:570
 msgid "Give me examples"
 msgstr ""
 
@@ -25346,7 +25368,7 @@ msgstr "Go back"
 msgid "Go live"
 msgstr "Go live"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:310
+#: ../../packages/ai/src/components/ai-chat.tsx:366
 msgid "Go there"
 msgstr "Go there"
 
@@ -25417,6 +25439,11 @@ msgstr "Golden light, rich textures"
 msgid "Good"
 msgstr "Good"
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:167
+#: ../../packages/ai/src/components/answer-feedback.tsx:168
+msgid "Good answer"
+msgstr "Good answer"
+
 #: app/components/settings/cards/guest-messages-card.tsx:61
 msgid "Good news, your order is ready."
 msgstr "Good news, your order is ready."
@@ -25430,7 +25457,7 @@ msgstr "Good to know"
 msgid "Goodbye"
 msgstr "Goodbye"
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:590
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:589
 msgid "Goodbye message"
 msgstr "Goodbye message"
 
@@ -26336,7 +26363,7 @@ msgstr "Help"
 msgid "Help articles"
 msgstr "Help articles"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:460
+#: ../../packages/ai/src/components/ai-chat.tsx:516
 msgid "Help me get started"
 msgstr ""
 
@@ -26424,7 +26451,7 @@ msgstr "Hi {name}"
 msgid "Hi {personName}, enter your PIN"
 msgstr "Hi {personName}, enter your PIN"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:820
+#: ../../packages/ai/src/components/ai-chat.tsx:922
 msgid "Hi, {userName}"
 msgstr "Hi, {userName}"
 
@@ -26886,11 +26913,11 @@ msgstr "How calls reach the agent"
 msgid "How can I help you today?"
 msgstr "How can I help you today?"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:820
+#: ../../packages/ai/src/components/ai-chat.tsx:922
 msgid "How can I help?"
 msgstr "How can I help?"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:516
+#: ../../packages/ai/src/components/ai-chat.tsx:572
 msgid "How can I implement this?"
 msgstr ""
 
@@ -27225,7 +27252,7 @@ msgstr "Id"
 msgid "ID"
 msgstr "ID"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:507
+#: ../../packages/ai/src/components/ai-chat.tsx:563
 msgid "Identify risks"
 msgstr ""
 
@@ -29918,7 +29945,7 @@ msgstr "Leave empty to show it right away."
 msgid "Leave empty to skip"
 msgstr "Leave empty to skip"
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:592
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:591
 msgid "Leave empty to use the closing line from Agent."
 msgstr "Leave empty to use the closing line from Agent."
 
@@ -29934,7 +29961,7 @@ msgstr "Leave empty to use the position's default rate."
 msgid "Leave empty to use the same time as other orders."
 msgstr "Leave empty to use the same time as other orders."
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:538
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:537
 msgid "Leave empty to use the staff number from Call handling. If the transfer fails, the call follows \"No answer\"."
 msgstr "Leave empty to use the staff number from Call handling. If the transfer fails, the call follows \"No answer\"."
 
@@ -30497,7 +30524,7 @@ msgstr ""
 msgid "Loading applicant"
 msgstr "Loading applicant"
 
-#: app/components/ai/global-ai-panel.tsx:74
+#: app/components/ai/global-ai-panel.tsx:76
 msgid "Loading assistant…"
 msgstr "Loading assistant…"
 
@@ -31540,7 +31567,7 @@ msgstr "Make it a single choice"
 msgid "Make it available again, or hide it from your menu"
 msgstr "Make it available again, or hide it from your menu"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:480
+#: ../../packages/ai/src/components/ai-chat.tsx:536
 msgid "Make it more detailed"
 msgstr ""
 
@@ -36980,7 +37007,7 @@ msgstr "Not me"
 msgid "Not notified"
 msgstr "Not notified"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:319
+#: ../../packages/ai/src/components/ai-chat.tsx:375
 #: app/components/orders/orders-bell.tsx:186
 msgid "Not now"
 msgstr "Not now"
@@ -37320,7 +37347,7 @@ msgstr ""
 msgid "Notes stay with this call and are deleted with it."
 msgstr "Notes stay with this call and are deleted with it."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:825
+#: ../../packages/ai/src/components/ai-chat.tsx:927
 msgid "Notes, navigation, and your site — just ask."
 msgstr "Notes, navigation, and your site — just ask."
 
@@ -38212,7 +38239,7 @@ msgstr "One is bought and the other is made in house, so they cannot be merged."
 msgid "One item per line: name, category, unit, then price per unit. A header row with Name, Category, Unit and Price also works."
 msgstr "One item per line: name, category, unit, then price per unit. A header row with Name, Category, Unit and Price also works."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:959
+#: ../../packages/ai/src/components/ai-chat.tsx:1072
 msgid "One moment…"
 msgstr "One moment…"
 
@@ -38855,7 +38882,7 @@ msgstr ""
 msgid "Open {day} as a day"
 msgstr "Open {day} as a day"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:300
+#: ../../packages/ai/src/components/ai-chat.tsx:356
 msgid "Open {routeTitle}?"
 msgstr "Open {routeTitle}?"
 
@@ -39295,7 +39322,7 @@ msgstr ""
 msgid "Opened {openedAt}"
 msgstr "Opened {openedAt}"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:276
+#: ../../packages/ai/src/components/ai-chat.tsx:332
 msgid "Opened {routeTitle}"
 msgstr "Opened {routeTitle}"
 
@@ -40336,6 +40363,7 @@ msgstr "OT"
 msgid "OT {hours}"
 msgstr "OT {hours}"
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:72
 #: app/components/hiring/job-labels.ts:46
 #: app/components/orders/catering-panel.tsx:937
 #: app/components/orders/order-problems.tsx:31
@@ -42000,7 +42028,7 @@ msgstr ""
 msgid "phone number"
 msgstr "phone number"
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:535
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:534
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:793
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:918
 #: app/utils/website/field-types.ts:49
@@ -42800,7 +42828,7 @@ msgid "Please enter your email or username"
 msgstr ""
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:161
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:562
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:561
 msgid "Please hold while we connect you."
 msgstr "Please hold while we connect you."
 
@@ -42808,7 +42836,7 @@ msgstr "Please hold while we connect you."
 msgid "Please leave your name, number, and message after this, then press pound or hang up."
 msgstr "Please leave your name, number, and message after this, then press pound or hang up."
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:581
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:580
 msgid "Please leave your name, number, and message after this."
 msgstr "Please leave your name, number, and message after this."
 
@@ -43754,7 +43782,7 @@ msgstr "Printing is switched off on this node. Printers stay connected but print
 msgid "Prints"
 msgstr "Prints"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:492
+#: ../../packages/ai/src/components/ai-chat.tsx:548
 msgid "Prioritize these tasks"
 msgstr ""
 
@@ -43994,7 +44022,7 @@ msgid "Promotions add bonus points to what the program already awards, so the pr
 msgstr "Promotions add bonus points to what the program already awards, so the program has to exist first."
 
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:427
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:571
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:570
 msgid "Prompt"
 msgstr "Prompt"
 
@@ -44773,7 +44801,7 @@ msgstr "Read invoices"
 msgid "Read organization details, verified domain, and storage status."
 msgstr "Read organization details, verified domain, and storage status."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:173
+#: ../../packages/ai/src/components/ai-chat.tsx:229
 msgid "Read page details"
 msgstr "Read page details"
 
@@ -44860,7 +44888,7 @@ msgstr "Reading invoices and price lists is not set up for your business."
 msgid "Reading invoices is not set up, so the details are empty. Open the file and type them in when you receive."
 msgstr "Reading invoices is not set up, so the details are empty. Open the file and type them in when you receive."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:172
+#: ../../packages/ai/src/components/ai-chat.tsx:228
 msgid "Reading page details"
 msgstr "Reading page details"
 
@@ -46538,7 +46566,7 @@ msgstr "Removed from dish (kept approved)"
 msgid "Removed item"
 msgstr "Removed item"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:189
+#: ../../packages/ai/src/components/ai-chat.tsx:245
 msgid "Removed section"
 msgstr "Removed section"
 
@@ -46550,7 +46578,7 @@ msgstr "Removed tablets ({removedCount})"
 msgid "Removes the name and contact details everywhere they are kept: reservations, orders, marketing choices and messages."
 msgstr "Removes the name and contact details everywhere they are kept: reservations, orders, marketing choices and messages."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:188
+#: ../../packages/ai/src/components/ai-chat.tsx:244
 msgid "Removing section"
 msgstr "Removing section"
 
@@ -49114,11 +49142,11 @@ msgstr ""
 msgid "Saving…"
 msgstr "Saving…"
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:516
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:515
 msgid "Say after sending"
 msgstr "Say after sending"
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:559
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:558
 msgid "Say before transferring"
 msgstr "Say before transferring"
 
@@ -50603,7 +50631,7 @@ msgstr "sells <0>{percent}%</0> more today"
 msgid "Sells slowly and earns little. Rework the recipe, change the price or take it off."
 msgstr "Sells slowly and earns little. Rework the recipe, change the price or take it off."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1133
+#: ../../packages/ai/src/components/ai-chat.tsx:1246
 #: app/components/help/help-dialog.tsx:247
 #: app/components/home-prompt.tsx:373
 #: app/components/inventory/counting-screen.tsx:794
@@ -50678,6 +50706,10 @@ msgstr "Send credit"
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:142
 msgid "Send Email"
 msgstr ""
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:265
+msgid "Send feedback"
+msgstr "Send feedback"
 
 #: app/components/inventory/counting-screen.tsx:794
 msgid "Send for review"
@@ -50861,6 +50893,7 @@ msgstr "Sending to the printer"
 msgid "Sending..."
 msgstr ""
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:261
 #: app/components/hiring/hire-dialog.tsx:382
 #: app/components/inventory/send-order-dialog.tsx:229
 #: app/components/my-schedule/availability-sheet.tsx:203
@@ -51221,7 +51254,7 @@ msgstr "Set clock-out"
 msgid "Set custom hours or mark the restaurant closed for a specific date."
 msgstr "Set custom hours or mark the restaurant closed for a specific date."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:493
+#: ../../packages/ai/src/components/ai-chat.tsx:549
 msgid "Set deadlines"
 msgstr ""
 
@@ -51962,7 +51995,7 @@ msgstr "Show result {position}"
 msgid "Show rewards catalog"
 msgstr "Show rewards catalog"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:504
+#: ../../packages/ai/src/components/ai-chat.tsx:560
 msgid "Show specific examples"
 msgstr ""
 
@@ -52715,7 +52748,7 @@ msgstr "Some fields need another look."
 msgid "Some files were left out"
 msgstr "Some files were left out"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1050
+#: ../../packages/ai/src/components/ai-chat.tsx:1163
 #: app/components/home-prompt.tsx:322
 msgid "Some images couldn't be added. Use PNG, JPEG, WebP or GIF under 10 MB, up to 4 per message."
 msgstr "Some images couldn't be added. Use PNG, JPEG, WebP or GIF under 10 MB, up to 4 per message."
@@ -52988,7 +53021,7 @@ msgstr "Something went wrong. Please try again."
 msgid "Something went wrong. Reload the page and try again."
 msgstr "Something went wrong. Reload the page and try again."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:237
+#: ../../packages/ai/src/components/ai-chat.tsx:293
 #: ../../packages/marketing/src/components/email/email-templates.tsx:59
 #: app/components/gift-cards/gift-card-dialogs.tsx:40
 #: app/components/hiring/job-editor.tsx:515
@@ -53818,7 +53851,7 @@ msgstr "Status: can each location take orders?"
 msgid "Stay"
 msgstr "Stay"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:275
+#: ../../packages/ai/src/components/ai-chat.tsx:331
 msgid "Stayed on current page"
 msgstr "Stayed on current page"
 
@@ -53956,7 +53989,7 @@ msgstr "Stock, costs, purchasing & recipes"
 msgid "Stock, counts, waste, deliveries, suppliers and dish recipes. Only applies when Inventory is turned on for your organization."
 msgstr "Stock, counts, waste, deliveries, suppliers and dish recipes. Only applies when Inventory is turned on for your organization."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1133
+#: ../../packages/ai/src/components/ai-chat.tsx:1246
 msgid "Stop"
 msgstr "Stop"
 
@@ -54329,7 +54362,7 @@ msgstr "Suggest as an add-on at checkout."
 #~ msgid "Suggest from use"
 #~ msgstr "Suggest from use"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:453
+#: ../../packages/ai/src/components/ai-chat.tsx:509
 msgid "Suggest improvements"
 msgstr ""
 
@@ -54414,7 +54447,7 @@ msgstr "Summarize my most recent notes and list the action items I should follow
 msgid "Summarize my notes"
 msgstr "Summarize my notes"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:451
+#: ../../packages/ai/src/components/ai-chat.tsx:507
 msgid "Summarize this note"
 msgstr ""
 
@@ -55050,7 +55083,7 @@ msgstr "Take it down"
 msgid "Take me to my reports and walk me through what to look at first."
 msgstr "Take me to my reports and walk me through what to look at first."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:459
+#: ../../packages/ai/src/components/ai-chat.tsx:515
 msgid "Take me to settings"
 msgstr "Take me to settings"
 
@@ -55351,7 +55384,7 @@ msgstr "Tell managers when someone has not clocked in"
 msgid "Tell me about large orders"
 msgstr "Tell me about large orders"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:513
+#: ../../packages/ai/src/components/ai-chat.tsx:569
 msgid "Tell me more"
 msgstr ""
 
@@ -55783,6 +55816,10 @@ msgstr ""
 #: app/routes/_auth+/onboarding.tsx:313
 msgid "Thanks for signing up! You've been automatically added to {orgNames} based on your email domain."
 msgstr ""
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:196
+msgid "Thanks for the feedback"
+msgstr "Thanks for the feedback"
 
 #: app/components/settings/cards/guest-messages-card.tsx:52
 msgid "Thanks for your order. We have it and we are on it."
@@ -56521,11 +56558,11 @@ msgstr "The areas, tables and combinations could not be loaded."
 msgid "The assigned table is no longer in use"
 msgstr "The assigned table is no longer in use"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:979
+#: ../../packages/ai/src/components/ai-chat.tsx:1092
 msgid "The assistant couldn't reply. Check your connection and try again."
 msgstr "The assistant couldn't reply. Check your connection and try again."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:984
+#: ../../packages/ai/src/components/ai-chat.tsx:1097
 msgid "The assistant couldn't reply. Try again."
 msgstr "The assistant couldn't reply. Try again."
 
@@ -57463,7 +57500,7 @@ msgstr "The link in their earlier emails stops working right away. They get a ne
 msgid "The link must start with https://."
 msgstr "The link must start with https://."
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:518
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:517
 msgid "The link opens your website. It's texted to the number they're calling from."
 msgstr "The link opens your website. It's texted to the number they're calling from."
 
@@ -57553,7 +57590,7 @@ msgstr "The Menuza agreements your restaurant accepted, who accepted them and wh
 msgid "The message could not be prepared. Please try again."
 msgstr "The message could not be prepared. Please try again."
 
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:573
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:572
 msgid "The message ends when the caller presses pound, stops talking, or hangs up. It shows up under Calls as a callback request."
 msgstr "The message ends when the caller presses pound, stops talking, or hangs up. It shows up under Calls as a callback request."
 
@@ -61413,6 +61450,10 @@ msgstr "Too many wrong tries. Send a new code."
 msgid "Too old to send"
 msgstr "Too old to send"
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:70
+msgid "Too slow"
+msgstr "Too slow"
+
 #: app/components/phone-agent/call-data.ts:195
 msgid "Too slow or talked too much"
 msgstr "Too slow or talked too much"
@@ -61879,8 +61920,9 @@ msgstr "Try adjusting your filters or clear them to see all restaurant locations
 msgid "Try adjusting your search or filter."
 msgstr ""
 
-#: ../../packages/ai/src/components/ai-chat.tsx:995
-#: app/components/ai/global-ai-panel.tsx:86
+#: ../../packages/ai/src/components/ai-chat.tsx:1108
+#: ../../packages/ai/src/components/answer-feedback.tsx:263
+#: app/components/ai/global-ai-panel.tsx:88
 #: app/components/chat/chat-view.tsx:680
 #: app/components/customers/people-list-screen.tsx:448
 #: app/components/dashboard/blocks/attention-block.tsx:703
@@ -61978,8 +62020,8 @@ msgstr "Try again later, or ask your manager."
 msgid "Try again later. Downloads still work."
 msgstr "Try again later. Downloads still work."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1115
-#: ../../packages/ai/src/components/ai-chat.tsx:1116
+#: ../../packages/ai/src/components/ai-chat.tsx:1228
+#: ../../packages/ai/src/components/ai-chat.tsx:1229
 msgid "Try another answer"
 msgstr "Try another answer"
 
@@ -63268,7 +63310,7 @@ msgstr "Updated from Canva"
 msgid "Updated just now"
 msgstr "Updated just now"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:185
+#: ../../packages/ai/src/components/ai-chat.tsx:241
 msgid "Updated section"
 msgstr "Updated section"
 
@@ -63293,7 +63335,7 @@ msgstr "Updates paused"
 msgid "Updates to a connected platform have failed for 24 hours. Open Integrations to check the connection."
 msgstr "Updates to a connected platform have failed for 24 hours. Open Integrations to check the connection."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:184
+#: ../../packages/ai/src/components/ai-chat.tsx:240
 msgid "Updating section"
 msgstr "Updating section"
 
@@ -65513,7 +65555,7 @@ msgid "We found your organization:"
 msgstr ""
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:158
-#: app/components/phone-agent/flow-editor/node-inspector.tsx:526
+#: app/components/phone-agent/flow-editor/node-inspector.tsx:525
 msgid "We just sent you a text with a link to our website."
 msgstr "We just sent you a text with a link to our website."
 
@@ -65859,7 +65901,7 @@ msgstr "What applicants read"
 msgid "What applicants see, like \"Evening line cook\"."
 msgstr "What applicants see, like \"Evening line cook\"."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:452
+#: ../../packages/ai/src/components/ai-chat.tsx:508
 msgid "What are the key points?"
 msgstr ""
 
@@ -65875,7 +65917,7 @@ msgstr "What branches owe"
 msgid "What came short is worth about <0>{worth}</0>."
 msgstr "What came short is worth about <0>{worth}</0>."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:458
+#: ../../packages/ai/src/components/ai-chat.tsx:514
 msgid "What can you help me with?"
 msgstr ""
 
@@ -65916,7 +65958,7 @@ msgstr "What each branch owes for what this place sent in the last 30 days."
 msgid "What each menu, category, dish and option sold, and its share of sales. Categories are the ones the dishes were sold under at the time. Sales are after discounts, before tax and tips. Option sales are already part of their dish."
 msgstr "What each menu, category, dish and option sold, and its share of sales. Categories are the ones the dishes were sold under at the time. Sales are after discounts, before tax and tips. Option sales are already part of their dish."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:515
+#: ../../packages/ai/src/components/ai-chat.tsx:571
 msgid "What else should I know?"
 msgstr ""
 
@@ -66117,9 +66159,13 @@ msgstr "What to record"
 msgid "What to suggest alongside an order, and when."
 msgstr "What to suggest alongside an order, and when."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:505
+#: ../../packages/ai/src/components/ai-chat.tsx:561
 msgid "What tools can help?"
 msgstr ""
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:242
+msgid "What was helpful? (optional)"
+msgstr "What was helpful? (optional)"
 
 #: app/components/inventory/review-order-screen.tsx:854
 msgid "What was ordered from <0>{supplierName}</0>."
@@ -66141,6 +66187,7 @@ msgstr "What was wasted?"
 msgid "What we heard"
 msgstr "What we heard"
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:221
 #: app/components/phone-agent/call-review-panel.tsx:207
 msgid "What went wrong?"
 msgstr "What went wrong?"
@@ -66187,7 +66234,7 @@ msgstr "What your hours cost against your sales, the sales you enter, and how ti
 msgid "What your restaurant did in the month, against the month before. Every figure is the same as the matching report for that month."
 msgstr "What your restaurant did in the month, against the month before. Every figure is the same as the matching report for that month."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:482
+#: ../../packages/ai/src/components/ai-chat.tsx:538
 msgid "What's missing?"
 msgstr ""
 
@@ -67029,7 +67076,7 @@ msgstr ""
 msgid "Working"
 msgstr "Working"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:195
+#: ../../packages/ai/src/components/ai-chat.tsx:251
 msgid "Working on it"
 msgstr "Working on it"
 
@@ -67240,6 +67287,10 @@ msgstr "Written from the dish name, category and options."
 msgid "Wrong address"
 msgstr "Wrong address"
 
+#: ../../packages/ai/src/components/answer-feedback.tsx:67
+msgid "Wrong information"
+msgstr "Wrong information"
+
 #: app/components/orders/order-problems.tsx:28
 msgid "Wrong item"
 msgstr "Wrong item"
@@ -67247,6 +67298,10 @@ msgstr "Wrong item"
 #: app/components/phone-agent/phrase-fields.tsx:51
 msgid "Wrong key"
 msgstr "Wrong key"
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:69
+msgid "Wrong location"
+msgstr "Wrong location"
 
 #: app/components/reservations/detail-sheet.tsx:110
 msgid "Wrong number"
@@ -68282,6 +68337,10 @@ msgstr "Your existing line forwards to this number."
 #: app/components/core/feedback-modal.tsx:80
 msgid "Your feedback"
 msgstr ""
+
+#: ../../packages/ai/src/components/answer-feedback.tsx:279
+msgid "Your feedback couldn't be saved. Your choices are kept: try again."
+msgstr "Your feedback couldn't be saved. Your choices are kept: try again."
 
 #: app/components/phone-agent/test-call-panel.tsx:557
 msgid "Your flow isn't published yet, so test the draft."

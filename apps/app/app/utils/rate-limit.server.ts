@@ -141,6 +141,13 @@ export const ORGANIZATION_INVITE_RATE_LIMIT: RateLimitConfig = {
 	windowMs: 60 * 60 * 1000, // 1 hour
 }
 
+/** Ratings on assistant answers (#321): a change of mind is fine, a script is not. */
+export const ASSISTANT_FEEDBACK_RATE_LIMIT: RateLimitConfig = {
+	scope: 'assistant-feedback',
+	maxRequests: isDev ? 1000 : 120,
+	windowMs: 60 * 60 * 1000, // 1 hour
+}
+
 // Each browser test call bills speech and LLM minutes.
 export const PHONE_AGENT_TEST_CALL_RATE_LIMIT: RateLimitConfig = {
 	scope: 'phone-agent-test-call',

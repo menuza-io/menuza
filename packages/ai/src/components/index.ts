@@ -1,5 +1,7 @@
 // Main AI Components
-export { AIChat } from './ai-chat.js'
+export { AIChat, type AIChatFeedback } from './ai-chat.js'
+export { AnswerFeedback, type AnswerFeedbackValue } from './answer-feedback.js'
+export { type AnswerContext, answerContext } from './answer-feedback-context.js'
 export { AIContentGenerator } from './ai-content-generator.js'
 
 // AI Elements - Actions

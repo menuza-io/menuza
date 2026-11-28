@@ -592,8 +592,8 @@ msgstr "إضافة نقاط قائمة الانتظار"
 msgid "Address, phone and opening hours"
 msgstr "العنوان والهاتف وساعات العمل"
 
-#: app/components/admin-sidebar.tsx:203
-#: app/components/admin-sidebar.tsx:211
+#: app/components/admin-sidebar.tsx:209
+#: app/components/admin-sidebar.tsx:217
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -601,7 +601,7 @@ msgstr "العنوان والهاتف وساعات العمل"
 msgid "Admin"
 msgstr "مدير"
 
-#: app/components/admin-sidebar.tsx:229
+#: app/components/admin-sidebar.tsx:235
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr "لوحة تحكم المدير"
@@ -640,6 +640,9 @@ msgstr "لم يتم إعداد مسودات الذكاء الاصطناعي بع
 msgid "Alignment"
 msgstr "المحاذاة"
 
+#: app/routes/_admin+/assistant-feedback.tsx:130
+#: app/routes/_admin+/assistant-feedback.tsx:142
+#: app/routes/_admin+/assistant-feedback.tsx:157
 #: app/routes/_admin+/customer-apps_.$appId.tsx:664
 #: app/routes/_admin+/feedback.tsx:100
 #: app/routes/_admin+/feedback.tsx:115
@@ -759,6 +762,10 @@ msgstr "أعلن عن فعالية أو مناسبة"
 #: app/components/admin-support-card.tsx:87
 msgid "Another account already uses that address."
 msgstr "حساب آخر يستخدم هذا العنوان بالفعل."
+
+#: app/routes/_admin+/assistant-feedback.tsx:194
+msgid "Answer"
+msgstr "الإجابة"
 
 #: app/routes/_admin+/phone-numbers.tsx:167
 msgid "Answering"
@@ -887,10 +894,15 @@ msgstr "تعيين أو إعادة تعيين"
 msgid "Assigned, not connected"
 msgstr "معيَّن، غير متصل"
 
-#: app/components/admin-sidebar.tsx:147
+#: app/components/admin-sidebar.tsx:153
 #: app/routes/_admin+/assignments.tsx:78
 msgid "Assignments"
 msgstr "التعيينات"
+
+#: app/components/admin-sidebar.tsx:135
+#: app/routes/_admin+/assistant-feedback.tsx:58
+msgid "Assistant feedback"
+msgstr "ملاحظات المساعد"
 
 #. placeholder {0}: build.attempts
 #: app/routes/_admin+/customer-apps_.$appId.tsx:542
@@ -1001,6 +1013,10 @@ msgstr "العودة إلى الكتل"
 #: ../../packages/marketing/src/components/campaign-detail.tsx:40
 msgid "Back to broadcasts"
 msgstr "العودة إلى البثّات"
+
+#: app/routes/_admin+/assistant-feedback_.$id.tsx:32
+msgid "Back to feedback"
+msgstr "العودة إلى الملاحظات"
 
 #: app/routes/_admin+/feedback_.$requestId.tsx:98
 msgid "Back to feedback and support"
@@ -1263,7 +1279,7 @@ msgstr "إلغاء"
 msgid "Cancel and downgrade requests"
 msgstr "طلبات الإلغاء والتخفيض"
 
-#: app/components/admin-sidebar.tsx:179
+#: app/components/admin-sidebar.tsx:185
 msgid "Cancel requests"
 msgstr "طلبات الإلغاء"
 
@@ -1801,7 +1817,7 @@ msgstr "عميل"
 msgid "Customer <0>Phone</0> is {0}<1>Verified</1>"
 msgstr "هاتف <0>العميل</0> {0}<1>موثّق</1>"
 
-#: app/components/admin-sidebar.tsx:167
+#: app/components/admin-sidebar.tsx:173
 #: app/routes/_admin+/customer-apps.tsx:258
 msgid "Customer apps"
 msgstr "تطبيقات العملاء"
@@ -1860,6 +1876,7 @@ msgid "days"
 msgstr "أيام"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:417
+#: app/routes/_admin+/assistant-feedback.tsx:166
 msgid "Days"
 msgstr "أيام"
 
@@ -2000,9 +2017,17 @@ msgstr "حساب المطوّر"
 msgid "Developer account expires on"
 msgstr "ينتهي حساب المطوّر في"
 
+#: app/routes/_admin+/assistant-feedback.tsx:32
+msgid "Did not understand"
+msgstr "لم يفهم"
+
 #: app/routes/_admin+/print-shop.tsx:609
 msgid "Did the vendor get this order?"
 msgstr "هل استلم المورد هذا الطلب؟"
+
+#: app/routes/_admin+/assistant-feedback.tsx:29
+msgid "Did the wrong thing"
+msgstr "فعل الشيء الخطأ"
 
 #: app/components/sso-configuration-overview.tsx:130
 msgid "Disable"
@@ -2558,7 +2583,7 @@ msgstr "خطأ"
 msgid "Feature flags"
 msgstr "مؤشرات الميزات"
 
-#: app/components/admin-sidebar.tsx:153
+#: app/components/admin-sidebar.tsx:159
 msgid "Feature Flags"
 msgstr "مؤشرات الميزات"
 
@@ -2588,6 +2613,7 @@ msgstr "التعليقات"
 msgid "Feedback and support"
 msgstr "الملاحظات والدعم"
 
+#: app/routes/_admin+/assistant-feedback.tsx:180
 #: app/routes/_admin+/feedback.tsx:151
 #: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:216
 msgid "Filter"
@@ -2682,7 +2708,7 @@ msgstr "منشور"
 msgid "Font file"
 msgstr "ملف الخط"
 
-#: app/components/admin-sidebar.tsx:185
+#: app/components/admin-sidebar.tsx:191
 #: app/routes/_admin+/font-licences.tsx:106
 msgid "Font licences"
 msgstr "تراخيص الخطوط"
@@ -2863,6 +2889,14 @@ msgstr "محجوز للمؤسسة السابقة حتى {until}"
 #: app/routes/_admin+/phone-numbers.tsx:143
 msgid "Held: the previous organization was deleted while it had this number"
 msgstr "محجوز: حُذفت المؤسسة السابقة بينما كان هذا الرقم لديها"
+
+#: app/routes/_admin+/assistant-feedback.tsx:91
+msgid "Helpful"
+msgstr "مفيد"
+
+#: app/routes/_admin+/assistant-feedback.tsx:70
+msgid "Helpful rate per tool, last 7 days"
+msgstr "نسبة الفائدة لكل أداة، آخر 7 أيام"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:162
 msgid "Hi {NAME_TAG}, Check out our latest update."
@@ -3336,7 +3370,7 @@ msgstr "اترك معرف المؤسسة فارغاً لعرض/تعيين الت
 msgid "Left"
 msgstr "يسار"
 
-#: app/components/admin-sidebar.tsx:173
+#: app/components/admin-sidebar.tsx:179
 #: app/routes/_admin+/legal-agreements.tsx:42
 msgid "Legal agreements"
 msgstr "الاتفاقيات القانونية"
@@ -3723,6 +3757,10 @@ msgstr "لا توجد فروع نشطة."
 msgid "No active sessions"
 msgstr "لا توجد جلسات نشطة"
 
+#: app/routes/_admin+/assistant-feedback.tsx:74
+msgid "No answers were rated in the last 7 days."
+msgstr "لم يتم تقييم أي إجابات في آخر 7 أيام."
+
 #: app/routes/_admin+/customer-apps.tsx:287
 msgid "No apps yet."
 msgstr "لا توجد تطبيقات بعد."
@@ -3789,6 +3827,10 @@ msgstr "لا يوجد وصف"
 #: ../../packages/marketing/src/components/email/menu-item-inspector.tsx:294
 msgid "No dishes found."
 msgstr "لم يتم العثور على أطباق."
+
+#: app/routes/_admin+/assistant-feedback.tsx:186
+msgid "No feedback matches."
+msgstr "لا توجد ملاحظات مطابقة."
 
 #: app/components/admin/feature-flags.tsx:526
 #: app/components/admin/feature-flags.tsx:697
@@ -3899,6 +3941,10 @@ msgstr "لم يتم تكوين أي مؤشرات نظام"
 #: app/routes/_admin+/roles+/index.tsx:462
 msgid "No system roles found"
 msgstr "لم يتم العثور على أدوار النظام"
+
+#: app/routes/_admin+/assistant-feedback.tsx:53
+msgid "No tool"
+msgstr "بدون أداة"
 
 #: app/routes/_admin+/ip-addresses+/index.tsx:331
 msgid "No users"
@@ -4138,6 +4184,10 @@ msgstr "الطلب رقم N فقط"
 msgid "Open"
 msgstr "فتح"
 
+#: app/routes/_admin+/assistant-feedback.tsx:256
+msgid "Open conversation"
+msgstr "فتح المحادثة"
+
 #: app/routes/_admin+/marketing+/_index.tsx:55
 msgid "Open rate"
 msgstr "معدل الفتح"
@@ -4303,6 +4353,10 @@ msgstr "المؤسسات"
 #: app/components/admin-organizations-table.tsx:449
 msgid "Organizations will appear here once they are created."
 msgstr "ستظهر المؤسسات هنا بمجرد إنشائها."
+
+#: app/routes/_admin+/assistant-feedback.tsx:33
+msgid "Other"
+msgstr "أخرى"
 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:61
 msgid "Our access to the store account"
@@ -4654,7 +4708,7 @@ msgstr "الأسعار في"
 msgid "Pricing rules"
 msgstr "قواعد التسعير"
 
-#: app/components/admin-sidebar.tsx:161
+#: app/components/admin-sidebar.tsx:167
 #: app/routes/_admin+/print-shop.tsx:773
 msgid "Print shop"
 msgstr "المطبعة"
@@ -4826,6 +4880,19 @@ msgstr "صلاحية عرض السعر (دقائق)"
 msgid "Rank"
 msgstr "الترتيب"
 
+#: app/routes/_admin+/assistant-feedback_.$id.tsx:28
+msgid "Rated conversation"
+msgstr "المحادثة المقيَّمة"
+
+#: app/routes/_admin+/assistant-feedback.tsx:124
+#: app/routes/_admin+/assistant-feedback.tsx:197
+msgid "Rating"
+msgstr "التقييم"
+
+#: app/routes/_admin+/assistant-feedback.tsx:120
+msgid "Ratings"
+msgstr "التقييمات"
+
 #: ../../packages/marketing/src/components/attribution-panel.tsx:64
 msgid "Reached"
 msgstr "وصلت"
@@ -4842,6 +4909,7 @@ msgstr "تُقرأ من المتاجر مرة يوميًا. المتجر الذ�
 msgid "Read our Cookie Policy"
 msgstr "اقرأ سياسة ملفات تعريف الارتباط الخاصة بنا"
 
+#: app/routes/_admin+/assistant-feedback.tsx:136
 #: app/routes/_admin+/subscription-requests.tsx:81
 msgid "Reason"
 msgstr "السبب"
@@ -5145,7 +5213,7 @@ msgstr "التقارير"
 msgid "Request"
 msgstr "الطلب"
 
-#: app/components/admin-sidebar.tsx:141
+#: app/components/admin-sidebar.tsx:147
 #: app/routes/_admin+/request-lookup.tsx:49
 msgid "Request lookup"
 msgstr "البحث عن طلب"
@@ -5228,7 +5296,7 @@ msgstr "لم يحضر صاحب الحجز"
 msgid "Reservations"
 msgstr "الحجوزات"
 
-#: app/components/admin-sidebar.tsx:191
+#: app/components/admin-sidebar.tsx:197
 msgid "Reservations fees"
 msgstr "رسوم الحجوزات"
 
@@ -5998,7 +6066,7 @@ msgstr "سجّل الدخول إلى حساب المطوّر الذي ينشر �
 msgid "Sign in to the store’s developer site and accept the new terms and agreements."
 msgstr "سجّل الدخول إلى موقع المطوّرين في المتجر واقبل الشروط والاتفاقيات الجديدة."
 
-#: app/components/admin-sidebar.tsx:135
+#: app/components/admin-sidebar.tsx:141
 #: app/routes/_admin+/sign-in-help.tsx:135
 msgid "Sign-in help"
 msgstr "مساعدة تسجيل الدخول"
@@ -6375,7 +6443,7 @@ msgstr "الافتراضي للنظام"
 msgid "System Flags"
 msgstr "مؤشرات النظام"
 
-#: app/components/admin-sidebar.tsx:232
+#: app/components/admin-sidebar.tsx:238
 msgid "System Management"
 msgstr "إدارة النظام"
 
@@ -6958,6 +7026,24 @@ msgstr "تستخدم هذه 1 من {limit} عمليات إرسال نصية له
 msgid "This uses a text send of next month. You get {limit} more on {resetDate}."
 msgstr "تستخدم هذه إحدى عمليات الإرسال النصية للشهر القادم. تحصل على {limit} أخرى في {resetDate}."
 
+#: app/routes/_admin+/assistant-feedback_.$id.tsx:50
+#: app/routes/_admin+/assistant-feedback.tsx:88
+#: app/routes/_admin+/assistant-feedback.tsx:132
+#: app/routes/_admin+/assistant-feedback.tsx:231
+msgid "Thumbs down"
+msgstr "إبهام لأسفل"
+
+#: app/routes/_admin+/assistant-feedback.tsx:60
+msgid "Thumbs members gave the AI assistant's answers. Conversations can hold restaurant data: emails, phone numbers and guest details from tool results are hidden here."
+msgstr "تقييمات الإبهام التي أعطاها الأعضاء لإجابات مساعد الذكاء الاصطناعي. قد تحتوي المحادثات على بيانات المطعم: تُخفى هنا رسائل البريد الإلكتروني وأرقام الهواتف وتفاصيل الضيوف الواردة في نتائج الأدوات."
+
+#: app/routes/_admin+/assistant-feedback_.$id.tsx:48
+#: app/routes/_admin+/assistant-feedback.tsx:85
+#: app/routes/_admin+/assistant-feedback.tsx:131
+#: app/routes/_admin+/assistant-feedback.tsx:229
+msgid "Thumbs up"
+msgstr "إبهام لأعلى"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:183
 msgid "Ticket"
 msgstr "قسيمة"
@@ -7039,6 +7125,19 @@ msgstr "طلبات كثيرة جدًا. حاول مرة أخرى لاحقًا."
 #: app/components/admin-support-card.tsx:146
 msgid "Too many wrong codes. Verification for this user is locked for an hour. Use the documented recovery steps; do not accept details given over the phone."
 msgstr "رموز خاطئة كثيرة. تم قفل التحقق لهذا المستخدم لمدة ساعة. استخدم خطوات الاسترداد الموثّقة ولا تقبل تفاصيل تُعطى عبر الهاتف."
+
+#: app/routes/_admin+/assistant-feedback.tsx:31
+msgid "Too slow"
+msgstr "بطيء جدًا"
+
+#: app/routes/_admin+/assistant-feedback.tsx:82
+#: app/routes/_admin+/assistant-feedback.tsx:151
+msgid "Tool"
+msgstr "الأداة"
+
+#: app/routes/_admin+/assistant-feedback.tsx:200
+msgid "Tools"
+msgstr "الأدوات"
 
 #: app/routes/_admin+/audit-logs.tsx:250
 msgid "Top Action"
@@ -7693,6 +7792,14 @@ msgstr "جارٍ الكتابة…"
 #: app/components/admin-support-card.tsx:179
 msgid "Wrong code. {attemptsLeft} tries left."
 msgstr "الرمز خاطئ. بقيت {attemptsLeft} محاولات."
+
+#: app/routes/_admin+/assistant-feedback.tsx:28
+msgid "Wrong information"
+msgstr "معلومات خاطئة"
+
+#: app/routes/_admin+/assistant-feedback.tsx:30
+msgid "Wrong location"
+msgstr "موقع خاطئ"
 
 #: ../../packages/marketing-workflow/src/nodes/condition-node.tsx:60
 #: app/routes/_admin+/customer-apps_.$appId.tsx:830

@@ -35,9 +35,25 @@ import {
 } from './chat-attachments.js'
 import { ChatAttachmentList } from './chat-attachment-list.js'
 import { useChatAttachments } from './use-chat-attachments.js'
+import { AnswerFeedback, type AnswerFeedbackValue } from './answer-feedback.js'
+import { type AnswerContext, answerContext } from './answer-feedback-context.js'
 import { Response } from './ai-elements/response.js'
 import { Suggestions, Suggestion } from './ai-elements/suggestion.js'
 import { brand } from '@repo/config/brand'
+
+/** Rating of assistant answers (#321). Omitted, the chat shows no thumbs. */
+export interface AIChatFeedback {
+	/** Saves a rating; rejects when it could not be saved. */
+	save: (input: {
+		/** One id per chat, so the rated answers of a conversation read together. */
+		conversationId: string
+		messageId: string
+		value: AnswerFeedbackValue
+		context: AnswerContext
+	}) => Promise<void>
+	/** Withdraws a saved rating; rejects when it could not be removed. */
+	withdraw: (messageId: string) => Promise<void>
+}
 
 export interface AIChatProps {
 	/**
@@ -77,6 +93,7 @@ export interface AIChatProps {
 	 */
 	pendingMessage?: { text: string; files?: ChatAttachment[] } | null
 	onPendingMessageSent?: () => void
+	feedback?: AIChatFeedback
 }
 
 function loadPersistedMessages(storageKey: string): UIMessage[] | undefined {
@@ -93,6 +110,38 @@ function loadPersistedMessages(storageKey: string): UIMessage[] | undefined {
 
 function buildPersistStorageKey(persistKey: string) {
 	return `ai-chat:${persistKey}`
+}
+
+type StoredRatings = Record<string, AnswerFeedbackValue>
+
+function loadRatings(persistKey: string | undefined): StoredRatings {
+	if (!persistKey || typeof window === 'undefined') return {}
+	try {
+		const raw = window.sessionStorage.getItem(`ai-chat-ratings:${persistKey}`)
+		const parsed: unknown = raw ? JSON.parse(raw) : {}
+		return parsed && typeof parsed === 'object' ? (parsed as StoredRatings) : {}
+	} catch {
+		return {}
+	}
+}
+
+/** One id per chat, kept for the session so every rated answer of it reads together. */
+function loadConversationId(persistKey: string | undefined): string {
+	const fresh = () =>
+		typeof crypto !== 'undefined' && 'randomUUID' in crypto
+			? crypto.randomUUID()
+			: `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+	if (!persistKey || typeof window === 'undefined') return fresh()
+	try {
+		const key = `ai-chat-conversation:${persistKey}`
+		const existing = window.sessionStorage.getItem(key)
+		if (existing) return existing
+		const id = fresh()
+		window.sessionStorage.setItem(key, id)
+		return id
+	} catch {
+		return fresh()
+	}
 }
 
 function buildChatApiUrl({
@@ -116,6 +165,13 @@ function hasReplyContent(message: UIMessage | undefined) {
 			(part.type === 'text' && part.text.trim().length > 0) ||
 			part.type === 'dynamic-tool' ||
 			part.type.startsWith('tool-'),
+	)
+}
+
+/** An answer with words in it: a reply that only ran a tool has nothing to rate. */
+function hasReplyText(message: UIMessage) {
+	return message.parts.some(
+		(part) => part.type === 'text' && part.text.trim().length > 0,
 	)
 }
 
@@ -585,8 +641,13 @@ export function AIChat({
 	persistKey,
 	pendingMessage,
 	onPendingMessageSent,
+	feedback,
 }: AIChatProps) {
 	const [input, setInput] = useState('')
+	const [ratings, setRatings] = useState<StoredRatings>(() =>
+		loadRatings(persistKey),
+	)
+	const conversationIdRef = useRef<string | null>(null)
 	const {
 		attachments,
 		error: attachmentError,
@@ -702,6 +763,47 @@ export function AIChat({
 			// sessionStorage may be unavailable; ignore.
 		}
 	}, [messages, persistKey])
+
+	useEffect(() => {
+		if (!persistKey || typeof window === 'undefined') return
+		try {
+			window.sessionStorage.setItem(
+				`ai-chat-ratings:${persistKey}`,
+				JSON.stringify(ratings),
+			)
+		} catch {
+			// sessionStorage may be unavailable; the ratings are already saved.
+		}
+	}, [ratings, persistKey])
+
+	const rateAnswer = useCallback(
+		async (messageId: string, value: AnswerFeedbackValue) => {
+			if (!feedback) return
+			const context = answerContext(messages, messageId)
+			if (!context) throw new Error('Answer not found')
+			conversationIdRef.current ??= loadConversationId(persistKey)
+			await feedback.save({
+				conversationId: conversationIdRef.current,
+				messageId,
+				value,
+				context,
+			})
+			setRatings((current) => ({ ...current, [messageId]: value }))
+		},
+		[feedback, messages, persistKey],
+	)
+
+	const withdrawRating = useCallback(
+		async (messageId: string) => {
+			if (!feedback) return
+			await feedback.withdraw(messageId)
+			setRatings((current) => {
+				const { [messageId]: ignoredRemoved, ...rest } = current
+				return rest
+			})
+		},
+		[feedback],
+	)
 
 	const smartSuggestions = useSmartSuggestions(messages, Boolean(noteId))
 	const [showFollowUpSuggestions, setShowFollowUpSuggestions] = useState(true)
@@ -948,6 +1050,17 @@ export function AIChat({
 											onCancelTool={handleCancelTool}
 											resolveDestinationLabel={resolveDestinationLabel}
 										/>
+										{feedback &&
+										message.role === 'assistant' &&
+										hasReplyText(message) &&
+										!(isBusy && message.id === lastMessage?.id) ? (
+											<AnswerFeedback
+												key={message.id}
+												saved={ratings[message.id] ?? null}
+												onSave={(value) => rateAnswer(message.id, value)}
+												onWithdraw={() => withdrawRating(message.id)}
+											/>
+										) : null}
 									</MessageContent>
 								</Message>
 							))}

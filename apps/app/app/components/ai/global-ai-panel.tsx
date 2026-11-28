@@ -1,6 +1,8 @@
 'use client'
 
 import { Trans, useLingui } from '@lingui/react/macro'
+import { type AIChatFeedback } from '@repo/ai'
+import { ASSISTANT_FEEDBACK_PATH } from '@repo/common/assistant-feedback'
 import { cn, useIsMobile } from '@repo/ui'
 import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
@@ -309,6 +311,37 @@ function PanelBody() {
 		],
 	)
 
+	// Thumbs on answers (#321): each rating is one request; a failure rejects so
+	// the chat keeps what the member chose and offers to try again.
+	const feedback = useMemo<AIChatFeedback | undefined>(() => {
+		if (!orgSlug) return undefined
+		const send = async (method: 'PUT' | 'DELETE', body: unknown) => {
+			const response = await fetch(ASSISTANT_FEEDBACK_PATH, {
+				method,
+				headers: { 'Content-Type': 'application/json' },
+				credentials: 'same-origin',
+				body: JSON.stringify(body),
+			})
+			if (!response.ok) throw new Error(`Feedback failed: ${response.status}`)
+		}
+		return {
+			save: ({ conversationId, messageId, value, context }) =>
+				send('PUT', {
+					orgSlug,
+					conversationId,
+					messageId,
+					rating: value.rating,
+					reasons: value.reasons,
+					note: value.note,
+					tools: context.tools,
+					question: context.question,
+					answer: context.answer,
+					sensitiveTerms: context.sensitiveTerms,
+				}),
+			withdraw: (messageId) => send('DELETE', { orgSlug, messageId }),
+		}
+	}, [orgSlug])
+
 	const resolveDestinationLabel = useCallback(
 		(toolName: string, input: Record<string, unknown>) => {
 			if (toolName === 'navigateToAppPage') {
@@ -365,6 +398,7 @@ function PanelBody() {
 							resolveDestinationLabel={resolveDestinationLabel}
 							pendingMessage={pendingMessage}
 							onPendingMessageSent={clearPendingMessage}
+							feedback={feedback}
 						/>
 					</Suspense>
 				</PanelErrorBoundary>

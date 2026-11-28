@@ -4345,6 +4345,12 @@ export const OrganizationLocation = sqliteTable(
 		 */
 		serviceFee: text(),
 		/**
+		 * Call us if an online order is not started (#258): JSON
+		 * `{ enabled, phone, waitMinutes }`, null while never set. The number to ring
+		 * is the location's own phone until someone types another.
+		 */
+		unstartedOrderCall: text(),
+		/**
 		 * Online ordering buffers and per-fulfillment hours modes (#330).
 		 * JSON `OnlineOrderingSettings` (`@repo/common/location-types`).
 		 */
@@ -9284,5 +9290,173 @@ export const SetupReminder = sqliteTable(
 			table.organizationId,
 			table.sentAt,
 		),
+	],
+)
+
+/**
+ * Thumbs up or down on an AI assistant answer (#321). One row per member per
+ * answer (`userId`, `messageId`), changed or withdrawn by that member. The
+ * excerpt (`question`, `answer`) is the rated exchange as text with emails,
+ * phone numbers and guest values from tool results masked when it is saved and
+ * again when Admin reads it; tool results themselves are never kept. Only
+ * roles with `read:assistant_feedback:any` see these in Admin.
+ */
+export const AssistantFeedback = sqliteTable(
+	'AssistantFeedback',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		userId: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		/** One id per chat, so the rated answers of a conversation read together. */
+		conversationId: text().notNull(),
+		messageId: text().notNull(),
+		/** `up` or `down`. */
+		rating: text().notNull(),
+		reasons: text({ mode: 'json' }).$type<string[]>().notNull().default([]),
+		note: text(),
+		/** Names of the tools that ran for this answer. */
+		toolsUsed: text({ mode: 'json' }).$type<string[]>().notNull().default([]),
+		question: text().notNull().default(''),
+		answer: text().notNull().default(''),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('AssistantFeedback_userId_messageId_key').on(
+			table.userId,
+			table.messageId,
+		),
+		index('AssistantFeedback_createdAt_idx').on(table.createdAt),
+		index('AssistantFeedback_organizationId_createdAt_idx').on(
+			table.organizationId,
+			table.createdAt,
+		),
+		index('AssistantFeedback_conversationId_idx').on(table.conversationId),
+	],
+)
+
+/**
+ * Phone agent calls and seconds per organization, location and UTC day (#308):
+ * the region reports daily totals with ids only and the App rolls them up here
+ * against the plan. Counts and durations: no caller number, no transcript.
+ * `locationKey` is the location (scope) id, or '' for a call with none.
+ */
+export const PhoneAgentUsageDaily = sqliteTable(
+	'PhoneAgentUsageDaily',
+	{
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		locationKey: text().default('').notNull(),
+		/** `YYYY-MM-DD` (UTC). */
+		day: text().notNull(),
+		calls: integer().default(0).notNull(),
+		seconds: integer().default(0).notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		primaryKey({
+			columns: [table.organizationId, table.locationKey, table.day],
+		}),
+	],
+)
+
+/**
+ * What an owner chose about phone agent spending (#308): a spending alert at a
+ * share of the included minutes and a cap that sends calls to staff. The
+ * `...Period` fields hold the billing month (`YYYY-MM`) the owner was already
+ * told about, so each alert goes out once a month. `syncedAt` is the last time
+ * the region's totals were read.
+ */
+export const PhoneAgentUsageSettings = sqliteTable('PhoneAgentUsageSettings', {
+	organizationId: text()
+		.primaryKey()
+		.references(() => Organization.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+	/** Tell me at this share (1 to 100) of the included minutes; null: no alert. */
+	alertPercent: integer(),
+	/** Stop answering with AI at the limit and send calls to staff. */
+	capEnabled: integer({ mode: 'boolean' }).default(false).notNull(),
+	/** The most minutes of AI answering per month; null: the minutes the plan includes. */
+	capMinutes: integer(),
+	alertedPeriod: text(),
+	capNotifiedPeriod: text(),
+	syncedAt: integer({ mode: 'timestamp_ms' }),
+	updatedAt: integer({ mode: 'timestamp_ms' })
+		.$defaultFn(() => new Date())
+		.$onUpdate(() => new Date())
+		.notNull(),
+})
+
+/**
+ * A call placed because an online order was left New (#258): one row per call,
+ * written from the signed events the region sends. Ids, an order number, a
+ * status and times: never a guest's name, number, address or items. `callRef`
+ * is the opaque id the telephony webhooks carry. `test` marks the "Call me
+ * now" test, which has no order.
+ */
+export const OrderAttentionCall = sqliteTable(
+	'OrderAttentionCall',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		locationId: text().notNull(),
+		/** The region's order id (opaque); null for a test call. */
+		orderId: text(),
+		orderNumber: text(),
+		attempt: integer().default(1).notNull(),
+		callRef: text().notNull(),
+		/** `requested`, `answered`, `confirmed`, `unanswered`, `failed`, `skipped`. */
+		status: text().default('requested').notNull(),
+		test: integer({ mode: 'boolean' }).default(false).notNull(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+		endedAt: integer({ mode: 'timestamp_ms' }),
+		confirmedAt: integer({ mode: 'timestamp_ms' }),
+	},
+	(table) => [
+		uniqueIndex('OrderAttentionCall_callRef_key').on(table.callRef),
+		index('OrderAttentionCall_organizationId_createdAt_idx').on(
+			table.organizationId,
+			table.createdAt,
+		),
+		index('OrderAttentionCall_orderId_idx').on(table.orderId),
 	],
 )
