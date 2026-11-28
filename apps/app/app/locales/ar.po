@@ -13,23 +13,23 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:106
+#: app/components/ai/global-ai-panel.tsx:110
 msgid "Close assistant"
 msgstr "إغلاق المساعد"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:117
-#: app/components/ai/global-ai-panel.tsx:466
+#: app/components/ai/global-ai-panel.tsx:121
+#: app/components/ai/global-ai-panel.tsx:531
 msgid "Exit full screen"
 msgstr "الخروج من ملء الشاشة"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:118
+#: app/components/ai/global-ai-panel.tsx:122
 msgid "Open full screen"
 msgstr "فتح بملء الشاشة"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:478
+#: app/components/ai/global-ai-panel.tsx:543
 msgid "AI assistant"
 msgstr "المساعد الذكي"
 
@@ -6348,7 +6348,7 @@ msgstr "إضافة مجموعة إضافات فرعية"
 msgid "Add new page"
 msgstr "إضافة صفحة جديدة"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:539
+#: ../../packages/ai/src/components/ai-chat.tsx:560
 msgid "Add next steps"
 msgstr "إضافة الخطوات التالية"
 
@@ -6885,7 +6885,7 @@ msgstr "أضافها مدير"
 msgid "Added by the other place."
 msgstr "أضافه الفرع الآخر."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:237
+#: ../../packages/ai/src/components/ai-chat.tsx:258
 msgid "Added section"
 msgstr "تمت إضافة القسم"
 
@@ -6913,7 +6913,7 @@ msgstr "تمت الإضافة إلى مكان العمل."
 msgid "Adding and removing are mixed in one choice. Two choices are clearer."
 msgstr "الإضافة والإزالة مختلطتان في خيار واحد. خياران منفصلان أوضح."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:236
+#: ../../packages/ai/src/components/ai-chat.tsx:257
 msgid "Adding section"
 msgstr "إضافة قسم"
 
@@ -7205,7 +7205,7 @@ msgstr "الاتفاقية"
 msgid "AI assistant"
 msgstr "المساعد الذكي"
 
-#: app/components/ai/global-ai-panel.tsx:375
+#: app/components/ai/global-ai-panel.tsx:439
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:691
 msgid "AI Assistant"
 msgstr "مساعد الذكاء الاصطناعي"
@@ -8984,11 +8984,11 @@ msgstr "اطلب من"
 msgid "Ask a teammate to cover it"
 msgstr "اطلب من زميل تغطيتها"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:926
+#: ../../packages/ai/src/components/ai-chat.tsx:1000
 msgid "Ask about this note, or tell me where you'd like to go."
 msgstr "اسأل عن هذه الملاحظة أو أخبرني أين ترغب في الذهاب."
 
-#: app/components/ai/global-ai-panel.tsx:569
+#: app/components/ai/global-ai-panel.tsx:634
 msgid "Ask AI"
 msgstr "اسأل الذكاء الاصطناعي"
 
@@ -9004,7 +9004,7 @@ msgstr "اطلب من أحد المسؤولين الموافقة على الاق
 msgid "Ask another place to send you stock. Nothing moves until they send it and you receive it."
 msgstr "اطلب من مكان آخر أن يرسل لك مخزونًا. لا يتحرك شيء حتى يرسلوه وتستلمه."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:928
+#: ../../packages/ai/src/components/ai-chat.tsx:1002
 msgid "Ask anything…"
 msgstr "اسأل أي شيء…"
 
@@ -9055,7 +9055,7 @@ msgstr "اسأل الضيوف"
 msgid "Ask guests for a deposit and set when they can cancel for free."
 msgstr "اطلب عربونًا من الضيوف وحدّد متى يمكنهم الإلغاء مجانًا."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:345
+#: ../../packages/ai/src/components/ai-chat.tsx:366
 msgid "Ask me to try again or choose a different destination."
 msgstr "اطلب مني المحاولة مرة أخرى أو اختر وجهة مختلفة."
 
@@ -9144,7 +9144,7 @@ msgstr "إسناد كرحلة واحدة"
 msgid "Assign categories to this menu or create a new category to begin."
 msgstr "أسنِد التصنيفات إلى هذه القائمة أو أنشئ تصنيفًا جديدًا للبدء."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:550
+#: ../../packages/ai/src/components/ai-chat.tsx:571
 msgid "Assign responsibilities"
 msgstr "تعيين المسؤوليات"
 
@@ -9290,8 +9290,8 @@ msgstr "بأسعار هذا الموقع الحالية. تُحتسب رسوم �
 msgid "At tier <0>{topTierName}</0> (<1>{topTierMult}×</1>): <2>{topTierPct}</2> back."
 msgstr "في المستوى <0>{topTierName}</0> (<1>{topTierMult}×</1>): استرداد <2>{topTierPct}</2>."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1212
-#: ../../packages/ai/src/components/ai-chat.tsx:1213
+#: ../../packages/ai/src/components/ai-chat.tsx:1294
+#: ../../packages/ai/src/components/ai-chat.tsx:1295
 #: app/components/home-prompt.tsx:345
 #: app/components/home-prompt.tsx:346
 msgid "Attach an image"
@@ -10508,7 +10508,7 @@ msgstr "الاستراحة {number}"
 msgid "Break deducted"
 msgstr "استراحة مخصومة"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:551
+#: ../../packages/ai/src/components/ai-chat.tsx:572
 msgid "Break down complex tasks"
 msgstr "تقسيم المهام المعقدة"
 
@@ -16258,7 +16258,7 @@ msgstr "تعذّر تحميل الطلبات"
 msgid "Couldn't load suggestions."
 msgstr "تعذّر تحميل الاقتراحات."
 
-#: app/components/ai/global-ai-panel.tsx:85
+#: app/components/ai/global-ai-panel.tsx:89
 msgid "Couldn't load the assistant."
 msgstr "تعذر تحميل المساعد."
 
@@ -16294,7 +16294,7 @@ msgstr "تعذر جعل الأطباق متاحة. حاول مرة أخرى."
 msgid "Couldn't mute your microphone. Try again."
 msgstr "تعذّر كتم الميكروفون. حاول مرة أخرى."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:343
+#: ../../packages/ai/src/components/ai-chat.tsx:364
 msgid "Couldn't open {routeTitle}"
 msgstr "تعذر فتح {routeTitle}"
 
@@ -16742,7 +16742,7 @@ msgstr "إنشاء كلمة مرور"
 msgid "Create a password to secure your account"
 msgstr "أنشئ كلمة مرور لحماية حسابك"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:562
+#: ../../packages/ai/src/components/ai-chat.tsx:583
 msgid "Create a plan"
 msgstr "إنشاء خطة"
 
@@ -16781,7 +16781,7 @@ msgstr "أنشئ وسمًا وعيّنه"
 msgid "Create account"
 msgstr "إنشاء حساب"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:510
+#: ../../packages/ai/src/components/ai-chat.tsx:531
 msgid "Create action items"
 msgstr "إنشاء عناصر العمل"
 
@@ -16848,7 +16848,7 @@ msgstr "أنشئ إعلانات شريطية لموقع مؤسستك العام.
 msgid "Create broadcast"
 msgstr "إنشاء بث"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:537
+#: ../../packages/ai/src/components/ai-chat.tsx:558
 msgid "Create bullet points"
 msgstr "إنشاء نقاط تعداد"
 
@@ -17141,7 +17141,7 @@ msgstr "تم إنشاؤه من عملية شراء نقدي. راجع اسمه �
 msgid "Created from the name. You can change it before saving."
 msgstr "يُنشأ من الاسم. يمكنك تغييره قبل الحفظ."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:233
+#: ../../packages/ai/src/components/ai-chat.tsx:254
 msgid "Created page"
 msgstr "تم إنشاء الصفحة"
 
@@ -17149,7 +17149,7 @@ msgstr "تم إنشاء الصفحة"
 msgid "Creating a site with AI is turned off."
 msgstr "إنشاء موقع بالذكاء الاصطناعي متوقف."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:232
+#: ../../packages/ai/src/components/ai-chat.tsx:253
 msgid "Creating page"
 msgstr "إنشاء الصفحة"
 
@@ -19834,8 +19834,8 @@ msgstr "لا ترسل إذا تأخر الموعد أكثر من"
 msgid "Don't take phone orders for"
 msgstr "عدم قبول الطلبات الهاتفية لـ"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:251
-#: ../../packages/ai/src/components/ai-chat.tsx:298
+#: ../../packages/ai/src/components/ai-chat.tsx:272
+#: ../../packages/ai/src/components/ai-chat.tsx:319
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:101
 #: app/components/hiring/applicant-labels.ts:41
 #: app/components/hiring/hire-dialog.tsx:156
@@ -20093,7 +20093,7 @@ msgstr "تم حفظ المسودة · الإصدار v{publishedVersion} منش�
 msgid "Draft saved."
 msgstr "تم حفظ المسودة."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:517
+#: ../../packages/ai/src/components/ai-chat.tsx:538
 msgid "Draft something for me"
 msgstr "اكتب مسودة لي"
 
@@ -24113,7 +24113,7 @@ msgstr "البحث عن الصور وإعادة استخدامها عبر الم
 msgid "Find card"
 msgstr "ابحث عن البطاقة"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:511
+#: ../../packages/ai/src/components/ai-chat.tsx:532
 msgid "Find potential issues"
 msgstr "العثور على المشكلات المحتملة"
 
@@ -25256,7 +25256,7 @@ msgstr "أعطِ كل خيار اسمًا، أو احذف الصف الفارغ.
 msgid "Give feedback"
 msgstr "إرسال ملاحظات"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:570
+#: ../../packages/ai/src/components/ai-chat.tsx:591
 msgid "Give me examples"
 msgstr "أعطني أمثلة"
 
@@ -25366,7 +25366,7 @@ msgstr "رجوع"
 msgid "Go live"
 msgstr "إطلاق المتجر"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:366
+#: ../../packages/ai/src/components/ai-chat.tsx:387
 msgid "Go there"
 msgstr "الانتقال إلى هناك"
 
@@ -26361,7 +26361,7 @@ msgstr "المساعدة"
 msgid "Help articles"
 msgstr "مقالات المساعدة"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:516
+#: ../../packages/ai/src/components/ai-chat.tsx:537
 msgid "Help me get started"
 msgstr "ساعدني في البدء"
 
@@ -26449,7 +26449,7 @@ msgstr "مرحبًا {name}"
 msgid "Hi {personName}, enter your PIN"
 msgstr "مرحبًا {personName}، أدخل رقمك السري"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:922
+#: ../../packages/ai/src/components/ai-chat.tsx:996
 msgid "Hi, {userName}"
 msgstr "مرحباً، {userName}"
 
@@ -26911,11 +26911,11 @@ msgstr "كيف تصل المكالمات إلى الوكيل"
 msgid "How can I help you today?"
 msgstr "كيف يمكنني مساعدتك اليوم؟"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:922
+#: ../../packages/ai/src/components/ai-chat.tsx:996
 msgid "How can I help?"
 msgstr "كيف يمكنني مساعدتك؟"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:572
+#: ../../packages/ai/src/components/ai-chat.tsx:593
 msgid "How can I implement this?"
 msgstr "كيف يمكنني تنفيذ هذا؟"
 
@@ -27198,6 +27198,10 @@ msgstr "نقرت على الرابط"
 msgid "I confirm that I hold a licence that allows this font to be used on a website and hosted by a third party."
 msgstr "أؤكد أنني أملك ترخيصًا يسمح باستخدام هذا الخط في موقع إلكتروني واستضافته لدى طرف ثالث."
 
+#: ../../packages/ai/src/components/ai-chat.tsx:878
+msgid "I didn't hear anything. Press the microphone and try again."
+msgstr "لم أسمع شيئًا. اضغط على الميكروفون وحاول مرة أخرى."
+
 #: app/components/menu/menu-review-card.tsx:405
 msgid "I fixed it myself"
 msgstr "أصلحته بنفسي"
@@ -27250,7 +27254,7 @@ msgstr "المعرّف"
 msgid "ID"
 msgstr "المعرّف"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:563
+#: ../../packages/ai/src/components/ai-chat.tsx:584
 msgid "Identify risks"
 msgstr "تحديد المخاطر"
 
@@ -30522,7 +30526,7 @@ msgstr "جاري تحميل مساعد الذكاء الاصطناعي..."
 msgid "Loading applicant"
 msgstr "جارٍ تحميل المتقدّم"
 
-#: app/components/ai/global-ai-panel.tsx:76
+#: app/components/ai/global-ai-panel.tsx:80
 msgid "Loading assistant…"
 msgstr "جارٍ تحميل المساعد…"
 
@@ -31565,7 +31569,7 @@ msgstr "جعله خيارًا واحدًا"
 msgid "Make it available again, or hide it from your menu"
 msgstr "أتحه مجددًا أو أخفه من قائمتك"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:536
+#: ../../packages/ai/src/components/ai-chat.tsx:557
 msgid "Make it more detailed"
 msgstr "اجعلها أكثر تفصيلاً"
 
@@ -37005,7 +37009,7 @@ msgstr "لست أنا"
 msgid "Not notified"
 msgstr "لم يُبلَّغوا"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:375
+#: ../../packages/ai/src/components/ai-chat.tsx:396
 #: app/components/orders/orders-bell.tsx:186
 msgid "Not now"
 msgstr "ليس الآن"
@@ -37345,7 +37349,7 @@ msgstr "تساعدك الملاحظات على تسجيل الأفكار ومح�
 msgid "Notes stay with this call and are deleted with it."
 msgstr "تبقى الملاحظات مع هذه المكالمة وتُحذف معها."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:927
+#: ../../packages/ai/src/components/ai-chat.tsx:1001
 msgid "Notes, navigation, and your site — just ask."
 msgstr "المالملاحظات والتنقل وموقعك — فقط اسأل."
 
@@ -38237,7 +38241,7 @@ msgstr "أحدهما مشترى والآخر يُحضَّر في المطبخ، 
 msgid "One item per line: name, category, unit, then price per unit. A header row with Name, Category, Unit and Price also works."
 msgstr "عنصر واحد في كل سطر: الاسم، ثم التصنيف، ثم الوحدة، ثم سعر الوحدة. ويصلح أيضًا صف عناوين يضم الاسم والتصنيف والوحدة والسعر."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1072
+#: ../../packages/ai/src/components/ai-chat.tsx:1146
 msgid "One moment…"
 msgstr "لحظة واحدة…"
 
@@ -38880,7 +38884,7 @@ msgstr "فتح"
 msgid "Open {day} as a day"
 msgstr "فتح {day} كيوم"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:356
+#: ../../packages/ai/src/components/ai-chat.tsx:377
 msgid "Open {routeTitle}?"
 msgstr "هل تريد فتح {routeTitle}؟"
 
@@ -39320,7 +39324,7 @@ msgstr "فُتِح {0}"
 msgid "Opened {openedAt}"
 msgstr "فُتح في {openedAt}"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:332
+#: ../../packages/ai/src/components/ai-chat.tsx:353
 msgid "Opened {routeTitle}"
 msgstr "تم فتح {routeTitle}"
 
@@ -43780,7 +43784,7 @@ msgstr "الطباعة متوقفة على هذه العقدة. تبقى الط�
 msgid "Prints"
 msgstr "المطبوعات"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:548
+#: ../../packages/ai/src/components/ai-chat.tsx:569
 msgid "Prioritize these tasks"
 msgstr "تحديد أولوية هذه المهام"
 
@@ -44799,7 +44803,7 @@ msgstr "قراءة الفواتير"
 msgid "Read organization details, verified domain, and storage status."
 msgstr "قراءة تفاصيل المنظمة والنطاق الموثّق وحالة التخزين."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:229
+#: ../../packages/ai/src/components/ai-chat.tsx:250
 msgid "Read page details"
 msgstr "تمت قراءة تفاصيل الصفحة"
 
@@ -44886,7 +44890,7 @@ msgstr "قراءة الفواتير وقوائم الأسعار غير مُعد�
 msgid "Reading invoices is not set up, so the details are empty. Open the file and type them in when you receive."
 msgstr "قراءة الفواتير غير مفعّلة، لذا التفاصيل فارغة. افتح الملف واكتبها عند الاستلام."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:228
+#: ../../packages/ai/src/components/ai-chat.tsx:249
 msgid "Reading page details"
 msgstr "قراءة تفاصيل الصفحة"
 
@@ -46564,7 +46568,7 @@ msgstr "تمت الإزالة من الطبق (أُبقيت معتمدة)"
 msgid "Removed item"
 msgstr "عنصر محذوف"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:245
+#: ../../packages/ai/src/components/ai-chat.tsx:266
 msgid "Removed section"
 msgstr "تمت إزالة القسم"
 
@@ -46576,7 +46580,7 @@ msgstr "الأجهزة المُزالة ({removedCount})"
 msgid "Removes the name and contact details everywhere they are kept: reservations, orders, marketing choices and messages."
 msgstr "يزيل الاسم وبيانات التواصل من كل مكان تُحفظ فيه: الحجوزات والطلبات والخيارات التسويقية والرسائل."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:244
+#: ../../packages/ai/src/components/ai-chat.tsx:265
 msgid "Removing section"
 msgstr "إزالة القسم"
 
@@ -50629,7 +50633,7 @@ msgstr "يُباع أكثر بنسبة <0>{percent}%</0> اليوم"
 msgid "Sells slowly and earns little. Rework the recipe, change the price or take it off."
 msgstr "يُباع ببطء وربحه قليل. أعد صياغة الوصفة أو غيّر السعر أو أزله."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1246
+#: ../../packages/ai/src/components/ai-chat.tsx:1406
 #: app/components/help/help-dialog.tsx:247
 #: app/components/home-prompt.tsx:373
 #: app/components/inventory/counting-screen.tsx:794
@@ -51252,7 +51256,7 @@ msgstr "تحديد الانصراف"
 msgid "Set custom hours or mark the restaurant closed for a specific date."
 msgstr "حدّد ساعات مخصصة أو اجعل المطعم مغلقًا في تاريخ محدد."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:549
+#: ../../packages/ai/src/components/ai-chat.tsx:570
 msgid "Set deadlines"
 msgstr "تعيين المواعيد النهائية"
 
@@ -51993,7 +51997,7 @@ msgstr "عرض النتيجة {position}"
 msgid "Show rewards catalog"
 msgstr "عرض قائمة المكافآت"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:560
+#: ../../packages/ai/src/components/ai-chat.tsx:581
 msgid "Show specific examples"
 msgstr "أرني أمثلة محددة"
 
@@ -52746,7 +52750,7 @@ msgstr "بعض الحقول تحتاج إلى مراجعة."
 msgid "Some files were left out"
 msgstr "تم استبعاد بعض الملفات"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1163
+#: ../../packages/ai/src/components/ai-chat.tsx:1237
 #: app/components/home-prompt.tsx:322
 msgid "Some images couldn't be added. Use PNG, JPEG, WebP or GIF under 10 MB, up to 4 per message."
 msgstr "تعذّرت إضافة بعض الصور. استخدم صور PNG أو JPEG أو WebP أو GIF بحجم أقل من 10 ميغابايت، وبحد أقصى 4 صور في الرسالة."
@@ -53019,7 +53023,7 @@ msgstr "حدث خطأ ما. حاول مرة أخرى."
 msgid "Something went wrong. Reload the page and try again."
 msgstr "حدث خطأ ما. أعد تحميل الصفحة وحاول مرة أخرى."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:293
+#: ../../packages/ai/src/components/ai-chat.tsx:314
 #: ../../packages/marketing/src/components/email/email-templates.tsx:59
 #: app/components/gift-cards/gift-card-dialogs.tsx:40
 #: app/components/hiring/job-editor.tsx:515
@@ -53090,9 +53094,24 @@ msgstr "الإسبانية"
 msgid "Speak with our team"
 msgstr "التحدث مع فريقنا"
 
+#: ../../packages/ai/src/components/ai-chat.tsx:1322
+#: ../../packages/ai/src/components/ai-chat.tsx:1327
+msgid "Speak your request"
+msgstr "انطق طلبك"
+
 #: app/components/phone-agent/test-call-phone.tsx:251
 msgid "Speaker"
 msgstr "مكبر الصوت"
+
+#: ../../packages/ai/src/components/ai-chat.tsx:1356
+#: ../../packages/ai/src/components/ai-chat.tsx:1361
+msgid "Speaking Arabic. Switch to English"
+msgstr "التحدث بالعربية. التبديل إلى الإنجليزية"
+
+#: ../../packages/ai/src/components/ai-chat.tsx:1355
+#: ../../packages/ai/src/components/ai-chat.tsx:1360
+msgid "Speaking English. Switch to Arabic"
+msgstr "التحدث بالإنجليزية. التبديل إلى العربية"
 
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.special-days.tsx:462
 msgid "Special day deleted."
@@ -53849,7 +53868,7 @@ msgstr "الحالة: هل يستطيع كل موقع استقبال الطلب�
 msgid "Stay"
 msgstr "البقاء"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:331
+#: ../../packages/ai/src/components/ai-chat.tsx:352
 msgid "Stayed on current page"
 msgstr "تم البقاء في الصفحة الحالية"
 
@@ -53987,9 +54006,15 @@ msgstr "المخزون والتكاليف والمشتريات والوصفات"
 msgid "Stock, counts, waste, deliveries, suppliers and dish recipes. Only applies when Inventory is turned on for your organization."
 msgstr "المخزون والجرد والهدر والتوريدات والموردون ووصفات الأطباق. يسري فقط عند تفعيل المخزون لمؤسستك."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1246
+#: ../../packages/ai/src/components/ai-chat.tsx:1406
 msgid "Stop"
 msgstr "إيقاف"
+
+#: ../../packages/ai/src/components/ai-chat.tsx:1321
+#: ../../packages/ai/src/components/ai-chat.tsx:1326
+#: ../../packages/ai/src/components/ai-chat.tsx:1336
+msgid "Stop and keep the text"
+msgstr "إيقاف والاحتفاظ بالنص"
 
 #: app/components/inventory/voice-count.tsx:193
 msgid "Stop and read"
@@ -54360,7 +54385,7 @@ msgstr "اقترح كإضافة عند الدفع."
 #~ msgid "Suggest from use"
 #~ msgstr "اقتراح من الاستخدام"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:509
+#: ../../packages/ai/src/components/ai-chat.tsx:530
 msgid "Suggest improvements"
 msgstr "اقتراح تحسينات"
 
@@ -54445,7 +54470,7 @@ msgstr "لخّص أحدث ملاحظاتي واذكر المهام التي يج
 msgid "Summarize my notes"
 msgstr "لخّص ملاحظاتي"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:507
+#: ../../packages/ai/src/components/ai-chat.tsx:528
 msgid "Summarize this note"
 msgstr "تلخيص هذه الملاحظة"
 
@@ -55081,7 +55106,7 @@ msgstr "اسحبه"
 msgid "Take me to my reports and walk me through what to look at first."
 msgstr "خذني إلى تقاريري وأرشدني إلى ما يجب أن أنظر إليه أولًا."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:515
+#: ../../packages/ai/src/components/ai-chat.tsx:536
 msgid "Take me to settings"
 msgstr "الانتقال إلى الإعدادات"
 
@@ -55382,7 +55407,7 @@ msgstr "إبلاغ المديرين عندما لا يسجّل أحدهم حضو
 msgid "Tell me about large orders"
 msgstr "أبلغني بالطلبات الكبيرة"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:569
+#: ../../packages/ai/src/components/ai-chat.tsx:590
 msgid "Tell me more"
 msgstr "أخبرني المزيد"
 
@@ -55963,6 +55988,10 @@ msgstr "هذا التحويل سيجعل كمية تساوي صفرًا بعد �
 #: app/components/phone-agent/call-suggestions.tsx:272
 msgid "That couldn't be added to your agent. Check the text."
 msgstr "تعذّرت إضافة هذا إلى وكيلك. تحقق من النص."
+
+#: ../../packages/ai/src/components/ai-chat.tsx:880
+msgid "That couldn't be turned into text. Try again, or type it."
+msgstr "تعذّر تحويل ذلك إلى نص. حاول مرة أخرى أو اكتبه."
 
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:431
 msgid "That coupon cannot be used online right now. It must be active, usable on your website, inside its dates and not used up."
@@ -56556,11 +56585,11 @@ msgstr "تعذّر تحميل المناطق والطاولات والتركيب
 msgid "The assigned table is no longer in use"
 msgstr "الطاولة المعيّنة لم تعد قيد الاستخدام"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1092
+#: ../../packages/ai/src/components/ai-chat.tsx:1166
 msgid "The assistant couldn't reply. Check your connection and try again."
 msgstr "تعذّر على المساعد الرد. تحقّق من اتصالك وحاول مرة أخرى."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1097
+#: ../../packages/ai/src/components/ai-chat.tsx:1171
 msgid "The assistant couldn't reply. Try again."
 msgstr "تعذّر على المساعد الرد. حاول مرة أخرى."
 
@@ -57611,6 +57640,10 @@ msgstr "تستخدم الرسالة وسم رمز القسيمة لكن بلا �
 #: app/components/social/social-labels.ts:112
 msgid "The Meta emulator refused this post (it contains #fail)."
 msgstr "رفض محاكي Meta هذا المنشور (يحتوي على #fail)."
+
+#: ../../packages/ai/src/components/ai-chat.tsx:875
+msgid "The microphone is blocked. Allow it in your browser settings to dictate."
+msgstr "الميكروفون محظور. اسمح به من إعدادات المتصفح لتتمكن من الإملاء."
 
 #: app/components/menu/menu-review-card.tsx:66
 msgid "The minimum and maximum don't fit this choice."
@@ -61918,9 +61951,9 @@ msgstr "جرّب تعديل الفلاتر أو مسحها لعرض كل فرو�
 msgid "Try adjusting your search or filter."
 msgstr "جرّب تعديل البحث أو الفلتر."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1108
+#: ../../packages/ai/src/components/ai-chat.tsx:1182
 #: ../../packages/ai/src/components/answer-feedback.tsx:263
-#: app/components/ai/global-ai-panel.tsx:88
+#: app/components/ai/global-ai-panel.tsx:92
 #: app/components/chat/chat-view.tsx:680
 #: app/components/customers/people-list-screen.tsx:448
 #: app/components/dashboard/blocks/attention-block.tsx:703
@@ -62018,8 +62051,8 @@ msgstr "حاول لاحقًا أو اسأل مديرك."
 msgid "Try again later. Downloads still work."
 msgstr "حاول لاحقًا. التنزيلات ما زالت تعمل."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:1228
-#: ../../packages/ai/src/components/ai-chat.tsx:1229
+#: ../../packages/ai/src/components/ai-chat.tsx:1388
+#: ../../packages/ai/src/components/ai-chat.tsx:1389
 msgid "Try another answer"
 msgstr "جرب إجابة أخرى"
 
@@ -62303,6 +62336,10 @@ msgstr "جارٍ الإيقاف…"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:372
 msgid "Turning on…"
 msgstr "جارٍ التشغيل…"
+
+#: ../../packages/ai/src/components/ai-chat.tsx:1372
+msgid "Turning speech into text…"
+msgstr "جارٍ تحويل الكلام إلى نص…"
 
 #: app/components/website/form-builder-sidebar.tsx:1080
 msgid "Turning this off needs the “Read restricted form responses” permission."
@@ -63308,7 +63345,7 @@ msgstr "تم التحديث من Canva"
 msgid "Updated just now"
 msgstr "تم التحديث الآن"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:241
+#: ../../packages/ai/src/components/ai-chat.tsx:262
 msgid "Updated section"
 msgstr "تم تحديث القسم"
 
@@ -63333,7 +63370,7 @@ msgstr "التحديثات متوقفة"
 msgid "Updates to a connected platform have failed for 24 hours. Open Integrations to check the connection."
 msgstr "فشلت التحديثات لإحدى المنصات المتصلة لمدة ٢٤ ساعة. افتح التكاملات للتحقق من الاتصال."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:240
+#: ../../packages/ai/src/components/ai-chat.tsx:261
 msgid "Updating section"
 msgstr "تحديث القسم"
 
@@ -64712,6 +64749,10 @@ msgstr "الوكيل الصوتي"
 msgid "Voice ID (optional)"
 msgstr "معرّف الصوت (اختياري)"
 
+#: ../../packages/ai/src/components/ai-chat.tsx:871
+msgid "Voice input isn't available in this browser. Type your request, or try a recent version of Chrome, Edge or Safari."
+msgstr "الإدخال الصوتي غير متاح في هذا المتصفح. اكتب طلبك أو جرّب إصدارًا حديثًا من Chrome أو Edge أو Safari."
+
 #: app/components/phone-agent/voice-picker.tsx:411
 msgid "Voice type"
 msgstr "نوع الصوت"
@@ -65899,7 +65940,7 @@ msgstr "ما يقرؤه المتقدمون"
 msgid "What applicants see, like \"Evening line cook\"."
 msgstr "ما يراه المتقدمون، مثل \"طاهٍ مسائي\"."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:508
+#: ../../packages/ai/src/components/ai-chat.tsx:529
 msgid "What are the key points?"
 msgstr "ما هي النقاط الرئيسية؟"
 
@@ -65915,7 +65956,7 @@ msgstr "ما تدين به الفروع"
 msgid "What came short is worth about <0>{worth}</0>."
 msgstr "قيمة ما وصل ناقصًا نحو <0>{worth}</0>."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:514
+#: ../../packages/ai/src/components/ai-chat.tsx:535
 msgid "What can you help me with?"
 msgstr "بماذا يمكنك مساعدتي؟"
 
@@ -65956,7 +65997,7 @@ msgstr "ما يدين به كل فرع مقابل ما أرسله هذا الم�
 msgid "What each menu, category, dish and option sold, and its share of sales. Categories are the ones the dishes were sold under at the time. Sales are after discounts, before tax and tips. Option sales are already part of their dish."
 msgstr "ما باعته كل قائمة وفئة وطبق وخيار، وحصته من المبيعات. الفئات هي التي بيعت الأطباق تحتها وقتها. المبيعات بعد الخصومات وقبل الضريبة والإكراميات. مبيعات الخيارات هي أصلًا جزء من طبقها."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:571
+#: ../../packages/ai/src/components/ai-chat.tsx:592
 msgid "What else should I know?"
 msgstr "ماذا يجب أن أعرف أيضاً؟"
 
@@ -66157,7 +66198,7 @@ msgstr "ما الذي تريد تسجيله"
 msgid "What to suggest alongside an order, and when."
 msgstr "ما يُقترح مع الطلب، ومتى."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:561
+#: ../../packages/ai/src/components/ai-chat.tsx:582
 msgid "What tools can help?"
 msgstr "ما الأدوات التي يمكن أن تساعد؟"
 
@@ -66232,7 +66273,7 @@ msgstr "كم تكلّفك ساعات العمل مقابل مبيعاتك، وا
 msgid "What your restaurant did in the month, against the month before. Every figure is the same as the matching report for that month."
 msgstr "ما حققه مطعمك في الشهر مقارنة بالشهر السابق. كل رقم هو نفسه في التقرير المطابق لذلك الشهر."
 
-#: ../../packages/ai/src/components/ai-chat.tsx:538
+#: ../../packages/ai/src/components/ai-chat.tsx:559
 msgid "What's missing?"
 msgstr "ما الذي ينقص؟"
 
@@ -67074,7 +67115,7 @@ msgstr "التحقق من سير العمل"
 msgid "Working"
 msgstr "يعمل"
 
-#: ../../packages/ai/src/components/ai-chat.tsx:251
+#: ../../packages/ai/src/components/ai-chat.tsx:272
 msgid "Working on it"
 msgstr "جارٍ العمل على ذلك"
 
@@ -68452,6 +68493,10 @@ msgstr "طلبك جاهز"
 #: app/components/settings/cards/guest-messages-card.tsx:68
 msgid "Your order was cancelled"
 msgstr "تم إلغاء طلبك"
+
+#: ../../packages/ai/src/components/ai-chat.tsx:867
+msgid "Your organization keeps speech on this device, and this browser can't recognise speech on the device. Type your request instead."
+msgstr "تُبقي مؤسستك الكلام على هذا الجهاز، ولا يستطيع هذا المتصفح التعرف على الكلام على الجهاز. اكتب طلبك بدلاً من ذلك."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:546
 msgid "Your organization made many new print files this hour. Try again in about 15 minutes; files made before still download."

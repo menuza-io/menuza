@@ -148,6 +148,13 @@ export const ASSISTANT_FEEDBACK_RATE_LIMIT: RateLimitConfig = {
 	windowMs: 60 * 60 * 1000, // 1 hour
 }
 
+/** Speech to text for the assistant's microphone (#320): each request bills a speech model. */
+export const ASSISTANT_SPEECH_RATE_LIMIT: RateLimitConfig = {
+	scope: 'assistant-speech',
+	maxRequests: isDev ? 1000 : 30,
+	windowMs: 10 * 60 * 1000, // 10 minutes
+}
+
 // Each browser test call bills speech and LLM minutes.
 export const PHONE_AGENT_TEST_CALL_RATE_LIMIT: RateLimitConfig = {
 	scope: 'phone-agent-test-call',

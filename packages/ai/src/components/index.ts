@@ -1,5 +1,12 @@
 // Main AI Components
-export { AIChat, type AIChatFeedback } from './ai-chat.js'
+export { AIChat, type AIChatFeedback, type AIChatVoice } from './ai-chat.js'
+export {
+	joinDictation,
+	speechLanguageFor,
+	type SpeechLanguage,
+	type SpeechPolicy,
+	speechSupport,
+} from './speech-input.js'
 export { AnswerFeedback, type AnswerFeedbackValue } from './answer-feedback.js'
 export { type AnswerContext, answerContext } from './answer-feedback-context.js'
 export { AIContentGenerator } from './ai-content-generator.js'

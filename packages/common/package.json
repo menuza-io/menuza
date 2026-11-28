@@ -813,6 +813,11 @@
       "import": "./src/short-links.ts",
       "default": "./src/short-links.ts"
     },
+    "./assistant-speech": {
+      "types": "./src/assistant-speech.ts",
+      "import": "./src/assistant-speech.ts",
+      "default": "./src/assistant-speech.ts"
+    },
     "./assistant-feedback": {
       "types": "./src/assistant-feedback.ts",
       "import": "./src/assistant-feedback.ts",

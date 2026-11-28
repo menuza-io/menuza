@@ -1,8 +1,12 @@
 'use client'
 
 import { Trans, useLingui } from '@lingui/react/macro'
-import { type AIChatFeedback } from '@repo/ai'
+import { type AIChatFeedback, type AIChatVoice } from '@repo/ai'
 import { ASSISTANT_FEEDBACK_PATH } from '@repo/common/assistant-feedback'
+import {
+	ASSISTANT_SPEECH_PATH,
+	type AssistantSpeechConfig,
+} from '@repo/common/assistant-speech'
 import { cn, useIsMobile } from '@repo/ui'
 import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
@@ -342,6 +346,60 @@ function PanelBody() {
 		}
 	}, [orgSlug])
 
+	// Voice input (#320): what speech may be used depends on the organization's
+	// region. Until the answer arrives, or when it cannot be read, the microphone
+	// is on-device only: the safe choice for every region.
+	const [speechConfig, setSpeechConfig] = useState<AssistantSpeechConfig>({
+		policy: 'on-device',
+		upload: false,
+	})
+	useEffect(() => {
+		if (!orgSlug) return
+		const controller = new AbortController()
+		const load = async () => {
+			const response = await fetch(
+				`${ASSISTANT_SPEECH_PATH}?orgSlug=${encodeURIComponent(orgSlug)}`,
+				{ credentials: 'same-origin', signal: controller.signal },
+			)
+			if (!response.ok) return
+			const config = (await response.json()) as Partial<AssistantSpeechConfig>
+			if (config.policy === 'cloud' || config.policy === 'on-device') {
+				setSpeechConfig({
+					policy: config.policy,
+					upload: config.upload === true,
+				})
+			}
+		}
+		// A failure leaves the microphone on-device only.
+		void load().catch(() => {})
+		return () => controller.abort()
+	}, [orgSlug])
+	const voice = useMemo<AIChatVoice | undefined>(() => {
+		if (!orgSlug) return undefined
+		return {
+			policy: speechConfig.policy,
+			transcribe: speechConfig.upload
+				? async (audio, language) => {
+						// The recording goes to the App for this one request and is
+						// not kept; only the words come back.
+						const form = new FormData()
+						form.append('orgSlug', orgSlug)
+						form.append('language', language)
+						form.append('audio', audio, 'speech.webm')
+						const response = await fetch(ASSISTANT_SPEECH_PATH, {
+							method: 'POST',
+							credentials: 'same-origin',
+							body: form,
+						})
+						if (!response.ok)
+							throw new Error(`Speech failed: ${response.status}`)
+						const body = (await response.json()) as { text?: unknown }
+						return typeof body.text === 'string' ? body.text : ''
+					}
+				: undefined,
+		}
+	}, [orgSlug, speechConfig])
+
 	const resolveDestinationLabel = useCallback(
 		(toolName: string, input: Record<string, unknown>) => {
 			if (toolName === 'navigateToAppPage') {
@@ -399,6 +457,7 @@ function PanelBody() {
 							pendingMessage={pendingMessage}
 							onPendingMessageSent={clearPendingMessage}
 							feedback={feedback}
+							voice={voice}
 						/>
 					</Suspense>
 				</PanelErrorBoundary>
