@@ -1839,7 +1839,7 @@ msgstr "{days} days"
 msgid "{days}, {from} to {to}"
 msgstr "{days}, {from} to {to}"
 
-#: app/components/ui/notification-bell.tsx:166
+#: app/components/ui/notification-bell.tsx:168
 msgid "{days}d ago"
 msgstr ""
 
@@ -2115,7 +2115,7 @@ msgstr "{hours}h"
 msgid "{hours}h {rest}m"
 msgstr "{hours}h {rest}m"
 
-#: app/components/ui/notification-bell.tsx:162
+#: app/components/ui/notification-bell.tsx:164
 msgid "{hours}h ago"
 msgstr ""
 
@@ -2335,7 +2335,7 @@ msgstr "{minutes} minutes"
 msgid "{minutes}m {remainingSec}s"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:158
+#: app/components/ui/notification-bell.tsx:160
 msgid "{minutes}m ago"
 msgstr ""
 
@@ -2759,7 +2759,7 @@ msgstr "{open} onboarding tasks are still open"
 msgid "{openCallFollowUps} need follow-up"
 msgstr "{openCallFollowUps} need follow-up"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:410
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:430
 msgid "{openFollowUps} need follow-up"
 msgstr "{openFollowUps} need follow-up"
 
@@ -2976,7 +2976,7 @@ msgstr "{range} guests"
 msgid "{rating} / 5"
 msgstr "{rating} / 5"
 
-#: app/components/phone-agent/call-follow-up.tsx:173
+#: app/components/phone-agent/call-follow-up.tsx:179
 msgid "{rating} out of 5"
 msgstr "{rating} out of 5"
 
@@ -3129,7 +3129,7 @@ msgstr "{seconds, plural, one {Closing in # second} other {Closing in # seconds}
 msgid "{seconds} seconds"
 msgstr "{seconds} seconds"
 
-#: app/components/ui/notification-bell.tsx:154
+#: app/components/ui/notification-bell.tsx:156
 msgid "{seconds}s ago"
 msgstr ""
 
@@ -3316,6 +3316,14 @@ msgstr "{total, plural, one {Tier added. # tier.} other {Tier added. # tiers.}}"
 #: app/utils/discounts/labels.ts:607
 msgid "{total, plural, one {Tier removed. # tier.} other {Tier removed. # tiers.}}"
 msgstr "{total, plural, one {Tier removed. # tier.} other {Tier removed. # tiers.}}"
+
+#: app/components/phone-agent/call-review-panel.tsx:407
+msgid "{total} calls marked for improvement this week, {topTotal} about {topLabel}."
+msgstr "{total} calls marked for improvement this week, {topTotal} about {topLabel}."
+
+#: app/components/phone-agent/call-review-panel.tsx:412
+msgid "{total} calls marked for improvement this week."
+msgstr "{total} calls marked for improvement this week."
 
 #: app/components/marketing/short-links-screen.tsx:95
 msgid "{total} clicks in the last 30 days"
@@ -3558,7 +3566,7 @@ msgstr "**A discount reached its weekly budget**"
 msgid "**New form response**"
 msgstr "**New form response**"
 
-#: app/components/ui/notification-bell.tsx:274
+#: app/components/ui/notification-bell.tsx:276
 msgid "**New response to {safeFormName}**"
 msgstr "**New response to {safeFormName}**"
 
@@ -3570,7 +3578,7 @@ msgstr "**Print order paid**"
 msgid "**Print order refunded**"
 msgstr "**Print order refunded**"
 
-#: app/utils/sso/sso-alerts.ts:75
+#: app/utils/sso/sso-alert-copy.ts:24
 msgid "**Single sign-on is failing**"
 msgstr "**Single sign-on is failing**"
 
@@ -4205,7 +4213,7 @@ msgstr "A break was started and never ended. Set when it ended."
 msgid "A broadcast was **not sent**: too late"
 msgstr "A broadcast was **not sent**: too late"
 
-#: app/components/phone-agent/call-follow-up.tsx:242
+#: app/components/phone-agent/call-follow-up.tsx:248
 msgid "A call can have up to {MAX_CALL_TAGS} tags. Remove one to add another."
 msgstr "A call can have up to {MAX_CALL_TAGS} tags. Remove one to add another."
 
@@ -5054,6 +5062,7 @@ msgid "A tag with this name already exists."
 msgstr "A tag with this name already exists."
 
 #: app/components/hiring/candidate-parts.tsx:374
+#: app/components/phone-agent/call-review-panel.tsx:342
 msgid "A teammate"
 msgstr "A teammate"
 
@@ -5148,7 +5157,7 @@ msgstr "A workplace"
 msgid "A wrong change could stop email from arriving. Nothing is changed until you confirm, and these records must stay:"
 msgstr "A wrong change could stop email from arriving. Nothing is changed until you confirm, and these records must stay:"
 
-#: app/components/phone-agent/call-data.ts:135
+#: app/components/phone-agent/call-data.ts:163
 msgid "Abandoned"
 msgstr "Abandoned"
 
@@ -5177,6 +5186,10 @@ msgstr "About <0>{netText}</0> more than expected if you approve now."
 #: app/components/menu/drop-wizard/drop-form.tsx:558
 msgid "About drop visibility"
 msgstr "About drop visibility"
+
+#: app/components/phone-agent/call-review-panel.tsx:258
+msgid "About this moment"
+msgstr "About this moment"
 
 #: app/components/settings/cards/organization/site-theme-card.tsx:1021
 msgid "Accent color"
@@ -7153,7 +7166,7 @@ msgstr "After you save, you can ask the supplier for credit."
 msgid "After-hours calls"
 msgstr "After-hours calls"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:444
+#: app/components/phone-agent/call-detail-sheet.tsx:489
 #: app/components/phone-agent/settings-nav.tsx:52
 #: app/components/phone-agent/test-call-panel.tsx:679
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:583
@@ -7336,7 +7349,7 @@ msgid "All built-in blocks are already on this dashboard."
 msgstr "All built-in blocks are already on this dashboard."
 
 #: app/components/mailbox/calls-tab.tsx:264
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:304
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:309
 msgid "All calls"
 msgstr "All calls"
 
@@ -7453,8 +7466,8 @@ msgstr "All messages in this channel are permanently deleted for everyone. This 
 msgid "All none left"
 msgstr "All none left"
 
-#: app/components/ui/notification-bell.tsx:743
-#: app/components/ui/notification-bell.tsx:843
+#: app/components/ui/notification-bell.tsx:745
+#: app/components/ui/notification-bell.tsx:845
 msgid "All Notifications"
 msgstr ""
 
@@ -7497,7 +7510,7 @@ msgstr "All positions"
 msgid "All prints"
 msgstr "All prints"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:297
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:302
 msgid "All purposes"
 msgstr "All purposes"
 
@@ -7567,7 +7580,7 @@ msgstr "All subscribers"
 msgid "All tables and areas are open for booking in their regular hours."
 msgstr "All tables and areas are open for booking in their regular hours."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:314
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:324
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:253
 msgid "All tags"
 msgstr "All tags"
@@ -7775,7 +7788,7 @@ msgstr "Already on order"
 msgid "Already paid"
 msgstr "Already paid"
 
-#: app/components/ui/notification-bell.tsx:571
+#: app/components/ui/notification-bell.tsx:573
 msgid "Already read"
 msgstr ""
 
@@ -8352,6 +8365,10 @@ msgstr "Any loyalty member"
 msgid "any of these rules"
 msgstr "any of these rules"
 
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:319
+msgid "Any review"
+msgstr "Any review"
+
 #: app/components/reservations/experiences/schedule-sheet.tsx:125
 msgid "Any service"
 msgstr "Any service"
@@ -8361,7 +8378,7 @@ msgid "Any station"
 msgstr "Any station"
 
 #: app/components/staff/timesheets/timesheet-filters.tsx:57
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:309
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:314
 msgid "Any status"
 msgstr "Any status"
 
@@ -9678,7 +9695,7 @@ msgstr "Back to blocks"
 msgid "Back to broadcasts"
 msgstr ""
 
-#: app/components/phone-agent/call-detail-sheet.tsx:176
+#: app/components/phone-agent/call-detail-sheet.tsx:183
 msgid "Back to calls"
 msgstr "Back to calls"
 
@@ -11029,7 +11046,7 @@ msgstr "Call"
 msgid "Call {number}"
 msgstr "Call {number}"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:191
+#: app/components/phone-agent/call-detail-sheet.tsx:198
 msgid "Call back"
 msgstr "Call back"
 
@@ -11042,8 +11059,8 @@ msgstr "Call comes in"
 msgid "Call controls"
 msgstr "Call controls"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:167
-#: app/components/phone-agent/call-detail-sheet.tsx:331
+#: app/components/phone-agent/call-detail-sheet.tsx:174
+#: app/components/phone-agent/call-detail-sheet.tsx:342
 msgid "Call details"
 msgstr "Call details"
 
@@ -11085,7 +11102,7 @@ msgstr "Call time limit"
 msgid "Call to action"
 msgstr "Call to action"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:404
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:424
 msgid "Call views"
 msgstr "Call views"
 
@@ -11097,23 +11114,23 @@ msgstr "Callback"
 msgid "Callback requests"
 msgstr "Callback requests"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:718
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:760
 msgid "Callbacks, complaints, and other requests your agent takes will appear here."
 msgstr "Callbacks, complaints, and other requests your agent takes will appear here."
 
-#: app/components/phone-agent/call-follow-up.tsx:190
+#: app/components/phone-agent/call-follow-up.tsx:196
 msgid "Called"
 msgstr "Called"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:446
+#: app/components/phone-agent/call-detail-sheet.tsx:491
 msgid "Caller"
 msgstr "Caller"
 
-#: app/components/phone-agent/call-follow-up.tsx:180
+#: app/components/phone-agent/call-follow-up.tsx:186
 msgid "Caller mood"
 msgstr "Caller mood"
 
-#: app/components/phone-agent/call-follow-up.tsx:170
+#: app/components/phone-agent/call-follow-up.tsx:176
 msgid "Caller rating"
 msgstr "Caller rating"
 
@@ -11135,8 +11152,8 @@ msgstr "Calling…"
 #: app/components/workspace-breadcrumb.tsx:47
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:51
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:772
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:332
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:406
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:343
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:426
 msgid "Calls"
 msgstr "Calls"
 
@@ -11169,7 +11186,7 @@ msgstr "Calls the staff number from Call handling"
 msgid "Calls with an important tag always stay open."
 msgstr "Calls with an important tag always stay open."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:568
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:609
 msgid "Calls your agent answers will appear here. Try a test call from your browser to see how it sounds."
 msgstr "Calls your agent answers will appear here. Try a test call from your browser to see how it sounds."
 
@@ -11360,7 +11377,7 @@ msgstr "Can't text that number"
 #: app/components/orders/provider-refund-dialog.tsx:433
 #: app/components/orders/record-order-refund-dialog.tsx:342
 #: app/components/orders/slot-limits-panel.tsx:264
-#: app/components/phone-agent/call-detail-sheet.tsx:588
+#: app/components/phone-agent/call-detail-sheet.tsx:654
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:773
 #: app/components/phone-agent/phone-number-dialogs.tsx:446
 #: app/components/phone-agent/phone-number-dialogs.tsx:616
@@ -13419,6 +13436,10 @@ msgstr "Choose at least one modifier group or option."
 msgid "Choose at least one print and how many copies."
 msgstr "Choose at least one print and how many copies."
 
+#: app/components/phone-agent/call-review-panel.tsx:227
+msgid "Choose at least one reason."
+msgstr "Choose at least one reason."
+
 #: app/components/print/restaurant/vertical-ui.tsx:260
 msgid "Choose at least one table for the cards."
 msgstr "Choose at least one table for the cards."
@@ -13913,7 +13934,7 @@ msgstr "Clear draft"
 #: app/components/reservations/host-filters.tsx:114
 #: app/components/staff/timesheets/timesheets-page.tsx:805
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.tsx:457
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:586
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:628
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:441
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:442
 msgid "Clear filters"
@@ -14626,8 +14647,8 @@ msgstr "Complaints"
 msgid "complete"
 msgstr ""
 
-#: app/components/phone-agent/call-data.ts:141
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:311
+#: app/components/phone-agent/call-data.ts:169
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:316
 #: app/routes/mock-payments+/stripe.connect.onboard.$linkId.tsx:82
 msgid "Complete"
 msgstr "Complete"
@@ -15858,11 +15879,11 @@ msgstr "Could not decline the request."
 msgid "Could not delete the profile."
 msgstr "Could not delete the profile."
 
-#: app/components/phone-agent/call-detail-sheet.tsx:275
+#: app/components/phone-agent/call-detail-sheet.tsx:286
 msgid "Could not delete this call. Try again."
 msgstr "Could not delete this call. Try again."
 
-#: app/components/phone-agent/call-detail-sheet.tsx:316
+#: app/components/phone-agent/call-detail-sheet.tsx:327
 msgid "Could not erase this caller's data. Try again."
 msgstr "Could not erase this caller's data. Try again."
 
@@ -16009,6 +16030,10 @@ msgstr "Could not remove photo from dish."
 msgid "Could not remove the terminal."
 msgstr "Could not remove the terminal."
 
+#: app/components/phone-agent/call-review-panel.tsx:142
+msgid "Could not remove your review. Try again."
+msgstr "Could not remove your review. Try again."
+
 #: app/components/pos/zatca-settings.tsx:205
 msgid "Could not report to ZATCA."
 msgstr "Could not report to ZATCA."
@@ -16068,6 +16093,10 @@ msgstr "Could not save the service notes."
 #: app/components/reservations/waitlist/waitlist-settings.tsx:66
 msgid "Could not save the waitlist settings."
 msgstr "Could not save the waitlist settings."
+
+#: app/components/phone-agent/call-review-panel.tsx:118
+msgid "Could not save your review. Try again."
+msgstr "Could not save your review. Try again."
 
 #: app/components/website/action-targets-card.tsx:157
 msgid "Could not save. Please try again."
@@ -16143,7 +16172,7 @@ msgstr "Could not update the status."
 msgid "Could not update the table block."
 msgstr "Could not update the table block."
 
-#: app/components/phone-agent/call-follow-up.tsx:117
+#: app/components/phone-agent/call-follow-up.tsx:123
 msgid "Could not update this call. Try again."
 msgstr "Could not update this call. Try again."
 
@@ -16152,7 +16181,7 @@ msgid "Could not update this check. Try again."
 msgstr "Could not update this check. Try again."
 
 #: app/components/mailbox/calls-tab.tsx:210
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:288
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:293
 msgid "Could not update this request. Try again."
 msgstr "Could not update this request. Try again."
 
@@ -16172,7 +16201,7 @@ msgstr "Couldn't connect to the test call. Make sure the voice agent is running 
 msgid "Couldn't copy link"
 msgstr "Couldn't copy link"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:547
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:588
 msgid "Couldn't load calls"
 msgstr "Couldn't load calls"
 
@@ -16180,7 +16209,7 @@ msgstr "Couldn't load calls"
 msgid "Couldn't load more voices. Try again."
 msgstr "Couldn't load more voices. Try again."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:700
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:742
 msgid "Couldn't load requests"
 msgstr "Couldn't load requests"
 
@@ -18156,8 +18185,8 @@ msgstr "Delete application…"
 msgid "Delete area"
 msgstr "Delete area"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:522
-#: app/components/phone-agent/call-detail-sheet.tsx:602
+#: app/components/phone-agent/call-detail-sheet.tsx:588
+#: app/components/phone-agent/call-detail-sheet.tsx:668
 msgid "Delete call"
 msgstr "Delete call"
 
@@ -18392,7 +18421,7 @@ msgstr "Delete this block?"
 msgid "Delete this broadcast?"
 msgstr "Delete this broadcast?"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:571
+#: app/components/phone-agent/call-detail-sheet.tsx:637
 msgid "Delete this call?"
 msgstr "Delete this call?"
 
@@ -18473,7 +18502,7 @@ msgid "Deleted training rule \"{title}\""
 msgstr "Deleted training rule \"{title}\""
 
 #: app/components/hiring/erase-dialog.tsx:89
-#: app/components/phone-agent/call-detail-sheet.tsx:598
+#: app/components/phone-agent/call-detail-sheet.tsx:664
 #: app/components/roles/tenant-role-access-manager.tsx:1780
 #: app/components/staff/notes-tab.tsx:205
 #: app/components/staff/timesheets/card-sheet.tsx:437
@@ -19020,6 +19049,10 @@ msgstr "Didn't catch that"
 #: app/routes/_auth+/forgot-password.sent.tsx:40
 msgid "Didn't receive the email? Check your spam folder, or try again with a different email address."
 msgstr ""
+
+#: app/components/phone-agent/call-data.ts:190
+msgid "Didn't understand the caller"
+msgstr "Didn't understand the caller"
 
 #: app/routes/_app+/$orgSlug_+/reservations+/overview.tsx:340
 msgid "Dietary / allergies"
@@ -19785,7 +19818,7 @@ msgstr "Don't take phone orders for"
 #: app/components/website/domain/buy-card.tsx:114
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.add-many.tsx:170
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:214
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:528
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:569
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:153
 #: app/routes/_app+/$orgSlug_+/staff+/team.import.tsx:188
 msgid "Done"
@@ -22395,11 +22428,11 @@ msgstr "equals"
 msgid "Erase {name}?"
 msgstr "Erase {name}?"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:557
+#: app/components/phone-agent/call-detail-sheet.tsx:623
 msgid "Erase all data for this caller?"
 msgstr "Erase all data for this caller?"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:531
+#: app/components/phone-agent/call-detail-sheet.tsx:597
 msgid "Erase caller's data"
 msgstr "Erase caller's data"
 
@@ -22408,7 +22441,7 @@ msgstr "Erase caller's data"
 msgid "Erase customer"
 msgstr "Erase customer"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:600
+#: app/components/phone-agent/call-detail-sheet.tsx:666
 msgid "Erase data"
 msgstr "Erase data"
 
@@ -22444,7 +22477,7 @@ msgstr "Error handling"
 msgid "Errors"
 msgstr ""
 
-#: app/components/phone-agent/call-data.ts:133
+#: app/components/phone-agent/call-data.ts:161
 msgid "Escalated"
 msgstr "Escalated"
 
@@ -22590,7 +22623,7 @@ msgstr "Every active member can read and post."
 msgid "Every call"
 msgstr "Every call"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:560
+#: app/components/phone-agent/call-detail-sheet.tsx:626
 msgid "Every call from {erasePhoneLabel} is permanently deleted, with its transcripts, recordings, texted links, requests, and text message history. Use this when a caller asks you to delete their data. This cannot be undone."
 msgstr "Every call from {erasePhoneLabel} is permanently deleted, with its transcripts, recordings, texted links, requests, and text message history. Use this when a caller asks you to delete their data. This cannot be undone."
 
@@ -22598,7 +22631,7 @@ msgstr "Every call from {erasePhoneLabel} is permanently deleted, with its trans
 msgid "Every call starts here. Connect it to the first thing callers should hear."
 msgstr "Every call starts here. Connect it to the first thing callers should hear."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:334
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:345
 msgid "Every call your agent answered, with summaries, transcripts, and follow-up requests."
 msgstr "Every call your agent answered, with summaries, transcripts, and follow-up requests."
 
@@ -23373,7 +23406,7 @@ msgstr "failed"
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:10
 #: app/components/inventory/routines-screen.tsx:317
 #: app/components/inventory/setup-import-flow.tsx:683
-#: app/components/phone-agent/call-data.ts:136
+#: app/components/phone-agent/call-data.ts:164
 #: app/components/print/print-order-labels.ts:19
 #: app/components/settings/cards/organization/email-sending-card.tsx:78
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1295
@@ -23915,7 +23948,7 @@ msgstr "Filter by area"
 msgid "Filter by category"
 msgstr "Filter by category"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:499
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:540
 msgid "Filter by channel"
 msgstr "Filter by channel"
 
@@ -23923,7 +23956,7 @@ msgstr "Filter by channel"
 msgid "Filter by first letter"
 msgstr "Filter by first letter"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:434
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:454
 msgid "Filter by follow-up"
 msgstr "Filter by follow-up"
 
@@ -23940,13 +23973,17 @@ msgstr "Filter by job"
 msgid "Filter by position"
 msgstr "Filter by position"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:478
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:519
 msgid "Filter by purpose"
 msgstr "Filter by purpose"
 
 #: app/routes/_app+/$orgSlug_+/inventory+/waste.tsx:245
 msgid "Filter by reason"
 msgstr "Filter by reason"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:475
+msgid "Filter by review"
+msgstr "Filter by review"
 
 #: app/components/hiring/applicants-page.tsx:361
 msgid "Filter by stage"
@@ -23958,7 +23995,7 @@ msgstr "Filter by stage"
 msgid "Filter by status"
 msgstr "Filter by status"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:456
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:497
 msgid "Filter by tag"
 msgstr "Filter by tag"
 
@@ -25325,6 +25362,8 @@ msgid "Golden light, rich textures"
 msgstr "Golden light, rich textures"
 
 #: app/components/menu/menu-health-card.tsx:76
+#: app/components/phone-agent/call-review-panel.tsx:183
+#: app/components/phone-agent/call-review-panel.tsx:336
 msgid "Good"
 msgstr "Good"
 
@@ -26123,7 +26162,7 @@ msgstr "Hand the call to your AI assistant to help the caller."
 msgid "Handed over"
 msgstr "Handed over"
 
-#: app/components/phone-agent/call-data.ts:157
+#: app/components/phone-agent/call-data.ts:185
 msgid "Handed to the business line"
 msgstr "Handed to the business line"
 
@@ -26811,6 +26850,10 @@ msgstr "How can we help?"
 #: app/components/staff/labor/sales-import-dialog.tsx:165
 msgid "How dates are written in the file"
 msgstr "How dates are written in the file"
+
+#: app/components/phone-agent/call-review-panel.tsx:165
+msgid "How did the agent do?"
+msgstr "How did the agent do?"
 
 #: app/components/customers/person-marketing-card.tsx:625
 msgid "How did the guest give consent?"
@@ -29342,7 +29385,7 @@ msgstr "Last 3 months"
 #: app/components/inventory/price-comparison-panel.tsx:133
 #: app/components/inventory/profitability-screen.tsx:220
 #: app/routes/_app+/$orgSlug_+/inventory+/waste.tsx:157
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:360
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:371
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:127
 #: app/routes/_app+/$orgSlug_+/reports+/product-mix.tsx:162
 msgid "Last 30 days"
@@ -30243,7 +30286,7 @@ msgstr ""
 msgid "Link name"
 msgstr "Link name"
 
-#: app/components/phone-agent/call-data.ts:132
+#: app/components/phone-agent/call-data.ts:160
 #: app/components/phone-agent/phrase-fields.tsx:95
 msgid "Link sent"
 msgstr "Link sent"
@@ -30290,7 +30333,7 @@ msgstr "Links must be a page of your site (starting with /) or a full https:// a
 msgid "Links only point to pages on your own website. A click is counted per day; we never keep who clicked."
 msgstr "Links only point to pages on your own website. A click is counted per day; we never keep who clicked."
 
-#: app/components/phone-agent/call-detail-sheet.tsx:83
+#: app/components/phone-agent/call-detail-sheet.tsx:85
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:108
 msgid "Links sent"
 msgstr "Links sent"
@@ -30364,7 +30407,7 @@ msgstr "Load earlier replies"
 #: app/components/customers/person-orders-panel.tsx:245
 #: app/components/mailbox/calls-tab.tsx:392
 #: app/routes/_app+/$orgSlug_+/loyalty+/activity.tsx:269
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:674
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:716
 msgid "Load more"
 msgstr "Load more"
 
@@ -30405,16 +30448,16 @@ msgstr "Loading assistant…"
 msgid "Loading broadcast…"
 msgstr "Loading broadcast…"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:350
+#: app/components/phone-agent/call-detail-sheet.tsx:361
 msgid "Loading call"
 msgstr "Loading call"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:342
+#: app/components/phone-agent/call-detail-sheet.tsx:353
 msgid "Loading call…"
 msgstr "Loading call…"
 
 #: app/components/mailbox/calls-tab.tsx:273
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:539
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:580
 msgid "Loading calls"
 msgstr "Loading calls"
 
@@ -30575,7 +30618,7 @@ msgstr "Loading promotions…"
 msgid "Loading reports…"
 msgstr "Loading reports…"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:692
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:734
 msgid "Loading requests"
 msgstr "Loading requests"
 
@@ -30773,7 +30816,7 @@ msgstr "Loading."
 #: app/components/staff/schedule/availability-sheet.tsx:217
 #: app/components/staff/schedule/time-off-sheet.tsx:190
 #: app/components/website/funnel-panel.tsx:180
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:672
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:714
 #: app/routes/_app+/$orgSlug_+/reports+/financial-summary.tsx:156
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:191
 #: app/routes/_app+/$orgSlug_+/reports+/product-mix.tsx:293
@@ -31413,7 +31456,7 @@ msgid "Make a short link for a sticker, a flyer or a text, then see how many peo
 msgstr "Make a short link for a sticker, a flyer or a text, then see how many people use it."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:335
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:591
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:633
 msgid "Make a test call"
 msgstr "Make a test call"
 
@@ -31790,7 +31833,7 @@ msgstr "Many answers differ"
 msgid "Many of the same guests would get another broadcast around the same time."
 msgstr "Many of the same guests would get another broadcast around the same time."
 
-#: app/utils/sso/sso-alerts.ts:71
+#: app/utils/sso/sso-alert-copy.ts:20
 msgid "Many sign-in attempts were blocked as suspicious."
 msgstr "Many sign-in attempts were blocked as suspicious."
 
@@ -31832,7 +31875,7 @@ msgstr "Mark {reviewableCount} as reviewed"
 msgid "Mark Active"
 msgstr "Mark Active"
 
-#: app/components/ui/notification-bell.tsx:868
+#: app/components/ui/notification-bell.tsx:870
 msgid "Mark all as read"
 msgstr ""
 
@@ -31858,7 +31901,7 @@ msgstr "Mark as not done"
 msgid "Mark as preselected"
 msgstr "Mark as preselected"
 
-#: app/components/ui/notification-bell.tsx:573
+#: app/components/ui/notification-bell.tsx:575
 msgid "Mark as read"
 msgstr ""
 
@@ -31883,7 +31926,7 @@ msgstr "Mark available"
 msgid "Mark closed"
 msgstr "Mark closed"
 
-#: app/components/phone-agent/call-follow-up.tsx:151
+#: app/components/phone-agent/call-follow-up.tsx:157
 msgid "Mark complete"
 msgstr "Mark complete"
 
@@ -32716,7 +32759,7 @@ msgstr "Message is too long."
 msgid "Message limit"
 msgstr "Message limit"
 
-#: app/components/phone-agent/call-data.ts:134
+#: app/components/phone-agent/call-data.ts:162
 msgid "Message taken"
 msgstr "Message taken"
 
@@ -33866,10 +33909,17 @@ msgstr "Needs attention:"
 msgid "Needs card confirmation"
 msgstr "Needs card confirmation"
 
-#: app/components/phone-agent/call-data.ts:140
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:310
+#: app/components/phone-agent/call-data.ts:168
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:315
 msgid "Needs follow-up"
 msgstr "Needs follow-up"
+
+#: app/components/phone-agent/call-follow-up.tsx:52
+#: app/components/phone-agent/call-review-panel.tsx:199
+#: app/components/phone-agent/call-review-panel.tsx:338
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:320
+msgid "Needs improvement"
+msgstr "Needs improvement"
 
 #: app/routes/_app+/$orgSlug_+/settings+/qr-ordering.tsx:162
 msgid "Needs online payments to be set up. Guests can always pay at the counter."
@@ -33907,7 +33957,7 @@ msgstr "Needs two counts"
 msgid "Needs work"
 msgstr "Needs work"
 
-#: app/components/phone-agent/call-data.ts:147
+#: app/components/phone-agent/call-data.ts:175
 msgid "Negative"
 msgstr "Negative"
 
@@ -33967,7 +34017,7 @@ msgstr "Net sales are sales before tax, tips and fees. Days you leave empty are 
 msgid "Net sales of these dishes"
 msgstr "Net sales of these dishes"
 
-#: app/components/phone-agent/call-data.ts:146
+#: app/components/phone-agent/call-data.ts:174
 #: app/components/phone-agent/voice-picker.tsx:66
 #: app/components/staff/position-color-field.tsx:26
 msgid "Neutral"
@@ -34725,7 +34775,7 @@ msgstr "No button"
 msgid "No calls need follow-up"
 msgstr "No calls need follow-up"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:561
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:602
 msgid "No calls yet"
 msgstr "No calls yet"
 
@@ -34839,7 +34889,7 @@ msgstr "No combinations yet"
 msgid "No comments yet"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:714
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:756
 msgid "No completed requests"
 msgstr "No completed requests"
 
@@ -35375,7 +35425,7 @@ msgstr "No map position: checks are skipped until the address has one."
 msgid "No match"
 msgstr "No match"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:559
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:600
 msgid "No matching calls"
 msgstr "No matching calls"
 
@@ -35620,7 +35670,7 @@ msgstr "No online orders on a typical day"
 msgid "No open orders. Orders you start or send show here."
 msgstr "No open orders. Orders you start or send show here."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:712
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:754
 msgid "No open requests"
 msgstr "No open requests"
 
@@ -36209,7 +36259,7 @@ msgid "No submissions yet"
 msgstr "No submissions yet"
 
 #: app/components/mailbox/calls-tab.tsx:370
-#: app/components/phone-agent/call-detail-sheet.tsx:418
+#: app/components/phone-agent/call-detail-sheet.tsx:461
 msgid "No summary for this call."
 msgstr "No summary for this call."
 
@@ -36350,11 +36400,11 @@ msgstr ""
 msgid "No training rules yet"
 msgstr "No training rules yet"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:458
+#: app/components/phone-agent/call-detail-sheet.tsx:524
 msgid "No transcript was saved for this call."
 msgstr "No transcript was saved for this call."
 
-#: app/components/phone-agent/call-data.ts:154
+#: app/components/phone-agent/call-data.ts:182
 msgid "No transfer"
 msgstr "No transfer"
 
@@ -36487,7 +36537,7 @@ msgstr "No-shows & cancellations"
 msgid "Nobody"
 msgstr "Nobody"
 
-#: app/components/phone-agent/call-data.ts:156
+#: app/components/phone-agent/call-data.ts:184
 #: app/components/phone-agent/phrase-fields.tsx:63
 msgid "Nobody answered"
 msgstr "Nobody answered"
@@ -36867,7 +36917,7 @@ msgstr "Not on a profile. Settings are this terminal's own."
 msgid "Not online"
 msgstr "Not online"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:488
+#: app/components/phone-agent/call-detail-sheet.tsx:554
 msgid "Not opened yet"
 msgstr "Not opened yet"
 
@@ -36899,6 +36949,10 @@ msgstr "Not required"
 #: app/components/inventory/count-controls-panels.tsx:73
 msgid "Not responding"
 msgstr "Not responding"
+
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:321
+msgid "Not reviewed"
+msgstr "Not reviewed"
 
 #: app/components/inventory/counting-screen.tsx:840
 msgid "Not saved yet"
@@ -37068,6 +37122,7 @@ msgstr "Note"
 
 #: app/components/inventory/repeat-order-dialog.tsx:212
 #: app/components/locations/copy-settings-dialog.tsx:560
+#: app/components/phone-agent/call-review-panel.tsx:234
 msgid "Note (optional)"
 msgstr "Note (optional)"
 
@@ -37185,6 +37240,10 @@ msgstr "Notes for AI"
 msgid "Notes help you capture thoughts, meeting minutes, or anything important for your organization. Get started by creating your first note."
 msgstr ""
 
+#: app/components/phone-agent/call-review-panel.tsx:247
+msgid "Notes stay with this call and are deleted with it."
+msgstr "Notes stay with this call and are deleted with it."
+
 #: ../../packages/ai/src/components/ai-chat.tsx:825
 msgid "Notes, navigation, and your site — just ask."
 msgstr "Notes, navigation, and your site — just ask."
@@ -37261,7 +37320,7 @@ msgstr "Nothing has fired yet."
 msgid "Nothing has happened to this item yet."
 msgstr "Nothing has happened to this item yet."
 
-#: app/components/ui/notification-bell.tsx:626
+#: app/components/ui/notification-bell.tsx:628
 msgid "Nothing here yet!"
 msgstr ""
 
@@ -38706,7 +38765,7 @@ msgstr "Only your team sees notes. The applicant never does."
 #: app/components/staff/timesheets/timesheet-table.tsx:529
 #: app/routes/_app+/$orgSlug_+/media_.restyle.tsx:320
 #: app/routes/_app+/$orgSlug_+/menu+/import.tsx:585
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:525
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:566
 #: app/routes/_app+/$orgSlug_+/support.tsx:135
 #: app/utils/loyalty/loyalty-labels.ts:127
 msgid "Open"
@@ -38855,7 +38914,7 @@ msgstr ""
 msgid "Open link"
 msgstr "Open link"
 
-#: app/components/ui/notification-bell.tsx:858
+#: app/components/ui/notification-bell.tsx:860
 msgid "Open menu"
 msgstr ""
 
@@ -39152,7 +39211,7 @@ msgstr "Open, export and unrestrict the responses of forms marked Restricted (al
 msgid "Opened {0}"
 msgstr ""
 
-#: app/components/phone-agent/call-detail-sheet.tsx:95
+#: app/components/phone-agent/call-detail-sheet.tsx:97
 msgid "Opened {openedAt}"
 msgstr "Opened {openedAt}"
 
@@ -39734,6 +39793,10 @@ msgstr "Order link"
 msgid "Order links"
 msgstr "Order links"
 
+#: app/components/phone-agent/call-data.ts:194
+msgid "Order mistake"
+msgstr "Order mistake"
+
 #: app/components/inventory/change-unit-dialog.tsx:445
 #: app/components/inventory/item-form.tsx:572
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:519
@@ -40197,6 +40260,7 @@ msgstr "OT {hours}"
 #: app/components/orders/catering-panel.tsx:937
 #: app/components/orders/order-problems.tsx:31
 #: app/components/orders/refund-labels.ts:23
+#: app/components/phone-agent/call-data.ts:196
 #: app/components/phone-agent/vertical-labels.ts:18
 #: app/components/pos/pos-day-report.tsx:279
 #: app/components/staff/onboarding/onboarding-labels.ts:52
@@ -41564,7 +41628,7 @@ msgstr "People or departments the agent can transfer to, like a manager. Use num
 msgid "People show up here the moment they punch in on a paired tablet."
 msgstr "People show up here the moment they punch in on a paired tablet."
 
-#: app/utils/sso/sso-alerts.ts:70
+#: app/utils/sso/sso-alert-copy.ts:19
 msgid "People signed in, but their accounts could not be created or linked."
 msgstr "People signed in, but their accounts could not be created or linked."
 
@@ -41804,7 +41868,7 @@ msgstr ""
 #: app/components/website/link-inspector.tsx:370
 #: app/components/website/link-inspector.tsx:489
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.suppliers.$supplierId.tsx:333
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:305
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:310
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:718
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:974
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:173
@@ -42891,7 +42955,7 @@ msgstr "Positions such as Server or Line cook let you say what each person does 
 msgid "Positions: {positionCount}"
 msgstr "Positions: {positionCount}"
 
-#: app/components/phone-agent/call-data.ts:145
+#: app/components/phone-agent/call-data.ts:173
 msgid "Positive"
 msgstr "Positive"
 
@@ -44522,7 +44586,7 @@ msgstr "Rate updated."
 msgid "Rated"
 msgstr "Rated"
 
-#: app/components/phone-agent/call-follow-up.tsx:67
+#: app/components/phone-agent/call-follow-up.tsx:73
 msgid "Rated {rating} out of 5"
 msgstr "Rated {rating} out of 5"
 
@@ -45183,7 +45247,7 @@ msgid "Record whether you reached the guest about this booking."
 msgstr "Record whether you reached the guest about this booking."
 
 #: app/components/phone-agent/call-recording-player.tsx:113
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:631
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:673
 msgid "Recorded"
 msgstr "Recorded"
 
@@ -45325,6 +45389,10 @@ msgstr "Redirects to {primary}"
 msgid "Refer a friend"
 msgstr "Refer a friend"
 
+#: app/components/phone-agent/call-detail-sheet.tsx:511
+msgid "Refer to this line"
+msgstr "Refer to this line"
+
 #: app/components/error-boundary.tsx:59
 msgid "Reference"
 msgstr "Reference"
@@ -45373,14 +45441,14 @@ msgstr "Reflow later parties"
 #: app/routes/_app+/$orgSlug_+/orders.tsx:301
 #: app/routes/_app+/$orgSlug_+/payments+/_index.tsx:165
 #: app/routes/_app+/$orgSlug_+/payments+/$payoutId.tsx:346
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:347
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:358
 #: app/routes/_app+/$orgSlug_+/reports+/financial-summary.tsx:94
 msgid "Refresh"
 msgstr "Refresh"
 
 #: app/components/mailbox/calls-tab.tsx:249
 #: app/components/mailbox/calls-tab.tsx:250
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:344
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:355
 msgid "Refresh calls"
 msgstr "Refresh calls"
 
@@ -46143,6 +46211,10 @@ msgstr ""
 msgid "Remove modifier group"
 msgstr "Remove modifier group"
 
+#: app/components/phone-agent/call-review-panel.tsx:304
+msgid "Remove my review"
+msgstr "Remove my review"
+
 #: app/components/menu/modifier-form.tsx:1234
 msgid "Remove nested modifier group"
 msgstr "Remove nested modifier group"
@@ -46270,6 +46342,10 @@ msgstr "Remove the special characters."
 #: app/components/qr/open-tabs.tsx:292
 msgid "Remove the till mark from tab {number} (table {label})?"
 msgstr "Remove the till mark from tab {number} (table {label})?"
+
+#: app/components/phone-agent/call-review-panel.tsx:269
+msgid "Remove the transcript reference"
+msgstr "Remove the transcript reference"
 
 #: app/components/discounts/weekly-hours.tsx:112
 msgid "Remove these hours on {dayName}"
@@ -46451,7 +46527,7 @@ msgid "Renews"
 msgstr "Renews"
 
 #: app/components/inventory/count-review-screen.tsx:315
-#: app/components/phone-agent/call-follow-up.tsx:151
+#: app/components/phone-agent/call-follow-up.tsx:157
 #: app/components/phone-agent/call-request-card.tsx:79
 #: app/components/staff/timesheets/card-sheet.tsx:467
 #: app/components/staff/timesheets/timesheets-page.tsx:984
@@ -46796,8 +46872,8 @@ msgid "Requesting your authorization"
 msgstr ""
 
 #: app/components/my-schedule/my-schedule-page.tsx:222
-#: app/components/phone-agent/call-detail-sheet.tsx:501
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:417
+#: app/components/phone-agent/call-detail-sheet.tsx:567
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:437
 msgid "Requests"
 msgstr "Requests"
 
@@ -47163,7 +47239,7 @@ msgstr "Resolve loyalty reviews & refunds"
 msgid "Resolve redemptions and purchases waiting for review, record loyalty refunds, and repair balances. Includes View loyalty members."
 msgstr "Resolve redemptions and purchases waiting for review, record loyalty refunds, and repair balances. Includes View loyalty members."
 
-#: app/components/phone-agent/call-data.ts:131
+#: app/components/phone-agent/call-data.ts:159
 msgid "Resolved"
 msgstr "Resolved"
 
@@ -48580,6 +48656,10 @@ msgstr "Save record"
 msgid "Save register settings"
 msgstr "Save register settings"
 
+#: app/components/phone-agent/call-review-panel.tsx:294
+msgid "Save review"
+msgstr "Save review"
+
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:633
 msgid "Save rule"
 msgstr "Save rule"
@@ -48708,6 +48788,7 @@ msgstr "Save. It can take up to {minutes} minutes (sometimes longer) to take eff
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:166
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:95
 #: app/components/inventory/counting-screen.tsx:825
+#: app/components/phone-agent/call-review-panel.tsx:309
 #: app/components/pos/station-register-settings.tsx:251
 #: app/components/reservations/floor-plan-canvas.tsx:773
 #: app/components/settings/cards/organization/email-sending-card.tsx:131
@@ -48907,6 +48988,7 @@ msgstr ""
 #: app/components/loyalty/reward-dialog.tsx:717
 #: app/components/mailbox/reviews-tab.tsx:734
 #: app/components/orders/record-order-refund-dialog.tsx:350
+#: app/components/phone-agent/call-review-panel.tsx:294
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:493
 #: app/components/pos/station-register-settings.tsx:422
 #: app/components/pos/zatca-settings.tsx:347
@@ -50094,6 +50176,10 @@ msgstr "Select a category to display this item."
 msgid "Select a form"
 msgstr "Select a form"
 
+#: app/components/phone-agent/call-review-panel.tsx:277
+msgid "Select a line in the transcript to say which moment you mean."
+msgstr "Select a line in the transcript to say which moment you mean."
+
 #: app/components/menu/drop-wizard/drop-drawers.tsx:260
 msgid "Select a location"
 msgstr "Select a location"
@@ -50327,6 +50413,10 @@ msgstr "Selected categories"
 #: app/components/gbp/google-listing-tab.tsx:968
 msgid "Selected dish photos ({0})"
 msgstr "Selected dish photos ({0})"
+
+#: app/components/phone-agent/call-detail-sheet.tsx:509
+msgid "Selected for review"
+msgstr "Selected for review"
 
 #: app/components/loyalty/promotion-dialog.tsx:547
 #: app/utils/loyalty/loyalty-labels.ts:48
@@ -50742,7 +50832,7 @@ msgstr "Sent late"
 msgid "sent later"
 msgstr "sent later"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:89
+#: app/components/phone-agent/call-detail-sheet.tsx:91
 msgid "Sent to {formatted}"
 msgstr "Sent to {formatted}"
 
@@ -51552,6 +51642,10 @@ msgstr "Shorten the end date of {discountName}?"
 msgid "Shorten turn by 15m"
 msgstr "Shorten turn by 15m"
 
+#: app/components/phone-agent/call-data.ts:192
+msgid "Should have transferred"
+msgstr "Should have transferred"
+
 #: app/components/pos/ticket-settings.tsx:723
 #: app/components/qr/open-tabs.tsx:1125
 #: app/components/reservations/experiences/experiences-screen.tsx:213
@@ -51786,6 +51880,10 @@ msgstr "Show the tabs rung up on a Station till"
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:954
 msgid "Show the website"
 msgstr "Show the website"
+
+#: app/components/phone-agent/call-review-panel.tsx:417
+msgid "Show them"
+msgstr "Show them"
 
 #: app/components/settings/cards/organization/announcement-sheet.tsx:452
 msgid "Show this banner on your public site"
@@ -52051,7 +52149,7 @@ msgstr ""
 msgid "Sign up with your social account or email"
 msgstr ""
 
-#: app/utils/sso/sso-alerts.ts:72
+#: app/utils/sso/sso-alert-copy.ts:21
 msgid "Sign-ins are failing for a reason we could not classify."
 msgstr "Sign-ins are failing for a reason we could not classify."
 
@@ -52135,11 +52233,11 @@ msgstr "Single choice"
 msgid "Single Choice (Radio)"
 msgstr "Single Choice (Radio)"
 
-#: app/utils/sso/sso-alerts.ts:64
+#: app/utils/sso/sso-alert-copy.ts:13
 msgid "Single sign-on is not set up, so nobody can sign in with it."
 msgstr "Single sign-on is not set up, so nobody can sign in with it."
 
-#: app/utils/sso/sso-alerts.ts:65
+#: app/utils/sso/sso-alert-copy.ts:14
 msgid "Single sign-on is switched off, so sign-ins through it are refused."
 msgstr "Single sign-on is switched off, so sign-ins through it are refused."
 
@@ -53090,7 +53188,7 @@ msgstr "Staff overrides"
 msgid "Staff phone"
 msgstr "Staff phone"
 
-#: app/components/phone-agent/call-data.ts:155
+#: app/components/phone-agent/call-data.ts:183
 msgid "Staff picked up"
 msgstr "Staff picked up"
 
@@ -53564,7 +53662,7 @@ msgstr "Stats"
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:726
 #: app/routes/_app+/$orgSlug_+/orders_.disputes.tsx:155
 #: app/routes/_app+/$orgSlug_+/payments+/_index.tsx:220
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:514
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:555
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:469
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:980
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:236
@@ -54205,7 +54303,7 @@ msgstr ""
 
 #: app/components/discounts/discount-summary.tsx:99
 #: app/components/inventory/review-order-screen.tsx:973
-#: app/components/phone-agent/call-detail-sheet.tsx:415
+#: app/components/phone-agent/call-detail-sheet.tsx:458
 #: app/components/staff/timesheets/timesheets-page.tsx:538
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:492
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:304
@@ -54752,7 +54850,7 @@ msgstr "Tag name"
 #: app/components/customers/person-profile-screen.tsx:638
 #: app/components/member-location-scope.tsx:189
 #: app/components/phone-agent/agent-details.tsx:57
-#: app/components/phone-agent/call-follow-up.tsx:206
+#: app/components/phone-agent/call-follow-up.tsx:212
 #: app/routes/_app+/$orgSlug_+/media.tsx:2438
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1473
 msgid "Tags"
@@ -55352,16 +55450,16 @@ msgid "Test another photo"
 msgstr "Test another photo"
 
 #: app/components/mailbox/calls-tab.tsx:226
-#: app/components/phone-agent/call-detail-sheet.tsx:326
-#: app/components/phone-agent/call-detail-sheet.tsx:376
+#: app/components/phone-agent/call-detail-sheet.tsx:337
+#: app/components/phone-agent/call-detail-sheet.tsx:387
 #: app/components/phone-agent/test-call-sheet.tsx:51
 #: app/components/phone-agent/test-call-sheet.tsx:102
 #: app/components/workspace-breadcrumb.tsx:55
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:324
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:335
 msgid "Test call"
 msgstr "Test call"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:306
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:311
 msgid "Test calls"
 msgstr "Test calls"
 
@@ -57087,11 +57185,11 @@ msgstr "The header, footer and theme go back to what is live. This cannot be und
 msgid "The host stand for this location: today’s floor, arrivals, walk-ins and the waitlist."
 msgstr "The host stand for this location: today’s floor, arrivals, walk-ins and the waitlist."
 
-#: app/utils/sso/sso-alerts.ts:67
+#: app/utils/sso/sso-alert-copy.ts:16
 msgid "The identity provider returned an error or could not be reached."
 msgstr "The identity provider returned an error or could not be reached."
 
-#: app/utils/sso/sso-alerts.ts:69
+#: app/utils/sso/sso-alert-copy.ts:18
 msgid "The identity provider sent back a response that could not be read."
 msgstr "The identity provider sent back a response that could not be read."
 
@@ -58144,7 +58242,7 @@ msgstr "The shift as a bar, with any deducted break marked"
 msgid "The short side is under 800 px. It will still upload, but it may look soft on a menu."
 msgstr "The short side is under 800 px. It will still upload, but it may look soft on a menu."
 
-#: app/utils/sso/sso-alerts.ts:68
+#: app/utils/sso/sso-alert-copy.ts:17
 msgid "The sign-in token could not be exchanged. Check the client secret and redirect address."
 msgstr "The sign-in token could not be exchanged. Check the client secret and redirect address."
 
@@ -58152,7 +58250,7 @@ msgstr "The sign-in token could not be exchanged. Check the client secret and re
 msgid "The simple setup fits: let Menuza manage this domain."
 msgstr "The simple setup fits: let Menuza manage this domain."
 
-#: app/utils/sso/sso-alerts.ts:66
+#: app/utils/sso/sso-alert-copy.ts:15
 msgid "The single sign-on settings look wrong, such as an expired client secret."
 msgstr "The single sign-on settings look wrong, such as an expired client secret."
 
@@ -58348,7 +58446,7 @@ msgstr "The title, image, and note customers will see."
 msgid "The top of the range must be at least the bottom."
 msgstr "The top of the range must be at least the bottom."
 
-#: app/components/phone-agent/call-detail-sheet.tsx:574
+#: app/components/phone-agent/call-detail-sheet.tsx:640
 msgid "The transcript, summary, recording, texted links, and requests from this call are permanently deleted. This cannot be undone."
 msgstr "The transcript, summary, recording, texted links, and requests from this call are permanently deleted. This cannot be undone."
 
@@ -61072,7 +61170,7 @@ msgstr "Today's reservations by status, covers by service, and the next arrivals
 msgid "Toggle announcement visibility"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:799
+#: app/components/ui/notification-bell.tsx:801
 msgid "Toggle notifications"
 msgstr ""
 
@@ -61186,6 +61284,10 @@ msgstr "Too many wrong tries. Send a new code."
 #: app/components/staff/schedule/notice-lists.tsx:25
 msgid "Too old to send"
 msgstr "Too old to send"
+
+#: app/components/phone-agent/call-data.ts:195
+msgid "Too slow or talked too much"
+msgstr "Too slow or talked too much"
 
 #: app/components/media-library/bulk-file-list.tsx:21
 #: app/components/media-library/bulk-review-grid.tsx:59
@@ -61346,11 +61448,11 @@ msgstr "Training rules"
 msgid "Transactions in this payout"
 msgstr "Transactions in this payout"
 
-#: app/components/phone-agent/call-detail-sheet.tsx:428
+#: app/components/phone-agent/call-detail-sheet.tsx:471
 msgid "Transcript"
 msgstr "Transcript"
 
-#: app/components/phone-agent/call-follow-up.tsx:160
+#: app/components/phone-agent/call-follow-up.tsx:166
 msgid "Transfer"
 msgstr "Transfer"
 
@@ -61430,6 +61532,10 @@ msgstr "Transfer when"
 #: app/components/website/domain/managed-domain-card.tsx:84
 msgid "Transferred to Menuza"
 msgstr "Transferred to Menuza"
+
+#: app/components/phone-agent/call-data.ts:193
+msgid "Transferred when it didn't need to"
+msgstr "Transferred when it didn't need to"
 
 #: app/components/inventory/inventory-chrome.tsx:63
 #: app/components/inventory/transfer-terms-dialog.tsx:436
@@ -61674,7 +61780,7 @@ msgstr ""
 #: app/components/menu/delete-effects.tsx:543
 #: app/components/menu/menu-review-stack.tsx:907
 #: app/components/orders/order-detail.tsx:1331
-#: app/components/phone-agent/call-detail-sheet.tsx:367
+#: app/components/phone-agent/call-detail-sheet.tsx:378
 #: app/components/phone-agent/call-recording-player.tsx:154
 #: app/components/phone-agent/voice-picker.tsx:456
 #: app/components/pos/terminals-manager.tsx:515
@@ -61720,7 +61826,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/loyalty+/promotions.tsx:251
 #: app/routes/_app+/$orgSlug_+/loyalty+/rewards.tsx:221
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:410
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:806
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:858
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:313
 #: app/routes/_app+/$orgSlug_+/reservations+/floor.tsx:793
 #: app/routes/_app+/$orgSlug_+/reservations+/today.tsx:424
@@ -61772,7 +61878,7 @@ msgstr "Try another style"
 msgid "Try another type or status."
 msgstr "Try another type or status."
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:566
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:607
 msgid "Try different filters."
 msgstr "Try different filters."
 
@@ -62192,7 +62298,7 @@ msgid "Unable to export. Try again."
 msgstr "Unable to export. Try again."
 
 #: app/components/mailbox/calls-tab.tsx:131
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:175
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:180
 msgid "Unable to load calls. Try again."
 msgstr "Unable to load calls. Try again."
 
@@ -62209,7 +62315,7 @@ msgid "Unable to load floor plan data."
 msgstr "Unable to load floor plan data."
 
 #: app/components/mailbox/calls-tab.tsx:184
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:257
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:262
 msgid "Unable to load more calls. Try again."
 msgstr "Unable to load more calls. Try again."
 
@@ -62225,7 +62331,7 @@ msgstr "Unable to load orders. Try again."
 msgid "Unable to load pricing information"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:201
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:206
 msgid "Unable to load requests. Try again."
 msgstr "Unable to load requests. Try again."
 
@@ -62250,7 +62356,7 @@ msgstr "Unable to load tables. Try again."
 msgid "Unable to load the funnel. Try again."
 msgstr "Unable to load the funnel. Try again."
 
-#: app/components/phone-agent/call-detail-sheet.tsx:252
+#: app/components/phone-agent/call-detail-sheet.tsx:263
 msgid "Unable to load this call. Try again."
 msgstr "Unable to load this call. Try again."
 
@@ -62491,9 +62597,9 @@ msgid "Unknown"
 msgstr "Unknown"
 
 #: app/components/mailbox/calls-tab.tsx:229
-#: app/components/phone-agent/call-detail-sheet.tsx:329
+#: app/components/phone-agent/call-detail-sheet.tsx:340
 #: app/components/phone-agent/call-request-card.tsx:45
-#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:327
+#: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:338
 msgid "Unknown caller"
 msgstr "Unknown caller"
 
@@ -62663,8 +62769,8 @@ msgstr "Unpublished changes"
 msgid "Unread"
 msgstr "Unread"
 
-#: app/components/ui/notification-bell.tsx:744
-#: app/components/ui/notification-bell.tsx:848
+#: app/components/ui/notification-bell.tsx:746
+#: app/components/ui/notification-bell.tsx:850
 msgid "Unread Notifications"
 msgstr ""
 
@@ -64428,7 +64534,7 @@ msgstr "Voice ID (optional)"
 msgid "Voice type"
 msgstr "Voice type"
 
-#: app/components/phone-agent/call-follow-up.tsx:52
+#: app/components/phone-agent/call-follow-up.tsx:58
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:100
 msgid "Voicemail"
 msgstr "Voicemail"
@@ -65892,6 +65998,10 @@ msgstr "What was wasted?"
 msgid "What we heard"
 msgstr "What we heard"
 
+#: app/components/phone-agent/call-review-panel.tsx:207
+msgid "What went wrong?"
+msgstr "What went wrong?"
+
 #: app/components/inventory/change-unit-dialog.tsx:405
 msgid "What will change"
 msgstr "What will change"
@@ -66192,7 +66302,7 @@ msgstr "When visitors or search engines request a URL that doesn't exist, it wil
 msgid "When you close it"
 msgstr "When you close it"
 
-#: app/components/ui/notification-bell.tsx:629
+#: app/components/ui/notification-bell.tsx:631
 msgid "When you get notifications, they'll show up here."
 msgstr ""
 
@@ -66362,12 +66472,12 @@ msgid "Which unit for <0>{0}</0>? \"{1}\" is not one of its units."
 msgstr "Which unit for <0>{0}</0>? \"{1}\" is not one of its units."
 
 #: app/components/phone-agent/agent-details.tsx:167
-#: app/components/phone-agent/call-follow-up.tsx:196
+#: app/components/phone-agent/call-follow-up.tsx:202
 msgid "While closed"
 msgstr "While closed"
 
 #: app/components/phone-agent/agent-details.tsx:166
-#: app/components/phone-agent/call-follow-up.tsx:194
+#: app/components/phone-agent/call-follow-up.tsx:200
 msgid "While open"
 msgstr "While open"
 
@@ -66994,6 +67104,10 @@ msgstr "Wrong number"
 msgid "Wrong Number"
 msgstr "Wrong Number"
 
+#: app/components/phone-agent/call-data.ts:191
+msgid "Wrong or missing answer"
+msgstr "Wrong or missing answer"
+
 #: app/utils/staffing/timesheet-form.ts:404
 msgid "Wrong time entered"
 msgstr "Wrong time entered"
@@ -67275,6 +67389,10 @@ msgstr "You can open the host stand only at your own locations."
 #: app/utils/marketing/campaign-send.server.ts:278
 msgid "You can re-send to non-openers 48 hours after the broadcast finished."
 msgstr "You can re-send to non-openers 48 hours after the broadcast finished."
+
+#: app/components/phone-agent/call-review-panel.tsx:321
+msgid "You can read reviews but not write them."
+msgstr "You can read reviews but not write them."
 
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.tsx:442
 msgid "You can record what arrives. The prices on the invoice are filled in later by someone with access to costs."

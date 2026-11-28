@@ -31,6 +31,7 @@ import {
 	type CallDetail,
 	callDetailSchema,
 	type CallRequest,
+	type CallReview,
 	formatDateTime,
 	formatDuration,
 	formatPhone,
@@ -40,6 +41,7 @@ import {
 import { CallFollowUpPanel, type CallTagOption } from './call-follow-up.tsx'
 import { CallRecordingPlayer } from './call-recording-player.tsx'
 import { CallRequestCard } from './call-request-card.tsx'
+import { CallReviewPanel } from './call-review-panel.tsx'
 import { useVerticalLabels } from './vertical-labels.ts'
 import { phoneAgentVerticalUi } from './vertical-ui.tsx'
 
@@ -113,6 +115,11 @@ type CallDetailProps = {
 	onCallChanged?: (
 		callId: string,
 		patch: Pick<CallDetail['call'], 'followUpStatus' | 'tags'>,
+	) => void
+	/** The call's overall review state changed after a member saved or withdrew one. */
+	onReviewChanged?: (
+		callId: string,
+		verdict: CallDetail['call']['reviewVerdict'],
 	) => void
 }
 
@@ -214,6 +221,7 @@ function CallDetailView({
 	requestRevision,
 	tags = [],
 	onCallChanged,
+	onReviewChanged,
 	frame,
 }: CallDetailProps & { frame: CallDetailFrame }) {
 	const { _, i18n } = useLingui()
@@ -228,8 +236,11 @@ function CallDetailView({
 	)
 	const [deleting, setDeleting] = useState(false)
 	const [deleteError, setDeleteError] = useState<string | null>(null)
+	// The transcript line a review refers to (#354).
+	const [referenceLine, setReferenceLine] = useState<number | null>(null)
 
 	useEffect(() => {
+		setReferenceLine(null)
 		if (!callId) {
 			setDetail(null)
 			return
@@ -410,6 +421,38 @@ function CallDetailView({
 						/>
 					) : null}
 
+					<CallReviewPanel
+						key={call.id}
+						callId={call.id}
+						reviews={detail.reviews}
+						canUpdate={canUpdate}
+						request={request}
+						transcript={call.transcript}
+						referenceLine={referenceLine}
+						onReferenceLine={setReferenceLine}
+						onChanged={(review: CallReview | null) => {
+							const others = detail.reviews.filter((entry) => !entry.mine)
+							const reviews = review ? [...others, review] : others
+							const verdict = reviews.some(
+								(entry) => entry.verdict === 'needs_improvement',
+							)
+								? 'needs_improvement'
+								: reviews.length
+									? 'good'
+									: null
+							setDetail((current) =>
+								current
+									? {
+											...current,
+											reviews,
+											call: { ...current.call, reviewVerdict: verdict },
+										}
+									: current,
+							)
+							onReviewChanged?.(call.id, verdict)
+						}}
+					/>
+
 					<section className="flex flex-col gap-2">
 						<h3 className="text-sm font-medium">
 							<Trans>Summary</Trans>
@@ -437,15 +480,38 @@ function CallDetailView({
 											turn.role === 'agent'
 												? 'bg-muted self-start'
 												: 'bg-primary text-primary-foreground self-end',
+											referenceLine === index && 'ring-ring ring-2',
 										)}
 									>
-										<span className="text-xs opacity-70">
-											{turn.role === 'agent' ? (
-												<Trans>Agent</Trans>
-											) : (
-												<Trans>Caller</Trans>
-											)}
-											{turn.at != null ? ` · ${formatDuration(turn.at)}` : null}
+										<span className="flex items-center justify-between gap-2 text-xs opacity-70">
+											<span>
+												{turn.role === 'agent' ? (
+													<Trans>Agent</Trans>
+												) : (
+													<Trans>Caller</Trans>
+												)}
+												{turn.at != null
+													? ` · ${formatDuration(turn.at)}`
+													: null}
+											</span>
+											{canUpdate ? (
+												<button
+													type="button"
+													className="focus-visible:ring-ring rounded underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+													aria-pressed={referenceLine === index}
+													onClick={() =>
+														setReferenceLine(
+															referenceLine === index ? null : index,
+														)
+													}
+												>
+													{referenceLine === index ? (
+														<Trans>Selected for review</Trans>
+													) : (
+														<Trans>Refer to this line</Trans>
+													)}
+												</button>
+											) : null}
 										</span>
 										<span className="leading-relaxed whitespace-pre-wrap">
 											{turn.text}

@@ -5,10 +5,14 @@ import {
 	CALL_FOLLOW_UP_STATUSES,
 	CALL_OUTCOMES,
 	CALL_REQUEST_STATUSES,
+	CALL_REVIEW_REASONS,
+	CALL_REVIEW_VERDICTS,
 	CALL_SENTIMENTS,
 	CALL_TRANSFER_RESULTS,
 	type CallFollowUpStatus,
 	type CallOutcome,
+	type CallReviewReason,
+	type CallReviewStats,
 	type CallSentiment,
 	DefinitionIdSchema,
 	type CallTransferResult,
@@ -58,6 +62,8 @@ export const callSummarySchema = z.object({
 	voicemail: z.boolean().catch(false),
 	calledWhileOpen: z.boolean().nullable().catch(null),
 	linkSent: z.boolean().catch(false),
+	// Older tenant-api nodes do not send reviews yet (#354).
+	reviewVerdict: z.enum(CALL_REVIEW_VERDICTS).nullable().catch(null),
 })
 export type CallSummary = z.infer<typeof callSummarySchema>
 
@@ -114,6 +120,27 @@ export const callHandoffSchema = z.object({
 })
 export type CallHandoff = z.infer<typeof callHandoffSchema>
 
+/** One member's review of a call. A member is only "you" or a teammate. */
+export const callReviewSchema = z.object({
+	id: z.string(),
+	verdict: z.enum(CALL_REVIEW_VERDICTS),
+	reasons: z.array(z.enum(CALL_REVIEW_REASONS).catch('other')).catch([]),
+	note: z.string().nullable().catch(null),
+	transcriptOffset: z.number().int().nonnegative().nullable().catch(null),
+	mine: z.boolean().catch(false),
+	updatedAt: z.string().nullable().optional().catch(null),
+})
+export type CallReview = z.infer<typeof callReviewSchema>
+
+export const callReviewResponseSchema = z.object({ review: callReviewSchema })
+
+export const callReviewStatsSchema = z.object({
+	days: z.number().int(),
+	needsImprovement: z.number().int().nonnegative(),
+	good: z.number().int().nonnegative(),
+	byReason: z.record(z.string(), z.number().int().nonnegative()).catch({}),
+})
+
 export const callDetailSchema = z.object({
 	call: callSummarySchema.extend({
 		flowVersionId: z.string().nullable(),
@@ -124,6 +151,7 @@ export const callDetailSchema = z.object({
 	}),
 	handoffs: tolerantArray(callHandoffSchema).catch([]),
 	requests: tolerantArray(callRequestSchema),
+	reviews: tolerantArray(callReviewSchema).catch([]),
 })
 export type CallDetail = z.infer<typeof callDetailSchema>
 
@@ -155,6 +183,27 @@ export const TRANSFER_RESULT_LABELS: Record<
 	answered: msg`Staff picked up`,
 	no_answer: msg`Nobody answered`,
 	referred: msg`Handed to the business line`,
+}
+
+export const REVIEW_REASON_LABELS: Record<CallReviewReason, MessageDescriptor> =
+	{
+		didnt_understand: msg`Didn't understand the caller`,
+		wrong_or_missing_answer: msg`Wrong or missing answer`,
+		should_have_transferred: msg`Should have transferred`,
+		transferred_unnecessarily: msg`Transferred when it didn't need to`,
+		order_mistake: msg`Order mistake`,
+		too_slow_or_wordy: msg`Too slow or talked too much`,
+		other: msg`Other`,
+	}
+
+/** "6 calls marked for improvement" and its most common reason, as numbers. */
+export function topReviewReason(stats: Pick<CallReviewStats, 'byReason'>) {
+	let top: { reason: CallReviewReason; total: number } | null = null
+	for (const reason of CALL_REVIEW_REASONS) {
+		const total = stats.byReason[reason] ?? 0
+		if (total > 0 && (!top || total > top.total)) top = { reason, total }
+	}
+	return top
 }
 
 export function outcomeVariant(outcome: CallOutcome) {

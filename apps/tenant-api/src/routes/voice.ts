@@ -25,6 +25,11 @@ import {
 	CALL_FOLLOW_UP_STATUSES,
 	CALL_OUTCOMES,
 	CALL_REQUEST_STATUSES,
+	CALL_REVIEW_FILTERS,
+	type CallReviewReason,
+	type CallReviewStats,
+	callReviewInputSchema,
+	isCallReviewReason,
 	type CallFacts,
 	type CallFinishExtras,
 	CallFinishExtrasSchema,
@@ -47,6 +52,7 @@ import {
 	getTenantDb,
 	type TenantDatabase,
 	voiceCallRequests,
+	voiceCallReviews,
 	voiceCalls,
 	voiceLineVerifications,
 	voiceLinkHandoffs,
@@ -1398,6 +1404,21 @@ voiceSystemRoutes.post('/retention/purge', requireInternal, async (c) => {
 			),
 		)
 		.returning({ id: voiceCalls.id })
+	// A review's note and transcript reference follow the transcript (#354); the
+	// verdict and reasons stay for the counts.
+	await db
+		.update(voiceCallReviews)
+		.set({ note: null, transcriptOffset: null })
+		.where(
+			and(
+				// bounded: expired calls come from a subquery, never bound values
+				inArray(voiceCallReviews.callId, expiredCalls),
+				or(
+					isNotNull(voiceCallReviews.note),
+					isNotNull(voiceCallReviews.transcriptOffset),
+				),
+			),
+		)
 	const requestsCleared = await db
 		.update(voiceCallRequests)
 		.set({ callerName: null, callerPhone: null, details: {} })
@@ -1584,7 +1605,7 @@ const PHONE_CALLS_SCOPE = 'phone_calls'
  * the system routes, that the org lives on this node with a provisioned
  * database. Throws the error response.
  */
-async function operatorOrgId(
+async function operatorContext(
 	c: Context,
 	permission: 'read' | 'update' | 'delete' = 'read',
 ) {
@@ -1615,7 +1636,34 @@ async function operatorOrgId(
 			409,
 		)
 	}
-	return organization.id
+	return {
+		orgId: organization.id,
+		/** The control-plane member the token was minted for. */
+		userId: typeof operator.sub === 'string' ? operator.sub : null,
+	}
+}
+
+async function operatorOrgId(
+	c: Context,
+	permission: 'read' | 'update' | 'delete' = 'read',
+) {
+	return (await operatorContext(c, permission)).orgId
+}
+
+type ReviewRow = typeof voiceCallReviews.$inferSelect
+
+/** A review as the browser sees it: the member is only "you" or "a teammate". */
+function publicReview(row: ReviewRow, userId: string | null) {
+	return {
+		id: row.id,
+		verdict: row.verdict,
+		reasons: (row.reasons ?? []).filter(isCallReviewReason),
+		note: row.note,
+		transcriptOffset: row.transcriptOffset,
+		mine: userId !== null && row.reviewerUserId === userId,
+		createdAt: new Date(row.createdAt).toISOString(),
+		updatedAt: new Date(row.updatedAt).toISOString(),
+	}
 }
 
 /** Follow-up and review fields shared by the call list and detail. */
@@ -1650,12 +1698,22 @@ const updateCallSchema = z
 		'Nothing to update',
 	)
 
+/** Whether any member marked the call, or marked it Needs improvement (#354). */
+const hasNeedsImprovementReview = sql`exists (select 1 from voice_call_reviews r where r.call_id = ${voiceCalls.id} and r.verdict = 'needs_improvement')`
+const hasAnyReview = sql`exists (select 1 from voice_call_reviews r where r.call_id = ${voiceCalls.id})`
+/** `needs_improvement` beats `good`; no review at all is null. */
+const reviewVerdictColumn = sql<
+	'needs_improvement' | 'good' | null
+>`case when ${hasNeedsImprovementReview} then 'needs_improvement' when ${hasAnyReview} then 'good' else null end`
+
 const CURSOR_PATTERN = /^(\d{1,12})\.([0-9a-f-]{36})$/
 
 const listQuerySchema = z.object({
 	purpose: DefinitionIdSchema.optional(),
 	channel: z.enum(CALL_CHANNELS).optional(),
 	followUp: z.enum(CALL_FOLLOW_UP_STATUSES).optional(),
+	/** `needs_improvement`: marked by a member; `unreviewed`: a finished call nobody reviewed. */
+	review: z.enum(CALL_REVIEW_FILTERS).optional(),
 	tag: z
 		.string()
 		.regex(/^[a-z0-9_]{1,60}$/u)
@@ -1694,6 +1752,11 @@ voiceOperatorRoutes.get('/', async (c) => {
 		query.data.tag
 			? sql`exists (select 1 from json_each(${voiceCalls.tags}) where json_each.value = ${query.data.tag})`
 			: undefined,
+		query.data.review === 'needs_improvement'
+			? hasNeedsImprovementReview
+			: query.data.review === 'unreviewed'
+				? and(isNotNull(voiceCalls.endedAt), sql`not ${hasAnyReview}`)
+				: undefined,
 		cursorCondition(query.data.cursor),
 	].filter((value) => value !== undefined)
 
@@ -1710,6 +1773,7 @@ voiceOperatorRoutes.get('/', async (c) => {
 			startedAt: voiceCalls.startedAt,
 			durationSeconds: voiceCalls.durationSeconds,
 			hasRecording: sql<number>`${voiceCalls.recordingKey} is not null`,
+			reviewVerdict: reviewVerdictColumn,
 			...callReviewColumns,
 		})
 		.from(voiceCalls)
@@ -1749,6 +1813,60 @@ voiceOperatorRoutes.get('/', async (c) => {
 		openRequests: openRequests?.total ?? 0,
 		openFollowUps: openFollowUps?.total ?? 0,
 	})
+})
+
+const REVIEW_STATS_MAX_DAYS = 90
+
+/**
+ * Counts only, for the weekly line on the overview (#354): how many calls
+ * members marked for improvement in the last `days` days and for which
+ * reasons. A call several members marked counts once. Notes never leave here.
+ */
+voiceOperatorRoutes.get('/review-stats', async (c) => {
+	let orgId: string
+	try {
+		orgId = await operatorOrgId(c)
+	} catch (response) {
+		return response as Response
+	}
+	const parsed = z
+		.object({
+			days: z.coerce
+				.number()
+				.int()
+				.min(1)
+				.max(REVIEW_STATS_MAX_DAYS)
+				.default(7),
+		})
+		.safeParse(c.req.query())
+	if (!parsed.success) return c.json({ error: 'Invalid filters' }, 400)
+	const { days } = parsed.data
+	const since = Date.now() - days * 86_400_000
+	const db = await getTenantDb(orgId)
+	const [totals] = await db.all<{ needs: number | null; good: number | null }>(
+		sql`select
+			count(distinct case when verdict = 'needs_improvement' then coalesce(call_id, id) end) as needs,
+			count(distinct case when verdict = 'good' then coalesce(call_id, id) end) as good
+		from voice_call_reviews where updated_at >= ${since}`,
+	)
+	const reasonRows = await db.all<{ reason: string; total: number }>(
+		sql`select j.value as reason, count(distinct coalesce(r.call_id, r.id)) as total
+		from voice_call_reviews r, json_each(r.reasons) j
+		where r.verdict = 'needs_improvement' and r.updated_at >= ${since}
+		group by j.value`,
+	)
+	const byReason: Partial<Record<CallReviewReason, number>> = {}
+	for (const row of reasonRows) {
+		if (isCallReviewReason(row.reason)) byReason[row.reason] = Number(row.total)
+	}
+	const stats: CallReviewStats = {
+		days,
+		needsImprovement: Number(totals?.needs ?? 0),
+		good: Number(totals?.good ?? 0),
+		byReason,
+	}
+	c.header('Cache-Control', 'private, no-store')
+	return c.json(stats)
 })
 
 const requestsQuerySchema = z.object({
@@ -1804,6 +1922,89 @@ voiceOperatorRoutes.patch('/requests/:requestId', async (c) => {
 })
 
 /**
+ * A member's review of one call (#354): one per member per call, editable.
+ * Needs the phone call update permission (the token's `canUpdate`). The note
+ * may hold guest details, so it is stored here and nowhere else.
+ */
+voiceOperatorRoutes.put('/:callId/review', async (c) => {
+	let context: { orgId: string; userId: string | null }
+	try {
+		context = await operatorContext(c, 'update')
+	} catch (response) {
+		return response as Response
+	}
+	// A review belongs to a member: a token without one cannot write it.
+	if (!context.userId) return c.json({ error: 'Forbidden' }, 403)
+	const parsed = callReviewInputSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) return c.json({ error: 'Invalid review' }, 400)
+	const db = await getTenantDb(context.orgId)
+	const callId = c.req.param('callId')
+	const [call] = await db
+		.select({ id: voiceCalls.id, transcript: voiceCalls.transcript })
+		.from(voiceCalls)
+		.where(eq(voiceCalls.id, callId))
+		.limit(1)
+	if (!call) return c.json({ error: 'Call not found' }, 404)
+	const { verdict, reasons, note, transcriptOffset } = parsed.data
+	// The reference points at a line that exists; once retention has cleared
+	// the transcript there is nothing to point at.
+	if (
+		transcriptOffset !== null &&
+		transcriptOffset >= (call.transcript?.length ?? 0)
+	) {
+		return c.json({ error: 'Invalid transcript reference' }, 400)
+	}
+	const now = Date.now()
+	const [review] = await db
+		.insert(voiceCallReviews)
+		.values({
+			callId,
+			reviewerUserId: context.userId,
+			verdict,
+			reasons,
+			note,
+			transcriptOffset,
+			createdAt: now,
+			updatedAt: now,
+		})
+		.onConflictDoUpdate({
+			target: [voiceCallReviews.callId, voiceCallReviews.reviewerUserId],
+			set: { verdict, reasons, note, transcriptOffset, updatedAt: now },
+		})
+		.returning()
+	return c.json({
+		success: true,
+		review: publicReview(review!, context.userId),
+	})
+})
+
+/** Withdraws the caller's own review of a call. */
+voiceOperatorRoutes.delete('/:callId/review', async (c) => {
+	let context: { orgId: string; userId: string | null }
+	try {
+		context = await operatorContext(c, 'update')
+	} catch (response) {
+		return response as Response
+	}
+	if (!context.userId) return c.json({ error: 'Forbidden' }, 403)
+	const db = await getTenantDb(context.orgId)
+	const removed = await db
+		.delete(voiceCallReviews)
+		.where(
+			and(
+				eq(voiceCallReviews.callId, c.req.param('callId')),
+				eq(voiceCallReviews.reviewerUserId, context.userId),
+			),
+		)
+		.returning({ id: voiceCallReviews.id })
+	return removed.length
+		? c.json({ success: true })
+		: c.json({ error: 'Review not found' }, 404)
+})
+
+/**
  * A short-lived link to play a call's recording. The browser fetches the
  * audio from the bucket itself; this only checks access and signs. Recordings
  * past their retention (awaiting the daily purge) or queued for deletion are
@@ -1850,12 +2051,13 @@ voiceOperatorRoutes.get('/:callId/recording', async (c) => {
 })
 
 voiceOperatorRoutes.get('/:callId', async (c) => {
-	let orgId: string
+	let context: { orgId: string; userId: string | null }
 	try {
-		orgId = await operatorOrgId(c)
+		context = await operatorContext(c)
 	} catch (response) {
 		return response as Response
 	}
+	const orgId = context.orgId
 	const db = await getTenantDb(orgId)
 	const [row] = await db
 		.select({
@@ -1883,7 +2085,7 @@ voiceOperatorRoutes.get('/:callId', async (c) => {
 		.limit(1)
 	if (!row) return c.json({ error: 'Call not found' }, 404)
 	const call = { ...row, hasRecording: Boolean(row.hasRecording) }
-	const [handoffs, requests] = await Promise.all([
+	const [handoffs, requests, reviewRows] = await Promise.all([
 		db
 			.select({
 				id: voiceLinkHandoffs.id,
@@ -1903,8 +2105,18 @@ voiceOperatorRoutes.get('/:callId', async (c) => {
 			.select()
 			.from(voiceCallRequests)
 			.where(eq(voiceCallRequests.callId, call.id)),
+		db
+			.select()
+			.from(voiceCallReviews)
+			.where(eq(voiceCallReviews.callId, call.id))
+			.orderBy(voiceCallReviews.createdAt),
 	])
-	return c.json({ call, handoffs, requests })
+	return c.json({
+		call,
+		handoffs,
+		requests,
+		reviews: reviewRows.map((row) => publicReview(row, context.userId)),
+	})
 })
 
 voiceOperatorRoutes.patch('/:callId', async (c) => {
