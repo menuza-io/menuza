@@ -351,7 +351,7 @@ describe("Admin's manual reminder (#271)", () => {
 
 	it('sends one, records it in the history and the audit log, and refuses a second the same day', async () => {
 		const { organization, ownerEmail } = await setup({ remindersOn: false })
-		const admin = await createTestUser()
+		const admin = await createTestUser({ role: 'admin' })
 		const first = await sendManualSetupReminder(
 			{ organizationId: organization.id, adminUserId: admin.id },
 			deps(at(2)),
@@ -389,6 +389,57 @@ describe("Admin's manual reminder (#271)", () => {
 		expect(later).toEqual({ status: 'sent', recipients: 1 })
 	})
 
+	it('lets only one of two admins who click at once send', async () => {
+		const { organization, ownerEmail } = await setup({ remindersOn: false })
+		const first = await createTestUser({ role: 'admin' })
+		const second = await createTestUser({ role: 'admin' })
+		const results = await Promise.all([
+			sendManualSetupReminder(
+				{ organizationId: organization.id, adminUserId: first.id },
+				deps(at(2)),
+			),
+			sendManualSetupReminder(
+				{ organizationId: organization.id, adminUserId: second.id },
+				deps(at(2)),
+			),
+		])
+		expect(results.map((result) => result.status).sort()).toEqual([
+			'limit',
+			'sent',
+		])
+		expect(emailsTo(ownerEmail)).toHaveLength(1)
+		expect(
+			await db
+				.select()
+				.from(SetupReminder)
+				.where(eq(SetupReminder.organizationId, organization.id)),
+		).toHaveLength(1)
+	})
+
+	it('refuses an id that is not a Menuza admin, and sends nothing', async () => {
+		const { organization } = await setup({ remindersOn: false })
+		const notAdmin = await createTestUser()
+		expect(
+			await sendManualSetupReminder(
+				{ organizationId: organization.id, adminUserId: notAdmin.id },
+				deps(at(2)),
+			),
+		).toEqual({ status: 'forbidden' })
+		expect(
+			await sendManualSetupReminder(
+				{ organizationId: organization.id, adminUserId: 'no-such-user' },
+				deps(at(2)),
+			),
+		).toEqual({ status: 'forbidden' })
+		expect(sendEmail).not.toHaveBeenCalled()
+		expect(
+			await db
+				.select()
+				.from(SetupReminder)
+				.where(eq(SetupReminder.organizationId, organization.id)),
+		).toEqual([])
+	})
+
 	it('says nobody can be notified when no owner can receive it', async () => {
 		const { organization, owner } = await setup({ remindersOn: false })
 		await db.insert(NotificationPreference).values({
@@ -397,7 +448,7 @@ describe("Admin's manual reminder (#271)", () => {
 			workflow: SETUP_REMINDER_WORKFLOW,
 			email: false,
 		})
-		const admin = await createTestUser()
+		const admin = await createTestUser({ role: 'admin' })
 		expect(await previewSetupReminder(organization.id, deps(at(2)))).toEqual({
 			status: 'nobody_to_notify',
 		})
@@ -417,7 +468,7 @@ describe("Admin's manual reminder (#271)", () => {
 	})
 
 	it('has the same exclusions: test accounts, live organizations and cancelled accounts', async () => {
-		const admin = await createTestUser()
+		const admin = await createTestUser({ role: 'admin' })
 		const test = await setup({ remindersOn: false })
 		await setFlag(test.organization.id, TEST_ACCOUNT_FLAG, true)
 		expect(

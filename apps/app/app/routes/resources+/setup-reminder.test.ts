@@ -107,7 +107,7 @@ describe("Admin's setup reminder command (#271)", () => {
 	})
 
 	it('answers an unknown organization without sending anything or writing a row', async () => {
-		const admin = await createTestUser()
+		const admin = await createTestUser({ role: 'admin' })
 		const response = await action(
 			args('/resources/setup-reminder', {
 				body: {

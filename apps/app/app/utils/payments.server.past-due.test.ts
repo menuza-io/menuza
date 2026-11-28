@@ -29,7 +29,12 @@ const stripeState = vi.hoisted(() => ({
 		reason: string | null
 	}>,
 	declineNext: false,
-	paid: [] as Array<{ invoiceId: string; idempotencyKey: string }>,
+	paid: [] as Array<{
+		invoiceId: string
+		idempotencyKey: string
+		subscriptionId: string
+	}>,
+	issueFails: false,
 }))
 
 vi.mock('@repo/payments', async (importOriginal) => {
@@ -48,17 +53,21 @@ vi.mock('@repo/payments', async (importOriginal) => {
 				trialEnd: null,
 				...stripeState.subscription,
 			}),
-			getBillingIssue: async () => ({
-				invoice: stripeState.invoice,
-				attempts: stripeState.attempts,
-			}),
+			getBillingIssue: async () => {
+				if (stripeState.issueFails) throw new Error('Stripe is down')
+				return {
+					invoice: stripeState.invoice,
+					attempts: stripeState.attempts,
+				}
+			},
 			payInvoice: async (
 				invoiceId: string,
-				options: { idempotencyKey: string },
+				options: { idempotencyKey: string; subscriptionId: string },
 			) => {
 				stripeState.paid.push({
 					invoiceId,
 					idempotencyKey: options.idempotencyKey,
+					subscriptionId: options.subscriptionId,
 				})
 				if (stripeState.declineNext) {
 					return { status: 'failed' as const, reason: 'card_declined' }
@@ -145,6 +154,7 @@ describe('past-due subscription (#237)', () => {
 			},
 		]
 		stripeState.declineNext = false
+		stripeState.issueFails = false
 		stripeState.paid.length = 0
 		await db.delete(RateLimitEntry)
 	})
@@ -258,7 +268,11 @@ describe('past-due subscription (#237)', () => {
 			const result = await retryBillingPayment(await billing(organization.id))
 			expect(result).toEqual({ status: 'paid' })
 			expect(stripeState.paid).toEqual([
-				{ invoiceId: 'in_open', idempotencyKey: 'billing-retry:in_open:2' },
+				{
+					invoiceId: 'in_open',
+					idempotencyKey: 'billing-retry:in_open:2',
+					subscriptionId: 'sub_pd',
+				},
 			])
 			const after = await billing(organization.id)
 			expect(after.subscriptionStatus).toBe('active')
@@ -273,6 +287,56 @@ describe('past-due subscription (#237)', () => {
 			const second = await retryBillingPayment(await billing(organization.id))
 			expect(second.status).toBe('rate_limited')
 			expect(stripeState.paid).toHaveLength(1)
+		})
+
+		it('uses a fresh idempotency key after a decline, so a retry with a fixed card really charges', async () => {
+			const { organization } = await setupOrg('past_due')
+			stripeState.declineNext = true
+			await retryBillingPayment(await billing(organization.id))
+			// The provider counted the failed attempt; a minute later the owner retries.
+			stripeState.declineNext = false
+			stripeState.invoice = openInvoice(3)
+			await db.delete(RateLimitEntry)
+			const second = await retryBillingPayment(await billing(organization.id))
+			expect(second).toEqual({ status: 'paid' })
+			expect(stripeState.paid.map((entry) => entry.idempotencyKey)).toEqual([
+				'billing-retry:in_open:2',
+				'billing-retry:in_open:3',
+			])
+		})
+
+		it('does not use up the minute when the provider cannot be reached', async () => {
+			const { organization } = await setupOrg('past_due')
+			vi.spyOn(console, 'error').mockImplementation(() => {})
+			stripeState.issueFails = true
+			expect(await retryBillingPayment(await billing(organization.id))).toEqual(
+				{
+					status: 'unavailable',
+				},
+			)
+			stripeState.issueFails = false
+			expect(await retryBillingPayment(await billing(organization.id))).toEqual(
+				{
+					status: 'paid',
+				},
+			)
+		})
+
+		it('keeps the original past-due start when the status is stored again', async () => {
+			const { organization } = await setupOrg('past_due')
+			const before = (await billing(organization.id)).pastDueSince
+			const { updateOrganizationSubscription } =
+				await import('./payments.server.ts')
+			await updateOrganizationSubscription(organization.id, {
+				stripeSubscriptionId: 'sub_pd',
+				stripeProductId: 'prod_pro',
+				planName: 'Pro',
+				subscriptionStatus: 'past_due',
+			})
+			const after = (await billing(organization.id)).pastDueSince
+			// Read back as a Date in milliseconds, not seconds, and not moved.
+			expect(after).toBeInstanceOf(Date)
+			expect(after?.getTime()).toBe(before?.getTime())
 		})
 
 		it('leaves the state alone when the card is declined', async () => {

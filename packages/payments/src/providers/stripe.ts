@@ -21,6 +21,29 @@ import {
 	type WebhookEvent,
 } from '../types'
 
+/**
+ * Whether an invoice belongs to a subscription. The Basil API moved the
+ * subscription onto `parent.subscription_details`; older versions had it on the
+ * invoice itself.
+ */
+function invoiceBelongsToSubscription(
+	invoice: Stripe.Invoice,
+	subscriptionId: string,
+): boolean {
+	const parent = (
+		invoice as unknown as {
+			parent?: { subscription_details?: { subscription?: unknown } }
+		}
+	).parent?.subscription_details?.subscription
+	const direct = (invoice as unknown as { subscription?: unknown }).subscription
+	const id = parent ?? direct
+	return typeof id === 'string'
+		? id === subscriptionId
+		: typeof id === 'object' && id !== null
+			? (id as { id?: string }).id === subscriptionId
+			: false
+}
+
 export class StripeProvider implements PaymentProvider {
 	private stripe: Stripe
 
@@ -453,37 +476,33 @@ export class StripeProvider implements PaymentProvider {
 				status: 'open',
 				limit: 10,
 			})
-			// Basil moved the subscription onto `parent`; older versions had it on
-			// the invoice itself. Prefer the invoice of this subscription.
-			const belongsToSubscription = (invoice: Stripe.Invoice) => {
-				const parent = (
-					invoice as unknown as {
-						parent?: { subscription_details?: { subscription?: unknown } }
-					}
-				).parent?.subscription_details?.subscription
-				const direct = (invoice as unknown as { subscription?: unknown })
-					.subscription
-				const id = parent ?? direct
-				return typeof id === 'string'
-					? id === subscriptionId
-					: typeof id === 'object' && id !== null
-						? (id as { id?: string }).id === subscriptionId
-						: false
-			}
+			// Only the invoice of THIS subscription: never another subscription's,
+			// an add-on's or a one-off invoice, which Retry payment must not charge.
 			const invoice =
-				open.data.find(belongsToSubscription) ??
-				open.data.find((candidate) => candidate.attempt_count > 0) ??
-				null
+				open.data.find((candidate) =>
+					invoiceBelongsToSubscription(candidate, subscriptionId),
+				) ?? null
 			if (!invoice) return { invoice: null, attempts: [] }
 			const charges = await this.stripe.charges.list({
 				customer: customerId,
 				limit: 20,
 			})
 			const attempts = charges.data
-				.filter(
-					(charge) =>
-						charge.status === 'failed' && charge.created >= invoice.created - 1,
-				)
+				.filter((charge) => {
+					if (charge.status !== 'failed') return false
+					// Exact when the charge names its invoice (older API versions);
+					// otherwise the failed charges since this invoice was created.
+					const chargeInvoice = (charge as unknown as { invoice?: unknown })
+						.invoice
+					if (chargeInvoice !== undefined && chargeInvoice !== null) {
+						const id =
+							typeof chargeInvoice === 'string'
+								? chargeInvoice
+								: (chargeInvoice as { id?: string }).id
+						return id === invoice.id
+					}
+					return charge.created >= invoice.created - 1
+				})
 				.sort((a, b) => b.created - a.created)
 				.map((charge) => ({
 					at: charge.created,
@@ -518,9 +537,17 @@ export class StripeProvider implements PaymentProvider {
 
 	async payInvoice(
 		invoiceId: string,
-		options: { idempotencyKey: string },
+		options: { idempotencyKey: string; subscriptionId: string },
 	): Promise<PayInvoiceResult> {
 		try {
+			// Second guard: pay only an open invoice of the named subscription.
+			const current = await this.stripe.invoices.retrieve(invoiceId)
+			if (
+				current.status !== 'open' ||
+				!invoiceBelongsToSubscription(current, options.subscriptionId)
+			) {
+				return { status: 'failed', reason: 'invoice_not_payable' }
+			}
 			const invoice = await this.stripe.invoices.pay(
 				invoiceId,
 				{},

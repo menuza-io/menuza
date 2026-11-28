@@ -1851,7 +1851,7 @@ msgstr "لوحة التحكم"
 msgid "Date"
 msgstr "التاريخ"
 
-#: app/components/admin-setup-reminder-card.tsx:198
+#: app/components/admin-setup-reminder-card.tsx:204
 msgid "Day {day}"
 msgstr "اليوم {day}"
 
@@ -2897,7 +2897,7 @@ msgid "Hiring"
 msgstr "التوظيف"
 
 #: app/components/admin-contacts-card.tsx:155
-#: app/components/admin-setup-reminder-card.tsx:172
+#: app/components/admin-setup-reminder-card.tsx:178
 msgid "History"
 msgstr "السجل"
 
@@ -3478,7 +3478,7 @@ msgstr "إدارة المستخدمين والمؤسسات وإعدادات ال
 msgid "Manage waitlist users and grant early access"
 msgstr "إدارة مستخدمي قائمة الانتظار ومنح الوصول المبكر"
 
-#: app/components/admin-setup-reminder-card.tsx:197
+#: app/components/admin-setup-reminder-card.tsx:203
 msgid "Manual"
 msgstr "يدوي"
 
@@ -3859,7 +3859,7 @@ msgstr "لا يوجد نشاط حديث"
 msgid "No recent comments"
 msgstr "لا توجد تعليقات حديثة"
 
-#: app/components/admin-setup-reminder-card.tsx:176
+#: app/components/admin-setup-reminder-card.tsx:182
 msgid "No reminders sent yet."
 msgstr "لم يُرسل أي تذكير بعد."
 
@@ -4095,7 +4095,7 @@ msgstr "معلّق: آخر مسؤول في المؤسسة {organizationIds}. ي�
 msgid "On-time arrival"
 msgstr "الحضور في الوقت المحدد"
 
-#: app/components/admin-setup-reminder-card.tsx:135
+#: app/components/admin-setup-reminder-card.tsx:141
 msgid "One manual reminder per day per organization."
 msgstr "تذكير يدوي واحد في اليوم لكل منظمة."
 
@@ -4632,7 +4632,7 @@ msgstr "ملصق"
 msgid "Prefix (optional)"
 msgstr "البادئة (اختياري)"
 
-#: app/components/admin-setup-reminder-card.tsx:131
+#: app/components/admin-setup-reminder-card.tsx:137
 msgid "Preview reminder"
 msgstr "معاينة التذكير"
 
@@ -5828,7 +5828,7 @@ msgstr "أرسل رسائل بريد إلكتروني لمرة واحدة إلى
 msgid "Send push"
 msgstr "إرسال إشعار"
 
-#: app/components/admin-setup-reminder-card.tsx:158
+#: app/components/admin-setup-reminder-card.tsx:164
 msgid "Send reminder now"
 msgstr "إرسال التذكير الآن"
 
@@ -5913,7 +5913,7 @@ msgstr "عيّن القيم الافتراضية للنظام وتجاوزها �
 msgid "Setup"
 msgstr "الإعداد"
 
-#: app/components/admin-setup-reminder-card.tsx:123
+#: app/components/admin-setup-reminder-card.tsx:129
 msgid "Setup reminders"
 msgstr "تذكيرات الإعداد"
 
@@ -6556,7 +6556,7 @@ msgstr "صفحة المدير التي تبحث عنها غير موجودة."
 msgid "The allowance comes back on {resets}."
 msgstr "يعود الحد المسموح في {resets}."
 
-#: app/components/admin-setup-reminder-card.tsx:91
+#: app/components/admin-setup-reminder-card.tsx:97
 msgid "The App could not be reached. Try again in a moment."
 msgstr "تعذّر الوصول إلى التطبيق. حاول مرة أخرى بعد قليل."
 
@@ -6612,7 +6612,7 @@ msgstr "ينتهي خصم القسيمة قبل موعد الإرسال. غيّ�
 msgid "The coupon's discount is paused, archived or gone. Resume it or choose another coupon."
 msgstr "خصم القسيمة متوقف أو مؤرشف أو محذوف. استأنفه أو اختر قسيمة أخرى."
 
-#: app/components/admin-setup-reminder-card.tsx:85
+#: app/components/admin-setup-reminder-card.tsx:91
 msgid "The email could not be sent. Try again."
 msgstr "تعذّر إرسال البريد. حاول مرة أخرى."
 
@@ -7004,7 +7004,7 @@ msgstr "العنوان (بالإنجليزية)"
 msgid "To"
 msgstr "إلى"
 
-#: app/components/admin-setup-reminder-card.tsx:162
+#: app/components/admin-setup-reminder-card.tsx:168
 msgid "To {recipients} owner(s)"
 msgstr "إلى {recipients} من المالكين"
 
@@ -7710,6 +7710,10 @@ msgstr "أنت على وشك حظر <0>{displayName}</0> ({userEmail}). سيمن
 #: app/components/impersonation-banner.tsx:33
 msgid "You are impersonating <0>{targetName}</0>"
 msgstr "أنت تنتحل شخصية <0>{targetName}</0>"
+
+#: app/components/admin-setup-reminder-card.tsx:85
+msgid "You are not allowed to send reminders."
+msgstr "لا يحق لك إرسال التذكيرات."
 
 #: ../../packages/marketing/src/components/email/email-templates.tsx:48
 msgid "You can keep up to 100 templates. Delete one to save another."

@@ -79,6 +79,12 @@ function AnswerMessage({ answer }: { answer: SetupReminderAnswer }) {
 					<Trans>There is no next step to remind about.</Trans>
 				</p>
 			)
+		case 'forbidden':
+			return (
+				<p className="text-destructive text-sm">
+					<Trans>You are not allowed to send reminders.</Trans>
+				</p>
+			)
 		case 'failed':
 			return (
 				<p className="text-destructive text-sm">

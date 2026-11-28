@@ -281,6 +281,26 @@ describe('cancel or downgrade requests (#379)', () => {
 		expect(provider.calls).toEqual([])
 	})
 
+	it('lets only one of two simultaneous submissions in (a database constraint, not a read)', async () => {
+		const { user, organization } = await setup()
+		const results = await Promise.all([
+			createCancelRequest({ organization, userId: user.id, body: body() }),
+			createCancelRequest({ organization, userId: user.id, body: body() }),
+			createCancelRequest({ organization, userId: user.id, body: body() }),
+		])
+		expect(results.filter((result) => result.ok)).toHaveLength(1)
+		expect(
+			results
+				.filter((result) => !result.ok)
+				.every((result) => !result.ok && result.error === 'already_requested'),
+		).toBe(true)
+		const rows = await db
+			.select()
+			.from(SubscriptionChangeRequest)
+			.where(eq(SubscriptionChangeRequest.organizationId, organization.id))
+		expect(rows).toHaveLength(1)
+	})
+
 	it('has no subscription to change without a live one', async () => {
 		const { user, organization } = await setup()
 		expect(

@@ -27,6 +27,7 @@ export const setupReminderAnswerSchema = z.discriminatedUnion('status', [
 	z.object({ status: z.literal('live') }),
 	z.object({ status: z.literal('nothing_to_remind') }),
 	z.object({ status: z.literal('failed') }),
+	z.object({ status: z.literal('forbidden') }),
 	z.object({ status: z.literal('unavailable') }),
 ])
 export type SetupReminderAnswer = z.infer<typeof setupReminderAnswerSchema>

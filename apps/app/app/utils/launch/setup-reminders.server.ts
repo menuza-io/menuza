@@ -1,3 +1,4 @@
+import { createId } from '@paralleldrive/cuid2'
 import { AuditAction, auditService } from '@repo/audit'
 import { getFeatureFlag } from '@repo/common/feature-flags'
 import {
@@ -24,6 +25,7 @@ import {
 	OnboardingStepProgress,
 	Organization,
 	OrganizationLocation,
+	Role,
 	OrganizationRole,
 	or,
 	SetupReminder,
@@ -31,6 +33,7 @@ import {
 	sql,
 	User,
 	UserOrganization,
+	_RoleToUser,
 } from '@repo/database'
 import { sendEmail, SetupReminderEmail } from '@repo/email'
 import { createElement } from 'react'
@@ -618,6 +621,7 @@ export type ManualReminderResult =
 	| { status: 'live' }
 	| { status: 'nothing_to_remind' }
 	| { status: 'failed' }
+	| { status: 'forbidden' }
 
 /**
  * Admin's manual reminder: one per organization per day, audit logged, with
@@ -629,28 +633,56 @@ export async function sendManualSetupReminder(
 	deps: ReminderDeps = defaultDeps,
 ): Promise<ManualReminderResult> {
 	const now = deps.now()
+	// The id is only for attribution, but it must be a real Menuza admin: this
+	// endpoint is reached with the internal command token, not a session.
+	if (!(await isMenuzaAdmin(input.adminUserId))) {
+		return { status: 'forbidden' }
+	}
 	const evaluation = await evaluateSetupReminder(input.organizationId, now)
 	if (evaluation.status !== 'ok') return evaluation
-	const last = await lastManualAt(input.organizationId)
-	if (last && now.getTime() - last.getTime() < MANUAL_REMINDER_INTERVAL_MS) {
+	const recipients = await resolveReminderRecipients(input.organizationId, now)
+	if (recipients.length === 0) return { status: 'nobody_to_notify' }
+	// One manual reminder a day per organization, claimed atomically: the history
+	// row is inserted only if none was sent in the last 24 hours, so two admins
+	// clicking at once cannot both send. The row is removed if nothing goes out.
+	const cutoff = now.getTime() - MANUAL_REMINDER_INTERVAL_MS
+	const claimId = createId()
+	const claimed = await db.all<{ id: string }>(sql`
+		INSERT INTO "SetupReminder" ("id", "organizationId", "kind", "day", "stepKey", "doneCount", "totalCount", "recipientCount", "sentById", "sentAt")
+		SELECT ${claimId}, ${input.organizationId}, 'manual', NULL, ${evaluation.target.stepKey}, ${evaluation.target.done}, ${evaluation.target.total}, 0, ${input.adminUserId}, ${now.getTime()}
+		WHERE NOT EXISTS (
+			SELECT 1 FROM "SetupReminder"
+			WHERE "organizationId" = ${input.organizationId}
+				AND "kind" = 'manual'
+				AND "sentAt" > ${cutoff}
+		)
+		RETURNING "id"
+	`)
+	if (claimed.length === 0) {
+		const last = await lastManualAt(input.organizationId)
 		return {
 			status: 'limit',
 			nextAt: new Date(
-				last.getTime() + MANUAL_REMINDER_INTERVAL_MS,
+				(last?.getTime() ?? now.getTime()) + MANUAL_REMINDER_INTERVAL_MS,
 			).toISOString(),
 		}
 	}
-	const recipients = await resolveReminderRecipients(input.organizationId, now)
-	if (recipients.length === 0) return { status: 'nobody_to_notify' }
 	const sent = await deliver(deps, evaluation, recipients)
-	if (sent === 0) return { status: 'failed' }
-	await logReminder({
-		evaluation,
-		kind: 'manual',
-		day: null,
-		recipientCount: sent,
-		sentById: input.adminUserId,
-		now,
+	if (sent === 0) {
+		await db.delete(SetupReminder).where(eq(SetupReminder.id, claimId))
+		return { status: 'failed' }
+	}
+	await db
+		.update(SetupReminder)
+		.set({ recipientCount: sent })
+		.where(eq(SetupReminder.id, claimId))
+	// On the Admin Timeline (#279): the kind only.
+	await recordOrganizationEvent({
+		organizationId: input.organizationId,
+		kind: 'reminder_sent',
+		payload: { reminderKind: 'setup_manual' },
+		dedupeKey: `setup-reminder:${input.organizationId}:${now.getTime()}`,
+		at: now,
 	})
 	try {
 		await auditService.log({
@@ -667,4 +699,16 @@ export async function sendManualSetupReminder(
 		// A log line never undoes a sent email.
 	}
 	return { status: 'sent', recipients: sent }
+}
+
+/** Whether the person holds the Menuza `admin` role (the one Admin requires). */
+async function isMenuzaAdmin(userId: string): Promise<boolean> {
+	const [row] = await db
+		.select({ id: User.id })
+		.from(User)
+		.innerJoin(_RoleToUser, eq(_RoleToUser.B, User.id))
+		.innerJoin(Role, eq(Role.id, _RoleToUser.A))
+		.where(and(eq(User.id, userId), eq(Role.name, 'admin')))
+		.limit(1)
+	return Boolean(row)
 }

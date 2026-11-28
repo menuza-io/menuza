@@ -40,6 +40,7 @@ vi.mock('stripe', () => {
 		invoices: {
 			list: vi.fn(),
 			pay: vi.fn(),
+			retrieve: vi.fn(),
 		},
 		charges: {
 			list: vi.fn(),
@@ -672,6 +673,50 @@ describe('StripeProvider', () => {
 			])
 		})
 
+		it('never falls back to another invoice of the customer', async () => {
+			mockStripeInstance.invoices.list.mockResolvedValue({
+				data: [
+					{
+						id: 'in_addon',
+						status: 'open',
+						attempt_count: 3,
+						created: 1_700_000_000,
+						parent: { subscription_details: { subscription: 'sub_other' } },
+					},
+					{ id: 'in_oneoff', status: 'open', attempt_count: 1 },
+				],
+			})
+			expect(await stripeProvider.getBillingIssue('cus_1', 'sub_123')).toEqual({
+				invoice: null,
+				attempts: [],
+			})
+			expect(mockStripeInstance.charges.list).not.toHaveBeenCalled()
+		})
+
+		it('keeps only failed charges of this invoice when the charge names its invoice', async () => {
+			mockStripeInstance.invoices.list.mockResolvedValue({
+				data: [
+					{
+						id: 'in_open',
+						status: 'open',
+						attempt_count: 1,
+						created: 1_700_000_000,
+						amount_due: 100,
+						currency: 'usd',
+						parent: { subscription_details: { subscription: 'sub_123' } },
+					},
+				],
+			})
+			mockStripeInstance.charges.list.mockResolvedValue({
+				data: [
+					{ status: 'failed', created: 1_700_100_000, invoice: 'in_open' },
+					{ status: 'failed', created: 1_700_100_001, invoice: 'in_other' },
+				],
+			})
+			const result = await stripeProvider.getBillingIssue('cus_1', 'sub_123')
+			expect(result.attempts.map((a) => a.at)).toEqual([1_700_100_000])
+		})
+
 		it('has nothing to show when no invoice is open', async () => {
 			mockStripeInstance.invoices.list.mockResolvedValue({ data: [] })
 			expect(await stripeProvider.getBillingIssue('cus_1', 'sub_1')).toEqual({
@@ -682,10 +727,17 @@ describe('StripeProvider', () => {
 	})
 
 	describe('payInvoice (#237)', () => {
+		const mine = {
+			status: 'open',
+			parent: { subscription_details: { subscription: 'sub_1' } },
+		}
+
 		it('pays the invoice with the idempotency key', async () => {
+			mockStripeInstance.invoices.retrieve.mockResolvedValue(mine)
 			mockStripeInstance.invoices.pay.mockResolvedValue({ status: 'paid' })
 			const result = await stripeProvider.payInvoice('in_1', {
 				idempotencyKey: 'retry-in_1-2',
+				subscriptionId: 'sub_1',
 			})
 			expect(result).toEqual({ status: 'paid' })
 			expect(mockStripeInstance.invoices.pay).toHaveBeenCalledWith(
@@ -695,7 +747,32 @@ describe('StripeProvider', () => {
 			)
 		})
 
+		it('refuses an invoice of another subscription, or one that is not open, without charging', async () => {
+			mockStripeInstance.invoices.retrieve.mockResolvedValue({
+				status: 'open',
+				parent: { subscription_details: { subscription: 'sub_other' } },
+			})
+			expect(
+				await stripeProvider.payInvoice('in_x', {
+					idempotencyKey: 'k',
+					subscriptionId: 'sub_1',
+				}),
+			).toEqual({ status: 'failed', reason: 'invoice_not_payable' })
+			mockStripeInstance.invoices.retrieve.mockResolvedValue({
+				...mine,
+				status: 'paid',
+			})
+			expect(
+				await stripeProvider.payInvoice('in_x', {
+					idempotencyKey: 'k',
+					subscriptionId: 'sub_1',
+				}),
+			).toEqual({ status: 'failed', reason: 'invoice_not_payable' })
+			expect(mockStripeInstance.invoices.pay).not.toHaveBeenCalled()
+		})
+
 		it('reports a declined card as a failed result, not a throw', async () => {
+			mockStripeInstance.invoices.retrieve.mockResolvedValue(mine)
 			mockStripeInstance.invoices.pay.mockRejectedValue(
 				Object.assign(new Error('declined'), {
 					type: 'StripeCardError',
@@ -703,7 +780,10 @@ describe('StripeProvider', () => {
 				}),
 			)
 			expect(
-				await stripeProvider.payInvoice('in_1', { idempotencyKey: 'k' }),
+				await stripeProvider.payInvoice('in_1', {
+					idempotencyKey: 'k',
+					subscriptionId: 'sub_1',
+				}),
 			).toEqual({ status: 'failed', reason: 'card_declined' })
 		})
 	})

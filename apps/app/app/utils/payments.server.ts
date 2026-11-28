@@ -108,7 +108,6 @@ export async function updateOrganizationSubscription(
 		.select({
 			planName: OrganizationTable.planName,
 			subscriptionStatus: OrganizationTable.subscriptionStatus,
-			pastDueSince: OrganizationTable.pastDueSince,
 		})
 		.from(OrganizationTable)
 		.where(eq(OrganizationTable.id, organizationId))
@@ -118,9 +117,11 @@ export async function updateOrganizationSubscription(
 		.set({
 			...subscriptionData,
 			// Days overdue (#237): starts on the first past-due state, ends with it.
+			// One atomic expression (the same as the webhook path), so a retry and a
+			// webhook landing together can never move the start date.
 			pastDueSince:
 				subscriptionData.subscriptionStatus === 'past_due'
-					? (before?.pastDueSince ?? new Date())
+					? sql`coalesce(${OrganizationTable.pastDueSince}, ${Date.now()})`
 					: null,
 			updatedAt: new Date(),
 		})
@@ -1130,11 +1131,6 @@ export async function retryBillingPayment(organization: {
 	) {
 		return { status: 'not_past_due' }
 	}
-	const limit = await checkRateLimit(
-		{ type: 'org', value: organization.id },
-		BILLING_RETRY_RATE_LIMIT,
-	)
-	if (!limit.allowed) return { status: 'rate_limited', retryAt: limit.resetAt }
 	const target = {
 		id: organization.id,
 		stripeSubscriptionId: organization.stripeSubscriptionId,
@@ -1151,8 +1147,20 @@ export async function retryBillingPayment(organization: {
 			await syncSubscriptionStatus(target)
 			return { status: 'already_paid' }
 		}
+		// One try a minute per organization, counted only when a charge is about
+		// to be attempted: a provider outage or an already paid invoice costs none.
+		const limit = await checkRateLimit(
+			{ type: 'org', value: organization.id },
+			BILLING_RETRY_RATE_LIMIT,
+		)
+		if (!limit.allowed) {
+			return { status: 'rate_limited', retryAt: limit.resetAt }
+		}
 		const result = await paymentProvider.payInvoice(issue.invoice.id, {
+			// A declined attempt raises the invoice's attempt count, so the next try
+			// (after the customer fixed the card) gets a fresh key and really charges.
 			idempotencyKey: `billing-retry:${issue.invoice.id}:${issue.invoice.attemptCount}`,
+			subscriptionId: organization.stripeSubscriptionId,
 		})
 		if (result.status === 'failed') {
 			return { status: 'declined', reason: result.reason }
@@ -1166,6 +1174,9 @@ export async function retryBillingPayment(organization: {
 				organization.stripeSubscriptionId,
 			)
 			if (!after.invoice) {
+				console.info('Billing retry: no invoice open, marking active', {
+					organizationId: organization.id,
+				})
 				await updateOrganizationSubscription(organization.id, {
 					stripeSubscriptionId: organization.stripeSubscriptionId,
 					stripeProductId: organization.stripeProductId,

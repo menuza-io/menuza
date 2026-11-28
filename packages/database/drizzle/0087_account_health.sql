@@ -63,6 +63,7 @@ CREATE TABLE `SubscriptionChangeRequest` (
 --> statement-breakpoint
 CREATE INDEX `SubscriptionChangeRequest_organizationId_createdAt_idx` ON `SubscriptionChangeRequest` (`organizationId`,`createdAt`);--> statement-breakpoint
 CREATE INDEX `SubscriptionChangeRequest_status_createdAt_idx` ON `SubscriptionChangeRequest` (`status`,`createdAt`);--> statement-breakpoint
+CREATE UNIQUE INDEX `SubscriptionChangeRequest_open_organizationId_key` ON `SubscriptionChangeRequest` (`organizationId`) WHERE "SubscriptionChangeRequest"."status" = 'requested';--> statement-breakpoint
 ALTER TABLE `Organization` ADD `pastDueSince` integer;--> statement-breakpoint
 ALTER TABLE `OrganizationLocation` ADD `hoursWarningsDismissedFor` text;--> statement-breakpoint
 -- Setup reminders (#271): off for everyone, only a literal `true` turns them on.

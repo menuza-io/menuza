@@ -1,7 +1,7 @@
 {
 	"version": "6",
 	"dialect": "sqlite",
-	"id": "81c10598-2922-443c-9b61-91f7bb592dcf",
+	"id": "ae18e63d-cdf7-4318-b1cf-b7c113206d76",
 	"prevId": "41192255-94e2-42f7-894b-c580e547c468",
 	"tables": {
 		"AccountingExport": {
@@ -22842,6 +22842,12 @@
 					"name": "SubscriptionChangeRequest_status_createdAt_idx",
 					"columns": ["status", "createdAt"],
 					"isUnique": false
+				},
+				"SubscriptionChangeRequest_open_organizationId_key": {
+					"name": "SubscriptionChangeRequest_open_organizationId_key",
+					"columns": ["organizationId"],
+					"isUnique": true,
+					"where": "\"SubscriptionChangeRequest\".\"status\" = 'requested'"
 				}
 			},
 			"foreignKeys": {

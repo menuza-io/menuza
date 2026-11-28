@@ -207,7 +207,7 @@ export interface PaymentProvider {
 	 */
 	payInvoice(
 		invoiceId: string,
-		options: { idempotencyKey: string },
+		options: { idempotencyKey: string; subscriptionId: string },
 	): Promise<PayInvoiceResult>
 
 	// Webhooks

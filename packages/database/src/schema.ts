@@ -9167,6 +9167,11 @@ export const SubscriptionChangeRequest = sqliteTable(
 			table.status,
 			table.createdAt,
 		),
+		// One open request per organization, enforced by the database: two
+		// submissions at once cannot both insert.
+		uniqueIndex('SubscriptionChangeRequest_open_organizationId_key')
+			.on(table.organizationId)
+			.where(sql`${table.status} = 'requested'`),
 	],
 )
 

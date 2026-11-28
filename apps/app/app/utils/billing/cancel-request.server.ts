@@ -210,7 +210,9 @@ export async function createCancelRequest(input: {
 	}
 
 	const retentionOffer = await retentionOfferFor(organization.id)
-	const [row] = await db
+	// The partial unique index (one open request per organization) is the real
+	// guard: a second submission at the same moment fails here, not above.
+	const inserted = await db
 		.insert(SubscriptionChangeRequest)
 		.values({
 			organizationId: organization.id,
@@ -226,6 +228,13 @@ export async function createCancelRequest(input: {
 			status: 'requested',
 		})
 		.returning({ id: SubscriptionChangeRequest.id })
+		.catch((error: unknown) => {
+			const text = `${(error as Error)?.message ?? ''} ${String((error as { cause?: unknown })?.cause ?? '')}`
+			if (/unique|constraint/i.test(text)) return null
+			throw error
+		})
+	if (inserted === null) return { ok: false, error: 'already_requested' }
+	const [row] = inserted
 	if (!row) return { ok: false, error: 'invalid' }
 
 	await auditService.log({

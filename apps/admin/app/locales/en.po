@@ -1851,7 +1851,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: app/components/admin-setup-reminder-card.tsx:198
+#: app/components/admin-setup-reminder-card.tsx:204
 msgid "Day {day}"
 msgstr "Day {day}"
 
@@ -2897,7 +2897,7 @@ msgid "Hiring"
 msgstr "Hiring"
 
 #: app/components/admin-contacts-card.tsx:155
-#: app/components/admin-setup-reminder-card.tsx:172
+#: app/components/admin-setup-reminder-card.tsx:178
 msgid "History"
 msgstr "History"
 
@@ -3478,7 +3478,7 @@ msgstr ""
 msgid "Manage waitlist users and grant early access"
 msgstr ""
 
-#: app/components/admin-setup-reminder-card.tsx:197
+#: app/components/admin-setup-reminder-card.tsx:203
 msgid "Manual"
 msgstr "Manual"
 
@@ -3859,7 +3859,7 @@ msgstr ""
 msgid "No recent comments"
 msgstr ""
 
-#: app/components/admin-setup-reminder-card.tsx:176
+#: app/components/admin-setup-reminder-card.tsx:182
 msgid "No reminders sent yet."
 msgstr "No reminders sent yet."
 
@@ -4095,7 +4095,7 @@ msgstr "On hold: last admin of organization {organizationIds}. It runs once anot
 msgid "On-time arrival"
 msgstr "On-time arrival"
 
-#: app/components/admin-setup-reminder-card.tsx:135
+#: app/components/admin-setup-reminder-card.tsx:141
 msgid "One manual reminder per day per organization."
 msgstr "One manual reminder per day per organization."
 
@@ -4632,7 +4632,7 @@ msgstr "Poster"
 msgid "Prefix (optional)"
 msgstr "Prefix (optional)"
 
-#: app/components/admin-setup-reminder-card.tsx:131
+#: app/components/admin-setup-reminder-card.tsx:137
 msgid "Preview reminder"
 msgstr "Preview reminder"
 
@@ -5828,7 +5828,7 @@ msgstr ""
 msgid "Send push"
 msgstr "Send push"
 
-#: app/components/admin-setup-reminder-card.tsx:158
+#: app/components/admin-setup-reminder-card.tsx:164
 msgid "Send reminder now"
 msgstr "Send reminder now"
 
@@ -5913,7 +5913,7 @@ msgstr "Set system defaults and override them for an organization or a user."
 msgid "Setup"
 msgstr "Setup"
 
-#: app/components/admin-setup-reminder-card.tsx:123
+#: app/components/admin-setup-reminder-card.tsx:129
 msgid "Setup reminders"
 msgstr "Setup reminders"
 
@@ -6556,7 +6556,7 @@ msgstr ""
 msgid "The allowance comes back on {resets}."
 msgstr "The allowance comes back on {resets}."
 
-#: app/components/admin-setup-reminder-card.tsx:91
+#: app/components/admin-setup-reminder-card.tsx:97
 msgid "The App could not be reached. Try again in a moment."
 msgstr "The App could not be reached. Try again in a moment."
 
@@ -6612,7 +6612,7 @@ msgstr "The coupon's discount ends before this would go out. Change its end date
 msgid "The coupon's discount is paused, archived or gone. Resume it or choose another coupon."
 msgstr "The coupon's discount is paused, archived or gone. Resume it or choose another coupon."
 
-#: app/components/admin-setup-reminder-card.tsx:85
+#: app/components/admin-setup-reminder-card.tsx:91
 msgid "The email could not be sent. Try again."
 msgstr "The email could not be sent. Try again."
 
@@ -7004,7 +7004,7 @@ msgstr "Title (English)"
 msgid "To"
 msgstr "To"
 
-#: app/components/admin-setup-reminder-card.tsx:162
+#: app/components/admin-setup-reminder-card.tsx:168
 msgid "To {recipients} owner(s)"
 msgstr "To {recipients} owner(s)"
 
@@ -7710,6 +7710,10 @@ msgstr ""
 #: app/components/impersonation-banner.tsx:33
 msgid "You are impersonating <0>{targetName}</0>"
 msgstr ""
+
+#: app/components/admin-setup-reminder-card.tsx:85
+msgid "You are not allowed to send reminders."
+msgstr "You are not allowed to send reminders."
 
 #: ../../packages/marketing/src/components/email/email-templates.tsx:48
 msgid "You can keep up to 100 templates. Delete one to save another."
