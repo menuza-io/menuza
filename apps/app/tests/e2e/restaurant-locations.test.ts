@@ -167,7 +167,14 @@ test.describe('Restaurant Locations Management & Switching', () => {
 			.limit(1)
 		expect(updatedDbLocation?.phone).toBe(updatedPhone)
 
-		// 7. Test Location Switching in Team Switcher
+		// 7. Test Location Switching. The one switcher (#226) shows only with two
+		// or more locations, so add a second one and reload.
+		await db.insert(OrganizationLocation).values({
+			organizationId: org.id,
+			name: `Second ${faker.string.alphanumeric(4)}`,
+			slug: `second-${faker.string.alphanumeric(6).toLowerCase()}`,
+		})
+		await page.reload()
 		// Open the location switcher in the sidebar
 		// The one location switcher (#226) sits under the organization name.
 		const teamSwitcherTrigger = page.getByTestId('location-switcher')

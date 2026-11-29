@@ -1124,6 +1124,10 @@ describe('inventory operator routes: items, counts, waste, purchasing and Today'
 	}
 
 	const today = new Date().toISOString().slice(0, 10)
+	// A stock date must not be after the location's own today, which can lag UTC.
+	const stockDate = new Date(Date.now() - 2 * 86_400_000)
+		.toISOString()
+		.slice(0, 10)
 	const seed = {
 		area: '',
 		item: '',
@@ -1441,8 +1445,11 @@ describe('inventory operator routes: items, counts, waste, purchasing and Today'
 				byId: true,
 			}),
 			c('GET /stock/on-date', `/stock/on-date?${q}`),
-			c('GET /stock/day', `/stock/day?${q}&date=${today}`),
-			c('GET /stock/value-export', `/stock/value-export?${q}&date=${today}`),
+			c('GET /stock/day', `/stock/day?${q}&date=${stockDate}`),
+			c(
+				'GET /stock/value-export',
+				`/stock/value-export?${q}&date=${stockDate}`,
+			),
 			c('GET /invoice-inbox/config', `/invoice-inbox/config?${q}`),
 			c('GET /invoice-inbox', `/invoice-inbox?${q}`),
 			c('GET /invoice-inbox/:id', `/invoice-inbox/${seed.inbox}`, {
@@ -1453,14 +1460,22 @@ describe('inventory operator routes: items, counts, waste, purchasing and Today'
 				body: { expectedVersion: 1, orderId: null },
 				byId: true,
 			}),
-			c('POST /invoice-inbox/:id/dismiss', `/invoice-inbox/${seed.inbox}/dismiss`, {
-				body: { expectedVersion: 1 },
-				byId: true,
-			}),
-			c('POST /invoice-inbox/:id/allow-sender', `/invoice-inbox/${seed.inbox}/allow-sender`, {
-				body: {},
-				byId: true,
-			}),
+			c(
+				'POST /invoice-inbox/:id/dismiss',
+				`/invoice-inbox/${seed.inbox}/dismiss`,
+				{
+					body: { expectedVersion: 1 },
+					byId: true,
+				},
+			),
+			c(
+				'POST /invoice-inbox/:id/allow-sender',
+				`/invoice-inbox/${seed.inbox}/allow-sender`,
+				{
+					body: {},
+					byId: true,
+				},
+			),
 			c('POST /invoice-inbox/:id/read', `/invoice-inbox/${seed.inbox}/read`, {
 				body: {},
 				byId: true,
