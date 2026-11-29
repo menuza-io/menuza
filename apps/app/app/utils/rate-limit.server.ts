@@ -120,6 +120,33 @@ export const VERIFICATION_CODE_ATTEMPT_RATE_LIMIT: RateLimitConfig = {
 }
 
 /**
+ * Password reset requests (web form and mobile API): three an hour per client
+ * address. DB-backed so it holds across Workers isolates.
+ */
+export const FORGOT_PASSWORD_RATE_LIMIT: RateLimitConfig = {
+	scope: 'auth-forgot-password',
+	maxRequests: process.env.NODE_ENV !== 'production' ? 1000 : 3,
+	windowMs: 60 * 60 * 1000,
+}
+
+/**
+ * Sending a code to an address again (#346): once a minute per address and
+ * kind, whether or not the address has an account (the limit never depends on
+ * it, so hitting it reveals nothing), and ten an hour per client address.
+ */
+export const RESEND_CODE_ADDRESS_RATE_LIMIT: RateLimitConfig = {
+	scope: 'auth-resend-code-address',
+	maxRequests: isDev ? 1000 : 1,
+	windowMs: 60 * 1000,
+}
+export const RESEND_CODE_IP_RATE_LIMIT: RateLimitConfig = {
+	scope: 'auth-resend-code-ip',
+	maxRequests: isDev ? 1000 : 10,
+	windowMs: 60 * 60 * 1000,
+}
+export const RESEND_CODE_COOLDOWN_SECONDS = 60
+
+/**
  * Retry payment on a past-due subscription (#237): one try a minute per
  * organization, so a double click or a stream of clicks cannot hammer the card.
  */

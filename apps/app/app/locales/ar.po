@@ -7871,7 +7871,7 @@ msgstr "موجود بالفعل."
 msgid "Already had this date, left as it was:"
 msgstr "كان لديه هذا التاريخ بالفعل، وبقي كما هو:"
 
-#: app/routes/_auth+/signup.tsx:303
+#: app/routes/_auth+/signup.tsx:262
 msgid "Already have an account?"
 msgstr "هل لديك حساب بالفعل؟"
 
@@ -9872,7 +9872,7 @@ msgid "Back to list"
 msgstr "العودة إلى القائمة"
 
 #: app/routes/_auth+/forgot-password.sent.tsx:49
-#: app/routes/_auth+/forgot-password.tsx:305
+#: app/routes/_auth+/forgot-password.tsx:254
 msgid "Back to login"
 msgstr "العودة لتسجيل الدخول"
 
@@ -14874,7 +14874,7 @@ msgstr "إكمال إعداد المصادقة الثنائية"
 msgid "Complete your profile"
 msgstr "أكمل ملفك الشخصي"
 
-#: app/routes/_auth+/signup.tsx:222
+#: app/routes/_auth+/signup.tsx:181
 msgid "Complete your signup to join the organization"
 msgstr "أكمل التسجيل للانضمام إلى المنظمة"
 
@@ -16927,7 +16927,7 @@ msgstr "إنشاء حساب"
 msgid "Create action items"
 msgstr "إنشاء عناصر العمل"
 
-#: app/routes/_auth+/signup.tsx:217
+#: app/routes/_auth+/signup.tsx:176
 msgid "Create an account"
 msgstr "إنشاء حساب"
 
@@ -21304,7 +21304,7 @@ msgstr "مؤهل لإعادة التوظيف."
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:188
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:237
 #: app/routes/_auth+/login.tsx:828
-#: app/routes/_auth+/signup.tsx:261
+#: app/routes/_auth+/signup.tsx:220
 #: app/routes/mock-payments+/__card-form.tsx:30
 #: app/utils/inventory/order-view.ts:188
 #: app/utils/website/field-types.ts:37
@@ -22582,7 +22582,7 @@ msgstr "أدخل رقمك السري"
 msgid "Enter your username"
 msgstr "أدخل اسم المستخدم"
 
-#: app/routes/_auth+/forgot-password.tsx:263
+#: app/routes/_auth+/forgot-password.tsx:212
 msgid "Enter your username or email"
 msgstr "أدخل اسم المستخدم أو البريد الإلكتروني"
 
@@ -24757,7 +24757,7 @@ msgstr "للمطاعم في المملكة العربية السعودية. تو
 msgid "For shifts longer than"
 msgstr "للورديات الأطول من"
 
-#: app/routes/_auth+/forgot-password.tsx:227
+#: app/routes/_auth+/forgot-password.tsx:176
 msgid "Forgot Password"
 msgstr "نسيت كلمة المرور"
 
@@ -28853,7 +28853,7 @@ msgstr "وظائف يمكن للناس رؤيتها والتقديم عليها 
 msgid "Join Discord server"
 msgstr "انضم إلى خادم Discord"
 
-#: app/routes/_auth+/signup.tsx:215
+#: app/routes/_auth+/signup.tsx:174
 msgid "Join organization"
 msgstr "الانضمام إلى المنظمة"
 
@@ -31644,7 +31644,7 @@ msgstr "الولاء: مكافأة متاحة"
 msgid "m"
 msgstr "د"
 
-#: app/routes/_auth+/signup.tsx:267
+#: app/routes/_auth+/signup.tsx:226
 msgid "m@example.com"
 msgstr "م@مثال.com"
 
@@ -36813,7 +36813,7 @@ msgstr "لا توجد أماكن عمل للعرض"
 msgid "No workplaces yet"
 msgstr "لا توجد أماكن عمل بعد"
 
-#: app/routes/_auth+/forgot-password.tsx:230
+#: app/routes/_auth+/forgot-password.tsx:179
 msgid "No worries, we'll send you reset instructions."
 msgstr "لا تقلق، سنرسل لك تعليمات إعادة التعيين."
 
@@ -39903,7 +39903,7 @@ msgstr "خيارات تفتحه"
 msgid "Options that will be unassigned"
 msgstr "خيارات ستُلغى إسنادها"
 
-#: app/routes/_auth+/signup.tsx:247
+#: app/routes/_auth+/signup.tsx:206
 msgid "Or continue with"
 msgstr "أو تابع باستخدام"
 
@@ -46270,7 +46270,7 @@ msgid "Remember me"
 msgstr "تذكرني"
 
 #: app/routes/_auth+/forgot-password.sent.tsx:47
-#: app/routes/_auth+/forgot-password.tsx:303
+#: app/routes/_auth+/forgot-password.tsx:252
 msgid "Remember your password?"
 msgstr "هل تتذكر كلمة المرور الخاصة بك؟"
 
@@ -51072,7 +51072,7 @@ msgstr "إرسال الرد"
 msgid "Send request"
 msgstr "إرسال الطلب"
 
-#: app/routes/_auth+/forgot-password.tsx:297
+#: app/routes/_auth+/forgot-password.tsx:246
 msgid "Send reset instructions"
 msgstr "إرسال تعليمات إعادة التعيين"
 
@@ -52544,7 +52544,7 @@ msgstr "إجازة مرضية"
 msgid "Sign a guest up for offers or take them off on their behalf, when they agreed in person, on a paper form, or by phone. Needs View organization settings."
 msgstr "اشترك بالعروض نيابةً عن ضيف أو ألغِ اشتراكه، عندما يوافق شخصياً أو على نموذج ورقي أو عبر الهاتف. يتطلب عرض إعدادات المنظمة."
 
-#: app/routes/_auth+/signup.tsx:312
+#: app/routes/_auth+/signup.tsx:271
 msgid "Sign in"
 msgstr "تسجيل الدخول"
 
@@ -52580,7 +52580,7 @@ msgstr "تسجيل الخروج من جميع الأجهزة الأخرى"
 msgid "Sign people out after (minutes)"
 msgstr "تسجيل خروج الأشخاص بعد (دقائق)"
 
-#: app/routes/_auth+/signup.tsx:296
+#: app/routes/_auth+/signup.tsx:255
 msgid "Sign up"
 msgstr "إنشاء حساب"
 
@@ -52588,7 +52588,7 @@ msgstr "إنشاء حساب"
 msgid "Sign Up"
 msgstr "إنشاء حساب"
 
-#: app/routes/_auth+/signup.tsx:224
+#: app/routes/_auth+/signup.tsx:183
 msgid "Sign up with your social account or email"
 msgstr "أنشئ حساباً باستخدام حساب التواصل الاجتماعي أو البريد الإلكتروني"
 
@@ -61784,7 +61784,7 @@ msgstr "تغييرات كثيرة على القائمة. حاول مرة أخر�
 msgid "Too many menu imports right now. Please try again later."
 msgstr "عدد كبير جداً من عمليات استيراد القوائم حالياً. يُرجى المحاولة لاحقاً."
 
-#: app/routes/_auth+/forgot-password.tsx:242
+#: app/routes/_auth+/forgot-password.tsx:191
 msgid "Too Many Requests"
 msgstr "طلبات كثيرة جداً"
 
@@ -64467,7 +64467,7 @@ msgstr "مفيد إذا كان على الفريق تسجيل ما حدث بعد
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: app/routes/_auth+/forgot-password.tsx:258
+#: app/routes/_auth+/forgot-password.tsx:207
 msgid "Username or Email"
 msgstr "اسم المستخدم أو البريد الإلكتروني"
 

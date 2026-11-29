@@ -7873,7 +7873,7 @@ msgstr "Already exists."
 msgid "Already had this date, left as it was:"
 msgstr "Already had this date, left as it was:"
 
-#: app/routes/_auth+/signup.tsx:303
+#: app/routes/_auth+/signup.tsx:262
 msgid "Already have an account?"
 msgstr ""
 
@@ -9874,7 +9874,7 @@ msgid "Back to list"
 msgstr "Back to list"
 
 #: app/routes/_auth+/forgot-password.sent.tsx:49
-#: app/routes/_auth+/forgot-password.tsx:305
+#: app/routes/_auth+/forgot-password.tsx:254
 msgid "Back to login"
 msgstr ""
 
@@ -14876,7 +14876,7 @@ msgstr ""
 msgid "Complete your profile"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:222
+#: app/routes/_auth+/signup.tsx:181
 msgid "Complete your signup to join the organization"
 msgstr ""
 
@@ -16929,7 +16929,7 @@ msgstr ""
 msgid "Create action items"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:217
+#: app/routes/_auth+/signup.tsx:176
 msgid "Create an account"
 msgstr ""
 
@@ -21306,7 +21306,7 @@ msgstr "Eligible for rehire."
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:188
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:237
 #: app/routes/_auth+/login.tsx:828
-#: app/routes/_auth+/signup.tsx:261
+#: app/routes/_auth+/signup.tsx:220
 #: app/routes/mock-payments+/__card-form.tsx:30
 #: app/utils/inventory/order-view.ts:188
 #: app/utils/website/field-types.ts:37
@@ -22584,7 +22584,7 @@ msgstr "Enter your PIN"
 msgid "Enter your username"
 msgstr ""
 
-#: app/routes/_auth+/forgot-password.tsx:263
+#: app/routes/_auth+/forgot-password.tsx:212
 msgid "Enter your username or email"
 msgstr ""
 
@@ -24759,7 +24759,7 @@ msgstr "For restaurants in Saudi Arabia. Each terminal signs its simplified tax 
 msgid "For shifts longer than"
 msgstr "For shifts longer than"
 
-#: app/routes/_auth+/forgot-password.tsx:227
+#: app/routes/_auth+/forgot-password.tsx:176
 msgid "Forgot Password"
 msgstr ""
 
@@ -28855,7 +28855,7 @@ msgstr "Jobs people can see and apply to on your website."
 msgid "Join Discord server"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:215
+#: app/routes/_auth+/signup.tsx:174
 msgid "Join organization"
 msgstr ""
 
@@ -31646,7 +31646,7 @@ msgstr "Loyalty: Reward Available"
 msgid "m"
 msgstr "m"
 
-#: app/routes/_auth+/signup.tsx:267
+#: app/routes/_auth+/signup.tsx:226
 msgid "m@example.com"
 msgstr ""
 
@@ -36815,7 +36815,7 @@ msgstr "No workplaces to show"
 msgid "No workplaces yet"
 msgstr "No workplaces yet"
 
-#: app/routes/_auth+/forgot-password.tsx:230
+#: app/routes/_auth+/forgot-password.tsx:179
 msgid "No worries, we'll send you reset instructions."
 msgstr ""
 
@@ -39905,7 +39905,7 @@ msgstr "Options that open it"
 msgid "Options that will be unassigned"
 msgstr "Options that will be unassigned"
 
-#: app/routes/_auth+/signup.tsx:247
+#: app/routes/_auth+/signup.tsx:206
 msgid "Or continue with"
 msgstr ""
 
@@ -46272,7 +46272,7 @@ msgid "Remember me"
 msgstr ""
 
 #: app/routes/_auth+/forgot-password.sent.tsx:47
-#: app/routes/_auth+/forgot-password.tsx:303
+#: app/routes/_auth+/forgot-password.tsx:252
 msgid "Remember your password?"
 msgstr ""
 
@@ -51074,7 +51074,7 @@ msgstr "Send reply"
 msgid "Send request"
 msgstr "Send request"
 
-#: app/routes/_auth+/forgot-password.tsx:297
+#: app/routes/_auth+/forgot-password.tsx:246
 msgid "Send reset instructions"
 msgstr ""
 
@@ -52546,7 +52546,7 @@ msgstr "Sick leave"
 msgid "Sign a guest up for offers or take them off on their behalf, when they agreed in person, on a paper form, or by phone. Needs View organization settings."
 msgstr "Sign a guest up for offers or take them off on their behalf, when they agreed in person, on a paper form, or by phone. Needs View organization settings."
 
-#: app/routes/_auth+/signup.tsx:312
+#: app/routes/_auth+/signup.tsx:271
 msgid "Sign in"
 msgstr ""
 
@@ -52582,7 +52582,7 @@ msgstr ""
 msgid "Sign people out after (minutes)"
 msgstr "Sign people out after (minutes)"
 
-#: app/routes/_auth+/signup.tsx:296
+#: app/routes/_auth+/signup.tsx:255
 msgid "Sign up"
 msgstr ""
 
@@ -52590,7 +52590,7 @@ msgstr ""
 msgid "Sign Up"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:224
+#: app/routes/_auth+/signup.tsx:183
 msgid "Sign up with your social account or email"
 msgstr ""
 
@@ -61786,7 +61786,7 @@ msgstr "Too many menu changes. Try again shortly."
 msgid "Too many menu imports right now. Please try again later."
 msgstr "Too many menu imports right now. Please try again later."
 
-#: app/routes/_auth+/forgot-password.tsx:242
+#: app/routes/_auth+/forgot-password.tsx:191
 msgid "Too Many Requests"
 msgstr "Too Many Requests"
 
@@ -64469,7 +64469,7 @@ msgstr "Useful if staff should log what happened after a transfer."
 msgid "Username"
 msgstr ""
 
-#: app/routes/_auth+/forgot-password.tsx:258
+#: app/routes/_auth+/forgot-password.tsx:207
 msgid "Username or Email"
 msgstr ""
 
