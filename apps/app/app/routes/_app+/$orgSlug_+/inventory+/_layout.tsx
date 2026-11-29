@@ -1,3 +1,4 @@
+import { pageNeedsOneLocation } from '@repo/common/active-location'
 import { asc, db, desc, eq, OrganizationLocation } from '@repo/database'
 import {
 	DEFAULT_INVENTORY_LOCATION_ID,
@@ -8,7 +9,6 @@ import {
 	useLoaderData,
 	useLocation,
 	useOutletContext,
-	useSearchParams,
 } from 'react-router'
 import { GeneralErrorBoundary } from '#app/components/error-boundary.tsx'
 import {
@@ -20,6 +20,7 @@ import {
 	InventoryChangeProvider,
 	InventoryPrefsProvider,
 } from '#app/components/inventory/inventory-prefs.tsx'
+import { ChooseLocation } from '#app/components/location-switcher.tsx'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
 import { loadUserName } from '#app/utils/inventory/actors.server.ts'
 import {
@@ -27,6 +28,7 @@ import {
 	type InventoryNavAccess,
 	isInventoryFullPage,
 } from '#app/utils/inventory/nav.ts'
+import { useActiveLocation } from '#app/utils/location/locations.ts'
 import {
 	displayLocationName,
 	orgSiteLocales,
@@ -162,21 +164,22 @@ export default function InventoryLayout() {
 		currency,
 		userName,
 	} = useLoaderData<typeof loader>()
-	const [searchParams, setSearchParams] = useSearchParams()
 	const { pathname } = useLocation()
 	// Counting, a count's review and a new delivery bring their own header.
 	const fullPage = isInventoryFullPage(pathname, orgSlug)
 
-	const requested = searchParams.get('locationId')
+	// One location for the whole app (#226). An organization without locations
+	// keeps its stock at the implicit place, which is the only entry here.
+	const { activeLocationId: chosenLocationId } = useActiveLocation()
 	const activeLocationId =
-		locations.find((loc) => loc.id === requested)?.id ?? locations[0]!.id
-
-	const onLocationChange = (locationId: string) => {
-		const next = new URLSearchParams(searchParams)
-		if (locationId === locations[0]?.id) next.delete('locationId')
-		else next.set('locationId', locationId)
-		setSearchParams(next, { replace: true })
-	}
+		locations.find((loc) => loc.id === chosenLocationId)?.id ?? locations[0]!.id
+	const needsLocation = pageNeedsOneLocation({
+		activeLocationId: chosenLocationId,
+		visibleCount: locations.length,
+		pathname,
+		orgSlug,
+		module: 'inventory',
+	})
 
 	const context: InventoryLayoutContext = {
 		orgSlug,
@@ -208,16 +211,18 @@ export default function InventoryLayout() {
 						<InventoryChrome
 							orgSlug={orgSlug}
 							nav={nav}
-							locations={locations}
 							selectedLocationId={activeLocationId}
-							onLocationChange={onLocationChange}
 							canLogWaste={canEdit}
 							dishesEnabled={recipesEnabled}
 							canSeeCost={canSeeCost}
 							currency={currency}
 							userName={userName}
 						>
-							<Outlet context={context} />
+							{needsLocation ? (
+								<ChooseLocation />
+							) : (
+								<Outlet context={context} />
+							)}
 						</InventoryChrome>
 					)}
 				</InventoryPrefsProvider>

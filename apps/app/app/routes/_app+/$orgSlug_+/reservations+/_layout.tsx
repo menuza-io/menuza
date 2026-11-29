@@ -1,17 +1,21 @@
 import { isImpersonating } from '@repo/auth'
+import { pageNeedsOneLocation } from '@repo/common/active-location'
 import { asc, db, desc, eq, OrganizationLocation } from '@repo/database'
 import { RESERVATIONS_PERMISSIONS } from '@repo/reservations'
 import { useCallback, useState } from 'react'
 import {
 	Outlet,
 	useLoaderData,
+	useLocation,
 	useOutletContext,
 	useSearchParams,
 } from 'react-router'
 import { GeneralErrorBoundary } from '#app/components/error-boundary.tsx'
+import { ChooseLocation } from '#app/components/location-switcher.tsx'
 import { ReservationsChrome } from '#app/components/reservations/reservations-chrome.tsx'
 import { ReservationsClientProvider } from '#app/components/reservations/reservations-client-provider.tsx'
 import { useLiveNow } from '#app/hooks/use-live-now.ts'
+import { useActiveLocation } from '#app/utils/location/locations.ts'
 import {
 	displayLocationName,
 	orgSiteLocales,
@@ -124,17 +128,24 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 export default function ReservationsLayout() {
 	const { orgSlug, locations, nav, payments, nowMs } =
 		useLoaderData<typeof loader>()
-	const [searchParams, setSearchParams] = useSearchParams()
+	const [searchParams] = useSearchParams()
+	const { pathname } = useLocation()
 
-	const selectedLocationId =
-		searchParams.get('locationId') ??
-		searchParams.get('location') ??
-		locations[0]?.id ??
-		'all'
+	// One location for the whole app (#226): the sidebar switcher, `?location=`
+	// and the remembered choice decide it. Pages that work on one place at a
+	// time ask for one while "All locations" is chosen.
+	const { activeLocationId: chosenLocationId } = useActiveLocation()
+	const needsLocation = pageNeedsOneLocation({
+		activeLocationId: chosenLocationId,
+		visibleCount: locations.length,
+		pathname,
+		orgSlug,
+		module: 'reservations',
+	})
 	const activeLocationId =
-		selectedLocationId && selectedLocationId !== 'all'
-			? selectedLocationId
-			: (locations[0]?.id ?? '')
+		locations.find((loc) => loc.id === chosenLocationId)?.id ??
+		locations[0]?.id ??
+		''
 	const activeLocation =
 		locations.find((loc) => loc.id === activeLocationId) ?? locations[0]
 
@@ -164,18 +175,6 @@ export default function ReservationsLayout() {
 	const todayDate = liveNow.businessDate
 	const selectedDate = searchParams.get('date') ?? todayDate
 
-	const updateParam = (key: string, value: string) => {
-		const next = new URLSearchParams(searchParams)
-		if (!value || value === 'all') {
-			next.delete(key)
-			if (key === 'locationId') next.delete('location')
-		} else {
-			next.set(key, value)
-			if (key === 'locationId') next.set('location', value)
-		}
-		setSearchParams(next, { replace: true })
-	}
-
 	const layoutContext: ReservationsLayoutContext = {
 		orgSlug,
 		locations,
@@ -189,14 +188,12 @@ export default function ReservationsLayout() {
 
 	return (
 		<ReservationsClientProvider orgSlug={orgSlug}>
-			<ReservationsChrome
-				orgSlug={orgSlug}
-				nav={nav}
-				locations={locations}
-				selectedLocationId={selectedLocationId}
-				onLocationChange={(value) => updateParam('locationId', value)}
-			>
-				<Outlet context={layoutContext} />
+			<ReservationsChrome orgSlug={orgSlug} nav={nav}>
+				{needsLocation ? (
+					<ChooseLocation />
+				) : (
+					<Outlet context={layoutContext} />
+				)}
 			</ReservationsChrome>
 		</ReservationsClientProvider>
 	)

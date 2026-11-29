@@ -37,6 +37,7 @@ import { PlaceTestOrderButton } from '#app/components/orders/place-test-order-bu
 import { OpenTabs } from '#app/components/qr/open-tabs.tsx'
 import { useNewOrderAlerts } from '#app/hooks/use-new-order-alerts.ts'
 import { useOrdersClient } from '#app/hooks/use-orders-client.ts'
+import { useActiveLocation } from '#app/utils/location/locations.ts'
 import { loadOrderingControls } from '#app/utils/location/ordering-controls.server.ts'
 import { resolveRegionalTenantApiUrls } from '#app/utils/tenant-api.server.ts'
 import { isLoyaltyFeatureEnabled } from '#app/utils/loyalty/access.server.ts'
@@ -157,12 +158,23 @@ export default function OrdersInbox() {
 		showTabs,
 		showCatering,
 		loyaltyEnabled,
-		orderingControls,
-		slotLimitLocations,
-		dailyLimitLocations,
-		deliveryLocations,
+		orderingControls: allOrderingControls,
+		slotLimitLocations: allSlotLimitLocations,
+		dailyLimitLocations: allDailyLimitLocations,
+		deliveryLocations: allDeliveryLocations,
 		tenantApiUrl,
 	} = useLoaderData<typeof loader>()
+	// The app-wide location (#226): the live board, the history and every
+	// per-location panel on this page follow the sidebar switcher.
+	const { activeLocationId } = useActiveLocation()
+	const forLocation = <T extends { id: string }>(list: T[]) =>
+		activeLocationId === 'all'
+			? list
+			: list.filter((location) => location.id === activeLocationId)
+	const orderingControls = forLocation(allOrderingControls)
+	const slotLimitLocations = forLocation(allSlotLimitLocations)
+	const dailyLimitLocations = forLocation(allDailyLimitLocations)
+	const deliveryLocations = forLocation(allDeliveryLocations)
 	const [refreshKey, setRefreshKey] = useState(0)
 	const [searchParams, setSearchParams] = useSearchParams()
 	const activeTab = searchParams.get('tab') === 'history' ? 'history' : 'live'
@@ -224,11 +236,22 @@ export default function OrdersInbox() {
 		orders.find((order) => order.id === orderId)?.timeZone ?? null
 
 	const [hideTests, setHideTests] = useState(false)
-	const [testLocationId, setTestLocationId] = useState(
-		orderingControls[0]?.id ?? '',
+	const [pickedTestLocationId, setTestLocationId] = useState(
+		allOrderingControls[0]?.id ?? '',
 	)
-	const visible = hideTests ? orders.filter((order) => !order.isTest) : orders
-	const hasTests = orders.some((order) => order.isTest)
+	const testLocationId = orderingControls.some(
+		(location) => location.id === pickedTestLocationId,
+	)
+		? pickedTestLocationId
+		: (orderingControls[0]?.id ?? '')
+	const inLocation =
+		activeLocationId === 'all'
+			? orders
+			: orders.filter((order) => order.location.id === activeLocationId)
+	const visible = hideTests
+		? inLocation.filter((order) => !order.isTest)
+		: inLocation
+	const hasTests = inLocation.some((order) => order.isTest)
 	const waiting = visible.filter(
 		(order) => order.status === WAITING_ORDER_STATUS,
 	)
@@ -336,7 +359,6 @@ export default function OrdersInbox() {
 			{activeTab === 'history' ? (
 				<OrderHistoryTab
 					orgSlug={orgSlug}
-					locations={orderingControls.map((l) => ({ id: l.id, name: l.name }))}
 					request={request}
 					tenantApiUrl={tenantApiUrl}
 				/>

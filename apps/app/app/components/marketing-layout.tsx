@@ -8,6 +8,7 @@ import { AppSidebar } from '#app/components/app-sidebar.tsx'
 import { PastDueBanner } from '#app/components/billing/past-due-banner.tsx'
 import { CommandPaletteProvider } from '#app/components/command-palette-context.tsx'
 import { HelpProvider } from '#app/components/help/help-context.tsx'
+import { ActiveLocationUrlSync } from '#app/components/location-switcher.tsx'
 import { SiteHeader } from '#app/components/site-header.tsx'
 import { EpicProgress } from './progress-bar'
 
@@ -91,6 +92,7 @@ export function MarketingLayout({
 					</SidebarInset>
 					<AIPanelDockSpacer />
 				</SidebarProvider>
+				<ActiveLocationUrlSync />
 				<EpicProgress />
 			</CommandPaletteProvider>
 		</HelpProvider>

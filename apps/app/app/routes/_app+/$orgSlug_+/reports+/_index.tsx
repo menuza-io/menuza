@@ -1,6 +1,10 @@
 import { Trans, t } from '@lingui/macro'
 import { requireUserId } from '@repo/auth'
 import {
+	ALL_LOCATIONS,
+	readRequestedLocation,
+} from '@repo/common/active-location'
+import {
 	catalogForGrants,
 	definitionAllowed,
 	getSubject,
@@ -12,6 +16,7 @@ import { ReportStart } from '@repo/reports/ui'
 import { Button } from '@repo/ui/button'
 import { Link, useLoaderData, useNavigate } from 'react-router'
 import { ScopeWordingProvider } from '#app/components/staff/scope-wording-provider.tsx'
+import { loadActiveLocation } from '#app/utils/location/active-location.server.ts'
 import { listLocationTags } from '#app/utils/location/tags.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import { resolveReportTokenGrants } from '#app/utils/reports/token-grants.server.ts'
@@ -43,7 +48,20 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 	// A link can open the page on one category (Reservations) and keep the
 	// location it came from; both only steer the page, they grant nothing.
 	const url = new URL(request.url)
-	const location = url.searchParams.get('location')
+	const active = await loadActiveLocation({
+		request,
+		userId,
+		organizationId: organization.id,
+		orgSlug: organization.slug,
+	})
+	const linked = readRequestedLocation(url.searchParams)
+	// The link's own id only steers the page (the new-report loader checks it).
+	const location =
+		linked ??
+		(active.visibleLocations.length > 1 &&
+		active.activeLocationId !== ALL_LOCATIONS
+			? active.activeLocationId
+			: null)
 	const tags = await listLocationTags(organization.id)
 	const requestedTag = url.searchParams.get('tag')
 	// The accounting export is offered only while its flag is on and the member's

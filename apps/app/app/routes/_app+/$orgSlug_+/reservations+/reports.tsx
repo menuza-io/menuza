@@ -1,3 +1,4 @@
+import { readRequestedLocation } from '@repo/common/active-location'
 import { redirect } from 'react-router'
 import { requireReservationsAccess } from '#app/utils/reservations/access.server.ts'
 import { reservationsReportsHref } from '#app/utils/reservations/reports-link.ts'
@@ -18,8 +19,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 	const url = new URL(request.url)
 	throw redirect(
 		reservationsReportsHref(access.organizationSlug, {
-			locationId:
-				url.searchParams.get('locationId') ?? url.searchParams.get('location'),
+			locationId: readRequestedLocation(url.searchParams),
 			lng: url.searchParams.get('lng'),
 		}),
 	)

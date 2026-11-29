@@ -174,7 +174,6 @@ const PUBLIC_ROUTES: Record<string, string> = {
 		'old URL; only redirects to the Orders page, which checks membership',
 	'_app+/$orgSlug_+/menu+/terminals._index.tsx#loader':
 		'old URL; only redirects to Settings, Terminals, which checks membership',
-	'resources+/location-selection.ts#loader': 'only redirects to /',
 	'resources+/sites.drop.ts':
 		'public published drop; rate limited, drafts only for signed-in members',
 	'resources+/sites.drops.ts': 'public published drops list; rate limited',

@@ -79,9 +79,7 @@ function renderSettings(
 					<InventoryChrome
 						orgSlug="acme"
 						nav={merged.nav}
-						locations={merged.locations}
 						selectedLocationId="main"
-						onLocationChange={() => {}}
 						canLogWaste={merged.canEdit}
 						canSeeCost={merged.canSeeCost}
 						currency="SAR"

@@ -1,13 +1,12 @@
 import { msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { ACTIVE_LOCATION_PARAM } from '@repo/common/active-location'
 import { PageHeader } from '@repo/ui/page-header'
 import { WorkspacePage, WorkspaceTabBar } from '@repo/ui/workspace'
 import { type ReactNode, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
-import { ReservationsHeaderControls } from '#app/components/reservations/header-controls.tsx'
 import {
 	type ReservationsShell,
-	type ReservationsShellLocation,
 	ReservationsShellProvider,
 } from '#app/components/reservations/shell-context.tsx'
 import { type ReservationsNavAccess } from '#app/utils/reservations/nav.ts'
@@ -34,16 +33,10 @@ import {
 export function ReservationsChrome({
 	orgSlug,
 	nav,
-	locations,
-	selectedLocationId,
-	onLocationChange,
 	children,
 }: {
 	orgSlug: string
 	nav: ReservationsNavAccess
-	locations: readonly ReservationsShellLocation[]
-	selectedLocationId: string
-	onLocationChange: (locationId: string) => void
 	children: ReactNode
 }) {
 	const { _ } = useLingui()
@@ -60,10 +53,9 @@ export function ReservationsChrome({
 	// Day views and Calendar carry a date; the other sections do not read it.
 	const sectionHref = (path: string, keepDate: boolean) => {
 		const next = new URLSearchParams()
-		for (const key of ['locationId', 'location'] as const) {
-			const value = searchParams.get(key)
-			if (value) next.set(key, value)
-		}
+		// The location is the app-wide choice (#226): keep it on section links.
+		const value = searchParams.get(ACTIVE_LOCATION_PARAM)
+		if (value) next.set(ACTIVE_LOCATION_PARAM, value)
 		const date = searchParams.get('date')
 		if (keepDate && date) next.set('date', date)
 		const qs = next.toString()
@@ -159,19 +151,9 @@ export function ReservationsChrome({
 	const shell: ReservationsShell = {
 		orgSlug,
 		nav,
-		locations,
-		selectedLocationId,
-		onLocationChange,
 		actionsSlot,
 		metaSlot,
 	}
-	const locationControls = (
-		<ReservationsHeaderControls
-			locations={locations}
-			selectedLocationId={selectedLocationId}
-			onChange={(_key, value) => onLocationChange(value)}
-		/>
-	)
 
 	return (
 		<ReservationsShellProvider value={shell}>
@@ -192,12 +174,7 @@ export function ReservationsChrome({
 									/>
 								</>
 							}
-							actions={
-								<>
-									<div ref={setActionsSlot} className="contents" />
-									{hostRoute ? null : locationControls}
-								</>
-							}
+							actions={<div ref={setActionsSlot} className="contents" />}
 						/>
 					) : null}
 

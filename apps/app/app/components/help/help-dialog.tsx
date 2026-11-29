@@ -48,7 +48,7 @@ export function HelpDialog({
 	const organization = rootData?.userOrganizations?.currentOrganization
 	const orgSlug = organization?.organization.slug
 	// The location the person has selected in the App; checked again on the server.
-	const locationId = rootData?.selectedLocationId ?? undefined
+	const locationId = rootData?.activeLocationId ?? undefined
 	const path = sanitizeSupportPath(location.pathname)
 	const errorId = options.errorId ?? null
 	const open = true

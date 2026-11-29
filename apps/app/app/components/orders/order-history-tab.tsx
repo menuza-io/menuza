@@ -10,6 +10,7 @@ import { Link, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import { ExportProgressPanel } from '#app/components/exports/export-progress-panel.tsx'
 import { useChunkedExport } from '#app/components/exports/use-chunked-export.ts'
+import { useActiveLocation } from '#app/utils/location/locations.ts'
 import {
 	formatMoney,
 	orderSchema,
@@ -52,13 +53,11 @@ function writeHashQuery(q: string) {
 
 export function OrderHistoryTab({
 	orgSlug,
-	locations,
 	request,
 	tenantApiUrl,
 	getAuthHeader,
 }: {
 	orgSlug: string
-	locations: Array<{ id: string; name: string }>
 	request: (path: string, init?: RequestInit) => Promise<unknown>
 	tenantApiUrl: string
 	getAuthHeader?: () => Promise<string | null>
@@ -79,7 +78,10 @@ export function OrderHistoryTab({
 	const channel = searchParams.get('channel') ?? ''
 	const paymentMethod = searchParams.get('paymentMethod') ?? ''
 	const taxExempt = searchParams.get('taxExempt') ?? ''
-	const locationId = searchParams.get('locationId') ?? ''
+	// The app-wide location (#226): "All locations" asks for no filter and the
+	// token's own scope still limits a scoped member to their locations.
+	const { activeLocationId } = useActiveLocation()
+	const locationId = activeLocationId === 'all' ? '' : activeLocationId
 	const sort = searchParams.get('sort') ?? 'created_desc'
 	const cursor = searchParams.get('cursor') ?? ''
 
@@ -303,25 +305,6 @@ export function OrderHistoryTab({
 						<option value="false">{_(msg`Taxable only`)}</option>
 					</select>
 				</div>
-				{locations.length > 1 ? (
-					<div>
-						<label className="mb-1 block text-xs font-medium">
-							<Trans>Location</Trans>
-						</label>
-						<select
-							className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
-							value={locationId}
-							onChange={(e) => updateParam('locationId', e.target.value)}
-						>
-							<option value="">{_(msg`All locations`)}</option>
-							{locations.map((loc) => (
-								<option key={loc.id} value={loc.id}>
-									{loc.name}
-								</option>
-							))}
-						</select>
-					</div>
-				) : null}
 				<div>
 					<label className="mb-1 block text-xs font-medium">
 						<Trans>Sort</Trans>

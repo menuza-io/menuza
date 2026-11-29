@@ -53,6 +53,7 @@ import {
 	type SetupStatus,
 } from '#app/utils/reservations/setup-progress.ts'
 import { type Route } from './+types/settings.ts'
+import { useReservationsLayoutData } from './_layout.tsx'
 
 export type SetupLocationItem = {
 	id: string
@@ -154,9 +155,11 @@ export default function ReservationsSettingsRoute() {
 	const location = useLocation()
 	const [searchParams] = useSearchParams()
 
+	// The app-wide location (#226); the layout already fell back to the first
+	// location while "All locations" is chosen on a page that needs only one.
+	const { activeLocationId } = useReservationsLayoutData()
 	const selectedLocationId =
-		searchParams.get('location') ??
-		searchParams.get('locationId') ??
+		locations.find((loc) => loc.id === activeLocationId)?.id ??
 		locations[0]?.id ??
 		''
 

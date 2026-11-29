@@ -19,7 +19,7 @@ msgstr "إغلاق المساعد"
 
 #. js-lingui-explicit-id
 #: app/components/ai/global-ai-panel.tsx:121
-#: app/components/ai/global-ai-panel.tsx:525
+#: app/components/ai/global-ai-panel.tsx:527
 msgid "Exit full screen"
 msgstr "الخروج من ملء الشاشة"
 
@@ -29,7 +29,7 @@ msgid "Open full screen"
 msgstr "فتح بملء الشاشة"
 
 #. js-lingui-explicit-id
-#: app/components/ai/global-ai-panel.tsx:537
+#: app/components/ai/global-ai-panel.tsx:539
 msgid "AI assistant"
 msgstr "المساعد الذكي"
 
@@ -1784,7 +1784,7 @@ msgstr "تم استيراد {created}، و{existing} موجودون في فري�
 msgid "{createdCount} created"
 msgstr "تم إنشاء {createdCount}"
 
-#: app/components/pos/terminals-manager.tsx:2005
+#: app/components/pos/terminals-manager.tsx:2015
 msgid "{createdLabel} is ready to take orders."
 msgstr "{createdLabel} جاهز لاستقبال الطلبات."
 
@@ -2088,7 +2088,7 @@ msgstr "{firstYear} للسنة الأولى، ثم {perYear}"
 msgid "{flagged, plural, one {# warning:} other {# warnings:}}"
 msgstr "{flagged, plural, one {# تحذير:} two {# تحذيران:} few {# تحذيرات:} many {# تحذيرًا:} other {# تحذيرًا:}}"
 
-#: app/components/pos/printers-manager.tsx:420
+#: app/components/pos/printers-manager.tsx:423
 msgid "{flagged} ticket(s) did not print. The printer never confirmed them."
 msgstr "{flagged} تذكرة لم تُطبع. لم تؤكدها الطابعة."
 
@@ -2247,7 +2247,7 @@ msgstr "ملاحظة {label} (تظهر للضيف)"
 msgid "{label} to"
 msgstr "{label} إلى"
 
-#: app/components/pos/terminals-manager.tsx:312
+#: app/components/pos/terminals-manager.tsx:313
 msgid "{label} was removed."
 msgstr "تمت إزالة {label}."
 
@@ -2339,7 +2339,7 @@ msgstr "{m, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقي�
 msgid "{made, plural, one {# single-use code added.} other {# single-use codes added.}}"
 msgstr "{made, plural, zero {لم تُضف رموز للاستخدام مرة واحدة.} one {أُضيف رمز واحد للاستخدام مرة واحدة.} two {أُضيف رمزان للاستخدام مرة واحدة.} few {أُضيفت # رموز للاستخدام مرة واحدة.} many {أُضيف # رمزًا للاستخدام مرة واحدة.} other {أُضيف # رمز للاستخدام مرة واحدة.}}"
 
-#: app/components/app-sidebar.tsx:481
+#: app/components/app-sidebar.tsx:482
 msgid "{mailboxUnreadLabelCount} unread"
 msgstr "عدد غير المقروء: {mailboxUnreadLabelCount}"
 
@@ -3126,7 +3126,7 @@ msgstr "المتبقي {remainingText} قبل بدء الساعات الإضاف
 msgid "{removed} removed"
 msgstr "{removed} محذوفة"
 
-#: app/components/pos/terminals-manager.tsx:985
+#: app/components/pos/terminals-manager.tsx:986
 msgid "{removingLabel} will stop sending orders at once. Orders it has already saved stay on that device and send after it is paired again. Nothing already received is deleted."
 msgstr "سيتوقف {removingLabel} عن إرسال الطلبات فورًا. تبقى الطلبات التي حفظها بالفعل على ذلك الجهاز وتُرسل بعد إقرانه من جديد. لا يُحذف أي شيء تم استلامه بالفعل."
 
@@ -3403,7 +3403,7 @@ msgstr "{total} ناقصة. افتح السجل لإضافة الترجمة."
 msgid "{total} submissions"
 msgstr "عدد الردود: {total}"
 
-#: app/components/orders/order-history-tab.tsx:445
+#: app/components/orders/order-history-tab.tsx:428
 msgid "{totalCount} matching orders"
 msgstr "{totalCount} طلبات مطابقة"
 
@@ -4331,7 +4331,7 @@ msgstr "يسري أي تغيير من الغد. أما الجرد الذي بد�
 msgid "A change applies the next time their session refreshes, within 15 minutes."
 msgstr "يُطبَّق التغيير عند تحديث جلستهم في المرة القادمة، خلال 15 دقيقة."
 
-#: app/components/pos/terminals-manager.tsx:1384
+#: app/components/pos/terminals-manager.tsx:1385
 msgid "A change to a bill that was already settled"
 msgstr "تعديل على فاتورة تمت تسويتها بالفعل"
 
@@ -4856,7 +4856,7 @@ msgstr "يمكن أن تحتوي المطبوعة على {max} قطعة كحد �
 msgid "A print of your design."
 msgstr "مطبوعة من تصميمك."
 
-#: app/components/pos/printers-manager.tsx:675
+#: app/components/pos/printers-manager.tsx:691
 msgid "A printer belongs to one location and only prints that location's tickets."
 msgstr "تنتمي الطابعة إلى موقع واحد وتطبع تذاكر ذلك الموقع فقط."
 
@@ -5152,11 +5152,11 @@ msgstr "يمكن أن يحتوي القالب على 30 مهمة كحد أقصى
 msgid "A template with that name already exists."
 msgstr "يوجد قالب بهذا الاسم مسبقًا."
 
-#: app/components/pos/terminals-manager.tsx:1707
+#: app/components/pos/terminals-manager.tsx:1717
 msgid "A terminal bound to a location sells only there and can run its host stand."
 msgstr "الجهاز المرتبط بموقع يبيع فيه فقط ويمكنه تشغيل مكتب الاستقبال الخاص به."
 
-#: app/components/pos/terminals-manager.tsx:758
+#: app/components/pos/terminals-manager.tsx:759
 msgid "A terminal sent something the server could not apply, such as a change to a closed bill or an order from an out-of-date terminal. Nothing was lost: check it against the terminal, enter it by hand if needed, then mark it settled."
 msgstr "أرسلت إحدى نقاط البيع شيئًا لم يتمكن الخادم من تطبيقه، مثل تعديل على فاتورة مغلقة أو طلب من نقطة بيع بإصدار قديم. لم يُفقد أي شيء: راجعه على نقطة البيع، وأدخله يدويًا عند الحاجة، ثم ضع علامة على أنه تمت تسويته."
 
@@ -5334,7 +5334,7 @@ msgstr "اقبل ما يبدو صحيحًا وتخطَّ الباقي. لا يت
 msgid "Accept within {clock}"
 msgstr "اقبله خلال {clock}"
 
-#: app/components/orders/order-history-tab.tsx:241
+#: app/components/orders/order-history-tab.tsx:243
 #: app/components/orders/order-steps-activity.ts:11
 #: app/routes/_app+/$orgSlug_+/orders_.disputes.tsx:204
 msgid "Accepted"
@@ -5400,7 +5400,7 @@ msgid "Account Suspended"
 msgstr "الحساب معلق"
 
 #: app/components/reports/accounting-screen.tsx:165
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:161
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:179
 msgid "Accounting"
 msgstr "المحاسبة"
 
@@ -5565,7 +5565,7 @@ msgstr "فرع نشط"
 msgid "Active must be yes or no."
 msgstr "يجب أن تكون قيمة «نشط» نعم أو لا."
 
-#: app/components/app-sidebar.tsx:643
+#: app/components/app-sidebar.tsx:644
 #: app/components/loyalty/loyalty-chrome.tsx:72
 #: app/components/orders/order-detail.tsx:1384
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:690
@@ -5875,8 +5875,8 @@ msgstr "إضافة منصب"
 msgid "Add a position on the Positions page first."
 msgstr "أضف منصبًا من صفحة المناصب أولًا."
 
-#: app/components/pos/printers-manager.tsx:482
-#: app/components/pos/printers-manager.tsx:672
+#: app/components/pos/printers-manager.tsx:485
+#: app/components/pos/printers-manager.tsx:688
 msgid "Add a printer"
 msgstr "إضافة طابعة"
 
@@ -6396,7 +6396,7 @@ msgstr "إضافة عدة عناصر"
 msgid "Add meal break"
 msgstr "إضافة استراحة وجبة"
 
-#: app/components/app-sidebar.tsx:1038
+#: app/components/app-sidebar.tsx:1039
 msgid "Add members"
 msgstr "إضافة أعضاء"
 
@@ -6564,7 +6564,7 @@ msgstr "أضف الوظائف أولًا من صفحة الفريق."
 msgid "Add prep time for the rest of today"
 msgstr "إضافة وقت تحضير لبقية اليوم"
 
-#: app/components/pos/printers-manager.tsx:796
+#: app/components/pos/printers-manager.tsx:819
 msgid "Add printer"
 msgstr "إضافة الطابعة"
 
@@ -6608,7 +6608,7 @@ msgstr "إضافة تذكير"
 msgid "Add rest break"
 msgstr "إضافة استراحة قصيرة"
 
-#: app/components/team-switcher.tsx:333
+#: app/components/team-switcher.tsx:228
 #: app/routes/_app+/organizations.tsx:217
 #: app/routes/_app+/organizations.tsx:391
 msgid "Add restaurant"
@@ -7297,7 +7297,7 @@ msgstr "الاتفاقية"
 msgid "AI assistant"
 msgstr "المساعد الذكي"
 
-#: app/components/ai/global-ai-panel.tsx:433
+#: app/components/ai/global-ai-panel.tsx:435
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:691
 msgid "AI Assistant"
 msgstr "مساعد الذكاء الاصطناعي"
@@ -7451,7 +7451,7 @@ msgstr "كل البطاقات"
 msgid "All categories"
 msgstr "كل التصنيفات"
 
-#: app/components/orders/order-history-tab.tsx:272
+#: app/components/orders/order-history-tab.tsx:274
 #: app/routes/_app+/$orgSlug_+/reports+/product-mix.tsx:235
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:1125
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:1219
@@ -7514,7 +7514,7 @@ msgstr "كل العناصر"
 msgid "All jobs"
 msgstr "كل الوظائف"
 
-#: app/components/pos/printers-manager.tsx:134
+#: app/components/pos/printers-manager.tsx:135
 msgid "All kitchen tickets"
 msgstr "جميع تذاكر المطبخ"
 
@@ -7524,17 +7524,18 @@ msgstr "جميع تذاكر المطبخ"
 #: app/components/hiring/job-summary.tsx:55
 #: app/components/hiring/location-picker.tsx:85
 #: app/components/inventory/accountant-export-dialog.tsx:226
+#: app/components/location-switcher.tsx:57
+#: app/components/location-switcher.tsx:96
+#: app/components/location-switcher.tsx:128
+#: app/components/location-switcher.tsx:133
 #: app/components/loyalty/promotion-dialog.tsx:816
 #: app/components/member-location-scope.tsx:110
 #: app/components/member-location-scope.tsx:162
-#: app/components/orders/order-history-tab.tsx:316
 #: app/components/organization-invitations.tsx:602
 #: app/components/organization-members.tsx:323
 #: app/components/phone-agent/call-search.tsx:169
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:44
-#: app/components/team-switcher.tsx:126
-#: app/components/team-switcher.tsx:198
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:123
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:141
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:174
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:265
 #: app/routes/_app+/$orgSlug_+/reports+/product-mix.tsx:218
@@ -7574,7 +7575,7 @@ msgstr "كل هذه القواعد"
 msgid "All of this workplace's sales are online orders, so the share can be judged against the target."
 msgstr "جميع مبيعات مكان العمل هذا طلبات عبر الإنترنت، لذا يمكن تقييم النسبة مقارنةً بالهدف."
 
-#: app/components/orders/order-history-tab.tsx:301
+#: app/components/orders/order-history-tab.tsx:303
 #: app/routes/_app+/$orgSlug_+/orders_.catering.tsx:83
 msgid "All orders"
 msgstr "كل الطلبات"
@@ -7587,7 +7588,7 @@ msgstr "يمكن لجميع أعضاء المنظمة عرض هذه الملاح
 msgid "All pages"
 msgstr "كل الصفحات"
 
-#: app/components/orders/order-history-tab.tsx:287
+#: app/components/orders/order-history-tab.tsx:289
 msgid "All payment methods"
 msgstr "جميع طرق الدفع"
 
@@ -7654,7 +7655,7 @@ msgstr "كل المصادر"
 msgid "All stations"
 msgstr "كل المحطات"
 
-#: app/components/orders/order-history-tab.tsx:240
+#: app/components/orders/order-history-tab.tsx:242
 #: app/routes/_app+/$orgSlug_+/discounts+/_index.tsx:429
 msgid "All statuses"
 msgstr "كل الحالات"
@@ -7676,7 +7677,7 @@ msgstr "جميع الطاولات والمناطق متاحة للحجز في س
 msgid "All tags"
 msgstr "كل الوسوم"
 
-#: app/components/pos/printers-manager.tsx:735
+#: app/components/pos/printers-manager.tsx:751
 msgid "All tickets"
 msgstr "جميع التذاكر"
 
@@ -7684,7 +7685,7 @@ msgstr "جميع التذاكر"
 msgid "all time"
 msgstr "كل الأوقات"
 
-#: app/components/orders/order-history-tab.tsx:257
+#: app/components/orders/order-history-tab.tsx:259
 #: app/routes/_app+/$orgSlug_+/discounts+/_index.tsx:385
 msgid "All types"
 msgstr "كل الأنواع"
@@ -7753,7 +7754,7 @@ msgstr "حساسية: {allergyName}"
 msgid "Allocation"
 msgstr "التخصيص"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:464
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:465
 msgid "Allow any signed-in Station staff member to record deliveries"
 msgstr "السماح لأي موظف مسجل الدخول في المحطة بتسجيل الاستلامات"
 
@@ -8243,7 +8244,7 @@ msgstr "يمكن للمنظمة أن تملك {maxSchedules} جداول. احذ�
 msgid "An unregistered application is requesting access to your organization data"
 msgstr "يطلب تطبيق غير مسجّل الوصول إلى بيانات مؤسستك"
 
-#: app/components/app-sidebar.tsx:704
+#: app/components/app-sidebar.tsx:705
 #: app/components/workspace-breadcrumb.tsx:59
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:68
 msgid "Analytics"
@@ -8291,7 +8292,7 @@ msgstr "تم إرسال الإعلان."
 msgid "Announcement taken down."
 msgstr "تم سحب الإعلان."
 
-#: app/components/app-sidebar.tsx:720
+#: app/components/app-sidebar.tsx:721
 #: app/components/command-menu.tsx:161
 #: app/components/my-schedule/announcements-view.tsx:52
 #: app/components/staff/announcements/announcements-page.tsx:89
@@ -8444,8 +8445,8 @@ msgstr "هل تلقيت إكراميات نقدية في هذه الوردية؟
 msgid "Any language"
 msgstr "أي لغة"
 
-#: app/components/pos/terminals-manager.tsx:1692
-#: app/components/pos/terminals-manager.tsx:1697
+#: app/components/pos/terminals-manager.tsx:1702
+#: app/components/pos/terminals-manager.tsx:1707
 msgid "Any location"
 msgstr "أي موقع"
 
@@ -8531,7 +8532,7 @@ msgstr "التطبيق"
 msgid "App code caption"
 msgstr "عنوان رمز التطبيق"
 
-#: app/components/app-sidebar.tsx:1065
+#: app/components/app-sidebar.tsx:1066
 msgid "App header"
 msgstr "ترويسة التطبيق"
 
@@ -9012,7 +9013,7 @@ msgstr "نوع حدود المنطقة"
 msgid "Area pages"
 msgstr "صفحات المناطق"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:445
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:448
 msgid "Arrange tables as they are in your room."
 msgstr "رتّب الطاولات كما هي في صالتك."
 
@@ -9028,7 +9029,7 @@ msgstr "تاريخ الوصول"
 msgid "Arrival distribution across 15-minute intervals"
 msgstr "توزيع الوصول عبر فترات مدتها 15 دقيقة"
 
-#: app/components/reservations/reservations-chrome.tsx:119
+#: app/components/reservations/reservations-chrome.tsx:111
 msgid "Arrivals, seated parties and everything that needs a host."
 msgstr "الوصول والطاولات المشغولة وكل ما يحتاج إلى المضيف."
 
@@ -9080,7 +9081,7 @@ msgstr "اطلب من زميل تغطيتها"
 msgid "Ask about this note, or tell me where you'd like to go."
 msgstr "اسأل عن هذه الملاحظة أو أخبرني أين ترغب في الذهاب."
 
-#: app/components/ai/global-ai-panel.tsx:628
+#: app/components/ai/global-ai-panel.tsx:630
 msgid "Ask AI"
 msgstr "اسأل الذكاء الاصطناعي"
 
@@ -9143,7 +9144,7 @@ msgstr "طلب رقم هاتف الضيف"
 msgid "Ask guests"
 msgstr "اسأل الضيوف"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:394
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:397
 msgid "Ask guests for a deposit and set when they can cancel for free."
 msgstr "اطلب عربونًا من الضيوف وحدّد متى يمكنهم الإلغاء مجانًا."
 
@@ -9368,7 +9369,7 @@ msgid "At the limit, new calls go to your staff phone instead of the agent, and 
 msgstr "عند بلوغ الحد، تُحوَّل المكالمات الجديدة إلى هاتف موظفيك بدلاً من الوكيل، ويُبلَّغ المسؤولون عن الفوترة. يبدأ من جديد في الشهر القادم."
 
 #: app/components/orders/order-detail.tsx:803
-#: app/routes/_app+/$orgSlug_+/orders.tsx:532
+#: app/routes/_app+/$orgSlug_+/orders.tsx:554
 msgid "At the table"
 msgstr "على الطاولة"
 
@@ -9431,7 +9432,7 @@ msgstr "تم حذف الجمهور"
 msgid "Audience saved"
 msgstr "تم حفظ الجمهور"
 
-#: app/components/app-sidebar.tsx:511
+#: app/components/app-sidebar.tsx:512
 #: app/routes/_app+/$orgSlug_+/marketing+/audiences._index.tsx:367
 msgid "Audiences"
 msgstr "الجماهير"
@@ -9587,7 +9588,7 @@ msgstr "تم نشر الأتمتة وتفعيلها!"
 msgid "Automation saved successfully"
 msgstr "تم حفظ الأتمتة بنجاح"
 
-#: app/components/app-sidebar.tsx:504
+#: app/components/app-sidebar.tsx:505
 #: app/components/command-menu.tsx:112
 #: app/components/workspace-breadcrumb.tsx:45
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:112
@@ -10093,7 +10094,7 @@ msgstr "دفعة مُستخدمة"
 msgid "Battery"
 msgstr "البطارية"
 
-#: app/components/pos/terminals-manager.tsx:1452
+#: app/components/pos/terminals-manager.tsx:1453
 msgid "Battery {battery}%"
 msgstr "البطارية {battery}%"
 
@@ -10209,7 +10210,7 @@ msgstr "ارتفاع كبير"
 msgid "Billed monthly"
 msgstr "الفوترة الشهرية"
 
-#: app/components/app-sidebar.tsx:834
+#: app/components/app-sidebar.tsx:835
 #: app/components/command-menu.tsx:447
 #: app/components/workspace-breadcrumb.tsx:68
 msgid "Billing"
@@ -10299,7 +10300,7 @@ msgstr "غير واضحة"
 
 #: app/components/hiring/applicants-page.tsx:349
 #: app/components/inventory/prep-screen.tsx:242
-#: app/components/reservations/host-subnav.tsx:106
+#: app/components/reservations/host-subnav.tsx:105
 msgid "Board"
 msgstr "لوحة"
 
@@ -10457,11 +10458,11 @@ msgid "Booking page note (guest-facing)"
 msgstr "ملاحظة صفحة الحجز (تظهر للضيف)"
 
 #: app/components/reservations/settings/setup-checklist.tsx:25
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:381
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:384
 msgid "Booking rules"
 msgstr "قواعد الحجز"
 
-#: app/components/reservations/reservations-chrome.tsx:153
+#: app/components/reservations/reservations-chrome.tsx:145
 msgid "Booking rules, services, floor and guest messages for this location."
 msgstr "قواعد الحجز والخدمات والصالة ورسائل الضيوف لهذا الفرع."
 
@@ -10481,7 +10482,7 @@ msgstr "جارٍ الحجز..."
 msgid "Bookings"
 msgstr "الحجوزات"
 
-#: app/components/reservations/reservations-chrome.tsx:136
+#: app/components/reservations/reservations-chrome.tsx:128
 msgid "Bookings and busy days across the month."
 msgstr "الحجوزات وأيام الازدحام على مدار الشهر."
 
@@ -10577,7 +10578,7 @@ msgstr "يمكن للفروع طلب {itemName}"
 msgid "Branches can request this"
 msgstr "يمكن للفروع طلب هذا"
 
-#: app/components/app-sidebar.tsx:711
+#: app/components/app-sidebar.tsx:712
 #: app/components/website/branding-panel.tsx:414
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6208
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6209
@@ -10691,7 +10692,7 @@ msgstr "لم يتم العثور على البث"
 msgid "Broadcast preview"
 msgstr "معاينة البث"
 
-#: app/components/app-sidebar.tsx:497
+#: app/components/app-sidebar.tsx:498
 #: app/components/command-menu.tsx:111
 #: app/components/workspace-breadcrumb.tsx:44
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:102
@@ -10844,12 +10845,12 @@ msgstr "تاريخ العمل"
 
 #: app/components/pos/pos-day-report.tsx:180
 #: app/components/pos/terminal-profiles.tsx:68
-#: app/components/pos/terminals-manager.tsx:683
-#: app/components/pos/terminals-manager.tsx:1761
+#: app/components/pos/terminals-manager.tsx:684
+#: app/components/pos/terminals-manager.tsx:1771
 msgid "Business day"
 msgstr "يوم العمل"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:661
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:662
 msgid "Business day starts"
 msgstr "بداية يوم العمل"
 
@@ -11135,10 +11136,10 @@ msgstr "Calculation method"
 msgid "Calculator"
 msgstr "الحاسبة"
 
-#: app/components/app-sidebar.tsx:525
-#: app/components/app-sidebar.tsx:592
-#: app/components/reservations/reservations-chrome.tsx:82
-#: app/components/reservations/reservations-chrome.tsx:135
+#: app/components/app-sidebar.tsx:526
+#: app/components/app-sidebar.tsx:593
+#: app/components/reservations/reservations-chrome.tsx:74
+#: app/components/reservations/reservations-chrome.tsx:127
 #: app/components/workspace-breadcrumb.tsx:80
 #: app/routes/_app+/$orgSlug_+/marketing+/calendar.tsx:158
 #: app/routes/_app+/$orgSlug_+/marketing+/social._index.tsx:274
@@ -11294,7 +11295,7 @@ msgstr "نتصل بك الآن بطلب تجريبي. اضغط 1 لتسمع كي
 msgid "Calling…"
 msgstr "جارٍ الاتصال…"
 
-#: app/components/app-sidebar.tsx:562
+#: app/components/app-sidebar.tsx:563
 #: app/components/command-menu.tsx:134
 #: app/components/dashboard/blocks/google-performance-block.tsx:152
 #: app/components/workspace-breadcrumb.tsx:47
@@ -11542,10 +11543,10 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/phone-agent/training-rules-section.tsx:639
 #: app/components/phone-agent/training-rules-section.tsx:691
 #: app/components/pos/pos-day-report.tsx:549
-#: app/components/pos/printers-manager.tsx:793
+#: app/components/pos/printers-manager.tsx:816
 #: app/components/pos/terminal-profiles.tsx:647
-#: app/components/pos/terminals-manager.tsx:822
-#: app/components/pos/terminals-manager.tsx:1899
+#: app/components/pos/terminals-manager.tsx:823
+#: app/components/pos/terminals-manager.tsx:1909
 #: app/components/pos/zatca-settings.tsx:562
 #: app/components/qr/open-tabs.tsx:306
 #: app/components/qr/open-tabs.tsx:574
@@ -11820,7 +11821,7 @@ msgstr "الإلغاءات حسب الجهة"
 #: app/components/orders/order-detail.tsx:463
 #: app/components/orders/order-detail.tsx:616
 #: app/components/orders/order-detail.tsx:631
-#: app/components/orders/order-history-tab.tsx:245
+#: app/components/orders/order-history-tab.tsx:247
 #: app/components/print/print-order-labels.ts:20
 #: app/components/reservations/status-style.tsx:144
 #: app/components/reservations/status-style.tsx:211
@@ -12101,7 +12102,7 @@ msgstr "سجل درج النقدية"
 
 #: app/components/pos/pos-day-report.tsx:333
 #: app/components/pos/terminal-profiles.tsx:67
-#: app/components/pos/terminals-manager.tsx:640
+#: app/components/pos/terminals-manager.tsx:641
 msgid "Cash drawer shifts"
 msgstr "ورديات درج النقد"
 
@@ -12164,7 +12165,7 @@ msgstr "مطعم كاجوال"
 msgid "categories"
 msgstr "تصنيفات"
 
-#: app/components/app-sidebar.tsx:386
+#: app/components/app-sidebar.tsx:387
 #: app/components/discounts/deal-groups.tsx:137
 #: app/components/discounts/discount-form.tsx:1438
 #: app/components/loyalty/promotion-dialog.tsx:688
@@ -12262,11 +12263,11 @@ msgstr "ترتيب التصنيفات"
 #: app/components/locations/location-catering-card.tsx:225
 #: app/components/orders/catering-details.tsx:113
 #: app/components/orders/catering-details.tsx:118
-#: app/components/orders/order-history-tab.tsx:275
+#: app/components/orders/order-history-tab.tsx:277
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:20
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:396
 #: app/routes/_app+/$orgSlug_+/orders_.catering.tsx:72
-#: app/routes/_app+/$orgSlug_+/orders.tsx:268
+#: app/routes/_app+/$orgSlug_+/orders.tsx:291
 msgid "Catering"
 msgstr "خدمات التموين"
 
@@ -12619,7 +12620,7 @@ msgstr "جارٍ التغيير…"
 #: ../../packages/marketing/src/components/campaign-form.tsx:273
 #: app/components/customers/person-marketing-card.tsx:210
 #: app/components/note/integration-controls.tsx:333
-#: app/components/orders/order-history-tab.tsx:265
+#: app/components/orders/order-history-tab.tsx:267
 #: app/routes/_app+/$orgSlug_+/reports+/product-mix.tsx:228
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:1185
 msgid "Channel"
@@ -12765,7 +12766,7 @@ msgstr "قيد التحصيل"
 msgid "Chat"
 msgstr "الدردشة"
 
-#: app/components/app-sidebar.tsx:770
+#: app/components/app-sidebar.tsx:771
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:79
 msgid "Chat channels"
 msgstr "قنوات الدردشة"
@@ -13299,9 +13300,11 @@ msgstr "اختر صورة بصيغة JPEG أو PNG أو WebP."
 msgid "Choose a JPEG, PNG, GIF, WebP, or AVIF image."
 msgstr "اختر صورة بتنسيق JPEG أو PNG أو GIF أو WebP أو AVIF."
 
+#: app/components/location-switcher.tsx:117
+#: app/components/location-switcher.tsx:236
 #: app/components/menu/copy-location-overrides-dialog.tsx:96
 #: app/components/pos/terminal-profiles.tsx:334
-#: app/components/pos/terminals-manager.tsx:1278
+#: app/components/pos/terminals-manager.tsx:1279
 msgid "Choose a location"
 msgstr "اختر موقعًا"
 
@@ -13783,7 +13786,7 @@ msgstr "اختر التاريخ المكتوب على الفاتورة."
 msgid "Choose the day or days."
 msgstr "اختر اليوم أو الأيام."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:341
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:342
 msgid "Choose the default measurement system and target food cost across your organization."
 msgstr "اختر نظام القياس الافتراضي ونسبة تكلفة الغذاء المستهدفة على مستوى المنشأة."
 
@@ -13819,20 +13822,20 @@ msgstr "اختر الأعضاء الذين يعملون هنا أيضًا. ست�
 msgid "Choose the role you are working."
 msgstr "اختر الدور الذي تعمل فيه."
 
-#: app/components/pos/terminals-manager.tsx:1167
+#: app/components/pos/terminals-manager.tsx:1168
 msgid "Choose the terminal's location to use Online orders."
 msgstr "اختر موقع الجهاز لاستخدام الطلبات الإلكترونية."
 
-#: app/components/pos/terminals-manager.tsx:1150
+#: app/components/pos/terminals-manager.tsx:1151
 msgid "Choose the terminal's location to use reservations."
 msgstr "اختر موقع الجهاز لاستخدام الحجوزات."
 
-#: app/components/pos/terminals-manager.tsx:1158
+#: app/components/pos/terminals-manager.tsx:1159
 msgid "Choose the terminal's location to use Stock."
 msgstr "اختر موقع الجهاز لاستخدام المخزون."
 
-#: app/components/pos/terminals-manager.tsx:1145
-#: app/components/pos/terminals-manager.tsx:1816
+#: app/components/pos/terminals-manager.tsx:1146
+#: app/components/pos/terminals-manager.tsx:1826
 msgid "Choose the terminal's location to use the time clock."
 msgstr "اختر موقع الجهاز لاستخدام ساعة الدوام."
 
@@ -14333,7 +14336,7 @@ msgstr "تم تسجيل انصرافك، {firstName}"
 #: app/components/orders/catering-panel.tsx:1104
 #: app/components/orders/order-problems.tsx:345
 #: app/components/phone-agent/voice-picker.tsx:559
-#: app/components/pos/terminals-manager.tsx:2093
+#: app/components/pos/terminals-manager.tsx:2103
 #: app/components/staff/kiosk-manager.tsx:792
 #: app/components/staff/timesheets/card-sheet.tsx:275
 #: app/components/website/hero-video-maker.tsx:464
@@ -14424,7 +14427,7 @@ msgstr "إغلاق ورديات الكاشير عن بُعد"
 msgid "Close to a Reward"
 msgstr "قريب من مكافأة"
 
-#: app/components/pos/terminals-manager.tsx:2095
+#: app/components/pos/terminals-manager.tsx:2105
 #: app/components/staff/kiosk-manager.tsx:794
 msgid "Close, I'll finish later"
 msgstr "إغلاق، سأكمل لاحقًا"
@@ -14442,7 +14445,7 @@ msgstr "أغلق خدماتك المعتادة أو اختصرها أو استب
 #: app/components/phone-agent/flow-editor/flow-meta.ts:98
 #: app/components/pos/terminal-health.tsx:403
 #: app/components/staff/timesheets/issue-copy.ts:58
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:457
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:458
 #: app/routes/_app+/$orgSlug_+/support.tsx:139
 msgid "Closed"
 msgstr "مغلق"
@@ -14541,7 +14544,7 @@ msgstr "إغلاق نهائي"
 msgid "Closing time must be after opening time."
 msgstr "يجب أن يكون وقت الإغلاق بعد وقت الفتح."
 
-#: app/components/pos/printers-manager.tsx:335
+#: app/components/pos/printers-manager.tsx:336
 msgid "Cloud-connected kitchen and receipt printers (Star CloudPRNT and Epson Server Direct Print). New online orders print when they are accepted, and Station prints kitchen tickets when you send and a receipt when you take payment."
 msgstr "طابعات المطبخ والإيصالات المتصلة بالسحابة (Star CloudPRNT وEpson Server Direct Print). تُطبع الطلبات الجديدة عبر الإنترنت عند قبولها، وتطبع المحطة تذاكر المطبخ عند الإرسال والإيصال عند استلام الدفع."
 
@@ -14556,7 +14559,7 @@ msgstr "الرمز"
 msgid "Code {number}"
 msgstr "الرمز {number}"
 
-#: app/components/pos/terminals-manager.tsx:1991
+#: app/components/pos/terminals-manager.tsx:2001
 msgid "Code copied."
 msgstr "تم نسخ الرمز."
 
@@ -14593,7 +14596,7 @@ msgstr "علب كولا"
 msgid "Collaborator visibility and access control."
 msgstr "رؤية المتعاونين والتحكم في الوصول."
 
-#: app/components/reservations/host-subnav.tsx:320
+#: app/components/reservations/host-subnav.tsx:311
 msgid "Collapse service notes"
 msgstr "طي ملاحظات الخدمة"
 
@@ -14873,7 +14876,7 @@ msgstr "أكمل التسجيل للانضمام إلى المنظمة"
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:9
 #: app/components/onboarding-checklist.tsx:249
 #: app/components/orders/order-detail.tsx:457
-#: app/components/orders/order-history-tab.tsx:244
+#: app/components/orders/order-history-tab.tsx:246
 #: app/components/reservations/status-style.tsx:143
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:156
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:98
@@ -15161,7 +15164,7 @@ msgstr "اتصال"
 #~ msgid "Connect {0}"
 #~ msgstr ""
 
-#: app/components/pos/printers-manager.tsx:524
+#: app/components/pos/printers-manager.tsx:529
 msgid "Connect {connectName}"
 msgstr "ربط {connectName}"
 
@@ -15303,7 +15306,7 @@ msgid "Connect your POS"
 msgstr "اربط نظام نقاط البيع"
 
 #: app/components/pos/terminal-health.tsx:190
-#: app/components/pos/terminals-manager.tsx:2010
+#: app/components/pos/terminals-manager.tsx:2020
 #: app/components/pos/zatca-settings.tsx:378
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:434
 #: app/components/settings/cards/organization/review-integrations-card.tsx:54
@@ -15641,7 +15644,7 @@ msgstr "تم النسخ!"
 msgid "Copied."
 msgstr "تم النسخ."
 
-#: app/components/pos/printers-manager.tsx:724
+#: app/components/pos/printers-manager.tsx:740
 msgid "Copies"
 msgstr "عدد النسخ"
 
@@ -15698,7 +15701,7 @@ msgid "Copy categories as new categories"
 msgstr "نسخ التصنيفات كتصنيفات جديدة"
 
 #: ../../packages/ai/src/components/ai-elements/code-block.tsx:145
-#: app/components/pos/terminals-manager.tsx:2083
+#: app/components/pos/terminals-manager.tsx:2093
 msgid "Copy code"
 msgstr "نسخ الكود"
 
@@ -15716,7 +15719,7 @@ msgid "Copy into this week"
 msgstr "نسخ إلى هذا الأسبوع"
 
 #: app/components/hiring/job-share-panel.tsx:87
-#: app/components/pos/terminals-manager.tsx:2083
+#: app/components/pos/terminals-manager.tsx:2093
 #: app/components/staff/kiosk-manager.tsx:782
 #: app/routes/_app+/$orgSlug_+/media.tsx:1714
 #: app/routes/_app+/$orgSlug_+/notes-cards.tsx:220
@@ -15891,7 +15894,7 @@ msgstr "التكاليف تقديرات مبنية على معدلات الأج�
 msgid "Could not add photo to dish."
 msgstr "تعذرت إضافة الصورة إلى الطبق."
 
-#: app/components/pos/printers-manager.tsx:661
+#: app/components/pos/printers-manager.tsx:677
 msgid "Could not add the printer."
 msgstr "تعذّرت إضافة الطابعة."
 
@@ -15929,7 +15932,7 @@ msgstr "تعذّر تجديد المظهر"
 msgid "Could not be sent"
 msgstr "تعذّر الإرسال"
 
-#: app/components/pos/terminals-manager.tsx:471
+#: app/components/pos/terminals-manager.tsx:472
 msgid "Could not cancel the code."
 msgstr "تعذّر إلغاء الرمز."
 
@@ -15938,10 +15941,10 @@ msgid "Could not change the limit. Try again."
 msgstr "تعذّر تغيير الحد. حاول مرة أخرى."
 
 #: app/components/pos/terminal-profiles.tsx:840
-#: app/components/pos/terminals-manager.tsx:344
-#: app/components/pos/terminals-manager.tsx:363
-#: app/components/pos/terminals-manager.tsx:382
-#: app/components/pos/terminals-manager.tsx:401
+#: app/components/pos/terminals-manager.tsx:345
+#: app/components/pos/terminals-manager.tsx:364
+#: app/components/pos/terminals-manager.tsx:383
+#: app/components/pos/terminals-manager.tsx:402
 msgid "Could not change the setting."
 msgstr "تعذّر تغيير الإعداد."
 
@@ -15949,11 +15952,11 @@ msgstr "تعذّر تغيير الإعداد."
 msgid "Could not change the status."
 msgstr "تعذر تغيير الحالة."
 
-#: app/components/pos/terminals-manager.tsx:431
+#: app/components/pos/terminals-manager.tsx:432
 msgid "Could not change who can manage terminals."
 msgstr "تعذّر تغيير من يمكنه إدارة الأجهزة."
 
-#: app/components/pos/terminals-manager.tsx:456
+#: app/components/pos/terminals-manager.tsx:457
 msgid "Could not change who runs the host stand."
 msgstr "تعذّر تغيير من يدير مكتب الاستقبال."
 
@@ -15993,7 +15996,7 @@ msgstr "تعذّر النسخ"
 msgid "Could not copy."
 msgstr "تعذّر النسخ."
 
-#: app/components/pos/terminals-manager.tsx:1993
+#: app/components/pos/terminals-manager.tsx:2003
 msgid "Could not copy. Select it and copy it by hand."
 msgstr "تعذّر النسخ. حدّده وانسخه يدويًا."
 
@@ -16017,7 +16020,7 @@ msgstr "تعذّر النسخ. حدّد النص وانسخه."
 msgid "Could not create a draft. Try again."
 msgstr "تعذّر إنشاء المسودة. حاول مرة أخرى."
 
-#: app/components/pos/terminals-manager.tsx:1605
+#: app/components/pos/terminals-manager.tsx:1615
 msgid "Could not create a pairing code. Try again."
 msgstr "تعذّر إنشاء رمز الإقران. حاول مرة أخرى."
 
@@ -16083,7 +16086,7 @@ msgstr "تعذر تحميل صور الضيوف. يُرجى المحاولة م�
 msgid "Could not load messages."
 msgstr "تعذّر تحميل الرسائل."
 
-#: app/components/pos/printers-manager.tsx:196
+#: app/components/pos/printers-manager.tsx:199
 msgid "Could not load printers."
 msgstr "تعذّر تحميل الطابعات."
 
@@ -16103,11 +16106,11 @@ msgstr "تعذّر تحميل بطاقة الأداء من منطقتك."
 msgid "Could not load slot limits."
 msgstr "Could not load slot limits."
 
-#: app/components/pos/terminals-manager.tsx:281
+#: app/components/pos/terminals-manager.tsx:282
 msgid "Could not load terminals."
 msgstr "تعذّر تحميل أجهزة البيع."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:137
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:138
 msgid "Could not load the monthly calendar."
 msgstr "تعذّر تحميل التقويم الشهري."
 
@@ -16151,7 +16154,7 @@ msgstr "تعذّر تحميل مدة التشغيل الآن. حاول مرة أ
 msgid "Could not make a PIN. Try again."
 msgstr "تعذّر إنشاء رمز PIN. حاول مرة أخرى."
 
-#: app/components/pos/terminals-manager.tsx:416
+#: app/components/pos/terminals-manager.tsx:417
 msgid "Could not mark it settled."
 msgstr "تعذّر وضع علامة التسوية."
 
@@ -16188,7 +16191,7 @@ msgstr "تعذّر الوصول إلى ساعة الدوام. تحقق من ال
 msgid "Could not remove photo from dish."
 msgstr "تعذرت إزالة الصورة من الطبق."
 
-#: app/components/pos/terminals-manager.tsx:319
+#: app/components/pos/terminals-manager.tsx:320
 msgid "Could not remove the terminal."
 msgstr "تعذّرت إزالة الجهاز."
 
@@ -16510,7 +16513,7 @@ msgid "Count list: {listName}"
 msgstr "قائمة الجرد: {listName}"
 
 #: app/components/workspace-breadcrumb.tsx:98
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:624
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:625
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.lists.tsx:111
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.tsx:301
 msgid "Count lists"
@@ -16540,7 +16543,7 @@ msgstr "احتسب الطلبات المدفوعة عبر الإنترنت كم�
 msgid "Count scans"
 msgstr "احتساب عمليات المسح"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:578
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:579
 msgid "Count schedule & plan"
 msgstr "جدول الجرد وخطته"
 
@@ -16548,7 +16551,7 @@ msgstr "جدول الجرد وخطته"
 msgid "Count stock, log waste & deliveries"
 msgstr "جرد المخزون وتسجيل الهدر والتوريدات"
 
-#: app/components/pos/terminals-manager.tsx:1871
+#: app/components/pos/terminals-manager.tsx:1881
 msgid "Count stock, log waste and receive deliveries on this terminal."
 msgstr "عدّ المخزون وسجّل الهدر واستلم التوريدات على هذا الجهاز."
 
@@ -16625,7 +16628,7 @@ msgstr "الدولة (حرفان، مثل US أو SA)"
 msgid "Country code"
 msgstr "رمز الدولة"
 
-#: app/components/app-sidebar.tsx:447
+#: app/components/app-sidebar.tsx:448
 #: app/components/inventory/inventory-chrome.tsx:28
 #: app/components/inventory/inventory-chrome.tsx:47
 #: app/components/workspace-breadcrumb.tsx:93
@@ -16719,7 +16722,7 @@ msgstr "تغطية"
 msgid "Cover image"
 msgstr "صورة الغلاف"
 
-#: app/components/pos/printers-manager.tsx:92
+#: app/components/pos/printers-manager.tsx:93
 #: app/components/pos/terminal-health.tsx:194
 msgid "Cover open"
 msgstr "الغطاء مفتوح"
@@ -16777,7 +16780,7 @@ msgstr "عدد الضيوف الذي يخدمه شخص واحد في الساع�
 msgid "Covers today"
 msgstr "ضيوف اليوم"
 
-#: app/components/reservations/reservations-chrome.tsx:140
+#: app/components/reservations/reservations-chrome.tsx:132
 msgid "Covers, pacing and notes for the day."
 msgstr "عدد الضيوف ووتيرة الحجز وملاحظات اليوم."
 
@@ -17116,7 +17119,7 @@ msgstr "إنشاء ملاحظات"
 msgid "Create Option"
 msgstr "إنشاء خيار"
 
-#: app/components/pos/terminals-manager.tsx:1908
+#: app/components/pos/terminals-manager.tsx:1918
 #: app/components/staff/kiosk-manager.tsx:616
 msgid "Create pairing code"
 msgstr "إنشاء رمز الربط"
@@ -17288,7 +17291,7 @@ msgstr "جاري الإنشاء..."
 
 #: app/components/inventory/setup-import-flow.tsx:1018
 #: app/components/menu/quick-modifier-group-sheet.tsx:437
-#: app/components/pos/terminals-manager.tsx:1906
+#: app/components/pos/terminals-manager.tsx:1916
 #: app/components/reservations/experiences/experience-create-sheet.tsx:178
 #: app/components/staff/kiosk-manager.tsx:614
 #: app/components/website/create-form-dialog.tsx:305
@@ -17383,7 +17386,7 @@ msgstr "استلام عند الرصيف"
 #: app/components/hiring/job-editor.tsx:760
 #: app/components/loyalty/program-form.tsx:615
 #: app/components/staff/timesheets/payroll-summary.tsx:176
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:645
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:646
 #: app/routes/_app+/$orgSlug_+/loyalty+/overview.tsx:304
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:461
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:246
@@ -17412,8 +17415,7 @@ msgstr "مستخدم البوت الحالي"
 msgid "Current icon"
 msgstr "الأيقونة الحالية"
 
-#: app/components/team-switcher.tsx:204
-#: app/components/team-switcher.tsx:236
+#: app/components/location-switcher.tsx:191
 msgid "Current location"
 msgstr "الفرع الحالي"
 
@@ -17433,7 +17435,7 @@ msgstr "الخطة الحالية"
 msgid "Current rates and the full history. Each time you view these, it is recorded."
 msgstr "الأجور الحالية والسجل الكامل. يتم تسجيل كل مرة تعرض فيها هذه البيانات."
 
-#: app/components/team-switcher.tsx:290
+#: app/components/team-switcher.tsx:167
 msgid "Current restaurant"
 msgstr "المطعم الحالي"
 
@@ -17557,7 +17559,7 @@ msgstr "عميل"
 #: app/components/orders/order-detail.tsx:706
 #: app/components/orders/order-detail.tsx:730
 #: app/components/workspace-breadcrumb.tsx:110
-#: app/routes/_app+/$orgSlug_+/orders.tsx:508
+#: app/routes/_app+/$orgSlug_+/orders.tsx:530
 msgid "Customer"
 msgstr "عميل"
 
@@ -17574,7 +17576,7 @@ msgstr "لم يتم العثور على حساب العميل."
 msgid "Customer and business data"
 msgstr "بيانات العملاء والأعمال"
 
-#: app/components/app-sidebar.tsx:547
+#: app/components/app-sidebar.tsx:548
 #: app/components/settings/cards/organization/customer-app-card.tsx:43
 #: app/routes/_app+/$orgSlug_+/marketing+/customer-app.tsx:134
 #: app/utils/discounts/labels.ts:174
@@ -17643,7 +17645,7 @@ msgstr "معرّف العميل الفريد"
 msgid "customerId is required"
 msgstr "معرّف العميل مطلوب"
 
-#: app/components/app-sidebar.tsx:362
+#: app/components/app-sidebar.tsx:363
 #: app/components/command-menu.tsx:99
 #: app/components/customers/people-list-screen.tsx:248
 #: app/components/discounts/discount-form.tsx:1954
@@ -17805,8 +17807,8 @@ msgstr "الوضع الداكن"
 msgid "Dark, blurry or small photos hurt orders. Fix them in the photo studio."
 msgstr "الصور المعتمة أو غير الواضحة أو الصغيرة تقلل الطلبات. أصلحها في استوديو الصور."
 
-#: app/components/app-sidebar.tsx:168
-#: app/components/app-sidebar.tsx:335
+#: app/components/app-sidebar.tsx:169
+#: app/components/app-sidebar.tsx:336
 #: app/components/command-menu.tsx:95
 #: app/components/user-dropdown.tsx:61
 #: app/components/workspace-breadcrumb.tsx:108
@@ -17839,7 +17841,7 @@ msgstr "خطأ في الاتصال بقاعدة البيانات"
 #: app/components/locations/special-hours-picker.tsx:148
 #: app/components/menu/drop-wizard/drop-drawers.tsx:204
 #: app/components/menu/menu-availability-card.tsx:350
-#: app/components/orders/order-history-tab.tsx:375
+#: app/components/orders/order-history-tab.tsx:358
 #: app/components/reservations/booking-sheet.tsx:620
 #: app/components/staff/schedule/availability-sheet.tsx:289
 #: app/components/staff/timesheets/card-fields.tsx:101
@@ -17915,11 +17917,11 @@ msgstr "يوم"
 msgid "Day by day"
 msgstr "يومًا بيوم"
 
-#: app/components/reservations/host-subnav.tsx:202
+#: app/components/reservations/host-subnav.tsx:201
 msgid "Day controls"
 msgstr "عناصر التحكم في اليوم"
 
-#: app/components/pos/terminals-manager.tsx:1044
+#: app/components/pos/terminals-manager.tsx:1045
 msgid "Day ends {time}"
 msgstr "ينتهي اليوم {time}"
 
@@ -17932,7 +17934,7 @@ msgstr "تقرير اليوم"
 msgid "Day summary"
 msgstr "ملخص اليوم"
 
-#: app/components/reservations/host-subnav.tsx:217
+#: app/components/reservations/host-subnav.tsx:208
 msgid "Day views"
 msgstr "عروض اليوم"
 
@@ -18205,11 +18207,11 @@ msgstr "Default limit"
 msgid "Default party size"
 msgstr "حجم المجموعة الافتراضي"
 
-#: app/components/pos/printers-manager.tsx:139
+#: app/components/pos/printers-manager.tsx:140
 msgid "Default printer"
 msgstr "الطابعة الافتراضية"
 
-#: app/components/pos/printers-manager.tsx:766
+#: app/components/pos/printers-manager.tsx:789
 msgid "Default printer: dishes of stations with no printer"
 msgstr "الطابعة الافتراضية: أطباق المحطات التي ليس لها طابعة"
 
@@ -18740,7 +18742,7 @@ msgstr "يوصّل الطلبات"
 #: app/components/orders/catering-panel.tsx:934
 #: app/components/orders/catering-panel.tsx:1007
 #: app/components/orders/order-detail.tsx:801
-#: app/components/orders/order-history-tab.tsx:259
+#: app/components/orders/order-history-tab.tsx:261
 #: app/components/orders/slot-limits-panel.tsx:172
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:26
 #: app/components/reservations/messages/message-settings.tsx:530
@@ -18749,7 +18751,7 @@ msgstr "يوصّل الطلبات"
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.deliveries.$deliveryId.tsx:145
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.deliveries.$deliveryId.tsx:164
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:1464
-#: app/routes/_app+/$orgSlug_+/orders.tsx:525
+#: app/routes/_app+/$orgSlug_+/orders.tsx:547
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1064
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:448
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:533
@@ -19322,7 +19324,7 @@ msgstr "تناول في المطعم"
 msgid "Dine in · Table 4"
 msgstr "تناول في المطعم · طاولة 4"
 
-#: app/components/orders/order-history-tab.tsx:260
+#: app/components/orders/order-history-tab.tsx:262
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1069
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:450
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:535
@@ -19545,7 +19547,7 @@ msgstr "هل تريد فصل كل النطاقات؟"
 msgid "Disconnect this calendar? Its events are removed from your website."
 msgstr "فصل هذا التقويم؟ ستُزال فعالياته من موقعك."
 
-#: app/components/pos/printers-manager.tsx:90
+#: app/components/pos/printers-manager.tsx:91
 msgid "Disconnected"
 msgstr "غير متصلة"
 
@@ -19594,7 +19596,7 @@ msgstr "العناصر المشمولة بالخصم"
 msgid "Discounted quantity"
 msgstr "الكمية المخفَّضة"
 
-#: app/components/app-sidebar.tsx:419
+#: app/components/app-sidebar.tsx:420
 #: app/components/menu/delete-effects.tsx:269
 #: app/components/menu/menu-review-card.tsx:107
 #: app/components/pos/ticket-settings.tsx:85
@@ -19656,7 +19658,7 @@ msgstr "سائل غسيل الأواني"
 msgid "Dishes"
 msgstr "الأطباق"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:400
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:401
 msgid "Dishes above this percentage are highlighted in Recipes & menu cost."
 msgstr "يتم تمييز الأطباق التي تتجاوز هذه النسبة في الوصفات وتكلفة القائمة."
 
@@ -19748,7 +19750,7 @@ msgstr "الأطباق أو الأسعار أو التوفر على منصة ا�
 #: app/components/reservations/settings/setup-list-chrome.tsx:117
 #: app/components/reservations/waitlist/waitlist-screen.tsx:156
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.levels.tsx:639
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:600
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:603
 msgid "Dismiss"
 msgstr "تجاهل"
 
@@ -19828,7 +19830,7 @@ msgstr "نزاع مكسوب"
 #: app/components/orders/order-detail.tsx:565
 #: app/components/reservations/status-style.tsx:148
 #: app/components/settings/cards/organization/shop-card.tsx:63
-#: app/routes/_app+/$orgSlug_+/orders.tsx:547
+#: app/routes/_app+/$orgSlug_+/orders.tsx:569
 #: app/utils/reservations/payments-view.ts:49
 #: app/utils/reservations/payments-view.ts:79
 msgid "Disputed"
@@ -19992,8 +19994,8 @@ msgstr "لا تُبلغني"
 #: app/components/note/share-note-button.tsx:365
 #: app/components/orders/catering-panel.tsx:694
 #: app/components/phone-agent/call-request-card.tsx:41
-#: app/components/pos/printers-manager.tsx:575
-#: app/components/pos/terminals-manager.tsx:2014
+#: app/components/pos/printers-manager.tsx:580
+#: app/components/pos/terminals-manager.tsx:2024
 #: app/components/reservations/settings/setup-checklist.tsx:173
 #: app/components/settings/backup-codes-display.tsx:108
 #: app/components/staff/announcements/announcements-page.tsx:467
@@ -20417,7 +20419,7 @@ msgstr "تم الإفلات على {target}."
 msgid "Dropped. Nothing changed."
 msgstr "تم الإفلات. لم يتغير شيء."
 
-#: app/components/app-sidebar.tsx:406
+#: app/components/app-sidebar.tsx:407
 #: app/components/customers/person-marketing-card.tsx:49
 #: app/components/menu/delete-effects.tsx:270
 #: app/components/menu/menu-review-card.tsx:108
@@ -21384,7 +21386,7 @@ msgstr "التسويق عبر البريد الإلكتروني"
 msgid "Email may need attention"
 msgstr "قد يحتاج البريد إلى انتباه"
 
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:186
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:204
 msgid "Email me a daily summary"
 msgstr "أرسل لي ملخصًا يوميًا بالبريد"
 
@@ -22007,7 +22009,7 @@ msgstr "أدخل عنوان الشارع"
 msgid "Enter a tag name."
 msgstr "أدخل اسم الوسم."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:187
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:188
 msgid "Enter a target food cost between 0% and 100%."
 msgstr "أدخل نسبة تكلفة غذاء مستهدفة بين 0% و100%."
 
@@ -22074,11 +22076,11 @@ msgstr "أدخل عنوان بريد إلكتروني صالحًا."
 msgid "Enter a valid IANA time zone, like America/New_York."
 msgstr "أدخل منطقة زمنية صالحة من IANA، مثل Asia/Riyadh."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:246
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:247
 msgid "Enter a valid non-negative monthly limit."
 msgstr "أدخل حدًا شهريًا صالحًا غير سالب."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:238
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:239
 msgid "Enter a valid non-negative per-order limit."
 msgstr "أدخل حدًا صالحًا غير سالب لكل طلب."
 
@@ -22094,7 +22096,7 @@ msgstr "أدخل رقم هاتف صحيحًا يتضمن رمز الدولة."
 msgid "Enter a valid price on \"{label}\"."
 msgstr "أدخل سعرًا صالحًا في \"{label}\"."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:198
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:199
 msgid "Enter a valid time in 24-hour format (for example, 22:00)."
 msgstr "أدخل وقتاً صالحاً بصيغة 24 ساعة (مثل 22:00)."
 
@@ -22506,7 +22508,7 @@ msgstr "أدخل الراتب السنوي."
 msgid "Enter their first day."
 msgstr "أدخل أول يوم عمل لهم."
 
-#: app/components/pos/terminals-manager.tsx:2034
+#: app/components/pos/terminals-manager.tsx:2044
 msgid "Enter this code in the Station app's settings on the device. It works once."
 msgstr "أدخل هذا الرمز في إعدادات تطبيق Station على الجهاز. يُستخدم لمرة واحدة."
 
@@ -22605,12 +22607,12 @@ msgstr "الإدخالات الموجودة على تلك الأجهزة ليس�
 msgid "Environment"
 msgstr "البيئة"
 
-#: app/components/pos/printers-manager.tsx:394
-#: app/components/pos/printers-manager.tsx:707
+#: app/components/pos/printers-manager.tsx:397
+#: app/components/pos/printers-manager.tsx:723
 msgid "Epson Server Direct Print"
 msgstr "Epson Server Direct Print"
 
-#: app/components/pos/printers-manager.tsx:566
+#: app/components/pos/printers-manager.tsx:571
 msgid "Epson Server Direct Print: turn it on, paste the address as the server URL, and enter the password (any ID)."
 msgstr "Epson Server Direct Print: فعّله، والصق العنوان كعنوان الخادم، وأدخل كلمة المرور (أي معرّف)."
 
@@ -22968,7 +22970,7 @@ msgstr "كل نسخة منشورة. استعادة إحداها تضعها في 
 msgid "Every qualifying item"
 msgstr "كل عنصر مؤهل"
 
-#: app/components/reservations/reservations-chrome.tsx:124
+#: app/components/reservations/reservations-chrome.tsx:116
 msgid "Every reservation for the day in one list."
 msgstr "كل حجوزات اليوم في قائمة واحدة."
 
@@ -23046,7 +23048,7 @@ msgstr "كل من طلب أو سجّل الدخول أو حجز طاولة، ف�
 msgid "Everyone who opted in to notifications"
 msgstr "كل من فعّل الإشعارات"
 
-#: app/components/pos/terminals-manager.tsx:842
+#: app/components/pos/terminals-manager.tsx:843
 msgid "Everyone with a PIN can take orders and use the time clock. Managers can also change a terminal's settings. The host stand is for the people you choose here. Set a person's PIN under Staff."
 msgstr "يمكن لكل من لديه رمز سري أخذ الطلبات واستخدام ساعة الدوام. ويمكن للمديرين أيضًا تغيير إعدادات الجهاز. مكتب الاستقبال للأشخاص الذين تختارهم هنا. عيّن الرمز السري للشخص من قسم الموظفين."
 
@@ -23163,7 +23165,7 @@ msgstr "استثناء عناصر"
 msgid "Exclude items in this category from kitchen throttling and large order prep time delays (e.g. retail items, bottled drinks)."
 msgstr "استثنِ عناصر هذا التصنيف من تنظيم المطبخ وتأخير وقت التحضير للطلبات الكبيرة (مثل المنتجات والمشروبات المعبأة)."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:686
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:687
 #: app/utils/loyalty/loyalty-labels.ts:130
 msgid "Excluded"
 msgstr "مستبعد"
@@ -23208,7 +23210,7 @@ msgstr "صفحة موجودة"
 msgid "Existing supplier"
 msgstr "مورّد حالي"
 
-#: app/components/reservations/host-subnav.tsx:320
+#: app/components/reservations/host-subnav.tsx:311
 msgid "Expand service notes"
 msgstr "عرض ملاحظات الخدمة"
 
@@ -23288,11 +23290,11 @@ msgstr "تم نشر التجربة."
 msgid "Experience saved."
 msgstr "تم حفظ التجربة."
 
-#: app/components/app-sidebar.tsx:606
+#: app/components/app-sidebar.tsx:607
 #: app/components/reservations/experiences/experience-editor.tsx:236
 #: app/components/reservations/experiences/experience-editor.tsx:483
-#: app/components/reservations/reservations-chrome.tsx:94
-#: app/components/reservations/reservations-chrome.tsx:147
+#: app/components/reservations/reservations-chrome.tsx:86
+#: app/components/reservations/reservations-chrome.tsx:139
 #: app/components/workspace-breadcrumb.tsx:83
 msgid "Experiences"
 msgstr "التجارب"
@@ -23362,7 +23364,7 @@ msgstr "تنتهي الصلاحية بعد (أشهر)"
 msgid "Expires at {expiresAt}"
 msgstr "ينتهي في {expiresAt}"
 
-#: app/components/pos/terminals-manager.tsx:2060
+#: app/components/pos/terminals-manager.tsx:2070
 #: app/components/staff/kiosk-manager.tsx:367
 #: app/components/staff/kiosk-manager.tsx:759
 msgid "Expires in {left}"
@@ -23422,7 +23424,7 @@ msgstr "أُلغي التصدير. لم يُحفظ أي ملف."
 
 #: app/components/customers/people-list-screen.tsx:381
 #: app/components/forms/export-form-csv.tsx:88
-#: app/components/orders/order-history-tab.tsx:351
+#: app/components/orders/order-history-tab.tsx:334
 #: app/routes/_app+/$orgSlug_+/payments+/$payoutId.tsx:336
 #: app/routes/_app+/$orgSlug_+/reports+/financial-summary.tsx:103
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:350
@@ -23796,7 +23798,7 @@ msgstr "فشل تحميل مقاييس التسويق"
 msgid "Failed to load reservation details."
 msgstr "فشل تحميل تفاصيل الحجز."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:243
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:246
 msgid "Failed to load reservation setup for this location."
 msgstr "فشل في تحميل إعدادات الحجوزات لهذا الفرع."
 
@@ -23828,7 +23830,7 @@ msgstr "فشل نشر الأتمتة"
 msgid "Failed to publish journey"
 msgstr "فشل نشر الرحلة"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:288
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:291
 msgid "Failed to re-derive reservation times."
 msgstr "فشل في إعادة احتساب أوقات الحجوزات."
 
@@ -24358,7 +24360,7 @@ msgstr "أول طلب في يوم العمل: <0>{previewNumber}</0>"
 msgid "First Order Placed"
 msgstr "أول طلب"
 
-#: app/components/orders/order-history-tab.tsx:455
+#: app/components/orders/order-history-tab.tsx:438
 msgid "First page"
 msgstr "الصفحة الأولى"
 
@@ -24544,18 +24546,18 @@ msgstr "قلب أفقيًا"
 msgid "Flip vertically"
 msgstr "قلب عموديًا"
 
-#: app/components/reservations/host-subnav.tsx:118
-#: app/components/reservations/reservations-chrome.tsx:131
+#: app/components/reservations/host-subnav.tsx:117
+#: app/components/reservations/reservations-chrome.tsx:123
 #: app/components/workspace-breadcrumb.tsx:79
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:770
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:1198
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:426
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:429
 msgid "Floor"
 msgstr "الطابق"
 
 #: app/components/reservations/floor-plan-canvas.tsx:749
 #: app/components/workspace-breadcrumb.tsx:85
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:444
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:447
 msgid "Floor plan"
 msgstr "مخطط الصالة"
 
@@ -24794,7 +24796,7 @@ msgstr "التنسيق"
 msgid "Former member"
 msgstr "عضو سابق"
 
-#: app/components/app-sidebar.tsx:699
+#: app/components/app-sidebar.tsx:700
 #: app/components/command-menu.tsx:160
 #: app/components/workspace-breadcrumb.tsx:58
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:49
@@ -24951,7 +24953,7 @@ msgid "Freshness"
 msgstr "النضارة"
 
 #: app/components/loyalty/promotion-dialog.tsx:556
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:220
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:221
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:281
 #: app/utils/reservations/experiences-view.ts:69
 #: app/utils/reservations/setup-api.ts:457
@@ -24959,7 +24961,7 @@ msgid "Fri"
 msgstr "الجمعة"
 
 #: app/components/phone-agent/business-details-section.tsx:28
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:129
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:130
 #: app/utils/location/hours-warnings.ts:29
 #: app/utils/reservations/experiences-view.ts:69
 #: app/utils/reservations/setup-api.ts:458
@@ -25000,7 +25002,7 @@ msgstr "بطاطس مقلية"
 #: app/components/loyalty/promotion-dialog.tsx:783
 #: app/components/my-schedule/availability-sheet.tsx:162
 #: app/components/my-schedule/time-off-sheet.tsx:193
-#: app/components/orders/order-history-tab.tsx:213
+#: app/components/orders/order-history-tab.tsx:215
 #: app/components/phone-agent/call-search.tsx:202
 #: app/components/reports/accounting-screen.tsx:199
 #: app/components/settings/cards/alert-settings-card.tsx:320
@@ -25114,7 +25116,7 @@ msgstr "ابتداءً من مبلغ الطلب هذا، تُحتسب هذه ا�
 msgid "From your calendar {sourceLabel}. Change its title and time in Google Calendar."
 msgstr "من تقويمك {sourceLabel}. غيّر عنوانها ووقتها في تقويم جوجل."
 
-#: app/components/pos/terminals-manager.tsx:1660
+#: app/components/pos/terminals-manager.tsx:1670
 msgid "Front counter"
 msgstr "الكاونتر الأمامي"
 
@@ -25228,7 +25230,7 @@ msgstr "الفجوة بالمال"
 msgid "Garlic sauce"
 msgstr "صلصة الثوم"
 
-#: app/components/app-sidebar.tsx:742
+#: app/components/app-sidebar.tsx:743
 #: app/components/phone-agent/vertical-labels.ts:27
 #: app/components/phone-agent/vertical-labels.ts:39
 #: app/components/workspace-breadcrumb.tsx:63
@@ -25243,7 +25245,7 @@ msgstr "المدير العام"
 msgid "General reservation settings saved."
 msgstr "تم حفظ الإعدادات العامة للحجوزات."
 
-#: app/components/app-sidebar.tsx:689
+#: app/components/app-sidebar.tsx:690
 #: app/components/settings/cards/organization/general-settings-card.tsx:65
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:46
 msgid "General Settings"
@@ -25319,18 +25321,18 @@ msgstr "احصل على نطاق"
 msgid "Get a new price"
 msgstr "الحصول على سعر جديد"
 
-#: app/components/app-sidebar.tsx:1030
+#: app/components/app-sidebar.tsx:1031
 msgid "Get chrome extension"
 msgstr "احصل على إضافة كروم"
 
-#: app/components/app-sidebar.tsx:197
-#: app/components/app-sidebar.tsx:1045
+#: app/components/app-sidebar.tsx:198
+#: app/components/app-sidebar.tsx:1046
 #: app/components/error-boundary.tsx:70
 #: app/components/help/help-context.tsx:52
 msgid "Get help"
 msgstr "احصل على المساعدة"
 
-#: app/components/app-sidebar.tsx:140
+#: app/components/app-sidebar.tsx:141
 #: app/components/settings/cards/organization/billing-card.tsx:350
 msgid "Get in touch"
 msgstr "تواصل معنا"
@@ -25373,7 +25375,7 @@ msgstr "احصل على التطبيق"
 msgid "Get your agent answering calls"
 msgstr "اجعل وكيلك يرد على المكالمات"
 
-#: app/components/app-sidebar.tsx:425
+#: app/components/app-sidebar.tsx:426
 #: app/components/roles/tenant-role-access-manager.tsx:592
 #: app/components/website/action-targets-card.tsx:77
 #: app/routes/_app+/$orgSlug_+/gift-cards+/_layout.tsx:71
@@ -25404,8 +25406,8 @@ msgstr "امنح كل صور الأطباق مظهرًا موحدًا. ينشئ 
 msgid "Give every option a name, or remove the empty row."
 msgstr "أعطِ كل خيار اسمًا، أو احذف الصف الفارغ."
 
-#: app/components/app-sidebar.tsx:205
-#: app/components/app-sidebar.tsx:1053
+#: app/components/app-sidebar.tsx:206
+#: app/components/app-sidebar.tsx:1054
 #: app/components/core/feedback-modal.tsx:69
 msgid "Give feedback"
 msgstr "إرسال ملاحظات"
@@ -25447,7 +25449,7 @@ msgstr "أعطِ الوظيفة مسمى."
 msgid "Give the money back at the counter first, then record it here."
 msgstr "أعد المال للضيف عند الكاشير أولًا، ثم سجّله هنا."
 
-#: app/components/pos/printers-manager.tsx:635
+#: app/components/pos/printers-manager.tsx:651
 msgid "Give the printer a name."
 msgstr "أعطِ الطابعة اسماً."
 
@@ -25536,7 +25538,7 @@ msgstr "الانتقال إلى الفوترة"
 msgid "Go to Home"
 msgstr "الانتقال إلى الرئيسية"
 
-#: app/components/app-sidebar.tsx:261
+#: app/components/app-sidebar.tsx:262
 msgid "Go to homepage"
 msgstr "الذهاب إلى الصفحة الرئيسية"
 
@@ -25882,7 +25884,7 @@ msgstr "مجموعات من كمية"
 #: app/components/reservations/today-party-card.tsx:77
 #: app/components/reservations/waitlist/today-waitlist-card.tsx:70
 #: app/routes/_app+/$orgSlug_+/loyalty+/overview.tsx:690
-#: app/routes/_app+/$orgSlug_+/orders.tsx:499
+#: app/routes/_app+/$orgSlug_+/orders.tsx:521
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:460
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:478
 #: app/routes/_app+/$orgSlug_+/reservations+/today.tsx:284
@@ -25901,7 +25903,7 @@ msgstr "طلب الضيف"
 
 #: app/components/orders/order-detail.tsx:731
 #: app/components/settings/cards/organization/shop-card.tsx:553
-#: app/routes/_app+/$orgSlug_+/orders.tsx:509
+#: app/routes/_app+/$orgSlug_+/orders.tsx:531
 msgid "Guest checkout"
 msgstr "الدفع كضيف"
 
@@ -25949,7 +25951,7 @@ msgstr "تم حفظ إعدادات رسائل الضيوف."
 
 #: app/components/reservations/detail-sheet.tsx:1270
 #: app/components/reservations/settings/setup-checklist.tsx:29
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:456
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:459
 msgid "Guest messages"
 msgstr "رسائل الضيوف"
 
@@ -26677,7 +26679,7 @@ msgstr "إخفاء التخصيصات"
 msgid "Hide records"
 msgstr "إخفاء السجلات"
 
-#: app/components/pos/terminals-manager.tsx:919
+#: app/components/pos/terminals-manager.tsx:920
 msgid "Hide removed terminals"
 msgstr "إخفاء الأجهزة المُزالة"
 
@@ -26685,7 +26687,7 @@ msgstr "إخفاء الأجهزة المُزالة"
 msgid "Hide replies ({replyCount})"
 msgstr "إخفاء الردود ({replyCount})"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:371
+#: app/routes/_app+/$orgSlug_+/orders.tsx:393
 msgid "Hide test orders"
 msgstr "إخفاء الطلبات التجريبية"
 
@@ -26739,7 +26741,7 @@ msgstr "طاولة مرتفعة"
 msgid "Highest"
 msgstr "الأعلى"
 
-#: app/components/orders/order-history-tab.tsx:336
+#: app/components/orders/order-history-tab.tsx:319
 msgid "Highest total"
 msgstr "الأعلى إجمالياً"
 
@@ -26780,7 +26782,7 @@ msgid "Hired."
 msgstr "تم التوظيف."
 
 #: ../../packages/reports/src/ui/report-labels.ts:159
-#: app/components/app-sidebar.tsx:676
+#: app/components/app-sidebar.tsx:677
 #: app/components/command-menu.tsx:149
 #: app/components/roles/tenant-role-access-manager.tsx:436
 #: app/components/workspace-breadcrumb.tsx:38
@@ -26815,7 +26817,7 @@ msgstr "جارٍ التوظيف…"
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:802
 #: app/routes/_app+/$orgSlug_+/menu+/_layout.tsx:158
 #: app/routes/_app+/$orgSlug_+/menu+/history.tsx:130
-#: app/routes/_app+/$orgSlug_+/orders.tsx:333
+#: app/routes/_app+/$orgSlug_+/orders.tsx:356
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:7167
 msgid "History"
 msgstr "السجل"
@@ -26882,7 +26884,7 @@ msgstr "أجر العطل"
 msgid "Holidays"
 msgstr "العطل"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:418
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:421
 msgid "Holidays, private events and times when tables are not available."
 msgstr "الإجازات والفعاليات الخاصة والأوقات التي لا تتوفر فيها الطاولات."
 
@@ -26915,7 +26917,7 @@ msgstr "أقم معنا حفل عيد ميلاد أو زفاف أو مناسبة
 msgid "Host Notes"
 msgstr "ملاحظات المضيف"
 
-#: app/components/pos/terminals-manager.tsx:1082
+#: app/components/pos/terminals-manager.tsx:1083
 #: app/utils/reservations/labels.ts:49
 msgid "Host stand"
 msgstr "منصة الاستقبال"
@@ -26924,15 +26926,15 @@ msgstr "منصة الاستقبال"
 msgid "Host stand app"
 msgstr "تطبيق منصة الاستقبال"
 
-#: app/components/pos/terminals-manager.tsx:1265
+#: app/components/pos/terminals-manager.tsx:1266
 msgid "Host stand for {locationName}"
 msgstr "مكتب الاستقبال لـ {locationName}"
 
-#: app/components/pos/terminals-manager.tsx:1099
+#: app/components/pos/terminals-manager.tsx:1100
 msgid "Host stand for {name}"
 msgstr "مكتب الاستقبال لـ {name}"
 
-#: app/components/pos/terminals-manager.tsx:1083
+#: app/components/pos/terminals-manager.tsx:1084
 msgid "Host stand with guest details"
 msgstr "مكتب الاستقبال مع بيانات الضيوف"
 
@@ -27768,7 +27770,7 @@ msgstr "خلال آخر {days} يوماً"
 msgid "In the location's time zone ({timezone})."
 msgstr "بتوقيت الفرع ({timezone})."
 
-#: app/components/pos/printers-manager.tsx:527
+#: app/components/pos/printers-manager.tsx:532
 msgid "In the printer's cloud printing settings, enter this server address and password. The password is shown only now."
 msgstr "في إعدادات الطباعة السحابية للطابعة، أدخل عنوان الخادم وكلمة المرور هذين. تظهر كلمة المرور الآن فقط."
 
@@ -27879,7 +27881,7 @@ msgstr "أضف رمز الدولة، مثل ‎+14155550123."
 msgid "Included"
 msgstr "مشمولة"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:684
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:685
 msgid "Included ({taxRatePct}%)"
 msgstr "شاملة الضريبة ({taxRatePct}%)"
 
@@ -28024,7 +28026,7 @@ msgstr "تفعيل Checkout.com فورًا (وهمي)"
 msgid "Instantly enable Stripe (mock)"
 msgstr "تفعيل Stripe فورًا (وهمي)"
 
-#: app/components/app-sidebar.tsx:777
+#: app/components/app-sidebar.tsx:778
 #: app/components/settings/cards/organization/integrations-card.tsx:195
 #: app/components/workspace-breadcrumb.tsx:66
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1035
@@ -28119,7 +28121,7 @@ msgstr "اسم المستخدم أو كلمة المرور غير صحيحة"
 msgid "Invalid Verification Type"
 msgstr "نوع التحقق غير صالح"
 
-#: app/components/app-sidebar.tsx:431
+#: app/components/app-sidebar.tsx:432
 #: app/components/inventory/inventory-chrome.tsx:39
 #: app/components/roles/tenant-role-access-manager.tsx:558
 #: app/components/settings/cards/alert-settings-card.tsx:46
@@ -28137,16 +28139,16 @@ msgstr "المخزون متوقف مؤقتًا الآن. حاول مرة أخر�
 msgid "Inventory limits"
 msgstr "حدود المخزون"
 
-#: app/components/inventory/inventory-chrome.tsx:204
+#: app/components/inventory/inventory-chrome.tsx:174
 msgid "Inventory sections"
 msgstr "أقسام المخزون"
 
 #: app/components/inventory/inventory-chrome.tsx:67
-#: app/components/inventory/inventory-chrome.tsx:189
+#: app/components/inventory/inventory-chrome.tsx:164
 msgid "Inventory settings"
 msgstr "إعدادات المخزون"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:217
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:218
 msgid "Inventory settings saved."
 msgstr "تم حفظ إعدادات المخزون."
 
@@ -28221,7 +28223,7 @@ msgstr "دعوة جهة اتصال دفعات الخروج"
 msgid "Invite member"
 msgstr "دعوة عضو"
 
-#: app/components/team-switcher.tsx:315
+#: app/components/team-switcher.tsx:210
 msgid "Invite members"
 msgstr "دعوة أعضاء"
 
@@ -28641,7 +28643,7 @@ msgstr "صور العنصر"
 msgid "items"
 msgstr "عناصر"
 
-#: app/components/app-sidebar.tsx:391
+#: app/components/app-sidebar.tsx:392
 #: app/components/customers/person-orders-panel.tsx:172
 #: app/components/discounts/deal-groups.tsx:126
 #: app/components/discounts/discount-form.tsx:1425
@@ -28957,7 +28959,7 @@ msgstr "الإبقاء على الأطباق الحالية"
 
 #: app/components/discounts/archive-discount-button.tsx:106
 #: app/components/marketing/campaign-actions.tsx:277
-#: app/components/pos/terminals-manager.tsx:994
+#: app/components/pos/terminals-manager.tsx:995
 #: app/components/reservations/experiences/experience-editor.tsx:1031
 #: app/components/staff/kiosk-manager.tsx:970
 #: app/components/staff/schedule/shift-editor-sheet.tsx:737
@@ -29346,7 +29348,7 @@ msgstr "تذكرة المطبخ (الطلبات عبر الإنترنت)"
 msgid "Kitchen ticket: changes only"
 msgstr "تذكرة المطبخ: التعديلات فقط"
 
-#: app/components/pos/printers-manager.tsx:733
+#: app/components/pos/printers-manager.tsx:749
 msgid "Kitchen tickets"
 msgstr "تذاكر المطبخ"
 
@@ -29354,7 +29356,7 @@ msgstr "تذاكر المطبخ"
 msgid "Kitchen tickets and automatic prints skip dine-in orders. A guest can still ask for a receipt."
 msgstr "تتجاوز تذاكر المطبخ والطباعة التلقائية طلبات تناول الطعام في المطعم. ويمكن للضيف أن يطلب إيصالًا مع ذلك."
 
-#: app/components/pos/printers-manager.tsx:136
+#: app/components/pos/printers-manager.tsx:137
 msgid "Kitchen tickets of some stations"
 msgstr "تذاكر المطبخ لبعض المحطات"
 
@@ -29394,7 +29396,7 @@ msgid "Label calls to find them later. With automatic tagging on, the agent appl
 msgstr "صنّف المكالمات بوسوم لتجدها لاحقًا. عند تفعيل الوسم التلقائي، يطبّق الوكيل الوسم عندما يتطابق الوصف مع المكالمة."
 
 #: ../../packages/reports/src/ui/report-labels.ts:158
-#: app/components/app-sidebar.tsx:671
+#: app/components/app-sidebar.tsx:672
 #: app/components/command-menu.tsx:148
 #: app/components/reports/monthly-results-screen.tsx:58
 #: app/components/staff/labor/labor-page.tsx:211
@@ -29485,7 +29487,7 @@ msgid "Large"
 msgstr "كبير"
 
 #: app/components/settings/cards/alert-settings-card.tsx:57
-#: app/routes/_app+/$orgSlug_+/orders.tsx:471
+#: app/routes/_app+/$orgSlug_+/orders.tsx:493
 msgid "Large order"
 msgstr "طلب كبير"
 
@@ -29804,7 +29806,7 @@ msgstr "آخر جلوس"
 #~ msgid "Last seen {0}"
 #~ msgstr ""
 
-#: app/components/pos/printers-manager.tsx:124
+#: app/components/pos/printers-manager.tsx:125
 msgid "Last seen {when}"
 msgstr "آخر ظهور {when}"
 
@@ -29824,7 +29826,7 @@ msgstr "آخر مزامنة <0>{synced}</0>"
 #~ msgid "Last test {0}"
 #~ msgstr ""
 
-#: app/components/pos/printers-manager.tsx:129
+#: app/components/pos/printers-manager.tsx:130
 msgid "Last test {when}"
 msgstr "آخر اختبار {when}"
 
@@ -30220,7 +30222,7 @@ msgstr "المتبقي للاسترداد"
 msgid "Left to right"
 msgstr "من اليسار إلى اليمين"
 
-#: app/components/app-sidebar.tsx:825
+#: app/components/app-sidebar.tsx:826
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:172
 msgid "Legal"
 msgstr "قانوني"
@@ -30415,7 +30417,7 @@ msgstr "Limit is {0} dishes per slot{1}."
 msgid "Limit is {0} orders per slot."
 msgstr "Limit is {0} orders per slot."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:528
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:529
 msgid "Limit per order ({limitCurrency})"
 msgstr "الحد الأقصى لكل طلب ({limitCurrency})"
 
@@ -30519,7 +30521,7 @@ msgid "Link copied!"
 msgstr "تم نسخ الرابط!"
 
 #: app/components/hiring/job-share-panel.tsx:49
-#: app/components/pos/terminals-manager.tsx:1991
+#: app/components/pos/terminals-manager.tsx:2001
 #: app/components/staff/kiosk-manager.tsx:697
 msgid "Link copied."
 msgstr "تم نسخ الرابط."
@@ -30575,7 +30577,7 @@ msgstr "عميل مرتبط"
 msgid "Linked to a POS"
 msgstr "مرتبطة بنقطة بيع"
 
-#: app/components/app-sidebar.tsx:537
+#: app/components/app-sidebar.tsx:538
 #: app/routes/_app+/$orgSlug_+/marketing+/links.tsx:155
 msgid "Links"
 msgstr "الروابط"
@@ -30595,8 +30597,8 @@ msgstr "الروابط المرسلة"
 
 #: app/components/hiring/applicants-page.tsx:353
 #: app/components/inventory/prep-screen.tsx:235
-#: app/components/reservations/host-subnav.tsx:124
-#: app/components/reservations/reservations-chrome.tsx:123
+#: app/components/reservations/host-subnav.tsx:123
+#: app/components/reservations/reservations-chrome.tsx:115
 #: app/components/workspace-breadcrumb.tsx:77
 #: app/routes/_app+/$orgSlug_+/marketing+/social._index.tsx:277
 msgid "List"
@@ -30627,14 +30629,14 @@ msgstr "مزامنة الملف التجاري"
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:517
 #: app/components/website/domain/site-domains-card.tsx:129
 #: app/components/website/publish-controls.tsx:289
-#: app/routes/_app+/$orgSlug_+/orders.tsx:318
+#: app/routes/_app+/$orgSlug_+/orders.tsx:341
 #: app/routes/_app+/$orgSlug_+/reservations+/floor.tsx:955
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:735
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:931
 msgid "Live"
 msgstr "مباشر"
 
-#: app/components/reservations/reservations-chrome.tsx:132
+#: app/components/reservations/reservations-chrome.tsx:124
 msgid "Live floor plan with seated and open tables."
 msgstr "مخطط الصالة المباشر مع الطاولات المشغولة والمتاحة."
 
@@ -30650,7 +30652,7 @@ msgstr "تم إيقاف التحديث المباشر مؤقتاً أثناء ا
 msgid "Live transcript"
 msgstr "النص المكتوب المباشر"
 
-#: app/components/reservations/reservations-chrome.tsx:144
+#: app/components/reservations/reservations-chrome.tsx:136
 msgid "Live walk-in queue, quoted waits and seating."
 msgstr "طابور الزبائن الحاضرين مباشرة، وأوقات الانتظار المقدّرة والإجلاس."
 
@@ -30777,7 +30779,7 @@ msgstr "جارٍ تحميل صور الضيوف…"
 msgid "Loading ingredients"
 msgstr "جارٍ تحميل المكوّنات"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:301
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:302
 msgid "Loading inventory settings"
 msgstr "جاري تحميل إعدادات المخزون"
 
@@ -30826,7 +30828,7 @@ msgstr "جارٍ تحميل الملاحظات"
 msgid "Loading onboarding"
 msgstr "جارٍ تحميل التهيئة"
 
-#: app/components/orders/order-history-tab.tsx:395
+#: app/components/orders/order-history-tab.tsx:378
 msgid "Loading order history…"
 msgstr "جاري تحميل سجل الطلبات…"
 
@@ -30834,7 +30836,7 @@ msgstr "جاري تحميل سجل الطلبات…"
 msgid "Loading order…"
 msgstr "جارٍ تحميل الطلب…"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:414
+#: app/routes/_app+/$orgSlug_+/orders.tsx:436
 msgid "Loading orders…"
 msgstr "جارٍ تحميل الطلبات…"
 
@@ -31099,23 +31101,20 @@ msgstr "كلمات البحث المحلي"
 #: app/components/dashboard/blocks/today-block.tsx:226
 #: app/components/inventory/accountant-export-dialog.tsx:223
 #: app/components/inventory/food-cost-column.tsx:325
-#: app/components/inventory/inventory-chrome.tsx:99
 #: app/components/launch/launch-checklist.tsx:370
 #: app/components/menu/drop-wizard/drop-drawers.tsx:249
 #: app/components/orders/catering-panel.tsx:733
 #: app/components/orders/daily-limits-panel.tsx:128
 #: app/components/orders/deliveries-panel.tsx:237
-#: app/components/orders/order-history-tab.tsx:309
 #: app/components/orders/slot-limits-panel.tsx:140
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:37
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:43
-#: app/components/pos/printers-manager.tsx:685
-#: app/components/pos/terminals-manager.tsx:1680
-#: app/components/pos/terminals-manager.tsx:1688
+#: app/components/pos/printers-manager.tsx:701
+#: app/components/pos/terminals-manager.tsx:1690
+#: app/components/pos/terminals-manager.tsx:1698
 #: app/components/print/restaurant/vertical-ui.tsx:217
 #: app/components/print/restaurant/vertical-ui.tsx:279
 #: app/components/qr/tables-manager.tsx:174
-#: app/components/reservations/header-controls.tsx:39
 #: app/routes/_app+/$orgSlug_+/gift-cards+/_index.tsx:151
 #: app/routes/_app+/$orgSlug_+/goals+/index.tsx:161
 #: app/routes/_app+/$orgSlug_+/media.tsx:2378
@@ -31147,7 +31146,7 @@ msgstr "عملة الفرع:"
 msgid "Location default"
 msgstr "السياسة الافتراضية للموقع"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:631
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:632
 msgid "Location defaults"
 msgstr "إعدادات الفرع الافتراضية"
 
@@ -31155,7 +31154,7 @@ msgstr "إعدادات الفرع الافتراضية"
 msgid "Location Details"
 msgstr "تفاصيل الفرع"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:275
+#: app/routes/_app+/$orgSlug_+/orders.tsx:298
 msgid "Location for the test order"
 msgstr "الفرع للطلب التجريبي"
 
@@ -31171,7 +31170,7 @@ msgstr "اسم الفرع"
 msgid "Location not found"
 msgstr "الموقع غير موجود"
 
-#: app/components/pos/terminals-manager.tsx:1275
+#: app/components/pos/terminals-manager.tsx:1276
 msgid "Location of {label}"
 msgstr "موقع {label}"
 
@@ -31199,7 +31198,7 @@ msgstr "بطاقة أداء المواقع"
 msgid "Location Status"
 msgstr "حالة الفرع"
 
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:110
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:128
 msgid "Location tag"
 msgstr "وسم الموقع"
 
@@ -31207,7 +31206,7 @@ msgstr "وسم الموقع"
 msgid "Location tags and import"
 msgstr "وسوم المواقع والاستيراد"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:558
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:561
 msgid "Location time zone changed"
 msgstr "تغيرت المنطقة الزمنية للفرع"
 
@@ -31224,13 +31223,16 @@ msgstr "الموقع الذي تُقرأ منه المحطات"
 msgid "Location: {locationName}"
 msgstr "الموقع: {locationName}"
 
-#: app/components/app-sidebar.tsx:747
+#: app/components/location-switcher.tsx:68
+msgid "Location: {title}"
+msgstr "الموقع: {title}"
+
+#: app/components/app-sidebar.tsx:748
 #: app/components/discounts/discount-form.tsx:674
 #: app/components/discounts/discount-form.tsx:1884
 #: app/components/loyalty/promotion-dialog.tsx:812
 #: app/components/member-location-scope.tsx:137
 #: app/components/member-location-scope.tsx:231
-#: app/components/team-switcher.tsx:182
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:488
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:757
 msgid "Locations"
@@ -31361,7 +31363,7 @@ msgstr "سجّل كهدر"
 msgid "Log out"
 msgstr "تسجيل الخروج"
 
-#: app/components/inventory/inventory-chrome.tsx:180
+#: app/components/inventory/inventory-chrome.tsx:155
 #: app/components/inventory/log-dish-waste-form.tsx:433
 #: app/components/inventory/log-waste-dialog.tsx:97
 #: app/components/inventory/log-waste-dialog.tsx:495
@@ -31538,11 +31540,11 @@ msgstr "تظهر الأرقام الأصغر أولًا."
 msgid "Lowest"
 msgstr "الأدنى"
 
-#: app/components/orders/order-history-tab.tsx:337
+#: app/components/orders/order-history-tab.tsx:320
 msgid "Lowest total"
 msgstr "الأقل إجمالياً"
 
-#: app/components/app-sidebar.tsx:622
+#: app/components/app-sidebar.tsx:623
 #: app/components/loyalty/customer-loyalty-panel.tsx:232
 #: app/components/loyalty/loyalty-chrome.tsx:90
 #: app/components/reports/monthly-results-screen.tsx:53
@@ -31658,7 +31660,7 @@ msgstr "المكوّنات المصنوعة داخليًا متداخلة بعم
 msgid "Mail to this domain may not be arriving. Open the domain to see which address."
 msgstr "قد لا يصل البريد المرسل إلى هذا النطاق. افتح النطاق لمعرفة العنوان المعني."
 
-#: app/components/app-sidebar.tsx:473
+#: app/components/app-sidebar.tsx:474
 #: app/components/command-menu.tsx:102
 #: app/components/workspace-breadcrumb.tsx:19
 msgid "Mailbox"
@@ -31697,7 +31699,7 @@ msgstr "الأطباق الرئيسية"
 msgid "Maintenance"
 msgstr "صيانة"
 
-#: app/components/pos/terminals-manager.tsx:1017
+#: app/components/pos/terminals-manager.tsx:1018
 msgid "Make {name} a manager"
 msgstr "تعيين {name} مديرًا"
 
@@ -31759,7 +31761,7 @@ msgstr "اجعله أدفأ"
 msgid "Make main"
 msgstr "تعيين كرئيسية"
 
-#: app/components/pos/terminals-manager.tsx:886
+#: app/components/pos/terminals-manager.tsx:887
 msgid "Make manager"
 msgstr "تعيين كمدير"
 
@@ -31897,7 +31899,7 @@ msgstr "إدارة الوظائف، ونقل المتقدمين بين المر�
 msgid "Manage labor policy"
 msgstr "إدارة سياسة العمل"
 
-#: app/components/team-switcher.tsx:256
+#: app/components/team-switcher.tsx:192
 msgid "Manage locations"
 msgstr "إدارة الفروع"
 
@@ -32064,7 +32066,7 @@ msgstr "يُدار في {provider}."
 msgid "Managed in {providerLabel}"
 msgstr "يُدار في {providerLabel}"
 
-#: app/components/pos/terminals-manager.tsx:867
+#: app/components/pos/terminals-manager.tsx:868
 #: app/components/staff/timesheets/card-history.tsx:67
 msgid "Manager"
 msgstr "مدير"
@@ -32274,7 +32276,7 @@ msgstr "تمييز كجاهز"
 msgid "Mark removed from tab {number}. It now earns loyalty points like any other tab."
 msgstr "أُزيلت العلامة عن الحساب {number}. أصبح يكسب نقاط الولاء مثل أي حساب آخر."
 
-#: app/components/pos/terminals-manager.tsx:789
+#: app/components/pos/terminals-manager.tsx:790
 msgid "Mark settled"
 msgstr "تمت التسوية"
 
@@ -32342,7 +32344,7 @@ msgstr "تم التعيين كمتاح"
 msgid "Marked unavailable"
 msgstr "محدد كغير متاح"
 
-#: app/components/app-sidebar.tsx:484
+#: app/components/app-sidebar.tsx:485
 #: app/components/command-menu.tsx:107
 #: app/components/reports/monthly-results-screen.tsx:52
 #: app/components/reports/monthly-results-screen.tsx:61
@@ -32544,7 +32546,7 @@ msgstr "تعليمات إعداد MCP OAuth"
 msgid "MCP server"
 msgstr "خادم MCP"
 
-#: app/components/app-sidebar.tsx:815
+#: app/components/app-sidebar.tsx:816
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1369
 msgid "MCP Server"
 msgstr "خادم MCP"
@@ -32592,7 +32594,7 @@ msgstr "تفاصيل الوسائط"
 msgid "Media details saved"
 msgstr "تم حفظ تفاصيل الوسائط"
 
-#: app/components/app-sidebar.tsx:356
+#: app/components/app-sidebar.tsx:357
 #: app/components/command-menu.tsx:98
 #: app/components/media-library/bulk-dish-photos.tsx:512
 #: app/components/media-library/bulk-dish-photos.tsx:843
@@ -32645,7 +32647,7 @@ msgstr "عضو انقطع عن الشراء"
 msgid "members"
 msgstr "أعضاء"
 
-#: app/components/app-sidebar.tsx:754
+#: app/components/app-sidebar.tsx:755
 #: app/components/chat/chat-group-settings-dialog.tsx:83
 #: app/components/organization-members.tsx:199
 #: app/components/roles/tenant-role-access-manager.tsx:1517
@@ -32675,7 +32677,7 @@ msgstr "الأعضاء الذين أنشأوا أكبر عدد من الملاح
 msgid "Membership tiers"
 msgstr "مستويات العضوية"
 
-#: app/components/app-sidebar.tsx:368
+#: app/components/app-sidebar.tsx:369
 #: app/components/customers/person-marketing-card.tsx:57
 #: app/components/menu/drop-wizard/drop-form.tsx:744
 #: app/components/menu/drop-wizard/drop-form.tsx:760
@@ -32808,7 +32810,7 @@ msgstr "تعذرت مزامنة القائمة مع **{platform}** ({location})"
 msgid "Menu sync is failing"
 msgstr "تعذرت مزامنة القائمة"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:674
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:675
 msgid "Menu tax"
 msgstr "ضريبة القائمة"
 
@@ -32828,7 +32830,7 @@ msgstr "نوع القائمة والإمكانات"
 msgid "Menu updates have been failing for over 24 hours."
 msgstr "تفشل تحديثات القائمة منذ أكثر من ٢٤ ساعة."
 
-#: app/components/app-sidebar.tsx:381
+#: app/components/app-sidebar.tsx:382
 #: app/routes/_app+/$orgSlug_+/menu+/_layout.tsx:77
 #: app/routes/_app+/$orgSlug_+/menu+/categories._index.tsx:344
 #: app/routes/_app+/$orgSlug_+/menu+/menus._index.tsx:284
@@ -33044,7 +33046,7 @@ msgid "Message to the supplier"
 msgstr "رسالة إلى المورّد"
 
 #: app/components/chat/chat-view.tsx:645
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:452
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:455
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -33088,7 +33090,7 @@ msgstr "لم تعد Meta تقبل صلاحية الوصول لهذا الحسا�
 msgid "Method"
 msgstr "الطريقة"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:372
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:373
 msgid "Metric (g, kg, ml, L)"
 msgstr "متري (جم، كجم، مل، لتر)"
 
@@ -33396,7 +33398,7 @@ msgstr "اسم مجموعة الإضافات"
 msgid "Modifier groups"
 msgstr "مجموعات الإضافات"
 
-#: app/components/app-sidebar.tsx:396
+#: app/components/app-sidebar.tsx:397
 #: app/components/menu/item-form.tsx:963
 #: app/routes/_app+/$orgSlug_+/menu+/_layout.tsx:113
 #: app/routes/_app+/$orgSlug_+/menu+/modifiers._index.tsx:346
@@ -33429,7 +33431,7 @@ msgid "Modify organization settings"
 msgstr "تعديل إعدادات المنظمة"
 
 #: app/components/loyalty/promotion-dialog.tsx:552
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:216
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:217
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:277
 #: app/utils/reservations/experiences-view.ts:65
 #: app/utils/reservations/setup-api.ts:433
@@ -33437,7 +33439,7 @@ msgid "Mon"
 msgstr "الاثنين"
 
 #: app/components/phone-agent/business-details-section.tsx:24
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:125
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:126
 #: app/utils/location/hours-warnings.ts:21
 #: app/utils/reservations/experiences-view.ts:65
 #: app/utils/reservations/setup-api.ts:434
@@ -33484,7 +33486,7 @@ msgstr "شهري"
 msgid "Monthly cap / member"
 msgstr "الحد الشهري لكل عضو"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:544
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:545
 msgid "Monthly limit ({limitCurrency})"
 msgstr "الحد الشهري ({limitCurrency})"
 
@@ -33496,12 +33498,12 @@ msgstr "الحد الشهري: <0>{monthlyLimitText}</0>"
 msgid "Monthly on"
 msgstr "شهريًا في"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:351
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:352
 msgid "Monthly Reservation Volume & Special Days"
 msgstr "حجم الحجوزات الشهري والأيام الخاصة"
 
 #: app/components/reports/monthly-results-screen.tsx:185
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:170
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:188
 msgid "Monthly results"
 msgstr "نتائج الشهر"
 
@@ -33913,8 +33915,8 @@ msgstr "طلبات الدعم الخاصة بي"
 #: app/components/loyalty/reward-dialog.tsx:506
 #: app/components/marketing/short-links-screen.tsx:185
 #: app/components/menu/menu-bulk-edit-sheet.tsx:808
-#: app/components/pos/printers-manager.tsx:696
-#: app/components/pos/terminals-manager.tsx:1652
+#: app/components/pos/printers-manager.tsx:712
+#: app/components/pos/terminals-manager.tsx:1662
 #: app/components/reports/product-mix-table.tsx:76
 #: app/components/reservations/policies/policy-sheet.tsx:217
 #: app/components/reservations/waitlist/party-fields.tsx:62
@@ -33998,7 +34000,7 @@ msgstr "الاسم وسعر البيتزا كاملة. كل نصف يكلف نص
 msgid "Name guests see"
 msgstr "الاسم الذي يراه الضيوف"
 
-#: app/components/pos/terminals-manager.tsx:1644
+#: app/components/pos/terminals-manager.tsx:1654
 msgid "Name it so you can tell it apart. The code prefixes its order numbers."
 msgstr "أعطه اسمًا لتميّزه. يُضاف الرمز في بداية أرقام طلباته."
 
@@ -34137,11 +34139,11 @@ msgstr "يحتاج وصفًا مكتوبًا يدويًا"
 msgid "Needs a live app or the rewards program to have somewhere to send guests."
 msgstr "يحتاج إلى تطبيق منشور أو برنامج مكافآت ليتوفر مكان لتوجيه الضيوف إليه."
 
-#: app/components/pos/terminals-manager.tsx:1876
+#: app/components/pos/terminals-manager.tsx:1886
 msgid "Needs a location and a staff PIN, so every count and waste entry records who made it."
 msgstr "يتطلب موقعًا ورمزًا سريًا للموظفين، حتى يُسجَّل اسم من أجرى كل جرد وكل إدخال هدر."
 
-#: app/components/pos/terminals-manager.tsx:1847
+#: app/components/pos/terminals-manager.tsx:1857
 msgid "Needs a location and a staff PIN, so guests’ details only open for someone signed in."
 msgstr "يتطلب موقعًا ورمزًا سريًا للموظفين، حتى لا تُفتح بيانات الضيوف إلا لشخص مسجّل دخوله."
 
@@ -34168,7 +34170,7 @@ msgstr "يحتاج إلى {minimum} طلبات على الأقل"
 
 #: app/components/dashboard/blocks/attention-block.tsx:508
 #: app/components/reservations/conflict-panel.tsx:123
-#: app/components/reservations/host-subnav.tsx:163
+#: app/components/reservations/host-subnav.tsx:162
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1117
 #: app/components/staff/staff-profile-page.tsx:36
 #: app/components/staff/timeclock-today.tsx:125
@@ -34323,7 +34325,7 @@ msgstr "تدرج رمادي محايد وظلال ناعمة"
 msgid "Never"
 msgstr "أبدًا"
 
-#: app/components/pos/terminals-manager.tsx:1439
+#: app/components/pos/terminals-manager.tsx:1440
 msgid "Never connected"
 msgstr "لم يتصل أبدًا"
 
@@ -34354,7 +34356,7 @@ msgstr "عدم تمييز هذا الطبق كالأكثر طلباً أبداً
 msgid "Never receives a discount, for example gift cards."
 msgstr "لا يحصل على خصم أبدًا، مثل بطاقات الهدايا."
 
-#: app/components/pos/printers-manager.tsx:122
+#: app/components/pos/printers-manager.tsx:123
 msgid "Never seen"
 msgstr "لم تظهر قط"
 
@@ -34590,7 +34592,7 @@ msgstr "صفحة جديدة"
 msgid "New Page"
 msgstr "صفحة جديدة"
 
-#: app/components/pos/printers-manager.tsx:464
+#: app/components/pos/printers-manager.tsx:467
 msgid "New password"
 msgstr "كلمة مرور جديدة"
 
@@ -34688,13 +34690,13 @@ msgstr "إعادة توجيه جديدة"
 msgid "New report"
 msgstr "تقرير جديد"
 
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:131
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:149
 msgid "New reports show only the locations with this tag."
 msgstr "تعرض التقارير الجديدة المواقع التي تحمل هذا الوسم فقط."
 
 #: app/components/customers/people-list-screen.tsx:262
 #: app/components/reservations/booking-sheet.tsx:551
-#: app/components/reservations/host-subnav.tsx:195
+#: app/components/reservations/host-subnav.tsx:194
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:446
 msgid "New reservation"
 msgstr "حجز جديد"
@@ -34799,7 +34801,7 @@ msgstr "الأحدث"
 msgid "Newer template available"
 msgstr "يتوفر قالب أحدث"
 
-#: app/components/orders/order-history-tab.tsx:334
+#: app/components/orders/order-history-tab.tsx:317
 msgid "Newest first"
 msgstr "الأحدث أولاً"
 
@@ -34808,7 +34810,7 @@ msgstr "الأحدث أولاً"
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1395
 #: app/components/website/create-page-dialog.tsx:131
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:520
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:281
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:282
 #: app/routes/_app+/$orgSlug_+/website+/events._index.tsx:255
 msgid "Next"
 msgstr "التالي"
@@ -34843,7 +34845,7 @@ msgstr "اليوم التالي"
 msgid "Next month"
 msgstr "الشهر التالي"
 
-#: app/components/orders/order-history-tab.tsx:465
+#: app/components/orders/order-history-tab.tsx:448
 msgid "Next page"
 msgstr "الصفحة التالية"
 
@@ -34855,7 +34857,7 @@ msgstr "الفترة التالية"
 msgid "Next seatings"
 msgstr "فترات الجلوس القادمة"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:697
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:700
 msgid "Next setup step"
 msgstr "خطوة الإعداد التالية"
 
@@ -35496,7 +35498,7 @@ msgstr "لا يوجد سجل بعد"
 msgid "No history yet. It builds up once this terminal has checked in."
 msgstr "لا يوجد سجل بعد. يتكوّن بعد أن يتصل جهاز البيع هذا."
 
-#: app/components/pos/terminals-manager.tsx:1081
+#: app/components/pos/terminals-manager.tsx:1082
 msgid "No host stand"
 msgstr "بدون مكتب الاستقبال"
 
@@ -35633,8 +35635,8 @@ msgstr "بلا مستويات بعد"
 #: app/components/menu/daily-limit-fields.tsx:69
 #: app/components/menu/daily-limit-fields.tsx:179
 #: app/components/reservations/waitlist/waitlist-settings.tsx:375
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:535
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:551
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:536
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:552
 #: app/routes/_app+/$orgSlug_+/marketing+/settings.tsx:258
 msgid "No limit"
 msgstr "بلا حد"
@@ -35654,6 +35656,10 @@ msgstr "لا توجد أسطر لتطبيقها."
 #: app/components/staff/schedule-link-section.tsx:94
 msgid "No link is active. They get one in the next schedule email, as long as they have an email address."
 msgstr "لا يوجد رابط فعّال. سيصلهم رابط في رسالة الجدول القادمة ما دام لديهم عنوان بريد إلكتروني."
+
+#: app/components/location-switcher.tsx:124
+msgid "No location found."
+msgstr "لم يتم العثور على موقع."
 
 #: app/components/member-location-scope.tsx:112
 #: app/components/organization-members.tsx:326
@@ -36002,7 +36008,7 @@ msgstr "لا توجد خيارات مطابقة للفلاتر النشطة."
 msgid "No options yet."
 msgstr "لا توجد خيارات بعد."
 
-#: app/components/orders/order-history-tab.tsx:404
+#: app/components/orders/order-history-tab.tsx:387
 msgid "No orders match these filters."
 msgstr "لا توجد طلبات مطابقة لهذه الفلاتر."
 
@@ -36010,7 +36016,7 @@ msgstr "لا توجد طلبات مطابقة لهذه الفلاتر."
 msgid "No orders usually expected"
 msgstr "لا يُتوقع عادة وجود طلبات"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:419
+#: app/routes/_app+/$orgSlug_+/orders.tsx:441
 msgid "No orders yet"
 msgstr "لا توجد طلبات بعد"
 
@@ -36163,7 +36169,7 @@ msgstr "لا توجد نوافذ استلام مجدولة"
 msgid "No PIN at {first} yet"
 msgstr "لا يوجد رمز سري في {first} بعد"
 
-#: app/components/pos/terminals-manager.tsx:862
+#: app/components/pos/terminals-manager.tsx:863
 #: app/components/staff/access-tab.tsx:161
 msgid "No PIN yet"
 msgstr "لا يوجد رمز PIN بعد"
@@ -36245,7 +36251,7 @@ msgstr "لا توجد طلبات طباعة بعد"
 msgid "No printer at this location takes this ticket."
 msgstr "لا توجد طابعة في هذا الموقع تطبع هذه التذكرة."
 
-#: app/components/pos/printers-manager.tsx:361
+#: app/components/pos/printers-manager.tsx:362
 msgid "No printers yet."
 msgstr "لا توجد طابعات بعد."
 
@@ -36256,8 +36262,8 @@ msgstr "لا توجد مطبوعات بعد"
 #: app/components/pos/terminal-profiles.tsx:878
 #: app/components/pos/terminal-profiles.tsx:883
 #: app/components/pos/terminal-profiles.tsx:894
-#: app/components/pos/terminals-manager.tsx:1728
-#: app/components/pos/terminals-manager.tsx:1733
+#: app/components/pos/terminals-manager.tsx:1738
+#: app/components/pos/terminals-manager.tsx:1743
 msgid "No profile"
 msgstr "بدون ملف تعريفي"
 
@@ -36441,7 +36447,7 @@ msgstr "لا توجد ملاحظات محفوظة لـ {activeServiceName} بع�
 msgid "No saved templates yet. Design an email, then choose Save as template."
 msgstr "لا توجد قوالب محفوظة بعد. صمّم بريدًا إلكترونيًا، ثم اختر «حفظ كقالب»."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:123
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:124
 msgid "No scheduled count day"
 msgstr "لا يوجد يوم جرد مجدول"
 
@@ -36648,7 +36654,7 @@ msgstr "لا توجد قوالب بعد"
 msgid "No templates yet. Save a week you like and it will show up here."
 msgstr "لا توجد قوالب بعد. احفظ أسبوعًا يعجبك وسيظهر هنا."
 
-#: app/components/pos/terminals-manager.tsx:527
+#: app/components/pos/terminals-manager.tsx:528
 msgid "No terminals yet"
 msgstr "لا توجد أجهزة بيع بعد"
 
@@ -36947,7 +36953,7 @@ msgstr "لا شيء"
 #: app/components/menu/modifier-form.tsx:288
 #: app/components/menu/option-form.tsx:680
 #: app/components/orders/catering-details.tsx:90
-#: app/components/pos/printers-manager.tsx:737
+#: app/components/pos/printers-manager.tsx:753
 #: app/components/reservations/booking-sheet.tsx:87
 #: app/components/settings/cards/organization/site-theme-card.tsx:946
 #: app/components/staff/empty-value.tsx:14
@@ -37096,7 +37102,7 @@ msgstr "لم يتم الاختيار خلال 30 يومًا، لذلك حُذف�
 msgid "Not connected"
 msgstr "غير متصل"
 
-#: app/components/pos/printers-manager.tsx:94
+#: app/components/pos/printers-manager.tsx:95
 msgid "Not connected yet"
 msgstr "لم تتصل بعد"
 
@@ -37247,7 +37253,7 @@ msgstr "لم يتم التواصل بعد"
 msgid "Not received yet: <0>{0}</0>"
 msgstr "لم تُستلم بعد: <0>{0}</0>"
 
-#: app/components/pos/terminals-manager.tsx:676
+#: app/components/pos/terminals-manager.tsx:677
 msgid "Not required"
 msgstr "غير مطلوب"
 
@@ -37500,7 +37506,7 @@ msgstr "ملاحظة: التحقق من Discord يدوي حالياً. اتصل 
 msgid "notes"
 msgstr "ملاحظات"
 
-#: app/components/app-sidebar.tsx:350
+#: app/components/app-sidebar.tsx:351
 #: app/components/command-menu.tsx:97
 #: app/components/command-menu.tsx:402
 #: app/components/customers/person-notes-panel.tsx:61
@@ -37906,7 +37912,7 @@ msgstr "لم يُرمَ شيء في هذه الفترة. استخدم تسجيل
 msgid "Nothing was used between these two counts."
 msgstr "لم يُستخدم شيء بين هذين الجردين."
 
-#: app/components/pos/printers-manager.tsx:140
+#: app/components/pos/printers-manager.tsx:141
 msgid "Nothing yet"
 msgstr "لا شيء بعد"
 
@@ -37931,7 +37937,7 @@ msgstr "رسالة الإشعار"
 msgid "Notification Preferences"
 msgstr "تفضيلات الإشعارات"
 
-#: app/components/app-sidebar.tsx:820
+#: app/components/app-sidebar.tsx:821
 #: app/components/workspace-breadcrumb.tsx:67
 msgid "Notifications"
 msgstr "الإشعارات"
@@ -38180,7 +38186,7 @@ msgstr "تسجيل دون اتصال"
 msgid "Offline since {from} ({length} and counting)"
 msgstr "غير متصل منذ {from} ({length} وما زال مستمرًا)"
 
-#: app/components/pos/terminals-manager.tsx:1446
+#: app/components/pos/terminals-manager.tsx:1447
 msgid "Offline since {since}"
 msgstr "غير متصل منذ {since}"
 
@@ -38200,7 +38206,7 @@ msgstr "عنوان URL القديم (المصدر)"
 msgid "Older"
 msgstr "الأقدم"
 
-#: app/components/orders/order-history-tab.tsx:335
+#: app/components/orders/order-history-tab.tsx:318
 msgid "Oldest first"
 msgstr "الأقدم أولاً"
 
@@ -38552,10 +38558,10 @@ msgstr "بصل"
 #: app/components/chat/chat-view.tsx:609
 #: app/components/kiosk/kiosk-chrome.tsx:126
 #: app/components/orders/order-detail.tsx:1221
-#: app/components/orders/order-history-tab.tsx:273
-#: app/components/pos/printers-manager.tsx:89
+#: app/components/orders/order-history-tab.tsx:275
+#: app/components/pos/printers-manager.tsx:90
 #: app/components/pos/terminal-health.tsx:400
-#: app/components/pos/terminals-manager.tsx:1442
+#: app/components/pos/terminals-manager.tsx:1443
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:864
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:803
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:982
@@ -38680,7 +38686,7 @@ msgstr "الطلب عبر الإنترنت يوم {day} يعمل خارج ساع
 msgid "Online ordering reads each day on its own, so a row that ends after midnight is never open. Split it at midnight."
 msgstr "يقرأ الطلب عبر الإنترنت كل يوم على حدة، لذلك لا يكون الصف الذي ينتهي بعد منتصف الليل مفتوحًا أبدًا. قسّمه عند منتصف الليل."
 
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:152
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:170
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:137
 msgid "Online ordering uptime"
 msgstr "مدة تشغيل الطلب عبر الإنترنت"
@@ -38707,19 +38713,19 @@ msgstr "الطلبات عبر الإنترنت (كل المبيعات)"
 msgid "Online orders app"
 msgstr "تطبيق الطلبات عبر الإنترنت"
 
-#: app/components/pos/terminals-manager.tsx:1259
+#: app/components/pos/terminals-manager.tsx:1260
 msgid "Online orders off"
 msgstr "الطلبات الإلكترونية متوقفة"
 
-#: app/components/pos/terminals-manager.tsx:1258
+#: app/components/pos/terminals-manager.tsx:1259
 msgid "Online orders on"
 msgstr "الطلبات الإلكترونية مفعّلة"
 
-#: app/components/pos/terminals-manager.tsx:1257
+#: app/components/pos/terminals-manager.tsx:1258
 msgid "Online orders on {label}, off"
 msgstr "الطلبات الإلكترونية على {label}، متوقفة"
 
-#: app/components/pos/terminals-manager.tsx:1256
+#: app/components/pos/terminals-manager.tsx:1257
 msgid "Online orders on {label}, on"
 msgstr "الطلبات الإلكترونية على {label}، مفعّلة"
 
@@ -38955,11 +38961,11 @@ msgstr "الأدوار والأشخاص المحددون فقط"
 msgid "Only signed-in guests in this audience get the discount. Who is in an audience is worked out when the order is priced and never leaves your guests' region. A guest who is not signed in never qualifies."
 msgstr "يحصل على الخصم فقط الضيوف المسجّلون الدخول ضمن هذا الجمهور. تُحدَّد عضوية الجمهور عند تسعير الطلب ولا تغادر منطقة بيانات ضيوفك أبدًا. الضيف غير المسجّل الدخول لا يستفيد منه أبدًا."
 
-#: app/components/pos/printers-manager.tsx:736
+#: app/components/pos/printers-manager.tsx:752
 msgid "Only some stations"
 msgstr "بعض المحطات فقط"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:519
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:520
 msgid "Only someone with purchasing and organization settings access can change spending limits."
 msgstr "يمكن فقط لمن لديه صلاحية المشتريات وإعدادات المنشأة تغيير حدود الإنفاق."
 
@@ -39100,7 +39106,7 @@ msgstr "هل تريد فتح {routeTitle}؟"
 msgid "Open a copy in Canva to change anything freely. Bring it back with Import from Canva."
 msgstr "افتح نسخة في Canva لتعديل ما تشاء بحرية، ثم أعدها عبر الاستيراد من Canva."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:309
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:310
 msgid "Open a day in"
 msgstr "فتح يوم في"
 
@@ -39172,7 +39178,7 @@ msgstr "فتح تفاصيل {name}"
 msgid "Open dish"
 msgstr "افتح الطبق"
 
-#: app/components/pos/printers-manager.tsx:456
+#: app/components/pos/printers-manager.tsx:459
 msgid "Open drawer"
 msgstr "فتح الدرج"
 
@@ -39206,7 +39212,7 @@ msgstr "فتح الصورة المرفقة"
 msgid "Open in"
 msgstr "فتح في"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:324
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:325
 msgid "Open in Board"
 msgstr "افتح في اللوحة"
 
@@ -39219,7 +39225,7 @@ msgstr "فتح في تطبيق البريد"
 msgid "Open in new tab"
 msgstr "فتح في علامة تبويب جديدة"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:331
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:332
 msgid "Open in Timeline"
 msgstr "فتح في الجدول الزمني"
 
@@ -39474,7 +39480,7 @@ msgstr "افتح قائمة الانتظار لمعرفة من ينتظر."
 msgid "Open this on the tablet"
 msgstr "افتح هذا على الجهاز اللوحي"
 
-#: app/components/pos/terminals-manager.tsx:2025
+#: app/components/pos/terminals-manager.tsx:2035
 msgid "Open this on the terminal"
 msgstr "افتح هذا على جهاز البيع"
 
@@ -39836,7 +39842,7 @@ msgstr "اختياري. أقصى عدد من العناصر المخفَّضة �
 msgid "Optional. The most this discount gives in a week (Monday to Sunday), in <0>{currency}</0>. It pauses by itself when it is spent and starts again next week."
 msgstr "اختياري. أقصى ما يمنحه هذا الخصم في الأسبوع (من الاثنين إلى الأحد)، بالعملة <0>{currency}</0>. يتوقف تلقائيًا عند استنفاده ويستأنف الأسبوع القادم."
 
-#: app/components/app-sidebar.tsx:401
+#: app/components/app-sidebar.tsx:402
 #: app/components/discounts/discount-form.tsx:2122
 #: app/components/discounts/variant-filter.tsx:152
 #: app/components/discounts/variant-filter.tsx:169
@@ -39913,7 +39919,7 @@ msgstr "عصير برتقال"
 
 #: app/components/customers/person-orders-panel.tsx:160
 #: app/components/orders/order-detail.tsx:591
-#: app/components/orders/order-history-tab.tsx:372
+#: app/components/orders/order-history-tab.tsx:355
 #: app/components/pos/ticket-settings.tsx:653
 #: app/components/workspace-breadcrumb.tsx:127
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.deliveries.$deliveryId.tsx:284
@@ -40300,7 +40306,7 @@ msgstr "نافذة الطلب"
 msgid "orders"
 msgstr "طلبات"
 
-#: app/components/app-sidebar.tsx:413
+#: app/components/app-sidebar.tsx:414
 #: app/components/customers/people-list-screen.tsx:548
 #: app/components/customers/person-orders-panel.tsx:112
 #: app/components/customers/person-profile-screen.tsx:458
@@ -40313,7 +40319,7 @@ msgstr "طلبات"
 #: app/components/reports/monthly-results-screen.tsx:25
 #: app/components/roles/tenant-role-access-manager.tsx:167
 #: app/components/workspace-breadcrumb.tsx:12
-#: app/routes/_app+/$orgSlug_+/orders.tsx:243
+#: app/routes/_app+/$orgSlug_+/orders.tsx:266
 msgid "Orders"
 msgstr "الطلبات"
 
@@ -40326,7 +40332,7 @@ msgstr "الطلبات بعد النقر"
 msgid "Orders after a click: {ordersAfterClick}"
 msgstr "الطلبات بعد النقر: {ordersAfterClick}"
 
-#: app/components/pos/terminals-manager.tsx:1769
+#: app/components/pos/terminals-manager.tsx:1779
 msgid "Orders after midnight count towards the previous day until then, so a late service keeps one day's numbers and takings."
 msgstr "تُحسب الطلبات بعد منتصف الليل على اليوم السابق حتى هذا الوقت، فتبقى أرقام الطلبات والإيرادات للخدمة المتأخرة ضمن يوم واحد."
 
@@ -40415,7 +40421,7 @@ msgstr "الطلبات التي يتولاها شخص واحد في الساعة
 msgid "Orders open"
 msgstr "فتح الطلبات"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:498
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:499
 msgid "Orders over a limit wait for approval from a manager before sending. Leave blank for no limit."
 msgstr "الطلبات التي تتجاوز الحد تنتظر اعتماد المدير قبل الإرسال. اتركه فارغًا لعدم وجود حد."
 
@@ -40541,7 +40547,7 @@ msgstr "معرّف المؤسسة"
 msgid "Organize items into categories (e.g. Appetizers, Entrees, Drinks, Desserts)."
 msgstr "نظّم العناصر في تصنيفات (مثل المقبلات والأطباق الرئيسية والمشروبات والحلويات)."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:603
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:604
 msgid "Organize the shelves and walk order for this location, and group items you count together."
 msgstr "نظّم الأرفف وترتيب المرور لهذا الفرع، واجمع الأصناف التي تجردها معاً."
 
@@ -40662,7 +40668,7 @@ msgstr "في الطريق للتوصيل"
 msgid "Out of balance by {amount}"
 msgstr "غير متوازن بمقدار {amount}"
 
-#: app/components/pos/printers-manager.tsx:91
+#: app/components/pos/printers-manager.tsx:92
 #: app/components/pos/terminal-health.tsx:192
 msgid "Out of paper"
 msgstr "نفد الورق"
@@ -40910,13 +40916,13 @@ msgstr "انتقلت الساعات الإضافية بعد الموافقة ع�
 msgid "Overtime rules used to estimate hours and cost. Leave them off if you do not use them."
 msgstr "قواعد العمل الإضافي المستخدمة لتقدير الساعات والتكلفة. اتركها معطّلة إن لم تستخدمها."
 
-#: app/components/app-sidebar.tsx:374
-#: app/components/app-sidebar.tsx:490
-#: app/components/app-sidebar.tsx:628
+#: app/components/app-sidebar.tsx:375
+#: app/components/app-sidebar.tsx:491
+#: app/components/app-sidebar.tsx:629
 #: app/components/loyalty/loyalty-chrome.tsx:48
 #: app/components/reservations/detail-sheet.tsx:857
-#: app/components/reservations/host-subnav.tsx:130
-#: app/components/reservations/reservations-chrome.tsx:139
+#: app/components/reservations/host-subnav.tsx:129
+#: app/components/reservations/reservations-chrome.tsx:131
 #: app/components/staff/labor/labor-page.tsx:196
 #: app/components/workspace-breadcrumb.tsx:81
 #: app/routes/_app+/$orgSlug_+/menu+/_layout.tsx:70
@@ -41059,7 +41065,7 @@ msgstr "عنوان الصفحة"
 msgid "Page URL"
 msgstr "رابط الصفحة"
 
-#: app/components/app-sidebar.tsx:694
+#: app/components/app-sidebar.tsx:695
 #: app/components/command-menu.tsx:159
 #: app/components/workspace-breadcrumb.tsx:57
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:58
@@ -41129,7 +41135,7 @@ msgstr "الساعات المدفوعة كل يوم لفريقك بالكامل.
 msgid "Paid in full"
 msgstr "مدفوع بالكامل"
 
-#: app/components/orders/order-history-tab.tsx:288
+#: app/components/orders/order-history-tab.tsx:290
 msgid "Paid online"
 msgstr "مدفوع عبر الإنترنت"
 
@@ -41169,8 +41175,8 @@ msgstr "اربط جهاز Station أو شاشة مطبخ"
 msgid "Pair a tablet"
 msgstr "ربط جهاز لوحي"
 
-#: app/components/pos/terminals-manager.tsx:497
-#: app/components/pos/terminals-manager.tsx:1641
+#: app/components/pos/terminals-manager.tsx:498
+#: app/components/pos/terminals-manager.tsx:1651
 msgid "Pair a terminal"
 msgstr "إقران جهاز بيع"
 
@@ -41179,19 +41185,19 @@ msgstr "إقران جهاز بيع"
 msgid "Pair this tablet"
 msgstr "ربط هذا الجهاز اللوحي"
 
-#: app/components/pos/terminals-manager.tsx:529
+#: app/components/pos/terminals-manager.tsx:530
 msgid "Pair your first terminal to start taking walk-in orders."
 msgstr "اقرن أول جهاز بيع لبدء استقبال طلبات الزبائن داخل المطعم."
 
-#: app/components/pos/terminals-manager.tsx:537
+#: app/components/pos/terminals-manager.tsx:538
 msgid "Paired terminals"
 msgstr "أجهزة البيع المقترنة"
 
-#: app/components/pos/terminals-manager.tsx:2065
+#: app/components/pos/terminals-manager.tsx:2075
 msgid "Pairing code"
 msgstr "رمز الإقران"
 
-#: app/components/pos/terminals-manager.tsx:2065
+#: app/components/pos/terminals-manager.tsx:2075
 #: app/components/staff/kiosk-manager.tsx:764
 msgid "Pairing link"
 msgstr "رابط الربط"
@@ -41216,7 +41222,7 @@ msgstr "أكواب ورقية"
 msgid "Paper form"
 msgstr "نموذج ورقي"
 
-#: app/components/pos/printers-manager.tsx:714
+#: app/components/pos/printers-manager.tsx:730
 msgid "Paper width"
 msgstr "عرض الورق"
 
@@ -41364,7 +41370,7 @@ msgstr "مفاتيح المرور"
 msgid "Passkeys are a secure, passwordless way to sign in using your device's biometrics."
 msgstr "مفاتيح المرور هي طريقة آمنة وبدون كلمة مرور لتسجيل الدخول باستخدام القياسات الحيوية لجهازك."
 
-#: app/components/pos/printers-manager.tsx:548
+#: app/components/pos/printers-manager.tsx:553
 #: app/components/settings/password-form.tsx:112
 #: app/routes/_auth+/login.tsx:856
 #: app/routes/_auth+/onboarding.tsx:473
@@ -41607,7 +41613,7 @@ msgid "Pay and register"
 msgstr "ادفع وسجّل"
 
 #: app/components/orders/order-detail.tsx:1218
-#: app/components/orders/order-history-tab.tsx:289
+#: app/components/orders/order-history-tab.tsx:291
 msgid "Pay at handoff"
 msgstr "الدفع عند التسليم"
 
@@ -41687,7 +41693,7 @@ msgstr "يدفع إلكترونيًا"
 #: app/components/locations/location-catering-card.tsx:313
 #: app/components/orders/order-detail.tsx:603
 #: app/components/orders/order-detail.tsx:1208
-#: app/components/orders/order-history-tab.tsx:280
+#: app/components/orders/order-history-tab.tsx:282
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:219
 msgid "Payment"
 msgstr "الدفعة"
@@ -41772,7 +41778,7 @@ msgstr "الدفع قيد الانتظار"
 
 #: app/components/reservations/policies/policies-screen.tsx:264
 #: app/components/workspace-breadcrumb.tsx:89
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:392
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:395
 msgid "Payment policies"
 msgstr "سياسات الدفع"
 
@@ -41804,7 +41810,7 @@ msgstr "الدفع قيد المراجعة"
 msgid "Payment window expired before it was paid."
 msgstr "انتهت مهلة الدفع قبل إتمامه."
 
-#: app/components/app-sidebar.tsx:787
+#: app/components/app-sidebar.tsx:788
 #: app/components/reservations/payment-panel.tsx:452
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:125
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:206
@@ -42208,7 +42214,7 @@ msgstr "الهاتف"
 msgid "Phone (with country code)"
 msgstr "الهاتف (مع رمز الدولة)"
 
-#: app/components/app-sidebar.tsx:556
+#: app/components/app-sidebar.tsx:557
 #: app/components/command-menu.tsx:127
 #: app/components/phone-agent/settings-nav.tsx:78
 #: app/components/reports/monthly-results-screen.tsx:51
@@ -42519,7 +42525,7 @@ msgstr "اختر قائمة"
 msgid "Pick a location"
 msgstr "اختر موقعاً"
 
-#: app/components/pos/terminals-manager.tsx:1749
+#: app/components/pos/terminals-manager.tsx:1759
 msgid "Pick a profile to start from its settings instead of choosing them one by one."
 msgstr "اختر ملفًا تعريفيًا لتبدأ بإعداداته بدلًا من اختيارها واحدًا واحدًا."
 
@@ -42654,9 +42660,9 @@ msgstr "مخللات"
 #: app/components/locations/location-catering-card.tsx:348
 #: app/components/orders/catering-panel.tsx:788
 #: app/components/orders/order-detail.tsx:804
-#: app/components/orders/order-history-tab.tsx:258
+#: app/components/orders/order-history-tab.tsx:260
 #: app/components/orders/slot-limits-panel.tsx:164
-#: app/routes/_app+/$orgSlug_+/orders.tsx:533
+#: app/routes/_app+/$orgSlug_+/orders.tsx:555
 #: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1059
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:446
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:531
@@ -42738,21 +42744,21 @@ msgstr "تم تعيين الرمز"
 msgid "PIN set on {setOn}"
 msgstr "تم تعيين الرمز في {setOn}"
 
-#: app/components/pos/terminals-manager.tsx:336
+#: app/components/pos/terminals-manager.tsx:337
 msgid "PIN sign-in is off. The terminal updates the next time it connects."
 msgstr "تسجيل الدخول برمز PIN متوقف. سيتحدّث الجهاز عند اتصاله في المرة القادمة."
 
-#: app/components/pos/terminals-manager.tsx:333
+#: app/components/pos/terminals-manager.tsx:334
 msgid "PIN sign-in is on. The terminal updates the next time it connects."
 msgstr "تسجيل الدخول برمز PIN مفعّل. سيتحدّث الجهاز عند اتصاله في المرة القادمة."
 
-#: app/components/pos/terminals-manager.tsx:621
-#: app/components/pos/terminals-manager.tsx:633
+#: app/components/pos/terminals-manager.tsx:622
+#: app/components/pos/terminals-manager.tsx:634
 msgid "PIN sign-in off"
 msgstr "تسجيل الدخول برمز PIN متوقف"
 
-#: app/components/pos/terminals-manager.tsx:619
-#: app/components/pos/terminals-manager.tsx:631
+#: app/components/pos/terminals-manager.tsx:620
+#: app/components/pos/terminals-manager.tsx:632
 msgid "PIN sign-in on"
 msgstr "تسجيل الدخول برمز PIN مفعّل"
 
@@ -43433,7 +43439,7 @@ msgstr "البادئة (اختياري)"
 msgid "Preload"
 msgstr "التحميل المسبق"
 
-#: app/components/app-sidebar.tsx:461
+#: app/components/app-sidebar.tsx:462
 #: app/components/inventory/inventory-chrome.tsx:30
 #: app/components/inventory/inventory-chrome.tsx:55
 #: app/components/workspace-breadcrumb.tsx:95
@@ -43468,7 +43474,7 @@ msgstr "يُنصح بالودائع المدفوعة مسبقًا في هذه ا
 msgid "Prepaid deposits are recommended in this region. Saved-card fees depend on the guest's bank and may need the guest to confirm."
 msgstr "يُنصح بالودائع المدفوعة مسبقًا في هذه المنطقة. تعتمد رسوم البطاقات المحفوظة على مصرف الضيف وقد تتطلب تأكيده."
 
-#: app/components/orders/order-history-tab.tsx:242
+#: app/components/orders/order-history-tab.tsx:244
 #: app/utils/orders/status-label.ts:9
 msgid "Preparing"
 msgstr "قيد التحضير"
@@ -43541,7 +43547,7 @@ msgstr "تم الضغط على {key}"
 msgid "Pressing 0 won't reach anyone until you set a staff phone number above."
 msgstr "الضغط على 0 لن يصل إلى أي أحد حتى تضبط رقم هاتف الفريق أعلاه."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:262
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:263
 msgid "Prev"
 msgstr "السابق"
 
@@ -43892,7 +43898,7 @@ msgstr "طباعة"
 msgid "Print a cancellation slip when an order is cancelled"
 msgstr "طباعة قسيمة إلغاء عند إلغاء الطلب"
 
-#: app/components/pos/printers-manager.tsx:448
+#: app/components/pos/printers-manager.tsx:451
 msgid "Print a test ticket"
 msgstr "طباعة تذكرة تجريبية"
 
@@ -43917,11 +43923,11 @@ msgstr "اطبع كوبونات"
 msgid "Print designs"
 msgstr "تصاميم الطباعة"
 
-#: app/components/pos/printers-manager.tsx:781
+#: app/components/pos/printers-manager.tsx:804
 msgid "Print food-safety labels here (2 inch)"
 msgstr "اطبع ملصقات سلامة الغذاء هنا (بوصتان)"
 
-#: app/components/pos/printers-manager.tsx:764
+#: app/components/pos/printers-manager.tsx:784
 msgid "Print guest receipts"
 msgstr "طباعة إيصالات الضيوف"
 
@@ -43952,7 +43958,7 @@ msgstr "طلبات الطباعة"
 msgid "Print proof"
 msgstr "بروفة الطباعة"
 
-#: app/components/app-sidebar.tsx:542
+#: app/components/app-sidebar.tsx:543
 #: app/components/command-menu.tsx:113
 #: app/components/command-menu.tsx:122
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:46
@@ -43984,12 +43990,12 @@ msgstr "يُطبع على الإيصالات. حروف وأرقام فقط؛ ا�
 msgid "Printed QR code"
 msgstr "رمز QR مطبوع"
 
-#: app/components/pos/printers-manager.tsx:704
+#: app/components/pos/printers-manager.tsx:720
 msgid "Printer type"
 msgstr "نوع الطابعة"
 
-#: app/components/pos/printers-manager.tsx:326
-#: app/components/pos/printers-manager.tsx:332
+#: app/components/pos/printers-manager.tsx:327
+#: app/components/pos/printers-manager.tsx:333
 msgid "Printers"
 msgstr "الطابعات"
 
@@ -43997,7 +44003,7 @@ msgstr "الطابعات"
 msgid "Printing"
 msgstr "قيد الطباعة"
 
-#: app/components/pos/printers-manager.tsx:347
+#: app/components/pos/printers-manager.tsx:348
 msgid "Printing is switched off on this node. Printers stay connected but print nothing until it is switched back on."
 msgstr "الطباعة متوقفة على هذه العقدة. تبقى الطابعات متصلة لكنها لا تطبع شيئاً حتى تُعاد."
 
@@ -44067,7 +44073,7 @@ msgstr "مشكلة"
 msgid "Problem"
 msgstr "المشكلة"
 
-#: app/components/pos/printers-manager.tsx:93
+#: app/components/pos/printers-manager.tsx:94
 msgid "Problem reported"
 msgstr "تم الإبلاغ عن مشكلة"
 
@@ -44076,7 +44082,7 @@ msgstr "تم الإبلاغ عن مشكلة"
 msgid "Problem reports"
 msgstr "بلاغات المشكلات"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:257
+#: app/routes/_app+/$orgSlug_+/orders.tsx:280
 msgid "Problems"
 msgstr "المشكلات"
 
@@ -44106,7 +44112,7 @@ msgstr "خضار وفواكه"
 msgid "Product mix"
 msgstr "تشكيلة المنتجات"
 
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:145
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:163
 msgid "Product mix and sales by category"
 msgstr "تشكيلة المنتجات والمبيعات حسب الفئة"
 
@@ -44126,11 +44132,11 @@ msgstr "بدأ الإنتاج، لذلك لم يعد بالإمكان إلغاء
 msgid "Products that can replace each other, like two brands of olive oil. Sales use the first one, then the next when it runs out. Each keeps its own count, pack and price."
 msgstr "منتجات يمكن أن يحل بعضها محل بعض، مثل علامتين من زيت الزيتون. تستخدم المبيعات الأول ثم التالي عندما ينفد. يحتفظ كل منتج بجرده وعبوته وسعره."
 
-#: app/components/app-sidebar.tsx:174
+#: app/components/app-sidebar.tsx:175
 #: app/components/customers/person-marketing-card.tsx:61
 #: app/components/pos/terminal-profiles.tsx:852
-#: app/components/pos/terminals-manager.tsx:1717
-#: app/components/pos/terminals-manager.tsx:1725
+#: app/components/pos/terminals-manager.tsx:1727
+#: app/components/pos/terminals-manager.tsx:1735
 #: app/components/staff/staff-profile-page.tsx:97
 #: app/components/user-dropdown.tsx:54
 #: app/routes/_auth+/onboarding_.$provider.tsx:284
@@ -44166,7 +44172,7 @@ msgstr "تم حفظ الملف التعريفي."
 msgid "Profile Settings"
 msgstr "إعدادات الملف الشخصي"
 
-#: app/components/app-sidebar.tsx:633
+#: app/components/app-sidebar.tsx:634
 #: app/components/loyalty/loyalty-chrome.tsx:54
 msgid "Program"
 msgstr "البرنامج"
@@ -44540,7 +44546,7 @@ msgstr "عدد المشتريات لكل بطاقة دفع وبريد إلكتر
 msgid "Purchases the payment provider flags as higher risk wait here until you approve them or refund the buyer."
 msgstr "المشتريات التي يصنّفها مزوّد الدفع على أنها عالية المخاطر تنتظر هنا حتى توافق عليها أو تعيد المبلغ للمشتري."
 
-#: app/components/app-sidebar.tsx:454
+#: app/components/app-sidebar.tsx:455
 #: app/components/inventory/inventory-chrome.tsx:29
 #: app/components/inventory/inventory-chrome.tsx:51
 #: app/components/workspace-breadcrumb.tsx:94
@@ -44551,7 +44557,7 @@ msgstr "المشتريات"
 msgid "Purchasing is off, so nothing was drafted."
 msgstr "المشتريات متوقفة، لذا لم يُنشأ شيء."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:496
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:497
 msgid "Purchasing spending limits"
 msgstr "حدود إنفاق المشتريات"
 
@@ -44670,7 +44676,7 @@ msgstr "رمز QR يفتح صفحة الربط"
 msgid "QR code that opens this job"
 msgstr "رمز QR يفتح هذه الوظيفة"
 
-#: app/components/pos/terminals-manager.tsx:2046
+#: app/components/pos/terminals-manager.tsx:2056
 msgid "QR code that pairs the terminal"
 msgstr "رمز QR لإقران جهاز البيع"
 
@@ -44695,7 +44701,7 @@ msgstr "إعدادات الطلب عبر QR"
 msgid "QR poster"
 msgstr "ملصق QR"
 
-#: app/components/orders/order-history-tab.tsx:274
+#: app/components/orders/order-history-tab.tsx:276
 #: app/utils/loyalty/loyalty-labels.ts:119
 msgid "QR tab"
 msgstr "حساب QR"
@@ -44704,7 +44710,7 @@ msgstr "حساب QR"
 msgid "QR table"
 msgstr "طاولة QR"
 
-#: app/components/app-sidebar.tsx:806
+#: app/components/app-sidebar.tsx:807
 #: app/components/command-menu.tsx:117
 #: app/routes/_app+/$orgSlug_+/settings+/qr-ordering.tsx:109
 #: app/routes/_app+/$orgSlug_+/settings+/qr-tables.tsx:53
@@ -44878,7 +44884,7 @@ msgstr "اذكر وقت الانتظار المتوقع ثم أضف المجمو
 msgid "Quote this party {quotedText}. They would be number {position} in line."
 msgstr "أخبر هذه المجموعة بانتظار {quotedText}. سيكون ترتيبهم رقم {position} في الطابور."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:471
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:474
 msgid "Quote waits and message guests when tables are full."
 msgstr "قدّم أوقات الانتظار وراسل الضيوف عندما تمتلئ الطاولات."
 
@@ -44947,15 +44953,15 @@ msgstr "شكر التقييم"
 msgid "Re-check"
 msgstr "إعادة الفحص"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:582
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:585
 msgid "Re-derive future reservation times"
 msgstr "إعادة احتساب أوقات الحجوزات المستقبلية"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:561
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:564
 msgid "Re-derive future reservation times so upcoming bookings keep their intended local wall-clock seating time."
 msgstr "أعد احتساب أوقات الحجوزات المستقبلية حتى تحتفظ الحجوزات القادمة بوقت الجلوس المحلي المقصود."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:580
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:583
 msgid "Re-deriving…"
 msgstr "جارٍ إعادة الاحتساب…"
 
@@ -45070,11 +45076,11 @@ msgstr "قراءة السياسة"
 msgid "Read-only"
 msgstr "قراءة فقط"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:545
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:548
 msgid "Read-only (impersonation)"
 msgstr "للقراءة فقط (انتحال صلاحية)"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:547
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:550
 msgid "Read-only access"
 msgstr "صلاحية القراءة فقط"
 
@@ -45140,7 +45146,7 @@ msgstr "جارٍ قراءة قائمتك…"
 msgid "Reading…"
 msgstr "جارٍ القراءة…"
 
-#: app/components/orders/order-history-tab.tsx:243
+#: app/components/orders/order-history-tab.tsx:245
 #: app/components/orders/order-steps-activity.ts:14
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:570
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1115
@@ -45280,7 +45286,7 @@ msgstr "صورة الإيصال (اختياري)"
 msgid "Receipt printer"
 msgstr "طابعة الإيصالات"
 
-#: app/components/pos/printers-manager.tsx:138
+#: app/components/pos/printers-manager.tsx:139
 msgid "Receipts"
 msgstr "الإيصالات"
 
@@ -45294,7 +45300,7 @@ msgstr "يمكن للإيصالات طباعة رمز يفتح هذه الصفح
 msgid "Receive"
 msgstr "استلام"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:245
+#: app/routes/_app+/$orgSlug_+/orders.tsx:268
 msgid "Receive and manage menu and drop orders. Updates refresh every 15 seconds."
 msgstr "استلم طلبات القائمة والطروحات وأدرها. تُحدَّث البيانات كل 15 ثانية."
 
@@ -45711,7 +45717,7 @@ msgstr "نوع إعادة التوجيه"
 msgid "Redirected"
 msgstr "تمت إعادة التوجيه"
 
-#: app/components/app-sidebar.tsx:727
+#: app/components/app-sidebar.tsx:728
 #: app/components/command-menu.tsx:162
 #: app/components/workspace-breadcrumb.tsx:61
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:139
@@ -45772,14 +45778,14 @@ msgstr "إعادة توزيع الحجوزات اللاحقة"
 
 #: app/components/dashboard/tile-freshness.tsx:65
 #: app/components/mailbox/reviews-tab.tsx:611
-#: app/components/reservations/host-subnav.tsx:375
-#: app/components/reservations/host-subnav.tsx:395
+#: app/components/reservations/host-subnav.tsx:366
+#: app/components/reservations/host-subnav.tsx:386
 #: app/components/reservations/waitlist/waitlist-screen.tsx:81
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:1230
 #: app/components/staff/timeclock-today.tsx:172
 #: app/routes/_app+/$orgSlug_+/loyalty+/activity.tsx:401
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:247
-#: app/routes/_app+/$orgSlug_+/orders.tsx:301
+#: app/routes/_app+/$orgSlug_+/orders.tsx:324
 #: app/routes/_app+/$orgSlug_+/payments+/_index.tsx:165
 #: app/routes/_app+/$orgSlug_+/payments+/$payoutId.tsx:346
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:362
@@ -45817,7 +45823,7 @@ msgstr "تحديث المعاينة"
 msgid "Refresh reviews"
 msgstr "تحديث التقييمات"
 
-#: app/components/reservations/host-subnav.tsx:395
+#: app/components/reservations/host-subnav.tsx:386
 msgid "Refresh. {updated}"
 msgstr "تحديث. {updated}"
 
@@ -45843,7 +45849,7 @@ msgstr "استرداد {refundLabel} لهذه الأسطر"
 msgid "Refund amount"
 msgstr "مبلغ الاسترداد"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:556
+#: app/routes/_app+/$orgSlug_+/orders.tsx:578
 msgid "Refund failed"
 msgstr "فشل الاسترداد"
 
@@ -45876,7 +45882,7 @@ msgstr "استرداد: {names}"
 msgid "Refund online orders"
 msgstr "استرداد مبالغ الطلبات عبر الإنترنت"
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:552
+#: app/routes/_app+/$orgSlug_+/orders.tsx:574
 #: app/utils/reservations/payments-view.ts:35
 msgid "Refund pending"
 msgstr "استرداد قيد الانتظار"
@@ -46273,7 +46279,7 @@ msgstr "تذكير قبل الحجز"
 msgid "Reminder status"
 msgstr "حالة التذكير"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:436
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:437
 msgid "Reminder time (24h)"
 msgstr "وقت التذكير (24 ساعة)"
 
@@ -46301,8 +46307,8 @@ msgstr "الإزالة غير منشورة"
 #: app/components/orders/catering-panel.tsx:993
 #: app/components/orders/order-actions-panels.tsx:414
 #: app/components/phone-agent/phone-number-dialogs.tsx:178
-#: app/components/pos/printers-manager.tsx:472
-#: app/components/pos/terminals-manager.tsx:584
+#: app/components/pos/printers-manager.tsx:475
+#: app/components/pos/terminals-manager.tsx:585
 #: app/components/reservations/experiences/experience-editor.tsx:1005
 #: app/components/settings/cards/alert-settings-card.tsx:562
 #: app/components/settings/cards/organization/email-sending-card.tsx:154
@@ -46370,7 +46376,7 @@ msgid "Remove {itemName}"
 msgstr "إزالة {itemName}"
 
 #: app/components/chat/chat-compose-dialog.tsx:129
-#: app/components/pos/terminals-manager.tsx:1021
+#: app/components/pos/terminals-manager.tsx:1022
 #: app/components/reservations/experiences/schedule-sheet.tsx:295
 msgid "Remove {label}"
 msgstr "إزالة {label}"
@@ -46379,7 +46385,7 @@ msgstr "إزالة {label}"
 msgid "Remove {name}"
 msgstr "إزالة {name}"
 
-#: app/components/pos/terminals-manager.tsx:1016
+#: app/components/pos/terminals-manager.tsx:1017
 msgid "Remove {name} as manager"
 msgstr "إزالة {name} من المديرين"
 
@@ -46537,7 +46543,7 @@ msgstr "إزالة السطر"
 msgid "Remove link"
 msgstr "إزالة الرابط"
 
-#: app/components/pos/terminals-manager.tsx:884
+#: app/components/pos/terminals-manager.tsx:885
 msgid "Remove manager"
 msgstr "إزالة المدير"
 
@@ -46659,7 +46665,7 @@ msgstr "إزالة أعضاء الفريق"
 msgid "Remove template {templateName}"
 msgstr "إزالة القالب {templateName}"
 
-#: app/components/pos/terminals-manager.tsx:999
+#: app/components/pos/terminals-manager.tsx:1000
 msgid "Remove terminal"
 msgstr "إزالة الجهاز"
 
@@ -46733,7 +46739,7 @@ msgstr "إزالة هذه المهمة؟"
 msgid "Remove this template?"
 msgstr "إزالة هذا القالب؟"
 
-#: app/components/pos/terminals-manager.tsx:982
+#: app/components/pos/terminals-manager.tsx:983
 msgid "Remove this terminal?"
 msgstr "إزالة هذا الجهاز؟"
 
@@ -46758,7 +46764,7 @@ msgid "Remove your tracking tags before turning the banner off: they need visito
 msgstr "أزل علامات التتبع قبل إيقاف الشريط: فهي تحتاج إلى موافقة الزوار."
 
 #: app/components/menu/menu-review-card.tsx:86
-#: app/components/pos/printers-manager.tsx:95
+#: app/components/pos/printers-manager.tsx:96
 #: app/components/settings/cards/organization/customer-app-card.tsx:35
 #: app/components/staff/kiosk-manager.tsx:296
 #: app/routes/_app+/$orgSlug_+/menu+/history.$snapshotId.tsx:105
@@ -47132,7 +47138,7 @@ msgstr "قوالب التقارير"
 msgid "Reported {reported}"
 msgstr "تم الإبلاغ {reported}"
 
-#: app/components/app-sidebar.tsx:343
+#: app/components/app-sidebar.tsx:344
 #: app/components/command-menu.tsx:96
 #: app/components/roles/tenant-role-access-manager.tsx:202
 #: app/components/workspace-breadcrumb.tsx:18
@@ -47227,7 +47233,7 @@ msgstr "الطلبات التي أرسلتها إلى دعم Menuza والردو
 msgid "Requests your team has sent to Menuza support, and the replies."
 msgstr "الطلبات التي أرسلها فريقك إلى دعم Menuza والردود عليها."
 
-#: app/components/pos/terminals-manager.tsx:1027
+#: app/components/pos/terminals-manager.tsx:1028
 msgid "Require a cash drawer shift before {label} sells"
 msgstr "اشتراط وردية درج نقد قبل أن تبيع {label}"
 
@@ -47235,8 +47241,8 @@ msgstr "اشتراط وردية درج نقد قبل أن تبيع {label}"
 msgid "Require a manager at the till"
 msgstr "يتطلب مديرًا عند الصندوق"
 
-#: app/components/pos/terminals-manager.tsx:593
-#: app/components/pos/terminals-manager.tsx:1785
+#: app/components/pos/terminals-manager.tsx:594
+#: app/components/pos/terminals-manager.tsx:1795
 msgid "Require a staff PIN"
 msgstr "طلب رمز PIN للموظف"
 
@@ -47244,7 +47250,7 @@ msgstr "طلب رمز PIN للموظف"
 msgid "Require re-authorization to reconnect"
 msgstr "يتطلب إعادة التفويض لإعادة الاتصال"
 
-#: app/components/pos/terminals-manager.tsx:668
+#: app/components/pos/terminals-manager.tsx:669
 msgid "Require shifts"
 msgstr "اشتراط الورديات"
 
@@ -47372,10 +47378,10 @@ msgid "Reservation records will be deleted too"
 msgstr "سيتم حذف سجلات الحجوزات أيضاً"
 
 #: ../../packages/reports/src/ui/report-labels.ts:160
-#: app/components/app-sidebar.tsx:576
+#: app/components/app-sidebar.tsx:577
 #: app/components/customers/person-marketing-card.tsx:50
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:40
-#: app/components/pos/terminals-manager.tsx:1838
+#: app/components/pos/terminals-manager.tsx:1848
 #: app/components/reports/monthly-results-screen.tsx:59
 #: app/components/roles/tenant-role-access-manager.tsx:455
 #: app/components/settings/cards/alert-settings-card.tsx:47
@@ -47395,19 +47401,19 @@ msgstr "الحجوزات متوقفة لهذه المنظمة."
 msgid "Reservations manager"
 msgstr "مدير الحجوزات"
 
-#: app/components/pos/terminals-manager.tsx:1235
+#: app/components/pos/terminals-manager.tsx:1236
 msgid "Reservations off"
 msgstr "الحجوزات متوقفة"
 
-#: app/components/pos/terminals-manager.tsx:1234
+#: app/components/pos/terminals-manager.tsx:1235
 msgid "Reservations on"
 msgstr "الحجوزات مفعّلة"
 
-#: app/components/pos/terminals-manager.tsx:1233
+#: app/components/pos/terminals-manager.tsx:1234
 msgid "Reservations on {label}, off"
 msgstr "الحجوزات على {label}، متوقفة"
 
-#: app/components/pos/terminals-manager.tsx:1232
+#: app/components/pos/terminals-manager.tsx:1233
 msgid "Reservations on {label}, on"
 msgstr "الحجوزات على {label}، مفعّلة"
 
@@ -47419,11 +47425,11 @@ msgstr "الحجوزات مفتوحة"
 msgid "Reservations role presets"
 msgstr "قوالب أدوار الحجوزات"
 
-#: app/components/reservations/reservations-chrome.tsx:206
+#: app/components/reservations/reservations-chrome.tsx:183
 msgid "Reservations sections"
 msgstr "أقسام الحجوزات"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:610
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:613
 msgid "Reservations setup sections"
 msgstr "أقسام إعداد الحجوزات"
 
@@ -47501,7 +47507,7 @@ msgstr "Reset counters"
 msgid "Reset draft"
 msgstr "إعادة تعيين المسودة"
 
-#: app/components/orders/order-history-tab.tsx:342
+#: app/components/orders/order-history-tab.tsx:325
 msgid "Reset filters"
 msgstr "إعادة تعيين الفلاتر"
 
@@ -47644,9 +47650,9 @@ msgstr "حجم المطعم"
 msgid "Restaurant Size"
 msgstr "حجم المطعم"
 
-#: app/components/app-sidebar.tsx:186
+#: app/components/app-sidebar.tsx:187
 #: app/components/nav-user.tsx:212
-#: app/components/team-switcher.tsx:266
+#: app/components/team-switcher.tsx:143
 #: app/routes/_app+/organizations.tsx:192
 msgid "Restaurants"
 msgstr "المطاعم"
@@ -48136,7 +48142,7 @@ msgstr "كافئ العملاء الدائمين بما يصل إلى {LOYALTY_M
 msgid "Reward type"
 msgstr "نوع المكافأة"
 
-#: app/components/app-sidebar.tsx:638
+#: app/components/app-sidebar.tsx:639
 #: app/components/loyalty/loyalty-chrome.tsx:60
 msgid "Rewards"
 msgstr "المكافآت"
@@ -48191,7 +48197,7 @@ msgstr "اسم الدور"
 msgid "Roles"
 msgstr "الأدوار"
 
-#: app/components/app-sidebar.tsx:761
+#: app/components/app-sidebar.tsx:762
 #: app/components/workspace-breadcrumb.tsx:65
 msgid "Roles & access"
 msgstr "الأدوار والصلاحيات"
@@ -48299,7 +48305,7 @@ msgstr "القاعدة"
 
 #: app/routes/_app+/$orgSlug_+/menu+/modifiers._index.tsx:415
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:701
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:377
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:380
 msgid "Rules"
 msgstr "القواعد"
 
@@ -48502,7 +48508,7 @@ msgstr "المبيعات"
 msgid "Sales ({currency})"
 msgstr "المبيعات ({currency})"
 
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:136
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:154
 msgid "Sales and service reports"
 msgstr "تقارير المبيعات والخدمة"
 
@@ -48552,8 +48558,8 @@ msgstr "مبيعات من رسائلك الإلكترونية والنصية"
 msgid "Sales goals"
 msgstr "أهداف المبيعات"
 
-#: app/components/pos/terminals-manager.tsx:751
-#: app/components/pos/terminals-manager.tsx:755
+#: app/components/pos/terminals-manager.tsx:752
+#: app/components/pos/terminals-manager.tsx:756
 msgid "Sales held for review"
 msgstr "مبيعات محجوزة للمراجعة"
 
@@ -48672,7 +48678,7 @@ msgid "Sans"
 msgstr "بدون زوائد"
 
 #: app/components/loyalty/promotion-dialog.tsx:557
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:221
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:222
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:282
 #: app/utils/reservations/experiences-view.ts:70
 #: app/utils/reservations/setup-api.ts:463
@@ -48688,7 +48694,7 @@ msgid "Saturation"
 msgstr "التشبع"
 
 #: app/components/phone-agent/business-details-section.tsx:29
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:130
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:131
 #: app/utils/location/hours-warnings.ts:31
 #: app/utils/reservations/experiences-view.ts:70
 #: app/utils/reservations/setup-api.ts:464
@@ -49030,12 +49036,12 @@ msgid "Save Service Notes"
 msgstr "حفظ ملاحظات الخدمة"
 
 #: app/routes/_app+/$orgSlug_+/gift-cards+/settings.tsx:263
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:487
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:488
 #: app/routes/_app+/$orgSlug_+/marketing+/settings.tsx:326
 msgid "Save settings"
 msgstr "حفظ الإعدادات"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:569
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:570
 msgid "Save spending limits"
 msgstr "حفظ حدود الإنفاق"
 
@@ -49266,9 +49272,9 @@ msgid "Saved. Terminals using this profile update next time they connect."
 msgstr "تم الحفظ. تتحدّث أجهزة البيع المستخدمة لهذا الملف عند اتصالها في المرة القادمة."
 
 #: app/components/pos/terminal-profiles.tsx:836
-#: app/components/pos/terminals-manager.tsx:356
-#: app/components/pos/terminals-manager.tsx:375
-#: app/components/pos/terminals-manager.tsx:394
+#: app/components/pos/terminals-manager.tsx:357
+#: app/components/pos/terminals-manager.tsx:376
+#: app/components/pos/terminals-manager.tsx:395
 msgid "Saved. The terminal updates the next time it connects."
 msgstr "تم الحفظ. تتحدّث نقطة البيع عند اتصالها التالي."
 
@@ -49455,7 +49461,7 @@ msgstr "اذكر السبب. يُحفظ مع البطاقة."
 msgid "Scan QR Code or Enter Setup Key"
 msgstr "مسح رمز QR أو إدخال مفتاح الإعداد"
 
-#: app/components/pos/terminals-manager.tsx:2029
+#: app/components/pos/terminals-manager.tsx:2039
 msgid "Scan the code with the device's camera, or open the link in its browser. It works once."
 msgstr "امسح الرمز بكاميرا الجهاز، أو افتح الرابط في متصفحه. يعمل مرة واحدة فقط."
 
@@ -49477,7 +49483,7 @@ msgid "Scans: {0} this month"
 msgstr "عمليات المسح: {0} هذا الشهر"
 
 #: ../../packages/marketing/src/components/campaign-form.tsx:682
-#: app/components/app-sidebar.tsx:666
+#: app/components/app-sidebar.tsx:667
 #: app/components/command-menu.tsx:147
 #: app/components/hiring/interview-dialog.tsx:287
 #: app/components/my-schedule/my-schedule-page.tsx:216
@@ -49550,7 +49556,7 @@ msgstr "الجدولة لوقت لاحق"
 msgid "Schedule limited-time menu drops with inventory limits and pickup slots."
 msgstr "جدولة طروحات القائمة محدودة الوقت مع حدود المخزون وفترات الاستلام."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:580
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:581
 msgid "Schedule quick counts of your key items and full counts, and choose who is responsible for each one."
 msgstr "جدول عمليات جرد سريعة لأصنافك الرئيسية وعمليات جرد كاملة، واختر المسؤول عن كل منها."
 
@@ -49616,7 +49622,7 @@ msgstr "جُدولت تلقائيًا. يمكنك تعديلها أو إلغاؤ
 msgid "Scheduled Changeover"
 msgstr "التبديل المجدول"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:410
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:411
 msgid "Scheduled count day"
 msgstr "يوم الجرد المجدول"
 
@@ -49662,7 +49668,7 @@ msgid "Scheduled reminders avoid these hours (location time). Confirmations and 
 msgstr "تتجنب التذكيرات المجدولة هذه الساعات (بتوقيت الموقع). تُرسل التأكيدات والرسائل الفورية الأخرى دائماً على الفور."
 
 #: app/components/reports/report-schedules-screen.tsx:210
-#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:178
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:196
 msgid "Scheduled reports"
 msgstr "التقارير المجدولة"
 
@@ -49726,7 +49732,7 @@ msgstr "مأكولات بحرية"
 msgid "Seamless white backdrop, soft even light"
 msgstr "خلفية بيضاء سلسة وإضاءة ناعمة متساوية"
 
-#: app/components/app-sidebar.tsx:262
+#: app/components/app-sidebar.tsx:263
 #: app/components/phone-agent/call-search.tsx:196
 #: app/components/website/domain/buy-card.tsx:314
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:305
@@ -49734,7 +49740,7 @@ msgstr "خلفية بيضاء سلسة وإضاءة ناعمة متساوية"
 msgid "Search"
 msgstr "بحث"
 
-#: app/components/orders/order-history-tab.tsx:199
+#: app/components/orders/order-history-tab.tsx:201
 msgid "Search (order #, guest, phone, dish)"
 msgstr "بحث (رقم الطلب، الضيف، الهاتف، الطبق)"
 
@@ -49862,6 +49868,10 @@ msgstr "البحث في العناصر"
 msgid "Search items to exclude"
 msgstr "البحث في عناصر للاستثناء"
 
+#: app/components/location-switcher.tsx:121
+msgid "Search locations…"
+msgstr "ابحث في المواقع…"
+
 #: app/components/media-library/media-library-picker.tsx:251
 #: app/routes/_app+/$orgSlug_+/media.tsx:1487
 msgid "Search media"
@@ -49919,7 +49929,7 @@ msgstr "ابحث أو صفِّ لتضييق القائمة."
 msgid "Search or jump to…"
 msgstr "ابحث أو انتقل إلى…"
 
-#: app/components/orders/order-history-tab.tsx:208
+#: app/components/orders/order-history-tab.tsx:210
 msgid "Search orders…"
 msgstr "ابحث في الطلبات…"
 
@@ -50008,11 +50018,15 @@ msgstr "ابحث في عناصرك وأدخل عدد العبوات التي و�
 msgid "Search your items and enter how many packs came."
 msgstr "ابحث في عناصرك وأدخل عدد العبوات التي وصلت."
 
+#: app/components/location-switcher.tsx:118
+msgid "Search your locations"
+msgstr "ابحث في مواقعك"
+
 #: app/routes/_app+/organizations.tsx:206
 msgid "Search..."
 msgstr "البحث..."
 
-#: app/components/app-sidebar.tsx:1104
+#: app/components/app-sidebar.tsx:1106
 msgid "Search…"
 msgstr "بحث…"
 
@@ -50262,7 +50276,7 @@ msgstr "طبقة الأقسام وتعيين المسؤولين"
 #: app/components/workspace-breadcrumb.tsx:86
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.sections.tsx:477
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.sections.tsx:663
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:436
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:439
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6202
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6203
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6775
@@ -50273,7 +50287,7 @@ msgstr "الأقسام"
 msgid "Secure your account with an extra verification step"
 msgstr "أمّن حسابك بخطوة تحقق إضافية"
 
-#: app/components/app-sidebar.tsx:180
+#: app/components/app-sidebar.tsx:181
 #: app/routes/mcp+/authorize.tsx:459
 msgid "Security"
 msgstr "الأمان"
@@ -50658,7 +50672,7 @@ msgstr "اختر عنصرًا لتقديم مجموعة الإضافات هذه.
 msgid "Select an option to add to this modifier group."
 msgstr "اختر خيارًا لإضافته إلى مجموعة الإضافات هذه."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:354
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:355
 msgid "Select any day cell to open that business date in the Board or Timeline."
 msgstr "اختر أي يوم لفتح ذلك التاريخ في اللوحة أو الجدول الزمني."
 
@@ -51177,7 +51191,7 @@ msgstr "أُرسل <0>{sent}</0>"
 msgid "Sent <0>{sent}</0>"
 msgstr "المُرسل <0>{sent}</0>"
 
-#: app/components/pos/terminals-manager.tsx:1378
+#: app/components/pos/terminals-manager.tsx:1379
 msgid "Sent after another terminal took the tab over"
 msgstr "أُرسل بعد أن تولّت نقطة بيع أخرى هذا الحساب"
 
@@ -51198,7 +51212,7 @@ msgstr "يُرسل قبل موعد الحجز بالمدة المحددة أدن
 msgid "Sent by email to people who have an address on file."
 msgstr "يُرسل بالبريد الإلكتروني إلى من لديهم عنوان بريد محفوظ."
 
-#: app/components/pos/terminals-manager.tsx:1386
+#: app/components/pos/terminals-manager.tsx:1387
 msgid "Sent for a location this terminal is not paired to"
 msgstr "أُرسل لفرع غير مرتبط بنقطة البيع هذه"
 
@@ -51291,7 +51305,7 @@ msgstr "النادل"
 msgid "Server / Section Label"
 msgstr "اسم النادل / القسم"
 
-#: app/components/pos/printers-manager.tsx:536
+#: app/components/pos/printers-manager.tsx:541
 msgid "Server address"
 msgstr "عنوان الخادم"
 
@@ -51352,7 +51366,7 @@ msgstr "رسوم الخدمة: {checkoutMessage}"
 msgid "Service name is required."
 msgstr "اسم فترة الخدمة مطلوب."
 
-#: app/components/reservations/host-subnav.tsx:282
+#: app/components/reservations/host-subnav.tsx:273
 msgid "Service notes"
 msgstr "ملاحظات الخدمة"
 
@@ -51393,11 +51407,11 @@ msgid "Service updated."
 msgstr "تم تحديث فترة الخدمة."
 
 #: app/components/workspace-breadcrumb.tsx:87
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:404
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:407
 msgid "Services"
 msgstr "الخدمات"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:408
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:411
 msgid "Services & turn times"
 msgstr "الخدمات وأوقات الدوران"
 
@@ -51654,15 +51668,15 @@ msgstr "جارٍ الإعداد"
 msgid "Setting up DNS"
 msgstr "إعداد DNS"
 
-#: app/components/app-sidebar.tsx:567
-#: app/components/app-sidebar.tsx:613
-#: app/components/app-sidebar.tsx:734
+#: app/components/app-sidebar.tsx:568
+#: app/components/app-sidebar.tsx:614
+#: app/components/app-sidebar.tsx:735
 #: app/components/command-menu.tsx:426
 #: app/components/command-menu.tsx:459
 #: app/components/media-library/photo-studio-dialog.tsx:714
 #: app/components/phone-agent/agent-details.tsx:316
-#: app/components/reservations/reservations-chrome.tsx:100
-#: app/components/reservations/reservations-chrome.tsx:151
+#: app/components/reservations/reservations-chrome.tsx:92
+#: app/components/reservations/reservations-chrome.tsx:143
 #: app/components/staff/labor/labor-page.tsx:199
 #: app/components/workspace-breadcrumb.tsx:13
 #: app/routes/_app+/$orgSlug_+/gift-cards+/_layout.tsx:62
@@ -51906,8 +51920,8 @@ msgstr "Shift مع السهم لأعلى أو لليمين يجعل الوردي
 msgid "Shifts"
 msgstr "الورديات"
 
-#: app/components/pos/terminals-manager.tsx:666
-#: app/components/pos/terminals-manager.tsx:674
+#: app/components/pos/terminals-manager.tsx:667
+#: app/components/pos/terminals-manager.tsx:675
 msgid "Shifts required"
 msgstr "الورديات مطلوبة"
 
@@ -51956,7 +51970,7 @@ msgstr "تُشحن إلى عنوان في الولايات المتحدة. تر�
 msgid "Shipping"
 msgstr "الشحن"
 
-#: app/components/app-sidebar.tsx:782
+#: app/components/app-sidebar.tsx:783
 #: app/components/workspace-breadcrumb.tsx:69
 #: app/utils/people/people-view.ts:96
 msgid "Shop"
@@ -52053,7 +52067,7 @@ msgstr "إظهار شارة \"شائع\" في القوائم."
 msgid "Show {label}"
 msgstr "إظهار: {label}"
 
-#: app/components/pos/terminals-manager.tsx:921
+#: app/components/pos/terminals-manager.tsx:922
 msgid "Show {removedCount} removed"
 msgstr "عرض {removedCount} من الأجهزة المُزالة"
 
@@ -52251,7 +52265,7 @@ msgstr "إظهار العنوان"
 msgid "Show the changes"
 msgstr "عرض التغييرات"
 
-#: app/components/pos/printers-manager.tsx:771
+#: app/components/pos/printers-manager.tsx:794
 msgid "Show the delivery address on delivery tickets"
 msgstr "عرض عنوان التوصيل على تذاكر التوصيل"
 
@@ -52908,7 +52922,7 @@ msgstr "حسابات التواصل الاجتماعي"
 msgid "Social links"
 msgstr "روابط التواصل الاجتماعي"
 
-#: app/components/app-sidebar.tsx:532
+#: app/components/app-sidebar.tsx:533
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:122
 #: app/routes/_app+/$orgSlug_+/marketing+/social._index.tsx:145
 msgid "Social media"
@@ -53274,7 +53288,7 @@ msgstr "حدث خطأ ما. حاول مرة أخرى."
 msgid "Something's wrong"
 msgstr "هناك خطأ"
 
-#: app/components/orders/order-history-tab.tsx:327
+#: app/components/orders/order-history-tab.tsx:310
 msgid "Sort"
 msgstr "الترتيب"
 
@@ -53367,7 +53381,7 @@ msgstr "تم تحديث اليوم الخاص."
 msgid "Special days"
 msgstr "الأيام الخاصة"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:416
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:419
 msgid "Special days & blocks"
 msgstr "الأيام الخاصة والإغلاقات"
 
@@ -53439,7 +53453,7 @@ msgstr "تنبيه الإنفاق"
 msgid "Spending alert and limit"
 msgstr "تنبيه الإنفاق والحد"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:265
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:266
 msgid "Spending limits saved."
 msgstr "تم حفظ حدود الإنفاق."
 
@@ -53483,7 +53497,7 @@ msgstr "تفرّع المسار بناءً على قواعد (صحيح / خاط�
 msgid "Split shift"
 msgstr "وردية مقسّمة"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:438
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:441
 msgid "Split the floor between servers so each one owns a group of tables."
 msgstr "قسّم الصالة بين النُّدُل ليتولى كل واحد مجموعة طاولات."
 
@@ -53513,7 +53527,7 @@ msgstr "جدول البيانات"
 msgid "Square"
 msgstr "مربع"
 
-#: app/components/app-sidebar.tsx:650
+#: app/components/app-sidebar.tsx:651
 #: app/components/command-menu.tsx:141
 #: app/components/customers/person-marketing-card.tsx:67
 #: app/components/orders/refund-labels.ts:29
@@ -53537,7 +53551,7 @@ msgstr "موظف على جهاز طرفي"
 msgid "Staff can now see an estimate of their pay."
 msgstr "يستطيع الموظفون الآن رؤية تقدير أجرهم."
 
-#: app/components/pos/terminals-manager.tsx:1810
+#: app/components/pos/terminals-manager.tsx:1820
 msgid "Staff clock in and out on this terminal with their PIN, even while it is locked."
 msgstr "يسجّل الموظفون حضورهم وانصرافهم على هذا الجهاز برمزهم السري، حتى وهو مقفل."
 
@@ -53679,12 +53693,12 @@ msgstr "طلب توظيف دائم"
 msgid "Star"
 msgstr "تمييز بنجمة"
 
-#: app/components/pos/printers-manager.tsx:393
-#: app/components/pos/printers-manager.tsx:706
+#: app/components/pos/printers-manager.tsx:396
+#: app/components/pos/printers-manager.tsx:722
 msgid "Star CloudPRNT"
 msgstr "Star CloudPRNT"
 
-#: app/components/pos/printers-manager.tsx:560
+#: app/components/pos/printers-manager.tsx:565
 msgid "Star CloudPRNT: turn on CloudPRNT, paste the address as the server URL, and enter the password under Basic authentication (any user name)."
 msgstr "Star CloudPRNT: فعّل CloudPRNT، والصق العنوان كعنوان الخادم، وأدخل كلمة المرور ضمن المصادقة الأساسية (أي اسم مستخدم)."
 
@@ -53997,7 +54011,7 @@ msgstr "الولاية أو المنطقة"
 msgid "Station"
 msgstr "Station"
 
-#: app/components/pos/terminals-manager.tsx:1200
+#: app/components/pos/terminals-manager.tsx:1201
 msgid "Station apps"
 msgstr "تطبيقات المحطة"
 
@@ -54013,7 +54027,7 @@ msgstr "لا تطبع Station هذه التذكرة بعد: فهي تحتاج إ
 msgid "Station phone order"
 msgstr "طلب هاتفي عبر ستيشن"
 
-#: app/components/pos/terminals-manager.tsx:481
+#: app/components/pos/terminals-manager.tsx:482
 msgid "Station terminals"
 msgstr "أجهزة Station"
 
@@ -54021,7 +54035,7 @@ msgstr "أجهزة Station"
 msgid "Station till (POS)"
 msgstr "نقطة البيع (Station)"
 
-#: app/components/pos/printers-manager.tsx:745
+#: app/components/pos/printers-manager.tsx:761
 msgid "Stations"
 msgstr "المحطات"
 
@@ -54036,8 +54050,8 @@ msgstr "الإحصائيات"
 #: app/components/inventory/stock-list.tsx:202
 #: app/components/menu/menu-bulk-edit-sheet.tsx:603
 #: app/components/orders/order-detail.tsx:1250
-#: app/components/orders/order-history-tab.tsx:233
-#: app/components/orders/order-history-tab.tsx:378
+#: app/components/orders/order-history-tab.tsx:235
+#: app/components/orders/order-history-tab.tsx:361
 #: app/components/reports/report-schedules-screen.tsx:277
 #: app/components/reservations/experiences/experiences-screen.tsx:292
 #: app/components/roles/tenant-role-access-manager.tsx:1358
@@ -54171,10 +54185,10 @@ msgstr "لم يُربط بعد. سنفرج عنه بعد {daysLeft} يومًا �
 msgid "Still used in"
 msgstr "لا يزال مستخدمًا في"
 
-#: app/components/app-sidebar.tsx:442
+#: app/components/app-sidebar.tsx:443
 #: app/components/inventory/inventory-chrome.tsx:27
 #: app/components/inventory/inventory-chrome.tsx:43
-#: app/components/pos/terminals-manager.tsx:1867
+#: app/components/pos/terminals-manager.tsx:1877
 #: app/components/workspace-breadcrumb.tsx:92
 msgid "Stock"
 msgstr "المخزون الحالي"
@@ -54213,19 +54227,19 @@ msgstr "صنف المخزون"
 msgid "Stock items"
 msgstr "أصناف المخزون"
 
-#: app/components/pos/terminals-manager.tsx:1248
+#: app/components/pos/terminals-manager.tsx:1249
 msgid "Stock off"
 msgstr "المخزون متوقف"
 
-#: app/components/pos/terminals-manager.tsx:1247
+#: app/components/pos/terminals-manager.tsx:1248
 msgid "Stock on"
 msgstr "المخزون مفعّل"
 
-#: app/components/pos/terminals-manager.tsx:1246
+#: app/components/pos/terminals-manager.tsx:1247
 msgid "Stock on {label}, off"
 msgstr "المخزون على {label}، متوقف"
 
-#: app/components/pos/terminals-manager.tsx:1245
+#: app/components/pos/terminals-manager.tsx:1246
 msgid "Stock on {label}, on"
 msgstr "المخزون على {label}، مفعّل"
 
@@ -54303,7 +54317,7 @@ msgstr "إيقاف الدفع عبر الإنترنت، الحساب {number}، 
 msgid "Stop preview"
 msgstr "إيقاف المعاينة"
 
-#: app/components/pos/terminals-manager.tsx:1026
+#: app/components/pos/terminals-manager.tsx:1027
 msgid "Stop requiring cash drawer shifts on {label}"
 msgstr "إيقاف اشتراط ورديات درج النقد في {label}"
 
@@ -54368,13 +54382,13 @@ msgstr "اسم منطقة التخزين"
 
 #: app/components/inventory/counting-screen.tsx:683
 #: app/components/workspace-breadcrumb.tsx:97
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:616
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:617
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.areas.tsx:161
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.tsx:295
 msgid "Storage areas"
 msgstr "مناطق التخزين"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:601
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:602
 msgid "Storage areas & count lists"
 msgstr "مناطق التخزين وقوائم الجرد"
 
@@ -54570,7 +54584,7 @@ msgstr "تاريخ الإرسال"
 msgid "Submitted on {submittedAtLabel}."
 msgstr "تم التقديم في {submittedAtLabel}."
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:422
+#: app/routes/_app+/$orgSlug_+/orders.tsx:444
 msgid "Submitted orders will appear here."
 msgstr "ستظهر الطلبات المُرسلة هنا."
 
@@ -54738,7 +54752,7 @@ msgid "Summer promo"
 msgstr "عرض الصيف"
 
 #: app/components/loyalty/promotion-dialog.tsx:551
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:215
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:216
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:276
 #: app/utils/reservations/experiences-view.ts:71
 #: app/utils/reservations/setup-api.ts:427
@@ -54746,7 +54760,7 @@ msgid "Sun"
 msgstr "الأحد"
 
 #: app/components/phone-agent/business-details-section.tsx:30
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:124
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:125
 #: app/utils/location/hours-warnings.ts:33
 #: app/utils/reservations/experiences-view.ts:71
 #: app/utils/reservations/setup-api.ts:428
@@ -54941,7 +54955,7 @@ msgstr "مزامنة الصور"
 msgid "Synced {lastSync}"
 msgstr "تمت المزامنة {lastSync}"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:633
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:634
 msgid "Synced from your location configuration for counts, deliveries, and dish margin calculations."
 msgstr "تتم مزامنتها من إعدادات الفرع للجرد والاستلامات وحسابات هامش الأطباق."
 
@@ -55022,8 +55036,8 @@ msgstr "تم إنشاء الطاولة {createdTableLabel}."
 #: app/components/qr/open-tabs.tsx:369
 #: app/components/qr/open-tabs.tsx:1059
 #: app/components/qr/open-tabs.tsx:1147
-#: app/routes/_app+/$orgSlug_+/orders.tsx:497
-#: app/routes/_app+/$orgSlug_+/orders.tsx:530
+#: app/routes/_app+/$orgSlug_+/orders.tsx:519
+#: app/routes/_app+/$orgSlug_+/orders.tsx:552
 msgid "Table {label}"
 msgstr "طاولة {label}"
 
@@ -55200,7 +55214,7 @@ msgstr "تم إنشاء حظر الطاولة/المنطقة."
 msgid "Tables"
 msgstr "الطاولات"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:430
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:433
 msgid "Tables & areas"
 msgstr "الطاولات والمناطق"
 
@@ -55473,7 +55487,7 @@ msgstr "الهدف {target}، غير مطبَّق"
 msgid "Target <0>{targetText}</0>"
 msgstr "الهدف <0>{targetText}</0>"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:387
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:388
 msgid "Target food cost (%)"
 msgstr "تكلفة الغذاء المستهدفة (%)"
 
@@ -55525,12 +55539,12 @@ msgstr "الضريبة (10%)"
 
 #: app/components/orders/order-actions-panels.tsx:226
 #: app/components/orders/order-actions-panels.tsx:292
-#: app/components/orders/order-history-tab.tsx:294
-#: app/components/orders/order-history-tab.tsx:419
+#: app/components/orders/order-history-tab.tsx:296
+#: app/components/orders/order-history-tab.tsx:402
 msgid "Tax exempt"
 msgstr "معفى من الضريبة"
 
-#: app/components/orders/order-history-tab.tsx:302
+#: app/components/orders/order-history-tab.tsx:304
 msgid "Tax exempt only"
 msgstr "المعفى من الضريبة فقط"
 
@@ -55555,7 +55569,7 @@ msgstr "تمت إزالة الضريبة. يمكنك الآن استرداد {0}
 msgid "Tax-exempt certificate"
 msgstr "شهادة الإعفاء الضريبي"
 
-#: app/components/orders/order-history-tab.tsx:303
+#: app/components/orders/order-history-tab.tsx:305
 msgid "Taxable only"
 msgstr "الخاضع للضريبة فقط"
 
@@ -55568,7 +55582,7 @@ msgid "Teal"
 msgstr "فيروزي"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:163
-#: app/components/app-sidebar.tsx:656
+#: app/components/app-sidebar.tsx:657
 #: app/components/command-menu.tsx:145
 #: app/components/staff/announcements/announcements-page.tsx:103
 #: app/components/staff/schedule/day-timeline.tsx:475
@@ -55754,7 +55768,7 @@ msgid "Template saved."
 msgstr "تم حفظ القالب."
 
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:298
-#: app/components/app-sidebar.tsx:518
+#: app/components/app-sidebar.tsx:519
 #: app/components/staff/schedule/templates-dialog.tsx:80
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:333
 msgid "Templates"
@@ -55796,11 +55810,11 @@ msgstr "إعادة توجيه مؤقتة"
 msgid "Terminal {terminalLabel}. Expected cash in drawer: {expectedCashText}. Closing cannot be undone."
 msgstr "الجهاز {terminalLabel}. النقد المتوقع في الدرج: {expectedCashText}. لا يمكن التراجع عن الإغلاق."
 
-#: app/components/pos/terminals-manager.tsx:1666
+#: app/components/pos/terminals-manager.tsx:1676
 msgid "Terminal code"
 msgstr "رمز الجهاز"
 
-#: app/components/pos/terminals-manager.tsx:2002
+#: app/components/pos/terminals-manager.tsx:2012
 msgid "Terminal paired"
 msgstr "تم إقران الجهاز"
 
@@ -55809,7 +55823,7 @@ msgstr "تم إقران الجهاز"
 msgid "Terminal profiles"
 msgstr "الملفات التعريفية لأجهزة البيع"
 
-#: app/components/app-sidebar.tsx:796
+#: app/components/app-sidebar.tsx:797
 #: app/components/workspace-breadcrumb.tsx:70
 msgid "Terminals"
 msgstr "أجهزة البيع"
@@ -55822,7 +55836,7 @@ msgstr "نقاط البيع المرتبطة بالهيئة"
 msgid "Terminals on this profile follow these settings. A terminal can still override a single one."
 msgstr "تتبع أجهزة البيع على هذا الملف هذه الإعدادات. ويمكن لجهاز أن يتجاوز إعدادًا واحدًا."
 
-#: app/components/pos/terminals-manager.tsx:484
+#: app/components/pos/terminals-manager.tsx:485
 msgid "Terminals take walk-in orders in the restaurant, even without internet, and send them here when they reconnect. Pair a tablet or a waiter's phone with a one-time code."
 msgstr "تستقبل أجهزة البيع طلبات الزبائن داخل المطعم، حتى بدون إنترنت، وترسلها إلى هنا عند عودة الاتصال. اقرن جهازًا لوحيًا أو هاتف نادل برمز يُستخدم مرة واحدة."
 
@@ -57058,7 +57072,7 @@ msgstr "الإعدادات غير صالحة. راجع الحقول وحاول �
 msgid "The confirmation could not be sent."
 msgstr "تعذّر إرسال التأكيد."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:457
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:460
 msgid "The confirmations and reminders guests receive."
 msgstr "رسائل التأكيد والتذكير التي يتلقاها الضيوف."
 
@@ -57202,7 +57216,7 @@ msgstr "تعذّرت قراءة التاريخ."
 msgid "The dates, days and seating times this experience runs."
 msgstr "التواريخ والأيام وأوقات الجلوس التي تعمل فيها هذه التجربة."
 
-#: app/components/reservations/reservations-chrome.tsx:128
+#: app/components/reservations/reservations-chrome.tsx:120
 msgid "The day by table and time."
 msgstr "اليوم حسب الطاولة والوقت."
 
@@ -57310,7 +57324,7 @@ msgstr "تعذّر إنشاء التنزيل"
 msgid "The drafting tool could not help right now. Write it yourself or try again."
 msgstr "تعذّرت مساعدة أداة الكتابة الآن. اكتب الوصف بنفسك أو حاول مرة أخرى."
 
-#: app/components/pos/printers-manager.tsx:247
+#: app/components/pos/printers-manager.tsx:248
 msgid "The drawer opened."
 msgstr "فُتح الدرج."
 
@@ -57633,7 +57647,7 @@ msgstr "تُنشر تغييرات الترويسة والتذييل والمظه
 msgid "The header, footer and theme go back to what is live. This cannot be undone."
 msgstr "تعود الترويسة والتذييل والمظهر إلى ما هو منشور. لا يمكن التراجع عن هذا."
 
-#: app/components/pos/terminals-manager.tsx:1842
+#: app/components/pos/terminals-manager.tsx:1852
 msgid "The host stand for this location: today’s floor, arrivals, walk-ins and the waitlist."
 msgstr "مكتب الاستقبال لهذا الموقع: مخطط اليوم، والقادمون، والزبائن بدون حجز، وقائمة الانتظار."
 
@@ -57835,7 +57849,7 @@ msgstr "الفقرة الرئيسية في بريدك الإلكتروني."
 msgid "The MCP client will only have access to data from the selected organization"
 msgstr "سيتمكن عميل MCP من الوصول فقط إلى بيانات المنظمة المحددة"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:410
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:413
 msgid "The meal periods guests can book and how long they keep a table."
 msgstr "فترات الوجبات التي يمكن الحجز فيها ومدة بقاء الضيوف على الطاولة."
 
@@ -58332,37 +58346,37 @@ msgstr "تعذّر إنشاء ملف الطباعة. حاول مرة أخرى ب
 msgid "The print window opens. Choose Save as PDF to keep a file."
 msgstr "تُفتح نافذة الطباعة. اختر «حفظ كملف PDF» للاحتفاظ بملف."
 
-#: app/components/pos/printers-manager.tsx:264
+#: app/components/pos/printers-manager.tsx:265
 msgid "The printer could not print it."
 msgstr "تعذّرت الطباعة على الطابعة."
 
-#: app/components/pos/printers-manager.tsx:113
-#: app/components/pos/printers-manager.tsx:263
+#: app/components/pos/printers-manager.tsx:114
+#: app/components/pos/printers-manager.tsx:264
 msgid "The printer cover is open."
 msgstr "غطاء الطابعة مفتوح."
 
-#: app/components/pos/printers-manager.tsx:273
+#: app/components/pos/printers-manager.tsx:274
 msgid "The printer did not pick it up. Check that it is connected."
 msgstr "لم تستلمها الطابعة. تأكد من أنها متصلة."
 
-#: app/components/pos/printers-manager.tsx:776
+#: app/components/pos/printers-manager.tsx:799
 msgid "The printer has an Arabic font"
 msgstr "الطابعة تدعم الخط العربي"
 
-#: app/components/pos/printers-manager.tsx:108
+#: app/components/pos/printers-manager.tsx:109
 msgid "The printer has not connected yet. Enter the address and password in its cloud printing settings."
 msgstr "لم تتصل الطابعة بعد. أدخل العنوان وكلمة المرور في إعدادات الطباعة السحابية لديها."
 
-#: app/components/pos/printers-manager.tsx:104
+#: app/components/pos/printers-manager.tsx:105
 msgid "The printer is disconnected. Check its power and network, then try again."
 msgstr "الطابعة غير متصلة. تحقق من الطاقة والشبكة ثم حاول مرة أخرى."
 
-#: app/components/pos/printers-manager.tsx:111
-#: app/components/pos/printers-manager.tsx:261
+#: app/components/pos/printers-manager.tsx:112
+#: app/components/pos/printers-manager.tsx:262
 msgid "The printer is out of paper."
 msgstr "نفد الورق من الطابعة."
 
-#: app/components/pos/printers-manager.tsx:115
+#: app/components/pos/printers-manager.tsx:116
 msgid "The printer reported a problem."
 msgstr "أبلغت الطابعة عن مشكلة."
 
@@ -58650,7 +58664,7 @@ msgstr "فشل التحقق الأمني. يرجى المحاولة مرة أخ�
 msgid "The sender name can be up to 64 characters and cannot contain @, <, >, quotes, commas or line breaks."
 msgstr "يمكن أن يصل اسم المرسل إلى 64 حرفًا ولا يجوز أن يحتوي على @ أو < أو > أو علامات اقتباس أو فواصل أو أسطر جديدة."
 
-#: app/components/pos/terminals-manager.tsx:1388
+#: app/components/pos/terminals-manager.tsx:1389
 msgid "The server could not apply it"
 msgstr "لم يتمكن الخادم من تطبيقه"
 
@@ -58814,7 +58828,7 @@ msgstr "ستصبح الطاولة أو المنطقة قابلة للحجز مج
 msgid "The table or area cannot be booked during this window."
 msgstr "لا يمكن حجز الطاولة أو المنطقة خلال هذه الفترة."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:431
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:434
 msgid "The tables guests sit at, grouped into dining areas."
 msgstr "الطاولات التي يجلس عليها الضيوف، مجمّعة في مناطق جلوس."
 
@@ -58838,15 +58852,15 @@ msgstr "تعذّر تغيير الوسم. حاول مرة أخرى."
 msgid "The tasks a new hire starts with. Due dates count from the day they are hired."
 msgstr "المهام التي يبدأ بها الموظف الجديد. تُحسب تواريخ الاستحقاق من يوم توظيفه."
 
-#: app/components/pos/terminals-manager.tsx:1788
+#: app/components/pos/terminals-manager.tsx:1798
 msgid "The terminal locks when idle and each order records who took it. Staff need a PIN set under Staff."
 msgstr "يُقفل الجهاز عند عدم الاستخدام ويسجّل كل طلب من أخذه. يحتاج الموظفون إلى رمز PIN من قسم الموظفين."
 
-#: app/components/pos/terminals-manager.tsx:1744
+#: app/components/pos/terminals-manager.tsx:1754
 msgid "The terminal starts with this profile's apps, PIN, shift and display settings. You can override one later."
 msgstr "يبدأ جهاز البيع بتطبيقات هذا الملف التعريفي وإعدادات PIN والوردية والعرض. ويمكنك تجاوز أحدها لاحقًا."
 
-#: app/components/pos/terminals-manager.tsx:1376
+#: app/components/pos/terminals-manager.tsx:1377
 msgid "The terminal's app may be out of date"
 msgstr "قد يكون تطبيق نقطة البيع قديمًا"
 
@@ -58866,11 +58880,11 @@ msgstr "تعذّر إجراء المكالمة التجريبية. حاول مر
 msgid "The test could not be sent. Try again."
 msgstr "تعذّر إرسال الرسالة التجريبية. حاول مرة أخرى."
 
-#: app/components/pos/printers-manager.tsx:288
+#: app/components/pos/printers-manager.tsx:289
 msgid "The test could not start."
 msgstr "تعذّر بدء الاختبار."
 
-#: app/components/pos/printers-manager.tsx:248
+#: app/components/pos/printers-manager.tsx:249
 msgid "The test ticket printed."
 msgstr "طُبعت التذكرة التجريبية."
 
@@ -59059,7 +59073,7 @@ msgstr "السمة"
 msgid "Then: {name}"
 msgstr "ثم: {name}"
 
-#: app/components/app-sidebar.tsx:117
+#: app/components/app-sidebar.tsx:118
 msgid "There are <0>{daysRemaining} days</0> left in your trial. Get in touch with questions or feedback."
 msgstr "باقي <0>{daysRemaining} أيام</0> في فترة التجربة. تواصل معنا إذا كان لديك أي أسئلة أو ملاحظات."
 
@@ -59655,7 +59669,7 @@ msgstr "هذا الخيار مشترك مع أطباق أخرى، لذلك ست�
 msgid "This client will have access to:"
 msgstr "سيتمكن هذا العميل من الوصول إلى:"
 
-#: app/components/pos/terminals-manager.tsx:2058
+#: app/components/pos/terminals-manager.tsx:2068
 #: app/components/staff/kiosk-manager.tsx:757
 msgid "This code expired. Make a new one."
 msgstr "انتهت صلاحية هذا الرمز. أنشئ رمزًا جديدًا."
@@ -59664,7 +59678,7 @@ msgstr "انتهت صلاحية هذا الرمز. أنشئ رمزًا جديد�
 msgid "This code is listed twice."
 msgstr "هذا الرمز مذكور مرتين."
 
-#: app/components/pos/terminals-manager.tsx:2056
+#: app/components/pos/terminals-manager.tsx:2066
 msgid "This code was removed. Make a new one."
 msgstr "أُزيل هذا الرمز. أنشئ رمزًا جديدًا."
 
@@ -60412,6 +60426,10 @@ msgstr "تُفتح هذه الصفحة من الرابط في رسالة الج�
 msgid "This page targets: {keywords}"
 msgstr "تستهدف هذه الصفحة: {keywords}"
 
+#: app/components/location-switcher.tsx:239
+msgid "This page works on one location at a time."
+msgstr "تعمل هذه الصفحة على موقع واحد في كل مرة."
+
 #: app/utils/reservations/waitlist-errors.ts:17
 msgid "This party is no longer on the waitlist. The list has been reloaded."
 msgstr "لم تعد هذه المجموعة في قائمة الانتظار. أُعيد تحميل القائمة."
@@ -60598,7 +60616,7 @@ msgstr "هذه المطبوعة تصميم جاهز: تُطبع تمامًا ك�
 msgid "This print or size cannot be shipped right now."
 msgstr "لا يمكن شحن هذه المطبوعة أو هذا المقاس الآن."
 
-#: app/components/pos/printers-manager.tsx:259
+#: app/components/pos/printers-manager.tsx:260
 msgid "This printer does not support that."
 msgstr "هذه الطابعة لا تدعم ذلك."
 
@@ -61061,7 +61079,7 @@ msgid "through {groupName}"
 msgstr "عبر {groupName}"
 
 #: app/components/loyalty/promotion-dialog.tsx:555
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:219
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:220
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:280
 #: app/utils/reservations/experiences-view.ts:68
 #: app/utils/reservations/setup-api.ts:451
@@ -61069,7 +61087,7 @@ msgid "Thu"
 msgstr "الخميس"
 
 #: app/components/phone-agent/business-details-section.tsx:27
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:128
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:129
 #: app/utils/location/hours-warnings.ts:27
 #: app/utils/reservations/experiences-view.ts:68
 #: app/utils/reservations/setup-api.ts:452
@@ -61100,7 +61118,7 @@ msgstr "نوع التذكرة"
 msgid "Ticketed"
 msgstr "بتذاكر"
 
-#: app/components/reservations/reservations-chrome.tsx:148
+#: app/components/reservations/reservations-chrome.tsx:140
 msgid "Ticketed events and set menus guests can book."
 msgstr "فعاليات بتذاكر وقوائم محددة يمكن للضيوف حجزها."
 
@@ -61227,9 +61245,9 @@ msgstr "بطاقات الدوام (CSV)"
 msgid "Time cards: {timeCardCount} (not included in the backup)"
 msgstr "بطاقات الدوام: {timeCardCount} (غير مشمولة في النسخة الاحتياطية)"
 
-#: app/components/app-sidebar.tsx:661
+#: app/components/app-sidebar.tsx:662
 #: app/components/command-menu.tsx:146
-#: app/components/pos/terminals-manager.tsx:1806
+#: app/components/pos/terminals-manager.tsx:1816
 #: app/components/workspace-breadcrumb.tsx:30
 #: app/routes/_app+/$orgSlug_+/staff+/timeclock.tsx:54
 msgid "Time clock"
@@ -61239,19 +61257,19 @@ msgstr "ساعة الدوام"
 msgid "Time clock app"
 msgstr "تطبيق ساعة الحضور"
 
-#: app/components/pos/terminals-manager.tsx:1223
+#: app/components/pos/terminals-manager.tsx:1224
 msgid "Time clock off"
 msgstr "ساعة الدوام متوقفة"
 
-#: app/components/pos/terminals-manager.tsx:1222
+#: app/components/pos/terminals-manager.tsx:1223
 msgid "Time clock on"
 msgstr "ساعة الدوام مفعّلة"
 
-#: app/components/pos/terminals-manager.tsx:1221
+#: app/components/pos/terminals-manager.tsx:1222
 msgid "Time clock on {label}, off"
 msgstr "ساعة الدوام على {label}، متوقفة"
 
-#: app/components/pos/terminals-manager.tsx:1220
+#: app/components/pos/terminals-manager.tsx:1221
 msgid "Time clock on {label}, on"
 msgstr "ساعة الدوام على {label}، مفعّلة"
 
@@ -61326,7 +61344,7 @@ msgstr "الفترة الزمنية"
 #: app/components/settings/cards/alert-settings-card.tsx:342
 #: app/components/staff/time-zone-card.tsx:54
 #: app/components/staff/time-zone-card.tsx:75
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:653
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:654
 #: app/routes/_app+/$orgSlug_+/loyalty+/overview.tsx:322
 msgid "Time zone"
 msgstr "المنطقة الزمنية"
@@ -61335,7 +61353,7 @@ msgstr "المنطقة الزمنية"
 msgid "Time zone saved."
 msgstr "تم حفظ المنطقة الزمنية."
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:280
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:283
 msgid "Time zone synchronized to {syncedTimeZone}. Updated {updatedReservationCount} upcoming reservation(s)."
 msgstr "تمت مزامنة المنطقة الزمنية إلى {syncedTimeZone}. تم تحديث {updatedReservationCount} من الحجوزات القادمة."
 
@@ -61351,8 +61369,8 @@ msgstr "انتهاء صلاحية النقاط المحدد بوقت محظور 
 msgid "Time-limited points expiry is not allowed in this region (Canada permits inactivity expiry only)."
 msgstr "انتهاء صلاحية النقاط المحدد بوقت غير مسموح به في هذه المنطقة (تسمح كندا بانتهاء الصلاحية بعد عدم النشاط فقط)."
 
-#: app/components/reservations/host-subnav.tsx:112
-#: app/components/reservations/reservations-chrome.tsx:127
+#: app/components/reservations/host-subnav.tsx:111
+#: app/components/reservations/reservations-chrome.tsx:119
 #: app/components/workspace-breadcrumb.tsx:78
 msgid "Timeline"
 msgstr "الجدول الزمني"
@@ -61526,7 +61544,7 @@ msgstr "إلى"
 #: app/components/hiring/job-editor.tsx:751
 #: app/components/inventory/accountant-export-dialog.tsx:212
 #: app/components/locations/location-catering-card.tsx:496
-#: app/components/orders/order-history-tab.tsx:223
+#: app/components/orders/order-history-tab.tsx:225
 #: app/components/phone-agent/call-search.tsx:220
 #: app/components/reports/accounting-screen.tsx:207
 #: app/routes/_app+/$orgSlug_+/inventory+/waste.tsx:226
@@ -61610,8 +61628,8 @@ msgstr "للتحقق من {claimDomain}، أضف سجل TXT هذا لدى مزو
 msgid "To: {recipient}"
 msgstr "إلى: {recipient}"
 
-#: app/components/app-sidebar.tsx:437
-#: app/components/app-sidebar.tsx:584
+#: app/components/app-sidebar.tsx:438
+#: app/components/app-sidebar.tsx:585
 #: app/components/chat/chat-view.tsx:932
 #: app/components/dashboard/blocks/today-block.tsx:197
 #: app/components/inventory/inventory-chrome.tsx:26
@@ -61619,8 +61637,8 @@ msgstr "إلى: {recipient}"
 #: app/components/my-schedule/shifts-view.tsx:123
 #: app/components/my-schedule/shifts-view.tsx:178
 #: app/components/reservations/date-stepper.tsx:109
-#: app/components/reservations/reservations-chrome.tsx:76
-#: app/components/reservations/reservations-chrome.tsx:117
+#: app/components/reservations/reservations-chrome.tsx:68
+#: app/components/reservations/reservations-chrome.tsx:109
 #: app/components/staff/labor/labor-page.tsx:324
 #: app/components/staff/schedule/day-timeline.tsx:441
 #: app/components/staff/schedule/schedule-toolbar.tsx:119
@@ -61845,7 +61863,7 @@ msgstr "الإضافات والصلصات وخيارات أخرى على الع�
 #: app/components/inventory/review-order-screen.tsx:1001
 #: app/components/notes-chart.tsx:69
 #: app/components/orders/order-detail.tsx:1193
-#: app/components/orders/order-history-tab.tsx:384
+#: app/components/orders/order-history-tab.tsx:367
 #: app/components/pos/ticket-settings.tsx:88
 #: app/components/pos/ticket-settings.tsx:299
 #: app/components/reports/accounting-screen.tsx:323
@@ -62272,7 +62290,7 @@ msgstr "جرّب تعديل البحث أو الفلتر."
 #: app/components/phone-agent/call-recording-player.tsx:154
 #: app/components/phone-agent/call-suggestions.tsx:157
 #: app/components/phone-agent/voice-picker.tsx:456
-#: app/components/pos/terminals-manager.tsx:515
+#: app/components/pos/terminals-manager.tsx:516
 #: app/components/qr/open-tabs.tsx:266
 #: app/components/reservations/experiences/experience-editor.tsx:256
 #: app/components/reservations/experiences/experiences-screen.tsx:247
@@ -62297,7 +62315,7 @@ msgstr "جرّب تعديل البحث أو الفلتر."
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.suppliers.$supplierId.tsx:106
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.tsx:572
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.tsx:799
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:287
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:288
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId_.edit.tsx:59
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:168
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:814
@@ -62392,7 +62410,7 @@ msgid "TTL must be Auto or 60 to 86400 seconds."
 msgstr "يجب أن تكون TTL تلقائية أو من 60 إلى 86400 ثانية."
 
 #: app/components/loyalty/promotion-dialog.tsx:553
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:217
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:218
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:278
 #: app/utils/reservations/experiences-view.ts:66
 #: app/utils/reservations/setup-api.ts:439
@@ -62400,7 +62418,7 @@ msgid "Tue"
 msgstr "الثلاثاء"
 
 #: app/components/phone-agent/business-details-section.tsx:25
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:126
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:127
 #: app/utils/location/hours-warnings.ts:23
 #: app/utils/reservations/experiences-view.ts:66
 #: app/utils/reservations/setup-api.ts:440
@@ -62436,7 +62454,7 @@ msgstr "أوقف تحويل البريد قبل التوقف عن إدارة ه�
 msgid "Turn off forwarding"
 msgstr "إيقاف التحويل"
 
-#: app/components/pos/terminals-manager.tsx:1010
+#: app/components/pos/terminals-manager.tsx:1011
 msgid "Turn off PIN sign-in for {label}"
 msgstr "إيقاف تسجيل الدخول برمز PIN لـ {label}"
 
@@ -62514,7 +62532,7 @@ msgstr "فعّل برنامج الولاء لاستخدام هذا المشغّ�
 msgid "Turn on order automations to use this trigger"
 msgstr "فعّل أتمتة الطلبات لاستخدام هذا المُحفّز"
 
-#: app/components/pos/terminals-manager.tsx:1011
+#: app/components/pos/terminals-manager.tsx:1012
 msgid "Turn on PIN sign-in for {label}"
 msgstr "تفعيل تسجيل الدخول برمز PIN لـ {label}"
 
@@ -62539,15 +62557,15 @@ msgstr "شغّل الصوت لسماع الطلبات الجديدة."
 msgid "Turn on the agent"
 msgstr "شغّل الوكيل"
 
-#: app/components/pos/terminals-manager.tsx:1169
+#: app/components/pos/terminals-manager.tsx:1170
 msgid "Turn on the staff PIN to use Online orders."
 msgstr "فعّل رمز PIN للموظفين لاستخدام الطلبات الإلكترونية."
 
-#: app/components/pos/terminals-manager.tsx:1152
+#: app/components/pos/terminals-manager.tsx:1153
 msgid "Turn on the staff PIN to use reservations."
 msgstr "فعّل الرمز السري للموظفين لاستخدام الحجوزات."
 
-#: app/components/pos/terminals-manager.tsx:1160
+#: app/components/pos/terminals-manager.tsx:1161
 msgid "Turn on the staff PIN to use Stock."
 msgstr "فعّل الرمز السري للموظفين لاستخدام المخزون."
 
@@ -62604,7 +62622,7 @@ msgstr "تم التفعيل."
 msgid "Turning a channel off here hides all dishes in this category on that channel."
 msgstr "إيقاف قناة هنا يُخفي جميع الأطباق في هذه الفئة على تلك القناة."
 
-#: app/components/pos/terminals-manager.tsx:1320
+#: app/components/pos/terminals-manager.tsx:1321
 msgid "Turning an app on needs permission to change its settings (time clock rules, reservation settings, or stock)."
 msgstr "يتطلب تفعيل أي تطبيق صلاحية تغيير إعداداته (قواعد ساعة الدوام، أو إعدادات الحجوزات، أو المخزون)."
 
@@ -62673,8 +62691,8 @@ msgstr "المصادقة الثنائية مفعّلة حالياً. تعطيل�
 #: app/components/locations/checkout-settings-cards.tsx:147
 #: app/components/my-schedule/time-off-sheet.tsx:153
 #: app/components/orders/catering-panel.tsx:932
-#: app/components/orders/order-history-tab.tsx:250
-#: app/components/orders/order-history-tab.tsx:381
+#: app/components/orders/order-history-tab.tsx:252
+#: app/components/orders/order-history-tab.tsx:364
 #: app/components/reservations/experiences/experience-create-sheet.tsx:198
 #: app/components/reservations/experiences/experience-editor.tsx:672
 #: app/components/reservations/policies/policy-sheet.tsx:225
@@ -62812,11 +62830,11 @@ msgstr "تعذر تحميل بيانات مخطط الصالة."
 msgid "Unable to load more calls. Try again."
 msgstr "تعذّر تحميل المزيد من المكالمات. حاول مرة أخرى."
 
-#: app/components/orders/order-history-tab.tsx:147
+#: app/components/orders/order-history-tab.tsx:149
 msgid "Unable to load order history. Try again."
 msgstr "تعذر تحميل سجل الطلبات. حاول مجدداً."
 
-#: app/routes/_app+/$orgSlug_+/orders.tsx:189
+#: app/routes/_app+/$orgSlug_+/orders.tsx:201
 msgid "Unable to load orders. Try again."
 msgstr "تعذّر تحميل الطلبات. حاول مرة أخرى."
 
@@ -63068,8 +63086,8 @@ msgstr "وحدة حجم العبوة"
 msgid "Unit of the weight"
 msgstr "وحدة الوزن"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:354
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:365
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:355
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:366
 msgid "Unit system"
 msgstr "نظام الوحدات"
 
@@ -63078,7 +63096,7 @@ msgstr "نظام الوحدات"
 msgid "United States"
 msgstr "الولايات المتحدة"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:339
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:340
 msgid "Units & cost targets"
 msgstr "الوحدات وأهداف التكلفة"
 
@@ -63130,7 +63148,7 @@ msgstr "دور غير معروف"
 msgid "Unknown sender"
 msgstr "مُرسِل غير معروف"
 
-#: app/components/pos/terminals-manager.tsx:773
+#: app/components/pos/terminals-manager.tsx:774
 msgid "Unknown terminal"
 msgstr "نقطة بيع غير معروفة"
 
@@ -63587,7 +63605,7 @@ msgstr "تحديث: {name}"
 msgid "Updated"
 msgstr "تم التحديث"
 
-#: app/components/reservations/host-subnav.tsx:372
+#: app/components/reservations/host-subnav.tsx:363
 #: app/components/reservations/waitlist/waitlist-clock.tsx:57
 msgid "Updated {ago}"
 msgstr "تم التحديث {ago}"
@@ -63624,7 +63642,7 @@ msgstr "تم تحديث مرحلة الوجبة إلى {stageLabel}."
 msgid "Updated from Canva"
 msgstr "تم التحديث من Canva"
 
-#: app/components/reservations/host-subnav.tsx:372
+#: app/components/reservations/host-subnav.tsx:363
 msgid "Updated just now"
 msgstr "تم التحديث الآن"
 
@@ -63661,7 +63679,7 @@ msgstr "تحديث القسم"
 msgid "Updating…"
 msgstr "جارٍ التحديث…"
 
-#: app/components/app-sidebar.tsx:133
+#: app/components/app-sidebar.tsx:134
 #: app/components/settings/cards/organization/billing-card.tsx:506
 msgid "Upgrade"
 msgstr "ترقية"
@@ -63859,7 +63877,7 @@ msgstr "المعرّف في الرابط"
 msgid "URL:"
 msgstr "الرابط:"
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:379
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:380
 msgid "US (oz, lb, fl oz, qt, gal)"
 msgstr "أمريكي (أونصة، رطل، أونصة سائلة، كوارت، جالون)"
 
@@ -64681,7 +64699,7 @@ msgstr "الإصدار {flowVersion}، نُشر في {publishedOn}"
 msgid "version {version}"
 msgstr "الإصدار {version}"
 
-#: app/components/pos/terminals-manager.tsx:1458
+#: app/components/pos/terminals-manager.tsx:1459
 msgid "Version {version}"
 msgstr "الإصدار {version}"
 
@@ -65249,7 +65267,7 @@ msgstr "بانتظار تأكيد الضيف عبر البريد الإلكتر�
 msgid "Waiting for the tablet…"
 msgstr "بانتظار الجهاز اللوحي…"
 
-#: app/components/pos/terminals-manager.tsx:2088
+#: app/components/pos/terminals-manager.tsx:2098
 msgid "Waiting for the terminal…"
 msgstr "في انتظار الجهاز…"
 
@@ -65275,8 +65293,8 @@ msgstr "بانتظار ردك"
 msgid "Waiting over a day"
 msgstr "ينتظر منذ أكثر من يوم"
 
-#: app/components/pos/terminals-manager.tsx:800
-#: app/components/pos/terminals-manager.tsx:804
+#: app/components/pos/terminals-manager.tsx:801
+#: app/components/pos/terminals-manager.tsx:805
 #: app/components/staff/kiosk-manager.tsx:167
 msgid "Waiting to be paired"
 msgstr "بانتظار الربط"
@@ -65290,15 +65308,15 @@ msgstr "بانتظار الإرسال"
 msgid "Waiting to upload"
 msgstr "بانتظار الرفع"
 
-#: app/components/app-sidebar.tsx:599
-#: app/components/reservations/reservations-chrome.tsx:88
-#: app/components/reservations/reservations-chrome.tsx:143
+#: app/components/app-sidebar.tsx:600
+#: app/components/reservations/reservations-chrome.tsx:80
+#: app/components/reservations/reservations-chrome.tsx:135
 #: app/components/reservations/waitlist/floor-waitlist-panel.tsx:77
 #: app/components/reservations/waitlist/today-waitlist-card.tsx:33
 #: app/components/reservations/waitlist/waitlist-settings.tsx:274
 #: app/components/workspace-breadcrumb.tsx:82
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:466
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:470
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:469
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:473
 #: app/utils/reservations/labels.ts:51
 msgid "Waitlist"
 msgstr "قائمة الانتظار"
@@ -65350,7 +65368,7 @@ msgid "Walk your fridges and shelves, enter what is there, and see what is missi
 msgstr "مرّ على ثلاجاتك ورفوفك، وأدخل ما هو موجود، وشاهد ما هو ناقص مقارنة بما توقعته."
 
 #: app/components/customers/person-profile-screen.tsx:352
-#: app/components/reservations/host-subnav.tsx:184
+#: app/components/reservations/host-subnav.tsx:183
 #: app/utils/reservations/labels.ts:50
 msgid "Walk-in"
 msgstr "حضور مباشر"
@@ -65445,7 +65463,7 @@ msgstr "تحذيرات"
 msgid "Warnings do not stop you from saving or publishing."
 msgstr "التحذيرات لا تمنعك من الحفظ أو النشر."
 
-#: app/components/app-sidebar.tsx:466
+#: app/components/app-sidebar.tsx:467
 #: app/components/inventory/inventory-chrome.tsx:31
 #: app/components/inventory/inventory-chrome.tsx:59
 #: app/components/inventory/variance-screen.tsx:221
@@ -66013,7 +66031,7 @@ msgstr "عنوان الويب"
 msgid "Webhooks: {webhookMode}"
 msgstr "Webhooks: {webhookMode}"
 
-#: app/components/app-sidebar.tsx:683
+#: app/components/app-sidebar.tsx:684
 #: app/components/command-menu.tsx:153
 #: app/components/workspace-breadcrumb.tsx:14
 #: app/routes/_app+/$orgSlug_+/media.tsx:2136
@@ -66071,7 +66089,7 @@ msgid "Website visitor"
 msgstr "زائر الموقع"
 
 #: app/components/loyalty/promotion-dialog.tsx:554
-#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:218
+#: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:219
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:279
 #: app/utils/reservations/experiences-view.ts:67
 #: app/utils/reservations/setup-api.ts:445
@@ -66079,7 +66097,7 @@ msgid "Wed"
 msgstr "الأربعاء"
 
 #: app/components/phone-agent/business-details-section.tsx:26
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:127
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:128
 #: app/utils/location/hours-warnings.ts:25
 #: app/utils/reservations/experiences-view.ts:67
 #: app/utils/reservations/setup-api.ts:446
@@ -66757,11 +66775,11 @@ msgstr "عندما يطلب أحدهم بيتزا، اعرض عليه خبز ا�
 msgid "When someone taps Print"
 msgstr "عندما يضغط أحدهم على طباعة"
 
-#: app/components/pos/terminals-manager.tsx:1765
+#: app/components/pos/terminals-manager.tsx:1775
 msgid "When the business day ends"
 msgstr "متى ينتهي يوم العمل"
 
-#: app/components/pos/terminals-manager.tsx:1031
+#: app/components/pos/terminals-manager.tsx:1032
 msgid "When the business day ends for {label}"
 msgstr "متى ينتهي يوم العمل في {label}"
 
@@ -66815,7 +66833,7 @@ msgstr "متى تُطبَّق، مثل: يذكر المتصل وجود حساس�
 msgid "When to transfer a call or take a message for staff."
 msgstr "متى يتم تحويل المكالمة أو تسجيل رسالة للفريق."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:469
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:470
 msgid "When turned off, only till managers can record deliveries on Station."
 msgstr "عند إيقافه، يمكن لمديري نقطة البيع فقط تسجيل الاستلامات في المحطة."
 
@@ -67034,12 +67052,12 @@ msgstr "من أنت؟"
 msgid "Who can access this channel?"
 msgstr "من يمكنه الوصول إلى هذه القناة؟"
 
-#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:383
+#: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:386
 msgid "Who can book online, how far ahead, and how bookings are confirmed."
 msgstr "من يمكنه الحجز عبر الإنترنت، وإلى أي مدى مسبقًا، وكيف تُؤكَّد الحجوزات."
 
-#: app/components/pos/terminals-manager.tsx:834
-#: app/components/pos/terminals-manager.tsx:839
+#: app/components/pos/terminals-manager.tsx:835
+#: app/components/pos/terminals-manager.tsx:840
 msgid "Who can manage terminals"
 msgstr "من يمكنه إدارة الأجهزة"
 
@@ -67924,7 +67942,7 @@ msgstr "يمكنك الاطلاع على هذا الطلب. تغيير الطل�
 msgid "You can only use rules for your own locations."
 msgstr "يمكنك استخدام قواعد لمواقعك فقط."
 
-#: app/components/pos/terminals-manager.tsx:1155
+#: app/components/pos/terminals-manager.tsx:1156
 msgid "You can open the host stand only at your own locations."
 msgstr "يمكنك تشغيل منصة الاستقبال في مواقعك فقط."
 
@@ -67972,12 +67990,12 @@ msgstr "يمكنك اختبار ما يصل إلى 20 طبقًا في وقت و�
 msgid "You can try again in about a minute."
 msgstr "يمكنك المحاولة مرة أخرى بعد نحو دقيقة."
 
-#: app/components/pos/terminals-manager.tsx:1163
+#: app/components/pos/terminals-manager.tsx:1164
 msgid "You can turn on Stock only at your own locations."
 msgstr "يمكنك تفعيل المخزون في مواقعك فقط."
 
-#: app/components/pos/terminals-manager.tsx:1147
-#: app/components/pos/terminals-manager.tsx:1820
+#: app/components/pos/terminals-manager.tsx:1148
+#: app/components/pos/terminals-manager.tsx:1830
 msgid "You can turn on the time clock only at your own locations."
 msgstr "يمكنك تشغيل ساعة الدوام في مواقعك فقط."
 
@@ -68013,7 +68031,7 @@ msgstr "يمكنك عرض هذه القواعد دون تغييرها."
 msgid "You can view these settings but not change them."
 msgstr "يمكنك عرض هذه الإعدادات دون تغييرها."
 
-#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:321
+#: app/routes/_app+/$orgSlug_+/inventory+/settings.tsx:322
 msgid "You can view these settings, but only someone with inventory editing access across all locations can change them."
 msgstr "يمكنك عرض هذه الإعدادات، لكن لا يمكن تغييرها إلا لمن لديه صلاحية تعديل المخزون في جميع الفروع."
 

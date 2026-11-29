@@ -103,9 +103,7 @@ function renderTodayInChrome(
 					<InventoryChrome
 						orgSlug="acme"
 						nav={{ ...HIDDEN_INVENTORY_NAV, visible: true, today: true }}
-						locations={merged.locations}
 						selectedLocationId="main"
-						onLocationChange={() => {}}
 						canLogWaste={merged.canEdit}
 						canSeeCost={merged.canSeeCost}
 						currency="SAR"

@@ -7,26 +7,26 @@ export const selectedLocationCookie = createCookie('selected-location', {
 	httpOnly: false,
 })
 
-type LocationCookieData = Record<string, string> // { [orgSlug]: locationId }
+type LocationCookieData = Record<string, string> // { [`${userId}:${orgSlug}`]: locationId }, per member and organization
 
 export async function getSelectedLocation(
 	request: Request,
-	orgSlug: string,
+	key: string,
 ): Promise<string> {
 	const cookieHeader = request.headers.get('Cookie')
 	const data: LocationCookieData =
 		(await selectedLocationCookie.parse(cookieHeader)) || {}
-	return data[orgSlug] || 'all'
+	return data[key] || 'all'
 }
 
 export async function setSelectedLocation(
 	request: Request,
-	orgSlug: string,
+	key: string,
 	locationId: string,
 ): Promise<string> {
 	const cookieHeader = request.headers.get('Cookie')
 	const data: LocationCookieData =
 		(await selectedLocationCookie.parse(cookieHeader)) || {}
-	data[orgSlug] = locationId || 'all'
+	data[key] = locationId || 'all'
 	return await selectedLocationCookie.serialize(data)
 }
