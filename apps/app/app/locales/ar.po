@@ -2231,7 +2231,7 @@ msgstr "تنتهي صلاحية {label} خلال {days, plural, one {يوم وا
 msgid "{label} expires today"
 msgstr "تنتهي صلاحية {label} اليوم"
 
-#: app/components/customers/people-list-screen.tsx:793
+#: app/components/customers/people-list-screen.tsx:809
 msgid "{label} from"
 msgstr "{label} من"
 
@@ -2243,7 +2243,7 @@ msgstr "انتهت صلاحية {label}"
 msgid "{label} note (guest-facing)"
 msgstr "ملاحظة {label} (تظهر للضيف)"
 
-#: app/components/customers/people-list-screen.tsx:802
+#: app/components/customers/people-list-screen.tsx:818
 msgid "{label} to"
 msgstr "{label} إلى"
 
@@ -2828,6 +2828,10 @@ msgstr "{openCallFollowUps} بحاجة إلى متابعة"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:438
 msgid "{openFollowUps} need follow-up"
 msgstr "{openFollowUps} بحاجة إلى متابعة"
+
+#: app/components/command-menu-results.tsx:215
+msgid "{orderCount} orders"
+msgstr "{orderCount} طلبات"
 
 #: app/components/website/domain/connect-card.tsx:232
 msgid "{otherLive} is live. Two domains for one restaurant can hurt search ranking: add this one as an extra domain that redirects, rather than a second site."
@@ -3935,7 +3939,7 @@ msgstr "<0>{shareText}</0> مما اشتريته"
 msgid "<0>{shortOfMinimum}</0> short of the supplier's minimum order of <1>{minimumOrder}</1>."
 msgstr "<0>{shortOfMinimum}</0> أقل من الحد الأدنى لطلب المورّد البالغ <1>{minimumOrder}</1>."
 
-#: app/components/customers/people-list-screen.tsx:412
+#: app/components/customers/people-list-screen.tsx:428
 msgid "<0>{shownCount}</0> of <1>{total}</1> {total, plural, one {person} other {people}}"
 msgstr "<0>{shownCount}</0> من <1>{total}</1> {total, plural, one {شخص} two {شخصان} few {أشخاص} many {شخصًا} other {شخص}}"
 
@@ -5391,7 +5395,7 @@ msgstr "تم نسخ معرف الحساب إلى الحافظة"
 msgid "Account name for {lineLabel}"
 msgstr "اسم الحساب لـ {lineLabel}"
 
-#: app/components/command-menu.tsx:435
+#: app/components/command-menu.tsx:461
 msgid "Account settings"
 msgstr "إعدادات الحساب"
 
@@ -5451,7 +5455,7 @@ msgstr "إجراء مطلوب"
 msgid "Action needed by {deadlineFormatted}"
 msgstr "إجراء مطلوب قبل {deadlineFormatted}"
 
-#: app/components/command-menu.tsx:316
+#: app/components/command-menu.tsx:365
 #: app/components/phone-agent/flow-editor/node-palette.tsx:106
 #: app/components/reports/report-schedules-screen.tsx:280
 #: app/components/reservations/experiences/experience-editor.tsx:898
@@ -7728,7 +7732,7 @@ msgstr "حساسية الليلة ({allergyCount})"
 msgid "Allergies:"
 msgstr "الحساسية:"
 
-#: app/components/customers/people-list-screen.tsx:689
+#: app/components/customers/people-list-screen.tsx:705
 #: app/components/menu/item-form.tsx:803
 #: app/components/menu/option-form.tsx:681
 #: app/components/pos/ticket-settings.tsx:325
@@ -8293,7 +8297,7 @@ msgid "Announcement taken down."
 msgstr "تم سحب الإعلان."
 
 #: app/components/app-sidebar.tsx:721
-#: app/components/command-menu.tsx:161
+#: app/components/command-menu.tsx:165
 #: app/components/my-schedule/announcements-view.tsx:52
 #: app/components/staff/announcements/announcements-page.tsx:89
 #: app/components/workspace-breadcrumb.tsx:60
@@ -9061,7 +9065,7 @@ msgstr "الوصول من {promisedFrom} إلى {promisedTo}"
 msgid "Arriving around {promisedFrom}"
 msgstr "الوصول تقريبًا في {promisedFrom}"
 
-#: app/components/command-menu.tsx:376
+#: app/components/command-menu.tsx:426
 msgid "articles"
 msgstr "مقالات"
 
@@ -9589,7 +9593,7 @@ msgid "Automation saved successfully"
 msgstr "تم حفظ الأتمتة بنجاح"
 
 #: app/components/app-sidebar.tsx:505
-#: app/components/command-menu.tsx:112
+#: app/components/command-menu.tsx:116
 #: app/components/workspace-breadcrumb.tsx:45
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:112
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:383
@@ -10211,7 +10215,7 @@ msgid "Billed monthly"
 msgstr "الفوترة الشهرية"
 
 #: app/components/app-sidebar.tsx:835
-#: app/components/command-menu.tsx:447
+#: app/components/command-menu.tsx:473
 #: app/components/workspace-breadcrumb.tsx:68
 msgid "Billing"
 msgstr "الفواتير"
@@ -10693,7 +10697,7 @@ msgid "Broadcast preview"
 msgstr "معاينة البث"
 
 #: app/components/app-sidebar.tsx:498
-#: app/components/command-menu.tsx:111
+#: app/components/command-menu.tsx:115
 #: app/components/workspace-breadcrumb.tsx:44
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:102
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:119
@@ -10717,7 +10721,7 @@ msgstr "رسائل جماعية بانتظار الإرسال أو قيد الإ
 msgid "Broadcasts, automations, and performance at a glance."
 msgstr "البثّات والأتمتة والأداء في لمحة واحدة."
 
-#: app/components/command-menu.tsx:350
+#: app/components/command-menu.tsx:400
 msgid "broken"
 msgstr "معطّل"
 
@@ -10741,7 +10745,7 @@ msgstr "تقوم المتصفحات بتشغيل الفيديو تلقائياً
 msgid "Bucket Name"
 msgstr "اسم الحاوية"
 
-#: app/components/command-menu.tsx:350
+#: app/components/command-menu.tsx:400
 msgid "bug"
 msgstr "خلل"
 
@@ -11035,8 +11039,8 @@ msgid "by {confirmedByName}"
 msgstr "بواسطة {confirmedByName}"
 
 #: app/components/command-menu.tsx:418
-msgid "by {createdByName}"
-msgstr "بواسطة {createdByName}"
+#~ msgid "by {createdByName}"
+#~ msgstr "بواسطة {createdByName}"
 
 #: app/components/orders/order-steps-activity.ts:60
 msgid "By {name} on the Orders page"
@@ -11192,7 +11196,7 @@ msgstr "تفاصيل المكالمة"
 msgid "Call ended"
 msgstr "انتهت المكالمة"
 
-#: app/components/command-menu.tsx:137
+#: app/components/command-menu.tsx:141
 #: app/components/phone-agent/agent-details.tsx:312
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:519
 #: app/components/workspace-breadcrumb.tsx:50
@@ -11296,7 +11300,7 @@ msgid "Calling…"
 msgstr "جارٍ الاتصال…"
 
 #: app/components/app-sidebar.tsx:563
-#: app/components/command-menu.tsx:134
+#: app/components/command-menu.tsx:138
 #: app/components/dashboard/blocks/google-performance-block.tsx:152
 #: app/components/workspace-breadcrumb.tsx:47
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:51
@@ -12166,6 +12170,8 @@ msgid "categories"
 msgstr "تصنيفات"
 
 #: app/components/app-sidebar.tsx:387
+#: app/components/command-menu-results.tsx:235
+#: app/components/command-menu-results.tsx:388
 #: app/components/discounts/deal-groups.tsx:137
 #: app/components/discounts/discount-form.tsx:1438
 #: app/components/loyalty/promotion-dialog.tsx:688
@@ -12549,7 +12555,7 @@ msgstr "تغيّرت بعد الاعتماد"
 msgid "Changed the website domain"
 msgstr "غيّر نطاق الموقع"
 
-#: app/components/command-menu.tsx:388
+#: app/components/command-menu.tsx:438
 msgid "changelog"
 msgstr "سجل التغييرات"
 
@@ -12761,7 +12767,7 @@ msgstr "الرسوم مفعلة"
 msgid "Charging"
 msgstr "قيد التحصيل"
 
-#: app/components/command-menu.tsx:100
+#: app/components/command-menu.tsx:104
 #: app/components/workspace-breadcrumb.tsx:20
 msgid "Chat"
 msgstr "الدردشة"
@@ -14064,7 +14070,7 @@ msgstr "أبيض نظيف"
 msgid "Cleaning"
 msgstr "تنظيف"
 
-#: app/components/customers/people-list-screen.tsx:403
+#: app/components/customers/people-list-screen.tsx:419
 #: app/components/locations/delivery-zone-map.tsx:392
 #: app/components/menu/menu-bulk-bar.tsx:50
 #: app/components/menu/menu-review-stack.tsx:934
@@ -15422,11 +15428,11 @@ msgstr "الاستهلاك يؤكد أنه تم احتساب الخصم وأن �
 msgid "Consumed"
 msgstr "مُستخدَم"
 
-#: app/components/command-menu.tsx:340
+#: app/components/command-menu.tsx:390
 msgid "contact"
 msgstr "تواصل"
 
-#: app/components/customers/people-list-screen.tsx:531
+#: app/components/customers/people-list-screen.tsx:547
 #: app/components/customers/person-profile-screen.tsx:403
 #: app/components/hiring/candidate-sheet.tsx:381
 #: app/components/website/create-form-dialog.tsx:111
@@ -15459,7 +15465,7 @@ msgstr "تواصل مع المبيعات"
 msgid "Contact status changed"
 msgstr "تم تغيير حالة التواصل"
 
-#: app/components/command-menu.tsx:347
+#: app/components/command-menu.tsx:397
 #: app/components/help/help-dialog.tsx:83
 #: app/components/nav-user.tsx:258
 #: app/routes/_app+/$orgSlug_+/support.tsx:200
@@ -16439,6 +16445,10 @@ msgstr "تعذّر حفظ هذا التغيير. حاول مرة أخرى."
 msgid "Couldn't save that setting. Try again."
 msgstr "تعذّر حفظ هذا الإعداد. حاول مرة أخرى."
 
+#: app/components/command-menu-results.tsx:78
+msgid "Couldn't search right now"
+msgstr "تعذّر البحث الآن"
+
 #: app/components/phone-agent/test-call-panel.tsx:364
 msgid "Couldn't send that key press. Try again."
 msgstr "تعذّر إرسال ضغطة المفتاح. حاول مرة أخرى."
@@ -17092,7 +17102,7 @@ msgstr "إنشاء مجموعة جديدة"
 msgid "Create new item"
 msgstr "إنشاء صنف جديد"
 
-#: app/components/command-menu.tsx:324
+#: app/components/command-menu.tsx:373
 msgid "Create new note"
 msgstr "إنشاء ملاحظة جديدة"
 
@@ -17646,8 +17656,9 @@ msgid "customerId is required"
 msgstr "معرّف العميل مطلوب"
 
 #: app/components/app-sidebar.tsx:363
-#: app/components/command-menu.tsx:99
-#: app/components/customers/people-list-screen.tsx:248
+#: app/components/command-menu-results.tsx:298
+#: app/components/command-menu.tsx:103
+#: app/components/customers/people-list-screen.tsx:264
 #: app/components/discounts/discount-form.tsx:1954
 #: app/components/workspace-breadcrumb.tsx:11
 #: app/routes/_app+/$orgSlug_+/loyalty+/overview.tsx:462
@@ -17809,7 +17820,7 @@ msgstr "الصور المعتمة أو غير الواضحة أو الصغيرة
 
 #: app/components/app-sidebar.tsx:169
 #: app/components/app-sidebar.tsx:336
-#: app/components/command-menu.tsx:95
+#: app/components/command-menu.tsx:99
 #: app/components/user-dropdown.tsx:61
 #: app/components/workspace-breadcrumb.tsx:108
 msgid "Dashboard"
@@ -17866,7 +17877,7 @@ msgstr "التاريخ والوقت"
 msgid "Date and time ({timeZone})"
 msgstr "التاريخ والوقت ({timeZone})"
 
-#: app/components/customers/people-list-screen.tsx:349
+#: app/components/customers/people-list-screen.tsx:365
 msgid "Date filters"
 msgstr "مرشحات التاريخ"
 
@@ -19651,6 +19662,8 @@ msgid "Dish soap"
 msgstr "سائل غسيل الأواني"
 
 #: ../../packages/marketing/src/components/email/menu-item-inspector.tsx:201
+#: app/components/command-menu-results.tsx:234
+#: app/components/command-menu-results.tsx:387
 #: app/components/inventory/log-waste-dialog.tsx:127
 #: app/components/locations/ordering-settings-cards.tsx:202
 #: app/components/website/restaurant-editors.tsx:60
@@ -19898,7 +19911,7 @@ msgstr "هل توفرون الأطباق والمناديل وأدوات الم�
 msgid "Do your first count"
 msgstr "أجرِ أول جرد"
 
-#: app/components/command-menu.tsx:376
+#: app/components/command-menu.tsx:426
 msgid "docs"
 msgstr "الوثائق"
 
@@ -21265,7 +21278,7 @@ msgstr "مؤهل لإعادة التوظيف."
 
 #: ../../packages/marketing-workflow/src/nodes/action-email-node.tsx:21
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:16
-#: app/components/customers/people-list-screen.tsx:747
+#: app/components/customers/people-list-screen.tsx:763
 #: app/components/customers/person-marketing-card.tsx:54
 #: app/components/customers/person-marketing-card.tsx:157
 #: app/components/customers/person-profile-screen.tsx:1093
@@ -21299,7 +21312,7 @@ msgstr "مؤهل لإعادة التوظيف."
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: app/components/customers/people-list-screen.tsx:740
+#: app/components/customers/people-list-screen.tsx:756
 msgid "Email + text"
 msgstr "بريد إلكتروني + رسالة نصية"
 
@@ -22649,7 +22662,7 @@ msgstr "مسح هذا العميل"
 msgid "Erased"
 msgstr "محذوف"
 
-#: app/components/command-menu.tsx:350
+#: app/components/command-menu.tsx:400
 msgid "error"
 msgstr "خطأ"
 
@@ -23040,7 +23053,7 @@ msgstr "جميع أعضاء الفريق"
 msgid "Everyone subscribed"
 msgstr "جميع المشتركين"
 
-#: app/components/customers/people-list-screen.tsx:250
+#: app/components/customers/people-list-screen.tsx:266
 msgid "Everyone who has ordered, signed in or booked a table, in one list. Data is served from your tenant region."
 msgstr "كل من طلب أو سجّل الدخول أو حجز طاولة، في قائمة واحدة. تُقدَّم البيانات من منطقة بيانات مؤسستك."
 
@@ -23422,7 +23435,7 @@ msgstr "تصدير الكل في ملف واحد"
 msgid "Export cancelled. No file was saved."
 msgstr "أُلغي التصدير. لم يُحفظ أي ملف."
 
-#: app/components/customers/people-list-screen.tsx:381
+#: app/components/customers/people-list-screen.tsx:397
 #: app/components/forms/export-form-csv.tsx:88
 #: app/components/orders/order-history-tab.tsx:334
 #: app/routes/_app+/$orgSlug_+/payments+/$payoutId.tsx:336
@@ -24231,6 +24244,10 @@ msgstr "تصفية حسب مكان العمل"
 msgid "Filter media"
 msgstr "تصفية الوسائط"
 
+#: app/components/command-menu-results.tsx:396
+msgid "Filter results"
+msgstr "تصفية النتائج"
+
 #: app/components/reservations/host-filters.tsx:58
 #: app/components/reservations/host-filters.tsx:62
 msgid "Filters"
@@ -24530,7 +24547,7 @@ msgstr "تمييز الورديات الطويلة للمراجعة"
 msgid "Flag shifts longer than"
 msgstr "تعليم الورديات الأطول من"
 
-#: app/components/customers/people-list-screen.tsx:562
+#: app/components/customers/people-list-screen.tsx:578
 msgid "Flags"
 msgstr "الخصائص"
 
@@ -24797,7 +24814,7 @@ msgid "Former member"
 msgstr "عضو سابق"
 
 #: app/components/app-sidebar.tsx:700
-#: app/components/command-menu.tsx:160
+#: app/components/command-menu.tsx:164
 #: app/components/workspace-breadcrumb.tsx:58
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:49
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:63
@@ -25526,7 +25543,7 @@ msgstr "إطلاق المتجر"
 msgid "Go there"
 msgstr "الانتقال إلى هناك"
 
-#: app/components/command-menu.tsx:299
+#: app/components/command-menu.tsx:343
 msgid "Go to"
 msgstr "الانتقال إلى"
 
@@ -25988,7 +26005,7 @@ msgstr "ملاحظات الضيف"
 msgid "Guest Notes"
 msgstr "ملاحظات الضيف"
 
-#: app/components/customers/people-list-screen.tsx:199
+#: app/components/customers/people-list-screen.tsx:215
 msgid "Guest only"
 msgstr "ضيف فقط"
 
@@ -26083,6 +26100,8 @@ msgstr "مدير سجل الضيوف"
 msgid "Guestbook profiles & merges"
 msgstr "ملفات سجل الضيوف والدمج"
 
+#: app/components/command-menu-results.tsx:283
+#: app/components/command-menu-results.tsx:386
 #: app/components/customers/people-summary-row.tsx:179
 #: app/components/dashboard/blocks/today-block.tsx:433
 #: app/components/orders/catering-details.tsx:132
@@ -26346,7 +26365,7 @@ msgstr "سيرى الضيوف البريد من {sendingAddress} بعد التح
 msgid "Guests: {guestsCount}"
 msgstr "الضيوف: {guestsCount}"
 
-#: app/components/command-menu.tsx:376
+#: app/components/command-menu.tsx:426
 msgid "guide"
 msgstr "دليل"
 
@@ -26413,7 +26432,7 @@ msgstr "لديه هاتف موثّق"
 msgid "Has access"
 msgstr "لديه صلاحية الوصول"
 
-#: app/components/customers/people-list-screen.tsx:188
+#: app/components/customers/people-list-screen.tsx:204
 msgid "Has allergy"
 msgstr "لديه حساسية"
 
@@ -26507,12 +26526,12 @@ msgstr "محجوز كاحتياطي"
 msgid "Held until quiet hours end"
 msgstr "محتجز حتى تنتهي ساعات الهدوء"
 
-#: app/components/command-menu.tsx:338
+#: app/components/command-menu.tsx:388
 #: app/components/nav-user.tsx:236
 msgid "Help"
 msgstr "المساعدة"
 
-#: app/components/command-menu.tsx:383
+#: app/components/command-menu.tsx:433
 #: app/components/nav-user.tsx:270
 msgid "Help articles"
 msgstr "مقالات المساعدة"
@@ -26783,7 +26802,7 @@ msgstr "تم التوظيف."
 
 #: ../../packages/reports/src/ui/report-labels.ts:159
 #: app/components/app-sidebar.tsx:677
-#: app/components/command-menu.tsx:149
+#: app/components/command-menu.tsx:153
 #: app/components/roles/tenant-role-access-manager.tsx:436
 #: app/components/workspace-breadcrumb.tsx:38
 #: app/routes/_app+/$orgSlug_+/staff+/hiring.tsx:42
@@ -28231,7 +28250,7 @@ msgstr "دعوة أعضاء"
 msgid "Invite my team"
 msgstr "ادعُ فريقي"
 
-#: app/components/command-menu.tsx:333
+#: app/components/command-menu.tsx:382
 #: app/components/roles/tenant-role-access-manager.tsx:133
 msgid "Invite new members"
 msgstr "دعوة أعضاء جدد"
@@ -28854,7 +28873,7 @@ msgstr "انضم إلى المكافآت (افتراضي)"
 msgid "Join WhatsApp group"
 msgstr "انضم إلى مجموعة واتساب"
 
-#: app/components/customers/people-list-screen.tsx:353
+#: app/components/customers/people-list-screen.tsx:369
 msgid "Joined"
 msgstr "تاريخ الانضمام"
 
@@ -29364,7 +29383,7 @@ msgstr "تذاكر المطبخ لبعض المحطات"
 msgid "km"
 msgstr "كم"
 
-#: app/components/command-menu.tsx:136
+#: app/components/command-menu.tsx:140
 #: app/components/workspace-breadcrumb.tsx:48
 msgid "Knowledge"
 msgstr "المعرفة"
@@ -29397,7 +29416,7 @@ msgstr "صنّف المكالمات بوسوم لتجدها لاحقًا. عند
 
 #: ../../packages/reports/src/ui/report-labels.ts:158
 #: app/components/app-sidebar.tsx:672
-#: app/components/command-menu.tsx:148
+#: app/components/command-menu.tsx:152
 #: app/components/reports/monthly-results-screen.tsx:58
 #: app/components/staff/labor/labor-page.tsx:211
 #: app/components/staff/labor/labor-page.tsx:240
@@ -29477,7 +29496,7 @@ msgstr "اللغة"
 msgid "Languages"
 msgstr "اللغات"
 
-#: app/components/customers/people-list-screen.tsx:192
+#: app/components/customers/people-list-screen.tsx:208
 msgid "Lapsed 90d"
 msgstr "منقطع منذ 90 يومًا"
 
@@ -29770,7 +29789,7 @@ msgstr "اسم العائلة"
 msgid "Last opened {lastOpened}."
 msgstr "آخر فتح في {lastOpened}."
 
-#: app/components/customers/people-list-screen.tsx:362
+#: app/components/customers/people-list-screen.tsx:378
 #: app/components/customers/person-profile-screen.tsx:463
 msgid "Last order"
 msgstr "آخر طلب"
@@ -29852,7 +29871,7 @@ msgstr "آخر استخدام"
 msgid "Last used {lastUsed}"
 msgstr "آخر استخدام {lastUsed}"
 
-#: app/components/customers/people-list-screen.tsx:539
+#: app/components/customers/people-list-screen.tsx:555
 #: app/components/customers/person-profile-screen.tsx:547
 msgid "Last visit"
 msgstr "آخر زيارة"
@@ -30660,7 +30679,7 @@ msgstr "طابور الزبائن الحاضرين مباشرة، وأوقات �
 msgid "Load earlier replies"
 msgstr "تحميل ردود أقدم"
 
-#: app/components/customers/people-list-screen.tsx:719
+#: app/components/customers/people-list-screen.tsx:735
 #: app/components/customers/person-orders-panel.tsx:245
 #: app/components/mailbox/calls-tab.tsx:392
 #: app/components/phone-agent/call-search.tsx:363
@@ -30751,7 +30770,7 @@ msgstr "جارٍ تحميل عمليات الجرد"
 msgid "Loading customer..."
 msgstr "جارٍ تحميل العميل..."
 
-#: app/components/customers/people-list-screen.tsx:459
+#: app/components/customers/people-list-screen.tsx:475
 msgid "Loading customers..."
 msgstr "جارٍ تحميل العملاء..."
 
@@ -31661,7 +31680,7 @@ msgid "Mail to this domain may not be arriving. Open the domain to see which add
 msgstr "قد لا يصل البريد المرسل إلى هذا النطاق. افتح النطاق لمعرفة العنوان المعني."
 
 #: app/components/app-sidebar.tsx:474
-#: app/components/command-menu.tsx:102
+#: app/components/command-menu.tsx:106
 #: app/components/workspace-breadcrumb.tsx:19
 msgid "Mailbox"
 msgstr "صندوق الوارد"
@@ -32345,7 +32364,7 @@ msgid "Marked unavailable"
 msgstr "محدد كغير متاح"
 
 #: app/components/app-sidebar.tsx:485
-#: app/components/command-menu.tsx:107
+#: app/components/command-menu.tsx:111
 #: app/components/reports/monthly-results-screen.tsx:52
 #: app/components/reports/monthly-results-screen.tsx:61
 #: app/components/roles/tenant-role-access-manager.tsx:248
@@ -32595,7 +32614,7 @@ msgid "Media details saved"
 msgstr "تم حفظ تفاصيل الوسائط"
 
 #: app/components/app-sidebar.tsx:357
-#: app/components/command-menu.tsx:98
+#: app/components/command-menu.tsx:102
 #: app/components/media-library/bulk-dish-photos.tsx:512
 #: app/components/media-library/bulk-dish-photos.tsx:843
 #: app/components/media-library/media-library-picker.tsx:232
@@ -32831,6 +32850,8 @@ msgid "Menu updates have been failing for over 24 hours."
 msgstr "تفشل تحديثات القائمة منذ أكثر من ٢٤ ساعة."
 
 #: app/components/app-sidebar.tsx:382
+#: app/components/command-menu-results.tsx:236
+#: app/components/command-menu-results.tsx:389
 #: app/routes/_app+/$orgSlug_+/menu+/_layout.tsx:77
 #: app/routes/_app+/$orgSlug_+/menu+/categories._index.tsx:344
 #: app/routes/_app+/$orgSlug_+/menu+/menus._index.tsx:284
@@ -33891,7 +33912,7 @@ msgstr "جدولي"
 msgid "My schedule link"
 msgstr "رابط جدولي"
 
-#: app/components/command-menu.tsx:369
+#: app/components/command-menu.tsx:419
 #: app/components/help/help-dialog.tsx:240
 #: app/components/nav-user.tsx:303
 msgid "My support requests"
@@ -33899,7 +33920,7 @@ msgstr "طلبات الدعم الخاصة بي"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:770
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:397
-#: app/components/customers/people-list-screen.tsx:528
+#: app/components/customers/people-list-screen.tsx:544
 #: app/components/customers/person-profile-screen.tsx:1061
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
 #: app/components/discounts/discount-form.tsx:597
@@ -34037,7 +34058,7 @@ msgstr "سمِّ لوحة التحكم. يمكنك إضافة الكتل إلي�
 msgid "Name, contact and payroll information."
 msgstr "الاسم ومعلومات التواصل والرواتب."
 
-#: app/components/customers/people-list-screen.tsx:286
+#: app/components/customers/people-list-screen.tsx:302
 #: app/components/customers/person-merge-dialog.tsx:130
 msgid "Name, phone or email"
 msgstr "الاسم أو الهاتف أو البريد الإلكتروني"
@@ -34365,7 +34386,7 @@ msgstr "لم تظهر قط"
 msgid "Never used"
 msgstr "لم يُستخدم أبداً"
 
-#: app/components/command-menu.tsx:388
+#: app/components/command-menu.tsx:438
 msgid "new"
 msgstr "جديد"
 
@@ -34694,7 +34715,7 @@ msgstr "تقرير جديد"
 msgid "New reports show only the locations with this tag."
 msgstr "تعرض التقارير الجديدة المواقع التي تحمل هذا الوسم فقط."
 
-#: app/components/customers/people-list-screen.tsx:262
+#: app/components/customers/people-list-screen.tsx:278
 #: app/components/reservations/booking-sheet.tsx:551
 #: app/components/reservations/host-subnav.tsx:194
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:446
@@ -34824,7 +34845,7 @@ msgstr "الوصول التالي {nextArrival}"
 msgid "Next arrivals"
 msgstr "الوصول القادم"
 
-#: app/components/customers/people-list-screen.tsx:542
+#: app/components/customers/people-list-screen.tsx:558
 #: app/components/customers/person-profile-screen.tsx:554
 msgid "Next booking"
 msgstr "الحجز القادم"
@@ -35266,11 +35287,11 @@ msgstr "لم يتم إنشاء أدوار مخصصة بعد."
 msgid "No customer profile"
 msgstr "لا يوجد ملف عميل"
 
-#: app/components/customers/people-list-screen.tsx:481
+#: app/components/customers/people-list-screen.tsx:497
 msgid "No customers match your search"
 msgstr "لا يوجد عملاء يطابقون بحثك"
 
-#: app/components/customers/people-list-screen.tsx:483
+#: app/components/customers/people-list-screen.tsx:499
 msgid "No customers yet"
 msgstr "لا يوجد عملاء بعد"
 
@@ -36367,7 +36388,7 @@ msgstr "لا توجد ردود بعد."
 msgid "No restaurant found"
 msgstr "لم يتم العثور على أي مطعم"
 
-#: app/components/command-menu.tsx:294
+#: app/components/command-menu.tsx:305
 msgid "No results found."
 msgstr "لم يتم العثور على نتائج."
 
@@ -36831,7 +36852,7 @@ msgstr "قائمة عدم الحضور"
 msgid "No-show rate, last 30 days"
 msgstr "معدل عدم الحضور، آخر 30 يومًا"
 
-#: app/components/customers/people-list-screen.tsx:697
+#: app/components/customers/people-list-screen.tsx:713
 msgid "No-show risk"
 msgstr "خطر عدم الحضور"
 
@@ -37335,7 +37356,7 @@ msgstr "لم تبدأ"
 msgid "Not started"
 msgstr "لم يبدأ"
 
-#: app/components/customers/people-list-screen.tsx:760
+#: app/components/customers/people-list-screen.tsx:776
 #: app/components/customers/person-marketing-card.tsx:421
 msgid "Not subscribed"
 msgstr "غير مشترك"
@@ -37507,8 +37528,7 @@ msgid "notes"
 msgstr "ملاحظات"
 
 #: app/components/app-sidebar.tsx:351
-#: app/components/command-menu.tsx:97
-#: app/components/command-menu.tsx:402
+#: app/components/command-menu.tsx:101
 #: app/components/customers/person-notes-panel.tsx:61
 #: app/components/hiring/candidate-sheet.tsx:360
 #: app/components/reservations/waitlist/party-fields.tsx:200
@@ -39667,6 +39687,11 @@ msgstr "اسم الخيار المعروض (الظاهر للعميل)"
 msgid "Option group"
 msgstr "مجموعة خيارات"
 
+#: app/components/command-menu-results.tsx:237
+#: app/components/command-menu-results.tsx:390
+msgid "Option groups"
+msgstr "مجموعات الخيارات"
+
 #: app/components/menu/menu-health-card.tsx:247
 msgid "Option groups with an impossible minimum"
 msgstr "مجموعات خيارات بحد أدنى مستحيل"
@@ -39843,6 +39868,8 @@ msgid "Optional. The most this discount gives in a week (Monday to Sunday), in <
 msgstr "اختياري. أقصى ما يمنحه هذا الخصم في الأسبوع (من الاثنين إلى الأحد)، بالعملة <0>{currency}</0>. يتوقف تلقائيًا عند استنفاده ويستأنف الأسبوع القادم."
 
 #: app/components/app-sidebar.tsx:402
+#: app/components/command-menu-results.tsx:238
+#: app/components/command-menu-results.tsx:391
 #: app/components/discounts/discount-form.tsx:2122
 #: app/components/discounts/variant-filter.tsx:152
 #: app/components/discounts/variant-filter.tsx:169
@@ -40307,7 +40334,10 @@ msgid "orders"
 msgstr "طلبات"
 
 #: app/components/app-sidebar.tsx:414
-#: app/components/customers/people-list-screen.tsx:548
+#: app/components/command-menu-results.tsx:253
+#: app/components/command-menu-results.tsx:268
+#: app/components/command-menu-results.tsx:385
+#: app/components/customers/people-list-screen.tsx:564
 #: app/components/customers/person-orders-panel.tsx:112
 #: app/components/customers/person-profile-screen.tsx:458
 #: app/components/dashboard/blocks/today-block.tsx:408
@@ -41066,7 +41096,7 @@ msgid "Page URL"
 msgstr "رابط الصفحة"
 
 #: app/components/app-sidebar.tsx:695
-#: app/components/command-menu.tsx:159
+#: app/components/command-menu.tsx:163
 #: app/components/workspace-breadcrumb.tsx:57
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:58
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:432
@@ -41949,7 +41979,7 @@ msgstr "قيد المراجعة"
 msgid "People"
 msgstr "الأشخاص"
 
-#: app/components/customers/people-list-screen.tsx:493
+#: app/components/customers/people-list-screen.tsx:509
 msgid "People appear here after they sign in on your site, order or book a table."
 msgstr "يظهر الأشخاص هنا بعد تسجيل دخولهم في موقعك أو طلبهم أو حجزهم طاولة."
 
@@ -42215,7 +42245,7 @@ msgid "Phone (with country code)"
 msgstr "الهاتف (مع رمز الدولة)"
 
 #: app/components/app-sidebar.tsx:557
-#: app/components/command-menu.tsx:127
+#: app/components/command-menu.tsx:131
 #: app/components/phone-agent/settings-nav.tsx:78
 #: app/components/reports/monthly-results-screen.tsx:51
 #: app/components/reports/monthly-results-screen.tsx:60
@@ -43141,7 +43171,7 @@ msgstr "النقاط لكل زيارة"
 msgid "Points this customer has earned with your program."
 msgstr "النقاط التي كسبها هذا العميل من برنامجك."
 
-#: app/components/customers/people-list-screen.tsx:557
+#: app/components/customers/people-list-screen.tsx:573
 #: app/utils/people/people-view.ts:18
 msgid "Points used"
 msgstr "النقاط المستخدمة"
@@ -43959,8 +43989,8 @@ msgid "Print proof"
 msgstr "بروفة الطباعة"
 
 #: app/components/app-sidebar.tsx:543
-#: app/components/command-menu.tsx:113
-#: app/components/command-menu.tsx:122
+#: app/components/command-menu.tsx:117
+#: app/components/command-menu.tsx:126
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:46
 #: app/utils/print/print-notifications.ts:59
 msgid "Print shop"
@@ -44064,7 +44094,7 @@ msgstr "قائمة بسعر ثابت"
 msgid "Pro"
 msgstr "احترافي"
 
-#: app/components/command-menu.tsx:350
+#: app/components/command-menu.tsx:400
 msgid "problem"
 msgstr "مشكلة"
 
@@ -44711,7 +44741,7 @@ msgid "QR table"
 msgstr "طاولة QR"
 
 #: app/components/app-sidebar.tsx:807
-#: app/components/command-menu.tsx:117
+#: app/components/command-menu.tsx:121
 #: app/routes/_app+/$orgSlug_+/settings+/qr-ordering.tsx:109
 #: app/routes/_app+/$orgSlug_+/settings+/qr-tables.tsx:53
 msgid "QR tables"
@@ -44781,7 +44811,7 @@ msgstr "الكمية المطلوبة"
 msgid "Quantity rule"
 msgstr "قاعدة الكمية"
 
-#: app/components/command-menu.tsx:340
+#: app/components/command-menu.tsx:390
 msgid "question"
 msgstr "سؤال"
 
@@ -44846,7 +44876,7 @@ msgstr "قطعات سريعة"
 msgid "Quick edit"
 msgstr "تعديل سريع"
 
-#: app/components/customers/people-list-screen.tsx:330
+#: app/components/customers/people-list-screen.tsx:346
 msgid "Quick filters"
 msgstr "عوامل تصفية سريعة"
 
@@ -45338,6 +45368,7 @@ msgstr "يتلقى الإكراميات"
 msgid "Receiving asks for the date, Today lists what to use first and what has expired, and stock is used oldest date first."
 msgstr "يطلب الاستلام التاريخ، وتعرض شاشة اليوم ما يُستخدم أولًا وما انتهت صلاحيته، ويُستخدم المخزون بالأقدم تاريخًا أولًا."
 
+#: app/components/command-menu.tsx:320
 #: app/components/home-prompt.tsx:431
 #: app/components/inventory/log-waste-dialog.tsx:340
 msgid "Recent"
@@ -45718,7 +45749,7 @@ msgid "Redirected"
 msgstr "تمت إعادة التوجيه"
 
 #: app/components/app-sidebar.tsx:728
-#: app/components/command-menu.tsx:162
+#: app/components/command-menu.tsx:166
 #: app/components/workspace-breadcrumb.tsx:61
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:139
 msgid "Redirects"
@@ -47064,7 +47095,7 @@ msgstr "إعادة التشغيل مرة واحدة"
 msgid "Replied"
 msgstr "تم الرد"
 
-#: app/components/command-menu.tsx:361
+#: app/components/command-menu.tsx:411
 msgid "replies"
 msgstr "ردود"
 
@@ -47112,7 +47143,7 @@ msgstr "رد…"
 msgid "Report"
 msgstr "تقرير"
 
-#: app/components/command-menu.tsx:357
+#: app/components/command-menu.tsx:407
 #: app/components/help/help-dialog.tsx:81
 #: app/components/nav-user.tsx:295
 msgid "Report a problem"
@@ -47139,7 +47170,7 @@ msgid "Reported {reported}"
 msgstr "تم الإبلاغ {reported}"
 
 #: app/components/app-sidebar.tsx:344
-#: app/components/command-menu.tsx:96
+#: app/components/command-menu.tsx:100
 #: app/components/roles/tenant-role-access-manager.tsx:202
 #: app/components/workspace-breadcrumb.tsx:18
 #: app/utils/billing/cancel-request-labels.ts:41
@@ -49224,7 +49255,7 @@ msgstr "تم الحفظ في مكتبة الوسائط"
 msgid "Saved training rule \"{title}\""
 msgstr "تم حفظ قاعدة التدريب \"{title}\""
 
-#: app/components/customers/people-list-screen.tsx:296
+#: app/components/customers/people-list-screen.tsx:312
 msgid "Saved views"
 msgstr "العروض المحفوظة"
 
@@ -49484,7 +49515,7 @@ msgstr "عمليات المسح: {0} هذا الشهر"
 
 #: ../../packages/marketing/src/components/campaign-form.tsx:682
 #: app/components/app-sidebar.tsx:667
-#: app/components/command-menu.tsx:147
+#: app/components/command-menu.tsx:151
 #: app/components/hiring/interview-dialog.tsx:287
 #: app/components/my-schedule/my-schedule-page.tsx:216
 #: app/components/social/post-composer.tsx:504
@@ -49813,7 +49844,7 @@ msgstr "Search Console غير مرتبط."
 msgid "Search Console reported warnings for your sitemap."
 msgstr "أبلغ Search Console عن تحذيرات في خريطة موقعك."
 
-#: app/components/customers/people-list-screen.tsx:287
+#: app/components/customers/people-list-screen.tsx:303
 msgid "Search customers"
 msgstr "البحث في العملاء"
 
@@ -49924,7 +49955,7 @@ msgstr "البحث في الملاحظات بالعنوان أو المحتوى.
 msgid "Search or filter to narrow the list."
 msgstr "ابحث أو صفِّ لتضييق القائمة."
 
-#: app/components/command-menu.tsx:285
+#: app/components/command-menu.tsx:292
 #: app/components/site-header.tsx:52
 msgid "Search or jump to…"
 msgstr "ابحث أو انتقل إلى…"
@@ -50042,7 +50073,7 @@ msgstr "جارٍ البحث"
 msgid "Searching..."
 msgstr "جارٍ البحث..."
 
-#: app/components/command-menu.tsx:292
+#: app/components/command-menu.tsx:303
 msgid "Searching…"
 msgstr "جارٍ البحث…"
 
@@ -51671,8 +51702,8 @@ msgstr "إعداد DNS"
 #: app/components/app-sidebar.tsx:568
 #: app/components/app-sidebar.tsx:614
 #: app/components/app-sidebar.tsx:735
-#: app/components/command-menu.tsx:426
-#: app/components/command-menu.tsx:459
+#: app/components/command-menu.tsx:452
+#: app/components/command-menu.tsx:485
 #: app/components/media-library/photo-studio-dialog.tsx:714
 #: app/components/phone-agent/agent-details.tsx:316
 #: app/components/reservations/reservations-chrome.tsx:92
@@ -51707,7 +51738,7 @@ msgstr "التسوية والمتابعة إلى المراجعة"
 msgid "Settle or refund all pending reservation payments before switching regions."
 msgstr "قم بتسوية أو استرداد جميع مدفوعات الحجوزات المعلقة قبل تغيير المنطقة."
 
-#: app/components/command-menu.tsx:135
+#: app/components/command-menu.tsx:139
 #: app/components/orders/catering-panel.tsx:935
 msgid "Setup"
 msgstr "الإعداد"
@@ -52103,6 +52134,18 @@ msgstr "عرض التجارب النشطة"
 msgid "Show all"
 msgstr "عرض الكل"
 
+#: app/components/command-menu-results.tsx:293
+msgid "Show all {guestsTotal} guests"
+msgstr "عرض جميع الضيوف ({guestsTotal})"
+
+#: app/components/command-menu-results.tsx:350
+msgid "Show all {menuTotal} in {menuHeading}"
+msgstr "عرض الكل ({menuTotal}) في {menuHeading}"
+
+#: app/components/command-menu-results.tsx:263
+msgid "Show all {ordersTotal} orders"
+msgstr "عرض جميع الطلبات ({ordersTotal})"
+
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.tsx:553
 msgid "Show all deliveries"
 msgstr "عرض كل الشحنات"
@@ -52310,7 +52353,7 @@ msgstr "العرض حتى"
 msgid "Show upcoming shifts"
 msgstr "عرض الورديات القادمة"
 
-#: app/components/customers/people-list-screen.tsx:202
+#: app/components/customers/people-list-screen.tsx:218
 msgid "Show walk-ins without contact details"
 msgstr "إظهار ضيوف الحضور المباشر بدون بيانات تواصل"
 
@@ -52558,7 +52601,7 @@ msgid "Sign-up"
 msgstr "التسجيل"
 
 #: app/components/customers/people-list-screen.tsx:63
-#: app/components/customers/people-list-screen.tsx:196
+#: app/components/customers/people-list-screen.tsx:212
 #: app/components/settings/cards/sessions-card.tsx:260
 msgid "Signed in"
 msgstr "تم تسجيل الدخول"
@@ -53292,7 +53335,7 @@ msgstr "هناك خطأ"
 msgid "Sort"
 msgstr "الترتيب"
 
-#: app/components/customers/people-list-screen.tsx:322
+#: app/components/customers/people-list-screen.tsx:338
 #: app/components/inventory/food-cost-column.tsx:306
 #: app/components/inventory/profitability-screen.tsx:228
 msgid "Sort by"
@@ -53528,7 +53571,7 @@ msgid "Square"
 msgstr "مربع"
 
 #: app/components/app-sidebar.tsx:651
-#: app/components/command-menu.tsx:141
+#: app/components/command-menu.tsx:145
 #: app/components/customers/person-marketing-card.tsx:67
 #: app/components/orders/refund-labels.ts:29
 #: app/components/roles/tenant-role-access-manager.tsx:333
@@ -54811,8 +54854,8 @@ msgstr "المورّد متوقف مؤقتًا"
 msgid "Suppliers"
 msgstr "الموردون"
 
-#: app/components/command-menu.tsx:340
-#: app/components/command-menu.tsx:361
+#: app/components/command-menu.tsx:390
+#: app/components/command-menu.tsx:411
 msgid "support"
 msgstr "دعم"
 
@@ -55583,7 +55626,7 @@ msgstr "فيروزي"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:163
 #: app/components/app-sidebar.tsx:657
-#: app/components/command-menu.tsx:145
+#: app/components/command-menu.tsx:149
 #: app/components/staff/announcements/announcements-page.tsx:103
 #: app/components/staff/schedule/day-timeline.tsx:475
 #: app/components/staff/schedule/week-grid.tsx:363
@@ -55935,7 +55978,7 @@ msgstr "اختبار هذه المسودة"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:200
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:236
-#: app/components/customers/people-list-screen.tsx:754
+#: app/components/customers/people-list-screen.tsx:770
 #: app/components/customers/person-marketing-card.tsx:158
 #: app/components/marketing/journey-step-attribution.tsx:82
 #: app/components/marketing/marketing-calendar.tsx:202
@@ -57168,7 +57211,7 @@ msgstr "تعذّر مسح العميل. حاول مرة أخرى."
 msgid "The customer has to be signed in."
 msgstr "يجب أن يكون العميل مسجّل الدخول."
 
-#: app/components/customers/people-list-screen.tsx:438
+#: app/components/customers/people-list-screen.tsx:454
 msgid "The customer list could not be loaded."
 msgstr "تعذّر تحميل قائمة العملاء."
 
@@ -61122,7 +61165,7 @@ msgstr "بتذاكر"
 msgid "Ticketed events and set menus guests can book."
 msgstr "فعاليات بتذاكر وقوائم محددة يمكن للضيوف حجزها."
 
-#: app/components/command-menu.tsx:361
+#: app/components/command-menu.tsx:411
 msgid "tickets"
 msgstr "طلبات"
 
@@ -61246,7 +61289,7 @@ msgid "Time cards: {timeCardCount} (not included in the backup)"
 msgstr "بطاقات الدوام: {timeCardCount} (غير مشمولة في النسخة الاحتياطية)"
 
 #: app/components/app-sidebar.tsx:662
-#: app/components/command-menu.tsx:146
+#: app/components/command-menu.tsx:150
 #: app/components/pos/terminals-manager.tsx:1816
 #: app/components/workspace-breadcrumb.tsx:30
 #: app/routes/_app+/$orgSlug_+/staff+/timeclock.tsx:54
@@ -61807,7 +61850,7 @@ msgstr "أفضل المساهمين"
 msgid "Top Contributors"
 msgstr "أفضل المساهمين"
 
-#: app/components/customers/people-list-screen.tsx:307
+#: app/components/customers/people-list-screen.tsx:323
 msgid "Top guests"
 msgstr "أفضل الضيوف"
 
@@ -61819,7 +61862,7 @@ msgstr "أبرز الصفحات"
 msgid "Top reason"
 msgstr "أكثر الأسباب"
 
-#: app/components/customers/people-list-screen.tsx:317
+#: app/components/customers/people-list-screen.tsx:333
 msgid "Top rewards members"
 msgstr "أكثر أعضاء المكافآت"
 
@@ -61906,7 +61949,7 @@ msgstr "إجمالي الملاحظات والمتوسط اليومي والات
 msgid "Total paid: <0>{totalPaidText}</0>"
 msgstr "إجمالي المدفوع: <0>{totalPaidText}</0>"
 
-#: app/components/customers/people-list-screen.tsx:554
+#: app/components/customers/people-list-screen.tsx:570
 #: app/components/marketing/audience-builder.tsx:92
 #: app/utils/people/people-view.ts:17
 msgid "Total spend"
@@ -62198,7 +62241,7 @@ msgstr "المحاولة {retries} مرات إضافية"
 msgid "Try a different name or clear your search."
 msgstr "جرّب اسمًا آخر أو امسح البحث."
 
-#: app/components/customers/people-list-screen.tsx:488
+#: app/components/customers/people-list-screen.tsx:504
 msgid "Try a different name, part of a phone number, or an email address, or clear the filters."
 msgstr "جرّب اسمًا آخر أو جزءًا من رقم هاتف أو عنوان بريد إلكتروني، أو امسح المرشحات."
 
@@ -62256,7 +62299,7 @@ msgstr "جرّب تعديل البحث أو الفلتر."
 #: ../../packages/ai/src/components/answer-feedback.tsx:263
 #: app/components/ai/global-ai-panel.tsx:92
 #: app/components/chat/chat-view.tsx:680
-#: app/components/customers/people-list-screen.tsx:448
+#: app/components/customers/people-list-screen.tsx:464
 #: app/components/dashboard/blocks/attention-block.tsx:728
 #: app/components/hiring/applicants-page.tsx:406
 #: app/components/hiring/candidate-sheet.tsx:113
@@ -63501,7 +63544,7 @@ msgstr "القادمة"
 msgid "Upcoming & arriving"
 msgstr "القادمة والواصلة"
 
-#: app/components/customers/people-list-screen.tsx:193
+#: app/components/customers/people-list-screen.tsx:209
 msgid "Upcoming booking"
 msgstr "حجز قادم"
 
@@ -63650,7 +63693,7 @@ msgstr "تم التحديث الآن"
 msgid "Updated section"
 msgstr "تم تحديث القسم"
 
-#: app/components/command-menu.tsx:388
+#: app/components/command-menu.tsx:438
 msgid "updates"
 msgstr "تحديثات"
 
@@ -64986,7 +65029,7 @@ msgstr "المشاهدات"
 msgid "Violet"
 msgstr "بنفسجي"
 
-#: app/components/customers/people-list-screen.tsx:186
+#: app/components/customers/people-list-screen.tsx:202
 #: app/components/reservations/booking-sheet.tsx:93
 #: app/components/reservations/guest-flags.tsx:111
 #: app/utils/reservations/labels.ts:88
@@ -65035,7 +65078,7 @@ msgstr "الزوار الذين غادروا إلى موقع آخر: الطلب�
 msgid "visits"
 msgstr "زيارات"
 
-#: app/components/customers/people-list-screen.tsx:536
+#: app/components/customers/people-list-screen.tsx:552
 #: app/components/customers/person-profile-screen.tsx:527
 #: app/components/website/funnel-panel.tsx:41
 msgid "Visits"
@@ -65387,7 +65430,7 @@ msgstr "ضيف حضور مباشر"
 msgid "Walk-in only"
 msgstr "للحضور المباشر فقط"
 
-#: app/components/customers/people-list-screen.tsx:505
+#: app/components/customers/people-list-screen.tsx:521
 msgid "Walk-ins without contact details are hidden. <0>Show them</0>"
 msgstr "ضيوف الحضور المباشر بدون بيانات تواصل مخفيون. <0>إظهارهم</0>"
 
@@ -66032,7 +66075,7 @@ msgid "Webhooks: {webhookMode}"
 msgstr "Webhooks: {webhookMode}"
 
 #: app/components/app-sidebar.tsx:684
-#: app/components/command-menu.tsx:153
+#: app/components/command-menu.tsx:157
 #: app/components/workspace-breadcrumb.tsx:14
 #: app/routes/_app+/$orgSlug_+/media.tsx:2136
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:173
@@ -66591,7 +66634,7 @@ msgstr "ما حققه مطعمك في الشهر مقارنة بالشهر ال�
 msgid "What's missing?"
 msgstr "ما الذي ينقص؟"
 
-#: app/components/command-menu.tsx:395
+#: app/components/command-menu.tsx:445
 #: app/components/nav-user.tsx:285
 msgid "What's new"
 msgstr "ما الجديد"
@@ -68071,7 +68114,7 @@ msgstr "أغلقته"
 msgid "You do not have a shift right now. Ask a manager."
 msgstr "ليست لديك وردية الآن. اسأل مديرًا."
 
-#: app/components/customers/people-list-screen.tsx:430
+#: app/components/customers/people-list-screen.tsx:446
 msgid "You do not have access to customer data."
 msgstr "ليس لديك صلاحية الوصول إلى بيانات العملاء."
 

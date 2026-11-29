@@ -85,6 +85,7 @@ import { operatorDeliveryRoutes } from './routes/operator-deliveries.ts'
 import { operatorOrderRoutes } from './routes/operator-orders.ts'
 import { operatorQrRoutes } from './routes/operator-qr.ts'
 import { operatorPeopleRoutes } from './routes/operator-people.ts'
+import { operatorSearchRoutes } from './routes/operator-search.ts'
 import { operatorPosRoutes } from './routes/operator-pos.ts'
 import { operatorPrintRoutes } from './routes/operator-print.ts'
 import { printRoutes } from './routes/print.ts'
@@ -544,6 +545,7 @@ export function createTenantApiApp() {
 	app.route('/operator/orders', operatorOrderRoutes)
 	app.route('/operator/qr', operatorQrRoutes)
 	app.route('/operator/people', operatorPeopleRoutes)
+	app.route('/operator/search', operatorSearchRoutes)
 	app.route('/operator/pos/printers', operatorPrintRoutes)
 	app.route('/operator/pos', operatorPosRoutes)
 	app.route('/operator/calls', voiceOperatorRoutes)

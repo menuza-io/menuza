@@ -116,6 +116,22 @@ export function PeopleListScreen({
 	const [error, setError] = useState<'denied' | 'failed' | null>(null)
 	const requestId = useRef(0)
 
+	// The command menu's "Show all guests" (#225) hands the typed text over in
+	// the address fragment, which the browser never sends to the App.
+	useEffect(() => {
+		const handedOver = new URLSearchParams(
+			window.location.hash.replace(/^#/, ''),
+		).get('q')
+		if (handedOver) {
+			setQuery(handedOver.slice(0, 120))
+			window.history.replaceState(
+				null,
+				'',
+				`${window.location.pathname}${window.location.search}`,
+			)
+		}
+	}, [])
+
 	useEffect(() => {
 		const id = window.setTimeout(
 			() => setDebouncedQuery(query),

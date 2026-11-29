@@ -77,6 +77,7 @@ export async function getOperatorTenantClient(
 			| 'qr:write'
 			| 'funnel'
 			| 'photo_tests'
+			| 'search'
 		/**
 		 * Names the area of a token that reaches the browser. tenant-api accepts
 		 * it only on that area's routes, so the permission checked before minting

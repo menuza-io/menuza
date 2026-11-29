@@ -201,6 +201,12 @@ export type PeopleListInput = {
 	 * the plain list stays organization-wide as before (see `listPeople`).
 	 */
 	locationIds?: PeopleLocationScope
+	/**
+	 * Narrow the plain list to people in `locationIds` too (people with an order
+	 * or visit at those locations). Only the command menu's search asks for it
+	 * (#225): the Customers list itself stays organization-wide.
+	 */
+	inLocationScope?: boolean
 	/** Joined between these instants (ms, inclusive). The date a person was first added. */
 	joinedFrom?: number
 	joinedTo?: number
@@ -445,6 +451,10 @@ export function listFilters(
 		if (scoped) filters.push(scoped)
 		if (input.returning) filters.push(returningPredicate('now'))
 		if (input.subscribed) filters.push(subscribedPredicate(input.subscribed))
+	} else if (input.inLocationScope && input.locationIds) {
+		requireCustomersFacet(access)
+		const scoped = inScopePredicate(input.locationIds)
+		if (scoped) filters.push(scoped)
 	}
 	return filters
 }
@@ -456,7 +466,8 @@ async function listStatsCtes(
 	input: PeopleListInput,
 	now: number,
 ): Promise<SQL | null> {
-	if (!input.returning && !input.subscribed) return null
+	const scopeOnly = input.inLocationScope === true && !!input.locationIds
+	if (!input.returning && !input.subscribed && !scopeOnly) return null
 	return peopleStatsCtes(access, {
 		locationIds: input.locationIds ?? null,
 		cutoffMs: now - PEOPLE_CHANGE_WINDOW_DAYS * DAY_MS,
