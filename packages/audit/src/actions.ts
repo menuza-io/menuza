@@ -120,6 +120,7 @@ export enum AuditAction {
 	LEGAL_AGREEMENT_ACCEPTED = 'legal_agreement_accepted',
 	LEGAL_AGREEMENT_PUBLISHED = 'legal_agreement_published',
 	FONT_REMOVED = 'font_removed',
+	APP_VERSION_POLICY_UPDATED = 'app_version_policy_updated',
 
 	// Data Operations - Notes
 	NOTE_CREATED = 'note_created',

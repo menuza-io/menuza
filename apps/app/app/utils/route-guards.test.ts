@@ -112,6 +112,10 @@ const PUBLIC_ROUTES: Record<string, string> = {
 	'api+/auth.$provider.callback.ts':
 		'mobile OAuth callback; verified by the authenticator',
 	'api+/auth.$provider.ts': 'mobile OAuth start',
+	'api+/auth.forgot-password.ts':
+		'mobile forgot password (#346); honeypot, rate limited per address and client, the same answer for every address',
+	'api+/auth.resend-code.ts':
+		'mobile resend of a sign-up or reset code (#346); honeypot, once a minute per address, the same answer for every address',
 	'api+/auth.login.2fa.ts': 'mobile 2FA step; verifies the pending 2FA token',
 	'api+/auth.login.ts': 'mobile sign-in; checks the password',
 	'api+/auth.logout.ts':
@@ -201,6 +205,8 @@ const PUBLIC_ROUTES: Record<string, string> = {
 		'restaurant order checkout; rate limited, the regional payment token is the credential',
 	'resources+/sites.order.status.ts':
 		'restaurant order payment status; rate limited, the regional payment token is the credential',
+	'resources+/app-version.ts':
+		'public app version policy (#299); rate limited, cached, holds the recommended and minimum versions, a message and a store link, no caller data',
 	'resources+/theme-switch.tsx': 'sets the caller’s own theme cookie',
 	'stop-impersonation.tsx':
 		'ends the caller’s own impersonation session (400 when there is none)',

@@ -188,6 +188,12 @@ export function AdminSidebar({
 			icon: FileTextIcon,
 		},
 		{
+			title: _(msg`App versions`),
+			url: '/app-versions',
+			isActive: location.pathname.startsWith('/app-versions'),
+			icon: FileTextIcon,
+		},
+		{
 			title: _(msg`Font licences`),
 			url: '/font-licences',
 			isActive: location.pathname.startsWith('/font-licences'),

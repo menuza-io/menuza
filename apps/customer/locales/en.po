@@ -147,6 +147,10 @@ msgstr "A few messages a month. You can turn this off anytime."
 msgid "A free item"
 msgstr "A free item"
 
+#: components/updates/update-gate.tsx:58
+msgid "A new version of the app is available."
+msgstr "A new version of the app is available."
+
 #: lib/reservations/messages.ts:114
 msgid "About {count} min"
 msgstr "About {count} min"
@@ -479,6 +483,7 @@ msgid "Dietary tags are the restaurant's own description. Ask staff if you have 
 msgstr "Dietary tags are the restaurant's own description. Ask staff if you have an allergy."
 
 #: components/loyalty/notice-line.tsx:32
+#: components/updates/update-gate.tsx:63
 #: lib/gift-cards/labels.ts:59
 msgid "Dismiss"
 msgstr "Dismiss"
@@ -983,6 +988,10 @@ msgstr "Online reservations aren't available right now."
 msgid "Open settings"
 msgstr "Open settings"
 
+#: components/updates/update-gate.tsx:102
+msgid "Open the App Store or Google Play and update the app."
+msgstr "Open the App Store or Google Play and update the app."
+
 #: components/loyalty/program-sections.tsx:138
 msgid "Opens in your browser. Your points and rewards apply when you order there."
 msgstr "Opens in your browser. Your points and rewards apply when you order there."
@@ -1086,6 +1095,10 @@ msgstr "Please check your details."
 #: lib/reservations/messages.ts:128
 msgid "Please sign in again."
 msgstr "Please sign in again."
+
+#: components/updates/update-gate.tsx:90
+msgid "Please update the app"
+msgstr "Please update the app"
 
 #: lib/loyalty/labels.ts:116
 msgid "Points expired"
@@ -1516,6 +1529,10 @@ msgstr "This reward is no longer available."
 msgid "This site isn't available in this app yet."
 msgstr "This site isn't available in this app yet."
 
+#: components/updates/update-gate.tsx:94
+msgid "This version is no longer supported. Update to keep ordering and booking."
+msgstr "This version is no longer supported. Update to keep ordering and booking."
+
 #: lib/reservations/messages.ts:120
 msgid "This waitlist link no longer works."
 msgstr "This waitlist link no longer works."
@@ -1575,6 +1592,11 @@ msgstr "Type or paste the code from your email or card."
 #: lib/loyalty/labels.ts:58
 msgid "Up to {amount} off"
 msgstr "Up to {amount} off"
+
+#: components/updates/update-gate.tsx:55
+#: components/updates/update-gate.tsx:98
+msgid "Update"
+msgstr "Update"
 
 #: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."

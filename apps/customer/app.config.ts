@@ -31,6 +31,11 @@ type CustomerExtra = {
 	/** Optional LAN IP when Metro does not expose a debugger host. */
 	devMachineHost?: string
 	site: SiteBinding
+	/**
+	 * The build slug of a white-label app (`tenants/<slug>`): what the version
+	 * policy route (#299) uses to find this app's own store listing.
+	 */
+	tenantSlug?: string
 }
 
 type TenantFile = {
@@ -177,6 +182,7 @@ function tenantExtra(tenant: TenantFile): CustomerExtra {
 			text(tenant.brandDomain) ||
 			(useTls ? PRODUCTION.brandDomain : DEVELOPMENT.brandDomain),
 		associatedDomains: associatedDomains(tenant, useTls),
+		tenantSlug: tenant.slug,
 		site: {
 			slug: host ? '' : text(tenant.site?.slug).toLowerCase(),
 			host: host.toLowerCase(),

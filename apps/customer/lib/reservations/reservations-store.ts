@@ -4,6 +4,7 @@ import { AppState } from 'react-native'
 import { type CustomerProfile } from '../api/public-site'
 import { isTransportSafe } from '../config/configuration'
 import { isValidPhone } from '../support/phone-number'
+import { trackPaymentSession } from '../updates/payment-session'
 import {
 	BookingFlow,
 	type BookingFailure,
@@ -275,7 +276,8 @@ export class ReservationsStore {
 		this.#now = options.now ?? Date.now
 		this.#timers = options.timers ?? defaultTimers
 		this.#openBrowser =
-			options.openBrowser ?? ((url) => WebBrowser.openBrowserAsync(url))
+			options.openBrowser ??
+			((url) => trackPaymentSession(WebBrowser.openBrowserAsync(url)))
 		this.#openUrl = options.openUrl ?? ((url) => Linking.openURL(url))
 		this.#makeKey = options.makeKey ?? makeIdempotencyKey
 		this.#activity = options.appActivity ?? deviceActivity

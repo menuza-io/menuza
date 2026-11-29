@@ -114,6 +114,10 @@ msgstr "انقطع اتصال جهاز لوحي في المطبخ"
 msgid "A manager approves it in the web app."
 msgstr "يعتمده المدير في تطبيق الويب."
 
+#: components/updates/update-gate.tsx:59
+msgid "A new version is available."
+msgstr "يتوفر إصدار جديد."
+
 #: app/(dashboard)/settings/notifications.tsx:45
 msgid "A payment needs review"
 msgstr "دفعة تحتاج إلى مراجعة"
@@ -427,6 +431,10 @@ msgstr "لم يصلك البريد؟ تحقق من مجلد الرسائل غي�
 #: app/(dashboard)/menu-photos.tsx:380
 msgid "Dish"
 msgstr "طبق"
+
+#: components/updates/update-gate.tsx:75
+msgid "Dismiss"
+msgstr "إغلاق"
 
 #: app/(auth)/sign-in.tsx:328
 msgid "Don't have an account?"
@@ -783,6 +791,10 @@ msgstr "افتح «استلام تسليم» عند وصوله."
 msgid "Open Stock to see what is running low."
 msgstr "افتح المخزون لمعرفة ما يوشك على النفاد."
 
+#: components/updates/update-gate.tsx:113
+msgid "Open the App Store or Google Play and update the app."
+msgstr "افتح App Store أو Google Play وحدّث التطبيق."
+
 #: lib/inventory/alert-copy.ts:98
 msgid "Open the web app to see what changed."
 msgstr "افتح تطبيق الويب لمعرفة ما تغيّر."
@@ -896,6 +908,10 @@ msgstr "يرجى مراسلة support@example.com للمساعدة."
 #: app/(auth)/forgot-password.tsx:34
 msgid "Please enter a valid email address"
 msgstr "يرجى إدخال عنوان بريد إلكتروني صالح"
+
+#: components/updates/update-gate.tsx:101
+msgid "Please update the app"
+msgstr "يرجى تحديث التطبيق"
 
 #: app/(auth)/verify-email.tsx:103
 msgid "Please wait while we verify your email address."
@@ -1332,6 +1348,10 @@ msgstr "هذا الهاتف"
 msgid "This photo format is not supported."
 msgstr "صيغة هذه الصورة غير مدعومة."
 
+#: components/updates/update-gate.tsx:105
+msgid "This version is no longer supported. Update to keep using the app."
+msgstr "لم يعد هذا الإصدار مدعومًا. حدّث التطبيق لمواصلة استخدامه."
+
 #: app/(dashboard)/settings/notifications.tsx:185
 msgid "to"
 msgstr "إلى"
@@ -1377,6 +1397,11 @@ msgstr "حتى"
 #: app/(dashboard)/settings/notifications.tsx:255
 msgid "Until tomorrow morning"
 msgstr "حتى صباح الغد"
+
+#: components/updates/update-gate.tsx:68
+#: components/updates/update-gate.tsx:109
+msgid "Update"
+msgstr "تحديث"
 
 #: app/(dashboard)/settings/security.tsx:74
 msgid "Update your account password"

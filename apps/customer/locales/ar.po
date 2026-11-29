@@ -147,6 +147,10 @@ msgstr "بضع رسائل في الشهر. يمكنك إيقاف هذا في أ�
 msgid "A free item"
 msgstr "منتج مجاني"
 
+#: components/updates/update-gate.tsx:58
+msgid "A new version of the app is available."
+msgstr "يتوفر إصدار جديد من التطبيق."
+
 #: lib/reservations/messages.ts:114
 msgid "About {count} min"
 msgstr "حوالي {count} دقيقة"
@@ -479,6 +483,7 @@ msgid "Dietary tags are the restaurant's own description. Ask staff if you have 
 msgstr "الوسوم الغذائية وصف المطعم نفسه. اسأل الموظفين إن كانت لديك حساسية."
 
 #: components/loyalty/notice-line.tsx:32
+#: components/updates/update-gate.tsx:63
 #: lib/gift-cards/labels.ts:59
 msgid "Dismiss"
 msgstr "إغلاق"
@@ -983,6 +988,10 @@ msgstr "الحجز عبر الإنترنت غير متاح حاليًا."
 msgid "Open settings"
 msgstr "فتح الإعدادات"
 
+#: components/updates/update-gate.tsx:102
+msgid "Open the App Store or Google Play and update the app."
+msgstr "افتح App Store أو Google Play وحدّث التطبيق."
+
 #: components/loyalty/program-sections.tsx:138
 msgid "Opens in your browser. Your points and rewards apply when you order there."
 msgstr "يفتح في متصفحك. تُطبَّق نقاطك ومكافآتك عند الطلب هناك."
@@ -1086,6 +1095,10 @@ msgstr "يرجى التحقق من بياناتك."
 #: lib/reservations/messages.ts:128
 msgid "Please sign in again."
 msgstr "يرجى تسجيل الدخول مرة أخرى."
+
+#: components/updates/update-gate.tsx:90
+msgid "Please update the app"
+msgstr "يرجى تحديث التطبيق"
 
 #: lib/loyalty/labels.ts:116
 msgid "Points expired"
@@ -1516,6 +1529,10 @@ msgstr "هذه المكافأة لم تعد متاحة."
 msgid "This site isn't available in this app yet."
 msgstr "هذا الموقع غير متاح في هذا التطبيق بعد."
 
+#: components/updates/update-gate.tsx:94
+msgid "This version is no longer supported. Update to keep ordering and booking."
+msgstr "لم يعد هذا الإصدار مدعومًا. حدّث التطبيق لمواصلة الطلب والحجز."
+
 #: lib/reservations/messages.ts:120
 msgid "This waitlist link no longer works."
 msgstr "هذا الرابط لم يعد صالحًا."
@@ -1575,6 +1592,11 @@ msgstr "اكتب الرمز الموجود في بريدك الإلكتروني 
 #: lib/loyalty/labels.ts:58
 msgid "Up to {amount} off"
 msgstr "خصم حتى {amount}"
+
+#: components/updates/update-gate.tsx:55
+#: components/updates/update-gate.tsx:98
+msgid "Update"
+msgstr "تحديث"
 
 #: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."

@@ -147,6 +147,10 @@ msgstr "每月只有几条消息。您可以随时关闭。"
 msgid "A free item"
 msgstr "一件免费商品"
 
+#: components/updates/update-gate.tsx:58
+msgid "A new version of the app is available."
+msgstr "应用有新版本可用。"
+
 #: lib/reservations/messages.ts:114
 msgid "About {count} min"
 msgstr "约 {count} 分钟"
@@ -479,6 +483,7 @@ msgid "Dietary tags are the restaurant's own description. Ask staff if you have 
 msgstr "饮食标签由餐厅自行提供。如有过敏，请咨询店员。"
 
 #: components/loyalty/notice-line.tsx:32
+#: components/updates/update-gate.tsx:63
 #: lib/gift-cards/labels.ts:59
 msgid "Dismiss"
 msgstr "关闭"
@@ -983,6 +988,10 @@ msgstr "暂时无法在线预订。"
 msgid "Open settings"
 msgstr "打开设置"
 
+#: components/updates/update-gate.tsx:102
+msgid "Open the App Store or Google Play and update the app."
+msgstr "打开 App Store 或 Google Play 并更新应用。"
+
 #: components/loyalty/program-sections.tsx:138
 msgid "Opens in your browser. Your points and rewards apply when you order there."
 msgstr "将在浏览器中打开。在那里下单时可使用您的积分和奖励。"
@@ -1086,6 +1095,10 @@ msgstr "请检查您的信息。"
 #: lib/reservations/messages.ts:128
 msgid "Please sign in again."
 msgstr "请重新登录。"
+
+#: components/updates/update-gate.tsx:90
+msgid "Please update the app"
+msgstr "请更新应用"
 
 #: lib/loyalty/labels.ts:116
 msgid "Points expired"
@@ -1516,6 +1529,10 @@ msgstr "此奖励已不可用。"
 msgid "This site isn't available in this app yet."
 msgstr "此网站暂不支持在本应用中使用。"
 
+#: components/updates/update-gate.tsx:94
+msgid "This version is no longer supported. Update to keep ordering and booking."
+msgstr "此版本已不再受支持。请更新以继续点餐和预订。"
+
 #: lib/reservations/messages.ts:120
 msgid "This waitlist link no longer works."
 msgstr "此候位链接已失效。"
@@ -1575,6 +1592,11 @@ msgstr "输入或粘贴邮件或卡片上的代码。"
 #: lib/loyalty/labels.ts:58
 msgid "Up to {amount} off"
 msgstr "最多优惠 {amount}"
+
+#: components/updates/update-gate.tsx:55
+#: components/updates/update-gate.tsx:98
+msgid "Update"
+msgstr "更新"
 
 #: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."

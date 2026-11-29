@@ -114,6 +114,10 @@ msgstr "A kitchen tablet goes offline"
 msgid "A manager approves it in the web app."
 msgstr "A manager approves it in the web app."
 
+#: components/updates/update-gate.tsx:59
+msgid "A new version is available."
+msgstr "A new version is available."
+
 #: app/(dashboard)/settings/notifications.tsx:45
 msgid "A payment needs review"
 msgstr "A payment needs review"
@@ -427,6 +431,10 @@ msgstr "Didn't receive the email? Check your spam folder or request a new one."
 #: app/(dashboard)/menu-photos.tsx:380
 msgid "Dish"
 msgstr "Dish"
+
+#: components/updates/update-gate.tsx:75
+msgid "Dismiss"
+msgstr "Dismiss"
 
 #: app/(auth)/sign-in.tsx:328
 msgid "Don't have an account?"
@@ -783,6 +791,10 @@ msgstr "Open Receive a delivery when it arrives."
 msgid "Open Stock to see what is running low."
 msgstr "Open Stock to see what is running low."
 
+#: components/updates/update-gate.tsx:113
+msgid "Open the App Store or Google Play and update the app."
+msgstr "Open the App Store or Google Play and update the app."
+
 #: lib/inventory/alert-copy.ts:98
 msgid "Open the web app to see what changed."
 msgstr "Open the web app to see what changed."
@@ -896,6 +908,10 @@ msgstr "Please email support@example.com for assistance."
 #: app/(auth)/forgot-password.tsx:34
 msgid "Please enter a valid email address"
 msgstr "Please enter a valid email address"
+
+#: components/updates/update-gate.tsx:101
+msgid "Please update the app"
+msgstr "Please update the app"
 
 #: app/(auth)/verify-email.tsx:103
 msgid "Please wait while we verify your email address."
@@ -1332,6 +1348,10 @@ msgstr "This phone"
 msgid "This photo format is not supported."
 msgstr "This photo format is not supported."
 
+#: components/updates/update-gate.tsx:105
+msgid "This version is no longer supported. Update to keep using the app."
+msgstr "This version is no longer supported. Update to keep using the app."
+
 #: app/(dashboard)/settings/notifications.tsx:185
 msgid "to"
 msgstr "to"
@@ -1377,6 +1397,11 @@ msgstr "Until"
 #: app/(dashboard)/settings/notifications.tsx:255
 msgid "Until tomorrow morning"
 msgstr "Until tomorrow morning"
+
+#: components/updates/update-gate.tsx:68
+#: components/updates/update-gate.tsx:109
+msgid "Update"
+msgstr "Update"
 
 #: app/(dashboard)/settings/security.tsx:74
 msgid "Update your account password"

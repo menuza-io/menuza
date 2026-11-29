@@ -8788,6 +8788,49 @@ export const CustomerAppTap = sqliteTable(
 )
 
 /**
+ * What version of the operator app and of the customer app each platform needs
+ * (#299). One row per app and platform; Admin edits it. `recommendedVersion`
+ * shows a dismissable "Update available" banner, `minimumVersion` a full-screen
+ * "Update required" for any build below it. Versions are `1`, `1.2` or `1.2.3`.
+ * `storeUrl` is the store listing the Update button opens (white-label customer
+ * apps use their own listing from `CustomerApp.storeUrls` instead). Nothing
+ * here is personal: the public policy route returns these fields and no more.
+ */
+export const AppVersionPolicy = sqliteTable(
+	'AppVersionPolicy',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		app: text({ enum: ['operator', 'customer'] }).notNull(),
+		platform: text({ enum: ['ios', 'android'] }).notNull(),
+		recommendedVersion: text(),
+		minimumVersion: text(),
+		/** Shown with the banner or the blocking screen; plain text, never HTML. */
+		message: text(),
+		storeUrl: text(),
+		updatedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('AppVersionPolicy_app_platform_key').on(
+			table.app,
+			table.platform,
+		),
+	],
+)
+
+/**
  * Marketing text sends used per organization and billing month (#247). Numbers
  * only: no guest, no message, no number. A broadcast has no location scope, so
  * every send reaches every location and counts once for each of them: each

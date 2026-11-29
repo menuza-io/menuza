@@ -592,8 +592,8 @@ msgstr "Add waitlist points"
 msgid "Address, phone and opening hours"
 msgstr "Address, phone and opening hours"
 
-#: app/components/admin-sidebar.tsx:209
-#: app/components/admin-sidebar.tsx:217
+#: app/components/admin-sidebar.tsx:215
+#: app/components/admin-sidebar.tsx:223
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -601,7 +601,7 @@ msgstr "Address, phone and opening hours"
 msgid "Admin"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:235
+#: app/components/admin-sidebar.tsx:241
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr ""
@@ -739,6 +739,10 @@ msgstr "An app can be deleted only before it was first published. After that it 
 msgid "An offer was shown."
 msgstr "An offer was shown."
 
+#: app/routes/_admin+/app-versions.tsx:28
+msgid "Android"
+msgstr "Android"
+
 #: app/routes/_admin+/customer-apps_.$appId.tsx:150
 msgid "Android package"
 msgstr "Android package"
@@ -795,6 +799,11 @@ msgstr "App Store"
 #: app/routes/_admin+/customer-apps_.$appId.tsx:203
 msgid "App Store link"
 msgstr "App Store link"
+
+#: app/components/admin-sidebar.tsx:191
+#: app/routes/_admin+/app-versions.tsx:137
+msgid "App versions"
+msgstr "App versions"
 
 #: app/routes/_admin+/customer-apps.tsx:67
 msgid "APP_URL or INTERNAL_COMMAND_TOKEN is not set."
@@ -881,6 +890,10 @@ msgstr ""
 #: app/routes/_admin+/gdpr-requests.tsx:503
 msgid "Article 20 requests"
 msgstr ""
+
+#: app/routes/_admin+/app-versions.tsx:139
+msgid "Ask people to update the operator app and the customer app. A build below the recommended version sees a banner; a build below the minimum is blocked until it updates. An app that cannot reach us carries on."
+msgstr "Ask people to update the operator app and the customer app. A build below the recommended version sees a banner; a build below the minimum is blocked until it updates. An app that cannot reach us carries on."
 
 #: app/routes/_admin+/phone-numbers.tsx:289
 msgid "Assign"
@@ -1169,6 +1182,10 @@ msgstr ""
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:182
 msgid "Box"
 msgstr "Box"
+
+#: app/routes/_admin+/app-versions.tsx:108
+msgid "Branded customer apps open their own store listing (see Customer apps), not this link."
+msgstr "Branded customer apps open their own store listing (see Customer apps), not this link."
 
 #: app/routes/_admin+/marketing+/campaigns.$campaignId.tsx:19
 msgid "Broadcast not found"
@@ -1816,6 +1833,10 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/nodes/condition-node.tsx:23
 msgid "Customer <0>Phone</0> is {0}<1>Verified</1>"
 msgstr ""
+
+#: app/routes/_admin+/app-versions.tsx:27
+msgid "Customer app"
+msgstr "Customer app"
 
 #: app/components/admin-sidebar.tsx:173
 #: app/routes/_admin+/customer-apps.tsx:258
@@ -2708,7 +2729,7 @@ msgstr "Flyer"
 msgid "Font file"
 msgstr "Font file"
 
-#: app/components/admin-sidebar.tsx:191
+#: app/components/admin-sidebar.tsx:197
 #: app/routes/_admin+/font-licences.tsx:106
 msgid "Font licences"
 msgstr "Font licences"
@@ -3120,6 +3141,10 @@ msgstr ""
 #: app/routes/_admin+/customer-apps_.$appId.tsx:54
 msgid "Invite our access user back to the developer account with the app manager role."
 msgstr "Invite our access user back to the developer account with the app manager role."
+
+#: app/routes/_admin+/app-versions.tsx:28
+msgid "iOS"
+msgstr "iOS"
 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:498
 msgid "iOS and Android"
@@ -3610,6 +3635,7 @@ msgstr ""
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:205
 #: ../../packages/marketing/src/components/campaign-form.tsx:399
+#: app/routes/_admin+/app-versions.tsx:81
 #: app/routes/_admin+/feedback.tsx:172
 #: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
@@ -3627,6 +3653,10 @@ msgstr "Message retention"
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.server.ts:92
 msgid "Message retention updated"
 msgstr "Message retention updated"
+
+#: app/routes/_admin+/app-versions.tsx:58
+msgid "Minimum version"
+msgstr "Minimum version"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:380
 msgid "minutes"
@@ -4117,6 +4147,14 @@ msgstr ""
 msgid "Off"
 msgstr "Off"
 
+#: app/routes/_admin+/app-versions.tsx:69
+msgid "Older builds are blocked until they update. Leave blank to block nothing."
+msgstr "Older builds are blocked until they update. Leave blank to block nothing."
+
+#: app/routes/_admin+/app-versions.tsx:53
+msgid "Older builds see a banner they can dismiss."
+msgstr "Older builds see a banner they can dismiss."
+
 #: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:302
 msgid "Older events"
 msgstr "Older events"
@@ -4224,6 +4262,10 @@ msgstr "Opens this page"
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:365
 msgid "operator"
 msgstr ""
+
+#: app/routes/_admin+/app-versions.tsx:27
+msgid "Operator app"
+msgstr "Operator app"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:115
 #: app/routes/_admin+/marketing+/automations._index.tsx:118
@@ -4999,6 +5041,10 @@ msgstr ""
 msgid "Recipients not confirmed: {unconfirmed}. Their send was cut off or timed out, so the email may or may not have arrived. They stay Processing below and are not sent again."
 msgstr "Recipients not confirmed: {unconfirmed}. Their send was cut off or timed out, so the email may or may not have arrived. They stay Processing below and are not sent again."
 
+#: app/routes/_admin+/app-versions.tsx:43
+msgid "Recommended version"
+msgstr "Recommended version"
+
 #: app/routes/_admin+/print-shop.tsx:641
 msgid "Record and track"
 msgstr "Record and track"
@@ -5296,7 +5342,7 @@ msgstr "Reservation No-Show"
 msgid "Reservations"
 msgstr "Reservations"
 
-#: app/components/admin-sidebar.tsx:197
+#: app/components/admin-sidebar.tsx:203
 msgid "Reservations fees"
 msgstr "Reservations fees"
 
@@ -5612,6 +5658,7 @@ msgstr "Sales per labor hour"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:188
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:350
+#: app/routes/_admin+/app-versions.tsx:116
 #: app/routes/_admin+/customer-apps_.$appId.tsx:248
 #: app/routes/_admin+/print-shop.tsx:330
 msgid "Save"
@@ -5676,6 +5723,7 @@ msgstr "Saved audience"
 msgid "Saved: {item}"
 msgstr "Saved: {item}"
 
+#: app/routes/_admin+/app-versions.tsx:149
 #: app/routes/_admin+/customer-apps_.$appId.tsx:92
 #: app/routes/_admin+/print-shop.tsx:263
 msgid "Saved."
@@ -6316,6 +6364,10 @@ msgstr "Store description"
 msgid "Store health"
 msgstr "Store health"
 
+#: app/routes/_admin+/app-versions.tsx:93
+msgid "Store link"
+msgstr "Store link"
+
 #: app/routes/_admin+/customer-apps_.$appId.tsx:223
 msgid "Store subtitle"
 msgstr "Store subtitle"
@@ -6443,7 +6495,7 @@ msgstr ""
 msgid "System Flags"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:238
+#: app/components/admin-sidebar.tsx:244
 msgid "System Management"
 msgstr ""
 

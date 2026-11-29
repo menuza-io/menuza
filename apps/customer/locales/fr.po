@@ -147,6 +147,10 @@ msgstr "Quelques messages par mois. Vous pouvez le désactiver à tout moment."
 msgid "A free item"
 msgstr "Un article offert"
 
+#: components/updates/update-gate.tsx:58
+msgid "A new version of the app is available."
+msgstr "Une nouvelle version de l'application est disponible."
+
 #: lib/reservations/messages.ts:114
 msgid "About {count} min"
 msgstr "Environ {count} min"
@@ -479,6 +483,7 @@ msgid "Dietary tags are the restaurant's own description. Ask staff if you have 
 msgstr "Les étiquettes alimentaires sont la description du restaurant. Demandez au personnel si vous avez une allergie."
 
 #: components/loyalty/notice-line.tsx:32
+#: components/updates/update-gate.tsx:63
 #: lib/gift-cards/labels.ts:59
 msgid "Dismiss"
 msgstr "Fermer"
@@ -983,6 +988,10 @@ msgstr "Les réservations en ligne ne sont pas disponibles pour le moment."
 msgid "Open settings"
 msgstr "Ouvrir les réglages"
 
+#: components/updates/update-gate.tsx:102
+msgid "Open the App Store or Google Play and update the app."
+msgstr "Ouvrez l'App Store ou Google Play et mettez à jour l'application."
+
 #: components/loyalty/program-sections.tsx:138
 msgid "Opens in your browser. Your points and rewards apply when you order there."
 msgstr "S'ouvre dans votre navigateur. Vos points et récompenses s'appliquent lorsque vous y commandez."
@@ -1086,6 +1095,10 @@ msgstr "Veuillez vérifier vos informations."
 #: lib/reservations/messages.ts:128
 msgid "Please sign in again."
 msgstr "Veuillez vous reconnecter."
+
+#: components/updates/update-gate.tsx:90
+msgid "Please update the app"
+msgstr "Veuillez mettre à jour l'application"
 
 #: lib/loyalty/labels.ts:116
 msgid "Points expired"
@@ -1516,6 +1529,10 @@ msgstr "Cette récompense n’est plus disponible."
 msgid "This site isn't available in this app yet."
 msgstr "Ce site n'est pas encore disponible dans cette application."
 
+#: components/updates/update-gate.tsx:94
+msgid "This version is no longer supported. Update to keep ordering and booking."
+msgstr "Cette version n'est plus prise en charge. Mettez à jour pour continuer à commander et à réserver."
+
 #: lib/reservations/messages.ts:120
 msgid "This waitlist link no longer works."
 msgstr "Ce lien de liste d'attente n'est plus valide."
@@ -1575,6 +1592,11 @@ msgstr "Saisissez ou collez le code figurant dans votre e-mail ou sur votre cart
 #: lib/loyalty/labels.ts:58
 msgid "Up to {amount} off"
 msgstr "Jusqu’à {amount} de réduction"
+
+#: components/updates/update-gate.tsx:55
+#: components/updates/update-gate.tsx:98
+msgid "Update"
+msgstr "Mettre à jour"
 
 #: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."

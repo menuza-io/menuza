@@ -22,6 +22,8 @@
     "./money": "./src/money.ts",
     "./active-location": "./src/active-location.ts",
     "./operator-search": "./src/operator-search.ts",
+    "./app-version": "./src/app-version.ts",
+    "./app-update": "./src/app-update.ts",
     "./chat": "./src/chat.ts",
     "./zod-defaults": "./src/zod-defaults.ts",
     "./chat-markdown": "./src/chat-markdown.ts",
