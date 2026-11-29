@@ -168,10 +168,9 @@ test.describe('Restaurant Locations Management & Switching', () => {
 		expect(updatedDbLocation?.phone).toBe(updatedPhone)
 
 		// 7. Test Location Switching in Team Switcher
-		// Open team switcher in sidebar
-		const teamSwitcherTrigger = page
-			.getByRole('button', { name: new RegExp(org.name, 'i') })
-			.first()
+		// Open the location switcher in the sidebar
+		// The one location switcher (#226) sits under the organization name.
+		const teamSwitcherTrigger = page.getByTestId('location-switcher')
 
 		await expect(teamSwitcherTrigger).toBeVisible()
 		// Initial subtitle should show "All locations"

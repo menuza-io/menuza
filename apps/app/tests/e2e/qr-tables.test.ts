@@ -693,7 +693,7 @@ test.describe('QR tables: locations, floor plan and printing', () => {
 			],
 		})
 		await page.goto(`/${org.slug}/settings/qr-tables`)
-		const select = page.getByLabel('Location')
+		const select = page.getByLabel('Location', { exact: true })
 		// Sorted by name: Airport first.
 		await expect(select).toHaveValue(airport!.id)
 		await expect(page.getByText('Gate 1')).toBeVisible()
@@ -719,7 +719,7 @@ test.describe('QR tables: locations, floor plan and printing', () => {
 		await stubQrApi(page)
 		await page.goto(`/${org.slug}/settings/qr-tables`)
 		await expect(page.getByText('No tables yet')).toBeVisible()
-		await expect(page.getByLabel('Location')).toHaveCount(0)
+		await expect(page.getByLabel('Location', { exact: true })).toHaveCount(0)
 	})
 
 	test('the floor plan import appears only with reservations on', async ({
