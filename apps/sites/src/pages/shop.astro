@@ -5,6 +5,7 @@ import SitePage from '~/components/SitePage.astro'
 import { fetchPublishedShopProduct } from '~/lib/org'
 import { resolveShopPaymentMode } from '~/lib/shop'
 
+import { formatMinor } from '@repo/common/money-format'
 const organization = Astro.locals.organization
 const i18n = Astro.locals.i18n
 const orgSlug = Astro.locals.orgSlug
@@ -39,13 +40,6 @@ const checkoutUi = getShopCheckoutUiForProcessor(
 	paymentMode === 'inline',
 )
 const useInlineCard = checkoutUi === 'inline-card'
-
-function formatMoney(cents: number, currency = 'usd') {
-	return new Intl.NumberFormat(Astro.locals.requestedLocale || 'en', {
-		style: 'currency',
-		currency,
-	}).format(cents / 100)
-}
 
 const cardFieldClass =
 	'shop-card-field flex min-h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background'
@@ -86,7 +80,7 @@ const cardFieldClass =
 					</div>
 					<div class="rounded-lg border border-border bg-muted/30 p-4 text-center">
 						<p class="text-3xl text-foreground">
-							{formatMoney(shop.product.priceCents, shop.product.currency)}
+							{formatMinor(shop.product.priceCents, shop.product.currency, Astro.locals.requestedLocale || 'en')}
 						</p>
 					</div>
 

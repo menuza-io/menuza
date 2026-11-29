@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react'
 import { Trans, useLingui as useLinguiMacro } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
 import {
@@ -17,10 +18,7 @@ import {
 	type GiftCardClient,
 	type GiftCardSummary,
 } from '#app/utils/gift-cards/gift-card-client.ts'
-import {
-	formatGiftCardMoney,
-	GIFT_CARD_ERROR_MESSAGES,
-} from '#app/utils/gift-cards/labels.ts'
+import { GIFT_CARD_ERROR_MESSAGES } from '#app/utils/gift-cards/labels.ts'
 import { parseMoneyToMinor } from '#app/utils/money-input.ts'
 
 /** A fresh idempotency key for one intent (a click, kept across a retry). */
@@ -33,9 +31,12 @@ export function useGiftCardErrorText() {
 	const { t } = useLinguiMacro()
 	return (error: unknown): string => {
 		if (error instanceof GiftCardApiError) {
-			const known = error.code ? GIFT_CARD_ERROR_MESSAGES[error.code] : undefined
+			const known = error.code
+				? GIFT_CARD_ERROR_MESSAGES[error.code]
+				: undefined
 			if (known) return _(known)
-			if (error.status === 0) return t`No connection. Check your internet and try again.`
+			if (error.status === 0)
+				return t`No connection. Check your internet and try again.`
 		}
 		return t`Something went wrong. Try again.`
 	}
@@ -133,8 +134,9 @@ export function AdjustDialog({
 			title={<Trans>Adjust balance</Trans>}
 			description={
 				<Trans>
-					The balance now is {formatGiftCardMoney(card.balanceMinor, card.currency, i18n.locale)}.
-					Your name and the reason go in the card's history.
+					The balance now is{' '}
+					{formatMinor(card.balanceMinor, card.currency, i18n.locale)}. Your
+					name and the reason go in the card's history.
 				</Trans>
 			}
 		>
@@ -174,7 +176,12 @@ export function AdjustDialog({
 					</Alert>
 				) : null}
 				<DialogFooter>
-					<Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
+					<Button
+						type="button"
+						variant="outline"
+						onClick={() => onOpenChange(false)}
+						disabled={submitting}
+					>
 						<Trans>Cancel</Trans>
 					</Button>
 					<Button type="submit" disabled={submitting}>
@@ -213,7 +220,11 @@ export function VoidDialog({
 		setSubmitting(true)
 		setError(null)
 		try {
-			await client.void({ cardId: card.id, reason: reason.trim(), key: key.current })
+			await client.void({
+				cardId: card.id,
+				reason: reason.trim(),
+				key: key.current,
+			})
 			onDone()
 			onOpenChange(false)
 		} catch (caught) {
@@ -231,8 +242,9 @@ export function VoidDialog({
 			title={<Trans>Void this card</Trans>}
 			description={
 				<Trans>
-					The {formatGiftCardMoney(card.balanceMinor, card.currency, i18n.locale)} left on the card is
-					removed and it can no longer be spent. This cannot be undone.
+					The {formatMinor(card.balanceMinor, card.currency, i18n.locale)} left
+					on the card is removed and it can no longer be spent. This cannot be
+					undone.
 				</Trans>
 			}
 		>
@@ -249,7 +261,12 @@ export function VoidDialog({
 					</Alert>
 				) : null}
 				<DialogFooter>
-					<Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
+					<Button
+						type="button"
+						variant="outline"
+						onClick={() => onOpenChange(false)}
+						disabled={submitting}
+					>
 						<Trans>Cancel</Trans>
 					</Button>
 					<Button type="submit" variant="destructive" disabled={submitting}>
@@ -277,7 +294,10 @@ export function ChargeDialog({
 	client: GiftCardClient
 	/** A card already open (its detail page); omit to look one up by number. */
 	card?: GiftCardSummary
-	attachTo?: { kind: 'restaurant_order' | 'quote' | 'payment_link'; id: string } | null
+	attachTo?: {
+		kind: 'restaurant_order' | 'quote' | 'payment_link'
+		id: string
+	} | null
 	open: boolean
 	onOpenChange: (open: boolean) => void
 	onDone: (balanceMinor: number) => void
@@ -312,7 +332,7 @@ export function ChargeDialog({
 		if (minor === null) return setError(t`Enter an amount above zero.`)
 		if (minor > card.balanceMinor) {
 			return setError(
-				t`The card has ${formatGiftCardMoney(card.balanceMinor, card.currency, i18n.locale)}. Enter that or less.`,
+				t`The card has ${formatMinor(card.balanceMinor, card.currency, i18n.locale)}. Enter that or less.`,
 			)
 		}
 		if (!note.trim()) return setError(t`Say what the charge is for.`)
@@ -343,8 +363,9 @@ export function ChargeDialog({
 			title={<Trans>Charge a gift card</Trans>}
 			description={
 				<Trans>
-					Take a payment from a card for a phone, catering or invoice order. It is recorded as
-					"Charged from the App" with your name, not as an adjustment.
+					Take a payment from a card for a phone, catering or invoice order. It
+					is recorded as "Charged from the App" with your name, not as an
+					adjustment.
 				</Trans>
 			}
 		>
@@ -353,7 +374,9 @@ export function ChargeDialog({
 					<p className="text-sm">
 						<Trans>
 							Card ending {card.last4}: balance{' '}
-							<strong>{formatGiftCardMoney(card.balanceMinor, card.currency, i18n.locale)}</strong>
+							<strong>
+								{formatMinor(card.balanceMinor, card.currency, i18n.locale)}
+							</strong>
 						</Trans>
 					</p>
 					<TextField
@@ -375,7 +398,12 @@ export function ChargeDialog({
 						</Alert>
 					) : null}
 					<DialogFooter>
-						<Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
+						<Button
+							type="button"
+							variant="outline"
+							onClick={() => onOpenChange(false)}
+							disabled={submitting}
+						>
 							<Trans>Cancel</Trans>
 						</Button>
 						<Button type="submit" disabled={submitting}>
@@ -398,10 +426,18 @@ export function ChargeDialog({
 						</Alert>
 					) : null}
 					<DialogFooter>
-						<Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
+						<Button
+							type="button"
+							variant="outline"
+							onClick={() => onOpenChange(false)}
+							disabled={submitting}
+						>
 							<Trans>Cancel</Trans>
 						</Button>
-						<Button type="submit" disabled={submitting || number.trim().length < 8}>
+						<Button
+							type="submit"
+							disabled={submitting || number.trim().length < 8}
+						>
 							<Trans>Find card</Trans>
 						</Button>
 					</DialogFooter>
@@ -441,7 +477,7 @@ export function RefundChargeDialog({
 		const minor = parseMoneyToMinor(amount, { currency: card.currency, min: 1 })
 		if (minor === null || minor > maxMinor) {
 			return setError(
-				t`Enter an amount up to ${formatGiftCardMoney(maxMinor, card.currency, i18n.locale)}.`,
+				t`Enter an amount up to ${formatMinor(maxMinor, card.currency, i18n.locale)}.`,
 			)
 		}
 		setSubmitting(true)
@@ -471,7 +507,7 @@ export function RefundChargeDialog({
 			description={
 				<Trans>
 					Give money from this charge back to the card, up to{' '}
-					{formatGiftCardMoney(maxMinor, card.currency, i18n.locale)}.
+					{formatMinor(maxMinor, card.currency, i18n.locale)}.
 				</Trans>
 			}
 		>
@@ -489,7 +525,12 @@ export function RefundChargeDialog({
 					</Alert>
 				) : null}
 				<DialogFooter>
-					<Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
+					<Button
+						type="button"
+						variant="outline"
+						onClick={() => onOpenChange(false)}
+						disabled={submitting}
+					>
 						<Trans>Cancel</Trans>
 					</Button>
 					<Button type="submit" disabled={submitting}>

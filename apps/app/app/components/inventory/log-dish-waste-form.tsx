@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	logWasteDishResultSchema,
 	PICKABLE_WASTE_REASONS,
@@ -17,7 +18,6 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useNotifyInventoryChanged } from '#app/components/inventory/inventory-prefs.tsx'
 import { showUndoToast } from '#app/components/undo-toast.ts'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventorySaveErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import { WASTE_REASON_LABELS } from '#app/utils/inventory/labels.ts'
 import { type WasteDish } from '#app/utils/inventory/waste-dishes.ts'
@@ -73,11 +73,10 @@ export function LogDishWasteForm({
 		fetch(`/${orgSlug}/inventory-dishes`, {
 			headers: { Accept: 'application/json' },
 		})
-			.then(
-				(response): Promise<{ dishes?: WasteDish[] }> =>
-					response.ok
-						? (response.json() as Promise<{ dishes?: WasteDish[] }>)
-						: Promise.reject(new Error('failed')),
+			.then((response): Promise<{ dishes?: WasteDish[] }> =>
+				response.ok
+					? (response.json() as Promise<{ dishes?: WasteDish[] }>)
+					: Promise.reject(new Error('failed')),
 			)
 			.then((body) => {
 				if (live) setDishes(body.dishes ?? [])
@@ -148,7 +147,7 @@ export function LogDishWasteForm({
 			const count = quantity
 			const cost =
 				canSeeCost && result.valueMinor !== undefined
-					? formatMoney(
+					? formatMinor(
 							result.valueMinor,
 							result.currency ?? currency,
 							i18n.locale,

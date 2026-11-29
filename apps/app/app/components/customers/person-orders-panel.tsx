@@ -1,5 +1,6 @@
 import { Plural, Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Button } from '@repo/ui/button'
 import {
 	Frame,
@@ -90,16 +91,8 @@ export function PersonOrdersPanel({
 		}
 	}, [client, personKey, cursor, more])
 
-	const money = (cents: number, currency: string) => {
-		try {
-			return new Intl.NumberFormat(i18n.locale, {
-				style: 'currency',
-				currency,
-			}).format(cents / 100)
-		} catch {
-			return `${(cents / 100).toFixed(2)} ${currency.toUpperCase()}`
-		}
-	}
+	const money = (cents: number, currency: string) =>
+		formatMinor(cents, currency, i18n.locale)
 
 	return (
 		<Frame

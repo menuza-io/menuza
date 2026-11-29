@@ -1,6 +1,7 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMajor } from '@repo/common/money-format'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import {
@@ -192,10 +193,7 @@ export default function MenuSpreadsheet() {
 	const apply = useFetcher<{ ok?: boolean; applied?: number; error?: string }>()
 	const [csv, setCsv] = useState<string | null>(null)
 	const [fileError, setFileError] = useState<string | null>(null)
-	const money = (amount: number) =>
-		new Intl.NumberFormat(i18n.locale, { style: 'currency', currency }).format(
-			amount,
-		)
+	const money = (amount: number) => formatMajor(amount, currency, i18n.locale)
 
 	const onFile = async (file: File | undefined) => {
 		setFileError(null)

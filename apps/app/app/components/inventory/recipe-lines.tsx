@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { MAX_RECIPE_LINES, type StockItem } from '@repo/inventory'
 import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
@@ -9,11 +10,7 @@ import { type InventoryClient } from '#app/components/inventory/inventory-client
 import { useQuantityFormat } from '#app/components/inventory/inventory-prefs.tsx'
 import { ItemPicker } from '#app/components/inventory/item-picker.tsx'
 import { FilterSelect } from '#app/components/staff/controls.tsx'
-import {
-	entryStep,
-	formatMoney,
-	unitChoices,
-} from '#app/utils/inventory/format.ts'
+import { entryStep, unitChoices } from '#app/utils/inventory/format.ts'
 import {
 	addLine,
 	chooseLineItem,
@@ -297,7 +294,7 @@ export function RecipeLines({
 										>
 											{cost.costMinor !== undefined && cost.priced ? (
 												<bdi dir="ltr">
-													{formatMoney(cost.costMinor, currency, i18n.locale)}
+													{formatMinor(cost.costMinor, currency, i18n.locale)}
 												</bdi>
 											) : cost.priced ? null : (
 												<Trans>No price yet</Trans>

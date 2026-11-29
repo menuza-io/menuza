@@ -1,5 +1,6 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type LoyaltyOperatorLedgerEntry,
 	type LoyaltyOperatorPurchase,
@@ -20,10 +21,8 @@ import {
 import {
 	canRefundPurchase,
 	formatLoyaltyInstant,
-	formatLoyaltyMoney,
 	formatSignedPoints,
 } from '#app/utils/loyalty/loyalty-view.ts'
-
 export const LOYALTY_PURCHASES_HEADING_ID = 'customer-loyalty-purchases-heading'
 
 function useLoyaltyTranslate() {
@@ -175,7 +174,7 @@ export function LoyaltyPurchasesList({
 							</span>
 							{purchase.refundedMinor > 0 ? (
 								<RefundedLine
-									amount={formatLoyaltyMoney(
+									amount={formatMinor(
 										purchase.refundedMinor,
 										purchase.currency,
 										locale,
@@ -185,7 +184,7 @@ export function LoyaltyPurchasesList({
 						</div>
 						<div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
 							<bdi dir="ltr" className="tabular-nums">
-								{formatLoyaltyMoney(
+								{formatMinor(
 									purchase.totalPaidMinor,
 									purchase.currency,
 									locale,

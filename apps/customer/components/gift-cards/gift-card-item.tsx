@@ -1,3 +1,4 @@
+import { formatMinor } from '@repo/common/money-format'
 import { View } from 'react-native'
 import { formatGiftCardDate } from '../../lib/gift-cards/format'
 import { type SavedGiftCardDto } from '../../lib/gift-cards/gift-cards-client'
@@ -7,7 +8,7 @@ import {
 	giftCardStatusText,
 	giftCardUsable,
 } from '../../lib/gift-cards/labels'
-import { formatMinor, isolateLtr } from '../../lib/loyalty/format'
+import { isolateLtr } from '../../lib/loyalty/format'
 import { Badge, Card, Text } from '../ui'
 import { TillCode } from './till-code'
 import { useGiftCardText } from './use-gift-card-text'

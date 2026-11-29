@@ -1,12 +1,12 @@
 import { getSiteLocaleDirection } from '@repo/common/site-locales'
 import {
 	escapeHtml,
-	formatMoney,
 	formatWhen,
 	normalizeReservationLocale,
 	type ReservationEmailTheme,
 } from './reservations-email.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Catering emails as plain HTML strings (tenant-api also runs in a Durable
  * Object, so no React): the quote the guest pays, the confirmation once the
@@ -219,7 +219,7 @@ export function renderCateringEmail(
 	const dir = getSiteLocaleDirection(locale)
 	const values = { r: input.restaurantName, name: input.firstName ?? '' }
 	const money = (minor: number | null | undefined) =>
-		typeof minor === 'number' ? formatMoney(minor, input.currency, locale) : ''
+		typeof minor === 'number' ? formatMinor(minor, input.currency, locale) : ''
 	const subject = fill(copy.subject[input.kind], values)
 	const heading = fill(copy.heading[input.kind], values)
 	const lead = fill(copy.lead[input.kind], values)

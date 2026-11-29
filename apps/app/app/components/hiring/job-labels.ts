@@ -7,10 +7,9 @@ import {
 	type JobPostingStatus,
 	type ScreenerCategory,
 } from '@repo/common/job-posting'
+import { formatMinor } from '@repo/common/money-format'
 import { useMemo } from 'react'
 import { type Option } from '#app/components/staff/controls.tsx'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
-
 /** Plain-language labels for the hiring screens, translated once per render. */
 export function useJobLabels() {
 	const { _, i18n } = useLingui()
@@ -64,7 +63,7 @@ export function useJobLabels() {
 			const range = getPayRange(posting)
 			if (!range) return null
 			const money = (amount: number) =>
-				formatMoneyMinor(Math.round(amount * 100), range.currency, i18n.locale)
+				formatMinor(Math.round(amount * 100), range.currency, i18n.locale)
 			const amount =
 				range.min === range.max
 					? money(range.min)

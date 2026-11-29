@@ -1,5 +1,6 @@
 import { msg, plural, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	AlertDialog,
 	AlertDialogCancel,
@@ -26,11 +27,7 @@ import { z } from 'zod'
 import { OrderStatusLabel } from '#app/components/orders/order-status.tsx'
 import { OperatorRequestError } from '#app/hooks/use-operator-client.ts'
 import { useQrClient } from '#app/hooks/use-qr-client.ts'
-import {
-	formatMoney,
-	localizedName,
-	relativeTime,
-} from '#app/utils/orders/order-model.ts'
+import { localizedName, relativeTime } from '#app/utils/orders/order-model.ts'
 import { qrTabSchema, type QrTab } from '#app/utils/qr/qr-model.ts'
 
 /**
@@ -373,7 +370,7 @@ export function OpenTabs({
 								</span>
 								<span className="font-medium tabular-nums">
 									<bdi>
-										{formatMoney(
+										{formatMinor(
 											tab.totals.totalCents,
 											tab.totals.currency,
 											i18n.locale,
@@ -402,7 +399,7 @@ export function OpenTabs({
 								<p className="text-sm" role="note">
 									{tab.onlineAmountCents != null
 										? (() => {
-												const amount = formatMoney(
+												const amount = formatMinor(
 													tab.onlineAmountCents,
 													tab.totals.currency,
 													i18n.locale,
@@ -725,10 +722,10 @@ function CloseTabDialog({
 	const parsedTip = parseTip(tip)
 	const tipCents = parsedTip.cents
 	const total = tab
-		? formatMoney(seenTotal.seen + tipCents, tab.totals.currency, i18n.locale)
+		? formatMinor(seenTotal.seen + tipCents, tab.totals.currency, i18n.locale)
 		: ''
 	const bill = tab
-		? formatMoney(seenTotal.seen, tab.totals.currency, i18n.locale)
+		? formatMinor(seenTotal.seen, tab.totals.currency, i18n.locale)
 		: ''
 	const bigTip = parsedTip.valid && tipCents > seenTotal.seen && tipCents > 0
 	return (
@@ -1045,7 +1042,7 @@ function PaymentsToCheck({ tabs }: { tabs: QrTab[] }) {
 					const label = tab.table.label
 					const number = tab.tabNumber
 					const count = tab.reviewPaymentCount ?? 1
-					const amount = formatMoney(
+					const amount = formatMinor(
 						tab.onlineAmountCents ?? 0,
 						tab.totals.currency,
 						i18n.locale,
@@ -1155,7 +1152,7 @@ function MarkedOnStation({
 									<span className="flex items-center gap-3">
 										<span className="tabular-nums">
 											<bdi>
-												{formatMoney(
+												{formatMinor(
 													tab.totals.totalCents,
 													tab.totals.currency,
 													i18n.locale,
@@ -1225,7 +1222,7 @@ function TotalChanged({
 }) {
 	const { _, i18n } = useLingui()
 	const amount = tab
-		? formatMoney(tab.totals.totalCents, tab.totals.currency, i18n.locale)
+		? formatMinor(tab.totals.totalCents, tab.totals.currency, i18n.locale)
 		: ''
 	const text = changed
 		? _(msg`The tab total changed: it is now ${amount}.`)

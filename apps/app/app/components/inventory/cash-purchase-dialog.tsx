@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	INVENTORY_CATEGORIES,
 	type InventoryBaseUnit,
@@ -33,7 +34,6 @@ import { SelectField, TextField } from '#app/components/staff/controls.tsx'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
 import {
 	defaultEntryUnit,
-	formatMoney,
 	thousandthsInUnit,
 } from '#app/utils/inventory/format.ts'
 import { inventorySaveErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
@@ -504,7 +504,7 @@ export function CashPurchaseDialog({
 					</Button>
 					<span className="text-sm font-medium tabular-nums">
 						{(() => {
-							const totalPaidText = formatMoney(
+							const totalPaidText = formatMinor(
 								totalPaidMinor,
 								currency,
 								i18n.locale,

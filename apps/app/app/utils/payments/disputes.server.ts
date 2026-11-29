@@ -1,3 +1,4 @@
+import { formatMinor } from '@repo/common/money-format'
 import {
 	and,
 	db,
@@ -43,10 +44,11 @@ async function notifyManagersAboutDispute(input: {
 
 	const baseUrl = readLiveEnv('BASE_URL').replace(/\/$/u, '')
 	const actionUrl = `${baseUrl}/${org.slug}/orders/disputes/${encodeURIComponent(input.disputeId)}`
-	const formattedAmount = new Intl.NumberFormat('en-US', {
-		style: 'currency',
-		currency: input.currency || 'USD',
-	}).format(input.amountMinor / 100)
+	const formattedAmount = formatMinor(
+		input.amountMinor,
+		input.currency || 'USD',
+		'en',
+	)
 	const dueLabel = input.dueAt
 		? new Intl.DateTimeFormat('en-US', {
 				month: 'short',

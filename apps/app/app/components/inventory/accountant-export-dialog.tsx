@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type AccountantExport, accountantExportSchema } from '@repo/inventory'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -17,7 +18,6 @@ import { toast } from 'sonner'
 import { SelectField, TextField } from '#app/components/staff/controls.tsx'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
 import { triggerBlobDownload } from '#app/utils/inventory/file-base64.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 
 function todayIso(): string {
@@ -168,7 +168,7 @@ export function AccountantExportDialog({
 	}
 
 	const money = (minor: number) =>
-		formatMoney(minor, preview?.currency ?? currency, i18n.locale)
+		formatMinor(minor, preview?.currency ?? currency, i18n.locale)
 
 	return (
 		<Dialog

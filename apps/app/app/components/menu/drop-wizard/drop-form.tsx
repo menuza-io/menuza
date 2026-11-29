@@ -12,6 +12,7 @@ import {
 	getDropDisplayStatus,
 	getLocalizedMenuValue,
 } from '@repo/common/menu-types'
+import { formatMajor } from '@repo/common/money-format'
 import { getLocalizedEditableValue } from '@repo/common/site-locales'
 import { getOrgSiteUrl } from '@repo/common/url'
 import { Badge } from '@repo/ui/badge'
@@ -135,13 +136,6 @@ function formatToLocalDateTimeInput(dateInput?: Date | string | null): string {
 	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 
-function formatCurrency(amount: number, currency: string = 'USD') {
-	return new Intl.NumberFormat(undefined, {
-		style: 'currency',
-		currency,
-	}).format(amount)
-}
-
 function formatTime12(timeStr?: string | null): string {
 	if (!timeStr) return ''
 	const [hStr, mStr] = timeStr.split(':')
@@ -216,7 +210,7 @@ function DropFormContent({
 	activeLocale,
 	onDiscard,
 }: DropFormProps & { activeLocale: string; onDiscard: () => void }) {
-	const { _ } = useLingui()
+	const { _, i18n } = useLingui()
 	const navigation = useNavigation()
 	const actionData = useActionData<{
 		errors?: Record<string, string[] | undefined>
@@ -977,9 +971,10 @@ function DropFormContent({
 																						)}
 																					</p>
 																					<p className="text-muted-foreground text-xs">
-																						{formatCurrency(
+																						{formatMajor(
 																							item.price,
-																							currency,
+																							currency || 'USD',
+																							i18n.locale,
 																						)}
 																					</p>
 																				</div>

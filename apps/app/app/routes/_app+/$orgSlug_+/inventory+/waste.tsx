@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	listWasteResultSchema,
 	type WasteEntry,
@@ -54,7 +55,6 @@ import {
 } from '#app/hooks/use-inventory-client.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
 import { loadMemberNames } from '#app/utils/inventory/actors.server.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -490,7 +490,7 @@ function WasteMetrics({
 	const periodFrom = formatDay(summary.from, i18n.locale)
 	const periodTo = formatDay(summary.to, i18n.locale)
 	const money = (minor: number) =>
-		formatMoney(minor, summary.currency ?? currency, i18n.locale)
+		formatMinor(minor, summary.currency ?? currency, i18n.locale)
 	const percent = (value: number) =>
 		new Intl.NumberFormat(i18n.locale, {
 			style: 'percent',
@@ -704,7 +704,7 @@ function WasteLog({
 		entry.undoneAt !== null || reversed(entry)
 	const costOf = (entry: WasteEntry) => {
 		if (entry.valueMinor === undefined) return null
-		const original = formatMoney(
+		const original = formatMinor(
 			entry.valueMinor,
 			entry.currency ?? currency,
 			i18n.locale,
@@ -715,7 +715,7 @@ function WasteLog({
 		return (
 			<span className="flex flex-col items-end">
 				<bdi dir="ltr">
-					{formatMoney(
+					{formatMinor(
 						entry.currentValueMinor,
 						entry.currency ?? currency,
 						i18n.locale,

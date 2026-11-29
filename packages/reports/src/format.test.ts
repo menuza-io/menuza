@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { type ReportValueInfo } from './dsl.ts'
 import {
-	formatCurrency,
 	formatMeasuredValue,
 	formatResultHeadline,
 	segmentPercent,
@@ -33,18 +32,6 @@ const averageRating: ReportValueInfo = {
 	label: 'Average rating',
 	type: 'number',
 }
-
-describe('formatCurrency', () => {
-	it('formats ISO currency codes in any case', () => {
-		expect(formatCurrency(1234.5, 'usd', en)).toBe('$1,234.50')
-		expect(formatCurrency(1234.5, 'SAR', en)).toMatch(/^SAR\s1,234\.50$/u)
-		expect(formatCurrency(1500, 'USD', { ...en, compact: true })).toBe('$1.5K')
-	})
-
-	it('falls back to the raw code when Intl rejects it', () => {
-		expect(formatCurrency(5, 'xx1', en)).toBe('5 XX1')
-	})
-})
 
 describe('formatMeasuredValue', () => {
 	it('reads like the measured field', () => {

@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
-import { formatMinor } from '@repo/common/phone-usage'
+import { formatMinor } from '@repo/common/money-format'
+import { PHONE_USAGE_CURRENCY } from '@repo/common/phone-usage'
 import { Button } from '@repo/ui/button'
 import {
 	Frame,
@@ -28,7 +29,11 @@ export type PhoneUsageCardView = {
  */
 export function PhoneUsageCard({ view }: { view: PhoneUsageCardView }) {
 	const { i18n } = useLingui()
-	const money = formatMinor(view.estimatedCostMinor, i18n.locale)
+	const money = formatMinor(
+		view.estimatedCostMinor,
+		PHONE_USAGE_CURRENCY,
+		i18n.locale,
+	)
 	const { minutesUsed, minutesIncluded, minutesExtra } = view
 	return (
 		<Frame>

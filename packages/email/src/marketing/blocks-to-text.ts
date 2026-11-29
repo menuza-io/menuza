@@ -3,9 +3,8 @@ import { type EmailBlock } from '@repo/common/email-blocks'
 import {
 	EMAIL_COUPON_BUTTON_PATH,
 	emailSiteUrl,
-	formatEmailPrice,
 } from '@repo/common/email-blocks-restaurant'
-
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Plain-text rendering of a block list.
  *
@@ -45,7 +44,7 @@ export function blocksToPlainText(
 				for (const item of block.config.snapshot?.items ?? []) {
 					const price =
 						block.config.showPrice && item.priceMinor !== null
-							? ` - ${formatEmailPrice(item.priceMinor, item.currency, context.locale ?? 'en')}`
+							? ` - ${formatMinor(item.priceMinor, item.currency, context.locale ?? 'en')}`
 							: ''
 					const link = emailSiteUrl(context, item.path)
 					lines.push(`${item.name}${price}${link ? `\n${link}` : ''}`)

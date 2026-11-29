@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	transferTermSchema,
 	transferTermsResultSchema,
@@ -27,7 +28,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { transferErrorMessage } from '#app/utils/inventory/transfer-form.ts'
 import { parseMoneyToMinor } from '#app/utils/money-input.ts'
 
@@ -280,7 +280,7 @@ function TermRow({
 								<>
 									{' · '}
 									<bdi dir="ltr">
-										{formatMoney(
+										{formatMinor(
 											perUnitMinor(term.effectivePriceMicro),
 											money,
 											i18n.locale,
@@ -411,7 +411,7 @@ function OwedReport({
 	const money = (minor: number | undefined, code: string | undefined) =>
 		minor === undefined
 			? '—'
-			: formatMoney(minor, code ?? currency, i18n.locale)
+			: formatMinor(minor, code ?? currency, i18n.locale)
 	return (
 		<div className="flex flex-col gap-3" data-testid="terms-owed">
 			<p className="text-muted-foreground text-sm">

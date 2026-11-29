@@ -1,8 +1,8 @@
 import { Trans, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Icon } from '@repo/ui/icon'
 import { Item, ItemContent, ItemGroup } from '@repo/ui/item'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
 import { type StaffPositionRow } from '#app/utils/staffing/staff-types.ts'
 import { formatClockTime } from '#app/utils/staffing/timeclock-format.ts'
 import {
@@ -76,7 +76,7 @@ export function CardHistory({
 	function money(minor: number | null) {
 		if (minor === null) return _(t`none`)
 		return currency
-			? formatMoneyMinor(minor, currency, locale)
+			? formatMinor(minor, currency, locale)
 			: (minor / 100).toFixed(2)
 	}
 

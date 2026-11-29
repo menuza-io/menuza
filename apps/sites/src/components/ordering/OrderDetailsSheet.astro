@@ -355,7 +355,8 @@ const truckIcon =
 		mountSaveAddressForm,
 		mountSavedAddressPicker,
 	} from '~/lib/ordering/saved-addresses-ui'
-	import { createMoneyFormatter, fillTemplate } from '~/lib/ordering/money'
+	import { fillTemplate } from '~/lib/ordering/fill-template'
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
 	import { fetchOrderingOptions } from '~/lib/ordering/order-client'
 	import {
 		OPEN_ORDER_DETAILS_EVENT,
@@ -421,7 +422,7 @@ const truckIcon =
 
 	function setupSheet(dialog: HTMLDialogElement, data: SheetData) {
 		const L = data.labels
-		const money = createMoneyFormatter(data.currency, data.locale)
+		const money = createMajorMoneyFormatter(data.currency, data.locale)
 		const pageLocationId = data.activeLocationId ?? data.locations[0]?.id ?? ''
 		const q = <T extends Element = HTMLElement>(selector: string) =>
 			dialog.querySelector<T>(selector)

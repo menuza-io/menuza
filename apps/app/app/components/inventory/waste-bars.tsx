@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	ChartContainer,
 	ChartTooltip,
@@ -6,8 +7,6 @@ import {
 	type ChartConfig,
 } from '@repo/ui/chart'
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
-
 export type BarRow = {
 	key: string
 	label: string
@@ -85,7 +84,7 @@ export function WasteBars({
 									</span>
 									<bdi dir="ltr" className="font-medium tabular-nums">
 										{withMoney
-											? formatMoney(Number(value) * 100, currency, i18n.locale)
+											? formatMinor(Number(value) * 100, currency, i18n.locale)
 											: String(value)}
 									</bdi>
 								</span>

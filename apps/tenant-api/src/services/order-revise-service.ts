@@ -29,10 +29,7 @@ import {
 } from '../lib/delivery-quote-token.ts'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import { sendTenantEmail } from '../lib/tenant-email.ts'
-import {
-	formatMoney,
-	normalizeReservationLocale,
-} from '../lib/reservations-email.ts'
+import { normalizeReservationLocale } from '../lib/reservations-email.ts'
 import { restaurantOrderPaidCents } from './order-pay-links.ts'
 import {
 	fetchOrderContext,
@@ -41,6 +38,7 @@ import {
 	type OrderServiceResult,
 } from './order-service.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Operator order editing (#162) and tax-exempt orders (#166).
  *
@@ -770,7 +768,7 @@ export async function reviseOperatorOrder(input: {
 	// Send updated receipt email when the guest has an email.
 	let receiptSent = false
 	if (persisted.data.contactEmail) {
-		const formattedTotal = formatMoney(
+		const formattedTotal = formatMinor(
 			persisted.data.totalCents,
 			persisted.data.currency,
 			normalizeReservationLocale(persisted.data.locale),

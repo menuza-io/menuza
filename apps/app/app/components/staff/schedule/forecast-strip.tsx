@@ -1,12 +1,11 @@
 import { Trans, plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { cn } from '@repo/ui'
 import { useScopeLabel } from '#app/components/staff/scope-wording-provider.tsx'
 import { type ForecastDayRow } from '#app/utils/staffing/labor-types.ts'
 import { formatShare } from '#app/utils/staffing/labor-view.ts'
 import { type DayShare } from '#app/utils/staffing/schedule-labor.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
-
 /**
  * A day's coverage against the orders you usually get, as 24 thin cells: red
  * where fewer people are scheduled than the staffing standards say the hour
@@ -155,7 +154,7 @@ export function ShareCell({
 					) : (
 						<span
 							className="text-muted-foreground"
-							title={formatMoneyMinor(
+							title={formatMinor(
 								costByCurrency[share.currency] ?? 0,
 								share.currency,
 								locale,

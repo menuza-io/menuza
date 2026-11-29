@@ -1,5 +1,6 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import { getLocalizedMenuValue } from '@repo/common/menu-types'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	asc,
 	db,
@@ -59,7 +60,6 @@ import {
 } from '#app/hooks/use-inventory-client.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
 import { summarizeFoodCost } from '#app/utils/inventory/count-review.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -552,7 +552,7 @@ function TodayMetrics({
 	const { i18n } = useLingui()
 	const { metrics } = data
 	const money = (minor: number) =>
-		formatMoney(minor, metrics.currency ?? currency, i18n.locale)
+		formatMinor(minor, metrics.currency ?? currency, i18n.locale)
 	const percent = (bp: number) =>
 		new Intl.NumberFormat(i18n.locale, {
 			style: 'percent',
@@ -1203,7 +1203,7 @@ function AttentionRow({
 		case 'unpaid_deliveries': {
 			const owed =
 				canSeeCost && item.amountMinor !== undefined
-					? formatMoney(
+					? formatMinor(
 							item.amountMinor,
 							item.currency ?? currency,
 							i18n.locale,

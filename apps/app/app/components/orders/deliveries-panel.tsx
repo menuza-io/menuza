@@ -7,6 +7,7 @@ import {
 	type DeliveryRunView,
 	type DeliveryStopView,
 } from '@repo/common/delivery-runs'
+import { formatMinor } from '@repo/common/money-format'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import { Checkbox } from '@repo/ui/checkbox'
@@ -23,8 +24,6 @@ import {
 	OperatorRequestError,
 	useOperatorClient,
 } from '#app/hooks/use-operator-client.ts'
-import { formatMoney } from '#app/utils/orders/order-model.ts'
-
 export type DeliveryLocationOption = { id: string; name: string }
 
 const REFRESH_MS = 15_000
@@ -97,7 +96,7 @@ export function DeliveriesPanel({
 	}, [refresh])
 
 	const money = (cents: number, currency: string) =>
-		formatMoney(cents, currency, i18n.locale)
+		formatMinor(cents, currency, i18n.locale)
 	const selectLabel = (number: string) => _(msg`Select order ${number}`)
 
 	const errorText = (code: string) => {

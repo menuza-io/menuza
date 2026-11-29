@@ -31,7 +31,7 @@ import {
 	statusLabel,
 } from './ui.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 export type ManageDeps = {
 	api: ReservationsApi

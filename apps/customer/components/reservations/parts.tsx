@@ -1,5 +1,5 @@
-import { Icon } from '../ui/icon'
 import { useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { useCallback, useEffect, useRef, type ReactNode } from 'react'
 import { BackHandler, Pressable, ScrollView, View } from 'react-native'
 import { useAppSnapshot } from '../../lib/app/use-app'
@@ -9,7 +9,6 @@ import {
 	dayNumber,
 	failureMessageKey,
 	ltr,
-	money,
 	type ReservationMessageKey,
 	reservationStatusKey,
 	shortWeekday,
@@ -25,6 +24,7 @@ import {
 import { useThemePalette } from '../../lib/theme/use-theme-palette'
 import { Badge, Card, Checkbox, Chip, Stepper, Text } from '../ui'
 
+import { Icon } from '../ui/icon'
 /** The reservation messages in the active language. */
 export function useReservationText() {
 	const { i18n } = useLingui()
@@ -316,7 +316,8 @@ export function PolicyPanel({
 	consent?: { checked: boolean; onChange: (checked: boolean) => void }
 }) {
 	const { m, locale } = useReservationText()
-	const amount = (minor: number) => ltr(money(minor, policy.currency, locale))
+	const amount = (minor: number) =>
+		ltr(formatMinor(minor, policy.currency, locale))
 	return (
 		<Card className="gap-2.5">
 			<Text>

@@ -155,7 +155,7 @@ msgstr "Une nouvelle version de l'application est disponible."
 msgid "About {count} min"
 msgstr "Environ {count} min"
 
-#: components/orders/format.ts:22
+#: components/orders/format.ts:11
 msgid "Accepted"
 msgstr "Acceptée"
 
@@ -292,7 +292,7 @@ msgstr "Réservée"
 msgid "Booking updates"
 msgstr "Mises à jour des réservations"
 
-#: components/orders/order-screen.tsx:241
+#: components/orders/order-screen.tsx:243
 msgid "By sharing a photo, you allow the restaurant to display it on their menu."
 msgstr "En partageant une photo, vous autorisez le restaurant à l'afficher sur son menu."
 
@@ -314,7 +314,7 @@ msgstr "Annuler la réservation"
 msgid "Cancel this reservation?"
 msgstr "Annuler cette réservation ?"
 
-#: components/orders/format.ts:30
+#: components/orders/format.ts:19
 #: lib/gift-cards/labels.ts:34
 #: lib/reservations/messages.ts:105
 msgid "Cancelled"
@@ -389,7 +389,7 @@ msgstr "À venir"
 msgid "Complete your payment"
 msgstr "Finalisez votre paiement"
 
-#: components/orders/format.ts:28
+#: components/orders/format.ts:17
 msgid "Completed"
 msgstr "Terminée"
 
@@ -558,7 +558,7 @@ msgstr "Saisissez votre numéro de téléphone. Nous vous enverrons un code de v
 msgid "Enter your site address to load its branding."
 msgstr "Saisissez l'adresse de votre site pour charger son image de marque."
 
-#: components/orders/format.ts:32
+#: components/orders/format.ts:21
 #: lib/gift-cards/labels.ts:35
 #: lib/reservations/messages.ts:108
 msgid "Expired"
@@ -581,7 +581,7 @@ msgstr "Moins de personnes"
 msgid "Find a table"
 msgstr "Trouver une table"
 
-#: components/profile/orders-section.tsx:126
+#: components/profile/orders-section.tsx:127
 msgid "Finish this order"
 msgstr "Terminer cette commande"
 
@@ -757,7 +757,7 @@ msgstr "Quitter la liste d'attente"
 msgid "Limited menus you pre-order for a pickup window."
 msgstr "Des menus limités à précommander pour un créneau de retrait."
 
-#: components/profile/orders-section.tsx:136
+#: components/profile/orders-section.tsx:137
 msgid "Load more"
 msgstr "Charger plus"
 
@@ -873,7 +873,7 @@ msgstr "Pas encore de favoris. Touchez le cœur d’un plat pour le garder ici."
 msgid "No gift cards saved yet"
 msgstr "Aucune carte cadeau enregistrée pour le moment"
 
-#: components/profile/orders-section.tsx:106
+#: components/profile/orders-section.tsx:107
 msgid "No orders yet. Orders you place while signed in show up here."
 msgstr "Aucune commande pour l’instant. Les commandes passées une fois connecté apparaissent ici."
 
@@ -1008,12 +1008,12 @@ msgstr "Ouvre le site. Ajoutez des articles au menu, puis payez là-bas. Les cou
 #. placeholder {0}: item.number
 #. placeholder {0}: order.number
 #: components/orders/order-screen.tsx:200
-#: components/profile/orders-section.tsx:115
+#: components/profile/orders-section.tsx:116
 msgid "Order {0}"
 msgstr "Commande {0}"
 
-#: components/orders/order-screen.tsx:250
-#: components/profile/orders-section.tsx:126
+#: components/orders/order-screen.tsx:252
+#: components/profile/orders-section.tsx:127
 msgid "Order again"
 msgstr "Commander à nouveau"
 
@@ -1066,7 +1066,7 @@ msgstr "Payer maintenant"
 msgid "Pay within {time} to keep your table."
 msgstr "Payez dans les {time} pour garder votre table."
 
-#: components/orders/format.ts:34
+#: components/orders/format.ts:23
 msgid "Payment under review"
 msgstr "Paiement en cours d’examen"
 
@@ -1108,7 +1108,7 @@ msgstr "Points expirés"
 msgid "Preferred time"
 msgstr "Heure souhaitée"
 
-#: components/orders/format.ts:24
+#: components/orders/format.ts:13
 msgid "Preparing"
 msgstr "En préparation"
 
@@ -1137,7 +1137,7 @@ msgstr "Les achats d’au moins {amount} sont éligibles."
 msgid "QR code to scan at the till for the card ending in {last4}"
 msgstr "Code QR à scanner en caisse pour la carte se terminant par {last4}"
 
-#: components/orders/format.ts:26
+#: components/orders/format.ts:15
 msgid "Ready"
 msgstr "Prête"
 
@@ -1292,7 +1292,7 @@ msgid "Set price {amount}"
 msgstr "Prix fixe {amount}"
 
 #. placeholder {0}: dish.itemName
-#: components/orders/order-screen.tsx:236
+#: components/orders/order-screen.tsx:238
 msgid "Share a photo of your {0}"
 msgstr "Partagez une photo de votre {0}"
 
@@ -1413,7 +1413,7 @@ msgstr "SMS"
 msgid "Text me reminders"
 msgstr "M'envoyer des rappels par SMS"
 
-#: components/orders/order-screen.tsx:227
+#: components/orders/order-screen.tsx:229
 msgid "Thanks, the restaurant will review it."
 msgstr "Merci, le restaurant va l'examiner."
 
@@ -1554,7 +1554,7 @@ msgstr "Trop de tentatives. Veuillez réessayer plus tard."
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr "Trop de tentatives. Patientez un instant puis réessayez."
 
-#: components/orders/order-screen.tsx:216
+#: components/orders/order-screen.tsx:218
 msgid "Total"
 msgstr "Total"
 
@@ -1563,7 +1563,7 @@ msgstr "Total"
 #: components/ordering/menu-screen.tsx:134
 #: components/profile/addresses-section.tsx:72
 #: components/profile/favorites-section.tsx:69
-#: components/profile/orders-section.tsx:101
+#: components/profile/orders-section.tsx:102
 #: components/ui/error-message.tsx:28
 #: lib/gift-cards/labels.ts:20
 #: lib/loyalty/labels.ts:28
@@ -1663,7 +1663,7 @@ msgstr "Voir la réservation"
 msgid "Waiting for payment"
 msgstr "En attente de paiement"
 
-#: components/orders/format.ts:20
+#: components/orders/format.ts:9
 msgid "Waiting for the restaurant"
 msgstr "En attente du restaurant"
 
@@ -1683,8 +1683,8 @@ msgstr "Impossible de modifier vos adresses. Réessayez."
 msgid "We could not save this address. Try again."
 msgstr "Impossible d’enregistrer cette adresse. Réessayez."
 
-#: components/orders/order-screen.tsx:247
-#: components/profile/orders-section.tsx:130
+#: components/orders/order-screen.tsx:249
+#: components/profile/orders-section.tsx:131
 msgid "We could not start this order again."
 msgstr "Nous n’avons pas pu relancer cette commande."
 
@@ -1888,11 +1888,11 @@ msgstr "Votre nom"
 msgid "Your new code is ready."
 msgstr "Votre nouveau code est prêt."
 
-#: components/profile/orders-section.tsx:95
+#: components/profile/orders-section.tsx:96
 msgid "Your orders"
 msgstr "Vos commandes"
 
-#: components/profile/orders-section.tsx:99
+#: components/profile/orders-section.tsx:100
 msgid "Your orders could not be loaded."
 msgstr "Vos commandes n’ont pas pu être chargées."
 

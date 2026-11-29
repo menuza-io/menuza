@@ -4,17 +4,14 @@ import {
 	dateLabel,
 	dayNumber,
 	failureMessageKey,
-	formatMoney,
 	isSlotUnavailable,
 	clock,
 	ltr,
-	money,
 	RESERVATION_MESSAGE_KEYS,
 	reservationStatusKey,
 	shortWeekday,
 	timeOfDay,
 } from './format'
-
 describe('ltr', () => {
 	it('wraps in a left-to-right isolate', () => {
 		expect(ltr('7:00 PM')).toBe('⁦7:00 PM⁩')
@@ -56,20 +53,6 @@ describe('timeOfDay', () => {
 
 	it('falls back to UTC for an unknown zone', () => {
 		expect(timeOfDay(instant, 'Nowhere/Special', 'en')).toBe('⁦4:00 PM⁩')
-	})
-})
-
-describe('money', () => {
-	it('formats minor units with the currency decimals', () => {
-		expect(money(2500, 'USD', 'en')).toBe('$25.00')
-		expect(money(2500, 'JPY', 'en')).toBe('¥2,500')
-		expect(formatMoney({ minor: 10000, currency: 'SAR' }, 'en')).toBe(
-			'SAR 100.00',
-		)
-	})
-
-	it('shows the raw minor units when the currency is unknown', () => {
-		expect(money(1234, 'NOPE', 'en')).toBe('1234')
 	})
 })
 

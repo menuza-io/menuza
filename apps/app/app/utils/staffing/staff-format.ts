@@ -25,25 +25,6 @@ export function staffInitials(name: string): string {
 	return letters.join('').toLocaleUpperCase()
 }
 
-/**
- * Minor units to a currency string. SAR, USD and CAD all use two decimals, so
- * `minor / 100` is exact. Tabular numerals are applied by the caller's class.
- */
-export function formatMoneyMinor(
-	minor: number,
-	currency: string,
-	locale = 'en',
-): string {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(minor / 100)
-	} catch {
-		return `${(minor / 100).toFixed(2)} ${currency}`
-	}
-}
-
 /** Whole-unit input such as `15.50` to minor units, or null when invalid. */
 export function parseMoneyToMinor(input: string): number | null {
 	const cleaned = input.trim().replace(/,/g, '')

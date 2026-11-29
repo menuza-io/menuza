@@ -11,6 +11,7 @@ import {
 import { currencyExponent } from './money.ts'
 import { type LocalizedString, pickLocalized } from './site-locales.ts'
 
+import { formatMinor } from './money-format.ts'
 /**
  * Catering: orders placed days ahead with lead times and limits, quotes the
  * guest pays online, order-by cutoffs for holiday dates, a deposit with a
@@ -1122,24 +1123,6 @@ export type CateringPhrases = {
 	deposit: (input: { percent: number; balanceDueDays: number }) => string | null
 }
 
-export function formatCateringMoney(
-	minor: number,
-	currency: string,
-	locale = 'en',
-): string {
-	const exponent = currencyExponent(currency)
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-			minimumFractionDigits: exponent,
-			maximumFractionDigits: exponent,
-		}).format(minor / 10 ** exponent)
-	} catch {
-		return `${(minor / 10 ** exponent).toFixed(exponent)} ${currency}`
-	}
-}
-
 export const englishCateringPhrases: CateringPhrases = {
 	notice: (hours) =>
 		hours === 1
@@ -1197,11 +1180,7 @@ export function buildCateringQnA(
 	const money = (minor: number | null | undefined) =>
 		minor == null || minor <= 0
 			? null
-			: formatCateringMoney(
-					minor,
-					options.facts.currency,
-					options.moneyLocale ?? 'en',
-				)
+			: formatMinor(minor, options.facts.currency, options.moneyLocale ?? 'en')
 	const entries: CateringQnAEntry[] = []
 	const push = (
 		id: string,

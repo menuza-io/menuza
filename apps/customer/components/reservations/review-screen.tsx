@@ -1,7 +1,8 @@
+import { formatMinor } from '@repo/common/money-format'
 import { useEffect } from 'react'
 import { View } from 'react-native'
 import { useReservations } from '../../lib/app/use-app'
-import { ltr, money } from '../../lib/reservations/format'
+import { ltr } from '../../lib/reservations/format'
 import { timeLabel } from '../../lib/reservations/models'
 import {
 	type ReservationsSnapshot,
@@ -81,7 +82,7 @@ function Review({
 						<DetailRow
 							label={m('rsv.pay.amountLabel')}
 							value={ltr(
-								money(policy.totalAmountMinor, policy.currency, locale),
+								formatMinor(policy.totalAmountMinor, policy.currency, locale),
 							)}
 						/>
 					) : null}

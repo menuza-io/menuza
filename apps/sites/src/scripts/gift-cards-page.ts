@@ -6,10 +6,14 @@ import {
 	purchase,
 	startPayment,
 } from '~/lib/gift-cards/client'
-import { fillGiftCardTemplate, readGiftCardLabels } from '~/lib/gift-cards/read-labels'
+import {
+	fillGiftCardTemplate,
+	readGiftCardLabels,
+} from '~/lib/gift-cards/read-labels'
 import { browserLocale } from '~/lib/locale'
 import { createChallenge } from '~/lib/reservations/ui'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * The buy page: presets and a custom amount, a design, To or Send to myself,
  * From, a note and Deliver now or later in the location's time zone. The
@@ -22,13 +26,18 @@ const root = document.getElementById('gift-card-buy-root')
 const labels = readGiftCardLabels()
 
 function money(minor: number, currency: string): string {
-	return new Intl.NumberFormat(browserLocale(), { style: 'currency', currency }).format(minor / 100)
+	return formatMinor(minor, currency, browserLocale())
 }
 
 /** A wall-clock date and time in `timeZone` as epoch milliseconds. */
-export function zonedTimeToEpoch(date: string, time: string, timeZone: string | null): number {
+export function zonedTimeToEpoch(
+	date: string,
+	time: string,
+	timeZone: string | null,
+): number {
 	const naive = Date.parse(`${date}T${time}:00Z`)
-	if (!Number.isFinite(naive) || !timeZone) return Date.parse(`${date}T${time}:00`)
+	if (!Number.isFinite(naive) || !timeZone)
+		return Date.parse(`${date}T${time}:00`)
 	try {
 		const parts = new Intl.DateTimeFormat('en-US', {
 			timeZone,
@@ -40,8 +49,16 @@ export function zonedTimeToEpoch(date: string, time: string, timeZone: string | 
 			minute: '2-digit',
 			second: '2-digit',
 		}).formatToParts(new Date(naive))
-		const get = (type: string) => Number(parts.find((part) => part.type === type)?.value)
-		const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'))
+		const get = (type: string) =>
+			Number(parts.find((part) => part.type === type)?.value)
+		const asUtc = Date.UTC(
+			get('year'),
+			get('month') - 1,
+			get('day'),
+			get('hour'),
+			get('minute'),
+			get('second'),
+		)
 		return naive - (asUtc - naive)
 	} catch {
 		return Date.parse(`${date}T${time}:00`)
@@ -65,18 +82,23 @@ function el<K extends keyof HTMLElementTagNameMap>(
 	text?: string,
 ): HTMLElementTagNameMap[K] {
 	const node = document.createElement(tag)
-	for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value)
+	for (const [name, value] of Object.entries(attrs))
+		node.setAttribute(name, value)
 	if (text !== undefined) node.textContent = text
 	return node
 }
 
 function field(labelText: string, input: HTMLElement, id: string): HTMLElement {
 	const wrap = el('div', { class: 'flex flex-col gap-1' })
-	wrap.append(el('label', { for: id, class: 'text-sm font-medium' }, labelText), input)
+	wrap.append(
+		el('label', { for: id, class: 'text-sm font-medium' }, labelText),
+		input,
+	)
 	return wrap
 }
 
-const INPUT = 'h-11 w-full rounded-md border border-input bg-background px-3 text-base'
+const INPUT =
+	'h-11 w-full rounded-md border border-input bg-background px-3 text-base'
 
 async function init(host: HTMLElement) {
 	const params = new URLSearchParams(window.location.search)
@@ -94,18 +116,41 @@ async function init(host: HTMLElement) {
 	render(host, status, options)
 }
 
-function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions) {
+function render(
+	host: HTMLElement,
+	status: HTMLElement,
+	options: GiftCardOptions,
+) {
 	const currency = options.currency!
 	const form = el('form', { class: 'flex flex-col gap-5', novalidate: '' })
 	const challengeHost = el('div')
-	const challenge = createChallenge(challengeHost, host.dataset.turnstileSiteKey ?? '')
+	const challenge = createChallenge(
+		challengeHost,
+		host.dataset.turnstileSiteKey ?? '',
+	)
 
 	// Amount
 	let amountMinor = options.presetsMinor[0] ?? options.minAmountMinor
-	const amountGroup = el('div', { class: 'flex flex-wrap gap-2', role: 'group', 'aria-label': labels.amount })
-	const custom = el('input', { id: 'gc-custom', class: INPUT, inputmode: 'decimal', autocomplete: 'off' })
+	const amountGroup = el('div', {
+		class: 'flex flex-wrap gap-2',
+		role: 'group',
+		'aria-label': labels.amount,
+	})
+	const custom = el('input', {
+		id: 'gc-custom',
+		class: INPUT,
+		inputmode: 'decimal',
+		autocomplete: 'off',
+	})
 	const buttons = options.presetsMinor.map((preset) => {
-		const button = el('button', { type: 'button', class: 'h-11 rounded-md border border-input px-4 text-base' }, money(preset, currency))
+		const button = el(
+			'button',
+			{
+				type: 'button',
+				class: 'h-11 rounded-md border border-input px-4 text-base',
+			},
+			money(preset, currency),
+		)
 		button.addEventListener('click', () => {
 			amountMinor = preset
 			custom.value = ''
@@ -120,14 +165,21 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 		refresh()
 	})
 	form.append(amountGroup)
-	if (options.allowCustomAmount) form.append(field(labels.customAmount, custom, 'gc-custom'))
+	if (options.allowCustomAmount)
+		form.append(field(labels.customAmount, custom, 'gc-custom'))
 
 	// Design
 	let designKey: GiftCardDesignKey = options.defaultDesign
 	if (options.designs.length > 1) {
 		const select = el('select', { id: 'gc-design', class: INPUT })
 		for (const design of options.designs) {
-			select.append(el('option', { value: design.key }, labels[DESIGN_LABEL[design.key]] as string))
+			select.append(
+				el(
+					'option',
+					{ value: design.key },
+					labels[DESIGN_LABEL[design.key]] as string,
+				),
+			)
 		}
 		select.value = designKey
 		select.addEventListener('change', () => {
@@ -144,30 +196,67 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 
 	// Who it is for
 	const self = el('input', { id: 'gc-self', type: 'checkbox' })
-	const selfLabel = el('label', { class: 'flex items-center gap-2 text-sm', for: 'gc-self' })
+	const selfLabel = el('label', {
+		class: 'flex items-center gap-2 text-sm',
+		for: 'gc-self',
+	})
 	selfLabel.append(self, document.createTextNode(labels.sendToMyself))
-	const recipientName = el('input', { id: 'gc-to-name', class: INPUT, autocomplete: 'off' })
-	const recipientEmail = el('input', { id: 'gc-to-email', class: INPUT, type: 'email', autocomplete: 'off' })
+	const recipientName = el('input', {
+		id: 'gc-to-name',
+		class: INPUT,
+		autocomplete: 'off',
+	})
+	const recipientEmail = el('input', {
+		id: 'gc-to-email',
+		class: INPUT,
+		type: 'email',
+		autocomplete: 'off',
+	})
 	const recipientBox = el('div', { class: 'flex flex-col gap-3' })
-	recipientBox.append(field(labels.recipientName, recipientName, 'gc-to-name'), field(labels.recipientEmail, recipientEmail, 'gc-to-email'))
+	recipientBox.append(
+		field(labels.recipientName, recipientName, 'gc-to-name'),
+		field(labels.recipientEmail, recipientEmail, 'gc-to-email'),
+	)
 	self.addEventListener('change', () => {
 		recipientBox.hidden = self.checked
 	})
 	form.append(selfLabel, recipientBox)
 
-	const fromName = el('input', { id: 'gc-from', class: INPUT, autocomplete: 'name' })
-	const message = el('textarea', { id: 'gc-message', class: `${INPUT} h-24 py-2`, maxlength: '500' })
-	form.append(field(labels.fromName, fromName, 'gc-from'), field(labels.message, message, 'gc-message'))
+	const fromName = el('input', {
+		id: 'gc-from',
+		class: INPUT,
+		autocomplete: 'name',
+	})
+	const message = el('textarea', {
+		id: 'gc-message',
+		class: `${INPUT} h-24 py-2`,
+		maxlength: '500',
+	})
+	form.append(
+		field(labels.fromName, fromName, 'gc-from'),
+		field(labels.message, message, 'gc-message'),
+	)
 
 	// Delivery
 	const later = el('input', { id: 'gc-later', type: 'checkbox' })
-	const laterLabel = el('label', { class: 'flex items-center gap-2 text-sm', for: 'gc-later' })
+	const laterLabel = el('label', {
+		class: 'flex items-center gap-2 text-sm',
+		for: 'gc-later',
+	})
 	laterLabel.append(later, document.createTextNode(labels.deliverLater))
 	const date = el('input', { id: 'gc-date', class: INPUT, type: 'date' })
-	const time = el('input', { id: 'gc-time', class: INPUT, type: 'time', value: '09:00' })
+	const time = el('input', {
+		id: 'gc-time',
+		class: INPUT,
+		type: 'time',
+		value: '09:00',
+	})
 	const laterBox = el('div', { class: 'grid grid-cols-2 gap-3' })
 	laterBox.hidden = true
-	laterBox.append(field(labels.deliverDate, date, 'gc-date'), field(labels.deliverTime, time, 'gc-time'))
+	laterBox.append(
+		field(labels.deliverDate, date, 'gc-date'),
+		field(labels.deliverTime, time, 'gc-time'),
+	)
 	later.addEventListener('change', () => {
 		laterBox.hidden = !later.checked
 	})
@@ -178,7 +267,9 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 		const select = el('select', { id: 'gc-location', class: INPUT })
 		select.append(el('option', { value: '' }, labels.anyLocation))
 		for (const location of options.locations) {
-			select.append(el('option', { value: location.id }, location.name ?? location.id))
+			select.append(
+				el('option', { value: location.id }, location.name ?? location.id),
+			)
 		}
 		select.addEventListener('change', () => {
 			locationId = select.value || null
@@ -187,21 +278,53 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 	}
 
 	// Buyer
-	const buyerName = el('input', { id: 'gc-buyer-name', class: INPUT, autocomplete: 'name' })
-	const buyerEmail = el('input', { id: 'gc-buyer-email', class: INPUT, type: 'email', autocomplete: 'email' })
-	form.append(field(labels.yourName, buyerName, 'gc-buyer-name'), field(labels.yourEmail, buyerEmail, 'gc-buyer-email'))
+	const buyerName = el('input', {
+		id: 'gc-buyer-name',
+		class: INPUT,
+		autocomplete: 'name',
+	})
+	const buyerEmail = el('input', {
+		id: 'gc-buyer-email',
+		class: INPUT,
+		type: 'email',
+		autocomplete: 'email',
+	})
+	form.append(
+		field(labels.yourName, buyerName, 'gc-buyer-name'),
+		field(labels.yourEmail, buyerEmail, 'gc-buyer-email'),
+	)
 
-	const total = el('p', { class: 'text-lg font-semibold', 'aria-live': 'polite' })
+	const total = el('p', {
+		class: 'text-lg font-semibold',
+		'aria-live': 'polite',
+	})
 	const error = el('p', { class: 'text-sm text-destructive', role: 'alert' })
-	const submit = el('button', { type: 'submit', class: 'h-12 rounded-md bg-primary px-6 text-base font-medium text-primary-foreground' }, labels.payAndSend)
+	const submit = el(
+		'button',
+		{
+			type: 'submit',
+			class:
+				'h-12 rounded-md bg-primary px-6 text-base font-medium text-primary-foreground',
+		},
+		labels.payAndSend,
+	)
 	form.append(total, error, challengeHost, submit)
 
 	function refresh() {
 		total.textContent = `${labels.total}: ${amountMinor > 0 ? money(amountMinor, currency) : '—'}`
 		for (const { button, preset } of buttons) {
-			button.setAttribute('aria-pressed', String(preset === amountMinor && !custom.value))
-			button.classList.toggle('bg-primary', preset === amountMinor && !custom.value)
-			button.classList.toggle('text-primary-foreground', preset === amountMinor && !custom.value)
+			button.setAttribute(
+				'aria-pressed',
+				String(preset === amountMinor && !custom.value),
+			)
+			button.classList.toggle(
+				'bg-primary',
+				preset === amountMinor && !custom.value,
+			)
+			button.classList.toggle(
+				'text-primary-foreground',
+				preset === amountMinor && !custom.value,
+			)
 		}
 	}
 	refresh()
@@ -211,7 +334,10 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault()
 		error.textContent = ''
-		if (amountMinor < options.minAmountMinor || amountMinor > options.maxAmountMinor) {
+		if (
+			amountMinor < options.minAmountMinor ||
+			amountMinor > options.maxAmountMinor
+		) {
 			error.textContent = fillGiftCardTemplate(labels.errorAmount, {
 				min: money(options.minAmountMinor, currency),
 				max: money(options.maxAmountMinor, currency),
@@ -219,8 +345,14 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 			return
 		}
 		const emailOk = (value: string) => /^\S+@\S+\.\S+$/.test(value.trim())
-		if (!emailOk(buyerEmail.value) || (!self.checked && !emailOk(recipientEmail.value))) {
-			error.textContent = self.checked || !recipientEmail.value ? labels.errorEmail : labels.errorRecipient
+		if (
+			!emailOk(buyerEmail.value) ||
+			(!self.checked && !emailOk(recipientEmail.value))
+		) {
+			error.textContent =
+				self.checked || !recipientEmail.value
+					? labels.errorEmail
+					: labels.errorRecipient
 			return
 		}
 		let deliverAt: number | undefined
@@ -231,7 +363,11 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 				null
 			deliverAt = zonedTimeToEpoch(date.value, time.value || '09:00', zone)
 			const year = 366 * 24 * 60 * 60_000
-			if (!Number.isFinite(deliverAt) || deliverAt < Date.now() || deliverAt > Date.now() + year) {
+			if (
+				!Number.isFinite(deliverAt) ||
+				deliverAt < Date.now() ||
+				deliverAt > Date.now() + year
+			) {
 				error.textContent = labels.errorDeliver
 				return
 			}
@@ -246,7 +382,10 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 					sendToSelf: self.checked,
 					recipient: self.checked
 						? null
-						: { name: recipientName.value.trim() || undefined, email: recipientEmail.value.trim() },
+						: {
+								name: recipientName.value.trim() || undefined,
+								email: recipientEmail.value.trim(),
+							},
 					senderName: fromName.value.trim() || undefined,
 					message: message.value.trim() || undefined,
 					deliverAt,
@@ -260,7 +399,13 @@ function render(host: HTMLElement, status: HTMLElement, options: GiftCardOptions
 				},
 				key,
 			)
-			window.location.assign(await startPayment(started.orderRef, started.paymentToken, browserLocale()))
+			window.location.assign(
+				await startPayment(
+					started.orderRef,
+					started.paymentToken,
+					browserLocale(),
+				),
+			)
 		} catch (caught) {
 			submit.disabled = false
 			status.textContent = ''

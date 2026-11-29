@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { dishesWithoutRecipeResultSchema } from '@repo/inventory'
 import { Alert, AlertAction, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -7,7 +8,6 @@ import { WorkspacePanel } from '@repo/ui/workspace'
 import { Link } from 'react-router'
 import { EmptyState } from '#app/components/empty-state.tsx'
 import { useInventoryQuery } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { isRecipesUnavailable } from '#app/utils/inventory/inventory-errors.ts'
 
 /** A menu item as the Today loader names it (the region only knows ids). */
@@ -109,7 +109,7 @@ export function MissingRecipesPanel({
 											<>
 												{' · '}
 												<bdi dir="ltr" className="tabular-nums">
-													{formatMoney(
+													{formatMinor(
 														dish.netSalesMinor,
 														dish.currency ?? currency,
 														i18n.locale,

@@ -1,4 +1,5 @@
 import { Trans } from '@lingui/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Button } from '@repo/ui/button'
 import {
 	Card,
@@ -19,7 +20,7 @@ import {
 import { z } from 'zod'
 import { getPaymentsEmulator } from '#app/utils/payments-mock/emulator.server.ts'
 import { requirePaymentsMock } from '#app/utils/payments-mock/gate.server.ts'
-import { formatMinor, MockPage } from './__mock-page.tsx'
+import { MockPage } from './__mock-page.tsx'
 
 /** The Checkout.com 3DS challenge: `/mock-payments/checkout-com/3ds/:attemptId`. */
 export async function loader({ request, params }: LoaderFunctionArgs) {
@@ -71,7 +72,7 @@ export default function MockCheckoutThreeDS() {
 					</CardTitle>
 					<CardDescription>
 						<span data-testid="mock-amount">
-							{formatMinor(view.amount, view.currency)}
+							{formatMinor(view.amount, view.currency, 'en')}
 						</span>
 					</CardDescription>
 				</CardHeader>

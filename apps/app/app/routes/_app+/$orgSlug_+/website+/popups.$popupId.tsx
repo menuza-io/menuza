@@ -72,6 +72,7 @@ import {
 } from '#app/utils/website/schedule-format.ts'
 import { getSiteTimeZone } from '#app/utils/website/site-time-zone.server.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Website, Popups, one popup (#132): title, text, image, button and an optional
  * online coupon. "Write it for me" drafts the copy from the coupon with
@@ -295,11 +296,7 @@ export async function action(
 			if (discount?.valueType === 'percent' && discount.percentBp) {
 				offer = `${discount.percentBp / 100}% off`
 			} else if (discount?.amountMinor) {
-				offer =
-					`${(discount.amountMinor / 100).toFixed(2)} ${discount.currency ?? ''} off`.replace(
-						/\s+/gu,
-						' ',
-					)
+				offer = `${formatMinor(discount.amountMinor, discount.currency ?? 'USD', 'en')} off`
 			} else {
 				offer = 'a discount'
 			}

@@ -1,5 +1,6 @@
 import { msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { type PrintOrderStatus } from '@repo/common/print-shop'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -22,7 +23,6 @@ import {
 	isPrintShippingPaused,
 	requirePrintShopAccess,
 } from '#app/utils/print/access.server.ts'
-import { formatMoney } from '#app/utils/print/money.ts'
 import { listPrintOrders } from '#app/utils/print/orders.server.ts'
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
@@ -111,7 +111,7 @@ export default function PrintOrdersRoute() {
 								</ItemTitle>
 								<ItemDescription>
 									<bdi>
-										{formatMoney(order.totalCents, order.currency, i18n.locale)}
+										{formatMinor(order.totalCents, order.currency, i18n.locale)}
 									</bdi>
 									{' · '}
 									<span className="wrap-anywhere">{order.recipient}</span>

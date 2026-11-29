@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type InvoiceRead, invoiceReadSchema } from '@repo/inventory'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Badge } from '@repo/ui/badge'
@@ -6,7 +7,6 @@ import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
 import { useState } from 'react'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	invoiceReadErrorMessage,
 	isInvoiceReaderMissing,
@@ -60,7 +60,7 @@ export function InvoiceReadPanel({
 	}
 
 	if (state.kind === 'missing') return null
-	const money = (minor: number) => formatMoney(minor, currency, i18n.locale)
+	const money = (minor: number) => formatMinor(minor, currency, i18n.locale)
 	return (
 		<div className="flex flex-col gap-3" data-testid="invoice-read">
 			<Button

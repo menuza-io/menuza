@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type CreditMessage, creditMessageSchema } from '@repo/inventory'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -16,7 +17,6 @@ import { Textarea } from '@repo/ui/textarea'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import { copyToClipboard, textLocale } from '#app/utils/inventory/order-view.ts'
 
@@ -136,7 +136,7 @@ export function CreditMessageDialog({
 	const { message } = state
 	const worth =
 		canSeeCost && message?.totalMinor !== undefined && message.totalMinor > 0
-			? formatMoney(
+			? formatMinor(
 					message.totalMinor,
 					message.currency ?? currency,
 					i18n.locale,

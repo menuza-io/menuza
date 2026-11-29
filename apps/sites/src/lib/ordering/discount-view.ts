@@ -4,7 +4,7 @@ import {
 	localizedDiscountText,
 } from '@repo/discounts'
 import { type DiscountQuoteState } from './discount-quote.ts'
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 /**
  * What checkout and the receipt say about discounts. Pure helpers: the page

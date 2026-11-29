@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type ApproveCountResult,
 	approveCountResultSchema,
@@ -59,7 +60,6 @@ import {
 	type UncountedChoice,
 	uncountedChoice,
 } from '#app/utils/inventory/count-review.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -189,7 +189,7 @@ export function CountReviewScreen({
 		count.listName ??
 		(count.kind === 'quick' ? t`Quick count of key items` : t`Full count`)
 	const money = (minor: number, code?: string) =>
-		formatMoney(Math.abs(minor), code ?? currency, i18n.locale)
+		formatMinor(Math.abs(minor), code ?? currency, i18n.locale)
 
 	const whatHappens = (name: string) => t`What happens to ${name}`
 	const fmt = (line: ReviewLine, value: number) =>
@@ -935,7 +935,7 @@ function CompletionDialog({
 	const foodCost = summarizeFoodCost(result?.foodCost)
 	const difference = result?.differenceValueMinor
 	const money = (minor: number) =>
-		formatMoney(Math.abs(minor), result?.currency, i18n.locale)
+		formatMinor(Math.abs(minor), result?.currency, i18n.locale)
 	const percent = (bp: number) =>
 		new Intl.NumberFormat(i18n.locale, {
 			style: 'percent',

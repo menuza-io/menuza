@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	INVENTORY_CATEGORIES,
 	listItemsResultSchema,
@@ -44,7 +45,6 @@ import {
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import {
 	categoryLabel,
@@ -230,7 +230,7 @@ export default function InventoryStockRoute() {
 	const shown = items.length
 	const totalValueText =
 		canSeeCost && list.data?.totalValueMinor !== undefined
-			? formatMoney(
+			? formatMinor(
 					list.data.totalValueMinor,
 					list.data.currency ?? currency,
 					i18n.locale,

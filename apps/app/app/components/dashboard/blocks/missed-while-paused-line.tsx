@@ -1,8 +1,7 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { useMissedEstimates } from '#app/hooks/use-missed-estimates.ts'
-import { formatMoney } from '#app/utils/orders/order-model.ts'
-
 /**
  * "Missed while paused" on the home Today block (#176): the estimated web and
  * QR sales that did not come in during today's pauses, one amount per currency
@@ -51,7 +50,7 @@ export function MissedWhilePausedLine({
 				<span key={currency}>
 					{index > 0 ? ' · ' : ''}
 					<bdi className="tabular-nums">
-						≈ {formatMoney(minor, currency, i18n.locale)}
+						≈ {formatMinor(minor, currency, i18n.locale)}
 					</bdi>
 				</span>
 			))}

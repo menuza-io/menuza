@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type ProductMixLevel,
 	type ProductMixNode,
@@ -13,17 +14,6 @@ import {
 	TableRow,
 } from '@repo/ui/table'
 import { useMemo } from 'react'
-
-export function formatMinor(minor: number, currency: string, locale: string) {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(minor / 100)
-	} catch {
-		return `${(minor / 100).toFixed(2)} ${currency}`
-	}
-}
 
 function formatPercent(value: number | null, locale: string) {
 	if (value === null) return '—'

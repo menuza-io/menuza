@@ -1,8 +1,12 @@
 import { checkBalance, GiftCardClientError } from '~/lib/gift-cards/client'
-import { fillGiftCardTemplate, readGiftCardLabels } from '~/lib/gift-cards/read-labels'
+import {
+	fillGiftCardTemplate,
+	readGiftCardLabels,
+} from '~/lib/gift-cards/read-labels'
 import { browserLocale } from '~/lib/locale'
 import { createChallenge } from '~/lib/reservations/ui'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * The balance page: a card number and a human check, then the balance, with
  * the reason when it is 0 (not activated, voided, expired) and "being
@@ -30,7 +34,9 @@ if (root) {
 		button.disabled = true
 		try {
 			const view = await checkBalance(input.value.trim(), challenge.token())
-			const lines: string[] = [fillGiftCardTemplate(labels.endingIn, { last4: view.last4 })]
+			const lines: string[] = [
+				fillGiftCardTemplate(labels.endingIn, { last4: view.last4 }),
+			]
 			if (view.note === 'being_prepared') lines.push(labels.statusPreparing)
 			else if (view.status === 'inactive') lines.push(labels.statusInactive)
 			else if (view.status === 'voided') lines.push(labels.statusVoided)
@@ -38,16 +44,19 @@ if (root) {
 			else {
 				lines.push(
 					fillGiftCardTemplate(labels.balanceIs, {
-						amount: new Intl.NumberFormat(browserLocale(), {
-							style: 'currency',
-							currency: view.currency,
-						}).format(view.balanceMinor / 100),
+						amount: formatMinor(
+							view.balanceMinor,
+							view.currency,
+							browserLocale(),
+						),
 					}),
 				)
 				if (view.expiresAt) {
 					lines.push(
 						fillGiftCardTemplate(labels.validUntil, {
-							date: new Intl.DateTimeFormat(browserLocale(), { dateStyle: 'medium' }).format(view.expiresAt),
+							date: new Intl.DateTimeFormat(browserLocale(), {
+								dateStyle: 'medium',
+							}).format(view.expiresAt),
 						}),
 					)
 				}

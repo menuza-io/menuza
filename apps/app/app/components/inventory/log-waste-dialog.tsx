@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	logWasteResultSchema,
 	PICKABLE_WASTE_REASONS,
@@ -35,7 +36,6 @@ import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
 import {
 	defaultEntryUnit,
 	entryStep,
-	formatMoney,
 	unitChoices,
 } from '#app/utils/inventory/format.ts'
 import { inventorySaveErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
@@ -240,7 +240,7 @@ function LogWasteForm({
 		? wasteCostPreviewMinor(draft, item?.costMicro)
 		: null
 	const costText =
-		costMinor === null ? '' : formatMoney(costMinor, currency, i18n.locale)
+		costMinor === null ? '' : formatMinor(costMinor, currency, i18n.locale)
 
 	async function submit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault()

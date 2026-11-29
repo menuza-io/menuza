@@ -45,7 +45,7 @@ import {
 	posterQuerySource,
 	type SiteMenuChannel,
 } from '~/lib/ordering/menu-channel'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 import { applyPriceBook, buildPriceBook } from '~/lib/ordering/price-book'
 import {
 	MAX_BANNER_OFFERS,
@@ -147,7 +147,7 @@ const hours = activeLocation
 	? summarizeHours(activeLocation, availability, requestedLocale)
 	: {}
 
-const price = (amount: number) => formatMoney(amount, currency, requestedLocale)
+const price = (amount: number) => formatMajor(amount, currency, requestedLocale)
 const t = (val: string | null | undefined) =>
 	getLocalizedMenuValue(val, requestedLocale, defaultLocale)
 
@@ -351,7 +351,7 @@ function offerText(promotion: (typeof promotions)[number]): string {
 	}
 	if (promotion.valueType === 'fixed' && promotion.amountMinor) {
 		return translate(i18n, msg`{amount} off`, {
-			amount: formatMoney(promotion.amountMinor / 100, currency, requestedLocale),
+			amount: formatMajor(promotion.amountMinor / 100, currency, requestedLocale),
 		})
 	}
 	if (promotion.valueType === 'free_delivery') {
@@ -369,7 +369,7 @@ function limitNotes(promotion: (typeof promotions)[number]): string[] {
 	if (limits.maxDiscountMinor) {
 		notes.push(
 			translate(i18n, msg`Up to {amount} off per order`, {
-				amount: formatMoney(
+				amount: formatMajor(
 					limits.maxDiscountMinor / 100,
 					promotion.currency ?? currency,
 					requestedLocale,
@@ -1106,7 +1106,7 @@ const sectionScroll = 'scroll-mt-32 focus:outline-none lg:scroll-mt-28'
 		import { buildUpsellRow } from '~/lib/ordering/upsell-row'
 		import { createShownCounter, recordUpsell } from '~/lib/ordering/upsell-stats'
 		import { el } from '~/lib/ordering/dom'
-		import { createMoneyFormatter } from '~/lib/ordering/money'
+		import { createMajorMoneyFormatter } from '@repo/common/money-format'
 		import {
 			fetchOrderingOptions,
 			orderLines,
@@ -1246,7 +1246,7 @@ const sectionScroll = 'scroll-mt-32 focus:outline-none lg:scroll-mt-28'
 			couponSaved.textContent = fillTemplate(labels.couponSaved, { code: adoptedCoupon })
 			couponSaved.hidden = false
 		}
-		const money = createMoneyFormatter(data.currency, data.locale)
+		const money = createMajorMoneyFormatter(data.currency, data.locale)
 		const catalog = indexCatalog(data.categories ?? [])
 
 		const store = createCartStore({

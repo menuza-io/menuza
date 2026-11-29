@@ -1,5 +1,6 @@
 import { Trans, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { createMoneyFormatter } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -156,13 +157,10 @@ export function PosDayReport({
 
 	const currency =
 		state.status === 'ready' ? (state.day.currency ?? 'USD') : 'USD'
-	const money = useMemo(() => {
-		const format = new Intl.NumberFormat(i18n.locale, {
-			style: 'currency',
-			currency,
-		})
-		return (cents: number) => format.format(cents / 100)
-	}, [i18n.locale, currency])
+	const money = useMemo(
+		() => createMoneyFormatter(currency, i18n.locale),
+		[i18n.locale, currency],
+	)
 
 	return (
 		<Card
@@ -332,102 +330,104 @@ function DayBody({
 					className="flex flex-col gap-2"
 					aria-label={_(t`Cash drawer shifts`)}
 				>
-					{day.shifts.map(({ shift, summary, overShortCents, terminal, deliveryCash }) => {
-						const difference = money(Math.abs(overShortCents ?? 0))
-						return (
-							<li
-								key={shift.id}
-								className="border-border flex flex-wrap items-center gap-3 rounded-lg border p-3 text-sm"
-							>
-								<div className="min-w-0 flex-1">
-									<p className="font-medium wrap-anywhere">
-										{terminal.label ?? terminal.code}
-										{shift.openedBy ? ` · ${shift.openedBy.name}` : ''}
-									</p>
-									<p className="text-muted-foreground">
-										<ShiftCash
-											expected={money(summary.cash.expectedCents)}
-											counted={
-												shift.countedCashCents === null
-													? null
-													: money(shift.countedCashCents)
-											}
-										/>
-									</p>
-									{deliveryCash && deliveryCash.drivers.length > 0 ? (
-										<div
-											className="text-muted-foreground mt-1 text-xs"
-											data-testid="shift-delivery-cash"
-										>
-											<p className="font-medium">
-												<Trans>Cash collected on deliveries</Trans>
-											</p>
-											<ul>
-												{deliveryCash.drivers.map((driver) => {
-													const driverName = driver.driverName
-													const collected = money(driver.cashCollectedCents)
-													return (
-														<li key={driver.driverStaffId}>
-															<Trans>
-																{driverName}: {collected}
-															</Trans>
-														</li>
-													)
-												})}
-											</ul>
-										</div>
-									) : null}
-									{(() => {
-										const remoteCloserName = shift.closedRemotelyBy?.name
-										return remoteCloserName ? (
-											<p className="text-muted-foreground text-xs wrap-anywhere">
-												<Trans>Closed remotely by {remoteCloserName}</Trans>
-												{shift.remoteCloseReason
-													? ` — ${shift.remoteCloseReason}`
-													: ''}
-											</p>
-										) : null
-									})()}
-								</div>
-								{shift.status === 'open' ? (
-									<div className="flex items-center gap-2">
-										<Badge variant="outline">
-											<Trans>Open</Trans>
-										</Badge>
-										{canCloseShifts ? (
-											<Button
-												type="button"
-												variant="outline"
-												size="sm"
-												onClick={() =>
-													onCloseShift({
-														shift,
-														summary,
-														overShortCents,
-														terminal,
-													})
+					{day.shifts.map(
+						({ shift, summary, overShortCents, terminal, deliveryCash }) => {
+							const difference = money(Math.abs(overShortCents ?? 0))
+							return (
+								<li
+									key={shift.id}
+									className="border-border flex flex-wrap items-center gap-3 rounded-lg border p-3 text-sm"
+								>
+									<div className="min-w-0 flex-1">
+										<p className="font-medium wrap-anywhere">
+											{terminal.label ?? terminal.code}
+											{shift.openedBy ? ` · ${shift.openedBy.name}` : ''}
+										</p>
+										<p className="text-muted-foreground">
+											<ShiftCash
+												expected={money(summary.cash.expectedCents)}
+												counted={
+													shift.countedCashCents === null
+														? null
+														: money(shift.countedCashCents)
 												}
+											/>
+										</p>
+										{deliveryCash && deliveryCash.drivers.length > 0 ? (
+											<div
+												className="text-muted-foreground mt-1 text-xs"
+												data-testid="shift-delivery-cash"
 											>
-												<Trans>Close shift</Trans>
-											</Button>
+												<p className="font-medium">
+													<Trans>Cash collected on deliveries</Trans>
+												</p>
+												<ul>
+													{deliveryCash.drivers.map((driver) => {
+														const driverName = driver.driverName
+														const collected = money(driver.cashCollectedCents)
+														return (
+															<li key={driver.driverStaffId}>
+																<Trans>
+																	{driverName}: {collected}
+																</Trans>
+															</li>
+														)
+													})}
+												</ul>
+											</div>
 										) : null}
+										{(() => {
+											const remoteCloserName = shift.closedRemotelyBy?.name
+											return remoteCloserName ? (
+												<p className="text-muted-foreground text-xs wrap-anywhere">
+													<Trans>Closed remotely by {remoteCloserName}</Trans>
+													{shift.remoteCloseReason
+														? ` — ${shift.remoteCloseReason}`
+														: ''}
+												</p>
+											) : null
+										})()}
 									</div>
-								) : overShortCents === 0 ? (
-									<Badge variant="secondary">
-										<Trans>Balanced</Trans>
-									</Badge>
-								) : overShortCents !== null && overShortCents > 0 ? (
-									<Badge variant="secondary">
-										<Trans>Over {difference}</Trans>
-									</Badge>
-								) : (
-									<Badge variant="destructive">
-										<Trans>Short {difference}</Trans>
-									</Badge>
-								)}
-							</li>
-						)
-					})}
+									{shift.status === 'open' ? (
+										<div className="flex items-center gap-2">
+											<Badge variant="outline">
+												<Trans>Open</Trans>
+											</Badge>
+											{canCloseShifts ? (
+												<Button
+													type="button"
+													variant="outline"
+													size="sm"
+													onClick={() =>
+														onCloseShift({
+															shift,
+															summary,
+															overShortCents,
+															terminal,
+														})
+													}
+												>
+													<Trans>Close shift</Trans>
+												</Button>
+											) : null}
+										</div>
+									) : overShortCents === 0 ? (
+										<Badge variant="secondary">
+											<Trans>Balanced</Trans>
+										</Badge>
+									) : overShortCents !== null && overShortCents > 0 ? (
+										<Badge variant="secondary">
+											<Trans>Over {difference}</Trans>
+										</Badge>
+									) : (
+										<Badge variant="destructive">
+											<Trans>Short {difference}</Trans>
+										</Badge>
+									)}
+								</li>
+							)
+						},
+					)}
 				</ul>
 			) : null}
 		</div>

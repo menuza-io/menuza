@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	estimateRewardReturn,
 	LOYALTY_MULTIPLIER_ONE_BP,
@@ -14,7 +15,6 @@ import { useEffect, useState } from 'react'
 import { TextField } from '#app/components/staff/controls.tsx'
 import {
 	formatBpPercent,
-	formatLoyaltyMoney,
 	minorToMoneyInput,
 } from '#app/utils/loyalty/loyalty-view.ts'
 import { parseMoneyToMinor } from '#app/utils/money-input.ts'
@@ -162,19 +162,11 @@ export function RewardReturnPreview({
 			: null
 	const spendText =
 		result.status === 'ok'
-			? formatLoyaltyMoney(
-					result.spendToEarnMinor,
-					resolvedCurrency,
-					i18n.locale,
-				)
+			? formatMinor(result.spendToEarnMinor, resolvedCurrency, i18n.locale)
 			: null
 	const valueText =
 		result.status === 'ok'
-			? formatLoyaltyMoney(
-					result.rewardValueMinor,
-					resolvedCurrency,
-					i18n.locale,
-				)
+			? formatMinor(result.rewardValueMinor, resolvedCurrency, i18n.locale)
 			: null
 	const costPoints = reward.pointsCost
 

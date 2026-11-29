@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { cn } from '@repo/ui'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -33,7 +34,6 @@ import {
 	seatingSummary,
 } from '#app/utils/reservations/experiences-view.ts'
 import { displayText } from '#app/utils/reservations/localized.ts'
-import { formatMoney } from '#app/utils/reservations/payments-view.ts'
 import { type ReservationsScopedClient } from '#app/utils/reservations/reservations-client.ts'
 import { useReservationLocales } from '#app/utils/reservations/use-reservation-locales.ts'
 
@@ -135,7 +135,7 @@ export function ExperiencesScreen({
 
 	function priceText(experience: ExperienceDto): string {
 		if (experience.priceMinor === null) return '—'
-		const amount = formatMoney(
+		const amount = formatMinor(
 			experience.priceMinor,
 			experience.currency,
 			i18n.locale,

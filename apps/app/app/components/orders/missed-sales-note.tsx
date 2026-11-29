@@ -1,13 +1,12 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type EntryEstimate,
 	formatPauseLength,
 	type MissedPlanEntry,
 	weekdayName,
 } from '#app/utils/location/missed-estimate.ts'
-import { formatMoney } from '#app/utils/orders/order-model.ts'
-
 /**
  * What a pause cost, on the Orders pause card (#176): "Paused 1 h 40 min,
  * about 14 orders (≈ $410) usually come in then", with the period the figure
@@ -39,7 +38,7 @@ export function MissedSalesNote({
 		)
 	}
 	const first = entry.plans[0]!
-	const money = formatMoney(estimate.salesMinor, entry.currency, i18n.locale)
+	const money = formatMinor(estimate.salesMinor, entry.currency, i18n.locale)
 	const weekday = weekdayName(first.weekday, i18n.locale)
 	const weeks = estimate.weeksUsed
 	const orders = estimate.orders

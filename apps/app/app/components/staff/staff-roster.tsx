@@ -1,5 +1,6 @@
 import { Trans, plural } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Frame } from '@repo/ui/frame'
 import {
 	Item,
@@ -24,10 +25,7 @@ import {
 	rosterOnboarding,
 	type RosterOnboarding,
 } from '#app/utils/staffing/onboarding-view.ts'
-import {
-	formatMoneyMinor,
-	staffDisplayName,
-} from '#app/utils/staffing/staff-format.ts'
+import { staffDisplayName } from '#app/utils/staffing/staff-format.ts'
 import {
 	type CurrentRate,
 	type StaffListRow,
@@ -84,11 +82,7 @@ export function PayCell({
 }) {
 	if (!rate) return <EmptyValue />
 	if (rate.payType === 'salary' && rate.annualSalaryMinor !== null) {
-		const amount = formatMoneyMinor(
-			rate.annualSalaryMinor,
-			rate.currency,
-			locale,
-		)
+		const amount = formatMinor(rate.annualSalaryMinor, rate.currency, locale)
 		return (
 			<span className="tabular-nums">
 				<Trans>{amount}/yr</Trans>
@@ -96,7 +90,7 @@ export function PayCell({
 		)
 	}
 	if (rate.rateMinor === null) return <EmptyValue />
-	const amount = formatMoneyMinor(rate.rateMinor, rate.currency, locale)
+	const amount = formatMinor(rate.rateMinor, rate.currency, locale)
 	return (
 		<span className="tabular-nums">
 			<Trans>{amount}/h</Trans>

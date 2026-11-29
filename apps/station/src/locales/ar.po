@@ -855,7 +855,7 @@ msgstr "{waitingRequests, plural, zero {لا طلبات محفوظة بانتظ�
 msgid "{wantedGone} is not open for {size}. Choose another time."
 msgstr "{wantedGone} غير متاح لـ {size}. اختر وقتًا آخر."
 
-#: src/apps/timeclock/AfterPunch.tsx:224
+#: src/apps/timeclock/AfterPunch.tsx:222
 msgid "{weekLeft, plural, one {This closes in # second.} other {This closes in # seconds.}}"
 msgstr "{weekLeft, plural, one {تُغلق هذه الشاشة خلال ثانية واحدة.} two {تُغلق هذه الشاشة خلال ثانيتين.} few {تُغلق هذه الشاشة خلال # ثوانٍ.} many {تُغلق هذه الشاشة خلال # ثانية.} other {تُغلق هذه الشاشة خلال # ثانية.}}"
 
@@ -2407,7 +2407,7 @@ msgstr "تم تسجيل الانصراف"
 #: src/apps/stock/SyncSheet.tsx:142
 #: src/apps/stock/TransfersSheet.tsx:147
 #: src/apps/stock/WasteSheet.tsx:354
-#: src/apps/timeclock/AfterPunch.tsx:238
+#: src/apps/timeclock/AfterPunch.tsx:236
 #: src/apps/timeclock/TimeClock.tsx:1301
 #: src/ui/primitives.tsx:394
 msgid "Close"
@@ -2615,7 +2615,7 @@ msgstr "تعذّر تحميل الأوقات. تحقق من الاتصال."
 msgid "Could not load who is working. Type each server’s name."
 msgstr "تعذّر تحميل من يعمل. اكتب اسم كل نادل."
 
-#: src/apps/timeclock/AfterPunch.tsx:140
+#: src/apps/timeclock/AfterPunch.tsx:141
 msgid "Could not load your week. Try again."
 msgstr "تعذّر تحميل أسبوعك. حاول مرة أخرى."
 
@@ -3336,7 +3336,7 @@ msgstr "أدخل رمزك السري للبدء"
 msgid "Espresso"
 msgstr "إسبريسو"
 
-#: src/apps/timeclock/AfterPunch.tsx:215
+#: src/apps/timeclock/AfterPunch.tsx:213
 msgid "Estimate before tax"
 msgstr "تقدير قبل الضريبة"
 
@@ -3600,7 +3600,7 @@ msgid "Going to {name}"
 msgstr "متجه إلى {name}"
 
 #: src/apps/deliveries/Deliveries.tsx:189
-#: src/apps/timeclock/AfterPunch.tsx:264
+#: src/apps/timeclock/AfterPunch.tsx:262
 msgid "Got it"
 msgstr "فهمت"
 
@@ -4560,12 +4560,12 @@ msgstr "نُقل إلى {movedTo}"
 msgid "My deliveries"
 msgstr "توصيلاتي"
 
-#: src/apps/timeclock/AfterPunch.tsx:171
-#: src/apps/timeclock/AfterPunch.tsx:279
+#: src/apps/timeclock/AfterPunch.tsx:169
+#: src/apps/timeclock/AfterPunch.tsx:277
 msgid "My week"
 msgstr "أسبوعي"
 
-#: src/apps/timeclock/AfterPunch.tsx:176
+#: src/apps/timeclock/AfterPunch.tsx:174
 msgid "My week, {weekFirstName}"
 msgstr "أسبوعي، {weekFirstName}"
 
@@ -4689,7 +4689,7 @@ msgstr "الحجز التالي"
 msgid "Next day"
 msgstr "اليوم التالي"
 
-#: src/apps/timeclock/AfterPunch.tsx:197
+#: src/apps/timeclock/AfterPunch.tsx:195
 msgid "Next shift"
 msgstr "الوردية القادمة"
 
@@ -5009,7 +5009,7 @@ msgstr "بدون"
 msgid "None (no kitchen)"
 msgstr "بدون (لا يُرسل للمطبخ)"
 
-#: src/apps/timeclock/AfterPunch.tsx:205
+#: src/apps/timeclock/AfterPunch.tsx:203
 msgid "None published"
 msgstr "لا شيء منشور"
 
@@ -5077,7 +5077,7 @@ msgid "Not up to date"
 msgstr "غير محدّث"
 
 #: src/apps/stock/OverdueDeliveries.tsx:182
-#: src/apps/timeclock/AfterPunch.tsx:218
+#: src/apps/timeclock/AfterPunch.tsx:216
 msgid "Not yet"
 msgstr "ليس بعد"
 
@@ -6721,7 +6721,7 @@ msgstr "موعد محدد"
 msgid "Scheduled food waits in Scheduled until its preparation window. Its timer starts then, not when the order was placed."
 msgstr "تنتظر الطلبات المجدولة في «مجدول» حتى يحين وقت تحضيرها. يبدأ المؤقت حينها، وليس عند إنشاء الطلب."
 
-#: src/apps/timeclock/AfterPunch.tsx:189
+#: src/apps/timeclock/AfterPunch.tsx:187
 msgid "Scheduled this week"
 msgstr "المجدول هذا الأسبوع"
 
@@ -8119,7 +8119,7 @@ msgstr "لم تتم العملية. راجع القائمة وحاول مجدد�
 msgid "That did not go through. Try again."
 msgstr "لم تتم العملية. حاول مرة أخرى."
 
-#: src/apps/timeclock/AfterPunch.tsx:123
+#: src/apps/timeclock/AfterPunch.tsx:124
 msgid "That did not save. Try again."
 msgstr "لم يُحفظ ذلك. حاول مرة أخرى."
 
@@ -9946,7 +9946,7 @@ msgstr "ستُعاد المحاولة تلقائيًا. آخر مشكلة:"
 msgid "Window"
 msgstr "بجانب النافذة"
 
-#: src/apps/timeclock/AfterPunch.tsx:181
+#: src/apps/timeclock/AfterPunch.tsx:179
 msgid "Worked so far"
 msgstr "ساعات العمل حتى الآن"
 

@@ -1,13 +1,12 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { type SalesSource } from '@repo/staffing'
 import { cn } from '@repo/ui'
 import { Icon } from '@repo/ui/icon'
 import { EmptyValue } from '#app/components/staff/empty-value.tsx'
 import { type LaborMoneyRow } from '#app/utils/staffing/labor-types.ts'
 import { formatShare, SOURCE_NAMES } from '#app/utils/staffing/labor-view.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
-
 /**
  * Small pieces the Labor screens share. The sales source is named wherever a
  * labor share appears, and a share is only ever marked within or over its
@@ -78,7 +77,7 @@ export function MoneyLines({
 		<>
 			{lines.map((line) => (
 				<span key={line.currency} className="block tabular-nums">
-					{formatMoneyMinor(line.value, line.currency, locale)}
+					{formatMinor(line.value, line.currency, locale)}
 				</span>
 			))}
 		</>

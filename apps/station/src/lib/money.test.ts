@@ -1,34 +1,36 @@
+import { i18n } from '@lingui/core'
 import { describe, expect, it } from 'vitest'
-import { formatMoney } from './money.ts'
+import { moneyFormatter, parseDecimal, toCents } from './money.ts'
 
-describe('formatMoney', () => {
-	it('keeps the English format apps/sites uses', () => {
-		expect(formatMoney(1250, 'USD', 'en')).toBe('$12.50')
-		expect(formatMoney(-1250, 'USD', 'en')).toBe('-$12.50')
-		expect(formatMoney(1250, 'SAR', 'en')).toBe(
-			new Intl.NumberFormat('en', {
-				style: 'currency',
-				currency: 'SAR',
-			}).format(12.5),
-		)
+describe('moneyFormatter', () => {
+	it('is the shared money package bound to a currency and a language', () => {
+		expect(moneyFormatter('USD', 'en')(1250)).toBe('$12.50')
+		expect(moneyFormatter('USD', 'en')(-1250)).toBe('-$12.50')
 	})
 
-	it('follows the till’s language in Arabic, isolated as <bdi> would', () => {
-		const text = formatMoney(1250, 'SAR', 'ar')
-		expect(text.startsWith('⁨')).toBe(true)
-		expect(text.endsWith('⁩')).toBe(true)
-		expect(text.slice(1, -1)).toBe(
-			new Intl.NumberFormat('ar', {
-				style: 'currency',
-				currency: 'SAR',
-			}).format(12.5),
-		)
-		// Not the English dollar shortcut either.
-		expect(formatMoney(1250, 'USD', 'ar')).not.toContain('$12.50')
+	it('isolates an amount in a right-to-left language, as <bdi> would, with Western digits', () => {
+		const text = moneyFormatter('SAR', 'ar')(1250)
+		expect(text.startsWith('\u2068')).toBe(true)
+		expect(text.endsWith('\u2069')).toBe(true)
+		expect(text).toMatch(/12\.50/)
+		expect(text).not.toMatch(/[\u0660-\u0669]/)
 	})
 
-	it('uses the active language when none is given', () => {
+	it('uses the language active when it is called', () => {
 		// The test setup activates English.
-		expect(formatMoney(500, 'USD')).toBe('$5.00')
+		expect(i18n.locale).toBeTruthy()
+		expect(moneyFormatter('USD')(500)).toBe('$5.00')
+	})
+})
+
+describe('typed amounts', () => {
+	it('reads Arabic digits and the Arabic decimal mark', () => {
+		expect(parseDecimal('١٢٫٥')).toBe(12.5)
+		expect(parseDecimal('10,5')).toBe(10.5)
+		expect(parseDecimal('abc')).toBeNull()
+	})
+
+	it('turns an amount into cents', () => {
+		expect(toCents(10.5)).toBe(1050)
 	})
 })

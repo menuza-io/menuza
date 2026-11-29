@@ -62,6 +62,43 @@ Everything here is control-plane business data: no guest data, no regional call.
   a kitchen screen or printer is online (per Station terminal, in the regional
   database).
 
+## One active location (#226)
+
+The whole App follows one location choice. The sidebar switcher (under the
+organization name; a plain list for five or fewer locations, a searchable
+dialog beyond that) sets it; nothing renders for a member who can see one
+location.
+
+- **Where it lives:** the `?location=` link parameter, remembered per member and
+  organization in the `selected-location` cookie (`user:orgSlug` key, written by
+  the root loader when a link changes the choice). `ActiveLocationUrlSync` puts
+  the parameter back in the address bar so a copied link opens on the same
+  location. Old `?locationId=` links still read.
+- **One decision per request:** `resolveActiveLocationState`
+  (`utils/location/active-location.server.ts`) runs in the root loader and
+  exposes `locations` (the locations the member may see, never the whole
+  organization), `activeLocationId` (`all` or one id) and `activeLocationIds`.
+  A loader that needs it calls `loadActiveLocation`. The pure rules are
+  `@repo/common/active-location`: a link or remembered id is adopted only when
+  it is `all` or a visible location; anything else is dropped silently. A
+  scoped member's "All locations" is only their own set; a member who sees one
+  location always has it active.
+- **Modules read it, never their own picker:** `useActiveLocation()`
+  (`utils/location/locations.ts`) gives `activeLocationId`, `activeLocationIds`,
+  `hasChoice` and `select`. Reservations, inventory, Orders (live board,
+  history, the per-location panels) and new reports use it; Terminals and
+  printers start on it. Pages that work on one place (every reservations and
+  inventory page except reports, guests, settings, suppliers and prices) show
+  "Choose a location" (`ChooseLocation`) while "All locations" is chosen
+  (`pageNeedsOneLocation`). Switching keeps the current page, or goes to the
+  module's first page when the page belongs to one place (`locationSwitchTarget`).
+  Module pickers stay where two locations are compared on one screen
+  (transfers, the compare panel). The job posting's location scope is a form
+  field, not a view filter.
+- **Decision (open question):** Station pairing and cloud printers default to
+  the active location when it is one of the choices; the Print shop's designs
+  are organization-wide and have no location default.
+
 ## Adding a setting
 
 Add one entry to `LOCATION_SETTINGS_REGISTRY` (columns, `read`, `write`,

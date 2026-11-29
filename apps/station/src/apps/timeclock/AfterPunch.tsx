@@ -8,6 +8,7 @@ import {
 } from './clock.ts'
 import { Button } from '~/ui/primitives.tsx'
 
+import { formatMinor } from '@repo/common/money-format'
 /** How long the "My week" view stays up. Fixed: a touch does not extend it. */
 export const MY_WEEK_SECONDS = 30
 /** How long unread announcements wait on screen with nobody touching it. */
@@ -161,10 +162,7 @@ export function AfterPunch({
 			}).formatRange(a, b)
 		const money =
 			week.pay && week.pay.estimateMinor !== null && week.pay.currency
-				? new Intl.NumberFormat(i18n.locale, {
-						style: 'currency',
-						currency: week.pay.currency,
-					}).format(week.pay.estimateMinor / 100)
+				? formatMinor(week.pay.estimateMinor, week.pay.currency, i18n.locale)
 				: null
 		return (
 			<section

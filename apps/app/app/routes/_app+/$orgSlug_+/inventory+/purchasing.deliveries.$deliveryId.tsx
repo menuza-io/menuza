@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type DeliveryDetail, deliveryDetailSchema } from '@repo/inventory'
 import { Alert, AlertAction, AlertDescription } from '@repo/ui/alert'
 import {
@@ -34,7 +35,6 @@ import {
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -174,7 +174,7 @@ export default function InventoryDeliveryRoute() {
 	}
 
 	const code = delivery.currency ?? ctx.currency
-	const money = (minor: number) => formatMoney(minor, code, i18n.locale)
+	const money = (minor: number) => formatMinor(minor, code, i18n.locale)
 	const when = delivery.receivedAt
 		? new Intl.DateTimeFormat(i18n.locale, {
 				dateStyle: 'medium',

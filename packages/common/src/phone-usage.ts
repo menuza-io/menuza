@@ -290,14 +290,3 @@ export const usageSettingsInputSchema = z.object({
 	capMinutes: z.number().int().min(1).max(100_000).nullable(),
 })
 export type UsageSettingsInput = z.infer<typeof usageSettingsInputSchema>
-
-/** `$1.50` from 150 US cents. */
-export function formatMinor(
-	minor: number,
-	locale: string,
-	currency = PHONE_USAGE_CURRENCY,
-) {
-	return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(
-		minor / 100,
-	)
-}

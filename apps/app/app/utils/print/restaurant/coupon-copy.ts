@@ -1,3 +1,4 @@
+import { formatMinor } from '@repo/common/money-format'
 import { localeCopy } from '@repo/common/print-shop'
 import { localizedDiscountText } from '@repo/discounts'
 
@@ -202,15 +203,7 @@ export function isPrintableOffer(
 }
 
 function money(minor: number, currency: string, locale: string) {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-			minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
-		}).format(minor / 100)
-	} catch {
-		return `${(minor / 100).toFixed(2)} ${currency}`
-	}
+	return formatMinor(minor, currency, locale, { trimWholeAmounts: true })
 }
 
 function parseLocal(stamp: string): Date | null {

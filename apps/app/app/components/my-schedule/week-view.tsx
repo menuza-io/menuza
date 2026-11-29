@@ -1,5 +1,6 @@
 import { Trans, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Icon } from '@repo/ui/icon'
 import {
 	Item,
@@ -15,8 +16,6 @@ import {
 	formatRange,
 	formatSpan,
 } from '#app/utils/my-schedule/my-schedule-format.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
-
 /**
  * This week for the person (#514): hours worked so far and hours scheduled, the
  * next shift and, only when the organization turned it on, an estimate of pay
@@ -70,31 +69,31 @@ export function WeekView({
 					</ItemContent>
 				</Item>
 				{showNext ? (
-				<Item variant="outline">
-					<Icon name="calendar" className="size-5 shrink-0" />
-					<ItemContent>
-						<ItemTitle>
-							<Trans>Next shift</Trans>
-						</ItemTitle>
-						<ItemDescription>
-							{next ? (
-								<>
-									{formatDay(next.localDate, locale)},{' '}
-									<bdi dir="ltr">
-										{formatRange(
-											next.startsAt,
-											next.endsAt,
-											next.timeZone,
-											locale,
-										)}
-									</bdi>
-								</>
-							) : (
-								<Trans>No upcoming shifts are published.</Trans>
-							)}
-						</ItemDescription>
-					</ItemContent>
-				</Item>
+					<Item variant="outline">
+						<Icon name="calendar" className="size-5 shrink-0" />
+						<ItemContent>
+							<ItemTitle>
+								<Trans>Next shift</Trans>
+							</ItemTitle>
+							<ItemDescription>
+								{next ? (
+									<>
+										{formatDay(next.localDate, locale)},{' '}
+										<bdi dir="ltr">
+											{formatRange(
+												next.startsAt,
+												next.endsAt,
+												next.timeZone,
+												locale,
+											)}
+										</bdi>
+									</>
+								) : (
+									<Trans>No upcoming shifts are published.</Trans>
+								)}
+							</ItemDescription>
+						</ItemContent>
+					</Item>
 				) : null}
 				{pay ? <PayEstimate pay={pay} locale={locale} /> : null}
 			</ItemGroup>
@@ -112,7 +111,7 @@ function PayEstimate({
 	const period = formatSpan(pay.periodStart, pay.periodEnd, locale)
 	const amount =
 		pay.estimateMinor !== null && pay.currency
-			? formatMoneyMinor(pay.estimateMinor, pay.currency, locale)
+			? formatMinor(pay.estimateMinor, pay.currency, locale)
 			: null
 	const overtime = formatPaid(pay.overtimeMinutes, locale)
 	return (

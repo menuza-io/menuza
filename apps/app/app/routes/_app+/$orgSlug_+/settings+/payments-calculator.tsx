@@ -1,6 +1,7 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { requireUserId, userHasOrganizationPermission } from '@repo/auth'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	explainOrderMoney,
 	type OrderMoneyOrderType,
@@ -133,13 +134,6 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	}
 }
 
-function formatMoney(cents: number, currency: string, locale: string) {
-	return new Intl.NumberFormat(locale, {
-		style: 'currency',
-		currency: currency || 'USD',
-	}).format(cents / 100)
-}
-
 export default function PaymentsCalculatorRoute() {
 	const { locations, rates } = useLoaderData<typeof loader>()
 	const [searchParams] = useSearchParams()
@@ -200,7 +194,7 @@ export default function PaymentsCalculatorRoute() {
 	}, [activeLocation, subtotalCents, orderType, paymentMethod, tipCents, rates])
 
 	const money = (cents: number) =>
-		formatMoney(cents, explanation.currency, i18n.locale)
+		formatMinor(cents, explanation.currency, i18n.locale)
 
 	return (
 		<AnnotatedLayout>

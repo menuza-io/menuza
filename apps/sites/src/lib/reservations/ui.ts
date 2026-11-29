@@ -1,7 +1,7 @@
 import { type ReservationLabels } from './labels.ts'
 import { latinDigits } from './time.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 export const chipClass =
 	'inline-flex min-h-11 min-w-20 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-pressed:border-primary aria-pressed:bg-primary/10 disabled:opacity-50'

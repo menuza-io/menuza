@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
@@ -18,7 +19,6 @@ import {
 	useOperatorClient,
 } from '#app/hooks/use-operator-client.ts'
 import { parseMoneyToMinor, minorToMajorText } from '#app/utils/money-input.ts'
-import { formatMoney } from '#app/utils/orders/order-model.ts'
 import { ordersHref } from '#app/utils/orders/orders-link.ts'
 
 export type CateringTabLocation = {
@@ -374,7 +374,7 @@ export function CateringPanel({
 											</span>
 											<span className="font-medium tabular-nums">
 												<bdi>
-													{formatMoney(
+													{formatMinor(
 														order.totalCents,
 														order.currency,
 														i18n.locale,
@@ -443,7 +443,7 @@ export function CateringPanel({
 												<span className="font-medium tabular-nums">
 													<bdi>
 														{quote.totalCents > 0
-															? formatMoney(
+															? formatMinor(
 																	quote.totalCents,
 																	quote.currency,
 																	i18n.locale,
@@ -556,7 +556,7 @@ function QuoteEditor({
 	const [sentNotice, setSentNotice] = useState<string | null>(null)
 	const editable =
 		canWrite && (!quote || ['draft', 'sent', 'expired'].includes(quote.status))
-	const money = (cents: number) => formatMoney(cents, currency, i18n.locale)
+	const money = (cents: number) => formatMinor(cents, currency, i18n.locale)
 
 	const body = () => {
 		const linesBody = lines.map((line) => ({

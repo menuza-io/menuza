@@ -3,11 +3,11 @@ import {
 	type OrderPayLinkStart,
 	type OrderPayLinkSummary,
 } from '@repo/common/order-pay-links'
-import { formatCateringMoney } from '@repo/common/catering'
 import { startPayment } from '~/lib/catering/client'
 import { browserLocale } from '~/lib/locale'
 import { getBrowserTenantApiUrl } from '~/lib/client-auth'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Guest pay-what-you-owe page (`/menu/pay`, #163).
  *
@@ -112,7 +112,7 @@ if (root) {
 				}
 
 				const money = (minor: number) =>
-					formatCateringMoney(minor, data.currency, locale)
+					formatMinor(minor, data.currency, locale)
 
 				const card = document.createElement('div')
 				card.className = 'flex flex-col gap-3 rounded-lg border p-4'

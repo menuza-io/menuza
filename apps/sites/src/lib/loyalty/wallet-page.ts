@@ -52,8 +52,8 @@ import {
 	type LoyaltyDecision,
 } from '~/lib/loyalty-client'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
-import { formatMinor } from '~/lib/reservations/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
+import { formatMinor } from '@repo/common/money-format'
 
 /**
  * The rewards wallet at `/profile/rewards`. Everything on it comes from the

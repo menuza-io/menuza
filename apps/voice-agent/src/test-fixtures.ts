@@ -14,12 +14,12 @@ import {
 import { vi } from 'vitest'
 import { CallState } from './call-state.ts'
 import { CallController, type VoiceSession } from './controller.ts'
-import { priceFormatter } from './job-metadata.ts'
 import { type TextLinkResult } from './services.ts'
 import { VerbatimSpeech } from './speech.ts'
 import { buildAgentTools } from './tools.ts'
 import { type TransferDialer, type TransferResult } from './transfer.ts'
 
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
 function node(
 	id: string,
 	type: FlowNode['type'],
@@ -256,7 +256,7 @@ export function setupController({
 		callId: 'call_1',
 		channel,
 		callerPhone: '+15552223333',
-		formatPrice: priceFormatter('USD'),
+		formatPrice: createMajorMoneyFormatter('USD', 'en'),
 		services,
 		dialer: channel === 'phone' ? dialer : null,
 		hangUp,
@@ -335,7 +335,7 @@ export function setupTools({
 		callId: 'call_1',
 		channel,
 		callerPhone: channel === 'phone' ? '+15552223333' : null,
-		formatPrice: priceFormatter('USD'),
+		formatPrice: createMajorMoneyFormatter('USD', 'en'),
 		services,
 		dialer: null,
 		hangUp: async () => undefined,

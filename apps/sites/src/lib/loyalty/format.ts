@@ -7,8 +7,8 @@ import {
 } from '@repo/loyalty'
 import { type LoyaltyLabels } from '~/lib/loyalty/labels'
 import { type LoyaltyClientErrorCode } from '~/lib/loyalty-client'
-import { fillTemplate } from '~/lib/ordering/money'
-import { formatMinor } from '~/lib/reservations/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
+import { formatMinor } from '@repo/common/money-format'
 import { latinDigits } from '~/lib/reservations/time'
 
 /** Pure display helpers for the rewards wallet (no DOM, no I/O). */

@@ -26,8 +26,9 @@ import {
 import { z } from 'zod'
 import { getPaymentsEmulator } from '#app/utils/payments-mock/emulator.server.ts'
 import { requirePaymentsMock } from '#app/utils/payments-mock/gate.server.ts'
-import { formatMinor, MockPage } from './__mock-page.tsx'
+import { MockPage } from './__mock-page.tsx'
 
+import { formatMinor } from '@repo/common/money-format'
 /** "Open Checkout dashboard" in mock mode: `/mock-payments/checkout-com/dashboard`. */
 export async function loader({ request }: LoaderFunctionArgs) {
 	requirePaymentsMock(request, 'checkout')
@@ -249,20 +250,28 @@ export default function MockCheckoutDashboard() {
 											) : null}
 										</TableCell>
 										<TableCell className="text-end">
-											{formatMinor(payment.amount, payment.currency)}
+											{formatMinor(payment.amount, payment.currency, 'en')}
 										</TableCell>
 										<TableCell>
 											{payment.allocations.map((allocation) => (
 												<div key={allocation.id}>
 													<code>{allocation.id}</code>{' '}
-													{formatMinor(allocation.amount, payment.currency)}
+													{formatMinor(
+														allocation.amount,
+														payment.currency,
+														'en',
+													)}
 												</div>
 											))}
 										</TableCell>
 										<TableCell className="text-end">
 											{payment.allocations.map((allocation) => (
 												<div key={allocation.id}>
-													{formatMinor(allocation.commission, payment.currency)}
+													{formatMinor(
+														allocation.commission,
+														payment.currency,
+														'en',
+													)}
 												</div>
 											))}
 										</TableCell>

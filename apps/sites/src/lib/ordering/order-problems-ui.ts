@@ -10,7 +10,7 @@ import {
 	type OrderProblemKind,
 } from '@repo/common/order-problems'
 
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 import {
 	OrderRequestError,
 	fetchOrderProblems,

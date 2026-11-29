@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type ItemDetail,
 	itemDetailSchema,
@@ -62,7 +63,6 @@ import { loadMemberNames } from '#app/utils/inventory/actors.server.ts'
 import {
 	fillRatio,
 	formatCostPerUnit,
-	formatMoney,
 	thousandthsInUnit,
 } from '#app/utils/inventory/format.ts'
 import {
@@ -637,7 +637,7 @@ function ItemSheetBody({
 								</dt>
 								<dd className="tabular-nums">
 									<bdi dir="ltr">
-										{formatMoney(
+										{formatMinor(
 											item.valueMinor,
 											item.currency ?? currency,
 											i18n.locale,
@@ -750,7 +750,7 @@ function ItemSheetBody({
 								</span>
 								{supplier.priceMinor !== undefined ? (
 									<bdi dir="ltr" className="tabular-nums">
-										{formatMoney(
+										{formatMinor(
 											supplier.priceMinor,
 											supplier.currency ?? currency,
 											i18n.locale,

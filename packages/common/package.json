@@ -20,6 +20,8 @@
     "./phone": "./src/phone.ts",
     "./ascii-digits": "./src/ascii-digits.ts",
     "./money": "./src/money.ts",
+    "./money-format": "./src/money-format.ts",
+    "./money-format-cases": "./src/money-format-cases.ts",
     "./active-location": "./src/active-location.ts",
     "./operator-search": "./src/operator-search.ts",
     "./app-version": "./src/app-version.ts",

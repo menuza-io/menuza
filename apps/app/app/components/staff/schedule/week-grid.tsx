@@ -1,6 +1,7 @@
 import { useDroppable } from '@dnd-kit/core'
 import { Plural, Trans, plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { cn } from '@repo/ui'
 import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
@@ -21,10 +22,7 @@ import {
 	positionName,
 	type GridRow,
 } from '#app/utils/staffing/schedule-view.ts'
-import {
-	formatMoneyMinor,
-	staffDisplayName,
-} from '#app/utils/staffing/staff-format.ts'
+import { staffDisplayName } from '#app/utils/staffing/staff-format.ts'
 import {
 	formatDateLabel,
 	formatPeriodLabel,
@@ -544,7 +542,7 @@ export function WeekGrid(props: BoardProps) {
 										>
 											{entries.map(([currency, minor]) => (
 												<div key={currency}>
-													{formatMoneyMinor(minor, currency, locale)}
+													{formatMinor(minor, currency, locale)}
 												</div>
 											))}
 										</td>

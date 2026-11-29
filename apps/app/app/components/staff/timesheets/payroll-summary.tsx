@@ -1,5 +1,6 @@
 import { Trans, plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { cn } from '@repo/ui'
 import { Button } from '@repo/ui/button'
 import { Checkbox } from '@repo/ui/checkbox'
@@ -27,7 +28,6 @@ import {
 import { useCallback, useMemo, useState } from 'react'
 import { EmptyState } from '#app/components/empty-state.tsx'
 import { EmptyValue } from '#app/components/staff/empty-value.tsx'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
 import {
 	DEFAULT_SUMMARY_COLUMNS,
 	SUMMARY_COLUMNS,
@@ -205,7 +205,7 @@ function moneyList(
 	)
 	if (entries.length === 0) return null
 	return entries
-		.map(([currency, minor]) => formatMoneyMinor(minor, currency, locale))
+		.map(([currency, minor]) => formatMinor(minor, currency, locale))
 		.join(' + ')
 }
 
@@ -214,7 +214,7 @@ function rateList(row: SummaryRow, locale: string): string | null {
 	if (rates.length === 0) return null
 	return [...rates]
 		.sort((a, b) => a.rateMinor - b.rateMinor)
-		.map((rate) => formatMoneyMinor(rate.rateMinor, rate.currency, locale))
+		.map((rate) => formatMinor(rate.rateMinor, rate.currency, locale))
 		.join(' / ')
 }
 

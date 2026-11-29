@@ -1,5 +1,6 @@
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	ORDER_PROBLEM_CREDIT_DEFAULT_DAYS,
 	operatorOrderProblemListSchema,
@@ -19,8 +20,7 @@ import {
 	OperatorRequestError,
 } from '#app/hooks/use-operator-client.ts'
 import { minorToMajorText, parseMoneyToMinor } from '#app/utils/money-input.ts'
-import { formatMoney, relativeTime } from '#app/utils/orders/order-model.ts'
-
+import { relativeTime } from '#app/utils/orders/order-model.ts'
 type Request = (path: string, init?: OperatorRequestInit) => Promise<unknown>
 
 const KIND_LABELS: Record<OrderProblemKind, ReturnType<typeof msg>> = {
@@ -93,7 +93,7 @@ function ProblemCard({
 	const [busy, setBusy] = useState(false)
 	const [error, setError] = useState<string | null>(null)
 	const money = (cents: number) =>
-		formatMoney(cents, problem.currency, i18n.locale)
+		formatMinor(cents, problem.currency, i18n.locale)
 	const orderNumber = problem.orderNumber
 	const refundedText = money(problem.refundCents ?? 0)
 	const creditText = money(problem.creditCents ?? 0)

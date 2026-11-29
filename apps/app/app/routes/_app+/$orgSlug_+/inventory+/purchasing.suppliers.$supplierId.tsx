@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	listSuppliersResultSchema,
 	supplierDetailSchema,
@@ -36,7 +37,6 @@ import {
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -128,7 +128,7 @@ export default function InventorySupplierRoute() {
 		ctx.canSeeCost &&
 		supplier.unpaidMinor !== undefined &&
 		supplier.unpaidCount > 0
-			? formatMoney(supplier.unpaidMinor, ctx.currency, i18n.locale)
+			? formatMinor(supplier.unpaidMinor, ctx.currency, i18n.locale)
 			: null
 
 	return (
@@ -346,7 +346,7 @@ function SupplierSummary({
 			supplier.minimumOrderMinor === null ||
 			supplier.minimumOrderMinor === undefined
 				? null
-				: formatMoney(supplier.minimumOrderMinor, currency, i18n.locale),
+				: formatMinor(supplier.minimumOrderMinor, currency, i18n.locale),
 		],
 		[t`Payment terms`, supplier.paymentTerms],
 		[t`VAT number`, supplier.vatNumber],

@@ -1,5 +1,6 @@
 import { Trans, plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	parseSalesCsv,
 	SALES_CSV_DATE_ORDERS,
@@ -34,7 +35,6 @@ import {
 	describeLaborError,
 } from '#app/utils/staffing/labor-errors.ts'
 import { type StaffClient } from '#app/utils/staffing/staff-client.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
 import { formatDateLabel } from '#app/utils/staffing/timesheet-view.ts'
 
 const PREVIEW_ROWS = 5
@@ -199,11 +199,7 @@ export function SalesImportDialog({
 													{formatDateLabel(row.date, locale)}
 												</TableCell>
 												<TableCell className="text-end tabular-nums">
-													{formatMoneyMinor(
-														row.netSalesMinor,
-														currency,
-														locale,
-													)}
+													{formatMinor(row.netSalesMinor, currency, locale)}
 												</TableCell>
 											</TableRow>
 										))}

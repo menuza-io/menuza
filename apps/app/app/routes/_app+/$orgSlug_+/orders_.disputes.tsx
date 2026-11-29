@@ -1,5 +1,6 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -54,19 +55,12 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	}
 }
 
-function formatMoney(cents: number, currency: string, locale: string) {
-	return new Intl.NumberFormat(locale, {
-		style: 'currency',
-		currency: currency || 'USD',
-	}).format(cents / 100)
-}
-
 export default function OrderDisputesListRoute() {
 	const { organization, disputes, periodSummary } =
 		useLoaderData<typeof loader>()
 	const { i18n } = useLingui()
 	const money = (cents: number, currency: string) =>
-		formatMoney(cents, currency, i18n.locale)
+		formatMinor(cents, currency, i18n.locale)
 
 	return (
 		<AnnotatedLayout>

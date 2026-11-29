@@ -1,5 +1,6 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg, plural } from '@lingui/core/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type DiscountApplication,
 	type DiscountChannel,
@@ -12,7 +13,6 @@ import {
 	type DiscountStatus,
 	type DiscountValueType,
 } from '@repo/discounts'
-import { minorToMajor } from '#app/utils/money-input.ts'
 
 /**
  * Plain-language labels and one-line summaries for discounts. Callers pass
@@ -227,21 +227,6 @@ export const DISCOUNT_REFUSAL_LABELS: Record<
 	replaced_by_better_discount: msg`Another discount gives the customer more.`,
 }
 
-export function formatMoney(
-	minor: number,
-	currency: string,
-	locale: string,
-): string {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(minorToMajor(minor, currency))
-	} catch {
-		return `${minorToMajor(minor, currency)} ${currency}`
-	}
-}
-
 /** "10%" or "12.5%", with the digits and percent sign of the UI language. */
 export function percentText(bp: number, locale: string): string {
 	try {
@@ -330,7 +315,7 @@ export function valueSummary(
 		return tx(msg`Amount entered at the till`)
 	}
 	if (definition.valueType === 'fixed_price') {
-		const price = formatMoney(
+		const price = formatMinor(
 			definition.amountMinor ?? 0,
 			definition.currency ?? fallbackCurrency,
 			locale,
@@ -338,7 +323,7 @@ export function valueSummary(
 		return tx(msg`Set price ${price}`)
 	}
 	if (definition.valueType === 'fixed') {
-		const amount = formatMoney(
+		const amount = formatMinor(
 			definition.amountMinor ?? 0,
 			definition.currency ?? fallbackCurrency,
 			locale,
@@ -351,7 +336,7 @@ export function valueSummary(
 	}
 	const percent = percentText(definition.percentBp ?? 0, locale)
 	if (definition.maxDiscountMinor !== null) {
-		const max = formatMoney(
+		const max = formatMinor(
 			definition.maxDiscountMinor,
 			fallbackCurrency,
 			locale,

@@ -1,5 +1,6 @@
 import { msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	PRINT_AFTER_SHIPPING_HOLDS,
 	PRINT_SELF_CANCEL_STATUSES,
@@ -51,7 +52,6 @@ import {
 	isPrintShippingPaused,
 	requirePrintShopAccess,
 } from '#app/utils/print/access.server.ts'
-import { formatMoney } from '#app/utils/print/money.ts'
 import {
 	cancelPrintOrder,
 	getPrintOrderDetail,
@@ -192,7 +192,7 @@ export default function PrintOrderRoute() {
 			)
 		: null
 	const money = (cents: number) =>
-		formatMoney(cents, order.currency, i18n.locale)
+		formatMinor(cents, order.currency, i18n.locale)
 	const expired = new Date(order.quoteExpiresAt).getTime() <= Date.now()
 	// Back from Stripe and still confirming: never offer a second payment.
 	const payable =

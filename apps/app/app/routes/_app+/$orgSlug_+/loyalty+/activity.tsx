@@ -4,6 +4,7 @@ import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import { isImpersonating } from '@repo/auth'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	LOYALTY_PERMISSIONS,
 	type LoyaltyOperatorLedgerEntry,
@@ -59,7 +60,6 @@ import {
 } from '#app/utils/loyalty/loyalty-labels.ts'
 import {
 	formatLoyaltyInstant,
-	formatLoyaltyMoney,
 	formatSignedPoints,
 } from '#app/utils/loyalty/loyalty-view.ts'
 import { LOYALTY_SECTION_REQUIREMENTS } from '#app/utils/loyalty/sections.ts'
@@ -473,7 +473,7 @@ function ReviewQueue({ client }: { client: LoyaltyClient }) {
 								/>
 								{' · '}
 								<bdi>
-									{formatLoyaltyMoney(
+									{formatMinor(
 										redemption.discountMinor,
 										redemption.currency,
 										i18n.locale,
@@ -527,7 +527,7 @@ function ReviewQueue({ client }: { client: LoyaltyClient }) {
 									.join(' · ')}
 							</span>
 							<bdi className="text-muted-foreground text-xs">
-								{formatLoyaltyMoney(
+								{formatMinor(
 									purchase.totalPaidMinor,
 									purchase.currency,
 									i18n.locale,

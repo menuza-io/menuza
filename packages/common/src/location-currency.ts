@@ -99,31 +99,3 @@ export function getLocationCurrency(
 
 	return 'USD'
 }
-
-/**
- * Formats a monetary amount using standard '$' representation across both
- * English and Arabic locales, avoiding browser CLDR insertions like '$US', 'US$', or 'CA$'.
- */
-export function formatLocationPrice(
-	amount: number,
-	currency: LocationCurrency = 'USD',
-	locale: string = 'en',
-): string {
-	const validAmount = Number.isFinite(amount) ? amount : 0
-	if (currency === 'SAR') {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(validAmount)
-	}
-	const isNegative = validAmount < 0
-	const absAmount = Math.abs(validAmount)
-
-	const formattedNumber = absAmount.toLocaleString('en-US', {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2,
-	})
-
-	const sign = isNegative ? '-' : ''
-	return `${sign}$${formattedNumber}`
-}

@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	exportChunkSchema,
 	STOCK_DAY_COLUMNS,
@@ -27,7 +28,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 
 function isoToday(): string {
@@ -90,7 +90,11 @@ export function StockOnDateDialog({
 	const money = (minor: number | null | undefined, code?: string) =>
 		minor === null || minor === undefined
 			? '-'
-			: formatMoney(minor, code ?? stock.data?.currency ?? currency, i18n.locale)
+			: formatMinor(
+					minor,
+					code ?? stock.data?.currency ?? currency,
+					i18n.locale,
+				)
 
 	const columnLabel: Record<StockDayColumn, string> = {
 		opening: t`Opening`,
@@ -286,9 +290,7 @@ export function StockOnDateDialog({
 													</td>
 													{canSeeCost && row.money ? (
 														<td className="text-muted-foreground py-1 text-end tabular-nums">
-															<bdi dir="ltr">
-																{money(row.money[column])}
-															</bdi>
+															<bdi dir="ltr">{money(row.money[column])}</bdi>
 														</td>
 													) : null}
 												</tr>

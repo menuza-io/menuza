@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	DISCOUNT_PERFORMANCE_MIN_ORDERS,
 	DISCOUNT_USAGE_MAX_IDS,
@@ -18,7 +19,7 @@ import {
 } from '@repo/ui/table'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { formatMoney, numberText } from '#app/utils/discounts/labels.ts'
+import { numberText } from '#app/utils/discounts/labels.ts'
 import { createDiscountUsageClient } from '#app/utils/discounts/usage-client.ts'
 
 /**
@@ -109,7 +110,7 @@ export function DiscountPerformance({
 	const online = used.filter((discount) => discount.application !== 'manual')
 	const till = used.filter((discount) => discount.application === 'manual')
 	// One unit of money, the yardstick of the return column.
-	const oneUnit = formatMoney(100, currency, locale)
+	const oneUnit = formatMinor(100, currency, locale)
 	const share =
 		result && result.ordersTotal > 0
 			? Math.round((result.ordersWithDiscount / result.ordersTotal) * 100)
@@ -233,7 +234,7 @@ function PerformanceTable({
 	currency: string
 	locale: string
 }) {
-	const oneUnit = formatMoney(100, currency, locale)
+	const oneUnit = formatMinor(100, currency, locale)
 	return (
 		<Frame className="w-full">
 			<Table variant="card">
@@ -309,10 +310,10 @@ function PerformanceRow({
 				{numberText(entry.orders, locale)}
 			</TableCell>
 			<TableCell className="text-end tabular-nums">
-				{formatMoney(entry.salesMinor, currency, locale)}
+				{formatMinor(entry.salesMinor, currency, locale)}
 			</TableCell>
 			<TableCell className="text-end tabular-nums">
-				{formatMoney(entry.discountMinor, currency, locale)}
+				{formatMinor(entry.discountMinor, currency, locale)}
 			</TableCell>
 			<TableCell className="text-end tabular-nums">
 				{!figures.enough ? (
@@ -325,7 +326,7 @@ function PerformanceRow({
 				) : figures.returnPerUnit === null ? (
 					<span className="text-muted-foreground">—</span>
 				) : (
-					formatMoney(Math.round(figures.returnPerUnit * 100), currency, locale)
+					formatMinor(Math.round(figures.returnPerUnit * 100), currency, locale)
 				)}
 			</TableCell>
 		</TableRow>

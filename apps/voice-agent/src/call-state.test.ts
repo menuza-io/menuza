@@ -17,11 +17,11 @@ import {
 	normalizeUsPhone,
 	parseTestMetadata,
 	phoneTail,
-	priceFormatter,
 } from './job-metadata.ts'
 import { testConfig } from './test-fixtures.ts'
 
-const formatPrice = priceFormatter('USD')
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
+const formatPrice = createMajorMoneyFormatter('USD', 'en')
 const vertical = generalVertical
 const summaryOptions = { vertical, formatPrice }
 

@@ -3,14 +3,8 @@ import { Hono } from 'hono'
 import { customerPaymentMethods, shopOrders } from '@repo/tenant-db'
 import { authenticateCustomer } from './auth.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 export const shopRoutes = new Hono()
-
-function formatMoney(cents: number, currency = 'usd') {
-	return new Intl.NumberFormat('en-US', {
-		style: 'currency',
-		currency: currency.toUpperCase(),
-	}).format(cents / 100)
-}
 
 shopRoutes.get('/orders', async (c) => {
 	let auth
@@ -40,7 +34,7 @@ shopRoutes.get('/orders', async (c) => {
 		orders: orders.map((order) => ({
 			id: order.id,
 			productName: order.productName,
-			amount: formatMoney(order.amountCents, order.currency),
+			amount: formatMinor(order.amountCents, order.currency, 'en'),
 			status: order.status,
 			createdAt: order.createdAt?.toISOString() ?? null,
 		})),

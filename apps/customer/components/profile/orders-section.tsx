@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Pressable, View } from 'react-native'
 import {
@@ -9,7 +10,7 @@ import { useAppSnapshot } from '../../lib/app/use-app'
 import { websitePageUrl } from '../../lib/loyalty/website-link'
 import { openWebsitePage } from '../../lib/ordering/open-site'
 import { reorderWebsiteUrl } from '../../lib/orders/reorder'
-import { formatCents, useOrderStatusLabel } from '../orders/format'
+import { useOrderStatusLabel } from '../orders/format'
 import { Button, Card, Text } from '../ui'
 
 type Item = CustomerOrdersPage['orders'][number]
@@ -32,7 +33,7 @@ function openOrder(id: string) {
  * guest's account are listed.
  */
 export function OrdersSection() {
-	const { t } = useLingui()
+	const { t, i18n } = useLingui()
 	const { session, organization, configuration } = useAppSnapshot()
 	const statusLabel = useOrderStatusLabel()
 	const client = useMemo(
@@ -114,7 +115,7 @@ export function OrdersSection() {
 					>
 						<Text variant="label">{t`Order ${item.number}`}</Text>
 						<Text variant="muted">
-							{`${statusLabel(item.status)} · ${item.location.name} · ${formatCents(item.totalCents, item.currency)}`}
+							{`${statusLabel(item.status)} · ${item.location.name} · ${formatMinor(item.totalCents, item.currency, i18n.locale)}`}
 						</Text>
 					</Pressable>
 					{item.canReorder ? (

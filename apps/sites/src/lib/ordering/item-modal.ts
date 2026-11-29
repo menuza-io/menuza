@@ -3,7 +3,7 @@ import { newLineId } from './cart-store.ts'
 import { remainingFor } from './constraints.ts'
 import { decorateDishPhoto } from './dish-photo.ts'
 import { el, icon, lockScroll, prefersReducedMotion, trapFocus } from './dom.ts'
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 import {
 	type CartItem,
 	type CartLine,

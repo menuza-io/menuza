@@ -1,5 +1,6 @@
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { type OrderRejectReason } from '@repo/common/restaurant-orders'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -12,7 +13,7 @@ import {
 	isAlreadyDecided,
 	rejectNotice,
 } from '#app/utils/orders/acceptance.ts'
-import { formatMoney, type Order } from '#app/utils/orders/order-model.ts'
+import { type Order } from '#app/utils/orders/order-model.ts'
 import { ordersHref } from '#app/utils/orders/orders-link.ts'
 import {
 	chimeReady,
@@ -171,7 +172,7 @@ export function WaitingLane({
 									</Link>
 									<span className="text-sm tabular-nums">
 										<bdi>
-											{formatMoney(
+											{formatMinor(
 												order.totalCents,
 												order.currency,
 												i18n.locale,

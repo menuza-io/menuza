@@ -2,7 +2,6 @@ import {
 	cateringDateIn,
 	cateringDateStatus,
 	cateringEventInstantMs,
-	formatCateringMoney,
 	type CateringSettings,
 } from '@repo/common/catering'
 import {
@@ -20,6 +19,7 @@ import {
 import { browserLocale } from '~/lib/locale'
 import { createChallenge } from '~/lib/reservations/ui'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * The catering page (#124, #255, #361): the catering dishes with their choices,
  * the event date and time (with the order-by moment next to a date a cutoff
@@ -118,8 +118,7 @@ if (root && config) {
 	const cfg = config
 	const mount = root.querySelector<HTMLElement>('[data-ct-form]')!
 	const locale = browserLocale()
-	const money = (minor: number) =>
-		formatCateringMoney(minor, cfg.currency, locale)
+	const money = (minor: number) => formatMinor(minor, cfg.currency, locale)
 	const form = el('form', 'flex flex-col gap-8')
 	form.noValidate = true
 	const challenge = createChallenge(

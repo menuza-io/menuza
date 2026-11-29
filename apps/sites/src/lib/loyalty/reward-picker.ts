@@ -12,7 +12,7 @@ import {
 } from '~/lib/loyalty/format'
 import { type LoyaltyLabels } from '~/lib/loyalty/labels'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 /**
  * The reward picker shared by checkout and the tab payment sheet: "No

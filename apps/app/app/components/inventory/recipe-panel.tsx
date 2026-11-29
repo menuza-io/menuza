@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { type Allergen } from '@repo/common/menu-types'
+import { formatMinor } from '@repo/common/money-format'
 import { parseAllergenList } from '@repo/common/recipe-allergens'
 import {
 	itemDetailSchema,
@@ -36,7 +37,6 @@ import {
 import { RecipeAllergenNotice } from '#app/components/menu/recipe-allergen-notice.tsx'
 import { useRecipeAccess } from '#app/hooks/use-recipe-access.ts'
 import { useRecipeCosts } from '#app/hooks/use-recipe-costs.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	formatPercentBp,
 	majorToMinor,
@@ -325,7 +325,7 @@ function Sizes({
 									</span>
 									<span className="text-muted-foreground text-xs tabular-nums">
 										<bdi dir="ltr">
-											{formatMoney(priceMinor, currency, i18n.locale)}
+											{formatMinor(priceMinor, currency, i18n.locale)}
 										</bdi>
 									</span>
 								</span>
@@ -333,7 +333,7 @@ function Sizes({
 									{row?.costMinor !== undefined ? (
 										<span className="tabular-nums">
 											<bdi dir="ltr">
-												{formatMoney(
+												{formatMinor(
 													row.costMinor,
 													row.currency ?? currency,
 													i18n.locale,
@@ -478,7 +478,7 @@ function RecipeAsideBody({
 					</dt>
 					<dd className="tabular-nums" data-testid="recipe-aside-cost">
 						<bdi dir="ltr">
-							{formatMoney(row.costMinor, view.currency, i18n.locale)}
+							{formatMinor(row.costMinor, view.currency, i18n.locale)}
 						</bdi>
 					</dd>
 					{view.foodCostBp !== null ? (

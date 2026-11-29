@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import { Checkbox } from '@repo/ui/checkbox'
@@ -11,8 +12,7 @@ import {
 	useOperatorClient,
 } from '#app/hooks/use-operator-client.ts'
 import { parseMoneyToMinor } from '#app/utils/money-input.ts'
-import { formatMoney, type Order } from '#app/utils/orders/order-model.ts'
-
+import { type Order } from '#app/utils/orders/order-model.ts'
 type Catering = NonNullable<Order['catering']>
 
 const ERRORS: Record<string, ReturnType<typeof msg>> = {
@@ -52,7 +52,7 @@ export function CateringDetails({
 	const [chargeAmount, setChargeAmount] = useState('')
 	const [picked, setPicked] = useState<ReadonlySet<number>>(new Set())
 	const money = (cents: number) =>
-		formatMoney(cents, order.currency, i18n.locale)
+		formatMinor(cents, order.currency, i18n.locale)
 	const zone = order.timeZone ?? undefined
 	const when = catering.eventAt
 		? new Intl.DateTimeFormat(i18n.locale, {

@@ -2,7 +2,6 @@ import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import {
 	EMAIL_MENU_ITEM_MAX,
-	formatEmailPrice,
 	menuItemChanges,
 	type EmailMenuItemBlock,
 	type EmailMenuItemSnapshotItem,
@@ -24,6 +23,7 @@ import { Label } from '@repo/ui/label'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFetcher } from 'react-router'
 
+import { formatMinor } from '@repo/common/money-format'
 type Catalog = {
 	items: EmailMenuItemSnapshotItem[]
 	locations: Array<{ id: string; name: string }>
@@ -217,7 +217,7 @@ export function MenuItemInspector({
 									</div>
 									{item.priceMinor !== null ? (
 										<div className="text-muted-foreground text-xs">
-											{formatEmailPrice(item.priceMinor, item.currency, 'en')}
+											{formatMinor(item.priceMinor, item.currency, 'en')}
 										</div>
 									) : null}
 								</div>
@@ -304,7 +304,7 @@ export function MenuItemInspector({
 										<span className="truncate">{item.name}</span>
 										{item.priceMinor !== null ? (
 											<span className="text-muted-foreground shrink-0 text-xs">
-												{formatEmailPrice(item.priceMinor, item.currency, 'en')}
+												{formatMinor(item.priceMinor, item.currency, 'en')}
 											</span>
 										) : null}
 									</button>

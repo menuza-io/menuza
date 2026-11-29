@@ -33,7 +33,7 @@ import {
 	showFieldError,
 } from './ui.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 const DEFAULT_POLL_MS = 15_000
 const ACTIVE_STATES = new Set(['waiting', 'notified', 'on_the_way'])

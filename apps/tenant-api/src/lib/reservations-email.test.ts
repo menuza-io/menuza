@@ -1,3 +1,7 @@
+import {
+	MONEY_PARITY_CASES,
+	normalizeMoneyText,
+} from '@repo/common/money-format-cases'
 import { describe, expect, it } from 'vitest'
 import {
 	buildCalendarUrl,
@@ -479,5 +483,21 @@ describe('renderReservationEmail: organization theme', () => {
 			input('confirmation', { theme: { ...THEME, organizationName: '' } }),
 		)
 		expect(mail.html).toMatch(/font-family:[^"]*">Acme Downtown<\/div>/)
+	})
+})
+
+describe('amounts in guest emails read like every other surface (#197)', () => {
+	it.each(
+		MONEY_PARITY_CASES.filter((c) => c.locale === 'en' || c.locale === 'ar'),
+	)('$minor $currency in $locale is $text', (c) => {
+		const mail = renderReservationEmail(
+			input('payment_received' as ToggleableMessageKind, {
+				locale: c.locale as ReservationEmailInput['locale'],
+				amountMinor: c.minor,
+				currency: c.currency,
+			}),
+		)
+		expect(normalizeMoneyText(mail.text)).toContain(c.text)
+		expect(mail.text).not.toMatch(/[\u0660-\u0669]/)
 	})
 })

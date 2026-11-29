@@ -1,5 +1,6 @@
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { isTaxExemptSupportedForCurrency } from '@repo/common/order-edits'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -8,10 +9,8 @@ import { Input } from '@repo/ui/input'
 import { useState } from 'react'
 import {
 	CLOSED_ORDER_STATUSES,
-	formatMoney,
 	type Order,
 } from '#app/utils/orders/order-model.ts'
-
 /**
  * Operator order detail panels for:
  * - #163 Send pay link (SMS on US nodes, email everywhere, or copy link)
@@ -46,7 +45,7 @@ export function OrderActionsPanels({
 		(order.paymentStatus === 'paid' ? 0 : order.totalCents)
 	const taxExemptSupported = isTaxExemptSupportedForCurrency(order.currency)
 	const money = (cents: number) =>
-		formatMoney(cents, order.currency, i18n.locale)
+		formatMinor(cents, order.currency, i18n.locale)
 
 	// Pay link state (#163)
 	const [payLinkBusy, setPayLinkBusy] = useState(false)

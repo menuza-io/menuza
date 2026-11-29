@@ -1,5 +1,6 @@
+import { formatMinor } from '@repo/common/money-format'
 import { Share, View } from 'react-native'
-import { formatMinor, formatPoints } from '../../lib/loyalty/format'
+import { formatPoints } from '../../lib/loyalty/format'
 import { type LoyaltyMemberWallet } from '../../lib/loyalty/wallet-view'
 import { Button, Text } from '../ui'
 import { Section } from './notice-line'

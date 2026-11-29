@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react'
 import { type DeliveriesApi } from './api.ts'
 import { useDeliveries, type DeliveriesState } from './useDeliveries.ts'
 import { type PosSettings } from '~/lib/config.ts'
-import { formatMoney, parseDecimal, toCents } from '~/lib/money.ts'
+import { moneyFormatter, parseDecimal, toCents } from '~/lib/money.ts'
 import { type Session } from '~/lib/signin.ts'
 import { Badge, Button, cn, Input, Select } from '~/ui/primitives.tsx'
 
@@ -434,7 +434,7 @@ function StopBadge({ status }: { status: DeliveryStopView['status'] }) {
 }
 
 function OrderLine({ order }: { order: DeliveryBoardOrder }) {
-	const cash = formatMoney(order.cashDueCents, order.currency)
+	const cash = moneyFormatter(order.currency)(order.cashDueCents)
 	return (
 		<div className="min-w-0 flex-1">
 			<p className="font-medium wrap-anywhere">
@@ -639,8 +639,8 @@ function StopCard({
 	const problemText = useProblemText()
 	const [cash, setCash] = useState('')
 	const [asking, setAsking] = useState<null | 'cash' | 'problem'>(null)
-	const due = formatMoney(stop.cashDueCents, stop.currency)
-	const tip = formatMoney(stop.tipCents, stop.currency)
+	const due = moneyFormatter(stop.currency)(stop.cashDueCents)
+	const tip = moneyFormatter(stop.currency)(stop.tipCents)
 	const closed =
 		stop.status === 'delivered' ||
 		stop.status === 'problem' ||

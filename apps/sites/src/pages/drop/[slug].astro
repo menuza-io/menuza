@@ -26,7 +26,8 @@ import { buildOrderingLabels, translate } from '~/lib/ordering-labels'
 import { buildIcsDataUrl } from '~/lib/ordering/calendar'
 import { indexCatalog, isItemSoldOut, itemPriceLabel } from '~/lib/ordering/catalog'
 import { remainingFor } from '~/lib/ordering/constraints'
-import { fillTemplate, formatMoney } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
+import { formatMajor } from '@repo/common/money-format'
 import {
 	formatPickupAddress,
 	formatWindow,
@@ -139,7 +140,7 @@ const remainingLabels = {
 	lessThanMinute: i18n._(msg`less than a minute`),
 }
 
-const price = (amount: number) => formatMoney(amount, currency, requestedLocale)
+const price = (amount: number) => formatMajor(amount, currency, requestedLocale)
 
 // ---------- catalog ----------
 
@@ -776,7 +777,7 @@ const clientData = {
 		import { startCountdown } from '~/lib/ordering/countdown'
 		import { el, prefersReducedMotion } from '~/lib/ordering/dom'
 		import { createItemModal } from '~/lib/ordering/item-modal'
-		import { createMoneyFormatter } from '~/lib/ordering/money'
+		import { createMajorMoneyFormatter } from '@repo/common/money-format'
 		import {
 			buildPickupOptions,
 			formatSlot,
@@ -875,7 +876,7 @@ const clientData = {
 			const store = createCartStore({
 				key: `menuza_drop_cart_${data.organizationId}_${data.dropId}`,
 			})
-			const money = createMoneyFormatter(data.currency, data.locale)
+			const money = createMajorMoneyFormatter(data.currency, data.locale)
 
 			const modalRoot = document.getElementById('item-modal-backdrop')
 			const modal = modalRoot

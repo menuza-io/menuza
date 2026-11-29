@@ -42,14 +42,8 @@ import { useFetcher, useLoaderData } from 'react-router'
 import { PRINT_VERTICAL_PRODUCT_LABELS } from '#app/components/print/vertical-labels.ts'
 import { action, loader, type PrintAdminResult } from './print-shop.server.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 export { action, loader }
-
-function money(cents: number, locale: string) {
-	return new Intl.NumberFormat(locale, {
-		style: 'currency',
-		currency: 'USD',
-	}).format(cents / 100)
-}
 
 const PRODUCT_LABELS: Record<string, MessageDescriptor> = {
 	poster: msg`Poster`,
@@ -556,7 +550,11 @@ function OrderActions({
 		'delivered',
 		'held',
 	].includes(order.status)
-	const left = money(order.totalCents - order.refundCents, i18n.locale)
+	const left = formatMinor(
+		order.totalCents - order.refundCents,
+		'USD',
+		i18n.locale,
+	)
 	const refundable = ![
 		'refunded',
 		'cancelled',
@@ -564,7 +562,7 @@ function OrderActions({
 		'awaiting_payment',
 	].includes(order.status)
 	const organization = order.organization
-	const amount = money(order.totalCents, i18n.locale)
+	const amount = formatMinor(order.totalCents, 'USD', i18n.locale)
 	const placed = new Intl.DateTimeFormat(i18n.locale, {
 		dateStyle: 'medium',
 	}).format(new Date(order.createdAt))
@@ -784,7 +782,7 @@ export default function PrintShopAdminRoute() {
 					</CardTitle>
 					<CardDescription>
 						{(() => {
-							const total = money(margin, i18n.locale)
+							const total = formatMinor(margin, 'USD', i18n.locale)
 							return _(msg`Margin on the orders below: ${total}`)
 						})()}
 					</CardDescription>
@@ -833,13 +831,13 @@ export default function PrintShopAdminRoute() {
 										) : null}
 									</TableCell>
 									<TableCell className="tabular-nums">
-										{money(order.totalCents, i18n.locale)}
+										{formatMinor(order.totalCents, 'USD', i18n.locale)}
 									</TableCell>
 									<TableCell className="tabular-nums">
-										{money(order.wholesaleCents, i18n.locale)}
+										{formatMinor(order.wholesaleCents, 'USD', i18n.locale)}
 									</TableCell>
 									<TableCell className="tabular-nums">
-										{money(order.marginCents, i18n.locale)}
+										{formatMinor(order.marginCents, 'USD', i18n.locale)}
 									</TableCell>
 									<TableCell>
 										{new Date(order.createdAt).toLocaleString(i18n.locale)}

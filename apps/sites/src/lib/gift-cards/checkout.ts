@@ -1,8 +1,19 @@
-import { giftCardCheckoutQuoteSchema, type GiftCardCheckoutQuote } from '@repo/common/gift-card-contract'
-import { getAccessToken, getBrowserTenantApiUrl, getOrgBinding } from '~/lib/client-auth'
+import {
+	giftCardCheckoutQuoteSchema,
+	type GiftCardCheckoutQuote,
+} from '@repo/common/gift-card-contract'
+import {
+	getAccessToken,
+	getBrowserTenantApiUrl,
+	getOrgBinding,
+} from '~/lib/client-auth'
 import { fetchOptions, listMine } from '~/lib/gift-cards/client'
-import { fillGiftCardTemplate, type readGiftCardLabels } from '~/lib/gift-cards/read-labels'
+import {
+	fillGiftCardTemplate,
+	type readGiftCardLabels,
+} from '~/lib/gift-cards/read-labels'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * "Add gift card" on the checkout: a typed number, or a card saved to the
  * guest's account, applied after discounts and loyalty. The browser asks the
@@ -16,7 +27,11 @@ type Labels = ReturnType<typeof readGiftCardLabels>
 
 export type GiftCardCheckout = {
 	/** What the order carries, or null when no card is applied. */
-	payload(): { code?: string; savedCardId?: string; expectedAmountMinor: number } | null
+	payload(): {
+		code?: string
+		savedCardId?: string
+		expectedAmountMinor: number
+	} | null
 	applied(): GiftCardCheckoutQuote | null
 	/** Prices the card again against the order as it is now (the cart or tip changed). */
 	refresh(): Promise<void>
@@ -38,17 +53,17 @@ export function createGiftCardCheckout(options: {
 	let message = ''
 	let enabled = false
 	const money = (minor: number) =>
-		new Intl.NumberFormat(document.documentElement.lang || undefined, {
-			style: 'currency',
-			currency: options.currency,
-		}).format(minor / 100)
+		formatMinor(minor, options.currency, document.documentElement.lang)
 
-	async function price(
-		input: { code?: string; savedCardId?: string },
-	): Promise<GiftCardCheckoutQuote> {
+	async function price(input: {
+		code?: string
+		savedCardId?: string
+	}): Promise<GiftCardCheckoutQuote> {
 		const order = options.pricedOrder()
 		if (!order) throw new Error('order_unpriceable')
-		const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+		const headers: Record<string, string> = {
+			'Content-Type': 'application/json',
+		}
 		const access = getAccessToken()
 		if (access) headers.Authorization = `Bearer ${access}`
 		const response = await fetch(`${getBrowserTenantApiUrl()}/orders/quote`, {
@@ -61,9 +76,13 @@ export function createGiftCardCheckout(options: {
 				giftCard: { ...input, expectedAmountMinor: 0 },
 			}),
 		})
-		const body = (await response.json().catch(() => ({}))) as Record<string, unknown>
+		const body = (await response.json().catch(() => ({}))) as Record<
+			string,
+			unknown
+		>
 		if (!response.ok) {
-			const code = typeof body.error === 'string' ? body.error : 'request_failed'
+			const code =
+				typeof body.error === 'string' ? body.error : 'request_failed'
 			throw new Error(code)
 		}
 		return giftCardCheckoutQuoteSchema.parse(body.giftCard)
@@ -88,7 +107,9 @@ export function createGiftCardCheckout(options: {
 			})
 			const rest = document.createElement('p')
 			rest.className = 'text-sm font-medium'
-			rest.textContent = fillGiftCardTemplate(labels.giftCardRest, { amount: money(quote.dueMinor) })
+			rest.textContent = fillGiftCardTemplate(labels.giftCardRest, {
+				amount: money(quote.dueMinor),
+			})
 			const remove = document.createElement('button')
 			remove.type = 'button'
 			remove.className = 'btn-secondary min-h-10 px-3 text-sm'
@@ -109,7 +130,8 @@ export function createGiftCardCheckout(options: {
 		label.className = 'text-sm font-medium'
 		label.textContent = labels.giftCardCode
 		const input = document.createElement('input')
-		input.className = 'h-12 w-full rounded-md border border-input bg-background px-3 text-base'
+		input.className =
+			'h-12 w-full rounded-md border border-input bg-background px-3 text-base'
 		input.autocomplete = 'off'
 		input.autocapitalize = 'characters'
 		input.spellcheck = false
@@ -146,7 +168,9 @@ export function createGiftCardCheckout(options: {
 			void listMine()
 				.then((cards) => {
 					if (cards === 'signed_out' || quote) return
-					const usable = cards.filter((card) => card.status === 'active' && card.balanceMinor > 0)
+					const usable = cards.filter(
+						(card) => card.status === 'active' && card.balanceMinor > 0,
+					)
 					for (const card of usable) {
 						const use = document.createElement('button')
 						use.type = 'button'

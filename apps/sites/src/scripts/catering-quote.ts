@@ -1,4 +1,3 @@
-import { formatCateringMoney } from '@repo/common/catering'
 import {
 	CateringClientError,
 	getQuote,
@@ -12,6 +11,7 @@ import {
 } from '~/lib/catering/read-labels'
 import { browserLocale } from '~/lib/locale'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * The quote page (#124): the lines, charges and total the restaurant set, the
  * deposit due now and the balance later, and "Accept and pay" through the
@@ -44,7 +44,7 @@ if (root) {
 				const quote = await getQuote(capability.id, capability.token)
 				status.textContent = ''
 				const money = (minor: number) =>
-					formatCateringMoney(minor, quote.currency, locale)
+					formatMinor(minor, quote.currency, locale)
 				if (params.get('paid') === '1' || quote.status === 'paid') {
 					message(
 						params.get('paid') === '1'

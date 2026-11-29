@@ -25,7 +25,7 @@ import {
 } from './call-start.ts'
 import { buildFinishInput, CallState } from './call-state.ts'
 import { CallController } from './controller.ts'
-import { normalizeE164, priceFormatter } from './job-metadata.ts'
+import { normalizeE164 } from './job-metadata.ts'
 import { callPhrase } from './messages.ts'
 import { describeModelProviders, modelProviders } from './model-providers.ts'
 import { assertUsDataRegion, createModels, createTts } from './models.ts'
@@ -43,6 +43,7 @@ import { pronunciationTransform, VerbatimSpeech } from './speech.ts'
 import { createSipTransferDialer } from './transfer.ts'
 import { phoneAgentVertical } from './vertical.ts'
 
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
 assertUsDataRegion(ENV.DATA_REGION)
 assertProductionConfig(ENV)
 console.info(`Voice models: ${describeModelProviders(modelProviders(ENV))}`)
@@ -210,7 +211,10 @@ async function entry(ctx: JobContext) {
 			state.fromBusinessLine = plan.reason === 'business_line'
 			const input = buildFinishInput(state, blockedConfig, {
 				vertical: phoneAgentVertical,
-				formatPrice: priceFormatter(blockedConfig.organization.currency),
+				formatPrice: createMajorMoneyFormatter(
+					blockedConfig.organization.currency,
+					'en',
+				),
 			})
 			// Deleting the room ends the job, so the log is saved on shutdown.
 			ctx.addShutdownCallback(async () => {
@@ -243,7 +247,10 @@ async function entry(ctx: JobContext) {
 
 	const { config, callId } = plan
 	const state = new CallState()
-	const formatPrice = priceFormatter(config.organization.currency)
+	const formatPrice = createMajorMoneyFormatter(
+		config.organization.currency,
+		'en',
+	)
 	const verbatim = new VerbatimSpeech()
 	let models: ReturnType<typeof createModels> | null = null
 	let session: voice.AgentSession | null = null

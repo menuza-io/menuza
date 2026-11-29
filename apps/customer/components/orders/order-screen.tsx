@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { buildLink } from '@repo/common/links'
+import { formatMinor } from '@repo/common/money-format'
 import { useEffect, useMemo, useState } from 'react'
 import { View } from 'react-native'
 import { ApiError } from '../../lib/api/api-error'
@@ -18,8 +19,7 @@ import { openWebsitePage } from '../../lib/ordering/open-site'
 import { reorderWebsiteUrl } from '../../lib/orders/reorder'
 import { appErrorFrom } from '../../lib/state/app-error'
 import { Button, Card, ErrorMessage, LoadingView, Screen, Text } from '../ui'
-import { formatCents, useOrderStatusLabel } from './format'
-
+import { useOrderStatusLabel } from './format'
 type State =
 	| { kind: 'loading' }
 	| { kind: 'ready'; order: CustomerOrderReceipt }
@@ -44,7 +44,7 @@ export function OrderScreen({
 		dish: EligibleGuestPhotoDish,
 	) => Promise<GuestPhotoFileInput | null>
 }) {
-	const { t } = useLingui()
+	const { t, i18n } = useLingui()
 	const { session, organization, configuration } = useAppSnapshot()
 	const statusLabel = useOrderStatusLabel()
 	const client = useMemo(
@@ -209,13 +209,15 @@ export function OrderScreen({
 							className="flex-row justify-between gap-3"
 						>
 							<Text className="flex-1">{`${line.quantity}× ${line.itemName}`}</Text>
-							<Text>{formatCents(line.totalCents, order.currency)}</Text>
+							<Text>
+								{formatMinor(line.totalCents, order.currency, i18n.locale)}
+							</Text>
 						</View>
 					))}
 					<View className="flex-row justify-between gap-3 pt-2">
 						<Text variant="label">{t`Total`}</Text>
 						<Text variant="label">
-							{formatCents(order.totalCents, order.currency)}
+							{formatMinor(order.totalCents, order.currency, i18n.locale)}
 						</Text>
 					</View>
 				</Card>

@@ -7,7 +7,7 @@ import SitePage from '~/components/SitePage.astro'
 import AppInviteSection from '~/components/AppInviteSection.astro'
 import DropAlertsSignup from '~/components/drops/DropAlertsSignup.astro'
 import { buildOrderProblemLabels, buildTestOrderLabels, translate } from '~/lib/ordering-labels'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 import { fetchPublishedDrops, fetchPublishedSiteMenu } from '~/lib/org'
 
 const organization = Astro.locals.organization
@@ -245,7 +245,7 @@ const successLabels = {
 }
 
 const price = (amount: number) =>
-	formatMoney(amount, successLabels.currency, requestedLocale)
+	formatMajor(amount, successLabels.currency, requestedLocale)
 
 /** Visual progress only; the script marks reached steps from the receipt. */
 const timelineSteps = [
@@ -663,7 +663,8 @@ const valueClass = 'price font-medium text-foreground'
 		import { buildIcsDataUrl } from '~/lib/ordering/calendar'
 		import { takeEmailConfirmationPending } from '~/lib/marketing-consent-client'
 		import { getLocalizedMenuValue } from '@repo/common/menu-types'
-		import { createMoneyFormatter, fillTemplate } from '~/lib/ordering/money'
+		import { fillTemplate } from '~/lib/ordering/fill-template'
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
 		import { DEFAULT_SERVICE_FEE_LABEL } from '@repo/common/service-fee'
 		import {
 			OrderRequestError,
@@ -915,8 +916,8 @@ const valueClass = 'price font-medium text-foreground'
 		let latestOrder: ReceiptOrder | null = null
 
 		function renderReceipt(order: ReceiptOrder) {
-			const money = createMoneyFormatter(order.currency || labels.currency || 'USD', labels.locale)
-			const formatCents = (cents: number) => money((Number.isFinite(cents) ? cents : 0) / 100)
+			const money = createMajorMoneyFormatter(order.currency || labels.currency || 'USD', labels.locale)
+			const centsText = (cents: number) => money((Number.isFinite(cents) ? cents : 0) / 100)
 
 			const orderNumEl = document.getElementById('order-num')
 			const estTimeEl = document.getElementById('order-est-time')
@@ -1098,7 +1099,7 @@ const valueClass = 'price font-medium text-foreground'
 					}
 					row.appendChild(info)
 					row.appendChild(
-						createEl('span', 'price shrink-0 text-sm text-foreground', formatCents(line.totalCents)),
+						createEl('span', 'price shrink-0 text-sm text-foreground', centsText(line.totalCents)),
 					)
 					out.push(row)
 					return out
@@ -1106,7 +1107,7 @@ const valueClass = 'price font-medium text-foreground'
 				itemsListEl.replaceChildren(...rows)
 			}
 
-			if (subtotalEl) subtotalEl.textContent = formatCents(order.subtotalCents)
+			if (subtotalEl) subtotalEl.textContent = centsText(order.subtotalCents)
 			const savings = receiptDiscounts(order, {
 				discount: labels.discount || 'Discount',
 				deliveryDiscount: labels.deliveryDiscount || '{name} (delivery)',
@@ -1124,7 +1125,7 @@ const valueClass = 'price font-medium text-foreground'
 						const label = line.code ? `${line.label} (\u2066${line.code}\u2069)` : line.label
 						row.appendChild(createEl('dt', undefined, label))
 						row.appendChild(
-							createEl('dd', valueClassName, formatCents(-line.amountMinor)),
+							createEl('dd', valueClassName, centsText(-line.amountMinor)),
 						)
 						return row
 					}),
@@ -1135,13 +1136,13 @@ const valueClass = 'price font-medium text-foreground'
 			const discountRow = document.getElementById('order-discount-row')
 			const discountEl = document.getElementById('order-discount')
 			discountRow?.classList.toggle('hidden', loyaltyCents === 0)
-			if (discountEl) discountEl.textContent = loyaltyCents > 0 ? formatCents(-loyaltyCents) : ''
+			if (discountEl) discountEl.textContent = loyaltyCents > 0 ? centsText(-loyaltyCents) : ''
 			const freeNote = document.getElementById('order-free-note')
 			if (freeNote) {
 				freeNote.textContent = labels.freeOrder || 'No payment needed'
 				freeNote.classList.toggle('hidden', !savings.free)
 			}
-			if (taxEl) taxEl.textContent = formatCents(order.taxCents)
+			if (taxEl) taxEl.textContent = centsText(order.taxCents)
 			// Tax-inclusive (VAT) prices: the tax is contained in the subtotal and
 			// the total does not add it, which the receipt's own amounts show.
 			const netDelivery = Math.max(
@@ -1175,12 +1176,12 @@ const valueClass = 'price font-medium text-foreground'
 			if (delivRow && delivFeeEl) {
 				if (isDelivery) {
 					delivRow.classList.remove('hidden')
-					delivFeeEl.textContent = formatCents(order.deliveryFeeCents)
+					delivFeeEl.textContent = centsText(order.deliveryFeeCents)
 				} else {
 					delivRow.classList.add('hidden')
 				}
 			}
-			if (tipEl) tipEl.textContent = formatCents(order.tipCents)
+			if (tipEl) tipEl.textContent = centsText(order.tipCents)
 			// The service fee as its own line, under the name the guest saw.
 			const feeRow = document.getElementById('order-fee-row')
 			const feeLabelEl = document.getElementById('order-fee-label')
@@ -1194,7 +1195,7 @@ const valueClass = 'price font-medium text-foreground'
 							? order.serviceFeeLabel
 							: (labels.serviceFee as string)
 				}
-				if (feeEl) feeEl.textContent = formatCents(feeCents)
+				if (feeEl) feeEl.textContent = centsText(feeCents)
 			}
 			// The packaging fee as its own line, under the name the guest saw (#408).
 			const packaging = receiptPackagingLine(order, labels.packagingFee as string)
@@ -1204,7 +1205,7 @@ const valueClass = 'price font-medium text-foreground'
 				const packagingLabelEl = document.getElementById('order-packaging-label')
 				const packagingEl = document.getElementById('order-packaging')
 				if (packagingLabelEl) packagingLabelEl.textContent = packaging.label
-				if (packagingEl) packagingEl.textContent = formatCents(packaging.cents)
+				if (packagingEl) packagingEl.textContent = centsText(packaging.cents)
 			}
 			// Where to go (#251) and the utensils answer (#257), as the guest saw them
 			// at checkout. textContent only: line breaks come from CSS, never markup.
@@ -1219,7 +1220,7 @@ const valueClass = 'price font-medium text-foreground'
 			const utensilsTextEl = document.getElementById('order-utensils-text')
 			if (utensilsTextEl) utensilsTextEl.textContent = utensilsText ?? ''
 			document.getElementById('order-utensils')?.classList.toggle('hidden', !utensilsText)
-			if (totalEl) totalEl.textContent = formatCents(order.totalCents)
+			if (totalEl) totalEl.textContent = centsText(order.totalCents)
 
 			latestOrder = order
 
@@ -1251,10 +1252,10 @@ const valueClass = 'price font-medium text-foreground'
 			if (refundEl) {
 				const refundText =
 					refund.kind === 'refunded'
-						? fillTemplate(labels.refunded, { amount: formatCents(refund.amountCents) })
+						? fillTemplate(labels.refunded, { amount: centsText(refund.amountCents) })
 						: refund.kind === 'pending'
 							? refund.amountCents > 0
-								? fillTemplate(labels.refundPendingAmount, { amount: formatCents(refund.amountCents) })
+								? fillTemplate(labels.refundPendingAmount, { amount: centsText(refund.amountCents) })
 								: labels.refundPending
 							: refund.kind === 'failed'
 								? labels.refundFailed
@@ -1745,7 +1746,7 @@ const valueClass = 'price font-medium text-foreground'
 		async function startProblems(order: ReceiptOrder) {
 			const root = document.getElementById('order-problems')
 			if (!root || !orderId || problems) return
-			const money = createMoneyFormatter(order.currency || labels.currency || 'USD', labels.locale)
+			const money = createMajorMoneyFormatter(order.currency || labels.currency || 'USD', labels.locale)
 			problems = await mountOrderProblems({
 				root,
 				orderId,

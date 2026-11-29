@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type CountDevice,
 	type CountLateEntry,
@@ -16,7 +17,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -498,7 +498,7 @@ export function LateEntriesPanel({
 										<>
 											{' · '}
 											<bdi dir="ltr">
-												{formatMoney(
+												{formatMinor(
 													entry.adjustmentValueMinor,
 													entry.currency ?? currency,
 													i18n.locale,

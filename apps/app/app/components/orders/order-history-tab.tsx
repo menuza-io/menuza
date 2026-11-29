@@ -1,5 +1,6 @@
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { EXPORT_CHUNK_ROWS, type ExportChunk } from '@repo/reports/export'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -11,11 +12,7 @@ import { z } from 'zod'
 import { ExportProgressPanel } from '#app/components/exports/export-progress-panel.tsx'
 import { useChunkedExport } from '#app/components/exports/use-chunked-export.ts'
 import { useActiveLocation } from '#app/utils/location/locations.ts'
-import {
-	formatMoney,
-	orderSchema,
-	type Order,
-} from '#app/utils/orders/order-model.ts'
+import { orderSchema, type Order } from '#app/utils/orders/order-model.ts'
 import { ordersHref } from '#app/utils/orders/orders-link.ts'
 import { OrderStatusLabel, PaymentStatusLabel } from './order-status.tsx'
 
@@ -191,7 +188,7 @@ export function OrderHistoryTab({
 	}
 
 	const money = (cents: number, currency: string) =>
-		formatMoney(cents, currency, i18n.locale)
+		formatMinor(cents, currency, i18n.locale)
 
 	return (
 		<div className="space-y-4" data-testid="order-history-tab">

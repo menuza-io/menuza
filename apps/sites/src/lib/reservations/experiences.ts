@@ -1,8 +1,8 @@
 import { type ReservationLabels } from './labels.ts'
-import { formatMinor } from './money.ts'
+import { formatMinor } from '@repo/common/money-format'
 import { formatClock, formatDateShort } from './time.ts'
 import { type PublicExperience } from './types.ts'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 /**
  * Public experience catalog helpers. The catalog is public, non-guest data:

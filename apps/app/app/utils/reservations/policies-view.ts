@@ -1,15 +1,13 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
+import { currencyExponent } from '@repo/common/money'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	cleanLocalizedMap,
 	type LocalesLike,
 	type LocalizedMap,
 } from '#app/utils/reservations/localized.ts'
-import {
-	currencyFractionDigits,
-	formatMoney,
-	parseMoneyInput,
-} from '#app/utils/reservations/payments-view.ts'
+import { parseMoneyInput } from '#app/utils/reservations/payments-view.ts'
 import {
 	type PolicyBody,
 	type PolicyDto,
@@ -79,7 +77,7 @@ export function minorToInput(
 	currency: string,
 ): string {
 	if (!minor) return ''
-	const digits = currencyFractionDigits(currency)
+	const digits = currencyExponent(currency)
 	return (minor / 10 ** digits).toFixed(digits)
 }
 
@@ -316,7 +314,7 @@ export function summarizePolicyForm(
 	const parts: string[] = []
 	const money = (text: string) => {
 		const minor = parseMoneyInput(text, currency)
-		return minor === null ? null : formatMoney(minor, currency, locale)
+		return minor === null ? null : formatMinor(minor, currency, locale)
 	}
 	const hours = Number.parseInt(form.freeCancelHours, 10)
 	const hasWindow = Number.isFinite(hours) && hours >= 0

@@ -18,7 +18,7 @@ import {
 	showFieldError,
 } from './ui.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 const DEFAULT_FROM_MIN = 19 * 60
 const DEFAULT_TO_MIN = 21 * 60

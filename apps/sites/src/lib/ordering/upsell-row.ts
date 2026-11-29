@@ -1,7 +1,7 @@
 import { lowestAvailablePrice } from './catalog.ts'
 import { decorateDishPhoto } from './dish-photo.ts'
 import { el } from './dom.ts'
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 import { type OrderingItem } from './types.ts'
 import { upsellNeedsChoices } from './upsell.ts'
 

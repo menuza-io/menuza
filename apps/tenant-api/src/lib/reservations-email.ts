@@ -13,6 +13,7 @@ import {
 } from './reservations-copy/index.ts'
 import { type ToggleableMessageKind } from './reservations-messaging-settings.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 export type { PaymentEmailKind }
 
 /**
@@ -143,25 +144,6 @@ function safeUrl(value: string | null | undefined): string | null {
 	}
 }
 
-/** An amount in minor units with its currency symbol; two decimals, as the providers charge them. */
-export function formatMoney(
-	amountMinor: number | null | undefined,
-	currency: string | null | undefined,
-	locale: ReservationEmailLocale,
-): string {
-	if (typeof amountMinor !== 'number' || !currency) return ''
-	try {
-		return new Intl.NumberFormat(intlLocale(locale), {
-			style: 'currency',
-			currency,
-			minimumFractionDigits: 2,
-			maximumFractionDigits: 2,
-		}).format(amountMinor / 100)
-	} catch {
-		return `${(amountMinor / 100).toFixed(2)} ${currency}`
-	}
-}
-
 function formatWait(minutes: number, locale: ReservationEmailLocale): string {
 	return `${Math.max(0, Math.round(minutes))} ${messageCopyFor(locale).labels.waitUnit}`
 }
@@ -224,7 +206,10 @@ export function renderReservationEmail(
 		name: firstName,
 		date: when?.date ?? '',
 		time: when?.time ?? '',
-		amount: formatMoney(input.amountMinor, input.currency, locale),
+		amount:
+			typeof input.amountMinor === 'number' && input.currency
+				? formatMinor(input.amountMinor, input.currency, locale)
+				: '',
 		waitSentence:
 			typeof input.quotedWaitMin === 'number'
 				? fillCopy(labels.emailWait, {

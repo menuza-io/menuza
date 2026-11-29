@@ -10,13 +10,10 @@ import { orderProblemCopyFor } from './order-problem-copy.ts'
 import { isOrdersEmailEnabled, isOrdersSmsEnabled } from './orders-switches.ts'
 import { getNodeRegion } from './region.ts'
 import { getReservationsContext } from './reservations-context.ts'
-import {
-	escapeHtml,
-	formatMoney,
-	normalizeReservationLocale,
-} from './reservations-email.ts'
+import { escapeHtml, normalizeReservationLocale } from './reservations-email.ts'
 import { sendTenantEmail } from './tenant-email.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Tells the guest how a restaurant answered their order problem report (#191):
  * an email to the address on the order, and a text only when the guest ticked
@@ -106,7 +103,7 @@ export async function notifyGuestOfProblemAnswer(input: {
 			context.organization.emailTheme.organizationName ||
 			context.organization.name
 		const money = (cents: number | undefined) =>
-			cents === undefined ? '' : formatMoney(cents, order.currency, locale)
+			cents === undefined ? '' : formatMinor(cents, order.currency, locale)
 		const siteOrigin = context.organization.siteOrigin
 		const orderUrl = buildOrderLinkUrl({
 			siteOrigin,

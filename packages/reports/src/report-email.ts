@@ -8,6 +8,7 @@ import {
 	type FigureValue,
 } from './summary-figures.ts'
 
+import { formatMajor } from '@repo/common/money-format'
 /**
  * Plain HTML and text for the report emails (#121 scheduled reports and the
  * daily summary, #221 the monthly results): one small renderer for all of
@@ -64,14 +65,7 @@ export function formatFigureEntry(
 	locale: EmailLocale,
 ): string {
 	if (format === 'currency' && entry.currency) {
-		try {
-			return new Intl.NumberFormat(locale, {
-				style: 'currency',
-				currency: entry.currency,
-			}).format(entry.value)
-		} catch {
-			return `${entry.value.toFixed(2)} ${entry.currency}`
-		}
+		return formatMajor(entry.value, entry.currency, locale)
 	}
 	if (format === 'percent') {
 		return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(entry.value)}%`

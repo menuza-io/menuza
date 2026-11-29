@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro'
 import SitePage from '~/components/SitePage.astro'
 import { fetchShopOrderStatus } from '~/lib/org'
 
+import { formatMinor } from '@repo/common/money-format'
 const organization = Astro.locals.organization
 const i18n = Astro.locals.i18n
 const orgSlug = Astro.locals.orgSlug
@@ -35,13 +36,6 @@ const order =
 		})
 	:	null
 
-function formatMoney(cents: number | null, currency = 'usd') {
-	if (cents == null) return ''
-	return new Intl.NumberFormat(Astro.locals.requestedLocale || 'en', {
-		style: 'currency',
-		currency,
-	}).format(cents / 100)
-}
 ---
 
 <SitePage
@@ -66,7 +60,7 @@ function formatMoney(cents: number | null, currency = 'usd') {
 					<div class="rounded-lg border border-border bg-muted/30 p-4 text-left text-sm">
 						<p class="font-medium text-foreground">{order.productName}</p>
 						<p class="text-muted-foreground">
-							{formatMoney(order.amountCents, order.currency)} · {order.status}
+							{order.amountCents == null ? '' : formatMinor(order.amountCents, order.currency, Astro.locals.requestedLocale || 'en')} · {order.status}
 						</p>
 					</div>
 					<a href="/shop" class="inline-flex text-sm font-medium text-primary hover:underline">

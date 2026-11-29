@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	highlightParts,
 	MENU_SEARCH_KINDS,
@@ -16,8 +17,6 @@ import {
 	type CommandSearchState,
 	type SearchGroupState,
 } from '#app/hooks/use-command-search.ts'
-import { formatMoney } from '#app/utils/orders/order-model.ts'
-
 /** The value prefix of a server-matched row: cmdk's own filter never hides it. */
 export const RECORD_VALUE_PREFIX = 'rec-'
 
@@ -169,7 +168,7 @@ export function SearchResultGroups({
 					) : null}
 				</div>
 				<span className="text-muted-foreground shrink-0 text-xs tabular-nums">
-					{formatMoney(order.totalCents, order.currency, i18n.locale)}
+					{formatMinor(order.totalCents, order.currency, i18n.locale)}
 				</span>
 			</CommandItem>
 		)

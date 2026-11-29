@@ -1,8 +1,4 @@
-import {
-	isUsOrCanadaNumber,
-	type PriceFormatter,
-	type TestCallMetadata,
-} from '@repo/phone-agent'
+import { isUsOrCanadaNumber, type TestCallMetadata } from '@repo/phone-agent'
 import { z } from 'zod'
 
 const TestCallMetadataSchema = z.object({
@@ -107,9 +103,4 @@ export function dialRefusal(
 export function phoneTail(phone: string | null | undefined) {
 	const digits = phone?.replace(/\D/g, '') ?? ''
 	return digits ? `***${digits.slice(-4)}` : null
-}
-
-export function priceFormatter(currency: string): PriceFormatter {
-	const format = new Intl.NumberFormat('en-US', { style: 'currency', currency })
-	return (amount) => format.format(amount)
 }

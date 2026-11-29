@@ -5,14 +5,12 @@ import {
 	estimateValueMinor,
 	fillRatio,
 	formatCostPerUnit,
-	formatMoney,
 	formatQuantity,
 	formatUnitName,
 	quantityParts,
 	type UnitLabels,
 	unitChoices,
 } from './format.ts'
-
 const labels: UnitLabels = {
 	piece: (amount) => `${amount} pieces`,
 	pieceName: 'pieces',
@@ -150,11 +148,6 @@ describe('unit names and choices', () => {
 })
 
 describe('money and levels', () => {
-	it('formats minor units in the currency', () => {
-		expect(formatMoney(16_800, 'SAR', 'en')).toContain('168.00')
-		expect(formatMoney(1_000, undefined, 'en')).toContain('10.00')
-	})
-
 	it('prices one count unit from the cost per base unit', () => {
 		// 2.8 SAR per gram-thousandth math: 28 SAR/kg = 2_800_000 micro-halalas/g
 		expect(formatCostPerUnit(2_800_000, 1_000_000, 'SAR', 'en')).toContain(

@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	invoiceInboxConfigSchema,
 	invoiceInboxDetailSchema,
@@ -32,7 +33,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventorySaveErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 
 /** The location's address, `invoices+<code>@<domain>`. */
@@ -249,7 +249,7 @@ export function InvoiceInboxPanel({
 											</bdi>
 											{canSeeCost && invoice.totalMinor !== undefined ? (
 												<bdi dir="ltr">
-													{formatMoney(
+													{formatMinor(
 														invoice.totalMinor,
 														invoice.currency ?? currency,
 														i18n.locale,
@@ -457,7 +457,7 @@ function InvoiceDialog({
 									</dt>
 									<dd>
 										<bdi dir="ltr">
-											{formatMoney(
+											{formatMinor(
 												invoice.totalMinor,
 												invoice.currency ?? currency,
 												i18n.locale,

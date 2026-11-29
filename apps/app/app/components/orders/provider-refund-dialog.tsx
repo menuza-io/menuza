@@ -1,6 +1,7 @@
 import { getFormProps, useForm } from '@conform-to/react'
 import { parseWithZod } from '@conform-to/zod/v4'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
 import { Checkbox } from '@repo/ui/checkbox'
@@ -23,7 +24,6 @@ import {
 } from '#app/components/staff/controls.tsx'
 import { minorToMajorText, parseMoneyToMinor } from '#app/utils/money-input.ts'
 import {
-	formatMoney,
 	providerRefundableCents,
 	serviceFeeRefundableCents,
 } from '#app/utils/orders/order-model.ts'
@@ -117,7 +117,7 @@ export function ProviderRefundDialog({
 	const keyRef = useRef<{ signature: string; key: string } | null>(null)
 
 	const money = (cents: number) =>
-		formatMoney(cents, order.currency, i18n.locale)
+		formatMinor(cents, order.currency, i18n.locale)
 	const leftCents = providerRefundableCents(order)
 	const pendingCents = order.refundPendingCents ?? 0
 	const feeLeftCents = Math.min(serviceFeeRefundableCents(order), leftCents)

@@ -1,7 +1,7 @@
 import { DAYS_OF_WEEK, type DayOfWeek } from '@repo/common/location-types'
 import { getLocalizedMenuValue } from '@repo/common/menu-types'
 import { getLocaleHref } from '@repo/common/site-locales'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 
 /**
  * Builders for the per-site `robots.txt`, `sitemap.xml` and `llms.txt`.
@@ -362,7 +362,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
 				}
 				const price =
 					item.price !== null && item.price > 0
-						? `: ${formatMoney(item.price, input.currency ?? undefined, 'en')}`
+						? `: ${formatMajor(item.price, input.currency ?? undefined, 'en')}`
 						: ''
 				lines.push(`- ${inline(item.name)}${price}`)
 				listed++

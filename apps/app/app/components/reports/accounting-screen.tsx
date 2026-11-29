@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	ACCOUNTING_LAYOUTS,
 	buildJournalDay,
@@ -52,17 +53,6 @@ const LAYOUT_LABELS = {
 	xero: msg`Xero`,
 	generic: msg`Generic CSV`,
 } as const
-
-function money(minor: number, currency: string, locale: string) {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(minor / 100)
-	} catch {
-		return `${(minor / 100).toFixed(2)} ${currency}`
-	}
-}
 
 /**
  * Reports, Accounting (#189): the day's journal per location (sales by
@@ -157,7 +147,7 @@ export function AccountingScreen(props: Props) {
 	const exportedUnchanged = done?.unchanged
 	const exportedProvisional = done?.provisional
 	const differenceText = (day: JournalDay) =>
-		money(Math.abs(day.differenceMinor), day.currency, i18n.locale)
+		formatMinor(Math.abs(day.differenceMinor), day.currency, i18n.locale)
 
 	return (
 		<WorkspacePage>
@@ -308,12 +298,20 @@ export function AccountingScreen(props: Props) {
 												<td>{line.label}</td>
 												<td className="text-end tabular-nums">
 													{line.debitMinor
-														? money(line.debitMinor, day.currency, i18n.locale)
+														? formatMinor(
+																line.debitMinor,
+																day.currency,
+																i18n.locale,
+															)
 														: ''}
 												</td>
 												<td className="text-end tabular-nums">
 													{line.creditMinor
-														? money(line.creditMinor, day.currency, i18n.locale)
+														? formatMinor(
+																line.creditMinor,
+																day.currency,
+																i18n.locale,
+															)
 														: ''}
 												</td>
 											</tr>
@@ -323,10 +321,14 @@ export function AccountingScreen(props: Props) {
 												<Trans>Total</Trans>
 											</td>
 											<td className="text-end tabular-nums">
-												{money(day.debitMinor, day.currency, i18n.locale)}
+												{formatMinor(day.debitMinor, day.currency, i18n.locale)}
 											</td>
 											<td className="text-end tabular-nums">
-												{money(day.creditMinor, day.currency, i18n.locale)}
+												{formatMinor(
+													day.creditMinor,
+													day.currency,
+													i18n.locale,
+												)}
 											</td>
 										</tr>
 									</tbody>

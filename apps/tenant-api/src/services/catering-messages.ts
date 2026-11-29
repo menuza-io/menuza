@@ -22,13 +22,11 @@ import {
 } from '../lib/orders-switches.ts'
 import { getNodeRegion } from '../lib/region.ts'
 import { getReservationsContext } from '../lib/reservations-context.ts'
-import {
-	formatMoney,
-	normalizeReservationLocale,
-} from '../lib/reservations-email.ts'
+import { normalizeReservationLocale } from '../lib/reservations-email.ts'
 import { sendTenantEmail } from '../lib/tenant-email.ts'
 import { cateringBalanceOwedCents } from './catering-orders.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Everything catering says to a guest or to the team (#124, #361): the quote
  * email, the confirmation once the deposit clears, the balance link and its
@@ -191,7 +189,7 @@ async function sendReminderText(
 	}
 	const facts = await siteFacts(orgId)
 	const link = balanceLinkUrl(facts, orgId, order)
-	const amount = formatMoney(
+	const amount = formatMinor(
 		amountMinor,
 		order.currency,
 		normalizeReservationLocale(order.locale),

@@ -1,4 +1,6 @@
 import { Trans } from '@lingui/macro'
+import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import {
@@ -66,13 +68,6 @@ function OrderStatus({ status }: { status: string }) {
 	}
 }
 
-function formatMoney(cents: number, currency = 'usd') {
-	return new Intl.NumberFormat('en-US', {
-		style: 'currency',
-		currency,
-	}).format(cents / 100)
-}
-
 export function ShopCard({
 	organization,
 	locationAccountStates = [],
@@ -82,6 +77,7 @@ export function ShopCard({
 	configuredProcessors = [],
 	paymentsMock,
 }: ShopCardProps) {
+	const { i18n } = useLingui()
 	const productFetcher = useFetcher<{
 		result?: { error?: Record<string, string[] | null> | null }
 	}>()
@@ -565,10 +561,20 @@ export function ShopCard({
 											</p>
 										</div>
 										<div className="text-right">
-											<p>{formatMoney(order.amountCents, order.currency)}</p>
+											<p>
+												{formatMinor(
+													order.amountCents,
+													order.currency,
+													i18n.locale,
+												)}
+											</p>
 											<p className="text-muted-foreground text-xs">
 												<Trans>You receive</Trans>{' '}
-												{formatMoney(order.orgPayoutCents, order.currency)}
+												{formatMinor(
+													order.orgPayoutCents,
+													order.currency,
+													i18n.locale,
+												)}
 											</p>
 										</div>
 									</li>

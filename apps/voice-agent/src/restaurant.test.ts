@@ -22,14 +22,14 @@ import {
 	MAX_TEXTS_PER_CALL,
 	resolveOutcome,
 } from './call-state.ts'
-import { priceFormatter } from './job-metadata.ts'
 import { type TextLinkResult } from './services.ts'
 import { restaurantTestConfig } from './test-fixtures.restaurant.ts'
 import { setupController, setupTools, testConfig } from './test-fixtures.ts'
 import { phoneAgentVertical } from './vertical.ts'
 
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
 const vertical = restaurantVertical as PhoneAgentVertical
-const formatPrice = priceFormatter('USD')
+const formatPrice = createMajorMoneyFormatter('USD', 'en')
 const summaryOptions = { vertical, formatPrice }
 
 function item(id: string, displayName: string): AgentMenuItem {

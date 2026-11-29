@@ -32,7 +32,7 @@ import {
 	updateGroup,
 	type GroupSession,
 } from './group-client.ts'
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 import { OrderRequestError, orderLines } from './order-client.ts'
 import { type GroupOrderLabels } from '~/lib/ordering-labels'
 

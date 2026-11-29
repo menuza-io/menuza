@@ -1,6 +1,10 @@
-import { Trans, useLingui } from '@lingui/react/macro'
 import { useLingui as useLinguiRuntime } from '@lingui/react'
-import { GIFT_CARD_STATUSES, type GiftCardStatus } from '@repo/common/gift-cards'
+import { Trans, useLingui } from '@lingui/react/macro'
+import {
+	GIFT_CARD_STATUSES,
+	type GiftCardStatus,
+} from '@repo/common/gift-cards'
+import { formatMinor } from '@repo/common/money-format'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import {
@@ -14,16 +18,15 @@ import {
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { EmptyState } from '#app/components/empty-state.tsx'
+import { useGiftCardClient } from '#app/components/gift-cards/gift-card-client-provider.tsx'
 import {
 	ChargeDialog,
 	useGiftCardErrorText,
 } from '#app/components/gift-cards/gift-card-dialogs.tsx'
-import { useGiftCardClient } from '#app/components/gift-cards/gift-card-client-provider.tsx'
 import { TextField } from '#app/components/staff/controls.tsx'
 import { type GiftCardSummary } from '#app/utils/gift-cards/gift-card-client.ts'
 import {
 	formatGiftCardDate,
-	formatGiftCardMoney,
 	GIFT_CARD_STATUS_LABELS,
 } from '#app/utils/gift-cards/labels.ts'
 import { useGiftCardLayout } from './_layout.tsx'
@@ -42,7 +45,9 @@ export default function GiftCardsIndex() {
 	const [params, setParams] = useSearchParams()
 	const needsReview = params.get('needsReview') === 'true'
 	const statusParam = params.get('status')
-	const status = (GIFT_CARD_STATUSES as readonly string[]).includes(statusParam ?? '')
+	const status = (GIFT_CARD_STATUSES as readonly string[]).includes(
+		statusParam ?? '',
+	)
 		? (statusParam as GiftCardStatus)
 		: undefined
 	const [last4, setLast4] = useState(params.get('last4') ?? '')
@@ -61,7 +66,9 @@ export default function GiftCardsIndex() {
 					last4: params.get('last4') ?? undefined,
 					before,
 				})
-				setCards((current) => (before && current ? [...current, ...result.cards] : result.cards))
+				setCards((current) =>
+					before && current ? [...current, ...result.cards] : result.cards,
+				)
 				setNext(result.next)
 				setError(null)
 			} catch (caught) {
@@ -99,22 +106,28 @@ export default function GiftCardsIndex() {
 						<Trans>Find</Trans>
 					</Button>
 				</form>
-				<div className="flex flex-wrap gap-2" role="group" aria-label={t`Status`}>
-					{(['', 'active', 'held', 'frozen', 'voided'] as const).map((value) => (
-						<Button
-							key={value || 'all'}
-							variant={(status ?? '') === value ? 'default' : 'outline'}
-							size="sm"
-							onClick={() => {
-								const nextParams = new URLSearchParams(params)
-								if (value) nextParams.set('status', value)
-								else nextParams.delete('status')
-								setParams(nextParams)
-							}}
-						>
-							{value ? _(GIFT_CARD_STATUS_LABELS[value]) : t`All`}
-						</Button>
-					))}
+				<div
+					className="flex flex-wrap gap-2"
+					role="group"
+					aria-label={t`Status`}
+				>
+					{(['', 'active', 'held', 'frozen', 'voided'] as const).map(
+						(value) => (
+							<Button
+								key={value || 'all'}
+								variant={(status ?? '') === value ? 'default' : 'outline'}
+								size="sm"
+								onClick={() => {
+									const nextParams = new URLSearchParams(params)
+									if (value) nextParams.set('status', value)
+									else nextParams.delete('status')
+									setParams(nextParams)
+								}}
+							>
+								{value ? _(GIFT_CARD_STATUS_LABELS[value]) : t`All`}
+							</Button>
+						),
+					)}
 				</div>
 				{nav.canCharge ? (
 					<Button className="ms-auto" onClick={() => setCharging(true)}>
@@ -143,12 +156,24 @@ export default function GiftCardsIndex() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead><Trans>Card</Trans></TableHead>
-							<TableHead><Trans>Status</Trans></TableHead>
-							<TableHead className="text-end"><Trans>Balance</Trans></TableHead>
-							<TableHead><Trans>Issued</Trans></TableHead>
-							<TableHead><Trans>Last used</Trans></TableHead>
-							<TableHead><Trans>Location</Trans></TableHead>
+							<TableHead>
+								<Trans>Card</Trans>
+							</TableHead>
+							<TableHead>
+								<Trans>Status</Trans>
+							</TableHead>
+							<TableHead className="text-end">
+								<Trans>Balance</Trans>
+							</TableHead>
+							<TableHead>
+								<Trans>Issued</Trans>
+							</TableHead>
+							<TableHead>
+								<Trans>Last used</Trans>
+							</TableHead>
+							<TableHead>
+								<Trans>Location</Trans>
+							</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
@@ -168,23 +193,33 @@ export default function GiftCardsIndex() {
 									) : null}
 								</TableCell>
 								<TableCell>
-									<Badge variant={card.status === 'active' ? 'default' : 'secondary'}>
+									<Badge
+										variant={card.status === 'active' ? 'default' : 'secondary'}
+									>
 										{_(GIFT_CARD_STATUS_LABELS[card.status])}
 									</Badge>
 								</TableCell>
 								<TableCell className="text-end tabular-nums">
-									{formatGiftCardMoney(card.balanceMinor, card.currency, i18n.locale)}
+									{formatMinor(card.balanceMinor, card.currency, i18n.locale)}
 								</TableCell>
-								<TableCell>{formatGiftCardDate(card.createdAt, i18n.locale)}</TableCell>
-								<TableCell>{formatGiftCardDate(card.lastUsedAt, i18n.locale)}</TableCell>
-								<TableCell>{card.locationId ? (locations[card.locationId] ?? '—') : '—'}</TableCell>
+								<TableCell>
+									{formatGiftCardDate(card.createdAt, i18n.locale)}
+								</TableCell>
+								<TableCell>
+									{formatGiftCardDate(card.lastUsedAt, i18n.locale)}
+								</TableCell>
+								<TableCell>
+									{card.locationId ? (locations[card.locationId] ?? '—') : '—'}
+								</TableCell>
 							</TableRow>
 						))}
 					</TableBody>
 				</Table>
 			)}
 			{cards === null && !error ? (
-				<p className="text-muted-foreground text-sm"><Trans>Loading cards…</Trans></p>
+				<p className="text-muted-foreground text-sm">
+					<Trans>Loading cards…</Trans>
+				</p>
 			) : null}
 			{next ? (
 				<Button variant="outline" onClick={() => void load(next)}>
