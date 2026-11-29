@@ -8,7 +8,6 @@ import {
 	startOfLocalDay,
 	zonedLocalToUtc,
 } from '@repo/zoned-time'
-import { currencyExponent } from './money.ts'
 import { type LocalizedString, pickLocalized } from './site-locales.ts'
 
 import { formatMinor } from './money-format.ts'
