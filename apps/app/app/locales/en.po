@@ -432,7 +432,7 @@ msgstr "{0, plural, one {Your photo} other {Your # photos}}"
 #~ msgstr "{0} · Here's what's happening in {1}"
 
 #. placeholder {0}: data.messageText?.length || 0
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:404
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:406
 msgid "{0} / 1600 chars"
 msgstr ""
 
@@ -632,11 +632,11 @@ msgstr ""
 msgid "{deviceName} was removed."
 msgstr "{deviceName} was removed."
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:163
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:169
 msgid "{diffSec}s"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:160
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:166
 msgid "{diffSec}s (running)"
 msgstr ""
 
@@ -776,7 +776,7 @@ msgstr "{memberCount, plural, one {# person} other {# people}}"
 msgid "{minutes} minutes"
 msgstr "{minutes} minutes"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:166
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:172
 msgid "{minutes}m {remainingSec}s"
 msgstr ""
 
@@ -1142,11 +1142,11 @@ msgstr "**Your prints are on the way**"
 #. placeholder {0}: data.field === 'phoneVerified' ? 'Verification Status' : conditionFieldLabel(data.field || 'email')
 #. placeholder {1}: data.field === 'phoneVerified' ? ' is ' : data.operator === 'equals' ? ' equals ' : data.operator === 'not_equals' ? ' does not equal ' : ' contains '
 #. placeholder {2}: data.field === 'phoneVerified' ? data.value === 'true' ? 'Verified' : 'Not Verified' : data.value || '...'
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:543
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:545
 msgid "• If Customer {0}{1}<0>{2}</0> → <1>True branch</1>"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:569
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:571
 msgid "• Otherwise → <0>False branch</0>"
 msgstr ""
 
@@ -1667,7 +1667,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:90
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:60
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:263
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:138
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:144
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:339
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1006
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:983
@@ -1704,7 +1704,7 @@ msgstr "Add {label}"
 msgid "Add a {categoryLabel} rule"
 msgstr "Add a {categoryLabel} rule"
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:138
+#: ../../packages/marketing/src/components/email/email-preview.tsx:154
 msgid "Add a block to see your email come to life."
 msgstr "Add a block to see your email come to life."
 
@@ -1898,7 +1898,7 @@ msgstr "Add another team member to start a conversation."
 msgid "Add answers"
 msgstr "Add answers"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:180
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:182
 msgid "Add at least one email block"
 msgstr "Add at least one email block"
 
@@ -2473,7 +2473,7 @@ msgstr ""
 msgid "All core features included"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:239
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:306
 msgid "All customer automation workflows orchestrated durably by Cloudflare Workflows and executed by the regional data engine."
 msgstr ""
 
@@ -2949,7 +2949,7 @@ msgid "archived"
 msgstr ""
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:62
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:140
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:146
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:204
 msgid "Archived"
 msgstr ""
@@ -3088,7 +3088,7 @@ msgstr "Attach at most {SOCIAL_MAX_MEDIA} images."
 msgid "Attached images"
 msgstr "Attached images"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:414
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:511
 msgid "Attempt: {attempt} • Executed: {executedAtLabel}"
 msgstr ""
 
@@ -3096,7 +3096,7 @@ msgstr ""
 msgid "Attempts"
 msgstr "Attempts"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:274
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:359
 msgid "Audit Trail"
 msgstr ""
 
@@ -3150,7 +3150,7 @@ msgstr "Automation"
 msgid "Automation menu"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:73
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:84
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.tsx:99
 msgid "Automation not found"
 msgstr ""
@@ -3383,7 +3383,7 @@ msgstr "Block clock-in that is too early"
 msgid "Block types"
 msgstr "Block types"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:244
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:249
 msgid "Blocks"
 msgstr "Blocks"
 
@@ -3517,8 +3517,7 @@ msgstr "Bring the right people together in a group."
 msgid "Broadcast"
 msgstr "Broadcast"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:37
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:57
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:123
 msgid "Broadcast not found"
 msgstr ""
 
@@ -3859,9 +3858,9 @@ msgstr "Can't text that number"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
 #: ../../packages/marketing/src/components/campaign-form.tsx:165
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:162
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:168
 #: app/components/chat/chat-compose-dialog.tsx:411
-#: app/components/chat/chat-composer.tsx:349
+#: app/components/chat/chat-composer.tsx:350
 #: app/components/chat/chat-view.tsx:1021
 #: app/components/core/feedback-modal.tsx:109
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:41
@@ -3999,7 +3998,7 @@ msgstr "Cancel time off"
 #: app/components/my-schedule/status-badge.tsx:17
 #: app/components/print/print-order-labels.ts:20
 #: app/components/staff/schedule/time-off-page.tsx:286
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:147
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:153
 msgid "Cancelled"
 msgstr ""
 
@@ -4907,7 +4906,7 @@ msgstr ""
 msgid "Close a live job before deleting it."
 msgstr "Close a live job before deleting it."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:127
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
 msgid "Close email design"
 msgstr "Close email design"
 
@@ -5120,7 +5119,7 @@ msgstr ""
 #: ../../packages/ai/src/components/ai-elements/tool.tsx:46
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:9
 #: app/components/onboarding-checklist.tsx:249
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:144
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:150
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:67
 msgid "Completed"
 msgstr ""
@@ -5133,7 +5132,7 @@ msgstr ""
 msgid "Condition comparison field is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:498
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:500
 msgid "Condition Logic"
 msgstr ""
 
@@ -5346,7 +5345,7 @@ msgstr ""
 msgid "Contacts"
 msgstr "Contacts"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:517
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:519
 msgid "Contains (Partial Match)"
 msgstr ""
 
@@ -5590,7 +5589,7 @@ msgstr "Could not reach the customer data service. Check your connection and try
 msgid "Could not reach the time clock. Check the connection and try again."
 msgstr "Could not reach the time clock. Check the connection and try again."
 
-#: app/components/chat/chat-composer.tsx:236
+#: app/components/chat/chat-composer.tsx:237
 msgid "Could not send message."
 msgstr "Could not send message."
 
@@ -5611,11 +5610,11 @@ msgstr "Could not update this call. Try again."
 msgid "Could not update this request. Try again."
 msgstr "Could not update this request. Try again."
 
-#: app/components/chat/chat-composer.tsx:118
+#: app/components/chat/chat-composer.tsx:119
 msgid "Could not upload image."
 msgstr "Could not upload image."
 
-#: app/components/chat/chat-composer.tsx:109
+#: app/components/chat/chat-composer.tsx:110
 msgid "Could not upload image. Try again."
 msgstr "Could not upload image. Try again."
 
@@ -5646,6 +5645,10 @@ msgstr "Couldn't load the assistant."
 #: app/components/phone-agent/call-recording-player.tsx:73
 msgid "Couldn't load the recording. Try again."
 msgstr "Couldn't load the recording. Try again."
+
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:471
+msgid "Couldn't load the steps of this run. Close it and try again."
+msgstr "Couldn't load the steps of this run. Close it and try again."
 
 #: app/components/phone-agent/voice-picker.tsx:447
 msgid "Couldn't load voices"
@@ -6108,7 +6111,7 @@ msgstr ""
 msgid "Customer and business data"
 msgstr "Customer and business data"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:437
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:439
 msgid "Customer Attribute"
 msgstr ""
 
@@ -6124,7 +6127,7 @@ msgstr ""
 msgid "Customer personal data"
 msgstr "Customer personal data"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:269
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:354
 msgid "Customer UUID"
 msgstr ""
 
@@ -6831,7 +6834,7 @@ msgstr ""
 msgid "Disable 2FA"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:211
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:218
 #: app/components/save-bar.tsx:345
 msgid "Discard"
 msgstr "Discard"
@@ -6840,7 +6843,7 @@ msgstr "Discard"
 msgid "Discard and switch"
 msgstr "Discard and switch"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:191
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:198
 #: app/components/staff/labor-policy-editor.tsx:280
 msgid "Discard unsaved changes?"
 msgstr "Discard unsaved changes?"
@@ -6905,7 +6908,7 @@ msgstr "Do not send anything"
 msgid "Do not show pay"
 msgstr "Do not show pay"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:514
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:516
 msgid "Does Not Equal"
 msgstr ""
 
@@ -7025,7 +7028,7 @@ msgstr ""
 #: app/components/staff/schedule/shift-block.tsx:33
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:59
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:264
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:137
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:143
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:142
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:903
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:413
@@ -7112,7 +7115,7 @@ msgstr "Drag the slider to compare."
 msgid "Drag to move"
 msgstr "Drag to move"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:120
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:125
 #: app/components/website/form-builder-sidebar.tsx:335
 msgid "Drag to reorder"
 msgstr ""
@@ -7159,11 +7162,11 @@ msgid "Duplicate"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:206
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:272
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:357
 msgid "Duration"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:529
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:531
 msgid "e.g. @gmail.com"
 msgstr ""
 
@@ -7466,7 +7469,7 @@ msgstr "Eligible for rehire."
 msgid "Email"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:457
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:459
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:304
 msgid "Email Address"
 msgstr ""
@@ -7478,8 +7481,8 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
 #: ../../packages/marketing/src/components/campaign-form.tsx:112
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:111
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:135
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:117
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:141
 msgid "Email design"
 msgstr "Email design"
 
@@ -7500,7 +7503,7 @@ msgstr "Email is turned off, so nothing was sent"
 msgid "Email or Username"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:107
+#: ../../packages/marketing/src/components/email/email-preview.tsx:123
 msgid "Email preview"
 msgstr "Email preview"
 
@@ -7842,7 +7845,7 @@ msgstr "Enter the yearly salary."
 msgid "Enter their first day."
 msgstr "Enter their first day."
 
-#: app/components/chat/chat-composer.tsx:383
+#: app/components/chat/chat-composer.tsx:384
 msgid "Enter to send. Shift+Enter for a new line."
 msgstr "Enter to send. Shift+Enter for a new line."
 
@@ -8067,7 +8070,7 @@ msgstr "Everywhere"
 msgid "Exact time (no rounding)"
 msgstr "Exact time (no rounding)"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:511
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:513
 msgid "Exactly Equals"
 msgstr ""
 
@@ -8080,11 +8083,11 @@ msgstr ""
 msgid "Example shift"
 msgstr "Example shift"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:235
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:302
 msgid "Execution History ({runCount})"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:216
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:283
 msgid "Execution runs and step history, triggered by \"{triggerLabel}\"."
 msgstr "Execution runs and step history, triggered by \"{triggerLabel}\"."
 
@@ -8198,7 +8201,7 @@ msgstr "Fail authentication"
 #: app/components/settings/cards/organization/shop-card.tsx:49
 #: app/components/social/social-labels.ts:27
 #: app/components/social/social-labels.ts:37
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:146
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:152
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:69
 msgid "Failed"
 msgstr ""
@@ -8215,7 +8218,7 @@ msgstr ""
 msgid "Failed to copy account ID"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:215
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:217
 msgid "Failed to create and dispatch campaign"
 msgstr ""
 
@@ -8259,7 +8262,7 @@ msgstr ""
 msgid "Failed to load AI Assistant"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:38
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:124
 msgid "Failed to load broadcast"
 msgstr ""
 
@@ -8275,9 +8278,13 @@ msgstr ""
 msgid "Failed to load marketing metrics"
 msgstr ""
 
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:327
+msgid "Failed to load runs"
+msgstr "Failed to load runs"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:122
-msgid "Failed to load timeline"
-msgstr ""
+#~ msgid "Failed to load timeline"
+#~ msgstr ""
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.tsx:235
 msgid "Failed to pause automation"
@@ -9069,7 +9076,7 @@ msgstr ""
 msgid "Hi {{name}}, your Epic Startup account is ready."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:412
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:414
 msgid "Hi {{name}}, your order has been confirmed!"
 msgstr ""
 
@@ -9834,7 +9841,7 @@ msgstr ""
 msgid "IP Address"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:486
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:488
 msgid "Is Verified (True)"
 msgstr ""
 
@@ -9997,7 +10004,7 @@ msgstr ""
 msgid "Keep dishware"
 msgstr "Keep dishware"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:202
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:209
 #: app/components/staff/labor-policy-editor.tsx:291
 msgid "Keep editing"
 msgstr "Keep editing"
@@ -10293,7 +10300,7 @@ msgstr "Later weeks"
 msgid "Launch run"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:258
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:343
 msgid "Launch Test Run in Builder"
 msgstr ""
 
@@ -10576,6 +10583,10 @@ msgstr "Loading applicant"
 msgid "Loading assistant…"
 msgstr "Loading assistant…"
 
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:111
+msgid "Loading broadcast…"
+msgstr "Loading broadcast…"
+
 #: app/components/phone-agent/call-detail-sheet.tsx:350
 msgid "Loading call"
 msgstr "Loading call"
@@ -10653,7 +10664,11 @@ msgstr "Loading requests"
 msgid "Loading results…"
 msgstr "Loading results…"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:375
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:313
+msgid "Loading runs…"
+msgstr "Loading runs…"
+
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:463
 msgid "Loading step executions from regional SQLite outbox..."
 msgstr ""
 
@@ -11235,15 +11250,15 @@ msgstr "Message #{activeName}"
 msgid "Message actions"
 msgstr "Message actions"
 
-#: app/components/chat/chat-composer.tsx:272
+#: app/components/chat/chat-composer.tsx:273
 msgid "Message composer"
 msgstr "Message composer"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:194
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:196
 msgid "Message content is required"
 msgstr "Message content is required"
 
-#: app/components/chat/chat-composer.tsx:218
+#: app/components/chat/chat-composer.tsx:219
 msgid "Message is too long."
 msgstr "Message is too long."
 
@@ -11552,7 +11567,7 @@ msgstr "My schedule"
 msgid "My schedule link"
 msgstr "My schedule link"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:466
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:468
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:307
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
 #: app/components/settings/cards/organization/general-settings-card.tsx:89
@@ -11710,7 +11725,7 @@ msgid "New blocks are added at the bottom of the dashboard."
 msgstr "New blocks are added at the bottom of the dashboard."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:95
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:232
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:234
 msgid "New broadcast"
 msgstr ""
 
@@ -12087,7 +12102,7 @@ msgstr "No description provided"
 msgid "No description yet."
 msgstr "No description yet."
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:380
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:477
 msgid "No discrete action step dispatches recorded for this run."
 msgstr ""
 
@@ -12115,7 +12130,7 @@ msgstr ""
 msgid "No events yet."
 msgstr "No events yet."
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:247
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:332
 msgid "No execution runs recorded yet for this automation."
 msgstr ""
 
@@ -12806,7 +12821,7 @@ msgstr "Not there? Send again"
 msgid "Not used in any notes, comments, or pages"
 msgstr "Not used in any notes, comments, or pages"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:489
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:491
 msgid "Not Verified (False)"
 msgstr ""
 
@@ -13562,7 +13577,7 @@ msgstr "Open the time clock to see who is missing."
 msgid "Open this on the tablet"
 msgstr "Open this on the tablet"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:227
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:294
 msgid "Open visual builder"
 msgstr "Open visual builder"
 
@@ -14072,7 +14087,7 @@ msgstr ""
 #: app/components/phone-agent/phone-number-dialogs.tsx:136
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:61
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:265
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:139
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:145
 msgid "Paused"
 msgstr ""
 
@@ -14203,7 +14218,7 @@ msgstr "Payroll summary (CSV)"
 
 #: ../../packages/ai/src/components/ai-elements/tool.tsx:44
 #: app/components/settings/cards/organization/shop-card.tsx:47
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:393
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:490
 msgid "Pending"
 msgstr ""
 
@@ -14387,7 +14402,7 @@ msgstr ""
 msgid "Phone number"
 msgstr "Phone number"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:460
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:462
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:305
 msgid "Phone Number"
 msgstr ""
@@ -14396,7 +14411,7 @@ msgstr ""
 msgid "Phone numbers"
 msgstr "Phone numbers"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:463
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:465
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:306
 msgid "Phone Verification Status"
 msgstr ""
@@ -14497,7 +14512,7 @@ msgstr "Pick a design below to make it a print."
 msgid "Pick a field to add to your form."
 msgstr "Pick a field to add to your form."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:175
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:180
 msgid "Pick a layout, then customize the blocks."
 msgstr "Pick a layout, then customize the blocks."
 
@@ -15817,7 +15832,7 @@ msgstr "Remove access for {name}"
 msgid "Remove access from all devices except this one"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:149
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 #: app/components/dashboard/dashboard-block-frame.tsx:51
 #: app/components/dashboard/dashboard-block-frame.tsx:52
@@ -15993,7 +16008,7 @@ msgstr "Rename"
 msgid "Rename dashboard"
 msgstr "Rename dashboard"
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:111
+#: ../../packages/marketing/src/components/email/email-preview.tsx:127
 msgid "Rendering…"
 msgstr "Rendering…"
 
@@ -16437,7 +16452,7 @@ msgstr "Rounds clock-in and clock-out when hours are added up. The exact punch t
 msgid "Route incoming traffic from an old path to a new destination."
 msgstr "Route incoming traffic from an old path to a new destination."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:540
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:542
 msgid "Routing Logic:"
 msgstr ""
 
@@ -16457,7 +16472,7 @@ msgstr "Rules teach the agent how your business works, the way you'd explain it 
 #~ msgid "Rules teach the agent how your business works. High priority rules are included first; when there are too many, the rest are left out."
 #~ msgstr "Rules teach the agent how your business works. High priority rules are included first; when there are too many, the rest are left out."
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:341
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:426
 msgid "Run Execution Timeline"
 msgstr ""
 
@@ -16465,11 +16480,11 @@ msgstr ""
 msgid "Run history"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:267
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:352
 msgid "Run ID"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:361
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:446
 msgid "Run ID: {selectedRunId}"
 msgstr ""
 
@@ -16478,11 +16493,11 @@ msgid "Run organization reports, including customers, orders, and calls when tho
 msgstr "Run organization reports, including customers, orders, and calls when those extra permissions are held."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:117
-msgid "runId is required"
-msgstr ""
+#~ msgid "runId is required"
+#~ msgstr ""
 
 #: ../../packages/ai/src/components/ai-elements/tool.tsx:45
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:145
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:151
 msgid "Running"
 msgstr ""
 
@@ -16628,7 +16643,7 @@ msgstr "Saturday"
 msgid "Saudi Arabia (KSA)"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:170
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/components/chat/chat-message.tsx:222
 #: app/components/dashboard/dashboard-options-menu.tsx:153
@@ -16791,7 +16806,7 @@ msgstr "Save this week"
 msgid "Save your changes before closing."
 msgstr "Save your changes before closing."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:148
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:154
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:95
 msgid "Saved"
 msgstr "Saved"
@@ -16845,7 +16860,7 @@ msgstr ""
 msgid "Saving..."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:170
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:95
 #: app/components/hiring/interview-dialog.tsx:283
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:493
@@ -17351,7 +17366,7 @@ msgstr "Select an issue to jump to its step."
 msgid "Select at least one language."
 msgstr "Select at least one language."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:453
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:455
 msgid "Select attribute"
 msgstr ""
 
@@ -17367,7 +17382,7 @@ msgstr ""
 msgid "Select languages"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:507
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:509
 msgid "Select operator"
 msgstr ""
 
@@ -17375,7 +17390,7 @@ msgstr ""
 msgid "Select Organization"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:482
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:484
 msgid "Select status"
 msgstr ""
 
@@ -17427,7 +17442,7 @@ msgstr "Send"
 msgid "Send a new code"
 msgstr "Send a new code"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:233
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:235
 msgid "Send a one-time email or SMS to your audience."
 msgstr ""
 
@@ -17466,7 +17481,7 @@ msgid "Send invitations to join the organization workspace."
 msgstr "Send invitations to join the organization workspace."
 
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:161
-#: app/components/chat/chat-composer.tsx:356
+#: app/components/chat/chat-composer.tsx:357
 msgid "Send message"
 msgstr ""
 
@@ -18128,7 +18143,7 @@ msgstr ""
 msgid "SMS message exceeds 1600 characters maximum."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:392
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:394
 msgid "SMS Message Text"
 msgstr ""
 
@@ -18136,7 +18151,7 @@ msgstr ""
 msgid "SMS message text is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:424
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:426
 msgid "SMS messages over 160 characters will be segmented according to standard GSM telecommunication protocols."
 msgstr ""
 
@@ -18490,7 +18505,7 @@ msgstr "Start the new-hire checklist"
 msgid "Start with a poster for your door or window."
 msgstr "Start with a poster for your door or window."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:172
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
 msgid "Start with a template"
 msgstr "Start with a template"
 
@@ -18498,7 +18513,7 @@ msgstr "Start with a template"
 msgid "Start with an example and change it to match your business."
 msgstr "Start with an example and change it to match your business."
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:271
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:356
 msgid "Started At"
 msgstr ""
 
@@ -18555,7 +18570,7 @@ msgstr "Stats"
 #: app/components/staff/timesheets/timesheet-table.tsx:232
 #: app/components/workspace-breadcrumb.tsx:71
 #: app/components/workspace-breadcrumb.tsx:79
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:270
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:355
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:973
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:514
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:236
@@ -18578,7 +18593,7 @@ msgstr "Stayed on current page"
 msgid "Step {currentStep} of {totalSteps}"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:386
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:483
 msgid "Step Executions ({timelineCount})"
 msgstr ""
 
@@ -18913,7 +18928,7 @@ msgstr "Target {target}"
 msgid "Target {target}, not applied"
 msgstr "Target {target}, not applied"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:525
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:527
 msgid "Target Value"
 msgstr ""
 
@@ -21651,7 +21666,7 @@ msgstr ""
 msgid "Unread only"
 msgstr "Unread only"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:146
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:496
 #: app/components/save-bar.tsx:342
 #: app/components/save-bar.tsx:344
@@ -21812,7 +21827,7 @@ msgstr ""
 msgid "Upload a style reference"
 msgstr "Upload a style reference"
 
-#: app/components/chat/chat-composer.tsx:126
+#: app/components/chat/chat-composer.tsx:127
 msgid "Upload already in progress."
 msgstr "Upload already in progress."
 
@@ -21860,7 +21875,7 @@ msgstr ""
 msgid "Uploaded:"
 msgstr "Uploaded:"
 
-#: app/components/chat/chat-composer.tsx:335
+#: app/components/chat/chat-composer.tsx:336
 #: app/components/website/link-inspector.tsx:542
 #: app/routes/_app+/$orgSlug_+/media.tsx:1059
 msgid "Uploading…"
@@ -22132,7 +22147,7 @@ msgstr "Verification code"
 msgid "Verification Code"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:475
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:477
 msgid "Verification Status"
 msgstr ""
 
@@ -22311,7 +22326,7 @@ msgstr "View team schedule"
 msgid "View time cards"
 msgstr "View time cards"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:320
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:405
 msgid "View Timeline →"
 msgstr ""
 
@@ -23213,7 +23228,7 @@ msgstr "Work eligibility"
 msgid "Worker type"
 msgstr "Worker type"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:368
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:453
 msgid "Workflow Error:"
 msgstr ""
 
@@ -23273,7 +23288,7 @@ msgstr "Write a description of at least a couple of sentences."
 msgid "Write a draft"
 msgstr "Write a draft"
 
-#: app/components/chat/chat-composer.tsx:83
+#: app/components/chat/chat-composer.tsx:84
 msgid "Write a message…"
 msgstr "Write a message…"
 
@@ -23712,7 +23727,7 @@ msgstr "Your dashboard changes could not be saved."
 msgid "Your department"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:194
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:201
 msgid "Your email design has changes that haven't been saved. Leaving now will lose them."
 msgstr "Your email design has changes that haven't been saved. Leaving now will lose them."
 
