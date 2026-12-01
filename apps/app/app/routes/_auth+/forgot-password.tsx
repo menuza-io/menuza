@@ -3,9 +3,7 @@ import { getZodConstraint, parseWithZod } from '@conform-to/zod/v4'
 import { Trans, t } from '@lingui/macro'
 import { type SEOHandle } from '@nasa-gcn/remix-seo'
 import { useIsPending } from '@repo/common'
-import { brand, getPageTitle } from '@repo/config/brand'
-import { db, eq, or, User } from '@repo/database'
-import { ForgotPasswordEmail, sendEmail } from '@repo/email'
+import { getPageTitle } from '@repo/config/brand'
 import {
 	checkHoneypot,
 	getClientIp,
@@ -46,16 +44,17 @@ import {
 	useTurnstileReady,
 } from '#app/components/turnstile-widget.tsx'
 import { ensureLinguiRequestLocale } from '#app/modules/lingui/lingui.server.ts'
+import { startPasswordReset } from '#app/utils/auth/account-emails.server.tsx'
 import {
 	checkRateLimit,
 	createRateLimitResponse,
+	FORGOT_PASSWORD_RATE_LIMIT,
 } from '#app/utils/rate-limit.server.ts'
 import {
 	checkOperatorTurnstile,
 	getOperatorTurnstileSiteKey,
 } from '#app/utils/turnstile.server.ts'
 import { type Route } from './+types/forgot-password.ts'
-import { prepareVerification } from './verify.server.tsx'
 
 export const handle: SEOHandle = {
 	getSitemapEntries: () => null,
@@ -64,18 +63,6 @@ export const handle: SEOHandle = {
 const ForgotPasswordSchema = z.object({
 	usernameOrEmail: z.union([EmailSchema, UsernameSchema]),
 })
-
-// Forgot-password is the one auth form the server-level rate limiter
-// (apps/app/server/index.ts) does not cover as tightly as it should - it
-// falls under the general 100/min tier there. Arcjet used to enforce a
-// stricter 3-requests-per-hour window here; replicate that with the same
-// DB-backed limiter used elsewhere in this app (see #app/utils/rate-limit.server.ts).
-const isDev = process.env.NODE_ENV !== 'production'
-const FORGOT_PASSWORD_RATE_LIMIT = {
-	scope: 'auth-forgot-password',
-	maxRequests: isDev ? 1000 : 3,
-	windowMs: 60 * 60 * 1000, // 1 hour
-}
 
 export function loader() {
 	return { turnstileSiteKey: getOperatorTurnstileSiteKey() }
@@ -142,49 +129,14 @@ export async function action({ request }: Route.ActionArgs) {
 		}
 	}
 
-	const [user] = await db
-		.select({ id: User.id, email: User.email, username: User.username })
-		.from(User)
-		.where(
-			or(eq(User.email, usernameOrEmail), eq(User.username, usernameOrEmail)),
-		)
-		.limit(1)
-
-	if (user) {
-		const { verifyUrl, redirectTo, otp } = await prepareVerification({
-			period: 10 * 60,
-			request,
-			type: 'reset-password',
-			target: usernameOrEmail,
-		})
-
-		const response = await sendEmail({
-			to: user.email,
-			subject: brand.email.passwordReset,
-			react: (
-				<ForgotPasswordEmail onboardingUrl={verifyUrl.toString()} otp={otp} />
-			),
-		})
-
-		if (response.status === 'success') {
-			return redirect(redirectTo.toString())
-		} else {
-			return data(
-				{ result: submission.reply({ formErrors: [response.error.message] }) },
-				{ status: 500 },
-			)
-		}
-	}
-
-	// Just generate a fake redirect to not leak the account's existence
-	const { redirectTo } = await prepareVerification({
-		period: 10 * 60,
-		request,
-		type: 'reset-password',
-		target: usernameOrEmail,
-	})
-
-	return redirect(redirectTo.toString())
+	// A request for an address with no account answers exactly as for one with
+	// an account (the code page), so nothing leaks which exist.
+	const started = await startPasswordReset({ request, usernameOrEmail })
+	if (started.ok) return redirect(started.redirectTo.toString())
+	return data(
+		{ result: submission.reply({ formErrors: [started.message] }) },
+		{ status: 500 },
+	)
 }
 
 export const meta: Route.MetaFunction = () => {

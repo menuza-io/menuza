@@ -5,6 +5,9 @@ import {
 	type SignupApiResponse,
 	type VerifyRequest,
 	type VerifyApiResponse,
+	type ForgotPasswordApiResponse,
+	type ResendCodeApiResponse,
+	type ResendCodeRequest,
 	type OnboardingRequest,
 	type JWTOnboardingApiResponse,
 	type SocialAuthRequest,
@@ -34,6 +37,8 @@ export interface AuthApiEndpoints {
 	login: string
 	signup: string
 	verify: string
+	forgotPassword: string
+	resendCode: string
 	onboarding: string
 	logout: string
 	refresh: string
@@ -63,6 +68,8 @@ export class JWTAuthApi {
 			login: '/api/auth/login',
 			signup: '/api/auth/signup',
 			verify: '/api/auth/verify',
+			forgotPassword: '/api/auth/forgot-password',
+			resendCode: '/api/auth/resend-code',
 			onboarding: '/api/auth/onboarding',
 			logout: '/api/auth/logout',
 			refresh: '/api/auth/refresh',
@@ -126,6 +133,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -159,6 +167,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -187,6 +196,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -196,6 +206,54 @@ export class JWTAuthApi {
 				data: response.data,
 				status: response.status,
 			}
+		} catch (error) {
+			return this.handleError(error as Error)
+		}
+	}
+
+	/**
+	 * Asks for a password reset email (#346). The answer is the same whether or
+	 * not the address has an account.
+	 */
+	async forgotPassword(email: string): Promise<ForgotPasswordApiResponse> {
+		try {
+			const response = await this.httpClient.postForm<
+				ForgotPasswordApiResponse['data']
+			>(this.endpoints.forgotPassword, { email })
+			if (!response.success) {
+				return {
+					success: false,
+					error: response.error,
+					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
+					status: response.status,
+				}
+			}
+			return { success: true, data: response.data, status: response.status }
+		} catch (error) {
+			return this.handleError(error as Error)
+		}
+	}
+
+	/**
+	 * Sends the sign-up or password reset code again (#346): once a minute per
+	 * address on the server, which answers every address alike.
+	 */
+	async resendCode(request: ResendCodeRequest): Promise<ResendCodeApiResponse> {
+		try {
+			const response = await this.httpClient.postForm<
+				ResendCodeApiResponse['data']
+			>(this.endpoints.resendCode, request)
+			if (!response.success) {
+				return {
+					success: false,
+					error: response.error,
+					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
+					status: response.status,
+				}
+			}
+			return { success: true, data: response.data, status: response.status }
 		} catch (error) {
 			return this.handleError(error as Error)
 		}
@@ -217,6 +275,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -258,6 +317,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -384,6 +444,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -456,6 +517,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -487,6 +549,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -533,6 +596,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}

@@ -4,9 +4,7 @@ import { Trans, t } from '@lingui/macro'
 import { type SEOHandle } from '@nasa-gcn/remix-seo'
 import { verifySessionStorage, requireAnonymous } from '@repo/auth'
 import { useIsPending } from '@repo/common'
-import { brand, getPageTitle } from '@repo/config/brand'
-import { db, eq, User } from '@repo/database'
-import { sendEmail, SignupEmail } from '@repo/email'
+import { getPageTitle } from '@repo/config/brand'
 import { checkHoneypot, validateEmailAddress } from '@repo/security'
 import {
 	Card,
@@ -35,6 +33,7 @@ import {
 	useTurnstileReady,
 } from '#app/components/turnstile-widget.tsx'
 import { ensureLinguiRequestLocale } from '#app/modules/lingui/lingui.server.ts'
+import { startSignup } from '#app/utils/auth/account-emails.server.tsx'
 import {
 	ProviderConnectionForm,
 	useConfiguredProviders,
@@ -45,7 +44,6 @@ import {
 } from '#app/utils/turnstile.server.ts'
 import { type Route } from './+types/signup.ts'
 import { onboardingInviteTokenSessionKey } from './onboarding'
-import { prepareVerification } from './verify.server.tsx'
 
 export const handle: SEOHandle = {
 	getSitemapEntries: () => null,
@@ -131,48 +129,12 @@ export async function action(args: Route.ActionArgs) {
 		)
 	}
 	const { email } = submission.value
-	const [existingUser] = await db
-		.select({ id: User.id })
-		.from(User)
-		.where(eq(User.email, email))
-		.limit(1)
-
-	const { verifyUrl, redirectTo, otp } = await prepareVerification({
-		period: 10 * 60,
-		request: args.request,
-		type: 'onboarding',
-		target: email,
-	})
-
-	let response
-	if (existingUser) {
-		// Send a generic email indicating the account already exists
-		response = await sendEmail({
-			to: email,
-			subject: brand.email.welcome,
-			html: '<p>You recently attempted to sign up for an account with this email address, but an account already exists. Please log in instead.</p>',
-			text: 'You recently attempted to sign up for an account with this email address, but an account already exists. Please log in instead.',
-		})
-	} else {
-		response = await sendEmail({
-			to: email,
-			subject: brand.email.welcome,
-			react: <SignupEmail onboardingUrl={verifyUrl.toString()} otp={otp} />,
-		})
-	}
-
-	if (response.status === 'success') {
-		return redirect(redirectTo.toString())
-	} else {
-		return data(
-			{
-				result: submission.reply({ formErrors: [response.error.message] }),
-			},
-			{
-				status: 500,
-			},
-		)
-	}
+	const started = await startSignup({ request: args.request, email })
+	if (started.ok) return redirect(started.redirectTo.toString())
+	return data(
+		{ result: submission.reply({ formErrors: [started.message] }) },
+		{ status: 500 },
+	)
 }
 
 export const meta: Route.MetaFunction = () => {

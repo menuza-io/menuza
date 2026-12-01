@@ -149,6 +149,26 @@ export const PHONE_LINE_VERIFICATION_CHECK_RATE_LIMIT: RateLimitConfig = {
 	windowMs: 60 * 60 * 1000, // 1 hour
 }
 
+export const FORGOT_PASSWORD_RATE_LIMIT: RateLimitConfig = {
+	scope: 'auth-forgot-password',
+	maxRequests: process.env.NODE_ENV !== 'production' ? 1000 : 3,
+	windowMs: 60 * 60 * 1000, // 1 hour
+}
+
+export const RESEND_CODE_ADDRESS_RATE_LIMIT: RateLimitConfig = {
+	scope: 'auth-resend-code-address',
+	maxRequests: isDev ? 1000 : 1,
+	windowMs: 60 * 1000,
+}
+
+export const RESEND_CODE_IP_RATE_LIMIT: RateLimitConfig = {
+	scope: 'auth-resend-code-ip',
+	maxRequests: isDev ? 1000 : 10,
+	windowMs: 60 * 60 * 1000,
+}
+
+export const RESEND_CODE_COOLDOWN_SECONDS = 60
+
 /**
  * Check if a request should be rate limited.
  *

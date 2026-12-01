@@ -6,6 +6,7 @@ export interface ApiResponse<T = any> {
 	data?: T
 	error?: string
 	message?: string
+	retryAfterSeconds?: number
 	status: number
 }
 
@@ -140,6 +141,19 @@ export interface VerifyApiResponse extends ApiResponse {
 	}
 }
 
+// Resend code API request (#346)
+export interface ResendCodeRequest {
+	email: string
+	type: 'onboarding' | 'reset-password'
+}
+
+// Resend code API response
+export interface ResendCodeApiResponse extends ApiResponse {
+	data?: {
+		resendAvailableInSeconds: number
+	}
+}
+
 // Onboarding API request
 export interface OnboardingRequest {
 	email?: string // Optional for mobile apps that pass email directly
@@ -259,10 +273,11 @@ export interface ForgotPasswordRequest {
 	email: string
 }
 
-// Forgot password API response
+// Forgot password API response (#346): the same whether or not the address has an account
 export interface ForgotPasswordApiResponse extends ApiResponse {
 	data?: {
-		emailSent: boolean
+		requested: boolean
+		resendAvailableInSeconds: number
 	}
 }
 
