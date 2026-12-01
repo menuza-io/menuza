@@ -267,6 +267,23 @@ export async function findPublishedSiteOrganization(options: {
 	return { ...organization, announcements, redirects }
 }
 
+export function redirectsWithUnpublishedFallback<
+	T extends { toPath: string; statusCode: number },
+>(redirects: T[], unpublishedPaths: readonly string[]): T[] {
+	if (unpublishedPaths.length === 0) return redirects
+	const hidden = new Set(unpublishedPaths.map((path) => path.toLowerCase()))
+	return redirects.map((redirect) => {
+		if (!redirect.toPath.startsWith('/') || redirect.toPath.startsWith('//')) {
+			return redirect
+		}
+		const path = redirect.toPath.split(/[?#]/u)[0]!.toLowerCase()
+		const clean = path.length > 1 ? path.replace(/\/+$/u, '') : path
+		return hidden.has(clean)
+			? { ...redirect, toPath: '/', statusCode: 302 }
+			: redirect
+	})
+}
+
 export type PublicSitePageSection = {
 	id: string
 	type: string
