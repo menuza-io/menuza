@@ -53,7 +53,13 @@ export function withTraceId(request: Request): {
 	}
 	const headers = new Headers(request.headers)
 	headers.set(TRACE_ID_HEADER, traceId)
-	return { request: new Request(request, { headers }), traceId }
+	const cloned = new Request(request, { headers })
+	if ('cf' in request && (request as { cf?: unknown }).cf) {
+		Object.defineProperty(cloned, 'cf', {
+			value: (request as { cf?: unknown }).cf,
+		})
+	}
+	return { request: cloned, traceId }
 }
 
 /** The script that hands the server's id to the client entry. */

@@ -14,13 +14,6 @@ import { ENV } from 'varlock/env'
 import { loadCatalog } from './modules/lingui/lingui'
 import { posthogInitOptions } from './utils/posthog-config.ts'
 
-const pageTraceId = parseTraceId(
-	(window as unknown as Record<string, unknown>)[TRACE_ID_GLOBAL],
-)
-if (pageTraceId) {
-	installTraceIdFetch(pageTraceId)
-}
-
 const posthogProjectToken = ENV.POSTHOG_PROJECT_TOKEN
 const posthogEnabled = Boolean(
 	posthogProjectToken?.startsWith('phc_') && ENV.POSTHOG_HOST,
@@ -55,6 +48,12 @@ await loadCatalog(locale)
 
 // Start hydration immediately - translations will be available soon
 startTransition(() => {
+	const pageTraceId = parseTraceId(
+		(window as unknown as Record<string, unknown>)[TRACE_ID_GLOBAL],
+	)
+	if (pageTraceId) {
+		installTraceIdFetch(pageTraceId)
+	}
 	const app = (
 		<I18nProvider i18n={i18n}>
 			<TraceIdProvider value={pageTraceId}>
