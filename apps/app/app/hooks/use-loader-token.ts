@@ -43,6 +43,7 @@ export function useLoaderToken(jwt: string | undefined) {
 	const latest = useRef(jwt)
 	const awaitingToken = useRef(false)
 	const sawLoading = useRef(false)
+	const retriedExpired = useRef<string | undefined>(undefined)
 	const [reloadKey, setReloadKey] = useState(0)
 
 	useEffect(() => {
@@ -56,6 +57,7 @@ export function useLoaderToken(jwt: string | undefined) {
 	useEffect(() => {
 		const jwtChanged = latest.current !== jwt
 		latest.current = jwt
+		if (jwtChanged) retriedExpired.current = undefined
 		if (revalidator.state === 'loading') {
 			if (awaitingToken.current) sawLoading.current = true
 			return
@@ -71,8 +73,14 @@ export function useLoaderToken(jwt: string | undefined) {
 
 	const refreshIfExpired = useCallback((failed: string | undefined) => {
 		if (!tokenExpired(failed)) return false
+		// Already revalidated once for this exact expired token and it is still
+		// expired: let the caller surface the error instead of looping.
+		if (retriedExpired.current === failed && !awaitingToken.current) {
+			return false
+		}
 		if (!awaitingToken.current) {
 			awaitingToken.current = true
+			retriedExpired.current = failed
 			sawLoading.current = revalidatorState.current === 'loading'
 			void revalidate.current()
 		}

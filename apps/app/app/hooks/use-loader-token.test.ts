@@ -77,11 +77,38 @@ describe('useLoaderToken', () => {
 		rerender({ jwt: fresh })
 		expect(result.current.reloadKey).toBe(1)
 
-		// Subsequent expired-token refusal can revalidate again (wait was cleared).
+		// Subsequent refusal of the same expired token is not retried in a loop.
+		act(() => {
+			expect(result.current.refreshIfExpired(expired)).toBe(false)
+		})
+		expect(mockRevalidator.revalidate).toHaveBeenCalledTimes(1)
+	})
+
+	it('stops retrying when revalidation keeps the same expired JWT', () => {
+		const expired = jwtWith({ exp: Math.floor(Date.now() / 1000) - 60 })
+
+		const { result, rerender } = renderHook(
+			({ jwt }: { jwt: string }) => useLoaderToken(jwt),
+			{ initialProps: { jwt: expired } },
+		)
+
 		act(() => {
 			expect(result.current.refreshIfExpired(expired)).toBe(true)
 		})
-		expect(mockRevalidator.revalidate).toHaveBeenCalledTimes(2)
+		expect(mockRevalidator.revalidate).toHaveBeenCalledTimes(1)
+
+		// Revalidation fails / keeps the same expired token.
+		mockRevalidator.state = 'loading'
+		rerender({ jwt: expired })
+		mockRevalidator.state = 'idle'
+		rerender({ jwt: expired })
+		expect(result.current.reloadKey).toBe(1)
+
+		// Consumer retries with the still-expired token, gets 401 -> stops looping.
+		act(() => {
+			expect(result.current.refreshIfExpired(expired)).toBe(false)
+		})
+		expect(mockRevalidator.revalidate).toHaveBeenCalledTimes(1)
 	})
 
 	it('settles once when revalidation delivers a new JWT', () => {
