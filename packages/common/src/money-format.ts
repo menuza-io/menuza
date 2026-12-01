@@ -97,14 +97,25 @@ function numberFormat(
 			? { minimumFractionDigits: 0, maximumFractionDigits: 1 }
 			: {}),
 		...(variant === 'currency' && digits
-			? {
-					...(digits.min !== undefined
-						? { minimumFractionDigits: digits.min }
-						: {}),
-					...(digits.max !== undefined
-						? { maximumFractionDigits: digits.max }
-						: {}),
-				}
+			? (() => {
+					const base = currencyExponent(currency)
+					const min =
+						digits.min !== undefined
+							? digits.min
+							: digits.max !== undefined
+								? Math.min(base, digits.max)
+								: undefined
+					const max =
+						digits.max !== undefined
+							? digits.max
+							: digits.min !== undefined
+								? Math.max(base, digits.min)
+								: undefined
+					return {
+						...(min !== undefined ? { minimumFractionDigits: min } : {}),
+						...(max !== undefined ? { maximumFractionDigits: max } : {}),
+					}
+				})()
 			: {}),
 	}
 	for (const candidate of [tag, `${FALLBACK_LOCALE}-u-nu-latn`]) {
@@ -223,9 +234,16 @@ export function formatCompactMajor(
 		}
 	}
 	const abs = Math.abs(value)
-	const step = COMPACT_SUFFIXES.find(([size]) => abs >= size)
-	const scaled = step ? value / step[0] : value
-	const rounded = Math.round(scaled * 10) / 10
+	let stepIndex = COMPACT_SUFFIXES.findIndex(([size]) => abs >= size)
+	let step = stepIndex >= 0 ? COMPACT_SUFFIXES[stepIndex] : undefined
+	let scaled = step ? value / step[0] : value
+	let rounded = Math.round(scaled * 10) / 10
+	if (step && Math.abs(rounded) >= 1000 && stepIndex > 0) {
+		stepIndex -= 1
+		step = COMPACT_SUFFIXES[stepIndex]!
+		scaled = value / step[0]
+		rounded = Math.round(scaled * 10) / 10
+	}
 	const shortFormatter = code ? numberFormat(locale, code, 'short') : null
 	const plain = shortFormatter
 		? shortFormatter.format(rounded)
@@ -259,7 +277,12 @@ export function formatDifference(
 	options?: MoneyFormatOptions,
 ): string {
 	const value = finite(minor)
-	const body = formatMinor(Math.abs(value), currency, locale)
+	const body = formatMinor(
+		Math.abs(value),
+		currency,
+		locale,
+		options ? { ...options, isolate: false } : undefined,
+	)
 	const rtl = /^(ar|fa|he|ur)\b/i.test((locale ?? '').trim())
 	const mark = rtl ? '‎' : ''
 	const text =
