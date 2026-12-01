@@ -37,23 +37,35 @@ export function tokenExpired(
  */
 export function useLoaderToken(jwt: string | undefined) {
 	const revalidator = useRevalidator()
-	// Held in a ref so `refreshIfExpired` stays stable for effect dependencies.
+	// Held in refs so `refreshIfExpired` stays stable for effect dependencies.
 	const revalidate = useRef(revalidator.revalidate)
+	const revalidatorState = useRef(revalidator.state)
 	const latest = useRef(jwt)
 	const awaitingToken = useRef(false)
+	const sawLoading = useRef(false)
 	const [reloadKey, setReloadKey] = useState(0)
 
 	useEffect(() => {
 		revalidate.current = revalidator.revalidate
+		revalidatorState.current = revalidator.state
 	})
 
+	// Settle a pending refresh once the revalidation finishes (even if two
+	// signings in the same second produced the same JWT string) or as soon as a
+	// new JWT arrives. Never settle twice for one revalidation.
 	useEffect(() => {
+		const jwtChanged = latest.current !== jwt
 		latest.current = jwt
-		if (awaitingToken.current) {
+		if (revalidator.state === 'loading') {
+			if (awaitingToken.current) sawLoading.current = true
+			return
+		}
+		if (awaitingToken.current && (jwtChanged || sawLoading.current)) {
 			awaitingToken.current = false
+			sawLoading.current = false
 			setReloadKey((key) => key + 1)
 		}
-	}, [jwt])
+	}, [jwt, revalidator.state])
 
 	const token = useCallback(() => latest.current, [])
 
@@ -61,6 +73,7 @@ export function useLoaderToken(jwt: string | undefined) {
 		if (!tokenExpired(failed)) return false
 		if (!awaitingToken.current) {
 			awaitingToken.current = true
+			sawLoading.current = revalidatorState.current === 'loading'
 			void revalidate.current()
 		}
 		return true

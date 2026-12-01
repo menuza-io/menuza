@@ -1,5 +1,19 @@
-import { describe, expect, it } from 'vitest'
-import { tokenExpired } from './use-loader-token.ts'
+// @vitest-environment jsdom
+import { act, renderHook } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { tokenExpired, useLoaderToken } from './use-loader-token.ts'
+
+const mockRevalidator: {
+	state: 'idle' | 'loading'
+	revalidate: ReturnType<typeof vi.fn>
+} = {
+	state: 'idle',
+	revalidate: vi.fn(),
+}
+
+vi.mock('react-router', () => ({
+	useRevalidator: () => mockRevalidator,
+}))
 
 function jwtWith(claims: Record<string, unknown>) {
 	const encode = (value: unknown) =>
@@ -28,5 +42,66 @@ describe('tokenExpired', () => {
 		expect(tokenExpired('not-a-jwt', now)).toBe(false)
 		expect(tokenExpired('a.%%%.c', now)).toBe(false)
 		expect(tokenExpired(jwtWith({}), now)).toBe(false)
+	})
+})
+
+describe('useLoaderToken', () => {
+	beforeEach(() => {
+		mockRevalidator.state = 'idle'
+		mockRevalidator.revalidate.mockReset()
+	})
+
+	it('settles a pending refresh when revalidation finishes with the same JWT', () => {
+		const expired = jwtWith({ exp: Math.floor(Date.now() / 1000) - 60 })
+		const fresh = jwtWith({ exp: Math.floor(Date.now() / 1000) + 600 })
+
+		const { result, rerender } = renderHook(
+			({ jwt }: { jwt: string }) => useLoaderToken(jwt),
+			{ initialProps: { jwt: fresh } },
+		)
+		expect(result.current.reloadKey).toBe(0)
+
+		act(() => {
+			expect(result.current.refreshIfExpired(expired)).toBe(true)
+			// Coalesces concurrent 401s while a refresh is in flight.
+			expect(result.current.refreshIfExpired(expired)).toBe(true)
+		})
+		expect(mockRevalidator.revalidate).toHaveBeenCalledTimes(1)
+
+		// Revalidation runs and completes with an unchanged JWT string.
+		mockRevalidator.state = 'loading'
+		rerender({ jwt: fresh })
+		expect(result.current.reloadKey).toBe(0)
+
+		mockRevalidator.state = 'idle'
+		rerender({ jwt: fresh })
+		expect(result.current.reloadKey).toBe(1)
+
+		// Subsequent expired-token refusal can revalidate again (wait was cleared).
+		act(() => {
+			expect(result.current.refreshIfExpired(expired)).toBe(true)
+		})
+		expect(mockRevalidator.revalidate).toHaveBeenCalledTimes(2)
+	})
+
+	it('settles once when revalidation delivers a new JWT', () => {
+		const expired = jwtWith({ exp: Math.floor(Date.now() / 1000) - 60 })
+		const fresh = jwtWith({ exp: Math.floor(Date.now() / 1000) + 600 })
+
+		const { result, rerender } = renderHook(
+			({ jwt }: { jwt: string }) => useLoaderToken(jwt),
+			{ initialProps: { jwt: expired } },
+		)
+
+		act(() => {
+			expect(result.current.refreshIfExpired(expired)).toBe(true)
+		})
+		mockRevalidator.state = 'loading'
+		rerender({ jwt: expired })
+
+		mockRevalidator.state = 'idle'
+		rerender({ jwt: fresh })
+		expect(result.current.reloadKey).toBe(1)
+		expect(result.current.token()).toBe(fresh)
 	})
 })

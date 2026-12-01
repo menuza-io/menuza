@@ -28,6 +28,17 @@ describe('withUnsubscribeFooter', () => {
 		)
 	})
 
+	it('ignores a </body> inside a trailing HTML comment', () => {
+		expect(
+			withUnsubscribeFooter(
+				'<html><body><p>Hello</p></body></html><!-- </body> -->',
+				url,
+			),
+		).toBe(
+			`<html><body><p>Hello</p>${unsubscribeFooterHtml(url)}</body></html><!-- </body> -->`,
+		)
+	})
+
 	it('appends the link to a fragment', () => {
 		expect(withUnsubscribeFooter('<p>Hi</p>', url)).toBe(
 			`<p>Hi</p><p style="font-size:12px;color:#666"><a href="${url}">Unsubscribe</a></p>`,

@@ -45,30 +45,103 @@ const FORBIDDEN_SERVER_PATHS: Array<{ label: string; pattern: RegExp }> = [
 	{ label: 'customers', pattern: /\/operator\/customers\b/ },
 ]
 
-/** The first argument of every `fetchTenant(...)` call in a source file. */
+/** The complete first argument of every `fetchTenant(...)` call in a source file. */
 function fetchTenantPaths(source: string): string[] {
 	const paths: string[] = []
 	const call = /fetchTenant\s*\(\s*/g
 	let match: RegExpExecArray | null
 	while ((match = call.exec(source))) {
 		const start = match.index + match[0].length
-		const quote = source[start]
-		if (quote !== '`' && quote !== "'" && quote !== '"') {
-			// A path built elsewhere cannot be checked here; refuse it.
-			paths.push(source.slice(start, source.indexOf(')', start)))
-			continue
-		}
-		let depth = 0
-		let end = start + 1
+		let parenDepth = 0
+		let braceDepth = 0
+		let bracketDepth = 0
+		let quote: string | null = null
+		let end = start
 		for (; end < source.length; end += 1) {
-			const char = source[end]
-			if (quote === '`' && char === '$' && source[end + 1] === '{') depth += 1
-			if (quote === '`' && char === '}' && depth > 0) depth -= 1
-			if (char === quote && depth === 0 && source[end - 1] !== '\\') break
+			const char = source[end]!
+			if (quote) {
+				if (char === '\\') {
+					end += 1
+					continue
+				}
+				if (quote === '`' && char === '$' && source[end + 1] === '{') {
+					braceDepth += 1
+					end += 1
+					continue
+				}
+				if (quote === '`' && char === '}' && braceDepth > 0) {
+					braceDepth -= 1
+					continue
+				}
+				if (char === quote && braceDepth === 0) {
+					quote = null
+				}
+				continue
+			}
+			if (char === "'" || char === '"' || char === '`') {
+				quote = char
+				continue
+			}
+			if (char === '(') parenDepth += 1
+			else if (char === ')') {
+				if (parenDepth === 0) break
+				parenDepth -= 1
+			} else if (char === '{') braceDepth += 1
+			else if (char === '}') braceDepth -= 1
+			else if (char === '[') bracketDepth += 1
+			else if (char === ']') bracketDepth -= 1
+			else if (
+				char === ',' &&
+				parenDepth === 0 &&
+				braceDepth === 0 &&
+				bracketDepth === 0
+			) {
+				break
+			}
 		}
-		paths.push(source.slice(start, end + 1))
+		paths.push(source.slice(start, end).trim())
 	}
 	return paths
+}
+
+/**
+ * True when a `fetchTenant` first argument is a single string or template
+ * literal with a statically inspectable endpoint prefix (at least two literal
+ * leading segments like `/operator/journeys`) and only single-segment
+ * interpolations (`${id}`) after it. Rejects expression-only templates
+ * (`` `${path}` ``) and concatenated paths (`'/operator/' + resource`).
+ */
+const CHECKABLE_STATIC_PATH =
+	/^\/[a-z0-9_-]+\/[a-z0-9_-]+(?:\/(?:[a-z0-9_.-]+|\$\{[^}]+\}))*(?:\?[a-zA-Z0-9_=&%.-]*)?$/
+
+function isCheckablePathLiteral(arg: string): boolean {
+	if (arg.length < 2) return false
+	const quote = arg[0]
+	if (quote !== "'" && quote !== '"' && quote !== '`') return false
+	if (arg.at(-1) !== quote) return false
+	// Ensure the literal closes only at the end (no `'a' + 'b'` concatenation).
+	let braceDepth = 0
+	for (let i = 1; i < arg.length - 1; i += 1) {
+		const char = arg[i]
+		if (char === '\\') {
+			i += 1
+			continue
+		}
+		if (quote === '`' && char === '$' && arg[i + 1] === '{') {
+			braceDepth += 1
+			i += 1
+			continue
+		}
+		if (quote === '`' && char === '}' && braceDepth > 0) {
+			braceDepth -= 1
+			continue
+		}
+		if (char === quote && braceDepth === 0) return false
+	}
+	if (braceDepth !== 0) return false
+	const inner = arg.slice(1, -1)
+	if (quote !== '`' && inner.includes('${')) return false
+	return CHECKABLE_STATIC_PATH.test(inner)
 }
 
 /** Every forbidden path named anywhere in `source` (any string, any call). */
@@ -82,7 +155,7 @@ function forbiddenPaths(source: string): string[] {
 
 function violations(serverSource: string): string[] {
 	const unchecked = fetchTenantPaths(serverSource)
-		.filter((arg) => !/^[`'"]/.test(arg))
+		.filter((arg) => !isCheckablePathLiteral(arg))
 		.map((arg) => `unchecked path expression: ${arg}`)
 	return [...unchecked, ...forbiddenPaths(serverSource)]
 }
@@ -172,8 +245,10 @@ describe('marketing+ never reads guest contacts on the App server', () => {
 			fetchTenant(\`/operator/journeys/\${journeyId}/runs\`)
 			fetchTenant(\`/operator/journeys/runs/\${encodeURIComponent(runId)}\`)
 			fetchTenant(path)
+			fetchTenant(\`\${path}\`)
+			fetchTenant('/operator/' + resource)
 		`
-		expect(violations(before)).toHaveLength(4)
+		expect(violations(before)).toHaveLength(6)
 	})
 
 	it('catches a direct fetch with the token in server code', () => {

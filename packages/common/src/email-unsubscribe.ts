@@ -21,13 +21,19 @@ export function unsubscribeFooterHtml(url: string): string {
 
 /**
  * Adds the unsubscribe link to an email body. A full HTML document (a designed
- * email) gets it just before the last `</body>` (any case, optional spaces);
- * a fragment gets it appended. The index comes from the original string, so
- * text whose lowercase form changes length (Turkish `İ`) cannot shift it.
+ * email) gets it just before the last `</body>` outside an HTML comment (any
+ * case, optional spaces); a fragment gets it appended. The index comes from
+ * the original string, so text whose lowercase form changes length (Turkish
+ * `İ`) cannot shift it.
  */
 export function withUnsubscribeFooter(html: string, url: string): string {
 	const footer = unsubscribeFooterHtml(url)
-	const bodyClose = [...html.matchAll(/<\/body\s*>/gi)].at(-1)?.index
+	let bodyClose: number | undefined
+	for (const match of html.matchAll(/<!--[\s\S]*?(?:-->|$)|<\/body\s*>/gi)) {
+		if (!match[0].startsWith('<!--')) {
+			bodyClose = match.index
+		}
+	}
 	if (bodyClose === undefined) return `${html}${footer}`
 	return `${html.slice(0, bodyClose)}${footer}${html.slice(bodyClose)}`
 }
