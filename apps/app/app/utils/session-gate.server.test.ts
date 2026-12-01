@@ -71,6 +71,32 @@ describe('hasActiveSession', () => {
 		expect(await hasActiveSession(requestWith(cookie))).toBe(false)
 	})
 
+	it('deduplicates concurrent database lookups for the same session', async () => {
+		const user = await insertTestUser()
+		const { cookie } = await createTestSession(user.id)
+		let resolveLookup!: (status: 'active') => void
+		const lookup = vi.fn(
+			() =>
+				new Promise<'active'>((resolve) => {
+					resolveLookup = resolve
+				}),
+		)
+
+		const pending = Promise.all([
+			sessionStatus(requestWith(cookie), { lookup }),
+			sessionStatus(requestWith(cookie), { lookup }),
+			sessionStatus(requestWith(cookie), { lookup }),
+			sessionStatus(requestWith(cookie), { lookup }),
+		])
+		// Yield until all four calls have parsed the signed cookie and joined
+		// the in-flight lookup.
+		await vi.waitFor(() => expect(lookup).toHaveBeenCalledTimes(1))
+		resolveLookup('active')
+
+		expect(await pending).toEqual(['active', 'active', 'active', 'active'])
+		expect(lookup).toHaveBeenCalledTimes(1)
+	})
+
 	it('is false for a banned user until the ban expires', async () => {
 		const user = await insertTestUser()
 		const { cookie } = await createTestSession(user.id)

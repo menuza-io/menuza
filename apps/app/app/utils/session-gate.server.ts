@@ -19,6 +19,8 @@ export async function hasActiveSession(request: Request): Promise<boolean> {
 	return (await sessionStatus(request)) === 'active'
 }
 
+type SessionGateStatus = 'active' | 'none' | 'unavailable'
+
 /**
  * Like {@link hasActiveSession}, but tells a failed database lookup
  * (`unavailable`) apart from no session (`none`), for callers that would
@@ -26,7 +28,10 @@ export async function hasActiveSession(request: Request): Promise<boolean> {
  */
 export async function sessionStatus(
 	request: Request,
-): Promise<'active' | 'none' | 'unavailable'> {
+	options?: {
+		lookup?: (sessionId: string, now: number) => Promise<SessionGateStatus>
+	},
+): Promise<SessionGateStatus> {
 	const cookie = request.headers.get('cookie')
 	if (!cookie) return 'none'
 
@@ -44,6 +49,35 @@ export async function sessionStatus(
 	if (cachedAt !== undefined && now - cachedAt < POSITIVE_CACHE_MS)
 		return 'active'
 
+	// Deduplicate concurrent checks for the same session (e.g. a navigation
+	// fetching 10+ `/assets/app/*.js` chunks in parallel after a cache miss)
+	// so only one database query runs per isolate.
+	const pending = inFlight.get(sessionId)
+	if (pending) return pending
+
+	const runLookup = options?.lookup ?? lookupSessionStatus
+	const lookup = runLookup(sessionId, now)
+		.then((status) => {
+			if (status === 'active') {
+				if (positiveCache.size >= MAX_CACHE_ENTRIES) {
+					const oldest = positiveCache.keys().next().value
+					if (oldest !== undefined) positiveCache.delete(oldest)
+				}
+				positiveCache.set(sessionId, now)
+			}
+			return status
+		})
+		.finally(() => {
+			inFlight.delete(sessionId)
+		})
+	inFlight.set(sessionId, lookup)
+	return lookup
+}
+
+async function lookupSessionStatus(
+	sessionId: string,
+	now: number,
+): Promise<SessionGateStatus> {
 	try {
 		const [row] = await db
 			.select({
@@ -66,19 +100,16 @@ export async function sessionStatus(
 		return 'unavailable'
 	}
 
-	if (positiveCache.size >= MAX_CACHE_ENTRIES) {
-		const oldest = positiveCache.keys().next().value
-		if (oldest !== undefined) positiveCache.delete(oldest)
-	}
-	positiveCache.set(sessionId, now)
 	return 'active'
 }
 
-export const POSITIVE_CACHE_MS = 30_000
+export const POSITIVE_CACHE_MS = 5 * 60_000
 const MAX_CACHE_ENTRIES = 1_000
 const positiveCache = new Map<string, number>()
+const inFlight = new Map<string, Promise<SessionGateStatus>>()
 
 /** Test helper. */
 export function clearSessionGateCache() {
 	positiveCache.clear()
+	inFlight.clear()
 }
