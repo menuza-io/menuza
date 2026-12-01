@@ -8,6 +8,8 @@
   "types": "./index.ts",
   "exports": {
     "./mailbox": "./src/mailbox.ts",
+    "./money": "./src/money.ts",
+    "./money-format": "./src/money-format.ts",
     "./phone": "./src/phone.ts",
     "./ascii-digits": "./src/ascii-digits.ts",
     "./chat": "./src/chat.ts",
