@@ -63,7 +63,7 @@ export async function action({ request }: Route.ActionArgs) {
 			? byIp
 			: await (async () => {
 					const byAddress = await checkRateLimit(
-						{ type: 'token', value: `onboarding:${email.toLowerCase()}` },
+						{ type: 'token', value: `signup:${email.toLowerCase()}` },
 						RESEND_CODE_ADDRESS_RATE_LIMIT,
 					)
 					return !byAddress.allowed ? byAddress : null
