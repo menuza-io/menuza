@@ -231,11 +231,7 @@ async function detectRedirectCycle(
 
 const CreateRedirectSchema = z.object({
 	fromPath: z.string().trim().min(1, 'Source path is required'),
-	toPath: z
-		.string()
-		.trim()
-		.min(1, 'Destination is required')
-		.refine(isValidRedirectDestination, REDIRECT_DESTINATION_ERROR),
+	toPath: z.string().trim().min(1, 'Destination is required'),
 	statusCode: z.coerce
 		.number()
 		.refine((val) => val === 301 || val === 302, 'Must be 301 or 302'),
@@ -245,11 +241,7 @@ const CreateRedirectSchema = z.object({
 const UpdateRedirectSchema = z.object({
 	id: z.string().min(1),
 	fromPath: z.string().trim().min(1, 'Source path is required'),
-	toPath: z
-		.string()
-		.trim()
-		.min(1, 'Destination is required')
-		.refine(isValidRedirectDestination, REDIRECT_DESTINATION_ERROR),
+	toPath: z.string().trim().min(1, 'Destination is required'),
 	statusCode: z.coerce
 		.number()
 		.refine((val) => val === 301 || val === 302, 'Must be 301 or 302'),
@@ -289,8 +281,14 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		}
 
+		const platformUrl = new URL(request.url)
+		const platformHost = `${organization.slug}.${platformUrl.hostname.replace(/^app\./, '')}`
 		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
-			siteHosts: siteHostsOf(organization),
+			siteHosts: siteHostsOf({
+				slug: organization.slug,
+				customDomain: organization.customDomain,
+				platformHost,
+			}),
 		})
 		if (!destinationCheck.ok) {
 			return Response.json(
@@ -402,8 +400,14 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		}
 
+		const platformUrl = new URL(request.url)
+		const platformHost = `${organization.slug}.${platformUrl.hostname.replace(/^app\./, '')}`
 		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
-			siteHosts: siteHostsOf(organization),
+			siteHosts: siteHostsOf({
+				slug: organization.slug,
+				customDomain: organization.customDomain,
+				platformHost,
+			}),
 		})
 		if (!destinationCheck.ok) {
 			return Response.json(
