@@ -133,6 +133,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -166,6 +167,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -194,6 +196,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -222,6 +225,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -245,6 +249,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -270,6 +275,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -311,6 +317,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -437,6 +444,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -509,6 +517,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -540,6 +549,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}
@@ -586,6 +596,7 @@ export class JWTAuthApi {
 					success: false,
 					error: response.error,
 					message: response.message,
+					retryAfterSeconds: response.retryAfterSeconds,
 					status: response.status,
 				}
 			}

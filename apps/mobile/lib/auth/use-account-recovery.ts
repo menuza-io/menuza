@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { jwtAuthApi } from '../api'
 import {
-	type AuthFlowError,
+	AuthFlowError,
 	failureFromResponse,
 	RESEND_COOLDOWN_SECONDS,
 	useResendCooldown,
@@ -62,14 +62,27 @@ export function useForgotPassword() {
 	const [isSending, setIsSending] = useState(false)
 	const [requestedFor, setRequestedFor] = useState<string | null>(null)
 	const [error, setError] = useState<AuthFlowError | null>(null)
+	const generation = useRef(0)
 
 	const request = useCallback(
 		async (email: string): Promise<boolean> => {
-			if (isSending || !cooldown.ready) return false
+			if (isSending) return false
+			if (!cooldown.ready) {
+				setError(
+					new AuthFlowError(
+						'rate_limited',
+						'Too many requests',
+						cooldown.secondsLeft,
+					),
+				)
+				return false
+			}
+			const runId = ++generation.current
 			setIsSending(true)
 			setError(null)
 			try {
 				const response = await jwtAuthApi.forgotPassword(email)
+				if (generation.current !== runId) return false
 				if (!response.success) {
 					const failure = failureFromResponse(response)
 					if (failure.kind === 'rate_limited') {
@@ -82,7 +95,9 @@ export function useForgotPassword() {
 				cooldown.start(response.data?.resendAvailableInSeconds)
 				return true
 			} finally {
-				setIsSending(false)
+				if (generation.current === runId) {
+					setIsSending(false)
+				}
 			}
 		},
 		[cooldown, isSending],
@@ -96,6 +111,8 @@ export function useForgotPassword() {
 		secondsLeft: cooldown.secondsLeft,
 		canSend: cooldown.ready && !isSending,
 		reset: useCallback(() => {
+			generation.current += 1
+			setIsSending(false)
 			setRequestedFor(null)
 			setError(null)
 		}, []),

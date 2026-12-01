@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({ startSignup: vi.fn() }))
 
 vi.mock('@repo/security', () => ({
 	checkHoneypot: vi.fn().mockResolvedValue(undefined),
+	getClientIp: vi.fn(() => '203.0.113.9'),
 }))
 vi.mock('#app/utils/auth/account-emails.server.tsx', () => ({
 	startSignup: mocks.startSignup,
@@ -69,7 +70,7 @@ describe('auth.signup API action (#346)', () => {
 
 	it('says when the email could not be sent', async () => {
 		mocks.startSignup.mockResolvedValue({ ok: false, message: 'provider down' })
-		const response = await post('testuser@example.com')
+		const response = await post('fail@example.com')
 		expect(response.init.status).toBe(502)
 		expect(response.data).toMatchObject({
 			success: false,

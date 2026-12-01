@@ -58,17 +58,21 @@ export async function action({ request }: Route.ActionArgs) {
 		}
 		const { email, type } = parsed.data
 
-		const [byAddress, byIp] = await Promise.all([
-			checkRateLimit(
-				{ type: 'token', value: `${type}:${email.toLowerCase()}` },
-				RESEND_CODE_ADDRESS_RATE_LIMIT,
-			),
-			checkRateLimit(
-				{ type: 'ip', value: getClientIp(request) },
-				RESEND_CODE_IP_RATE_LIMIT,
-			),
-		])
-		const blocked = !byAddress.allowed ? byAddress : !byIp.allowed ? byIp : null
+		// Check IP limit before address limit so a blocked IP cannot burn a
+		// target address's 60-second cooldown budget.
+		const byIp = await checkRateLimit(
+			{ type: 'ip', value: getClientIp(request) },
+			RESEND_CODE_IP_RATE_LIMIT,
+		)
+		const blocked = !byIp.allowed
+			? byIp
+			: await (async () => {
+					const byAddress = await checkRateLimit(
+						{ type: 'token', value: `${type}:${email.toLowerCase()}` },
+						RESEND_CODE_ADDRESS_RATE_LIMIT,
+					)
+					return !byAddress.allowed ? byAddress : null
+				})()
 		if (blocked) {
 			const retryAfter = Math.max(
 				1,
@@ -85,12 +89,16 @@ export async function action({ request }: Route.ActionArgs) {
 			)
 		}
 
-		const started =
-			type === 'onboarding'
-				? await startSignup({ request, email })
-				: await startPasswordReset({ request, usernameOrEmail: email })
-		if (!started.ok) {
-			console.error('Resend code email failed to send', { type })
+		try {
+			const started =
+				type === 'onboarding'
+					? await startSignup({ request, email })
+					: await startPasswordReset({ request, usernameOrEmail: email })
+			if (!started.ok) {
+				console.error('Resend code email failed to send', { type })
+			}
+		} catch (sendError) {
+			console.error('Resend code email threw:', { type, error: sendError })
 		}
 		return data({
 			success: true,

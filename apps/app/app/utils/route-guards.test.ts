@@ -114,6 +114,10 @@ const PUBLIC_ROUTES: Record<string, string> = {
 		'mobile onboarding; needs the verified onboarding email session',
 	'api+/auth.refresh.ts':
 		'mobile token refresh; the refresh token is the credential',
+	'api+/auth.forgot-password.ts':
+		'mobile password reset; rate-limited and account-existence neutral',
+	'api+/auth.resend-code.ts':
+		'mobile verification code resend; rate-limited and account-existence neutral',
 	'api+/auth.signup.ts': 'mobile sign-up; honeypot and email verification',
 	'api+/auth.verify.ts': 'mobile one-time code verification',
 	'api+/health.ts': 'liveness probe, no data',

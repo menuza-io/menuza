@@ -140,10 +140,14 @@ export default function ForgotPasswordScreen() {
 
 							<Button
 								onPress={() => handleSubmit(onSubmit)()}
-								disabled={!isValid || isSending}
+								disabled={!isValid || !canSend}
 								className="mt-2"
 							>
-								{isSending ? t`Sending...` : t`Send reset link`}
+								{isSending
+									? t`Sending...`
+									: secondsLeft > 0
+										? t`Send again in ${secondsLeft}s`
+										: t`Send reset link`}
 							</Button>
 						</View>
 					)}

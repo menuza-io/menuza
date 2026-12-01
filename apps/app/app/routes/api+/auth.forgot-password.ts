@@ -52,17 +52,21 @@ export async function action({ request }: Route.ActionArgs) {
 		}
 		const email = parsed.data.email
 
-		const [byIp, byAddress] = await Promise.all([
-			checkRateLimit(
-				{ type: 'ip', value: getClientIp(request) },
-				FORGOT_PASSWORD_RATE_LIMIT,
-			),
-			checkRateLimit(
-				{ type: 'token', value: `reset-password:${email.toLowerCase()}` },
-				RESEND_CODE_ADDRESS_RATE_LIMIT,
-			),
-		])
-		const blocked = !byIp.allowed ? byIp : !byAddress.allowed ? byAddress : null
+		// Check IP limit before address limit so a blocked IP cannot burn a
+		// target address's 60-second cooldown budget.
+		const byIp = await checkRateLimit(
+			{ type: 'ip', value: getClientIp(request) },
+			FORGOT_PASSWORD_RATE_LIMIT,
+		)
+		const blocked = !byIp.allowed
+			? byIp
+			: await (async () => {
+					const byAddress = await checkRateLimit(
+						{ type: 'token', value: `reset-password:${email.toLowerCase()}` },
+						RESEND_CODE_ADDRESS_RATE_LIMIT,
+					)
+					return !byAddress.allowed ? byAddress : null
+				})()
 		if (blocked) {
 			const retryAfter = Math.max(
 				1,
@@ -79,14 +83,18 @@ export async function action({ request }: Route.ActionArgs) {
 			)
 		}
 
-		const started = await startPasswordReset({
-			request,
-			usernameOrEmail: email,
-		})
-		if (!started.ok) {
-			// Only an address with an account can reach a send failure, so the
-			// message stays generic and the detail goes to the log (no address).
-			console.error('Password reset email failed to send')
+		try {
+			const started = await startPasswordReset({
+				request,
+				usernameOrEmail: email,
+			})
+			if (!started.ok) {
+				// Only an address with an account can reach a send failure, so the
+				// message stays generic and the detail goes to the log (no address).
+				console.error('Password reset email failed to send')
+			}
+		} catch (sendError) {
+			console.error('Password reset email threw:', sendError)
 		}
 		return data({
 			success: true,
