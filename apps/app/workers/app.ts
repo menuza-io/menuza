@@ -49,44 +49,17 @@ let requestHandlerPromise: Promise<RequestHandler> | undefined
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext) {
 		applyWorkerEnv(env)
-		installDevS3Mock(env)
-		const [
-			cacheModule,
-			databaseModule,
-			linguiModule,
-			siteDataModule,
-			tenantApiModule,
-			chatNamespaceModule,
-			chatUpgradeModule,
-			privateClientCodeModule,
-			sessionGateModule,
-		] = await Promise.all([
-			import('@repo/cache'),
-			import('@repo/database'),
-			import('../app/modules/lingui/lingui.server.ts'),
-			import('../app/utils/sites/kv-cache.server.ts'),
-			import('../app/utils/tenant-api-service.server.ts'),
-			import('../app/utils/chat/namespace.server.ts'),
-			import('../app/utils/chat/upgrade.server.ts'),
-			import('../app/utils/private-client-code.server.ts'),
-			import('../app/utils/session-gate.server.ts'),
-		])
-		requestHandlerPromise ??= import('virtual:react-router/server-build').then(
-			(build) => {
-				// The server build initializes Varlock before route modules load.
-				// Reapply bindings after that bootstrap so runtime values still win.
-				applyWorkerEnv(env)
-				return createRequestHandler(build, import.meta.env.MODE)
-			},
-		)
-		requestHandler ??= await requestHandlerPromise
+
+		// Fast-path `/assets/app/*` and `/assets/manifest-*` before loading the
+		// full React Router server build and unrelated app modules, so static JS
+		// chunks never wait for SSR initialization on a cold isolate.
+		const [databaseModule, privateClientCodeModule, sessionGateModule] =
+			await Promise.all([
+				import('@repo/database'),
+				import('../app/utils/private-client-code.server.ts'),
+				import('../app/utils/session-gate.server.ts'),
+			])
 		databaseModule.bindCloudflareD1(env.DB)
-		cacheModule.bindCacheKV(env.CACHE)
-		siteDataModule.bindSiteDataKV((env as any).SITES_DATA_KV)
-		if ((env as any).TENANT_API) {
-			tenantApiModule.bindTenantApiService((env as any).TENANT_API)
-		}
-		chatNamespaceModule.bindChatNamespace(env.CHAT_ORG)
 
 		// Logged-in UI code (`/assets/app/*`) needs a valid session; logged-out
 		// visitors get a 404, and `/__manifest` never names private routes to
@@ -97,6 +70,38 @@ export default {
 			hasSession: hasActiveSession,
 		})
 		if (gatedAsset) return gatedAsset
+
+		installDevS3Mock(env)
+		const [
+			cacheModule,
+			linguiModule,
+			siteDataModule,
+			tenantApiModule,
+			chatNamespaceModule,
+			chatUpgradeModule,
+		] = await Promise.all([
+			import('@repo/cache'),
+			import('../app/modules/lingui/lingui.server.ts'),
+			import('../app/utils/sites/kv-cache.server.ts'),
+			import('../app/utils/tenant-api-service.server.ts'),
+			import('../app/utils/chat/namespace.server.ts'),
+			import('../app/utils/chat/upgrade.server.ts'),
+		])
+		requestHandlerPromise ??= import('virtual:react-router/server-build').then(
+			(build) => {
+				// The server build initializes Varlock before route modules load.
+				// Reapply bindings after that bootstrap so runtime values still win.
+				applyWorkerEnv(env)
+				return createRequestHandler(build, import.meta.env.MODE)
+			},
+		)
+		requestHandler ??= await requestHandlerPromise
+		cacheModule.bindCacheKV(env.CACHE)
+		siteDataModule.bindSiteDataKV((env as any).SITES_DATA_KV)
+		if ((env as any).TENANT_API) {
+			tenantApiModule.bindTenantApiService((env as any).TENANT_API)
+		}
+		chatNamespaceModule.bindChatNamespace(env.CHAT_ORG)
 
 		// Chat WebSockets bypass the React Router handler: they are authenticated
 		// here and forwarded to the organization's Durable Object.
@@ -109,7 +114,13 @@ export default {
 		const limited = await rateLimitCredentialRoutes(request)
 		if (limited) return limited
 
-		await linguiModule.ensureLinguiRequestLocale(request)
+		// `/__manifest` only returns route metadata JSON and never uses Lingui.
+		const isRouteDiscovery =
+			new URL(request.url).pathname ===
+			privateClientCodeModule.ROUTE_DISCOVERY_PATH
+		if (!isRouteDiscovery) {
+			await linguiModule.ensureLinguiRequestLocale(request)
+		}
 
 		const loadContext = new RouterContextProvider()
 		loadContext.set(cloudflareContext, { env, ctx })

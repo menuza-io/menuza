@@ -54,6 +54,7 @@ export function NavSecondary({
 									item.url ? (
 										<Link
 											to={item.url}
+											prefetch={item.target ? 'none' : 'intent'}
 											target={item.target}
 											rel={
 												item.target === '_blank'

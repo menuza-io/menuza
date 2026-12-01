@@ -23,6 +23,7 @@ export function ChatSidebarLink({
 	return (
 		<Link
 			to={`/${orgSlug}/chat`}
+			prefetch="intent"
 			aria-label={ariaLabel}
 			title={ariaLabel}
 			aria-current={isActive ? 'page' : undefined}

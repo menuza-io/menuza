@@ -132,7 +132,9 @@ export function NavMain({
 													<DropdownMenuItem
 														key={subItem.title}
 														render={
-															<Link to={subItem.url}>{subItem.title}</Link>
+															<Link to={subItem.url} prefetch="intent">
+																{subItem.title}
+															</Link>
 														}
 													></DropdownMenuItem>
 												))}
@@ -179,7 +181,7 @@ export function NavMain({
 														<SidebarMenuSubItem key={subItem.title}>
 															<SidebarMenuSubButton
 																render={
-																	<Link to={subItem.url}>
+																	<Link to={subItem.url} prefetch="intent">
 																		<WeightLabel active={subItem.isActive}>
 																			{subItem.title}
 																		</WeightLabel>
@@ -196,7 +198,11 @@ export function NavMain({
 								) : (
 									<SidebarMenuButton
 										render={
-											<Link to={item.url} className="flex items-center">
+											<Link
+												to={item.url}
+												prefetch="intent"
+												className="flex items-center"
+											>
 												{item.icon && (
 													<span className="flex shrink-0 items-center justify-center group-data-[collapsible=icon]:size-4">
 														<item.icon
