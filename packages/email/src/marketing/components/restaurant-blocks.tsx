@@ -11,7 +11,6 @@ import {
 	EMAIL_COUPON_BUTTON_PATH,
 	emailImageUrl,
 	emailSiteUrl,
-	formatEmailPrice,
 	orderButtonLabel,
 	type EmailCouponBlock,
 	type EmailMenuItemBlock,
@@ -19,6 +18,7 @@ import {
 import { type EmailTheme } from '@repo/common/email-theme'
 import { type CSSProperties } from 'react'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * The restaurant vertical's block views: a row of dishes and a coupon box.
  * Every string is rendered as a React text child (escaped by the renderer) and
@@ -132,7 +132,7 @@ export function MenuItemBlockView({
 										textAlign: start,
 									}}
 								>
-									{formatEmailPrice(item.priceMinor!, item.currency, locale)}
+									{formatMinor(item.priceMinor!, item.currency, locale)}
 								</Text>
 							) : null}
 							{href ? (

@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type FoodCostStatus,
 	listItemsResultSchema,
@@ -39,11 +40,7 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import {
-	entryStep,
-	formatMoney,
-	unitChoices,
-} from '#app/utils/inventory/format.ts'
+import { entryStep, unitChoices } from '#app/utils/inventory/format.ts'
 import {
 	isRecipesUnavailable,
 	isStaleVersion,
@@ -718,7 +715,7 @@ export function RecipeSummary({
 }) {
 	const { i18n } = useLingui()
 	const money = (minor: number) =>
-		formatMoney(minor, view.currency || currency, i18n.locale)
+		formatMinor(minor, view.currency || currency, i18n.locale)
 	// Without the cost grant the region sends no money: say nothing about it.
 	if (!view.showMoney && view.state !== 'unknown' && view.state !== 'invalid') {
 		return null

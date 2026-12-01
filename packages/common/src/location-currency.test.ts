@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-	formatLocationPrice,
-	getLocationCurrency,
-} from './location-currency.ts'
+import { getLocationCurrency } from './location-currency.ts'
 
 describe('getLocationCurrency', () => {
 	it('resolves SAR for Saudi addresses', () => {
@@ -102,30 +99,5 @@ describe('getLocationCurrency', () => {
 		expect(getLocationCurrency(undefined)).toBe('USD')
 		expect(getLocationCurrency('')).toBe('USD')
 		expect(getLocationCurrency('invalid json')).toBe('USD')
-	})
-})
-
-describe('formatLocationPrice', () => {
-	it('formats Saudi Riyals with the requested locale', () => {
-		for (const locale of ['en', 'ar']) {
-			expect(formatLocationPrice(18, 'SAR', locale)).toBe(
-				new Intl.NumberFormat(locale, {
-					style: 'currency',
-					currency: 'SAR',
-				}).format(18),
-			)
-		}
-	})
-	it('formats prices with standard $ prefix across locales', () => {
-		expect(formatLocationPrice(18, 'USD', 'en')).toBe('$18.00')
-		expect(formatLocationPrice(18, 'USD', 'ar')).toBe('$18.00')
-		expect(formatLocationPrice(22.5, 'CAD', 'en')).toBe('$22.50')
-		expect(formatLocationPrice(22.5, 'CAD', 'ar')).toBe('$22.50')
-		expect(formatLocationPrice(3.5, 'USD', 'ar')).toBe('$3.50')
-		expect(formatLocationPrice(0, 'USD', 'ar')).toBe('$0.00')
-	})
-
-	it('handles negative numbers safely', () => {
-		expect(formatLocationPrice(-5.25, 'USD', 'en')).toBe('-$5.25')
 	})
 })

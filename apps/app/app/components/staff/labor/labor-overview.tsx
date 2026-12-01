@@ -1,5 +1,6 @@
 import { Trans, plural } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { cn } from '@repo/ui'
 import { Button } from '@repo/ui/button'
 import { Frame } from '@repo/ui/frame'
@@ -28,7 +29,6 @@ import {
 	moneyIn,
 	SOURCE_NOTES,
 } from '#app/utils/staffing/labor-view.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
 import { formatDateLabel } from '#app/utils/staffing/timesheet-view.ts'
 import { MoneyLines, ShareValue, useSourceName } from './labor-parts.tsx'
 
@@ -385,14 +385,14 @@ function Figures({
 				</Figure>
 				<Figure term={<Trans>Wages (estimate)</Trans>}>
 					{row ? (
-						formatMoneyMinor(row.costMinor, row.currency, locale)
+						formatMinor(row.costMinor, row.currency, locale)
 					) : (
 						<EmptyValue />
 					)}
 				</Figure>
 				<Figure term={<Trans>Sales</Trans>}>
 					{row && row.salesMinor !== null ? (
-						formatMoneyMinor(row.salesMinor, row.currency, locale)
+						formatMinor(row.salesMinor, row.currency, locale)
 					) : (
 						<EmptyValue />
 					)}
@@ -419,7 +419,7 @@ function Figures({
 				</Figure>
 				{row && row.salesPerLaborHourMinor !== null ? (
 					<Figure term={<Trans>Sales per labor hour</Trans>}>
-						{formatMoneyMinor(row.salesPerLaborHourMinor, row.currency, locale)}
+						{formatMinor(row.salesPerLaborHourMinor, row.currency, locale)}
 					</Figure>
 				) : null}
 			</div>

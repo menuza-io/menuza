@@ -1,5 +1,6 @@
 import { Trans, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Checkbox } from '@repo/ui/checkbox'
 import { Item, ItemContent, ItemGroup } from '@repo/ui/item'
 import {
@@ -14,7 +15,6 @@ import {
 } from '@repo/ui/table'
 import { Link } from 'react-router'
 import { EmptyValue } from '#app/components/staff/empty-value.tsx'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
 import { formatClockTime } from '#app/utils/staffing/timeclock-format.ts'
 import { type TimesheetCardRow } from '#app/utils/staffing/timesheet-types.ts'
 import {
@@ -69,7 +69,7 @@ function useCardText(locale: string) {
 			if (!money || money.payMinor === null || money.currency === null) {
 				return null
 			}
-			return formatMoneyMinor(money.payMinor, money.currency, locale)
+			return formatMinor(money.payMinor, money.currency, locale)
 		},
 		unpriced: _(t`No rate`),
 	}
@@ -79,7 +79,7 @@ function totalPay(totals: RowTotals, locale: string): string | null {
 	if (!totals.payMinorByCurrency) return null
 	const parts = Object.entries(totals.payMinorByCurrency)
 		.sort(([a], [b]) => a.localeCompare(b))
-		.map(([currency, minor]) => formatMoneyMinor(minor, currency, locale))
+		.map(([currency, minor]) => formatMinor(minor, currency, locale))
 	return parts.length > 0 ? parts.join(' + ') : null
 }
 

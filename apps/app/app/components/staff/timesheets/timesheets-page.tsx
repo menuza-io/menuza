@@ -1,5 +1,6 @@
 import { Trans, plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { pickLocalized } from '@repo/common/site-locales'
 import { STAFFING_PERMISSIONS as P } from '@repo/staffing'
 import { useDirection } from '@repo/ui'
@@ -41,7 +42,6 @@ import { useIsNarrow } from '#app/hooks/use-container-width.ts'
 import { useLiveNow, useVisiblePolling } from '#app/hooks/use-live-clock.ts'
 import { useStaffClient, useStaffQuery } from '#app/hooks/use-staff-client.ts'
 import { downloadCsv } from '#app/utils/staffing/roster-export.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
 import { positionsSchema } from '#app/utils/staffing/staff-types.ts'
 import { reviewCard, runBatchOp } from '#app/utils/staffing/timesheet-api.ts'
 import {
@@ -573,7 +573,7 @@ export function TimesheetsPage({
 		data?.labor && Object.keys(data.labor.payMinorByCurrency).length > 0
 			? Object.entries(data.labor.payMinorByCurrency)
 					.sort(([a], [b]) => a.localeCompare(b))
-					.map(([currency, minor]) => formatMoneyMinor(minor, currency, locale))
+					.map(([currency, minor]) => formatMinor(minor, currency, locale))
 					.join(' + ')
 			: null
 

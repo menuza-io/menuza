@@ -1,6 +1,7 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	LOYALTY_PERMISSIONS,
 	type LoyaltyOperatorProgram,
@@ -39,7 +40,6 @@ import {
 import {
 	dateInTimeZone,
 	formatBpPercent,
-	formatLoyaltyMoney,
 } from '#app/utils/loyalty/loyalty-view.ts'
 import { LOYALTY_SECTION_REQUIREMENTS } from '#app/utils/loyalty/sections.ts'
 import { type Route } from './+types/overview.ts'
@@ -166,10 +166,10 @@ export default function LoyaltyOverviewRoute() {
 	const earnPoints = earning?.points ?? 0
 	const spendStep =
 		config && earning?.method === 'spend'
-			? formatLoyaltyMoney(earning.perMinor, config.currency, i18n.locale)
+			? formatMinor(earning.perMinor, config.currency, i18n.locale)
 			: ''
 	const minimumSpend = config
-		? formatLoyaltyMoney(config.minimumSpendMinor, config.currency, i18n.locale)
+		? formatMinor(config.minimumSpendMinor, config.currency, i18n.locale)
 		: ''
 	const rewardName = cheapestReward?.definition.name ?? ''
 	const rewardCost = cheapestReward?.definition.pointsCost ?? 0
@@ -310,7 +310,7 @@ export default function LoyaltyOverviewRoute() {
 										<Trans>Minimum qualifying spend</Trans>
 									</dt>
 									<dd dir="ltr">
-										{formatLoyaltyMoney(
+										{formatMinor(
 											config.minimumSpendMinor,
 											config.currency,
 											i18n.locale,
@@ -498,7 +498,7 @@ export default function LoyaltyOverviewRoute() {
 								label={<Trans>Customer revenue</Trans>}
 								value={
 									<span dir="ltr" data-testid="loyalty-metric-revenue">
-										{formatLoyaltyMoney(
+										{formatMinor(
 											report.purchases.customerRevenueMinor,
 											report.currency,
 											i18n.locale,
@@ -531,7 +531,7 @@ export default function LoyaltyOverviewRoute() {
 											<Trans>Average order value</Trans>
 										</dt>
 										<dd dir="ltr">
-											{formatLoyaltyMoney(
+											{formatMinor(
 												report.purchases.averageOrderValueMinor,
 												report.currency,
 												i18n.locale,
@@ -573,7 +573,7 @@ export default function LoyaltyOverviewRoute() {
 											<Trans>Discount cost</Trans>
 										</dt>
 										<dd dir="ltr">
-											{formatLoyaltyMoney(
+											{formatMinor(
 												report.redemptions.discountCostMinor,
 												report.currency,
 												i18n.locale,

@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { ACTIVE_LOCATION_PARAM } from '@repo/common/active-location'
 import {
 	inventoryLocationSettingsSchema,
 	inventorySettingsSchema,
@@ -75,7 +76,6 @@ export default function InventorySettingsRoute() {
 		canManageSettings,
 		purchasingEnabled,
 		currency,
-		locations,
 	} = useInventoryLayoutData()
 	const location = useLocation()
 	// Undefined when the route renders without its loader (tests, previews).
@@ -86,11 +86,12 @@ export default function InventorySettingsRoute() {
 	const settings = useInventoryQuery('/settings', inventorySettingsSchema)
 	const { reload } = settings
 
-	const locParam = new URLSearchParams(location.search).get('locationId')
-	const search =
-		locations.length > 1 && locParam
-			? `?locationId=${encodeURIComponent(locParam)}`
-			: ''
+	const locParam = new URLSearchParams(location.search).get(
+		ACTIVE_LOCATION_PARAM,
+	)
+	const search = locParam
+		? `?${ACTIVE_LOCATION_PARAM}=${encodeURIComponent(locParam)}`
+		: ''
 	const stockPath = inventoryTabPath(orgSlug, 'stock')
 
 	const [unitSystem, setUnitSystem] = useState<UnitSystem>('metric')

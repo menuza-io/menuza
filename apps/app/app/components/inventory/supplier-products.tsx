@@ -1,6 +1,7 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type InventoryBaseUnit,
 	type PriceHistoryEntry,
@@ -36,7 +37,7 @@ import { ItemPicker } from '#app/components/inventory/item-picker.tsx'
 import { useItemBaseUnits } from '#app/components/inventory/use-item-base-units.ts'
 import { TextField } from '#app/components/staff/controls.tsx'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
-import { defaultEntryUnit, formatMoney } from '#app/utils/inventory/format.ts'
+import { defaultEntryUnit } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -187,7 +188,7 @@ export function SupplierProducts({
 												<>
 													{' · '}
 													<bdi dir="ltr">
-														{formatMoney(
+														{formatMinor(
 															product.priceMinor,
 															product.currency ?? currency,
 															i18n.locale,
@@ -409,7 +410,7 @@ function PriceHistoryDialog({
 									</span>
 								</div>
 								<bdi dir="ltr" className="font-medium tabular-nums">
-									{formatMoney(
+									{formatMinor(
 										entry.priceMinor,
 										entry.currency || currency,
 										i18n.locale,

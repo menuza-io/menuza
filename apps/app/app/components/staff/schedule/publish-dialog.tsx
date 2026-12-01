@@ -1,5 +1,6 @@
 import { Plural, Trans, plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { type ScheduleNotifyMode } from '@repo/staffing'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -30,8 +31,10 @@ import {
 	formatDuration,
 	summarizePublish,
 } from '#app/utils/staffing/schedule-view.ts'
-import { StaffApiError, type StaffClient  } from '#app/utils/staffing/staff-client.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
+import {
+	StaffApiError,
+	type StaffClient,
+} from '#app/utils/staffing/staff-client.ts'
 import { formatPeriodLabel } from '#app/utils/staffing/timesheet-view.ts'
 import { HourCapBreaches } from './hour-cap-breaches.tsx'
 import { NotReachedList, usePersonName } from './notice-lists.tsx'
@@ -92,7 +95,10 @@ export function PublishDialog({
 				})
 			} catch (error) {
 				// Over an hour cap: nothing was published. Show who, and ask why.
-				if (error instanceof StaffApiError && error.code === 'hour_caps_exceeded') {
+				if (
+					error instanceof StaffApiError &&
+					error.code === 'hour_caps_exceeded'
+				) {
 					const parsed = hourCapRefusalSchema.safeParse(error.details)
 					if (parsed.success) {
 						setCaps(parsed.data)
@@ -175,7 +181,7 @@ export function PublishDialog({
 								<SummaryRow label={_(t`Estimated labor cost`)}>
 									{Object.entries(summary.costMinorByCurrency)
 										.map(([currency, minor]) =>
-											formatMoneyMinor(minor, currency, locale),
+											formatMinor(minor, currency, locale),
 										)
 										.join(' · ')}
 								</SummaryRow>

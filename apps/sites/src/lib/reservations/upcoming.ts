@@ -3,7 +3,7 @@ import { type ReservationLabels } from './labels.ts'
 import { formatClock, formatDateLong } from './time.ts'
 import { guestsLabel, secondaryButtonClass, statusLabel } from './ui.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 export type UpcomingDeps = {
 	api: ReservationsApi

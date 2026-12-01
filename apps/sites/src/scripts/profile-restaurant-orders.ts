@@ -5,7 +5,7 @@ import {
 import { getLocalizedMenuValue } from '@repo/common/menu-types'
 import { reorderHref } from './reorder'
 import { redirectToLogin, tenantFetch } from '~/lib/client-auth'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 
 /**
  * Profile, Orders (#112): the signed-in guest's restaurant orders, newest
@@ -106,7 +106,7 @@ function renderDetail(
 			el(
 				'span',
 				'shrink-0 tabular-nums',
-				formatMoney(line.totalCents / 100, receipt.currency, locale),
+				formatMajor(line.totalCents / 100, receipt.currency, locale),
 			),
 		)
 		list.appendChild(row)
@@ -126,7 +126,7 @@ function renderDetail(
 			el(
 				'span',
 				'tabular-nums',
-				formatMoney(cents / 100, receipt.currency, locale),
+				formatMajor(cents / 100, receipt.currency, locale),
 			),
 		)
 		box.appendChild(row)
@@ -194,7 +194,7 @@ export function renderOrderRow(
 		el(
 			'span',
 			'tabular-nums text-foreground',
-			formatMoney(order.totalCents / 100, order.currency, locale),
+			formatMajor(order.totalCents / 100, order.currency, locale),
 		),
 	)
 	const detailPanel = el('div', 'hidden')

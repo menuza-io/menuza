@@ -8,8 +8,8 @@ import {
 import { type LoyaltyLabels } from '~/lib/loyalty/labels'
 import { type LoyaltyClient } from '~/lib/loyalty-client'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
-import { formatMinor } from '~/lib/reservations/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
+import { formatMinor } from '@repo/common/money-format'
 
 export type RewardsBlockConfig = {
 	heading?: string

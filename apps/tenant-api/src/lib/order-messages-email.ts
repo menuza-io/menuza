@@ -12,13 +12,13 @@ import { orderCopyFor } from './order-messages-copy/index.ts'
 import { fillCopy } from './reservations-copy/index.ts'
 import {
 	escapeHtml,
-	formatMoney,
 	formatWhen,
 	normalizeReservationLocale,
 	type ReservationEmailLocale,
 	type ReservationEmailTheme,
 } from './reservations-email.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Guest order messages as plain HTML strings, built the way reservation emails
  * are (`reservations-email.ts`): tenant-api also runs inside a Durable Object,
@@ -240,7 +240,7 @@ export function renderOrderEmail(input: OrderEmailInput): RenderedOrderEmail {
 			values,
 		)}`,
 	}
-	const money = (cents: number) => formatMoney(cents, order.currency, locale)
+	const money = (cents: number) => formatMinor(cents, order.currency, locale)
 
 	const rows: Array<[string, string]> = [
 		[labels.order, order.number],

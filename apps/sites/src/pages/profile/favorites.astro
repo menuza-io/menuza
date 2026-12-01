@@ -11,7 +11,7 @@ import {
 	lowestAvailablePrice,
 } from '~/lib/ordering/catalog'
 import { buildChannelMenuCategories } from '~/lib/ordering/menu-channel'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 import { fetchPublishedSiteMenu } from '~/lib/org'
 
 const organization = Astro.locals.organization
@@ -48,7 +48,7 @@ const catalog = flattenItems(categories).map((item) => ({
 	id: item.id,
 	name: getLocalizedMenuValue(item.displayName, requestedLocale, defaultLocale),
 	imageUrl: item.imageUrl ?? null,
-	priceLabel: formatMoney(lowestAvailablePrice(item), currency, requestedLocale),
+	priceLabel: formatMajor(lowestAvailablePrice(item), currency, requestedLocale),
 	soldOut: isItemSoldOut(item),
 }))
 const menuHref = getLocaleHref('/menu', requestedLocale, requestedLocale, defaultLocale)

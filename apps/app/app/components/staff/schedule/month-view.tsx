@@ -1,5 +1,6 @@
 import { Plural, Trans, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { cn } from '@repo/ui'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -15,7 +16,6 @@ import {
 	sevenDays,
 } from '#app/utils/staffing/schedule-view.ts'
 import { type StaffClient } from '#app/utils/staffing/staff-client.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
 import { formatDateLabel } from '#app/utils/staffing/timesheet-view.ts'
 
 type MonthState =
@@ -195,7 +195,7 @@ export function MonthView({
 														key={currency}
 														className="text-muted-foreground hidden text-xs tabular-nums md:block"
 													>
-														{formatMoneyMinor(minor, currency, locale)}
+														{formatMinor(minor, currency, locale)}
 													</span>
 												))
 											: null}

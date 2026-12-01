@@ -2,6 +2,7 @@ import { type MessageDescriptor } from '@lingui/core'
 import { msg, plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { isImpersonating } from '@repo/auth'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	LOYALTY_PERMISSIONS,
 	type LoyaltyDiscount,
@@ -42,7 +43,6 @@ import {
 	LOYALTY_REWARD_STATUS_LABELS,
 	loyaltyEnumLabel,
 } from '#app/utils/loyalty/loyalty-labels.ts'
-import { formatLoyaltyMoney } from '#app/utils/loyalty/loyalty-view.ts'
 import { LOYALTY_SECTION_REQUIREMENTS } from '#app/utils/loyalty/sections.ts'
 import { parseMoneyToMinor } from '#app/utils/money-input.ts'
 import { type Route } from './+types/rewards.ts'
@@ -103,11 +103,11 @@ function discountSummary(
 	locale: string,
 ): string {
 	if (discount.type === 'fixed') {
-		return formatLoyaltyMoney(discount.amountMinor, currency, locale)
+		return formatMinor(discount.amountMinor, currency, locale)
 	}
 	const percent = (discount.percentBp / 100).toString()
 	if (discount.maxDiscountMinor !== null) {
-		const max = formatLoyaltyMoney(discount.maxDiscountMinor, currency, locale)
+		const max = formatMinor(discount.maxDiscountMinor, currency, locale)
 		return tx(msg`${percent}% (up to ${max})`)
 	}
 	return `${percent}%`

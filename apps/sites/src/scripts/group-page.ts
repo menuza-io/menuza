@@ -1,6 +1,6 @@
 import { getAccessToken } from '~/lib/client-auth'
 import { mountGroupPage } from '~/lib/ordering/group-ui'
-import { createMoneyFormatter } from '~/lib/ordering/money'
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
 import { type GroupOrderLabels } from '~/lib/ordering-labels'
 import { signInAndReturn } from '~/lib/return-after-login'
 
@@ -28,7 +28,7 @@ if (root) {
 		locale: meta.locale,
 		defaultLocale: meta.defaultLocale,
 		currency: meta.currency,
-		formatMoney: createMoneyFormatter(meta.currency, meta.locale),
+		formatMoney: createMajorMoneyFormatter(meta.currency, meta.locale),
 		locations: meta.locations,
 		defaultLocationId: meta.defaultLocationId,
 		menuHref: meta.menuHref,

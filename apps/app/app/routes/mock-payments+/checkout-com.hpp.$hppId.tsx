@@ -1,5 +1,6 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Button } from '@repo/ui/button'
 import {
 	Card,
@@ -24,7 +25,7 @@ import { getPaymentsEmulator } from '#app/utils/payments-mock/emulator.server.ts
 import { requirePaymentsMock } from '#app/utils/payments-mock/gate.server.ts'
 import { cardErrorDescriptor, type CardFormAction } from './__card-errors.ts'
 import { CardErrorAlert, CardFields } from './__card-form.tsx'
-import { formatMinor, MockPage } from './__mock-page.tsx'
+import { MockPage } from './__mock-page.tsx'
 
 /** The HPP `_links.redirect.href`: `/mock-payments/checkout-com/hpp/:hppId`. */
 export async function loader({ request, params }: LoaderFunctionArgs) {
@@ -105,7 +106,7 @@ export default function MockCheckoutHostedPayment() {
 				<CardHeader>
 					<CardTitle>
 						<span data-testid="mock-amount">
-							{formatMinor(view.amount, view.currency)}
+							{formatMinor(view.amount, view.currency, 'en')}
 						</span>
 					</CardTitle>
 					{view.description ? (

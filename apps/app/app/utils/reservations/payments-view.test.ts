@@ -1,15 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
-	currencyFractionDigits,
 	feeKindFor,
-	formatMoney,
 	hasInFlightPayment,
 	paymentBadge,
 	paymentSummary,
 	parseMoneyInput,
 	refundableMinor,
 } from '#app/utils/reservations/payments-view.ts'
-
 describe('paymentBadge', () => {
 	it('gives no badge to a booking without a payment', () => {
 		expect(paymentBadge('none')).toBeNull()
@@ -40,19 +37,6 @@ describe('paymentBadge', () => {
 })
 
 describe('money', () => {
-	it('formats integer minor units in the location currency', () => {
-		expect(formatMoney(2500, 'USD', 'en')).toBe('$25.00')
-		expect(formatMoney(50000, 'SAR', 'en')).toMatch(/500\.00/)
-		expect(formatMoney(50000, 'SAR', 'en')).toMatch(/SAR|ر\.س/)
-		expect(formatMoney(1500, 'JPY', 'en')).toMatch(/1,500/)
-	})
-
-	it('knows the decimals of a currency', () => {
-		expect(currencyFractionDigits('USD')).toBe(2)
-		expect(currencyFractionDigits('JPY')).toBe(0)
-		expect(currencyFractionDigits('KWD')).toBe(3)
-	})
-
 	it('parses typed amounts without floats and refuses bad input', () => {
 		expect(parseMoneyInput('25', 'USD')).toBe(2500)
 		expect(parseMoneyInput('25.5', 'USD')).toBe(2550)

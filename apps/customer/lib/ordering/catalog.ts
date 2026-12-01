@@ -265,22 +265,6 @@ export function emptyMenu(currency = 'USD'): PublishedMenu {
 	}
 }
 
-/** Major-unit menu prices (`10` is $10), matching the public menu payload. */
-export function formatMenuPrice(
-	amount: number,
-	currency: string,
-	locale: string,
-): string {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(amount)
-	} catch {
-		return String(amount)
-	}
-}
-
 export function presentMenu(
 	payload: unknown,
 	locale: string,

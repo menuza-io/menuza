@@ -1,6 +1,7 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { isImpersonating } from '@repo/auth'
+import { ACTIVE_LOCATION_PARAM } from '@repo/common/active-location'
 import { RESERVATIONS_PERMISSIONS } from '@repo/reservations'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -161,9 +162,9 @@ export default function ReservationsCalendarRoute() {
 
 	const handleSelectDay = (dateStr: string, targetView = drillTarget) => {
 		const next = new URLSearchParams()
-		const locParam = searchParams.get('locationId')
+		const locParam = searchParams.get(ACTIVE_LOCATION_PARAM)
 		if (locParam) {
-			next.set('locationId', locParam)
+			next.set(ACTIVE_LOCATION_PARAM, locParam)
 		}
 		next.set('date', dateStr)
 		void navigate(

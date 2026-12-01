@@ -44,7 +44,7 @@ msgstr "Encore {amount} pour obtenir {reward}"
 msgid "{amount} off"
 msgstr "{amount} de réduction"
 
-#: src/lib/careers/labels.ts:66
+#: src/lib/careers/labels.ts:64
 msgid "{amount} per {unit}"
 msgstr "{amount} par {unit}"
 
@@ -1296,7 +1296,7 @@ msgstr "Continuer"
 msgid "Continue to payment"
 msgstr "Continuer vers le paiement"
 
-#: src/lib/careers/labels.ts:22
+#: src/lib/careers/labels.ts:23
 msgid "Contract"
 msgstr "Contrat"
 
@@ -1936,7 +1936,7 @@ msgstr "Mode de retrait"
 msgid "Full name"
 msgstr "Nom complet"
 
-#: src/lib/careers/labels.ts:14
+#: src/lib/careers/labels.ts:15
 msgid "Full time"
 msgstr "Temps plein"
 
@@ -2100,7 +2100,7 @@ msgstr "Domicile, travail…"
 msgid "Host"
 msgstr "Hôte"
 
-#: src/lib/careers/labels.ts:31
+#: src/lib/careers/labels.ts:32
 msgid "hour"
 msgstr "heure"
 
@@ -2193,7 +2193,7 @@ msgstr "TVA incluse"
 msgid "Increase quantity"
 msgstr "Augmenter la quantité"
 
-#: src/lib/careers/labels.ts:24
+#: src/lib/careers/labels.ts:25
 msgid "Internship"
 msgstr "Stage"
 
@@ -2503,7 +2503,7 @@ msgstr "Vous l’avez manquée ?"
 msgid "Mobile"
 msgstr "Mobile"
 
-#: src/lib/careers/labels.ts:35
+#: src/lib/careers/labels.ts:36
 msgid "month"
 msgstr "mois"
 
@@ -3179,7 +3179,7 @@ msgstr "Déjà payé"
 msgid "Paid. Thank you!"
 msgstr "Payé. Merci !"
 
-#: src/lib/careers/labels.ts:16
+#: src/lib/careers/labels.ts:17
 msgid "Part time"
 msgstr "Temps partiel"
 
@@ -3888,7 +3888,7 @@ msgstr "Rechercher une adresse"
 msgid "Search the menu"
 msgstr "Rechercher dans le menu"
 
-#: src/lib/careers/labels.ts:18
+#: src/lib/careers/labels.ts:19
 msgid "Seasonal"
 msgstr "Saisonnier"
 
@@ -4329,7 +4329,7 @@ msgstr "Parlez-nous un peu de vous. Cela ne prend que quelques minutes."
 msgid "Tell us when you would like to dine. We will contact you if a table becomes available."
 msgstr "Dites-nous quand vous souhaitez dîner. Nous vous contacterons si une table se libère."
 
-#: src/lib/careers/labels.ts:20
+#: src/lib/careers/labels.ts:21
 msgid "Temporary"
 msgstr "Temporaire"
 
@@ -5775,7 +5775,7 @@ msgstr "Nous avons reçu votre commande et notre cuisine prépare votre repas."
 msgid "We've sent a 6-digit code to"
 msgstr "Nous avons envoyé un code à 6 chiffres à"
 
-#: src/lib/careers/labels.ts:33
+#: src/lib/careers/labels.ts:34
 msgid "week"
 msgstr "semaine"
 
@@ -5858,7 +5858,7 @@ msgstr "Entière"
 msgid "Work"
 msgstr "Travail"
 
-#: src/lib/careers/labels.ts:37
+#: src/lib/careers/labels.ts:38
 msgid "year"
 msgstr "an"
 

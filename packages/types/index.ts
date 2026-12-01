@@ -41,6 +41,8 @@ export type {
 	SignupApiResponse,
 	VerifyRequest,
 	VerifyApiResponse,
+	ResendCodeRequest,
+	ResendCodeApiResponse,
 	OnboardingRequest,
 	OnboardingApiResponse,
 	JWTOnboardingApiResponse,

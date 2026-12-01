@@ -1,7 +1,7 @@
+import { formatMinor } from '@repo/common/money-format'
 import { View } from 'react-native'
 import {
 	formatEntryDate,
-	formatMinor,
 	formatPercent,
 	formatPoints,
 	isolateName,

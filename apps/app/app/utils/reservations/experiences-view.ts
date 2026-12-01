@@ -18,10 +18,7 @@ import {
 	type LocalizedMap,
 	type LocalizedText,
 } from '#app/utils/reservations/localized.ts'
-import {
-	currencyFractionDigits,
-	parseMoneyInput,
-} from '#app/utils/reservations/payments-view.ts'
+import { parseMoneyInput } from '#app/utils/reservations/payments-view.ts'
 import { minorToInput } from '#app/utils/reservations/policies-view.ts'
 
 export const EXPERIENCE_KIND_LABELS: Record<ExperienceKind, MessageDescriptor> =
@@ -553,8 +550,6 @@ export function formatSeatingMin(minute: number, locale: string): string {
 export function formatCalendarDate(date: string, locale: string): string {
 	return formatBusinessDate(date, locale, 'medium')
 }
-
-export { currencyFractionDigits }
 
 // -- Errors --------------------------------------------------------------------------
 

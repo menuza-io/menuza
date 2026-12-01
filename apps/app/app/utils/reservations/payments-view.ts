@@ -1,6 +1,7 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 
+import { currencyExponent } from '@repo/common/money'
 /**
  * Pure display rules for reservation payments: which badge a payment state
  * gets, the labels of payment rows, and money formatting. Money is always
@@ -129,47 +130,13 @@ export const PAYMENT_ERROR_LABELS: Record<string, MessageDescriptor> = {
 	missing_grant: msg`You do not have permission to change payments.`,
 }
 
-/** Decimal digits of a currency (2 for USD and SAR, 0 for JPY, 3 for KWD). */
-export function currencyFractionDigits(currency: string): number {
-	try {
-		return (
-			new Intl.NumberFormat('en', {
-				style: 'currency',
-				currency,
-			}).resolvedOptions().maximumFractionDigits ?? 2
-		)
-	} catch {
-		return 2
-	}
-}
-
-/** `2500` + `USD` -> "$25.00" in the interface locale. */
-export function formatMoney(
-	minor: number,
-	currency: string,
-	locale: string,
-): string {
-	const digits = currencyFractionDigits(currency)
-	const value = minor / 10 ** digits
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-			minimumFractionDigits: digits,
-			maximumFractionDigits: digits,
-		}).format(value)
-	} catch {
-		return `${value.toFixed(digits)} ${currency}`
-	}
-}
-
 /**
  * Typed amount ("25.50") -> integer minor units, or null when it is not a
  * positive amount with at most the currency's decimals. Never uses floats for
  * the final value: the digits are split as text.
  */
 export function parseMoneyInput(text: string, currency: string): number | null {
-	const digits = currencyFractionDigits(currency)
+	const digits = currencyExponent(currency)
 	const normalized = text.trim().replace(/,/g, '.')
 	const match = /^(\d{1,9})(?:\.(\d+))?$/.exec(normalized)
 	if (!match) return null

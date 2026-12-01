@@ -8,7 +8,7 @@ import {
 import { type CartStore } from './cart-store.ts'
 import { linesExcluding, remainingFor } from './constraints.ts'
 import { el, icon, lockScroll, trapFocus } from './dom.ts'
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 import { estimateTax } from './tax.ts'
 import {
 	type CartItem,

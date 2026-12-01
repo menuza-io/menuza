@@ -14,17 +14,17 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. placeholder {0}: state.lateCount
-#: app/(dashboard)/inventory/count.tsx:225
+#: app/(dashboard)/inventory/count.tsx:229
 msgid "{0, plural, one {# entry arrived after the count was approved. A manager will see it.} other {# entries arrived after the count was approved. A manager will see them.}}"
 msgstr "{0, plural, one {وصل إدخال واحد بعد اعتماد الجرد. سيراه المدير.} two {وصل إدخالان بعد اعتماد الجرد. سيراهما المدير.} few {وصلت # إدخالات بعد اعتماد الجرد. سيراها المدير.} many {وصل # إدخالًا بعد اعتماد الجرد. سيراها المدير.} other {وصل # إدخال بعد اعتماد الجرد. سيراها المدير.}}"
 
 #. placeholder {0}: state.pending.length
-#: app/(dashboard)/inventory/count.tsx:207
+#: app/(dashboard)/inventory/count.tsx:211
 msgid "{0, plural, one {# entry is on this phone, waiting to send} other {# entries are on this phone, waiting to send}}"
 msgstr "{0, plural, one {إدخال واحد على هذا الهاتف بانتظار الإرسال} two {إدخالان على هذا الهاتف بانتظار الإرسال} few {# إدخالات على هذا الهاتف بانتظار الإرسال} many {# إدخالًا على هذا الهاتف بانتظار الإرسال} other {# إدخال على هذا الهاتف بانتظار الإرسال}}"
 
 #. placeholder {0}: card.lineCount
-#: app/(dashboard)/inventory/orders.tsx:237
+#: app/(dashboard)/inventory/orders.tsx:248
 msgid "{0, plural, one {# item to order} other {# items to order}}"
 msgstr "{0, plural, one {صنف واحد للطلب} two {صنفان للطلب} few {# أصناف للطلب} many {# صنفًا للطلب} other {# صنف للطلب}}"
 
@@ -35,17 +35,17 @@ msgstr "{0, plural, one {صنف آخر. ابحث للعثور عليه.} two {ص
 
 #. placeholder {0}: count.itemsCounted
 #. placeholder {1}: count.itemTotal
-#: app/(dashboard)/inventory/index.tsx:168
+#: app/(dashboard)/inventory/index.tsx:171
 msgid "{0} of {1} counted"
 msgstr "تم جرد {0} من {1}"
 
 #. placeholder {0}: item.name
 #. placeholder {1}: unitLabel(item)
-#: app/(dashboard)/inventory/count.tsx:347
+#: app/(dashboard)/inventory/count.tsx:357
 msgid "{0}, amount in {1}"
 msgstr "{0}، الكمية بوحدة {1}"
 
-#: app/(dashboard)/inventory/count.tsx:159
+#: app/(dashboard)/inventory/count.tsx:161
 msgid "{counted} of {total} counted"
 msgstr "تم جرد {counted} من {total}"
 
@@ -102,7 +102,7 @@ msgstr "+{0} مؤسسات أخرى"
 msgid "1 hour"
 msgstr "ساعة واحدة"
 
-#: app/(dashboard)/inventory/orders.tsx:248
+#: app/(dashboard)/inventory/orders.tsx:259
 msgid "A draft is already started. It will be sent."
 msgstr "هناك مسودة بدأت بالفعل. ستُرسل."
 
@@ -114,11 +114,15 @@ msgstr "انقطع اتصال جهاز لوحي في المطبخ"
 msgid "A manager approves it in the web app."
 msgstr "يعتمده المدير في تطبيق الويب."
 
+#: components/updates/update-gate.tsx:59
+msgid "A new version is available."
+msgstr "يتوفر إصدار جديد."
+
 #: app/(dashboard)/settings/notifications.tsx:45
 msgid "A payment needs review"
 msgstr "دفعة تحتاج إلى مراجعة"
 
-#: app/(auth)/verify-code.tsx:194
+#: app/(auth)/verify-code.tsx:187
 msgid "ABC123"
 msgstr "ABC123"
 
@@ -147,7 +151,7 @@ msgstr "الجلسات النشطة"
 msgid "Add an extra layer of security"
 msgstr "أضف طبقة إضافية من الأمان"
 
-#: app/(dashboard)/inventory/receive.tsx:177
+#: app/(dashboard)/inventory/receive.tsx:181
 msgid "Add invoice photo"
 msgstr "إضافة صورة الفاتورة"
 
@@ -160,7 +164,7 @@ msgid "Add Organization"
 msgstr "إضافة مؤسسة"
 
 #: app/(dashboard)/_layout.tsx:67
-#: app/(dashboard)/alerts.tsx:67
+#: app/(dashboard)/alerts.tsx:69
 msgid "Alerts"
 msgstr "التنبيهات"
 
@@ -173,7 +177,7 @@ msgid "Allow the camera to take a photo of this dish, or choose a photo from you
 msgstr "اسمح للكاميرا بالتقاط صورة لهذا الطبق، أو اختر صورة من مكتبتك."
 
 #: app/(auth)/sign-up.tsx:271
-#: app/(auth)/verify-code.tsx:265
+#: app/(auth)/verify-code.tsx:276
 msgid "Already have an account?"
 msgstr "لديك حساب بالفعل؟"
 
@@ -189,12 +193,12 @@ msgstr "و"
 msgid "App"
 msgstr "التطبيق"
 
-#: app/(dashboard)/inventory/orders.tsx:212
-#: app/(dashboard)/inventory/orders.tsx:258
+#: app/(dashboard)/inventory/orders.tsx:220
+#: app/(dashboard)/inventory/orders.tsx:269
 msgid "Approve and send"
 msgstr "الموافقة والإرسال"
 
-#: app/(dashboard)/inventory/index.tsx:223
+#: app/(dashboard)/inventory/index.tsx:226
 msgid "Approve and send what to order"
 msgstr "وافق وأرسل ما يجب طلبه"
 
@@ -202,7 +206,7 @@ msgstr "وافق وأرسل ما يجب طلبه"
 msgid "Are you sure you want to sign out?"
 msgstr "هل أنت متأكد من تسجيل الخروج؟"
 
-#: components/inventory/inventory-gate.tsx:52
+#: components/inventory/inventory-gate.tsx:53
 msgid "Ask an owner to check your role in the Menuza app on the web."
 msgstr "اطلب من المالك مراجعة دورك في تطبيق Menuza على الويب."
 
@@ -216,12 +220,17 @@ msgid "Authentication Error"
 msgstr "خطأ في المصادقة"
 
 #: app/(dashboard)/menu-photos.tsx:162
-#: components/inventory/inventory-gate.tsx:25
+#: components/inventory/inventory-gate.tsx:26
 #: components/inventory/screen-header.tsx:26
 msgid "Back"
 msgstr "رجوع"
 
-#: app/(auth)/verify-code.tsx:257
+#: app/(auth)/forgot-password.tsx:162
+#: app/(auth)/verify-email.tsx:185
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
+
+#: app/(auth)/verify-code.tsx:268
 msgid "Back to sign up"
 msgstr "العودة للتسجيل"
 
@@ -237,7 +246,7 @@ msgstr "بناء تطبيقات رائعة ⚡"
 msgid "By signing up, you agree to our"
 msgstr "بالتسجيل، أنت توافق على"
 
-#: app/(dashboard)/inventory/receive.tsx:88
+#: app/(dashboard)/inventory/receive.tsx:90
 msgid "Camera access is off"
 msgstr "الوصول إلى الكاميرا متوقف"
 
@@ -246,8 +255,8 @@ msgid "Camera access is turned off. You can turn it on in your phone's settings,
 msgstr "الوصول إلى الكاميرا متوقف. يمكنك تشغيله من إعدادات هاتفك، أو اختيار صورة من مكتبتك."
 
 #: app/(dashboard)/create-organization.tsx:222
-#: app/(dashboard)/inventory/orders.tsx:68
-#: app/(dashboard)/inventory/orders.tsx:79
+#: app/(dashboard)/inventory/orders.tsx:76
+#: app/(dashboard)/inventory/orders.tsx:87
 #: app/(dashboard)/organizations.tsx:35
 #: app/(dashboard)/settings/devices.tsx:50
 #: app/(dashboard)/settings/index.tsx:52
@@ -255,7 +264,7 @@ msgid "Cancel"
 msgstr "إلغاء"
 
 #. placeholder {0}: current.name
-#: components/inventory/location-picker.tsx:28
+#: components/inventory/location-picker.tsx:35
 msgid "Change location, now {0}"
 msgstr "تغيير الموقع، الحالي {0}"
 
@@ -264,20 +273,24 @@ msgstr "تغيير الموقع، الحالي {0}"
 msgid "Change Password"
 msgstr "تغيير كلمة المرور"
 
-#: app/(dashboard)/inventory/index.tsx:86
-#: app/(dashboard)/inventory/orders.tsx:142
-#: app/(dashboard)/inventory/orders.tsx:169
-#: app/(dashboard)/inventory/receive.tsx:76
+#: app/(dashboard)/inventory/index.tsx:88
+#: app/(dashboard)/inventory/orders.tsx:150
+#: app/(dashboard)/inventory/orders.tsx:177
+#: app/(dashboard)/inventory/receive.tsx:78
 msgid "Check your connection and try again."
 msgstr "تحقق من اتصالك وحاول مرة أخرى."
 
-#: app/(dashboard)/inventory/count.tsx:109
+#: app/(dashboard)/inventory/count.tsx:111
 msgid "Check your connection and try Finish again. Nothing is lost."
 msgstr "تحقق من اتصالك وحاول الإنهاء مرة أخرى. لم يضع شيء."
 
 #: app/(auth)/sign-up.tsx:80
 msgid "Check your email"
 msgstr "تحقق من بريدك الإلكتروني"
+
+#: app/(auth)/verify-email.tsx:125
+msgid "Check your email for a verification link to complete your account setup."
+msgstr "تحقق من بريدك الإلكتروني للعثور على رابط التحقق لإكمال إعداد حسابك."
 
 #: app/(dashboard)/menu-photos.tsx:220
 msgid "Choose an organization first."
@@ -291,15 +304,11 @@ msgstr "اختيار من المكتبة"
 msgid "Close camera"
 msgstr "إغلاق الكاميرا"
 
-#: app/(auth)/verify-code.tsx:126
-msgid "Code Sent"
-msgstr "تم إرسال الرمز"
-
 #: app/(auth)/sign-up.tsx:160
 msgid "Complete your signup to join the organization"
 msgstr "أكمل تسجيلك للانضمام إلى المؤسسة"
 
-#: app/(dashboard)/inventory/index.tsx:214
+#: app/(dashboard)/inventory/index.tsx:217
 msgid "Confirm what arrived and add the invoice photo"
 msgstr "أكّد ما وصل وأضف صورة الفاتورة"
 
@@ -317,19 +326,19 @@ msgstr "المتابعة باستخدام GitHub"
 msgid "Continue with Google"
 msgstr "المتابعة باستخدام Google"
 
-#: app/(dashboard)/inventory/orders.tsx:63
+#: app/(dashboard)/inventory/orders.tsx:71
 msgid "Copy the text"
 msgstr "نسخ النص"
 
-#: app/(dashboard)/inventory/orders.tsx:166
+#: app/(dashboard)/inventory/orders.tsx:174
 msgid "Could not approve the order"
 msgstr "تعذرت الموافقة على الطلب"
 
-#: app/(dashboard)/inventory/count.tsx:124
+#: app/(dashboard)/inventory/count.tsx:126
 msgid "Could not finish"
 msgstr "تعذر الإنهاء"
 
-#: app/(dashboard)/inventory/receive.tsx:73
+#: app/(dashboard)/inventory/receive.tsx:75
 msgid "Could not receive the delivery"
 msgstr "تعذر استلام التسليم"
 
@@ -337,11 +346,11 @@ msgstr "تعذر استلام التسليم"
 msgid "Could not save"
 msgstr "تعذر الحفظ"
 
-#: app/(dashboard)/inventory/orders.tsx:139
+#: app/(dashboard)/inventory/orders.tsx:147
 msgid "Could not send the order"
 msgstr "تعذر إرسال الطلب"
 
-#: app/(dashboard)/inventory/index.tsx:86
+#: app/(dashboard)/inventory/index.tsx:87
 msgid "Could not start the count"
 msgstr "تعذر بدء الجرد"
 
@@ -349,27 +358,27 @@ msgstr "تعذر بدء الجرد"
 msgid "Couldn't upload"
 msgstr "تعذّر الرفع"
 
-#: components/inventory/bottle-row.tsx:139
+#: components/inventory/bottle-row.tsx:150
 msgid "Count by weight"
 msgstr "الجرد بالوزن"
 
-#: app/(dashboard)/inventory/index.tsx:196
+#: app/(dashboard)/inventory/index.tsx:199
 msgid "Count everything"
 msgstr "جرد كل شيء"
 
-#: components/inventory/bottle-row.tsx:139
+#: components/inventory/bottle-row.tsx:148
 msgid "Count in tenths"
 msgstr "الجرد بالأعشار"
 
-#: app/(dashboard)/inventory/index.tsx:185
+#: app/(dashboard)/inventory/index.tsx:188
 msgid "Count key items"
 msgstr "جرد الأصناف الرئيسية"
 
-#: app/(dashboard)/inventory/index.tsx:135
+#: app/(dashboard)/inventory/index.tsx:138
 msgid "Counts"
 msgstr "عمليات الجرد"
 
-#: app/(dashboard)/inventory/index.tsx:120
+#: app/(dashboard)/inventory/index.tsx:123
 msgid "Counts due today"
 msgstr "عمليات الجرد المستحقة اليوم"
 
@@ -403,7 +412,7 @@ msgid "Default"
 msgstr "افتراضي"
 
 #. placeholder {0}: new Intl.DateTimeFormat(i18n.locale, { dateStyle: 'medium' }).format(new Date(`${card.expectedDate}T12:00:00`))
-#: app/(dashboard)/inventory/orders.tsx:243
+#: app/(dashboard)/inventory/orders.tsx:254
 msgid "Delivery {0}"
 msgstr "التسليم {0}"
 
@@ -411,19 +420,27 @@ msgstr "التسليم {0}"
 msgid "Description (optional)"
 msgstr "الوصف (اختياري)"
 
-#: app/(auth)/verify-code.tsx:232
+#: app/(auth)/verify-code.tsx:239
 msgid "Didn't receive the code? Check your spam folder or request a new one."
 msgstr "لم تستلم الرمز؟ تحقق من مجلد البريد العشوائي أو اطلب رمزاً جديداً."
+
+#: app/(auth)/verify-email.tsx:155
+msgid "Didn't receive the email? Check your spam folder or request a new one."
+msgstr "لم يصلك البريد؟ تحقق من مجلد الرسائل غير المرغوب فيها أو اطلب رسالة جديدة."
 
 #: app/(dashboard)/menu-photos.tsx:380
 msgid "Dish"
 msgstr "طبق"
 
+#: components/updates/update-gate.tsx:75
+msgid "Dismiss"
+msgstr "إغلاق"
+
 #: app/(auth)/sign-in.tsx:328
 msgid "Don't have an account?"
 msgstr "ليس لديك حساب؟"
 
-#: app/(dashboard)/inventory/index.tsx:261
+#: app/(dashboard)/inventory/index.tsx:266
 msgid "Due {time}"
 msgstr "مستحق {time}"
 
@@ -432,29 +449,42 @@ msgstr "مستحق {time}"
 msgid "Edit Profile"
 msgstr "تعديل الملف الشخصي"
 
+#: app/(auth)/forgot-password.tsx:114
 #: app/(auth)/sign-up.tsx:214
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: app/(dashboard)/inventory/orders.tsx:61
+#: app/(dashboard)/inventory/orders.tsx:69
 msgid "Email the supplier"
 msgstr "إرسال بريد إلى المورد"
 
-#: app/(auth)/verify-code.tsx:175
+#: app/(auth)/verify-code.tsx:168
 msgid "Enter 6-character code:"
 msgstr "أدخل الرمز المكون من 6 أحرف:"
+
+#: lib/auth/use-failure-message.ts:25
+msgid "Enter a valid email address."
+msgstr "أدخل عنوان بريد إلكتروني صالحًا."
 
 #: app/(dashboard)/create-organization.tsx:144
 msgid "Enter organization name"
 msgstr "أدخل اسم المؤسسة"
 
-#: app/(auth)/verify-code.tsx:162
+#: app/(auth)/verify-code.tsx:155
 msgid "Enter the 6-character verification code sent to your email."
 msgstr "أدخل رمز التحقق المكون من 6 أحرف المرسل إلى بريدك الإلكتروني."
 
-#: app/(auth)/verify-code.tsx:157
+#: app/(auth)/verify-email.tsx:150
+msgid "Enter the code"
+msgstr "أدخل الرمز"
+
+#: app/(auth)/verify-code.tsx:150
 msgid "Enter verification code"
 msgstr "أدخل رمز التحقق"
+
+#: app/(auth)/forgot-password.tsx:72
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr "أدخل عنوان بريدك الإلكتروني وسنرسل إليك رابطًا لإعادة تعيين كلمة المرور."
 
 #: app/(auth)/sign-in.tsx:267
 msgid "Enter your password"
@@ -464,7 +494,7 @@ msgstr "أدخل كلمة المرور"
 msgid "Enter your username"
 msgstr "أدخل اسم المستخدم"
 
-#: app/(dashboard)/inventory/count.tsx:108
+#: app/(dashboard)/inventory/count.tsx:110
 msgid "Entries are still on this phone"
 msgstr "لا تزال إدخالات على هذا الهاتف"
 
@@ -476,9 +506,8 @@ msgstr "Epic Stack Mobile"
 msgid "Epic Stack Mobile v1.0.0"
 msgstr "Epic Stack Mobile v1.0.0"
 
-#: app/(auth)/verify-code.tsx:74
-#: app/(auth)/verify-code.tsx:109
-#: app/(auth)/verify-code.tsx:132
+#: app/(auth)/verify-code.tsx:78
+#: app/(auth)/verify-code.tsx:122
 #: app/(dashboard)/create-organization.tsx:67
 #: app/(dashboard)/create-organization.tsx:74
 #: app/(dashboard)/create-organization.tsx:99
@@ -501,10 +530,6 @@ msgstr "كل الأطباق لها صور."
 msgid "Failed to create organization"
 msgstr "فشل في إنشاء المؤسسة"
 
-#: app/(auth)/verify-code.tsx:133
-msgid "Failed to resend verification code. Please try again later."
-msgstr "فشل في إعادة إرسال رمز التحقق. يرجى المحاولة مرة أخرى لاحقاً."
-
 #: app/(dashboard)/organizations.tsx:49
 msgid "Failed to set default organization"
 msgstr "فشل في تعيين المؤسسة الافتراضية"
@@ -525,7 +550,7 @@ msgstr "زجاجات أقل"
 msgid "Fill the frame"
 msgstr "املأ الإطار"
 
-#: app/(dashboard)/inventory/count.tsx:169
+#: app/(dashboard)/inventory/count.tsx:171
 msgid "Finish"
 msgstr "إنهاء"
 
@@ -549,9 +574,9 @@ msgstr "من"
 msgid "Full bottles"
 msgstr "الزجاجات الممتلئة"
 
-#: app/(dashboard)/inventory/count.tsx:153
-#: app/(dashboard)/inventory/index.tsx:161
-#: app/(dashboard)/inventory/index.tsx:258
+#: app/(dashboard)/inventory/count.tsx:155
+#: app/(dashboard)/inventory/index.tsx:164
+#: app/(dashboard)/inventory/index.tsx:263
 msgid "Full count"
 msgstr "جرد كامل"
 
@@ -569,21 +594,21 @@ msgstr "إخفاء كلمة المرور"
 msgid "Hold alerts that can wait"
 msgstr "احتجز التنبيهات التي تحتمل الانتظار"
 
-#: app/(auth)/forgot-password.tsx:40
-msgid "If an account with that email exists, we've sent you a password reset link."
-msgstr "إذا كان هناك حساب بهذا البريد الإلكتروني، فقد أرسلنا لك رابط إعادة تعيين كلمة المرور."
+#: app/(auth)/forgot-password.tsx:85
+msgid "If an account exists for {requestedFor}, we've sent a link to reset your password. Open it on this phone or any browser. It stays valid for 10 minutes."
+msgstr "إذا كان هناك حساب لـ {requestedFor}، فقد أرسلنا رابطًا لإعادة تعيين كلمة المرور. افتحه على هذا الهاتف أو في أي متصفح. يبقى صالحًا لمدة 10 دقائق."
 
 #: app/(dashboard)/_layout.tsx:53
-#: app/(dashboard)/inventory/index.tsx:113
+#: app/(dashboard)/inventory/index.tsx:116
 #: app/(dashboard)/settings/notifications.tsx:49
 msgid "Inventory"
 msgstr "المخزون"
 
-#: components/inventory/inventory-gate.tsx:37
+#: components/inventory/inventory-gate.tsx:38
 msgid "Inventory is not turned on for this business."
 msgstr "المخزون غير مفعّل لهذا النشاط."
 
-#: app/(dashboard)/inventory/receive.tsx:181
+#: app/(dashboard)/inventory/receive.tsx:185
 msgid "Invoice photo added."
 msgstr "تمت إضافة صورة الفاتورة."
 
@@ -612,7 +637,7 @@ msgid "Large orders"
 msgstr "الطلبات الكبيرة"
 
 #. placeholder {0}: new Intl.DateTimeFormat(i18n.locale, { month: 'short', day: 'numeric' }).format(new Date(item.lastCountedAt))
-#: app/(dashboard)/inventory/stock.tsx:159
+#: app/(dashboard)/inventory/stock.tsx:161
 msgid "Last counted {0}"
 msgstr "آخر جرد {0}"
 
@@ -621,7 +646,7 @@ msgstr "آخر جرد {0}"
 msgid "Last used {0}"
 msgstr "آخر استخدام {0}"
 
-#: app/(dashboard)/inventory/index.tsx:261
+#: app/(dashboard)/inventory/index.tsx:266
 msgid "Late, due {time}"
 msgstr "متأخر، كان مستحقًا {time}"
 
@@ -649,11 +674,11 @@ msgstr "جاري تحميل المؤسسات..."
 msgid "Loading..."
 msgstr "جاري التحميل..."
 
-#: components/inventory/location-picker.tsx:49
+#: components/inventory/location-picker.tsx:56
 msgid "Location"
 msgstr "الموقع"
 
-#: app/(dashboard)/inventory/stock.tsx:174
+#: app/(dashboard)/inventory/stock.tsx:176
 msgid "Low"
 msgstr "منخفض"
 
@@ -665,11 +690,11 @@ msgstr "m@example.com"
 msgid "Manage your logged-in devices"
 msgstr "إدارة الأجهزة المسجلة"
 
-#: app/(dashboard)/alerts.tsx:76
+#: app/(dashboard)/alerts.tsx:78
 msgid "Mark all as read"
 msgstr "تحديد الكل كمقروء"
 
-#: app/(dashboard)/inventory/stock.tsx:141
+#: app/(dashboard)/inventory/stock.tsx:143
 msgid "Mark as a key item"
 msgstr "تحديد كصنف رئيسي"
 
@@ -679,11 +704,11 @@ msgstr "تحديد كصنف رئيسي"
 msgid "Menu photos"
 msgstr "صور القائمة"
 
-#: components/inventory/bottle-row.tsx:80
+#: components/inventory/bottle-row.tsx:83
 msgid "More bottles"
 msgstr "زجاجات أكثر"
 
-#: app/(dashboard)/inventory/stock.tsx:158
+#: app/(dashboard)/inventory/stock.tsx:160
 msgid "Never counted"
 msgstr "لم يُجرد أبدًا"
 
@@ -691,7 +716,7 @@ msgstr "لم يُجرد أبدًا"
 msgid "New orders"
 msgstr "الطلبات الجديدة"
 
-#: app/(dashboard)/inventory/index.tsx:143
+#: app/(dashboard)/inventory/index.tsx:146
 msgid "No count is open."
 msgstr "لا يوجد جرد مفتوح."
 
@@ -699,11 +724,11 @@ msgstr "لا يوجد جرد مفتوح."
 msgid "No dish matches your search."
 msgstr "لا يوجد طبق يطابق بحثك."
 
-#: app/(auth)/verify-code.tsx:109
+#: app/(auth)/verify-code.tsx:122
 msgid "No email address provided for resending code."
 msgstr "لم يتم توفير عنوان بريد إلكتروني لإعادة إرسال الرمز."
 
-#: app/(auth)/verify-code.tsx:74
+#: app/(auth)/verify-code.tsx:78
 msgid "No email address provided for verification."
 msgstr "لم يتم توفير عنوان بريد إلكتروني للتحقق."
 
@@ -711,7 +736,7 @@ msgstr "لم يتم توفير عنوان بريد إلكتروني للتحقق
 msgid "No items match."
 msgstr "لا توجد أصناف مطابقة."
 
-#: app/(dashboard)/inventory/receive.tsx:148
+#: app/(dashboard)/inventory/receive.tsx:150
 msgid "No orders are waiting to be received."
 msgstr "لا توجد طلبات بانتظار الاستلام."
 
@@ -724,7 +749,7 @@ msgstr "لم يتم العثور على مؤسسات"
 msgid "No phone is set up for alerts yet."
 msgstr "لا يوجد هاتف مُعدّ للتنبيهات بعد."
 
-#: app/(dashboard)/inventory/orders.tsx:228
+#: app/(dashboard)/inventory/orders.tsx:236
 msgid "Nothing needs ordering right now."
 msgstr "لا شيء يحتاج إلى طلب الآن."
 
@@ -738,7 +763,6 @@ msgstr "الإشعارات"
 
 #: app/(auth)/sign-in.tsx:133
 #: app/(auth)/sign-up.tsx:84
-#: app/(auth)/verify-code.tsx:128
 #: app/(dashboard)/create-organization.tsx:93
 #: app/(dashboard)/settings/profile.tsx:56
 #: app/(dashboard)/settings/security.tsx:41
@@ -747,11 +771,11 @@ msgstr "الإشعارات"
 msgid "OK"
 msgstr "موافق"
 
-#: components/inventory/bottle-row.tsx:90
+#: components/inventory/bottle-row.tsx:93
 msgid "Open bottle weight (g)"
 msgstr "وزن الزجاجة المفتوحة (غ)"
 
-#: components/inventory/bottle-row.tsx:99
+#: components/inventory/bottle-row.tsx:102
 msgid "Open bottle weight in grams"
 msgstr "وزن الزجاجة المفتوحة بالغرام"
 
@@ -766,6 +790,10 @@ msgstr "افتح «استلام تسليم» عند وصوله."
 #: lib/inventory/alert-copy.ts:28
 msgid "Open Stock to see what is running low."
 msgstr "افتح المخزون لمعرفة ما يوشك على النفاد."
+
+#: components/updates/update-gate.tsx:113
+msgid "Open the App Store or Google Play and update the app."
+msgstr "افتح App Store أو Google Play وحدّث التطبيق."
 
 #: lib/inventory/alert-copy.ts:98
 msgid "Open the web app to see what changed."
@@ -785,22 +813,22 @@ msgstr "أو المتابعة باسم المستخدم"
 
 #. placeholder {0}: item.number
 #. placeholder {0}: order.number
-#: app/(dashboard)/inventory/orders.tsx:203
-#: app/(dashboard)/inventory/receive.tsx:162
+#: app/(dashboard)/inventory/orders.tsx:211
+#: app/(dashboard)/inventory/receive.tsx:164
 msgid "Order {0}"
 msgstr "الطلب {0}"
 
 #. placeholder {0}: item.number
 #. placeholder {1}: new Intl.DateTimeFormat(i18n.locale, { dateStyle: 'medium' }).format(new Date(`${item.expectedDate}T12:00:00`))
-#: app/(dashboard)/inventory/receive.tsx:161
+#: app/(dashboard)/inventory/receive.tsx:163
 msgid "Order {0}, expected {1}"
 msgstr "الطلب {0}، المتوقع {1}"
 
-#: app/(dashboard)/inventory/orders.tsx:98
+#: app/(dashboard)/inventory/orders.tsx:106
 msgid "Order sent"
 msgstr "تم إرسال الطلب"
 
-#: app/(dashboard)/inventory/orders.tsx:96
+#: app/(dashboard)/inventory/orders.tsx:104
 msgid "Order text"
 msgstr "نص الطلب"
 
@@ -808,8 +836,8 @@ msgstr "نص الطلب"
 msgid "Ordering paused for too long"
 msgstr "الطلب متوقف لفترة طويلة"
 
-#: app/(dashboard)/inventory/index.tsx:222
-#: app/(dashboard)/inventory/orders.tsx:181
+#: app/(dashboard)/inventory/index.tsx:225
+#: app/(dashboard)/inventory/orders.tsx:189
 msgid "Orders"
 msgstr "الطلبات"
 
@@ -851,11 +879,11 @@ msgstr "معرّف-المؤسسة"
 msgid "Organizations"
 msgstr "المؤسسات"
 
-#: app/(dashboard)/inventory/count.tsx:269
+#: app/(dashboard)/inventory/count.tsx:275
 msgid "Other items"
 msgstr "أصناف أخرى"
 
-#: app/(dashboard)/inventory/stock.tsx:174
+#: app/(dashboard)/inventory/stock.tsx:176
 msgid "Out"
 msgstr "نفد"
 
@@ -876,6 +904,18 @@ msgstr "ستتوفر وظيفة تغيير كلمة المرور قريباً."
 #: app/(auth)/sign-in.tsx:183
 msgid "Please email support@example.com for assistance."
 msgstr "يرجى مراسلة support@example.com للمساعدة."
+
+#: app/(auth)/forgot-password.tsx:34
+msgid "Please enter a valid email address"
+msgstr "يرجى إدخال عنوان بريد إلكتروني صالح"
+
+#: components/updates/update-gate.tsx:101
+msgid "Please update the app"
+msgstr "يرجى تحديث التطبيق"
+
+#: app/(auth)/verify-email.tsx:103
+msgid "Please wait while we verify your email address."
+msgstr "يرجى الانتظار أثناء التحقق من عنوان بريدك الإلكتروني."
 
 #: components/menu-photos/photo-capture-modal.tsx:142
 msgid "Preview of the photo"
@@ -901,9 +941,9 @@ msgstr "الإشعارات الفورية غير مفعلة لهذه المؤس�
 msgid "Quick Actions"
 msgstr "إجراءات سريعة"
 
-#: app/(dashboard)/inventory/count.tsx:153
-#: app/(dashboard)/inventory/index.tsx:160
-#: app/(dashboard)/inventory/index.tsx:258
+#: app/(dashboard)/inventory/count.tsx:155
+#: app/(dashboard)/inventory/index.tsx:163
+#: app/(dashboard)/inventory/index.tsx:262
 msgid "Quick count of key items"
 msgstr "جرد سريع للأصناف الرئيسية"
 
@@ -911,16 +951,16 @@ msgstr "جرد سريع للأصناف الرئيسية"
 msgid "Quiet hours"
 msgstr "ساعات الهدوء"
 
-#: app/(dashboard)/inventory/index.tsx:213
-#: app/(dashboard)/inventory/receive.tsx:129
+#: app/(dashboard)/inventory/index.tsx:216
+#: app/(dashboard)/inventory/receive.tsx:131
 msgid "Receive a delivery"
 msgstr "استلام تسليم"
 
-#: app/(dashboard)/inventory/receive.tsx:192
+#: app/(dashboard)/inventory/receive.tsx:196
 msgid "Received as ordered"
 msgstr "تم الاستلام كما طُلب"
 
-#: app/(dashboard)/inventory/receive.tsx:168
+#: app/(dashboard)/inventory/receive.tsx:170
 msgid "Received."
 msgstr "تم الاستلام."
 
@@ -928,13 +968,17 @@ msgstr "تم الاستلام."
 msgid "Remember me"
 msgstr "تذكرني"
 
+#: app/(auth)/forgot-password.tsx:155
+msgid "Remember your password?"
+msgstr "هل تتذكر كلمة المرور؟"
+
 #: app/(dashboard)/menu-photos.tsx:404
 #: app/(dashboard)/settings/devices.tsx:52
 #: app/(dashboard)/settings/devices.tsx:93
 msgid "Remove"
 msgstr "إزالة"
 
-#: app/(dashboard)/inventory/stock.tsx:141
+#: app/(dashboard)/inventory/stock.tsx:142
 msgid "Remove from key items"
 msgstr "إزالة من الأصناف الرئيسية"
 
@@ -951,13 +995,29 @@ msgstr "استبدال"
 msgid "Replace the photo of {0}"
 msgstr "استبدال صورة {0}"
 
-#: app/(auth)/verify-code.tsx:244
+#: app/(auth)/verify-code.tsx:255
 msgid "Resend code"
 msgstr "إعادة إرسال الرمز"
+
+#: app/(auth)/verify-code.tsx:254
+msgid "Resend code in {secondsLeft}s"
+msgstr "إعادة إرسال الرمز بعد {secondsLeft} ثانية"
+
+#: app/(auth)/verify-email.tsx:172
+msgid "Resend verification email"
+msgstr "إعادة إرسال رسالة التحقق"
+
+#: app/(auth)/verify-email.tsx:171
+msgid "Resend verification email in {secondsLeft}s"
+msgstr "إعادة إرسال رسالة التحقق بعد {secondsLeft} ثانية"
 
 #: app/(dashboard)/settings/notifications.tsx:50
 msgid "Reservations"
 msgstr "الحجوزات"
+
+#: app/(auth)/forgot-password.tsx:69
+msgid "Reset your password"
+msgstr "إعادة تعيين كلمة المرور"
 
 #: components/menu-photos/photo-capture-modal.tsx:214
 msgid "Retake"
@@ -984,7 +1044,7 @@ msgstr "البحث عن الأطباق"
 msgid "Search items"
 msgstr "البحث في الأصناف"
 
-#: app/(dashboard)/inventory/index.tsx:206
+#: app/(dashboard)/inventory/index.tsx:209
 msgid "Search items and mark key items"
 msgstr "ابحث في الأصناف وحدد الأصناف الرئيسية"
 
@@ -996,15 +1056,30 @@ msgstr "الأمان"
 msgid "See the price changes in the web app."
 msgstr "اطّلع على تغيّر الأسعار في تطبيق الويب."
 
-#: app/(dashboard)/inventory/count.tsx:218
+#: app/(auth)/forgot-password.tsx:102
+msgid "Send again"
+msgstr "إرسال مرة أخرى"
+
+#: app/(auth)/forgot-password.tsx:99
+msgid "Send again in {secondsLeft}s"
+msgstr "إرسال مرة أخرى بعد {secondsLeft} ثانية"
+
+#: app/(dashboard)/inventory/count.tsx:222
 msgid "Send now"
 msgstr "أرسل الآن"
 
-#: app/(dashboard)/inventory/orders.tsx:74
+#: app/(auth)/forgot-password.tsx:146
+msgid "Send reset link"
+msgstr "إرسال رابط إعادة التعيين"
+
+#: app/(dashboard)/inventory/orders.tsx:82
 msgid "Send the order"
 msgstr "إرسال الطلب"
 
-#: app/(auth)/verify-code.tsx:244
+#: app/(auth)/forgot-password.tsx:101
+#: app/(auth)/forgot-password.tsx:146
+#: app/(auth)/verify-code.tsx:252
+#: app/(auth)/verify-email.tsx:169
 msgid "Sending..."
 msgstr "جاري الإرسال..."
 
@@ -1101,7 +1176,7 @@ msgstr "تأجيل"
 msgid "Snoozed until {0}"
 msgstr "مؤجّل حتى {0}"
 
-#: app/(dashboard)/inventory/receive.tsx:75
+#: app/(dashboard)/inventory/receive.tsx:77
 msgid "Someone changed this order. Pull to refresh and try again."
 msgstr "غيّر شخص ما هذا الطلب. اسحب للتحديث ثم حاول مرة أخرى."
 
@@ -1113,6 +1188,10 @@ msgstr "هناك ما يحتاج إلى انتباهك"
 msgid "Something needs your attention in Staff"
 msgstr "هناك ما يحتاج إلى انتباهك في الموظفين"
 
+#: lib/auth/use-failure-message.ts:27
+msgid "Something went wrong on our side. Please try again."
+msgstr "حدث خطأ من جانبنا. يرجى المحاولة مرة أخرى."
+
 #: app/(dashboard)/menu-photos.tsx:153
 msgid "Something went wrong."
 msgstr "حدث خطأ ما."
@@ -1121,11 +1200,11 @@ msgstr "حدث خطأ ما."
 msgid "Staff"
 msgstr "الموظفون"
 
-#: app/(dashboard)/inventory/index.tsx:265
+#: app/(dashboard)/inventory/index.tsx:270
 msgid "Start"
 msgstr "ابدأ"
 
-#: app/(dashboard)/inventory/index.tsx:205
+#: app/(dashboard)/inventory/index.tsx:208
 #: app/(dashboard)/inventory/stock.tsx:68
 msgid "Stock"
 msgstr "المخزون"
@@ -1145,7 +1224,7 @@ msgstr "نجاح"
 msgid "Success!"
 msgstr "نجاح!"
 
-#: app/(dashboard)/inventory/orders.tsx:220
+#: app/(dashboard)/inventory/orders.tsx:228
 msgid "Suggested orders"
 msgstr "طلبات مقترحة"
 
@@ -1175,11 +1254,19 @@ msgstr "الإشارات في محادثة الفريق"
 msgid "Terms of Service"
 msgstr "شروط الخدمة"
 
-#: app/(dashboard)/inventory/receive.tsx:89
+#: lib/auth/use-failure-message.ts:19
+msgid "That code has expired. Ask for a new one."
+msgstr "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا."
+
+#: lib/auth/use-failure-message.ts:17
+msgid "That code isn't right. Check it and try again."
+msgstr "هذا الرمز غير صحيح. تحقق منه وحاول مرة أخرى."
+
+#: app/(dashboard)/inventory/receive.tsx:91
 msgid "The delivery is received. Allow the camera in Settings to add the invoice photo."
 msgstr "تم استلام التسليم. اسمح بالكاميرا من الإعدادات لإضافة صورة الفاتورة."
 
-#: app/(dashboard)/inventory/receive.tsx:122
+#: app/(dashboard)/inventory/receive.tsx:124
 msgid "The delivery is received. Tap Add invoice photo to try again."
 msgstr "تم استلام التسليم. اضغط «إضافة صورة الفاتورة» للمحاولة مرة أخرى."
 
@@ -1193,7 +1280,7 @@ msgstr "تعذّر تحميل الأطباق."
 msgid "The easiest way to..."
 msgstr "أسهل طريقة لـ..."
 
-#: app/(dashboard)/inventory/orders.tsx:141
+#: app/(dashboard)/inventory/orders.tsx:149
 msgid "The email could not be sent. Try WhatsApp or copy the text."
 msgstr "تعذر إرسال البريد. جرّب واتساب أو انسخ النص."
 
@@ -1213,7 +1300,7 @@ msgstr "تعذّر حفظ الصورة. حاول مرة أخرى."
 msgid "The photo could not be taken. Try again."
 msgstr "تعذّر التقاط الصورة. حاول مرة أخرى."
 
-#: app/(dashboard)/inventory/receive.tsx:121
+#: app/(dashboard)/inventory/receive.tsx:123
 msgid "The photo did not upload"
 msgstr "لم تُرفع الصورة"
 
@@ -1221,27 +1308,27 @@ msgstr "لم تُرفع الصورة"
 msgid "The photo is too large."
 msgstr "الصورة كبيرة جدًا."
 
-#: app/(dashboard)/inventory/count.tsx:193
+#: app/(dashboard)/inventory/count.tsx:195
 msgid "The two counts differ. A manager settles them in the web app."
 msgstr "يختلف الجردان. يسوّيهما المدير في تطبيق الويب."
 
-#: components/inventory/inventory-gate.tsx:41
+#: components/inventory/inventory-gate.tsx:42
 msgid "There is no location you can see."
 msgstr "لا يوجد موقع يمكنك رؤيته."
 
-#: app/(dashboard)/inventory/count.tsx:201
+#: app/(dashboard)/inventory/count.tsx:205
 msgid "This count is finished."
 msgstr "انتهى هذا الجرد."
 
-#: app/(dashboard)/inventory/count.tsx:185
+#: app/(dashboard)/inventory/count.tsx:187
 msgid "This count is waiting for a different person to count the key items again."
 msgstr "ينتظر هذا الجرد شخصًا آخر ليجرد الأصناف الرئيسية مرة ثانية."
 
-#: app/(dashboard)/inventory/count.tsx:126
+#: app/(dashboard)/inventory/count.tsx:128
 msgid "This count is waiting for a second person to count the key items."
 msgstr "ينتظر هذا الجرد شخصًا ثانيًا ليجرد الأصناف الرئيسية."
 
-#: app/(dashboard)/inventory/count.tsx:199
+#: app/(dashboard)/inventory/count.tsx:203
 msgid "This count is waiting for review."
 msgstr "ينتظر هذا الجرد المراجعة."
 
@@ -1249,7 +1336,7 @@ msgstr "ينتظر هذا الجرد المراجعة."
 msgid "This dish is no longer on the menu."
 msgstr "هذا الطبق لم يعد في القائمة."
 
-#: app/(dashboard)/inventory/orders.tsx:89
+#: app/(dashboard)/inventory/orders.tsx:97
 msgid "This order is over a spending limit. A manager has to approve it before it goes out."
 msgstr "يتجاوز هذا الطلب حد الإنفاق. يجب أن يوافق عليه المدير قبل إرساله."
 
@@ -1261,23 +1348,31 @@ msgstr "هذا الهاتف"
 msgid "This photo format is not supported."
 msgstr "صيغة هذه الصورة غير مدعومة."
 
+#: components/updates/update-gate.tsx:105
+msgid "This version is no longer supported. Update to keep using the app."
+msgstr "لم يعد هذا الإصدار مدعومًا. حدّث التطبيق لمواصلة استخدامه."
+
 #: app/(dashboard)/settings/notifications.tsx:185
 msgid "to"
 msgstr "إلى"
+
+#: lib/auth/use-failure-message.ts:23
+msgid "Too many tries. Wait a minute and try again."
+msgstr "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
 
 #: app/(auth)/landing.tsx:34
 msgid "Track what you eat 🍎"
 msgstr "تتبع ما تأكله 🍎"
 
-#: app/(dashboard)/alerts.tsx:90
-#: app/(dashboard)/inventory/count.tsx:239
+#: app/(dashboard)/alerts.tsx:92
+#: app/(dashboard)/inventory/count.tsx:243
 #: app/(dashboard)/menu-photos.tsx:256
 #: app/(dashboard)/menu-photos.tsx:401
-#: components/inventory/inventory-gate.tsx:48
+#: components/inventory/inventory-gate.tsx:49
 msgid "Try again"
 msgstr "حاول مرة أخرى"
 
-#: app/(dashboard)/inventory/count.tsx:127
+#: app/(dashboard)/inventory/count.tsx:129
 #: app/(dashboard)/inventory/stock.tsx:61
 msgid "Try again in a moment."
 msgstr "حاول مرة أخرى بعد قليل."
@@ -1303,6 +1398,11 @@ msgstr "حتى"
 msgid "Until tomorrow morning"
 msgstr "حتى صباح الغد"
 
+#: components/updates/update-gate.tsx:68
+#: components/updates/update-gate.tsx:109
+msgid "Update"
+msgstr "تحديث"
+
 #: app/(dashboard)/settings/security.tsx:74
 msgid "Update your account password"
 msgstr "تحديث كلمة مرور حسابك"
@@ -1314,6 +1414,10 @@ msgstr "جارٍ الرفع..."
 #: app/(dashboard)/create-organization.tsx:163
 msgid "URL-friendly identifier (lowercase letters, numbers, hyphens only)"
 msgstr "معرف صديق للروابط (أحرف صغيرة وأرقام وشرطات فقط)"
+
+#: app/(auth)/forgot-password.tsx:106
+msgid "Use a different email"
+msgstr "استخدم بريدًا إلكترونيًا آخر"
 
 #: components/menu-photos/photo-capture-modal.tsx:217
 msgid "Use this photo"
@@ -1327,19 +1431,27 @@ msgstr "اسم المستخدم"
 msgid "Username is required"
 msgstr "اسم المستخدم مطلوب"
 
-#: app/(auth)/verify-code.tsx:201
+#: app/(auth)/verify-code.tsx:194
 msgid "Verification code"
 msgstr "رمز التحقق"
 
-#: app/(auth)/verify-code.tsx:228
+#: app/(auth)/verify-code.tsx:235
 msgid "Verify Code"
 msgstr "تحقق من الرمز"
 
-#: app/(auth)/verify-code.tsx:272
+#: app/(auth)/verify-email.tsx:120
+msgid "Verify your email"
+msgstr "تحقق من بريدك الإلكتروني"
+
+#: app/(auth)/verify-code.tsx:283
 msgid "Verifying code..."
 msgstr "جاري التحقق من الرمز..."
 
-#: app/(auth)/verify-code.tsx:228
+#: app/(auth)/verify-email.tsx:100
+msgid "Verifying your email..."
+msgstr "جارٍ التحقق من بريدك الإلكتروني..."
+
+#: app/(auth)/verify-code.tsx:235
 msgid "Verifying..."
 msgstr "جاري التحقق..."
 
@@ -1351,19 +1463,19 @@ msgstr "الإصدار 1.0.0"
 msgid "View All"
 msgstr "عرض الكل"
 
-#: app/(dashboard)/inventory/index.tsx:165
+#: app/(dashboard)/inventory/index.tsx:168
 msgid "Waiting for a second person"
 msgstr "بانتظار شخص ثانٍ"
 
-#: app/(dashboard)/inventory/orders.tsx:88
+#: app/(dashboard)/inventory/orders.tsx:96
 msgid "Waiting for approval"
 msgstr "بانتظار الموافقة"
 
-#: app/(dashboard)/inventory/index.tsx:167
+#: app/(dashboard)/inventory/index.tsx:170
 msgid "Waiting for review"
 msgstr "بانتظار المراجعة"
 
-#: app/(dashboard)/inventory/orders.tsx:191
+#: app/(dashboard)/inventory/orders.tsx:199
 msgid "Waiting for your approval"
 msgstr "بانتظار موافقتك"
 
@@ -1371,11 +1483,11 @@ msgstr "بانتظار موافقتك"
 msgid "Waiting to upload"
 msgstr "في انتظار الرفع"
 
-#: app/(dashboard)/inventory/index.tsx:139
+#: app/(dashboard)/inventory/index.tsx:142
 msgid "We could not load the counts."
 msgstr "تعذر تحميل عمليات الجرد."
 
-#: app/(dashboard)/inventory/receive.tsx:136
+#: app/(dashboard)/inventory/receive.tsx:138
 msgid "We could not load the open orders."
 msgstr "تعذر تحميل الطلبات المفتوحة."
 
@@ -1383,29 +1495,34 @@ msgstr "تعذر تحميل الطلبات المفتوحة."
 msgid "We could not load the stock list."
 msgstr "تعذر تحميل قائمة المخزون."
 
-#: app/(dashboard)/inventory/orders.tsx:224
+#: app/(dashboard)/inventory/orders.tsx:232
 msgid "We could not load the suggestions."
 msgstr "تعذر تحميل المقترحات."
 
-#: app/(dashboard)/inventory/count.tsx:236
+#: app/(dashboard)/inventory/count.tsx:240
 msgid "We could not load this count."
 msgstr "تعذر تحميل هذا الجرد."
 
-#: app/(dashboard)/alerts.tsx:87
+#: app/(dashboard)/alerts.tsx:89
 msgid "We could not load your alerts."
 msgstr "تعذر تحميل تنبيهاتك."
 
-#: components/inventory/inventory-gate.tsx:43
+#: components/inventory/inventory-gate.tsx:44
 msgid "We could not reach your inventory."
 msgstr "تعذر الوصول إلى مخزونك."
 
-#: app/(auth)/verify-code.tsx:161
+#: app/(auth)/verify-code.tsx:154
 msgid "We've sent a 6-character code to {email}. Enter it below to verify your account."
 msgstr "لقد أرسلنا رمزاً مكوناً من 6 أحرف إلى {email}. أدخله أدناه للتحقق من حسابك."
 
-#: app/(auth)/verify-code.tsx:127
-msgid "We've sent a new verification code to your email address."
-msgstr "لقد أرسلنا رمز تحقق جديد إلى بريدك الإلكتروني."
+#: app/(auth)/verify-code.tsx:219
+#: app/(auth)/verify-email.tsx:143
+msgid "We've sent a new code to your email."
+msgstr "أرسلنا رمزًا جديدًا إلى بريدك الإلكتروني."
+
+#: app/(auth)/verify-email.tsx:124
+msgid "We've sent a verification code to {email}. Open the link in the email, or enter the code."
+msgstr "أرسلنا رمز التحقق إلى {email}. افتح الرابط في البريد الإلكتروني أو أدخل الرمز."
 
 #: app/(auth)/sign-up.tsx:81
 msgid "We've sent you a verification link to complete your signup."
@@ -1423,7 +1540,7 @@ msgstr "مرحباً بعودتك،"
 msgid "Welcome back!"
 msgstr "مرحباً بعودتك!"
 
-#: app/(dashboard)/inventory/orders.tsx:62
+#: app/(dashboard)/inventory/orders.tsx:70
 msgid "WhatsApp"
 msgstr "واتساب"
 
@@ -1432,7 +1549,7 @@ msgstr "واتساب"
 msgid "Working in {0}"
 msgstr "تعمل في {0}"
 
-#: app/(dashboard)/inventory/count.tsx:177
+#: app/(dashboard)/inventory/count.tsx:179
 msgid "You are counting the key items a second time. The first count is hidden."
 msgstr "أنت تجرد الأصناف الرئيسية للمرة الثانية. الجرد الأول مخفي."
 
@@ -1440,7 +1557,7 @@ msgstr "أنت تجرد الأصناف الرئيسية للمرة الثاني�
 msgid "You can't edit the menu in this organization."
 msgstr "لا يمكنك تعديل القائمة في هذه المؤسسة."
 
-#: app/(dashboard)/inventory/orders.tsx:168
+#: app/(dashboard)/inventory/orders.tsx:176
 msgid "You cannot approve your own order. Ask another manager."
 msgstr "لا يمكنك الموافقة على طلبك. اطلب من مدير آخر."
 
@@ -1448,9 +1565,13 @@ msgstr "لا يمكنك الموافقة على طلبك. اطلب من مدير
 msgid "You don't have permission to edit the menu in this organization. Ask an owner or admin for access."
 msgstr "ليس لديك إذن لتعديل القائمة في هذه المؤسسة. اطلب الوصول من المالك أو المسؤول."
 
-#: app/(dashboard)/alerts.tsx:106
+#: app/(dashboard)/alerts.tsx:108
 msgid "You have no alerts."
 msgstr "ليست لديك تنبيهات."
+
+#: lib/auth/use-failure-message.ts:21
+msgid "You're offline. Check your connection and try again."
+msgstr "أنت غير متصل بالإنترنت. تحقق من اتصالك وحاول مرة أخرى."
 
 #: app/(auth)/sign-up.tsx:179
 msgid "You've been invited to join an organization. Complete your signup to get started."
@@ -1469,14 +1590,14 @@ msgstr "مؤسساتك"
 msgid "Your phones"
 msgstr "هواتفك"
 
-#: app/(dashboard)/inventory/orders.tsx:184
+#: app/(dashboard)/inventory/orders.tsx:192
 msgid "Your role cannot place orders."
 msgstr "لا يتيح دورك إنشاء الطلبات."
 
-#: app/(dashboard)/inventory/receive.tsx:132
+#: app/(dashboard)/inventory/receive.tsx:134
 msgid "Your role cannot receive deliveries."
 msgstr "لا يتيح دورك استلام التسليمات."
 
-#: components/inventory/inventory-gate.tsx:39
+#: components/inventory/inventory-gate.tsx:40
 msgid "Your role does not include inventory."
 msgstr "لا يتضمن دورك المخزون."

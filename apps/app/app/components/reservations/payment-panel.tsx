@@ -1,5 +1,6 @@
 import { msg } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import {
 	AlertDialog,
@@ -27,7 +28,6 @@ import {
 } from '#app/utils/reservations/payments-api.ts'
 import {
 	feeKindFor,
-	formatMoney,
 	hasInFlightPayment,
 	PAYMENT_DECLINE_LABELS,
 	PAYMENT_KIND_LABELS,
@@ -185,7 +185,7 @@ export function PaymentPanel({
 	const { reservation, policy, payments } = data
 	const currency = policy?.currency ?? payments[0]?.currency ?? 'USD'
 	const money = (minor: number, rowCurrency = currency) =>
-		formatMoney(minor, rowCurrency, i18n.locale)
+		formatMinor(minor, rowCurrency, i18n.locale)
 	const feeKind = feeKindFor(reservation)
 	const canChargeFee =
 		canAct &&

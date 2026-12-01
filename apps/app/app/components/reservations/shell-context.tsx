@@ -2,20 +2,15 @@ import { createContext, type ReactNode, useContext } from 'react'
 import { createPortal } from 'react-dom'
 import { type ReservationsNavAccess } from '#app/utils/reservations/nav.ts'
 
-export type ReservationsShellLocation = { id: string; name: string }
-
 /**
  * What the Reservations layout shares with the screens below it: who may see
- * which section, the location choice, and two slots in the single page header
+ * which section and two slots in the single page header
  * (meta line and actions). Screens fill the slots with a portal so the header,
  * the section tabs and the context bar stay one stack, in this order.
  */
 export type ReservationsShell = {
 	orgSlug: string
 	nav: ReservationsNavAccess
-	locations: readonly ReservationsShellLocation[]
-	selectedLocationId: string
-	onLocationChange: (locationId: string) => void
 	actionsSlot: HTMLElement | null
 	metaSlot: HTMLElement | null
 }

@@ -2,6 +2,7 @@ import { getFormProps, useForm } from '@conform-to/react'
 import { parseWithZod } from '@conform-to/zod/v4'
 import { msg } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
 import {
@@ -29,7 +30,6 @@ import {
 	type LoyaltyRefundSource,
 } from '#app/utils/loyalty/loyalty-client.ts'
 import { loyaltyErrorMessage } from '#app/utils/loyalty/loyalty-errors.ts'
-import { formatLoyaltyMoney } from '#app/utils/loyalty/loyalty-view.ts'
 import { minorToMajorText, parseMoneyToMinor } from '#app/utils/money-input.ts'
 import { refundSubmitKey } from '#app/utils/submit-key.ts'
 
@@ -77,9 +77,9 @@ export function RecordRefundDialog({
 	const paidLabel =
 		amounts.paidMinor === null
 			? null
-			: formatLoyaltyMoney(amounts.paidMinor, amounts.currency, i18n.locale)
+			: formatMinor(amounts.paidMinor, amounts.currency, i18n.locale)
 	const refundedLabel = amounts.refundedMinor
-		? formatLoyaltyMoney(amounts.refundedMinor, amounts.currency, i18n.locale)
+		? formatMinor(amounts.refundedMinor, amounts.currency, i18n.locale)
 		: null
 
 	const schema = useMemo(
@@ -129,7 +129,7 @@ export function RecordRefundDialog({
 			// The region always sends what is still refundable with this code.
 			const refundable = (err.body as { refundableMinor: number })
 				.refundableMinor
-			const most = formatLoyaltyMoney(refundable, amounts.currency, i18n.locale)
+			const most = formatMinor(refundable, amounts.currency, i18n.locale)
 			return t`At most ${most} can still be refunded.`
 		}
 		return loyaltyErrorMessage(

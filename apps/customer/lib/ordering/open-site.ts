@@ -1,4 +1,5 @@
 import * as WebBrowser from 'expo-web-browser'
+import { trackPaymentSession } from '../updates/payment-session'
 
 /** The parameter that tells the website it is open inside the app (#196). */
 export const IN_APP_PARAM = 'inapp'
@@ -18,7 +19,11 @@ export function withInAppMarker(url: string): string {
 	}
 }
 
-/** Opens a public site page in the in-app browser, where checkout already runs. */
+/**
+ * Opens a public site page in the in-app browser, where checkout already runs.
+ * The page may be a payment, so a required app update waits until the browser
+ * is closed (#299).
+ */
 export function openWebsitePage(url: string): void {
-	void WebBrowser.openBrowserAsync(withInAppMarker(url))
+	void trackPaymentSession(WebBrowser.openBrowserAsync(withInAppMarker(url)))
 }

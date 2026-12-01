@@ -1,5 +1,6 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg, plural } from '@lingui/core/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	computeEarning,
 	computePromotionBonus,
@@ -21,7 +22,6 @@ import {
 } from '@repo/zoned-time'
 import {
 	formatLoyaltyInstant,
-	formatLoyaltyMoney,
 	isUsableTimeZone,
 } from '#app/utils/loyalty/loyalty-view.ts'
 import { asciiNumberText, parseMoneyToMinor } from '#app/utils/money-input.ts'
@@ -415,11 +415,7 @@ export function describePromotionExample(
 	input: { currency: string; locale: string; timeZone: string },
 	tx: Translate,
 ): string {
-	const amount = formatLoyaltyMoney(
-		example.orderMinor,
-		input.currency,
-		input.locale,
-	)
+	const amount = formatMinor(example.orderMinor, input.currency, input.locale)
 	const when =
 		formatLoyaltyInstant(example.at, input.locale, input.timeZone) ?? ''
 	const base = example.basePoints

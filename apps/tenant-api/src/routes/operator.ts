@@ -93,7 +93,13 @@ export type OperatorArea = 'marketing' | 'customers' | 'automations'
 
 export async function authenticateOperator(
 	c: Context,
-	scope?: 'mailbox' | 'phone_calls' | 'people' | 'funnel' | 'photo_tests',
+	scope?:
+		| 'mailbox'
+		| 'phone_calls'
+		| 'people'
+		| 'funnel'
+		| 'photo_tests'
+		| 'search',
 	area?: OperatorArea,
 ) {
 	const token = getBearerToken(c.req.header('Authorization')) || null
@@ -128,6 +134,12 @@ export async function authenticateOperator(
 		peopleDining?: string
 		/** `people` scope: may edit the dining facet (`update:reservation_guest:any`). */
 		canUpdateGuest?: boolean
+		/**
+		 * `search` scope (#225): which command-menu groups the member may read,
+		 * minted by the App from the orders grant and the customer read grant.
+		 */
+		searchOrders?: boolean
+		searchGuests?: boolean
 		/** `people` scope: may record a guest's marketing consent (`update:marketing_consent:any`). */
 		canUpdateMarketingConsent?: boolean
 		/** Marketing test send: the operator's own address / number, server-minted only. */

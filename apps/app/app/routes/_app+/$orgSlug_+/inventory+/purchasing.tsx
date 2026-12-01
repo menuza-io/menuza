@@ -3,6 +3,7 @@ import {
 	getLocalizedMenuValue,
 	parseMenuVariations,
 } from '@repo/common/menu-types'
+import { formatMinor } from '@repo/common/money-format'
 import { asc, db, eq, OrganizationMenuItem } from '@repo/database'
 import {
 	type DeliverySummary,
@@ -81,7 +82,6 @@ import {
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -279,7 +279,7 @@ export default function InventoryPurchasingRoute() {
 	})
 
 	const money = (minor: number, code?: string) =>
-		formatMoney(minor, code ?? currency, i18n.locale)
+		formatMinor(minor, code ?? currency, i18n.locale)
 	const day = (date: string) =>
 		new Intl.DateTimeFormat(i18n.locale, { dateStyle: 'medium' }).format(
 			localDate(date),

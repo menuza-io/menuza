@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type SetupFinding,
 	setupChecksResultSchema,
@@ -20,7 +21,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventorySaveErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import { recipeHref } from '#app/utils/inventory/recipe-links.ts'
 
@@ -130,7 +130,7 @@ export function SetupChecksPanel({
 	}
 
 	const money = (minor: number, code: string) =>
-		formatMoney(minor, code || currency, i18n.locale)
+		formatMinor(minor, code || currency, i18n.locale)
 	const generic = t`A recipe`
 
 	function sentence(finding: SetupFinding): ReactNode {

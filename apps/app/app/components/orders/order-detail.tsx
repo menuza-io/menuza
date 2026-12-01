@@ -1,5 +1,6 @@
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { DEFAULT_PACKAGING_FEE_LABEL } from '@repo/common/packaging-fee'
 import {
 	ORDER_CANCEL_REASONS,
@@ -44,7 +45,6 @@ import {
 	WAITING_ORDER_STATUS,
 	formatDateTime,
 	appliedDiscounts,
-	formatMoney,
 	initialsOf,
 	isPaymentNotRequired,
 	localizedName,
@@ -249,7 +249,7 @@ export function OrderDetail({
 	const [pushError, setPushError] = useState<string | null>(null)
 	// A full refund removes the Record a refund button.
 	const refundFocus = useSettledFocus('order-payment-heading')
-	const money = (cents: number) => formatMoney(cents, order.currency, locale)
+	const money = (cents: number) => formatMinor(cents, order.currency, locale)
 	const totalMoney = money(order.totalCents)
 	const tipPercent = order.tipPercent ?? 0
 	const processor = order.paymentProcessor ?? ''

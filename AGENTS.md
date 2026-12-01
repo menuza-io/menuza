@@ -2224,6 +2224,25 @@ restyle; #394, #145, #316, #222, #192, #146):**
   capability codes are never sent to Canva. Code in `utils/print/canva/` and
   `utils/print/artwork.server.ts`. Docs: `docs/print-shop-canva.md`.
 
+**Operator app polish (location switcher, command menu search, mobile account
+screens, app update prompts, one money formatter; #226, #225, #346, #299,
+#197):**
+
+- One active location: `resolveActiveLocationState` in the root loader and
+  `useActiveLocation()` (`docs/multi-location.md`). Never add a module location
+  picker or `?locationId=` state; read the hook.
+- Command menu records (`docs/command-menu-search.md`): orders and guests are
+  searched browser-direct in the region with the `search` token; the App route
+  never receives that text. Menu search is the App's `/resources/search-menu`.
+- Mobile sign-in screens call `/api/auth/verify`, `/forgot-password` and
+  `/resend-code` through the shared `account-emails.server.tsx`; no response may
+  tell an address with an account from one without (`docs/mobile-account-recovery.md`).
+- App update prompts: `AppVersionPolicy` (control plane `0089`), Admin App
+  versions, public `GET /resources/app-version`, `@repo/common/app-update`
+  (`docs/app-updates.md`).
+- Money display goes through `@repo/common/money-format` only; a guard test
+  fails on a new formatter (`docs/money-format.md`).
+
 ## Known issues
 
 - **The pre-commit ESLint step checks nothing.** lint-staged runs from the repo

@@ -1,6 +1,7 @@
 import { type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import {
 	AlertDialog,
@@ -86,7 +87,6 @@ import {
 	seatingSummary,
 } from '#app/utils/reservations/experiences-view.ts'
 import { displayText } from '#app/utils/reservations/localized.ts'
-import { formatMoney } from '#app/utils/reservations/payments-view.ts'
 import { type ReservationsScopedClient } from '#app/utils/reservations/reservations-client.ts'
 import { useReservationLocales } from '#app/utils/reservations/use-reservation-locales.ts'
 
@@ -475,7 +475,7 @@ export function ExperienceEditor({
 
 	const primaryIsSave = dirty && editable
 	const priceHint = experience.priceMinor
-		? formatMoney(experience.priceMinor, currency, i18n.locale)
+		? formatMinor(experience.priceMinor, currency, i18n.locale)
 		: null
 
 	return (

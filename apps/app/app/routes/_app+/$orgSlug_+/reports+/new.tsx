@@ -1,4 +1,8 @@
 import { requireUserId } from '@repo/auth'
+import {
+	ALL_LOCATIONS,
+	readRequestedLocation,
+} from '@repo/common/active-location'
 import { and, db, eq, OrganizationLocation } from '@repo/database'
 import {
 	blankReportDefinition,
@@ -14,6 +18,7 @@ import { parseDefinition, saveReport } from '@repo/reports/server'
 import { redirect, useLoaderData } from 'react-router'
 import { AppReportWorkspace } from '#app/components/reports/report-workspace.tsx'
 import { ScopeWordingProvider } from '#app/components/staff/scope-wording-provider.tsx'
+import { loadActiveLocation } from '#app/utils/location/active-location.server.ts'
 import { resolveMemberLocationIds } from '#app/utils/location/member-scope.server.ts'
 import { locationNamesForTag } from '#app/utils/location/tags.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
@@ -65,10 +70,27 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 	)
 	// A template the person has no access to opens a blank report instead.
 	const allowed = definitionAllowed(fullCatalog, requested, grants)
-	// A link from Reservations keeps the location the person was working in.
+	// A new report starts on the location the whole app follows (#226): the
+	// sidebar switcher, a link's `?location=` or the remembered choice. Only
+	// worth a filter when there is more than one place to choose between.
+	const active = await loadActiveLocation({
+		request,
+		userId,
+		organizationId: organization.id,
+		orgSlug: organization.slug,
+	})
+	const linked = readRequestedLocation(url.searchParams)
 	const locationName = await findLocationName(
 		organization.id,
-		url.searchParams.get('location'),
+		// A link's own `?location=` (a Reservations report) counts when the
+		// member may see it; otherwise only a real choice does, never the lone
+		// location of a single-place organization.
+		linked && active.visibleLocations.some((loc) => loc.id === linked)
+			? linked
+			: active.visibleLocations.length > 1 &&
+				  active.activeLocationId !== ALL_LOCATIONS
+				? active.activeLocationId
+				: null,
 	)
 	// A link or the tag picker on Reports can limit the report to a location tag
 	// (#374). Only the person's own locations are named; an unknown tag changes

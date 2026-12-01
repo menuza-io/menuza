@@ -1,3 +1,4 @@
+import { formatMinor } from '@repo/common/money-format'
 import {
 	LOYALTY_ERROR_CODES,
 	loyaltyPublicRewardSchema,
@@ -11,7 +12,6 @@ import {
 	formatCountdown,
 	formatDelta,
 	formatEntryDate,
-	formatMinor,
 	formatPoints,
 	isolateLtr,
 	isolateName,

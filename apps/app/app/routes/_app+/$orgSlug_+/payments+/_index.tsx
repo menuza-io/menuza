@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -71,19 +72,12 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	}
 }
 
-function formatMoney(cents: number, currency: string, locale: string) {
-	return new Intl.NumberFormat(locale, {
-		style: 'currency',
-		currency: currency || 'USD',
-	}).format(cents / 100)
-}
-
 export default function PaymentsPayoutsIndexRoute() {
 	const { organization, snapshot, fetchedAt } = useLoaderData<typeof loader>()
 	const { _, i18n } = useLingui()
 	const revalidator = useRevalidator()
 	const money = (cents: number, currency = snapshot.balance.currency) =>
-		formatMoney(cents, currency, i18n.locale)
+		formatMinor(cents, currency, i18n.locale)
 	const updatedTimeLabel = new Date(fetchedAt).toLocaleTimeString(i18n.locale)
 
 	const balanceCards = [

@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { listGroupsResultSchema, type StockItem } from '@repo/inventory'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import {
@@ -33,7 +34,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -191,7 +191,7 @@ export function GroupSheet({
 									member.costMicro !== null ? (
 										<span className="text-muted-foreground block text-xs">
 											<bdi dir="ltr">
-												{formatMoney(
+												{formatMinor(
 													Math.round(member.costMicro / 1_000_000),
 													member.currency ?? currency,
 													i18n.locale,

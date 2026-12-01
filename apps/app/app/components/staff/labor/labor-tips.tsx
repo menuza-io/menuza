@@ -1,4 +1,5 @@
 import { Trans, plural } from '@lingui/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Button } from '@repo/ui/button'
 import {
 	Collapsible,
@@ -23,10 +24,7 @@ import {
 	type TipReport,
 } from '#app/utils/staffing/labor-types.ts'
 import { formatShare, hoursOf } from '#app/utils/staffing/labor-view.ts'
-import {
-	staffDisplayName,
-	formatMoneyMinor,
-} from '#app/utils/staffing/staff-format.ts'
+import { staffDisplayName } from '#app/utils/staffing/staff-format.ts'
 import { formatDateLabel } from '#app/utils/staffing/timesheet-view.ts'
 
 /**
@@ -210,8 +208,7 @@ function PoolSection({
 	daily: boolean
 	showCurrency: boolean
 }) {
-	const money = (minor: number) =>
-		formatMoneyMinor(minor, pool.currency, locale)
+	const money = (minor: number) => formatMinor(minor, pool.currency, locale)
 	return (
 		<section className="flex flex-col gap-3">
 			{showCurrency ? (

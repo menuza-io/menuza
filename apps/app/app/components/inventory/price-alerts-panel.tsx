@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	dishFoodCostBp,
 	type MenuPriceTax,
@@ -14,7 +15,6 @@ import { WorkspacePanel } from '@repo/ui/workspace'
 import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { type InventoryQuery } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import {
 	formatPercentBp,
@@ -77,11 +77,11 @@ function PriceAlertRow({
 	const pack = alert.packName
 	const was =
 		alert.previousPackPriceMinor !== null
-			? formatMoney(alert.previousPackPriceMinor, currency, i18n.locale)
+			? formatMinor(alert.previousPackPriceMinor, currency, i18n.locale)
 			: null
 	const now =
 		alert.packPriceMinor !== null
-			? formatMoney(alert.packPriceMinor, currency, i18n.locale)
+			? formatMinor(alert.packPriceMinor, currency, i18n.locale)
 			: null
 	const dishesCount = alert.affectedDishes
 	const affectedDishes = alert.dishes ?? []
@@ -188,7 +188,7 @@ function PriceAlertRow({
 							: `/${orgSlug}/menu/items`
 						const targetPriceText =
 							dish.priceForTargetMinor !== null
-								? formatMoney(dish.priceForTargetMinor, currency, i18n.locale)
+								? formatMinor(dish.priceForTargetMinor, currency, i18n.locale)
 								: null
 						return (
 							<li
@@ -238,12 +238,12 @@ function PriceAlertRow({
 									) : (
 										<span className="text-muted-foreground">
 											<bdi dir="ltr">
-												{formatMoney(
+												{formatMinor(
 													dish.previousCostMinor,
 													currency,
 													i18n.locale,
 												)}{' '}
-												→ {formatMoney(dish.costMinor, currency, i18n.locale)}
+												→ {formatMinor(dish.costMinor, currency, i18n.locale)}
 											</bdi>
 										</span>
 									)}

@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type InventoryBaseUnit,
 	type PriceComparisonItem,
@@ -27,7 +28,6 @@ import { useInventoryQuery } from '#app/hooks/use-inventory-client.ts'
 import { OperatorRequestError } from '#app/hooks/use-operator-client.ts'
 import {
 	formatCostPerUnit,
-	formatMoney,
 	thousandthsInUnit,
 } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
@@ -244,7 +244,7 @@ export function PriceComparisonPanel({
 							className="text-xl font-semibold tabular-nums"
 							data-testid="price-comparison-total-saving"
 						>
-							{formatMoney(
+							{formatMinor(
 								query.data.totalSavingMinor,
 								reportCurrency,
 								i18n.locale,
@@ -426,7 +426,7 @@ function PriceComparisonRow({
 			</TableCell>
 			<TableCell className="text-end align-top font-medium tabular-nums">
 				<bdi dir="ltr">
-					{formatMoney(item.savingMinor, item.currency, locale)}
+					{formatMinor(item.savingMinor, item.currency, locale)}
 				</bdi>
 			</TableCell>
 		</TableRow>

@@ -1,7 +1,7 @@
 import { storeManageToken } from './fragment.ts'
 import { formatHoldClock, holdRemainingMs } from './hold.ts'
 import { type ReservationLabels } from './labels.ts'
-import { formatMinor } from './money.ts'
+import { formatMinor } from '@repo/common/money-format'
 import { createPaymentApi, PayApiError, storePay, type PayApi } from './pay.ts'
 import { type BookingResponse, type HoldPolicy } from './types.ts'
 import {
@@ -12,7 +12,7 @@ import {
 	secondaryButtonClass,
 } from './ui.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 function amount(value: number, currency: string, locale: string) {
 	const node = el(

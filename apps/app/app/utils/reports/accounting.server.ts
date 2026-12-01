@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	and,
 	AccountingExport,
@@ -474,16 +475,6 @@ export function verifyAccountingLink(
 	}
 }
 
-function money(minor: number, currency: string) {
-	try {
-		return new Intl.NumberFormat('en', { style: 'currency', currency }).format(
-			minor / 100,
-		)
-	} catch {
-		return `${(minor / 100).toFixed(2)} ${currency}`
-	}
-}
-
 export type RunWeeklyDeps = {
 	now?: Date
 	post?: typeof postRegionalReports
@@ -569,10 +560,10 @@ export async function runWeeklyAccountingEmails(deps: RunWeeklyDeps = {}) {
 					return [
 						day.businessDate,
 						day.locationName,
-						money(day.debitMinor, day.currency),
-						money(day.creditMinor, day.currency),
+						formatMinor(day.debitMinor, day.currency, 'en'),
+						formatMinor(day.creditMinor, day.currency, 'en'),
 						day.differenceMinor !== 0
-							? `Out of balance by ${money(Math.abs(day.differenceMinor), day.currency)}`
+							? `Out of balance by ${formatMinor(Math.abs(day.differenceMinor), day.currency, 'en')}`
 							: day.status === 'final'
 								? 'Final'
 								: 'Provisional',

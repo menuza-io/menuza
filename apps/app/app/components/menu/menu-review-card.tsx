@@ -178,7 +178,7 @@ function optionLabel(_: I18n['_'], option: MenuCardOption): string {
 	}
 }
 
-function formatPrice(price: number): string {
+function priceText(price: number): string {
 	return price.toFixed(2)
 }
 
@@ -234,7 +234,7 @@ function PreviewRow({ row }: { row: MenuCardPreviewRow }) {
 			</span>
 			{row.price !== undefined ? (
 				<span className="text-muted-foreground shrink-0 tabular-nums">
-					{row.price === null ? '—' : formatPrice(row.price)}
+					{row.price === null ? '—' : priceText(row.price)}
 				</span>
 			) : null}
 		</li>

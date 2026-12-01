@@ -1,4 +1,3 @@
-import { formatCateringMoney } from '@repo/common/catering'
 import {
 	CateringClientError,
 	getBalance,
@@ -12,6 +11,7 @@ import {
 } from '~/lib/catering/read-labels'
 import { browserLocale } from '~/lib/locale'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * The pay-the-balance page (#361): what is still owed on a catering order and
  * "Pay the balance" through the hosted checkout. The link is a capability in
@@ -49,7 +49,7 @@ if (root) {
 				if (balance.status === 'void') return message(labels.balanceVoid)
 				if (!balance.payable) return message(labels.balanceNone)
 				const money = (minor: number) =>
-					formatCateringMoney(minor, balance.currency, locale)
+					formatMinor(minor, balance.currency, locale)
 				const lines = [
 					fillCateringTemplate(labels.balanceOrder, { number: balance.number }),
 					fillCateringTemplate(labels.balanceDue, {

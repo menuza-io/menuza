@@ -8,7 +8,8 @@ const credentialsSchema = z.object({
 })
 export type OperatorCredentials = z.infer<typeof credentialsSchema>
 
-export type OperatorTokenRoute = 'orders-token' | 'qr-token' | 'inventory-token'
+export type OperatorTokenRoute =
+	'orders-token' | 'qr-token' | 'inventory-token' | 'search-token'
 
 /** The App URL that mints read or write credentials for a token route. */
 export function operatorTokenUrl(
@@ -66,7 +67,13 @@ export function useOperatorClient(
 					operatorTokenUrl(orgSlug, tokenRoute, write, tokenQuery),
 					{ headers: { Accept: 'application/json' } },
 				).then(async (response) => {
-					if (!response.ok) throw new Error('Unable to authorize this request.')
+					if (!response.ok) {
+						throw new OperatorRequestError(
+							'Unable to authorize this request.',
+							'authorization_failed',
+							response.status,
+						)
+					}
 					return credentialsSchema.parse(await response.json())
 				})
 				entry = { credentials, expires: Date.now() + 10 * 60000 }

@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type InventoryBaseUnit,
 	type listOrdersResultSchema,
@@ -43,7 +44,6 @@ import {
 	useInventoryClient,
 	type InventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -392,15 +392,15 @@ function SuggestedCard({
 	const supplier = card.supplierName
 	const total =
 		canSeeCost && card.totalMinor !== undefined
-			? formatMoney(card.totalMinor, card.currency ?? currency, i18n.locale)
+			? formatMinor(card.totalMinor, card.currency ?? currency, i18n.locale)
 			: null
 	const cardMoney = canSeeCost
 		? (minor: number) =>
-				formatMoney(minor, card.currency ?? currency, i18n.locale)
+				formatMinor(minor, card.currency ?? currency, i18n.locale)
 		: null
 	const minimum =
 		canSeeCost && card.belowMinimum && card.minimumOrderMinor !== undefined
-			? formatMoney(
+			? formatMinor(
 					card.minimumOrderMinor,
 					card.currency ?? currency,
 					i18n.locale,
@@ -749,7 +749,7 @@ function OrderRow({
 		: null
 	const total =
 		canSeeCost && order.totalMinor !== undefined
-			? formatMoney(order.totalMinor, order.currency ?? currency, i18n.locale)
+			? formatMinor(order.totalMinor, order.currency ?? currency, i18n.locale)
 			: null
 	return (
 		<li

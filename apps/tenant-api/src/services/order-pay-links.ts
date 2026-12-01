@@ -30,10 +30,7 @@ import {
 
 import { getNodeRegion } from '../lib/region.ts'
 import { getReservationsContext } from '../lib/reservations-context.ts'
-import {
-	formatMoney,
-	normalizeReservationLocale,
-} from '../lib/reservations-email.ts'
+import { normalizeReservationLocale } from '../lib/reservations-email.ts'
 import { hmacHash, timingSafeEqualString } from '../lib/secrets.ts'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import { sendTenantEmail } from '../lib/tenant-email.ts'
@@ -44,6 +41,7 @@ import {
 	type OrderServiceResult,
 } from './order-service.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Pay-what-you-owe links for restaurant orders and Station phone orders (#163).
  *
@@ -233,7 +231,7 @@ async function deliverPayLink(input: {
 	error?: { status: number; code: string; message: string }
 }> {
 	if (input.channel === 'copy') return { sent: false }
-	const formattedAmount = formatMoney(
+	const formattedAmount = formatMinor(
 		input.amountDueCents,
 		input.currency,
 		normalizeReservationLocale(input.locale),

@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type CountSummary, listCountsResultSchema } from '@repo/inventory'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Button } from '@repo/ui/button'
@@ -40,7 +41,6 @@ import { useInventoryQuery } from '#app/hooks/use-inventory-client.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
 import { loadMemberNames } from '#app/utils/inventory/actors.server.ts'
 import { pendingCountEntriesCount } from '#app/utils/inventory/count-queue.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import {
 	inventoryCountPath,
@@ -396,7 +396,7 @@ export default function InventoryCountsRoute() {
 													{count.status === 'approved' &&
 													count.differenceValueMinor !== undefined ? (
 														<bdi dir="ltr">
-															{formatMoney(
+															{formatMinor(
 																count.differenceValueMinor,
 																count.currency ?? currency,
 																i18n.locale,
@@ -444,7 +444,7 @@ export default function InventoryCountsRoute() {
 											count.status === 'approved' &&
 											count.differenceValueMinor !== undefined ? (
 												<bdi dir="ltr" className="text-sm tabular-nums">
-													{formatMoney(
+													{formatMinor(
 														count.differenceValueMinor,
 														count.currency ?? currency,
 														i18n.locale,

@@ -4,6 +4,7 @@ import { useLingui } from '@lingui/react'
 import { auditService, AuditAction } from '@repo/audit'
 import { userHasOrganizationPermission } from '@repo/auth'
 import { getLocalizedMenuValue } from '@repo/common/menu-types'
+import { formatMajor } from '@repo/common/money-format'
 import {
 	and,
 	asc,
@@ -340,10 +341,7 @@ export default function MenuPricingRules() {
 			setDraft(EMPTY_DRAFT)
 	}, [saveFetcher.state, saveFetcher.data])
 
-	const money = (amount: number) =>
-		new Intl.NumberFormat(i18n.locale, { style: 'currency', currency }).format(
-			amount,
-		)
+	const money = (amount: number) => formatMajor(amount, currency, i18n.locale)
 	const percentText = (bp: number) =>
 		new Intl.NumberFormat(i18n.locale, {
 			style: 'percent',

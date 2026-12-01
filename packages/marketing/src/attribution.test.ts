@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-	attributionFigures,
-	formatAttributionMoney,
-	readAttributionView,
-} from './attribution.ts'
+import { attributionFigures, readAttributionView } from './attribution.ts'
 
 describe('attribution figures (#115)', () => {
 	const view = {
@@ -41,10 +37,5 @@ describe('attribution figures (#115)', () => {
 			clicked: { orders: 0, revenueMinor: 0 },
 			reached: { orders: 0, revenueMinor: 7 },
 		})
-	})
-
-	it('formats money in the order currency', () => {
-		expect(formatAttributionMoney(12050, 'usd', 'en')).toBe('$120.50')
-		expect(formatAttributionMoney(100, 'nope', 'en')).toBe('1.00')
 	})
 })

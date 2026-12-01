@@ -48,18 +48,3 @@ export function readAttributionView(value: unknown): AttributionView {
 		reached: totals(record.reached),
 	}
 }
-
-export function formatAttributionMoney(
-	minor: number,
-	currency: string,
-	locale?: string,
-): string {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency: currency.toUpperCase(),
-		}).format(minor / 100)
-	} catch {
-		return (minor / 100).toFixed(2)
-	}
-}

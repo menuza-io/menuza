@@ -1,5 +1,6 @@
 import { msg, Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription, AlertTitle } from '@repo/ui/alert'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -34,12 +35,6 @@ import { errorMessage, useDomainFetcher } from './domain-ui.tsx'
  */
 
 type Job = DomainOverview['jobs'][number]
-
-const money = (cents: number, currency = 'usd') =>
-	new Intl.NumberFormat(undefined, {
-		style: 'currency',
-		currency: currency.toUpperCase(),
-	}).format(cents / 100)
 
 const CONTACT_FIELDS: Array<[string, string, string]> = [
 	['firstName', 'First name', 'given-name'],
@@ -173,10 +168,14 @@ function BuyDialog({
 	onClose: () => void
 	onStarted: (jobId: string) => void
 }) {
-	const { _ } = useLingui()
+	const { _, i18n } = useLingui()
 	const fqdn = offer?.fqdn ?? ''
-	const firstYear = offer ? money(offer.priceCents, offer.currency) : ''
-	const perYear = offer ? money(offer.renewalCents, offer.currency) : ''
+	const firstYear = offer
+		? formatMinor(offer.priceCents, offer.currency, i18n.locale)
+		: ''
+	const perYear = offer
+		? formatMinor(offer.renewalCents, offer.currency, i18n.locale)
+		: ''
 	const buy = useDomainFetcher({
 		silent: true,
 		onSuccess: (result) => {
@@ -220,7 +219,7 @@ function BuyDialog({
 						<p className="text-destructive text-sm">
 							{errorMessage(buy.result.error, _)}
 							{buy.result.error === 'price_changed' && buy.result.detail
-								? ` ${money(Number((buy.result.detail as { priceCents: number }).priceCents))}`
+								? ` ${formatMinor(Number((buy.result.detail as { priceCents: number }).priceCents), offer?.currency ?? 'USD', i18n.locale)}`
 								: ''}
 						</p>
 					) : null}
@@ -247,7 +246,7 @@ export function BuyCard({
 	jobs: DomainOverview['jobs']
 	canUpdate: boolean
 }) {
-	const { _ } = useLingui()
+	const { _, i18n } = useLingui()
 	const search = useDomainFetcher({ silent: true })
 	const transfer = useDomainFetcher({ success: msg`Transfer started` })
 	const [offer, setOffer] = useState<DomainOffer | null>(null)
@@ -322,8 +321,16 @@ export function BuyCard({
 						{found ? (
 							<div className="space-y-3">
 								{[...found.results, ...found.suggestions].map((entry) => {
-									const firstYear = money(entry.priceCents, entry.currency)
-									const perYear = money(entry.renewalCents, entry.currency)
+									const firstYear = formatMinor(
+										entry.priceCents,
+										entry.currency,
+										i18n.locale,
+									)
+									const perYear = formatMinor(
+										entry.renewalCents,
+										entry.currency,
+										i18n.locale,
+									)
 									return (
 										<div
 											key={entry.fqdn}

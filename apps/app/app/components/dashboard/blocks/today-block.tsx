@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type SalesBasis,
 	SALES_BASIS_VALUES,
@@ -31,7 +32,6 @@ import {
 	type TodayAccess,
 	type TodayTotals,
 } from '#app/utils/dashboards/today.ts'
-import { formatMoney } from '#app/utils/orders/order-model.ts'
 import { fetchBookingsToday } from '#app/utils/reservations/bookings-today-api.ts'
 import { useHomeLocation } from '../use-home-location.ts'
 import { sharedReservationsPool } from './bookings-today-block.tsx'
@@ -381,7 +381,7 @@ function TodayFigures({
 											? _(msg`Sales (${currency})`)
 											: _(msg`Sales`)
 									}
-									value={formatMoney(row.salesMinor, row.currency, i18n.locale)}
+									value={formatMinor(row.salesMinor, row.currency, i18n.locale)}
 									testId={`today-sales-${row.currency}`}
 								>
 									<Comparison
@@ -412,7 +412,7 @@ function TodayFigures({
 						{totals.today.map((row) => {
 							const average = averageOrderMinor(row)
 							if (average === null) return null
-							const averageText = formatMoney(
+							const averageText = formatMinor(
 								average,
 								row.currency,
 								i18n.locale,

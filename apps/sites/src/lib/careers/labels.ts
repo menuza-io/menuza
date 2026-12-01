@@ -7,6 +7,7 @@ import {
 } from '@repo/common/job-posting'
 import { translate } from '~/lib/translate.ts'
 
+import { formatMajor } from '@repo/common/money-format'
 /** Plain-language labels for a job posting, in the visitor's language. */
 export function employmentLabel(i18n: I18n, type: JobEmploymentType): string {
 	switch (type) {
@@ -52,13 +53,10 @@ export function payLine(
 	const range = getPayRange(posting)
 	if (!range) return null
 	const money = (amount: number) =>
-		new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency: range.currency,
+		formatMajor(amount, range.currency, locale, {
 			// Whole amounts read cleaner ("$18") unless there are cents.
-			minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-			maximumFractionDigits: 2,
-		}).format(amount)
+			fractionDigits: { min: Number.isInteger(amount) ? 0 : 2, max: 2 },
+		})
 	const amount =
 		range.min === range.max
 			? money(range.min)

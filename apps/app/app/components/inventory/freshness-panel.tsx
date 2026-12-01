@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type Freshness, type FreshnessRow } from '@repo/inventory'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -10,7 +11,6 @@ import {
 	useQuantityFormat,
 } from '#app/components/inventory/inventory-prefs.tsx'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventorySaveErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import { newClientId } from '#app/utils/inventory/waste-form.ts'
 
@@ -112,7 +112,7 @@ export function FreshnessPanel({
 													<>
 														{' · '}
 														<bdi dir="ltr">
-															{formatMoney(
+															{formatMinor(
 																row.valueMinor,
 																row.currency ?? currency,
 																i18n.locale,

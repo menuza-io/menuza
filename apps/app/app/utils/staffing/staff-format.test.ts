@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
 	defaultDialCode,
-	formatMoneyMinor,
 	minorToInput,
 	normalizePhone,
 	parseMoneyToMinor,
@@ -9,7 +8,6 @@ import {
 	staffInitials,
 	todayLocalDate,
 } from './staff-format.ts'
-
 describe('staffDisplayName and staffInitials', () => {
 	const person = {
 		firstName: 'Mona',
@@ -36,14 +34,6 @@ describe('staffDisplayName and staffInitials', () => {
 })
 
 describe('money', () => {
-	it('formats minor units for each supported currency', () => {
-		expect(formatMoneyMinor(1650, 'USD', 'en')).toBe('$16.50')
-		expect(formatMoneyMinor(1650, 'CAD', 'en')).toContain('16.50')
-		expect(formatMoneyMinor(1650, 'SAR', 'en')).toContain('16.50')
-	})
-	it('does not throw on an unknown currency code', () => {
-		expect(formatMoneyMinor(1000, 'ZZZ!', 'en')).toBe('10.00 ZZZ!')
-	})
 	it('parses what people type, to the cent and no further', () => {
 		expect(parseMoneyToMinor('15')).toBe(1500)
 		expect(parseMoneyToMinor('15.5')).toBe(1550)

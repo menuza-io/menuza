@@ -1,6 +1,7 @@
 import { useDraggable } from '@dnd-kit/core'
 import { plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { cn } from '@repo/ui'
 import { Icon } from '@repo/ui/icon'
 import { positionBlockClass, PositionDot } from '@repo/ui/position-color'
@@ -17,8 +18,6 @@ import {
 	positionName,
 	shiftDragId,
 } from '#app/utils/staffing/schedule-view.ts'
-import { formatMoneyMinor } from '#app/utils/staffing/staff-format.ts'
-
 /** What a block says about itself to a screen reader. */
 export function useShiftLabel() {
 	const { _, i18n } = useLingui()
@@ -136,7 +135,7 @@ export function ShiftBlockFace({
 				</span>
 				{showCost && shift.costMinor != null && shift.currency ? (
 					<span className="ms-auto shrink-0 tabular-nums">
-						{formatMoneyMinor(shift.costMinor, shift.currency, i18n.locale)}
+						{formatMinor(shift.costMinor, shift.currency, i18n.locale)}
 					</span>
 				) : null}
 			</span>

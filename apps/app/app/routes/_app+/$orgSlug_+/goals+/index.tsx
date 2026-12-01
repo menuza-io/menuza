@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { parseWithZod } from '@conform-to/zod/v4'
-import { Trans } from '@lingui/react/macro'
+import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { requireUserId } from '@repo/auth'
 import { Button } from '@repo/ui/button'
 import { Input } from '@repo/ui/input'
@@ -198,6 +199,7 @@ export default function GoalsPage() {
 }
 
 function GoalRow({ row }: { row: LocationGoalProgress }) {
+	const { i18n } = useLingui()
 	return (
 		<li
 			className="border-border rounded-lg border p-4"
@@ -211,8 +213,8 @@ function GoalRow({ row }: { row: LocationGoalProgress }) {
 			) : (
 				<p className="text-sm" data-testid="goal-progress-line">
 					<Trans>
-						Actual {(row.actualMinor / 100).toFixed(2)} / goal{' '}
-						{(row.goalMinor / 100).toFixed(2)} {row.currency}
+						Actual {formatMinor(row.actualMinor, row.currency, i18n.locale)} /
+						goal {formatMinor(row.goalMinor, row.currency, i18n.locale)}
 					</Trans>
 				</p>
 			)}

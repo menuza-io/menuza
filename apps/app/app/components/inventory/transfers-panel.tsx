@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	listTransfersResultSchema,
 	type TransferDetail,
@@ -27,7 +28,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import {
 	transferActions,
@@ -235,7 +235,7 @@ export function TransfersPanel({
 												other="# items"
 											/>
 											{canSeeCost && transfer.valueMinor !== undefined
-												? ` · ${formatMoney(transfer.valueMinor, transfer.currency ?? currency, i18n.locale)}`
+												? ` · ${formatMinor(transfer.valueMinor, transfer.currency ?? currency, i18n.locale)}`
 												: ''}
 										</span>
 									</p>

@@ -27,6 +27,7 @@ import {
 import { updateSupplierProduct } from './inventory-purchasing-service.ts'
 import { dishesWithoutRecipe } from './inventory-recipes-service.ts'
 
+import { currencyExponent } from '@repo/common/money'
 /**
  * "Check your setup" (#510): rule-based findings about stock data that is
  * probably a mistake, each with the evidence and one fix. No model, no
@@ -39,19 +40,6 @@ import { dishesWithoutRecipe } from './inventory-recipes-service.ts'
 const RATIO_OFF = 5
 const UNIT_MISTAKE_TOLERANCE = 0.1
 const MAX_FINDINGS = 200
-
-function currencyExponent(currency: string): number {
-	try {
-		return (
-			new Intl.NumberFormat('en', {
-				style: 'currency',
-				currency,
-			}).resolvedOptions().maximumFractionDigits ?? 2
-		)
-	} catch {
-		return 2
-	}
-}
 
 function median(values: number[]): number {
 	const sorted = [...values].sort((a, b) => a - b)

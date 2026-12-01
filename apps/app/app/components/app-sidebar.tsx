@@ -30,6 +30,7 @@ import { motion } from 'motion/react'
 import React, { useEffect, useState } from 'react'
 import { useLocation, useRouteLoaderData, Link } from 'react-router'
 import { useCommandPalette } from '#app/components/command-palette-context.tsx'
+import { LocationSwitcher } from '#app/components/location-switcher.tsx'
 import { NavMain } from '#app/components/nav-main.tsx'
 import { NavUser } from '#app/components/nav-user.tsx'
 import { OnboardingChecklist } from '#app/components/onboarding-checklist.tsx'
@@ -1090,6 +1091,7 @@ function OrganizationSidebar({
 						</Link>
 					)}
 				</div>
+				{orgSlug ? <LocationSwitcher /> : null}
 				<SidebarMenuButton
 					variant="outline"
 					tooltip={searchNotesLabel}

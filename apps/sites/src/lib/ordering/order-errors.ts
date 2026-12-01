@@ -1,4 +1,4 @@
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 /**
  * Maps regional ordering error codes (`POST /orders` failures) to checkout

@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	MAX_ORDER_PACKS,
 	type OrderDetail,
@@ -70,7 +71,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -211,7 +211,7 @@ export function ReviewOrderScreen({
 					expectedDate !== (order.expectedDate ?? ''))))
 
 	const money = (minor: number) =>
-		formatMoney(minor, order?.currency ?? currency, i18n.locale)
+		formatMinor(minor, order?.currency ?? currency, i18n.locale)
 
 	const totals = useMemo(
 		() =>

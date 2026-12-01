@@ -12,7 +12,7 @@ import { resolveDishPage } from '~/lib/landing-pages'
 import { resolveMediaUrl, siteContainer } from '~/lib/media'
 import { fetchPublishedLanding, fetchPublishedSiteMenu } from '~/lib/org'
 import { dishPhotoStyle, photoTestAttributes } from '~/lib/ordering/dish-photo'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 import { menuItemStructuredData } from '~/lib/restaurant-jsonld'
 
 /**
@@ -200,7 +200,7 @@ const fullMenu = i18n._(msg`See the full menu`)
 					<p class="eyebrow">{pickLocalized(dish.categoryName, locale, defaultLocale)}</p>
 					<h1 class="mt-1 text-3xl font-bold tracking-tight text-foreground sm:text-4xl" dir="auto">{name}</h1>
 					{price !== null && price > 0 ? (
-						<p class="price mt-2 text-xl font-semibold text-foreground">{formatMoney(price, currency, locale)}</p>
+						<p class="price mt-2 text-xl font-semibold text-foreground">{formatMajor(price, currency, locale)}</p>
 					) : null}
 					{dishCalories ? (
 						<p class="mt-1 text-sm text-muted-foreground">{dishCalories}</p>

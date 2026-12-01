@@ -2,7 +2,6 @@ import { msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import {
 	attributionFigures,
-	formatAttributionMoney,
 	readAttributionView,
 	type AttributionMode,
 } from '@repo/marketing'
@@ -19,6 +18,7 @@ import { ToggleGroup, ToggleGroupItem } from '@repo/ui/toggle-group'
 import { useEffect, useState } from 'react'
 import { type JourneyStepLabel } from '#app/utils/marketing/journey-step-labels.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 type StepRow = {
 	nodeId: string
 	view: ReturnType<typeof readAttributionView>
@@ -164,7 +164,7 @@ export function JourneyStepAttribution({
 											{figures.orders.toLocaleString(i18n.locale)}
 										</TableCell>
 										<TableCell className="text-end tabular-nums">
-											{formatAttributionMoney(
+											{formatMinor(
 												figures.revenueMinor,
 												currency,
 												i18n.locale,

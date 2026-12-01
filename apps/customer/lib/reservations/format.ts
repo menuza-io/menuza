@@ -85,32 +85,6 @@ export function timeOfDay(
 	)
 }
 
-/** An amount in minor units with its ISO currency. */
-export type Money = { readonly minor: number; readonly currency: string }
-
-/** "$25.00" from minor units, with the currency's own number of decimals. */
-export function money(minor: number, currency: string, locale: string): string {
-	let format: Intl.NumberFormat
-	try {
-		format = new Intl.NumberFormat(locale, { style: 'currency', currency })
-	} catch {
-		try {
-			format = new Intl.NumberFormat('en', { style: 'currency', currency })
-		} catch {
-			return String(minor)
-		}
-	}
-	const digits = Math.max(
-		format.resolvedOptions().maximumFractionDigits ?? 0,
-		0,
-	)
-	return format.format(minor / 10 ** digits)
-}
-
-export function formatMoney(amount: Money, locale: string): string {
-	return money(amount.minor, amount.currency, locale)
-}
-
 /** "6:42" for a countdown in milliseconds. */
 export function clock(remainingMs: number): string {
 	return countdownClock(remainingMs)

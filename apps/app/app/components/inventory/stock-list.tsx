@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { isNotCountedLately, type StockItem } from '@repo/inventory'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -25,7 +26,7 @@ import {
 import { Link, useNavigate } from 'react-router'
 import { DaysLeftText } from '#app/components/inventory/days-left-text.tsx'
 import { useQuantityFormat } from '#app/components/inventory/inventory-prefs.tsx'
-import { fillRatio, formatMoney } from '#app/utils/inventory/format.ts'
+import { fillRatio } from '#app/utils/inventory/format.ts'
 import { categoryLabel } from '#app/utils/inventory/labels.ts'
 
 type StockListProps = {
@@ -285,7 +286,7 @@ export function StockList({
 												<span className="text-muted-foreground">—</span>
 											) : (
 												<bdi dir="ltr">
-													{formatMoney(
+													{formatMinor(
 														item.valueMinor,
 														item.currency ?? currency,
 														i18n.locale,

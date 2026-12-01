@@ -147,11 +147,15 @@ msgstr "每月只有几条消息。您可以随时关闭。"
 msgid "A free item"
 msgstr "一件免费商品"
 
+#: components/updates/update-gate.tsx:58
+msgid "A new version of the app is available."
+msgstr "应用有新版本可用。"
+
 #: lib/reservations/messages.ts:114
 msgid "About {count} min"
 msgstr "约 {count} 分钟"
 
-#: components/orders/format.ts:22
+#: components/orders/format.ts:11
 msgid "Accepted"
 msgstr "已接受"
 
@@ -288,7 +292,7 @@ msgstr "已预订"
 msgid "Booking updates"
 msgstr "预订动态"
 
-#: components/orders/order-screen.tsx:241
+#: components/orders/order-screen.tsx:243
 msgid "By sharing a photo, you allow the restaurant to display it on their menu."
 msgstr "分享照片即表示您允许餐厅在其菜单上展示该照片。"
 
@@ -310,7 +314,7 @@ msgstr "取消预订"
 msgid "Cancel this reservation?"
 msgstr "要取消此预订吗？"
 
-#: components/orders/format.ts:30
+#: components/orders/format.ts:19
 #: lib/gift-cards/labels.ts:34
 #: lib/reservations/messages.ts:105
 msgid "Cancelled"
@@ -385,7 +389,7 @@ msgstr "即将开始"
 msgid "Complete your payment"
 msgstr "完成付款"
 
-#: components/orders/format.ts:28
+#: components/orders/format.ts:17
 msgid "Completed"
 msgstr "已完成"
 
@@ -479,6 +483,7 @@ msgid "Dietary tags are the restaurant's own description. Ask staff if you have 
 msgstr "饮食标签由餐厅自行提供。如有过敏，请咨询店员。"
 
 #: components/loyalty/notice-line.tsx:32
+#: components/updates/update-gate.tsx:63
 #: lib/gift-cards/labels.ts:59
 msgid "Dismiss"
 msgstr "关闭"
@@ -553,7 +558,7 @@ msgstr "请输入您的电话号码，我们将发送验证码。"
 msgid "Enter your site address to load its branding."
 msgstr "输入您的网站地址以加载其品牌样式。"
 
-#: components/orders/format.ts:32
+#: components/orders/format.ts:21
 #: lib/gift-cards/labels.ts:35
 #: lib/reservations/messages.ts:108
 msgid "Expired"
@@ -576,7 +581,7 @@ msgstr "减少人数"
 msgid "Find a table"
 msgstr "查找餐桌"
 
-#: components/profile/orders-section.tsx:126
+#: components/profile/orders-section.tsx:127
 msgid "Finish this order"
 msgstr "完成此订单"
 
@@ -752,7 +757,7 @@ msgstr "退出候位"
 msgid "Limited menus you pre-order for a pickup window."
 msgstr "限量菜单，预订后在指定时段自取。"
 
-#: components/profile/orders-section.tsx:136
+#: components/profile/orders-section.tsx:137
 msgid "Load more"
 msgstr "加载更多"
 
@@ -868,7 +873,7 @@ msgstr "还没有收藏。点击菜品上的爱心，即可收藏到这里。"
 msgid "No gift cards saved yet"
 msgstr "尚未保存礼品卡"
 
-#: components/profile/orders-section.tsx:106
+#: components/profile/orders-section.tsx:107
 msgid "No orders yet. Orders you place while signed in show up here."
 msgstr "暂无订单。登录后下的订单会显示在这里。"
 
@@ -983,6 +988,10 @@ msgstr "暂时无法在线预订。"
 msgid "Open settings"
 msgstr "打开设置"
 
+#: components/updates/update-gate.tsx:102
+msgid "Open the App Store or Google Play and update the app."
+msgstr "打开 App Store 或 Google Play 并更新应用。"
+
 #: components/loyalty/program-sections.tsx:138
 msgid "Opens in your browser. Your points and rewards apply when you order there."
 msgstr "将在浏览器中打开。在那里下单时可使用您的积分和奖励。"
@@ -999,12 +1008,12 @@ msgstr "打开网站。在菜单中添加商品，然后在那里结账。优惠
 #. placeholder {0}: item.number
 #. placeholder {0}: order.number
 #: components/orders/order-screen.tsx:200
-#: components/profile/orders-section.tsx:115
+#: components/profile/orders-section.tsx:116
 msgid "Order {0}"
 msgstr "订单 {0}"
 
-#: components/orders/order-screen.tsx:250
-#: components/profile/orders-section.tsx:126
+#: components/orders/order-screen.tsx:252
+#: components/profile/orders-section.tsx:127
 msgid "Order again"
 msgstr "再来一单"
 
@@ -1057,7 +1066,7 @@ msgstr "立即付款"
 msgid "Pay within {time} to keep your table."
 msgstr "请在 {time} 内付款以保留餐桌。"
 
-#: components/orders/format.ts:34
+#: components/orders/format.ts:23
 msgid "Payment under review"
 msgstr "付款审核中"
 
@@ -1087,6 +1096,10 @@ msgstr "请检查您的信息。"
 msgid "Please sign in again."
 msgstr "请重新登录。"
 
+#: components/updates/update-gate.tsx:90
+msgid "Please update the app"
+msgstr "请更新应用"
+
 #: lib/loyalty/labels.ts:116
 msgid "Points expired"
 msgstr "积分已过期"
@@ -1095,7 +1108,7 @@ msgstr "积分已过期"
 msgid "Preferred time"
 msgstr "期望时间"
 
-#: components/orders/format.ts:24
+#: components/orders/format.ts:13
 msgid "Preparing"
 msgstr "准备中"
 
@@ -1124,7 +1137,7 @@ msgstr "消费满 {amount} 即可累积。"
 msgid "QR code to scan at the till for the card ending in {last4}"
 msgstr "在收银台扫描的二维码，对应尾号 {last4} 的礼品卡"
 
-#: components/orders/format.ts:26
+#: components/orders/format.ts:15
 msgid "Ready"
 msgstr "已备好"
 
@@ -1279,7 +1292,7 @@ msgid "Set price {amount}"
 msgstr "固定价 {amount}"
 
 #. placeholder {0}: dish.itemName
-#: components/orders/order-screen.tsx:236
+#: components/orders/order-screen.tsx:238
 msgid "Share a photo of your {0}"
 msgstr "分享您的 {0} 照片"
 
@@ -1400,7 +1413,7 @@ msgstr "短信"
 msgid "Text me reminders"
 msgstr "发送短信提醒"
 
-#: components/orders/order-screen.tsx:227
+#: components/orders/order-screen.tsx:229
 msgid "Thanks, the restaurant will review it."
 msgstr "感谢分享，餐厅将进行审核。"
 
@@ -1516,6 +1529,10 @@ msgstr "此奖励已不可用。"
 msgid "This site isn't available in this app yet."
 msgstr "此网站暂不支持在本应用中使用。"
 
+#: components/updates/update-gate.tsx:94
+msgid "This version is no longer supported. Update to keep ordering and booking."
+msgstr "此版本已不再受支持。请更新以继续点餐和预订。"
+
 #: lib/reservations/messages.ts:120
 msgid "This waitlist link no longer works."
 msgstr "此候位链接已失效。"
@@ -1537,7 +1554,7 @@ msgstr "尝试次数过多，请稍后重试。"
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr "尝试次数过多，请稍候再试。"
 
-#: components/orders/order-screen.tsx:216
+#: components/orders/order-screen.tsx:218
 msgid "Total"
 msgstr "合计"
 
@@ -1546,7 +1563,7 @@ msgstr "合计"
 #: components/ordering/menu-screen.tsx:134
 #: components/profile/addresses-section.tsx:72
 #: components/profile/favorites-section.tsx:69
-#: components/profile/orders-section.tsx:101
+#: components/profile/orders-section.tsx:102
 #: components/ui/error-message.tsx:28
 #: lib/gift-cards/labels.ts:20
 #: lib/loyalty/labels.ts:28
@@ -1575,6 +1592,11 @@ msgstr "输入或粘贴邮件或卡片上的代码。"
 #: lib/loyalty/labels.ts:58
 msgid "Up to {amount} off"
 msgstr "最多优惠 {amount}"
+
+#: components/updates/update-gate.tsx:55
+#: components/updates/update-gate.tsx:98
+msgid "Update"
+msgstr "更新"
 
 #: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."
@@ -1641,7 +1663,7 @@ msgstr "查看预订"
 msgid "Waiting for payment"
 msgstr "等待付款"
 
-#: components/orders/format.ts:20
+#: components/orders/format.ts:9
 msgid "Waiting for the restaurant"
 msgstr "等待餐厅确认"
 
@@ -1661,8 +1683,8 @@ msgstr "无法更改你的地址，请重试。"
 msgid "We could not save this address. Try again."
 msgstr "无法保存此地址，请重试。"
 
-#: components/orders/order-screen.tsx:247
-#: components/profile/orders-section.tsx:130
+#: components/orders/order-screen.tsx:249
+#: components/profile/orders-section.tsx:131
 msgid "We could not start this order again."
 msgstr "无法重新开始此订单。"
 
@@ -1866,11 +1888,11 @@ msgstr "您的姓名"
 msgid "Your new code is ready."
 msgstr "您的新码已就绪。"
 
-#: components/profile/orders-section.tsx:95
+#: components/profile/orders-section.tsx:96
 msgid "Your orders"
 msgstr "您的订单"
 
-#: components/profile/orders-section.tsx:99
+#: components/profile/orders-section.tsx:100
 msgid "Your orders could not be loaded."
 msgstr "无法加载您的订单。"
 

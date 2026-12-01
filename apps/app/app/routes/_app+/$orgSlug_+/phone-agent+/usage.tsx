@@ -1,9 +1,9 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import {
-	formatMinor,
 	PHONE_ALERT_PERCENTS,
 	type UsageSettingsInput,
+	PHONE_USAGE_CURRENCY,
 } from '@repo/common/phone-usage'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -25,6 +25,7 @@ import { type PhoneAgentSettingsHandle } from '#app/components/phone-agent/setti
 import { type Route } from './+types/usage.ts'
 import { type UsageActionResult } from './usage.server.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 export { action, loader } from './usage.server.ts'
 
 export const handle: PhoneAgentSettingsHandle = {
@@ -100,7 +101,8 @@ export default function PhoneAgentUsage() {
 	const { summary, guards, locationNames, regionSupported } = data
 	const { _, i18n } = useLingui()
 	const fetcher = useFetcher<UsageActionResult>()
-	const money = (minor: number) => formatMinor(minor, i18n.locale)
+	const money = (minor: number) =>
+		formatMinor(minor, PHONE_USAGE_CURRENCY, i18n.locale)
 	const resets = new Intl.DateTimeFormat(i18n.locale, {
 		dateStyle: 'long',
 		timeZone: 'UTC',

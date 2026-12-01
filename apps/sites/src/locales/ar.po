@@ -44,7 +44,7 @@ msgstr "{amount} إضافية للحصول على {reward}"
 msgid "{amount} off"
 msgstr "خصم {amount}"
 
-#: src/lib/careers/labels.ts:66
+#: src/lib/careers/labels.ts:64
 msgid "{amount} per {unit}"
 msgstr "{amount} لكل {unit}"
 
@@ -1296,7 +1296,7 @@ msgstr "متابعة"
 msgid "Continue to payment"
 msgstr "المتابعة إلى الدفع"
 
-#: src/lib/careers/labels.ts:22
+#: src/lib/careers/labels.ts:23
 msgid "Contract"
 msgstr "عقد"
 
@@ -1936,7 +1936,7 @@ msgstr "طريقة الاستلام"
 msgid "Full name"
 msgstr "الاسم الكامل"
 
-#: src/lib/careers/labels.ts:14
+#: src/lib/careers/labels.ts:15
 msgid "Full time"
 msgstr "دوام كامل"
 
@@ -2100,7 +2100,7 @@ msgstr "المنزل، العمل…"
 msgid "Host"
 msgstr "المضيف"
 
-#: src/lib/careers/labels.ts:31
+#: src/lib/careers/labels.ts:32
 msgid "hour"
 msgstr "ساعة"
 
@@ -2193,7 +2193,7 @@ msgstr "شامل ضريبة القيمة المضافة"
 msgid "Increase quantity"
 msgstr "زيادة الكمية"
 
-#: src/lib/careers/labels.ts:24
+#: src/lib/careers/labels.ts:25
 msgid "Internship"
 msgstr "تدريب"
 
@@ -2503,7 +2503,7 @@ msgstr "فاتك هذا الطرح؟"
 msgid "Mobile"
 msgstr "الجوال"
 
-#: src/lib/careers/labels.ts:35
+#: src/lib/careers/labels.ts:36
 msgid "month"
 msgstr "شهر"
 
@@ -3179,7 +3179,7 @@ msgstr "المدفوع حتى الآن"
 msgid "Paid. Thank you!"
 msgstr "تم الدفع. شكرًا لك!"
 
-#: src/lib/careers/labels.ts:16
+#: src/lib/careers/labels.ts:17
 msgid "Part time"
 msgstr "دوام جزئي"
 
@@ -3888,7 +3888,7 @@ msgstr "ابحث عن عنوان الشارع"
 msgid "Search the menu"
 msgstr "ابحث في القائمة"
 
-#: src/lib/careers/labels.ts:18
+#: src/lib/careers/labels.ts:19
 msgid "Seasonal"
 msgstr "موسمي"
 
@@ -4329,7 +4329,7 @@ msgstr "حدّثنا قليلًا عن نفسك. يستغرق الأمر دقي�
 msgid "Tell us when you would like to dine. We will contact you if a table becomes available."
 msgstr "أخبرنا بموعد رغبتك في تناول الطعام. سنتواصل معك إذا توفرت طاولة."
 
-#: src/lib/careers/labels.ts:20
+#: src/lib/careers/labels.ts:21
 msgid "Temporary"
 msgstr "مؤقت"
 
@@ -5775,7 +5775,7 @@ msgstr "لقد استلمنا طلبك ومطبخنا يقوم بإعداد وج
 msgid "We've sent a 6-digit code to"
 msgstr "أرسلنا رمزاً من 6 أرقام إلى"
 
-#: src/lib/careers/labels.ts:33
+#: src/lib/careers/labels.ts:34
 msgid "week"
 msgstr "أسبوع"
 
@@ -5858,7 +5858,7 @@ msgstr "كاملة"
 msgid "Work"
 msgstr "العمل"
 
-#: src/lib/careers/labels.ts:37
+#: src/lib/careers/labels.ts:38
 msgid "year"
 msgstr "سنة"
 

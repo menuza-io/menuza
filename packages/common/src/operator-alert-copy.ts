@@ -2,6 +2,7 @@ import { isValidTimeZone } from '@repo/zoned-time'
 import { z } from 'zod'
 import { type OrderAlertKind } from './operator-alerts.ts'
 
+import { formatMinor } from './money-format.ts'
 /**
  * The words of an order or tablet alert for push, email and text (#106, #131,
  * #241, #300, #190). English and Arabic; the in-app bell translates its own copy
@@ -162,23 +163,6 @@ function numberLocale(locale: AlertLocale) {
 	return locale === 'ar' ? 'ar-u-nu-latn' : 'en'
 }
 
-export function formatAlertMoney(
-	cents: number,
-	currency: string,
-	locale: AlertLocale,
-): string {
-	try {
-		const format = new Intl.NumberFormat(numberLocale(locale), {
-			style: 'currency',
-			currency,
-		})
-		const digits = format.resolvedOptions().maximumFractionDigits ?? 2
-		return format.format(cents / 10 ** digits)
-	} catch {
-		return `${(cents / 100).toFixed(2)} ${currency}`
-	}
-}
-
 export function formatAlertTime(
 	ms: number,
 	timeZone: string | null | undefined,
@@ -296,10 +280,10 @@ export function alertCopy(subject: AlertSubject, context: Context): AlertCopy {
 				subject.scheduledForMs === null
 					? null
 					: formatAlertTime(subject.scheduledForMs, context.timeZone, locale)
-			const total = formatAlertMoney(
+			const total = formatMinor(
 				subject.totalCents,
 				subject.currency,
-				locale,
+				numberLocale(locale),
 			)
 			const title = `${testTag}${ar ? 'طلب جديد' : 'New order'} ${subject.orderNumber}`
 			const body = join([
@@ -329,10 +313,10 @@ export function alertCopy(subject: AlertSubject, context: Context): AlertCopy {
 				subject.scheduledForMs === null
 					? null
 					: formatAlertTime(subject.scheduledForMs, context.timeZone, locale)
-			const total = formatAlertMoney(
+			const total = formatMinor(
 				subject.totalCents,
 				subject.currency,
-				locale,
+				numberLocale(locale),
 			)
 			const lead = subject.soon
 				? ar

@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	routinesSchema,
 	type Routine,
@@ -17,7 +18,6 @@ import {
 	useInventoryClient,
 	useInventoryQuery,
 } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventorySaveErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 
 function RoutineText({ routine }: { routine: Routine['key'] }) {
@@ -115,7 +115,7 @@ export function RunSummary({
 						<>
 							{' · '}
 							<bdi dir="ltr">
-								{formatMoney(
+								{formatMinor(
 									summary.valueMinor,
 									summary.currency ?? currency,
 									locale,

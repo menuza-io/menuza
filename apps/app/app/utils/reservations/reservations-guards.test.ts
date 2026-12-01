@@ -138,21 +138,16 @@ describe('reservations guards: reservations+ loaders and actions (VAL-FND-020)',
 		)
 	})
 
-	it('the layout header renders the location picker only when locations.length > 1 (VAL-FND-022)', () => {
-		const layoutSource = read(
-			path.join(APP_DIR, 'components/reservations/header-controls.tsx'),
-		)
+	it('the layout follows the app-wide location instead of a picker of its own (#226)', () => {
+		const layout = read(path.join(RESERVATIONS_ROUTES, '_layout.tsx'))
+		expect(layout).toMatch(/ReservationsChrome/)
+		expect(layout).toMatch(/useActiveLocation/)
+		expect(layout).not.toMatch(/updateParam\('locationId'/)
 		expect(
 			read(
 				path.join(APP_DIR, 'components/reservations/reservations-chrome.tsx'),
 			),
-		).toMatch(/ReservationsHeaderControls/)
-		expect(read(path.join(RESERVATIONS_ROUTES, '_layout.tsx'))).toMatch(
-			/ReservationsChrome/,
-		)
-		expect(layoutSource).toMatch(
-			/locations\.length\s*>\s*1\s*\?[\s\S]*?reservations-location-select/,
-		)
+		).not.toMatch(/reservations-location-select/)
 	})
 
 	it('settings+/locations.$locationId.tsx checks reservations.enabled and notifies context-changed (VAL-SETUP-022, VAL-CROSS-001)', () => {

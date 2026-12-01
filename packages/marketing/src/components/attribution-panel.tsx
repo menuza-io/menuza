@@ -4,11 +4,11 @@ import { ToggleGroup, ToggleGroupItem } from '@repo/ui/toggle-group'
 import { useState, type ReactNode } from 'react'
 import {
 	attributionFigures,
-	formatAttributionMoney,
 	type AttributionMode,
 	type AttributionView,
 } from '../attribution.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Orders and revenue credited to marketing (#115), with the Clicked / Reached
  * switch. Clicked (the default) counts orders placed after a click on a link
@@ -31,11 +31,7 @@ export function AttributionPanel({
 	const { _, i18n } = useLingui()
 	const [mode, setMode] = useState<AttributionMode>('clicked')
 	const figures = attributionFigures(view, mode)
-	const money = formatAttributionMoney(
-		figures.revenueMinor,
-		view.currency,
-		i18n.locale,
-	)
+	const money = formatMinor(figures.revenueMinor, view.currency, i18n.locale)
 	const clicked = mode === 'clicked'
 	return (
 		<section

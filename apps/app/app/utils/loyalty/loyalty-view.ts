@@ -1,33 +1,10 @@
-import {
-	asciiNumberText,
-	minorToMajor,
-	minorToMajorText,
-} from '#app/utils/money-input.ts'
+import { asciiNumberText, minorToMajorText } from '#app/utils/money-input.ts'
 
 /**
  * Display math for the loyalty pages: minor-unit money, basis points and
  * dates. Money is always integer minor units with an explicit ISO currency.
  * Typed money is read by `parseMoneyToMinor` in `#app/utils/money-input.ts`.
  */
-
-/**
- * Minor units to a currency string in the currency's own exponent, for
- * example `1550, 'USD'` → "$15.50", `1550, 'KWD'` → "KWD 1.550".
- */
-export function formatLoyaltyMoney(
-	minor: number,
-	currency: string,
-	locale: string,
-): string {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(minorToMajor(minor, currency))
-	} catch {
-		return `${minorToMajorText(minor, currency)} ${currency.toUpperCase()}`
-	}
-}
 
 /** Minor units to the plain decimal a text field shows, for example `15.50`. */
 export function minorToMoneyInput(

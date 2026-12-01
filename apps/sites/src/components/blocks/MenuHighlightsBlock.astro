@@ -10,7 +10,7 @@ import {
 import { msg } from '@lingui/core/macro'
 import { normalizeFocalPoint } from '@repo/common/image-focal'
 import { dishPhotoStyle } from '~/lib/ordering/dish-photo'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 import { resolveMediaUrl, siteContainer, siteSection } from '~/lib/media'
 import type { PublicSiteMenuPayload } from '~/lib/org'
 
@@ -95,7 +95,7 @@ const subtitle = typeof config.subtitle === 'string' ? config.subtitle : ''
 							{card.description ? <p class="mt-1 text-sm text-muted-foreground">{card.description}</p> : null}
 							<p class="mt-3 text-sm font-medium text-foreground">
 								{highlightShowsFromPrice(card) ? <span>{fromLabel} </span> : null}
-								{formatMoney(card.price, card.currency, locale)}
+								{formatMajor(card.price, card.currency, locale)}
 							</p>
 							<a class="btn-cta mt-4" href={cardLink(card.id).href} {...actionAttrs(cardLink(card.id))}>{orderLabel}</a>
 						</div>

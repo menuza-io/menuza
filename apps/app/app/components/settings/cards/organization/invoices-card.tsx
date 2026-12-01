@@ -1,4 +1,6 @@
 import { t, Trans } from '@lingui/macro'
+import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import {
@@ -46,13 +48,7 @@ export function InvoicesCard({
 	invoices,
 	invoicesUnavailable,
 }: InvoicesCardProps) {
-	const formatCurrency = (amount: number, currency: string) => {
-		return new Intl.NumberFormat('en-US', {
-			style: 'currency',
-			currency: currency.toUpperCase(),
-		}).format(amount / 100)
-	}
-
+	const { i18n } = useLingui()
 	const formatDate = (timestamp: number) => {
 		return new Date(timestamp * 1000).toLocaleDateString('en-US', {
 			year: 'numeric',
@@ -126,12 +122,20 @@ export function InvoicesCard({
 								<ItemActions className="flex flex-wrap justify-end gap-3 sm:flex-nowrap sm:items-center">
 									<div className="text-right text-sm">
 										<p className="font-medium">
-											{formatCurrency(invoice.amountPaid, invoice.currency)}
+											{formatMinor(
+												invoice.amountPaid,
+												invoice.currency,
+												i18n.locale,
+											)}
 										</p>
 										{invoice.amountDue > 0 && (
 											<p className="text-muted-foreground text-xs">
 												Due:{' '}
-												{formatCurrency(invoice.amountDue, invoice.currency)}
+												{formatMinor(
+													invoice.amountDue,
+													invoice.currency,
+													i18n.locale,
+												)}
 											</p>
 										)}
 									</div>

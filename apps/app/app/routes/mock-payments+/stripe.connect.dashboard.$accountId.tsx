@@ -1,4 +1,5 @@
 import { Trans } from '@lingui/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	Card,
 	CardContent,
@@ -17,7 +18,7 @@ import {
 import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
 import { getPaymentsEmulator } from '#app/utils/payments-mock/emulator.server.ts'
 import { requirePaymentsMock } from '#app/utils/payments-mock/gate.server.ts'
-import { formatMinor, MockPage } from './__mock-page.tsx'
+import { MockPage } from './__mock-page.tsx'
 
 type Row = { id: string; amount: number; currency: string; extra: string }
 
@@ -100,7 +101,7 @@ function LedgerTable({
 										<code>{row.id}</code>
 									</TableCell>
 									<TableCell className="text-end" data-amount={row.amount}>
-										{formatMinor(row.amount, row.currency)}
+										{formatMinor(row.amount, row.currency, 'en')}
 									</TableCell>
 									<TableCell className="text-muted-foreground">
 										<code>{row.extra}</code>

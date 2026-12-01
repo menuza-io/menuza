@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro'
+import { formatMajor } from '@repo/common/money-format'
 import { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useAppSnapshot } from '../../lib/app/use-app'
 import {
 	fetchPublishedMenu,
-	formatMenuPrice,
 	presentMenu,
 	type PublishedMenu,
 } from '../../lib/ordering/catalog'
@@ -84,7 +84,7 @@ export function FavoritesSection({
 							<Badge>{t`Sold out`}</Badge>
 						) : (
 							<Text variant="muted">
-								{formatMenuPrice(item.price, menu?.currency || 'USD', locale)}
+								{formatMajor(item.price, menu?.currency || 'USD', locale)}
 							</Text>
 						)}
 					</View>

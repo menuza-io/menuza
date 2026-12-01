@@ -1,7 +1,6 @@
 import { sendSms } from '@repo/sms'
 import { fillCopy, messageCopyFor } from './reservations-copy/index.ts'
 import {
-	formatMoney,
 	formatWhen,
 	normalizeReservationLocale,
 	type PaymentEmailKind,
@@ -9,6 +8,7 @@ import {
 import { getNodeRegion } from './region.ts'
 import { type ToggleableMessageKind } from './reservations-messaging-settings.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Guest reservation SMS. US node only: the KSA node uses email and the status
  * pages, and never reaches the SMS provider. The text is short, names the
@@ -49,7 +49,10 @@ export function renderReservationSms(input: ReservationSmsInput): string {
 		when: when ? `${when.date}, ${when.time}` : '',
 		n: input.partySize ? String(input.partySize) : '',
 		wait,
-		amount: formatMoney(input.amountMinor, input.currency, locale),
+		amount:
+			typeof input.amountMinor === 'number' && input.currency
+				? formatMinor(input.amountMinor, input.currency, locale)
+				: '',
 	})
 	return input.url ? `${base} ${input.url}` : base
 }

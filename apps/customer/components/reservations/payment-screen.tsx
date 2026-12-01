@@ -1,7 +1,8 @@
+import { formatMinor } from '@repo/common/money-format'
 import { useEffect } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { useReservations } from '../../lib/app/use-app'
-import { clock, ltr, money } from '../../lib/reservations/format'
+import { clock, ltr } from '../../lib/reservations/format'
 import {
 	type ReservationsSnapshot,
 	type ReservationsStore,
@@ -85,7 +86,7 @@ function Payment({
 						<Text variant="heading">
 							{m('rsv.pay.amount', {
 								amount: ltr(
-									money(payment.amountMinor, payment.currency, locale),
+									formatMinor(payment.amountMinor, payment.currency, locale),
 								),
 							})}
 						</Text>

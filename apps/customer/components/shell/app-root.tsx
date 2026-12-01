@@ -6,6 +6,7 @@ import { i18n } from '../../lib/i18n/lingui'
 import { useApplySiteTheme } from '../../lib/theme/use-site-theme'
 import { useThemePalette } from '../../lib/theme/use-theme-palette'
 import { ThemedStatusBar } from '../ui'
+import { UpdateGate } from '../updates/update-gate'
 import { AppShell } from './app-shell'
 
 /**
@@ -21,7 +22,9 @@ export function AppRoot({ children }: { children: ReactNode }) {
 		<I18nProvider i18n={i18n}>
 			<LayoutDirection rtl={language.isRtl}>
 				<ThemedStatusBar scheme={palette.scheme} />
-				<AppShell>{children}</AppShell>
+				<UpdateGate>
+					<AppShell>{children}</AppShell>
+				</UpdateGate>
 			</LayoutDirection>
 		</I18nProvider>
 	)

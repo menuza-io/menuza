@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	buildPayoutBridge,
 	findUnmatchedTransactions,
@@ -122,13 +123,6 @@ type RegionalOrderSummary = {
 	currency: string
 	paidAt: string | null
 	locationId: string
-}
-
-function formatMoney(cents: number, currency: string, locale: string) {
-	return new Intl.NumberFormat(locale, {
-		style: 'currency',
-		currency: currency || 'USD',
-	}).format(cents / 100)
 }
 
 export default function PayoutDetailRoute() {
@@ -266,7 +260,7 @@ export default function PayoutDetailRoute() {
 	)
 
 	const money = (cents: number, currency = detail.payout.currency) =>
-		formatMoney(cents, currency, i18n.locale)
+		formatMinor(cents, currency, i18n.locale)
 
 	const payoutDay = detail.payout.createdAt.slice(0, 10)
 	const arrivalDateLabel = new Date(

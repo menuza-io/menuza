@@ -10,6 +10,7 @@ import { endsSession } from '../api/session-refresh'
 import { unregisterThisDevice } from '../push/operator-push'
 import { TokenManager } from '../storage/session-manager'
 import { authReducer, initialAuthState } from './auth-reducer'
+import { AuthFlowError, failureFromResponse } from './recovery'
 import { type AuthContextType, type LoginCredentials } from './types'
 
 // Create the authentication context
@@ -368,15 +369,17 @@ export function AuthProvider({ children }: AuthProviderProps) {
 					// Verification successful - user can proceed to onboarding
 					dispatch({ type: 'SET_LOADING', payload: { isLoading: false } })
 				} else {
+					const failure = failureFromResponse(response)
 					dispatch({
 						type: 'AUTH_ERROR',
-						payload: {
-							error:
-								response.error || response.message || 'Verification failed',
-						},
+						payload: { error: failure.message },
 					})
+					// A wrong or expired code must stop the caller: resolving here
+					// would read as verified (#346).
+					throw failure
 				}
 			} catch (error) {
+				if (error instanceof AuthFlowError) throw error
 				dispatch({
 					type: 'AUTH_ERROR',
 					payload: {
@@ -384,6 +387,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 							error instanceof Error ? error.message : 'Verification failed',
 					},
 				})
+				throw error
 			}
 		},
 		[],

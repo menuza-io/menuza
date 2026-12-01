@@ -6,12 +6,12 @@ import { getSiteLocaleDirection } from '@repo/common/site-locales'
 import { fillGiftCardCopy, giftCardCopyFor } from './gift-card-copy/index.ts'
 import {
 	escapeHtml,
-	formatMoney,
 	formatWhen,
 	normalizeReservationLocale,
 	type ReservationEmailTheme,
 } from './reservations-email.ts'
 
+import { formatMinor } from '@repo/common/money-format'
 /**
  * Gift card emails as plain HTML strings (tenant-api also runs in a Durable
  * Object, so no React): the buyer's receipt and the recipient's card. The
@@ -117,7 +117,7 @@ export function renderGiftCardEmail(
 		from: input.senderName?.trim() || input.restaurantName,
 		to: input.recipientName?.trim() || '',
 	}
-	const money = (minor: number) => formatMoney(minor, input.currency, locale)
+	const money = (minor: number) => formatMinor(minor, input.currency, locale)
 
 	let subject: string
 	let heading: string

@@ -1,5 +1,6 @@
 import { plural } from '@lingui/core/macro'
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	INVENTORY_BASE_UNITS,
 	INVENTORY_CATEGORIES,
@@ -50,7 +51,6 @@ import {
 } from '#app/utils/inventory/file-base64.ts'
 import {
 	defaultEntryUnit,
-	formatMoney,
 	thousandthsInUnit,
 } from '#app/utils/inventory/format.ts'
 import {
@@ -414,7 +414,7 @@ export function PriceListImportDialog({
 	}
 
 	const money = (minor: number, code?: string) =>
-		formatMoney(minor, code ?? parsed?.currency ?? currency, i18n.locale)
+		formatMinor(minor, code ?? parsed?.currency ?? currency, i18n.locale)
 
 	const visibleChanged = changedOnlyFilter ? changedLines : lines
 

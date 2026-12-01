@@ -7,7 +7,7 @@ import { formatPoints } from '~/lib/loyalty/format'
 import { type LoyaltyLabels } from '~/lib/loyalty/labels'
 import { honoredSelection, initRewardPicker } from '~/lib/loyalty/reward-picker'
 import { type LoyaltyClient, LoyaltyClientError } from '~/lib/loyalty-client'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 /**
  * Keeps a reward picker in step with the bill it applies to (a checkout cart

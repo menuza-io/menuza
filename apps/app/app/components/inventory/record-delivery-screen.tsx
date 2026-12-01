@@ -1,5 +1,6 @@
 import { plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	INVENTORY_CATEGORIES,
 	type InvoiceRead,
@@ -86,7 +87,6 @@ import {
 	fileToBase64,
 	inferUploadContentType,
 } from '#app/utils/inventory/file-base64.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventoryErrorMessage,
 	inventorySaveErrorMessage,
@@ -560,7 +560,7 @@ export function RecordDeliveryScreen({
 		invoiceTotalText: draft.invoiceTotalText,
 		currency,
 	})
-	const money = (minor: number) => formatMoney(minor, currency, i18n.locale)
+	const money = (minor: number) => formatMinor(minor, currency, i18n.locale)
 	const gapText =
 		totals.differenceMinor === null
 			? ''
@@ -1796,9 +1796,7 @@ function DeliveryLine({
 							useByText: event.target.value,
 						}))
 					}
-					error={
-						problems.includes('useBy') ? t`Choose a real date.` : null
-					}
+					error={problems.includes('useBy') ? t`Choose a real date.` : null}
 					hint={
 						line.shelfLifeHours ? (
 							<Trans>Empty: worked out from the shelf life.</Trans>

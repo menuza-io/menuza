@@ -1,5 +1,5 @@
 import { dailyView, type DailyAvailability } from './daily-availability.ts'
-import { fillTemplate } from './money.ts'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 /**
  * Paints today's daily-limit state (#409) on the menu cards. The markup of a

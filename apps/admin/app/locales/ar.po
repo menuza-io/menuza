@@ -24,7 +24,7 @@ msgstr "(منتهي الصلاحية)"
 #. placeholder {0}: result.partialHidden!
 #: ../../packages/reports/src/ui/report-chart.tsx:180
 msgid "{0, plural, one {# incomplete period is left off this chart because it is still in progress.} other {# incomplete periods are left off this chart because they are still in progress.}}"
-msgstr "{0, plural, one {فترة واحدة غير مكتملة ({#}) مستبعدة من هذا الرسم لأنها ما زالت جارية.} other {فترات غير مكتملة ({#}) مستبعدة من هذا الرسم لأنها ما زالت جارية.}}"
+msgstr "{0, plural, one {فترة واحدة غير مكتملة (#) مستبعدة من هذا الرسم لأنها ما زالت جارية.} other {فترات غير مكتملة (#) مستبعدة من هذا الرسم لأنها ما زالت جارية.}}"
 
 #. placeholder {0}: data.organization?.name ?? ''
 #. placeholder {1}: data.app.iosBundleId
@@ -342,7 +342,7 @@ msgstr "المرجع مكوّن من 16 حرفًا ورقمًا، مثل a1b2c3d
 msgid "A reminder was already sent today. The next one can go on {next}."
 msgstr "تم إرسال تذكير اليوم بالفعل. يمكن إرسال التالي في {next}."
 
-#: app/routes/_admin+/print-shop.tsx:95
+#: app/routes/_admin+/print-shop.tsx:89
 msgid "A submission or cancellation stopped halfway: check the vendor before retrying"
 msgstr "توقف الإرسال أو الإلغاء في منتصفه: تحقق لدى المورد قبل إعادة المحاولة"
 
@@ -351,7 +351,7 @@ msgstr "توقف الإرسال أو الإلغاء في منتصفه: تحقق 
 msgid "A unique code for each customer"
 msgstr "رمز فريد لكل عميل"
 
-#: app/routes/_admin+/print-shop.tsx:218
+#: app/routes/_admin+/print-shop.tsx:212
 msgid "A vendor already started printing this order, so nothing was refunded. Use \"Refund, vendor keeps printing\" if the vendor should still ship it."
 msgstr "بدأ مورد بالفعل في طباعة هذا الطلب، لذا لم يُسترد شيء. استخدم «استرداد، والمورد يواصل الطباعة» إذا كان على المورد أن يشحنه رغم ذلك."
 
@@ -359,15 +359,15 @@ msgstr "بدأ مورد بالفعل في طباعة هذا الطلب، لذا 
 msgid "Accept"
 msgstr "قبول"
 
-#: app/routes/_admin+/print-shop.tsx:691
+#: app/routes/_admin+/print-shop.tsx:689
 msgid "Accept and send"
 msgstr "قبول وإرسال"
 
-#: app/routes/_admin+/print-shop.tsx:685
+#: app/routes/_admin+/print-shop.tsx:683
 msgid "Accept new price"
 msgstr "قبول السعر الجديد"
 
-#: app/routes/_admin+/print-shop.tsx:686
+#: app/routes/_admin+/print-shop.tsx:684
 msgid "Accept new price, {orderName}"
 msgstr "قبول السعر الجديد، {orderName}"
 
@@ -379,7 +379,7 @@ msgstr "قبول السعر الجديد، {orderName}"
 #~ msgid "Accept the new price for {organization}"
 #~ msgstr "قبول السعر الجديد لـ {organization}"
 
-#: app/routes/_admin+/print-shop.tsx:687
+#: app/routes/_admin+/print-shop.tsx:685
 msgid "Accept the new wholesale price?"
 msgstr "قبول سعر الجملة الجديد؟"
 
@@ -435,8 +435,8 @@ msgstr "فشل الإجراء"
 #: app/routes/_admin+/ip-addresses+/index.tsx:235
 #: app/routes/_admin+/marketing+/automations._index.tsx:219
 #: app/routes/_admin+/phone-numbers.tsx:364
-#: app/routes/_admin+/print-shop.tsx:377
-#: app/routes/_admin+/print-shop.tsx:803
+#: app/routes/_admin+/print-shop.tsx:371
+#: app/routes/_admin+/print-shop.tsx:801
 #: app/routes/_admin+/roles+/index.tsx:412
 #: app/routes/_admin+/roles+/index.tsx:454
 #: app/routes/_admin+/waitlist.tsx:368
@@ -592,8 +592,8 @@ msgstr "إضافة نقاط قائمة الانتظار"
 msgid "Address, phone and opening hours"
 msgstr "العنوان والهاتف وساعات العمل"
 
-#: app/components/admin-sidebar.tsx:209
-#: app/components/admin-sidebar.tsx:217
+#: app/components/admin-sidebar.tsx:215
+#: app/components/admin-sidebar.tsx:223
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -601,7 +601,7 @@ msgstr "العنوان والهاتف وساعات العمل"
 msgid "Admin"
 msgstr "مدير"
 
-#: app/components/admin-sidebar.tsx:235
+#: app/components/admin-sidebar.tsx:241
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr "لوحة تحكم المدير"
@@ -727,7 +727,7 @@ msgstr "نطاقات البريد الإلكتروني المسموح بها"
 msgid "Alt text"
 msgstr "النص البديل"
 
-#: app/routes/_admin+/print-shop.tsx:747
+#: app/routes/_admin+/print-shop.tsx:745
 msgid "Amount in US dollars, up to {left}"
 msgstr "المبلغ بالدولار الأمريكي، حتى {left}"
 
@@ -738,6 +738,10 @@ msgstr "يمكن حذف التطبيق قبل نشره لأول مرة فقط. �
 #: app/routes/_admin+/subscription-requests.tsx:140
 msgid "An offer was shown."
 msgstr "تم عرض عرض تفضيلي."
+
+#: app/routes/_admin+/app-versions.tsx:28
+msgid "Android"
+msgstr "أندرويد"
 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:150
 msgid "Android package"
@@ -795,6 +799,11 @@ msgstr "App Store"
 #: app/routes/_admin+/customer-apps_.$appId.tsx:203
 msgid "App Store link"
 msgstr "رابط App Store"
+
+#: app/components/admin-sidebar.tsx:191
+#: app/routes/_admin+/app-versions.tsx:137
+msgid "App versions"
+msgstr "إصدارات التطبيق"
 
 #: app/routes/_admin+/customer-apps.tsx:67
 msgid "APP_URL or INTERNAL_COMMAND_TOKEN is not set."
@@ -881,6 +890,10 @@ msgstr "تم استيفاء المادة 17"
 #: app/routes/_admin+/gdpr-requests.tsx:503
 msgid "Article 20 requests"
 msgstr "طلبات المادة 20"
+
+#: app/routes/_admin+/app-versions.tsx:139
+msgid "Ask people to update the operator app and the customer app. A build below the recommended version sees a banner; a build below the minimum is blocked until it updates. An app that cannot reach us carries on."
+msgstr "اطلب من الأشخاص تحديث تطبيق المشغّل وتطبيق العميل. يرى الإصدار الأقدم من الموصى به شريطًا تنبيهيًا، ويُحظر الإصدار الأقدم من الحد الأدنى إلى أن يُحدَّث. التطبيق الذي لا يستطيع الوصول إلينا يواصل العمل."
 
 #: app/routes/_admin+/phone-numbers.tsx:289
 msgid "Assign"
@@ -1122,11 +1135,11 @@ msgstr "أدرج في القائمة السوداء بواسطة"
 msgid "Blacklisted IPs"
 msgstr "عناوين IP المدرجة في القائمة السوداء"
 
-#: app/routes/_admin+/print-shop.tsx:375
+#: app/routes/_admin+/print-shop.tsx:369
 msgid "Bleed (mm)"
 msgstr "هامش النزف (مم)"
 
-#: app/routes/_admin+/print-shop.tsx:465
+#: app/routes/_admin+/print-shop.tsx:459
 msgid "Bleed in millimetres, {item}"
 msgstr "هامش النزف بالمليمتر، {item}"
 
@@ -1169,6 +1182,10 @@ msgstr "منطقي"
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:182
 msgid "Box"
 msgstr "صندوق"
+
+#: app/routes/_admin+/app-versions.tsx:108
+msgid "Branded customer apps open their own store listing (see Customer apps), not this link."
+msgstr "تفتح تطبيقات العملاء المخصصة صفحتها الخاصة في المتجر (راجع تطبيقات العملاء) وليس هذا الرابط."
 
 #: app/routes/_admin+/marketing+/campaigns.$campaignId.tsx:19
 msgid "Broadcast not found"
@@ -1268,7 +1285,7 @@ msgstr "اسم الحملة"
 #: app/routes/_admin+/customer-apps_.$appId.tsx:902
 #: app/routes/_admin+/font-licences.tsx:88
 #: app/routes/_admin+/gdpr-requests.tsx:663
-#: app/routes/_admin+/print-shop.tsx:193
+#: app/routes/_admin+/print-shop.tsx:187
 #: app/routes/_admin+/roles+/index.tsx:352
 #: app/routes/_admin+/waitlist.tsx:487
 msgid "Cancel"
@@ -1295,11 +1312,11 @@ msgstr "الإلغاءات حسب الجهة"
 #: app/routes/_admin+/customer-apps_.$appId.tsx:534
 #: app/routes/_admin+/customer-apps.tsx:84
 #: app/routes/_admin+/gdpr-requests.tsx:430
-#: app/routes/_admin+/print-shop.tsx:76
+#: app/routes/_admin+/print-shop.tsx:70
 msgid "Cancelled"
 msgstr "ملغي"
 
-#: app/routes/_admin+/print-shop.tsx:89
+#: app/routes/_admin+/print-shop.tsx:83
 msgid "Cancelled by the organization"
 msgstr "ألغته المؤسسة"
 
@@ -1307,7 +1324,7 @@ msgstr "ألغته المؤسسة"
 msgid "Cancelled, not sent"
 msgstr "أُلغيت ولم تُرسل"
 
-#: app/routes/_admin+/print-shop.tsx:69
+#: app/routes/_admin+/print-shop.tsx:63
 msgid "Cancelling"
 msgstr "جارٍ الإلغاء"
 
@@ -1361,8 +1378,8 @@ msgstr "تحقق من أنه ما زال يعمل"
 msgid "Check out our new summer menu"
 msgstr "اطّلع على قائمة الصيف الجديدة"
 
-#: app/routes/_admin+/print-shop.tsx:213
-#: app/routes/_admin+/print-shop.tsx:214
+#: app/routes/_admin+/print-shop.tsx:207
+#: app/routes/_admin+/print-shop.tsx:208
 msgid "Check the form values."
 msgstr "تحقق من قيم النموذج."
 
@@ -1439,7 +1456,7 @@ msgstr "مسح التحديد"
 msgid "Click rate"
 msgstr "معدل النقر"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:61
+#: ../../packages/marketing/src/components/attribution-panel.tsx:57
 msgid "Clicked"
 msgstr "نقر"
 
@@ -1448,7 +1465,7 @@ msgstr "نقر"
 msgid "Clicked {0}"
 msgstr "نُقِر {0}"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:100
+#: ../../packages/marketing/src/components/attribution-panel.tsx:96
 msgid "Clicked: orders placed after a guest followed a link in one of your messages. Revenue is net of refunds."
 msgstr "نقر: الطلبات التي تمت بعد أن فتح الضيف رابطًا في إحدى رسائلك. الإيرادات صافية بعد المبالغ المستردة."
 
@@ -1817,6 +1834,10 @@ msgstr "عميل"
 msgid "Customer <0>Phone</0> is {0}<1>Verified</1>"
 msgstr "هاتف <0>العميل</0> {0}<1>موثّق</1>"
 
+#: app/routes/_admin+/app-versions.tsx:27
+msgid "Customer app"
+msgstr "تطبيق العميل"
+
 #: app/components/admin-sidebar.tsx:173
 #: app/routes/_admin+/customer-apps.tsx:258
 msgid "Customer apps"
@@ -1960,7 +1981,7 @@ msgstr "حذف التطبيق"
 msgid "Delete this app?"
 msgstr "حذف هذا التطبيق؟"
 
-#: app/routes/_admin+/print-shop.tsx:73
+#: app/routes/_admin+/print-shop.tsx:67
 msgid "Delivered"
 msgstr "تم التسليم"
 
@@ -2021,7 +2042,7 @@ msgstr "ينتهي حساب المطوّر في"
 msgid "Did not understand"
 msgstr "لم يفهم"
 
-#: app/routes/_admin+/print-shop.tsx:609
+#: app/routes/_admin+/print-shop.tsx:607
 msgid "Did the vendor get this order?"
 msgstr "هل استلم المورد هذا الطلب؟"
 
@@ -2121,7 +2142,7 @@ msgstr "مسودة، لم تُرسل"
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
 
-#: app/routes/_admin+/print-shop.tsx:307
+#: app/routes/_admin+/print-shop.tsx:301
 msgid "Drift limit (%)"
 msgstr "حد تغيّر السعر (%)"
 
@@ -2181,7 +2202,7 @@ msgstr "مثل: Okta، Azure AD، Auth0"
 msgid "Each day’s published hours and shifts next to the hours worked and the time cards that started, with the difference."
 msgstr "ساعات ومناوبات كل يوم المنشورة بجانب الساعات المعمول بها وبطاقات الوقت التي بدأت، مع الفرق."
 
-#: app/routes/_admin+/print-shop.tsx:361
+#: app/routes/_admin+/print-shop.tsx:355
 msgid "Each shippable product and size prints at one vendor. Changing the vendor here is how orders are rerouted: retrying a held order picks up the new mapping."
 msgstr "يُطبع كل منتج ومقاس قابل للشحن لدى مورّد واحد. تغيير المورّد هنا هو طريقة إعادة توجيه الطلبات: إعادة محاولة طلب معلّق تستخدم الربط الجديد."
 
@@ -2291,11 +2312,11 @@ msgid "Empty subject"
 msgstr "موضوع فارغ"
 
 #: app/components/sso-configuration-overview.tsx:132
-#: app/routes/_admin+/print-shop.tsx:477
+#: app/routes/_admin+/print-shop.tsx:471
 msgid "Enable"
 msgstr "تفعيل"
 
-#: app/routes/_admin+/print-shop.tsx:475
+#: app/routes/_admin+/print-shop.tsx:469
 msgid "Enable {item}"
 msgstr "تفعيل {item}"
 
@@ -2340,7 +2361,7 @@ msgstr "أدخل عدداً صحيحاً من 1 إلى {MAX_ADMIN_POINTS_ADJUSTM
 msgid "Enter a whole number of basis points from 0 to 10000."
 msgstr "أدخل عددًا صحيحًا من النقاط الأساسية بين 0 و10000."
 
-#: app/routes/_admin+/print-shop.tsx:219
+#: app/routes/_admin+/print-shop.tsx:213
 msgid "Enter an amount above zero and no more than what is left to refund."
 msgstr "أدخل مبلغًا أكبر من صفر ولا يتجاوز المتبقي للاسترداد."
 
@@ -2380,7 +2401,7 @@ msgstr "أدخل اسم الصلاحية"
 msgid "Enter reason for blacklisting this IP address..."
 msgstr "أدخل سبب إدراج عنوان IP هذا في القائمة السوداء..."
 
-#: app/routes/_admin+/print-shop.tsx:639
+#: app/routes/_admin+/print-shop.tsx:637
 msgid "Enter the order id the vendor shows for each reference. Nothing is sent again; tracking, cancelling and refunds then follow the vendor's order."
 msgstr "أدخل رقم الطلب الذي يعرضه المورد لكل مرجع. لا يُرسل شيء مرة أخرى؛ ويتم بعدها تتبّع الشحنة والإلغاء والاسترداد عبر طلب المورد."
 
@@ -2388,7 +2409,7 @@ msgstr "أدخل رقم الطلب الذي يعرضه المورد لكل مر�
 msgid "Enter the reason for banning this user..."
 msgstr "أدخل سبب حظر هذا المستخدم..."
 
-#: app/routes/_admin+/print-shop.tsx:216
+#: app/routes/_admin+/print-shop.tsx:210
 msgid "Enter the vendor order id."
 msgstr "أدخل رقم طلب المورد."
 
@@ -2546,7 +2567,7 @@ msgstr "فشل"
 #: app/routes/_admin+/customer-apps.tsx:79
 #: app/routes/_admin+/gdpr-requests.tsx:431
 #: app/routes/_admin+/marketing+/campaigns._index.tsx:33
-#: app/routes/_admin+/print-shop.tsx:75
+#: app/routes/_admin+/print-shop.tsx:69
 msgid "Failed"
 msgstr "فشل"
 
@@ -2700,7 +2721,7 @@ msgstr "المؤشرات للمستخدم: {searchedUserId} (عام)"
 msgid "Flags for User: {searchedUserId} (Org: {searchedOrgId})"
 msgstr "المؤشرات للمستخدم: {searchedUserId} (المؤسسة: {searchedOrgId})"
 
-#: app/routes/_admin+/print-shop.tsx:56
+#: app/routes/_admin+/print-shop.tsx:50
 msgid "Flyer"
 msgstr "منشور"
 
@@ -2708,7 +2729,7 @@ msgstr "منشور"
 msgid "Font file"
 msgstr "ملف الخط"
 
-#: app/components/admin-sidebar.tsx:191
+#: app/components/admin-sidebar.tsx:197
 #: app/routes/_admin+/font-licences.tsx:106
 msgid "Font licences"
 msgstr "تراخيص الخطوط"
@@ -2717,7 +2738,7 @@ msgstr "تراخيص الخطوط"
 msgid "For"
 msgstr "لأجل"
 
-#: app/routes/_admin+/print-shop.tsx:723
+#: app/routes/_admin+/print-shop.tsx:721
 msgid "For a defect claim or a lost parcel: the full amount goes back to the card, and the vendor keeps printing and shipping at {platform}'s cost. This cannot be undone."
 msgstr "لمطالبة بعيب أو طرد مفقود: يُعاد المبلغ كاملًا إلى البطاقة، ويواصل المورّد الطباعة والشحن على نفقة {platform}. لا يمكن التراجع عن ذلك."
 
@@ -2742,11 +2763,11 @@ msgstr "مثال: قائمة الغداء الجديدة تبدأ يوم الا�
 msgid "Formal"
 msgstr "رسمي"
 
-#: app/routes/_admin+/print-shop.tsx:635
+#: app/routes/_admin+/print-shop.tsx:633
 msgid "Found it at the vendor"
 msgstr "وجدته لدى المورد"
 
-#: app/routes/_admin+/print-shop.tsx:636
+#: app/routes/_admin+/print-shop.tsx:634
 msgid "Found it at the vendor, {orderName}"
 msgstr "وجدته لدى المورد، {orderName}"
 
@@ -2987,7 +3008,7 @@ msgstr "مدة انتظار مجموعات قائمة الانتظار قبل ج
 msgid "How often people clock in on time for the shifts they were scheduled on."
 msgstr "عدد مرات تسجيل الحضور في الوقت المحدد للمناوبات المجدولة."
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:53
+#: ../../packages/marketing/src/components/attribution-panel.tsx:49
 msgid "How orders are counted"
 msgstr "طريقة احتساب الطلبات"
 
@@ -3015,7 +3036,7 @@ msgstr "https://your-domain.okta.com/oauth2/v1/token"
 msgid "https://your-domain.okta.com/oauth2/v1/userinfo"
 msgstr "https://your-domain.okta.com/oauth2/v1/userinfo"
 
-#: app/routes/_admin+/print-shop.tsx:624
+#: app/routes/_admin+/print-shop.tsx:622
 msgid "I found nothing, retry"
 msgstr "لم أجد شيئًا، أعد المحاولة"
 
@@ -3120,6 +3141,10 @@ msgstr "تنسيق الرسم البياني غير صالح"
 #: app/routes/_admin+/customer-apps_.$appId.tsx:54
 msgid "Invite our access user back to the developer account with the app manager role."
 msgstr "أعد دعوة مستخدم الوصول لدينا إلى حساب المطوّر بدور مدير التطبيق."
+
+#: app/routes/_admin+/app-versions.tsx:28
+msgid "iOS"
+msgstr "iOS"
 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:498
 msgid "iOS and Android"
@@ -3543,7 +3568,7 @@ msgstr "سيتلقى كثير من الضيوف أنفسهم بثًّا آخر �
 msgid "Map OIDC claims to user attributes. Leave empty for default mapping."
 msgstr "تعيين مطالبات OIDC إلى سمات المستخدم. اترك فارغاً للتعيين الافتراضي."
 
-#: app/routes/_admin+/print-shop.tsx:800
+#: app/routes/_admin+/print-shop.tsx:798
 msgid "Margin"
 msgstr "الهامش"
 
@@ -3551,7 +3576,7 @@ msgstr "الهامش"
 #~ msgid "Margin on the last 100 orders: {total}"
 #~ msgstr "الهامش على آخر 100 طلب: {total}"
 
-#: app/routes/_admin+/print-shop.tsx:788
+#: app/routes/_admin+/print-shop.tsx:786
 msgid "Margin on the orders below: {total}"
 msgstr "الهامش على الطلبات أدناه: {total}"
 
@@ -3567,7 +3592,7 @@ msgstr "التسويق"
 msgid "Marketing text sends for {name} this month. Order and booking texts never count."
 msgstr "عمليات الإرسال النصية التسويقية لـ {name} هذا الشهر. لا تُحتسب رسائل الطلبات والحجوزات."
 
-#: app/routes/_admin+/print-shop.tsx:295
+#: app/routes/_admin+/print-shop.tsx:289
 msgid "Markup (%)"
 msgstr "نسبة الزيادة (%)"
 
@@ -3610,6 +3635,7 @@ msgstr "فريق Menuza"
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:205
 #: ../../packages/marketing/src/components/campaign-form.tsx:399
+#: app/routes/_admin+/app-versions.tsx:81
 #: app/routes/_admin+/feedback.tsx:172
 #: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
@@ -3627,6 +3653,10 @@ msgstr "الاحتفاظ بالرسائل"
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.server.ts:92
 msgid "Message retention updated"
 msgstr "تم تحديث سياسة الاحتفاظ بالرسائل"
+
+#: app/routes/_admin+/app-versions.tsx:58
+msgid "Minimum version"
+msgstr "الحد الأدنى للإصدار"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:380
 msgid "minutes"
@@ -3869,7 +3899,7 @@ msgstr "لا توجد أرقام بعد"
 msgid "No operator account matches this lookup."
 msgstr "لا يوجد حساب مشغّل يطابق هذا البحث."
 
-#: app/routes/_admin+/print-shop.tsx:489
+#: app/routes/_admin+/print-shop.tsx:483
 msgid "No organization can order it shipped until it is enabled again. Downloads keep working."
 msgstr "لن تتمكن أي مؤسسة من طلب شحنه حتى يُفعَّل مجددًا. تستمر التنزيلات في العمل."
 
@@ -4117,6 +4147,14 @@ msgstr "إعداد OAuth2"
 msgid "Off"
 msgstr "متوقف"
 
+#: app/routes/_admin+/app-versions.tsx:69
+msgid "Older builds are blocked until they update. Leave blank to block nothing."
+msgstr "تُحظر الإصدارات الأقدم إلى أن تُحدَّث. اتركه فارغًا كي لا يُحظر شيء."
+
+#: app/routes/_admin+/app-versions.tsx:53
+msgid "Older builds see a banner they can dismiss."
+msgstr "ترى الإصدارات الأقدم شريطًا تنبيهيًا يمكنها إغلاقه."
+
 #: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:302
 msgid "Older events"
 msgstr "أحداث أقدم"
@@ -4129,7 +4167,7 @@ msgstr "أقدم سجل"
 msgid "On"
 msgstr "مفعّل"
 
-#: app/routes/_admin+/print-shop.tsx:74
+#: app/routes/_admin+/print-shop.tsx:68
 msgid "On hold"
 msgstr "معلّق"
 
@@ -4149,11 +4187,11 @@ msgstr "تذكير يدوي واحد في اليوم لكل منظمة."
 msgid "One to three dishes with photo, price and an Order button."
 msgstr "من طبق إلى ثلاثة أطباق مع الصورة والسعر وزر الطلب."
 
-#: app/routes/_admin+/print-shop.tsx:225
+#: app/routes/_admin+/print-shop.tsx:219
 msgid "Only a held order can be retried or updated."
 msgstr "لا يمكن إعادة محاولة أو تحديث إلا الطلب الموقوف."
 
-#: app/routes/_admin+/print-shop.tsx:221
+#: app/routes/_admin+/print-shop.tsx:215
 msgid "Only a paid order can be refunded."
 msgstr "لا يمكن استرداد إلا الطلب المدفوع."
 
@@ -4161,7 +4199,7 @@ msgstr "لا يمكن استرداد إلا الطلب المدفوع."
 msgid "Only after you have verified the caller on their user page. The server refuses without a verification from the last 15 minutes."
 msgstr "فقط بعد التحقق من المتصل في صفحة المستخدم. يرفض الخادم الطلب دون تحقق خلال آخر 15 دقيقة."
 
-#: app/routes/_admin+/print-shop.tsx:220
+#: app/routes/_admin+/print-shop.tsx:214
 msgid "Only an order held after a partial cancel can be refunded in part."
 msgstr "لا يُسترد جزئيًا إلا الطلب الموقوف بعد إلغاء جزئي."
 
@@ -4225,6 +4263,10 @@ msgstr "يفتح هذه الصفحة"
 msgid "operator"
 msgstr "مشغّل"
 
+#: app/routes/_admin+/app-versions.tsx:27
+msgid "Operator app"
+msgstr "تطبيق المشغّل"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:115
 #: app/routes/_admin+/marketing+/automations._index.tsx:118
 msgid "Operator Invited"
@@ -4244,23 +4286,23 @@ msgstr "اختياري. عنوان آمن (https)."
 msgid "Order Completed"
 msgstr "اكتمال الطلب"
 
-#: app/routes/_admin+/print-shop.tsx:783
+#: app/routes/_admin+/print-shop.tsx:781
 msgid "Orders"
 msgstr "الطلبات"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:73
+#: ../../packages/marketing/src/components/attribution-panel.tsx:69
 msgid "Orders after a click"
 msgstr "الطلبات بعد النقر"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:49
+#: ../../packages/marketing/src/components/attribution-panel.tsx:45
 msgid "Orders and revenue"
 msgstr "الطلبات والإيرادات"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:45
+#: ../../packages/marketing/src/components/attribution-panel.tsx:41
 msgid "Orders and revenue from marketing"
 msgstr "الطلبات والإيرادات من التسويق"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:74
+#: ../../packages/marketing/src/components/attribution-panel.tsx:70
 msgid "Orders from guests reached"
 msgstr "طلبات الضيوف الذين وصلتهم الرسائل"
 
@@ -4298,7 +4340,7 @@ msgstr "org - موارد المؤسسة"
 #: app/routes/_admin+/font-licences.tsx:129
 #: app/routes/_admin+/legal-agreements.tsx:135
 #: app/routes/_admin+/phone-numbers.tsx:361
-#: app/routes/_admin+/print-shop.tsx:796
+#: app/routes/_admin+/print-shop.tsx:794
 #: app/routes/_admin+/subscription-requests.tsx:75
 msgid "Organization"
 msgstr "المؤسسة"
@@ -4443,11 +4485,11 @@ msgstr "صفحة {page} من {lastPage}"
 msgid "Page Not Found"
 msgstr "الصفحة غير موجودة"
 
-#: app/routes/_admin+/print-shop.tsx:67
+#: app/routes/_admin+/print-shop.tsx:61
 msgid "Paid"
 msgstr "مدفوع"
 
-#: app/routes/_admin+/print-shop.tsx:96
+#: app/routes/_admin+/print-shop.tsx:90
 msgid "Paid after it was cancelled, refunded automatically"
 msgstr "دُفع بعد إلغائه، واستُرد تلقائيًا"
 
@@ -4463,7 +4505,7 @@ msgstr "الساعات المدفوعة كل يوم لفريقك بالكامل.
 msgid "Paragraph text"
 msgstr "نص فقرة"
 
-#: app/routes/_admin+/print-shop.tsx:223
+#: app/routes/_admin+/print-shop.tsx:217
 msgid "Part of this order was already printing. Refund what was cancelled."
 msgstr "كان جزء من هذا الطلب قيد الطباعة بالفعل. استرد قيمة ما أُلغي."
 
@@ -4612,7 +4654,7 @@ msgstr "الملاحظات المثبتة"
 msgid "PKCE Enabled"
 msgstr "PKCE مفعل"
 
-#: app/routes/_admin+/print-shop.tsx:801
+#: app/routes/_admin+/print-shop.tsx:799
 msgid "Placed"
 msgstr "تاريخ الطلب"
 
@@ -4678,7 +4720,7 @@ msgstr "النقاط"
 msgid "Points to add"
 msgstr "النقاط المُضافة"
 
-#: app/routes/_admin+/print-shop.tsx:55
+#: app/routes/_admin+/print-shop.tsx:49
 msgid "Poster"
 msgstr "ملصق"
 
@@ -4696,7 +4738,7 @@ msgstr "معاينة التذكير"
 #~ msgid "Previous"
 #~ msgstr "السابق"
 
-#: app/routes/_admin+/print-shop.tsx:65
+#: app/routes/_admin+/print-shop.tsx:59
 msgid "Price ready"
 msgstr "السعر جاهز"
 
@@ -4704,16 +4746,16 @@ msgstr "السعر جاهز"
 msgid "Prices at"
 msgstr "الأسعار في"
 
-#: app/routes/_admin+/print-shop.tsx:280
+#: app/routes/_admin+/print-shop.tsx:274
 msgid "Pricing rules"
 msgstr "قواعد التسعير"
 
 #: app/components/admin-sidebar.tsx:167
-#: app/routes/_admin+/print-shop.tsx:773
+#: app/routes/_admin+/print-shop.tsx:771
 msgid "Print shop"
 msgstr "المطبعة"
 
-#: app/routes/_admin+/print-shop.tsx:71
+#: app/routes/_admin+/print-shop.tsx:65
 msgid "Printing"
 msgstr "قيد الطباعة"
 
@@ -4736,7 +4778,7 @@ msgstr "قيد المعالجة"
 msgid "Processing..."
 msgstr "جاري المعالجة..."
 
-#: app/routes/_admin+/print-shop.tsx:372
+#: app/routes/_admin+/print-shop.tsx:366
 msgid "Product and size"
 msgstr "المنتج والمقاس"
 
@@ -4871,7 +4913,7 @@ msgstr "الإجراءات السريعة"
 msgid "Quick apply industry-standard retention policies"
 msgstr "تطبيق سريع لسياسات الاحتفاظ بمعايير الصناعة"
 
-#: app/routes/_admin+/print-shop.tsx:319
+#: app/routes/_admin+/print-shop.tsx:313
 msgid "Quote valid (minutes)"
 msgstr "صلاحية عرض السعر (دقائق)"
 
@@ -4893,11 +4935,11 @@ msgstr "التقييم"
 msgid "Ratings"
 msgstr "التقييمات"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:64
+#: ../../packages/marketing/src/components/attribution-panel.tsx:60
 msgid "Reached"
 msgstr "وصلت"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:103
+#: ../../packages/marketing/src/components/attribution-panel.tsx:99
 msgid "Reached: clicked orders plus orders from guests who were sent a message in the 14 days before. Each order is counted once, for their latest message."
 msgstr "وصلت: الطلبات بعد النقر مضافًا إليها طلبات الضيوف الذين أُرسلت إليهم رسالة خلال الأيام الـ14 السابقة. يُحتسب كل طلب مرة واحدة لأحدث رسالة وصلت إلى الضيف."
 
@@ -4999,7 +5041,11 @@ msgstr "المستلمون"
 msgid "Recipients not confirmed: {unconfirmed}. Their send was cut off or timed out, so the email may or may not have arrived. They stay Processing below and are not sent again."
 msgstr "مستلمون لم يُؤكَّد إرسالهم: {unconfirmed}. انقطع الإرسال إليهم أو انتهت مهلته، لذا ربما وصلت الرسالة وربما لم تصل. تبقى حالتهم «قيد المعالجة» أدناه ولن يُعاد الإرسال إليهم."
 
-#: app/routes/_admin+/print-shop.tsx:641
+#: app/routes/_admin+/app-versions.tsx:43
+msgid "Recommended version"
+msgstr "الإصدار الموصى به"
+
+#: app/routes/_admin+/print-shop.tsx:639
 msgid "Record and track"
 msgstr "تسجيل ومتابعة"
 
@@ -5011,7 +5057,7 @@ msgstr "سجّل بيانات الحساب"
 #~ msgid "Record the vendor order for {orderName}"
 #~ msgstr "تسجيل طلب المورد لـ{orderName}"
 
-#: app/routes/_admin+/print-shop.tsx:637
+#: app/routes/_admin+/print-shop.tsx:635
 msgid "Record the vendor's order"
 msgstr "تسجيل طلب المورد"
 
@@ -5023,11 +5069,11 @@ msgstr "المرجع"
 msgid "Referrals"
 msgstr "الإحالات"
 
-#: app/routes/_admin+/print-shop.tsx:720
+#: app/routes/_admin+/print-shop.tsx:718
 msgid "Refund {amount} and keep the vendor order?"
 msgstr "استرداد {amount} مع الإبقاء على طلب المورد؟"
 
-#: app/routes/_admin+/print-shop.tsx:703
+#: app/routes/_admin+/print-shop.tsx:701
 msgid "Refund {amount} to {organization}?"
 msgstr "استرداد {amount} إلى {organization}؟"
 
@@ -5039,17 +5085,17 @@ msgstr "استرداد {amount} إلى {organization}؟"
 #~ msgid "Refund {orderName} in full while the vendor keeps printing"
 #~ msgstr "استرداد {orderName} بالكامل مع استمرار المورد في الطباعة"
 
-#: app/routes/_admin+/print-shop.tsx:701
-#: app/routes/_admin+/print-shop.tsx:709
-#: app/routes/_admin+/print-shop.tsx:726
+#: app/routes/_admin+/print-shop.tsx:699
+#: app/routes/_admin+/print-shop.tsx:707
+#: app/routes/_admin+/print-shop.tsx:724
 msgid "Refund in full"
 msgstr "استرداد المبلغ كاملًا"
 
-#: app/routes/_admin+/print-shop.tsx:702
+#: app/routes/_admin+/print-shop.tsx:700
 msgid "Refund in full, {orderName}"
 msgstr "استرداد بالكامل، {orderName}"
 
-#: app/routes/_admin+/print-shop.tsx:735
+#: app/routes/_admin+/print-shop.tsx:733
 msgid "Refund part"
 msgstr "استرداد جزء"
 
@@ -5065,15 +5111,15 @@ msgstr "استرداد جزء"
 #~ msgid "Refund part of the order of {organization}"
 #~ msgstr "استرداد جزء من طلب {organization}"
 
-#: app/routes/_admin+/print-shop.tsx:737
+#: app/routes/_admin+/print-shop.tsx:735
 msgid "Refund part of this order to {organization}?"
 msgstr "استرداد جزء من هذا الطلب إلى {organization}؟"
 
-#: app/routes/_admin+/print-shop.tsx:736
+#: app/routes/_admin+/print-shop.tsx:734
 msgid "Refund part, {orderName}"
 msgstr "استرداد جزء، {orderName}"
 
-#: app/routes/_admin+/print-shop.tsx:255
+#: app/routes/_admin+/print-shop.tsx:249
 msgid "Refund sent."
 msgstr "تم إرسال الاسترداد."
 
@@ -5085,27 +5131,27 @@ msgstr "تم إرسال الاسترداد."
 #~ msgid "Refund the order of {organization} in full while the vendor keeps printing"
 #~ msgstr "استرداد طلب {organization} بالكامل مع استمرار المورد في الطباعة"
 
-#: app/routes/_admin+/print-shop.tsx:741
+#: app/routes/_admin+/print-shop.tsx:739
 msgid "Refund this amount"
 msgstr "استرداد هذا المبلغ"
 
-#: app/routes/_admin+/print-shop.tsx:739
+#: app/routes/_admin+/print-shop.tsx:737
 msgid "Refund what the vendors cancelled. The order leaves hold and the rest keeps printing and is tracked again. This cannot be undone."
 msgstr "استرد قيمة ما ألغاه الموردون. يخرج الطلب من الانتظار، ويستمر طبع الباقي وتُستأنف متابعته. لا يمكن التراجع عن ذلك."
 
-#: app/routes/_admin+/print-shop.tsx:718
+#: app/routes/_admin+/print-shop.tsx:716
 msgid "Refund, vendor keeps printing"
 msgstr "استرداد، والمورد يواصل الطباعة"
 
-#: app/routes/_admin+/print-shop.tsx:719
+#: app/routes/_admin+/print-shop.tsx:717
 msgid "Refund, vendor keeps printing, {orderName}"
 msgstr "استرداد، والمورد يواصل الطباعة، {orderName}"
 
-#: app/routes/_admin+/print-shop.tsx:77
+#: app/routes/_admin+/print-shop.tsx:71
 msgid "Refunded"
 msgstr "مُسترد"
 
-#: app/routes/_admin+/print-shop.tsx:90
+#: app/routes/_admin+/print-shop.tsx:84
 msgid "Refunded by an admin"
 msgstr "استرده أحد المسؤولين"
 
@@ -5296,7 +5342,7 @@ msgstr "لم يحضر صاحب الحجز"
 msgid "Reservations"
 msgstr "الحجوزات"
 
-#: app/components/admin-sidebar.tsx:197
+#: app/components/admin-sidebar.tsx:203
 msgid "Reservations fees"
 msgstr "رسوم الحجوزات"
 
@@ -5337,7 +5383,7 @@ msgstr "النتيجة"
 msgid "Results"
 msgstr "النتائج"
 
-#: app/routes/_admin+/print-shop.tsx:283
+#: app/routes/_admin+/print-shop.tsx:277
 msgid "Retail is the vendor's wholesale price plus the markup; shipping is passed through. A paid order whose wholesale price rose by more than the drift limit is held here."
 msgstr "سعر البيع هو سعر الجملة لدى المورّد مضافًا إليه نسبة الزيادة، ويُمرَّر الشحن كما هو. يُعلَّق هنا الطلب المدفوع إذا ارتفع سعر الجملة بأكثر من حد التغيّر."
 
@@ -5370,8 +5416,8 @@ msgid "Retired"
 msgstr "موقوف نهائيًا"
 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:561
-#: app/routes/_admin+/print-shop.tsx:607
-#: app/routes/_admin+/print-shop.tsx:678
+#: app/routes/_admin+/print-shop.tsx:605
+#: app/routes/_admin+/print-shop.tsx:676
 msgid "Retry"
 msgstr "إعادة المحاولة"
 
@@ -5389,8 +5435,8 @@ msgstr "أعد محاولة التطبيقات الفاشلة"
 #~ msgid "Retry the order of {organization}"
 #~ msgstr "إعادة محاولة طلب {organization}"
 
-#: app/routes/_admin+/print-shop.tsx:608
-#: app/routes/_admin+/print-shop.tsx:676
+#: app/routes/_admin+/print-shop.tsx:606
+#: app/routes/_admin+/print-shop.tsx:674
 msgid "Retry, {orderName}"
 msgstr "إعادة المحاولة، {orderName}"
 
@@ -5403,15 +5449,15 @@ msgstr "العودة إلى لوحة تحكم المدير"
 msgid "Return to App"
 msgstr "العودة إلى التطبيق"
 
-#: app/routes/_admin+/print-shop.tsx:78
+#: app/routes/_admin+/print-shop.tsx:72
 msgid "Returned"
 msgstr "مُعاد"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:86
+#: ../../packages/marketing/src/components/attribution-panel.tsx:82
 msgid "Revenue after a click"
 msgstr "الإيرادات بعد النقر"
 
-#: ../../packages/marketing/src/components/attribution-panel.tsx:87
+#: ../../packages/marketing/src/components/attribution-panel.tsx:83
 msgid "Revenue from guests reached"
 msgstr "إيرادات الضيوف الذين وصلتهم الرسائل"
 
@@ -5612,8 +5658,9 @@ msgstr "المبيعات لكل ساعة عمل"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:188
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:350
+#: app/routes/_admin+/app-versions.tsx:116
 #: app/routes/_admin+/customer-apps_.$appId.tsx:248
-#: app/routes/_admin+/print-shop.tsx:330
+#: app/routes/_admin+/print-shop.tsx:324
 msgid "Save"
 msgstr "حفظ"
 
@@ -5672,12 +5719,13 @@ msgstr "تم الحفظ"
 msgid "Saved audience"
 msgstr "جمهور محفوظ"
 
-#: app/routes/_admin+/print-shop.tsx:261
+#: app/routes/_admin+/print-shop.tsx:255
 msgid "Saved: {item}"
 msgstr "تم الحفظ: {item}"
 
+#: app/routes/_admin+/app-versions.tsx:149
 #: app/routes/_admin+/customer-apps_.$appId.tsx:92
-#: app/routes/_admin+/print-shop.tsx:263
+#: app/routes/_admin+/print-shop.tsx:257
 msgid "Saved."
 msgstr "تم الحفظ."
 
@@ -5908,11 +5956,11 @@ msgstr "إرسال الرد"
 msgid "Send SMS"
 msgstr "إرسال رسالة نصية"
 
-#: app/routes/_admin+/print-shop.tsx:68
+#: app/routes/_admin+/print-shop.tsx:62
 msgid "Sending to the printer"
 msgstr "جارٍ الإرسال إلى المطبعة"
 
-#: app/routes/_admin+/print-shop.tsx:92
+#: app/routes/_admin+/print-shop.tsx:86
 msgid "Sending to the vendor failed unexpectedly"
 msgstr "فشل الإرسال إلى المورّد بشكل غير متوقع"
 
@@ -5939,11 +5987,11 @@ msgstr "أُرسل {0}"
 msgid "Sent by {sender}"
 msgstr "أرسله {sender}"
 
-#: app/routes/_admin+/print-shop.tsx:70
+#: app/routes/_admin+/print-shop.tsx:64
 msgid "Sent to the printer"
 msgstr "أُرسل إلى المطبعة"
 
-#: app/routes/_admin+/print-shop.tsx:257
+#: app/routes/_admin+/print-shop.tsx:251
 msgid "Sent to the vendor again."
 msgstr "أُرسل إلى المورد مرة أخرى."
 
@@ -5990,11 +6038,11 @@ msgstr "تذكيرات الإعداد"
 msgid "Severity"
 msgstr "مستوى الخطورة"
 
-#: app/routes/_admin+/print-shop.tsx:72
+#: app/routes/_admin+/print-shop.tsx:66
 msgid "Shipped"
 msgstr "تم الشحن"
 
-#: app/routes/_admin+/print-shop.tsx:775
+#: app/routes/_admin+/print-shop.tsx:773
 msgid "Shipped prints across all organizations: pricing, vendors and orders."
 msgstr "المطبوعات المشحونة لكل المؤسسات: التسعير والموردون والطلبات."
 
@@ -6123,7 +6171,7 @@ msgstr "ممتلئ"
 msgid "Some sends were not confirmed"
 msgstr "لم يُؤكَّد بعض الإرسال"
 
-#: app/routes/_admin+/print-shop.tsx:94
+#: app/routes/_admin+/print-shop.tsx:88
 msgid "Some vendor orders were cancelled and others are printing: refund what was cancelled"
 msgstr "أُلغيت بعض طلبات الموردين وبعضها قيد الطباعة: استرد قيمة ما أُلغي"
 
@@ -6260,7 +6308,7 @@ msgstr "جهاز Station أو شاشة مطبخ"
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:239
 #: app/routes/_admin+/ip-addresses+/index.tsx:217
 #: app/routes/_admin+/phone-numbers.tsx:358
-#: app/routes/_admin+/print-shop.tsx:797
+#: app/routes/_admin+/print-shop.tsx:795
 #: app/routes/_admin+/sign-in-help.tsx:298
 #: app/routes/_admin+/subscription-requests.tsx:87
 #: app/routes/_admin+/waitlist.tsx:365
@@ -6279,8 +6327,8 @@ msgstr "خطوات"
 msgid "Stop Impersonation"
 msgstr "إيقاف انتحال الشخصية"
 
-#: app/routes/_admin+/print-shop.tsx:483
-#: app/routes/_admin+/print-shop.tsx:491
+#: app/routes/_admin+/print-shop.tsx:477
+#: app/routes/_admin+/print-shop.tsx:485
 msgid "Stop shipping"
 msgstr "إيقاف الشحن"
 
@@ -6288,7 +6336,7 @@ msgstr "إيقاف الشحن"
 #~ msgid "Stop shipping {0}"
 #~ msgstr ""
 
-#: app/routes/_admin+/print-shop.tsx:485
+#: app/routes/_admin+/print-shop.tsx:479
 msgid "Stop shipping {item}"
 msgstr "إيقاف شحن {item}"
 
@@ -6296,7 +6344,7 @@ msgstr "إيقاف شحن {item}"
 #~ msgid "Stop shipping {sizeLabel}"
 #~ msgstr "إيقاف شحن {sizeLabel}"
 
-#: app/routes/_admin+/print-shop.tsx:487
+#: app/routes/_admin+/print-shop.tsx:481
 msgid "Stop shipping this size?"
 msgstr "إيقاف شحن هذا المقاس؟"
 
@@ -6315,6 +6363,10 @@ msgstr "وصف المتجر"
 #: app/routes/_admin+/customer-apps_.$appId.tsx:583
 msgid "Store health"
 msgstr "حالة المتجر"
+
+#: app/routes/_admin+/app-versions.tsx:93
+msgid "Store link"
+msgstr "رابط المتجر"
 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:223
 msgid "Store subtitle"
@@ -6443,7 +6495,7 @@ msgstr "الافتراضي للنظام"
 msgid "System Flags"
 msgstr "مؤشرات النظام"
 
-#: app/components/admin-sidebar.tsx:238
+#: app/components/admin-sidebar.tsx:244
 msgid "System Management"
 msgstr "إدارة النظام"
 
@@ -6592,7 +6644,7 @@ msgstr "هذا العضو مسؤول بالفعل."
 msgid "That organization had verified call forwarding to this number. Its callers will very likely reach the new organization's agent until it turns forwarding off at its carrier."
 msgstr "كانت تلك المؤسسة قد تحققت من تحويل المكالمات إلى هذا الرقم. من المرجح جدًا أن يصل متصلوها إلى وكيل المؤسسة الجديدة حتى توقف التحويل لدى مشغل الاتصالات."
 
-#: app/routes/_admin+/print-shop.tsx:215
+#: app/routes/_admin+/print-shop.tsx:209
 msgid "That product and size cannot ship."
 msgstr "لا يمكن شحن هذا المنتج بهذا المقاس."
 
@@ -6608,11 +6660,11 @@ msgstr "تعذر استخدام إعادة الصياغة هذه. يرجى ال�
 msgid "That template no longer exists."
 msgstr "هذا القالب لم يعد موجودًا."
 
-#: app/routes/_admin+/print-shop.tsx:226
+#: app/routes/_admin+/print-shop.tsx:220
 msgid "That vendor order is not waiting to be sent."
 msgstr "طلب المورد هذا ليس في انتظار الإرسال."
 
-#: app/routes/_admin+/print-shop.tsx:573
+#: app/routes/_admin+/print-shop.tsx:571
 msgid "the {amount} order of {organization} placed {placed}"
 msgstr "طلب {organization} بقيمة {amount} المقدَّم في {placed}"
 
@@ -6628,7 +6680,7 @@ msgstr "يعود الحد المسموح في {resets}."
 msgid "The App could not be reached. Try again in a moment."
 msgstr "تعذّر الوصول إلى التطبيق. حاول مرة أخرى بعد قليل."
 
-#: app/routes/_admin+/print-shop.tsx:212
+#: app/routes/_admin+/print-shop.tsx:206
 msgid "The App could not do that. Try again."
 msgstr "تعذّر على التطبيق تنفيذ ذلك. حاول مرة أخرى."
 
@@ -6636,11 +6688,11 @@ msgstr "تعذّر على التطبيق تنفيذ ذلك. حاول مرة أخ
 msgid "The App did not answer."
 msgstr "لم يستجب التطبيق."
 
-#: app/routes/_admin+/print-shop.tsx:211
+#: app/routes/_admin+/print-shop.tsx:205
 msgid "The App did not answer. Try again."
 msgstr "لم يستجب التطبيق. حاول مرة أخرى."
 
-#: app/routes/_admin+/print-shop.tsx:210
+#: app/routes/_admin+/print-shop.tsx:204
 msgid "The App link is not set up (APP_URL or INTERNAL_COMMAND_TOKEN)."
 msgstr "لم يُضبط الربط بالتطبيق (APP_URL أو INTERNAL_COMMAND_TOKEN)."
 
@@ -6694,7 +6746,7 @@ msgstr "سينتظر محرك التنفيذ لمدة {0} {1} قبل الانت�
 #~ msgid "The full amount goes back to the card they paid with, and vendor orders still open are cancelled. This cannot be undone."
 #~ msgstr "يُعاد المبلغ كاملًا إلى البطاقة التي دُفع بها، وتُلغى طلبات المورّد المفتوحة. لا يمكن التراجع عن ذلك."
 
-#: app/routes/_admin+/print-shop.tsx:621
+#: app/routes/_admin+/print-shop.tsx:619
 msgid "The last attempt stopped after the order was sent, so the vendor may already have it, and no reference was recorded. Search the vendor dashboard by date and recipient. If the vendor has it, do not retry (it would print twice). Retry only if you find nothing."
 msgstr "توقفت المحاولة الأخيرة بعد إرسال الطلب، لذا قد يكون لدى المورد بالفعل، ولم يُسجَّل أي مرجع. ابحث في لوحة المورد بالتاريخ والمستلم. إذا كان لدى المورد، فلا تُعد المحاولة (سيُطبع مرتين). أعد المحاولة فقط إن لم تجد شيئًا."
 
@@ -6702,7 +6754,7 @@ msgstr "توقفت المحاولة الأخيرة بعد إرسال الطلب�
 #~ msgid "The last attempt stopped after the order was sent, so the vendor may already have it. Search the vendor dashboard for these references first: {references}. Retry only if none is there, or the vendor prints it twice."
 #~ msgstr "توقفت المحاولة الأخيرة بعد إرسال الطلب، لذا قد يكون لدى المورد بالفعل. ابحث أولًا في لوحة المورد عن هذه المراجع: {references}. أعد المحاولة فقط إن لم يوجد أي منها، وإلا فسيطبعه المورد مرتين."
 
-#: app/routes/_admin+/print-shop.tsx:617
+#: app/routes/_admin+/print-shop.tsx:615
 msgid "The last attempt stopped after the order was sent, so the vendor may already have it. Search the vendor dashboard for: {list}. If the vendor has it, do not retry (it would print twice): refund or wait for its status. Retry only if you find nothing."
 msgstr "توقفت المحاولة الأخيرة بعد إرسال الطلب، لذا قد يكون لدى المورد بالفعل. ابحث في لوحة المورد عن: {list}. إذا كان لدى المورد، فلا تُعد المحاولة (سيُطبع مرتين): استرد المبلغ أو انتظر حالته. أعد المحاولة فقط إن لم تجد شيئًا."
 
@@ -6754,7 +6806,7 @@ msgstr "العرض ورمز كل ضيف وشروطه وزر «استخدمه ا�
 msgid "The operator has not opened the code yet. Ask them to open Profile, then Security."
 msgstr "لم يفتح المشغّل الرمز بعد. اطلب منه فتح الملف الشخصي ثم الأمان."
 
-#: app/routes/_admin+/print-shop.tsx:689
+#: app/routes/_admin+/print-shop.tsx:687
 msgid "The order goes to the vendor at today's price. The organization already paid {amount}; {platform} absorbs the difference."
 msgstr "يُرسل الطلب إلى المورّد بسعر اليوم. دفعت المؤسسة {amount} مسبقًا؛ ويتحمّل {platform} الفرق."
 
@@ -6766,11 +6818,11 @@ msgstr "يُرسل الطلب إلى المورّد بسعر اليوم. دفع�
 msgid "The organization moved to another data region after the last build."
 msgstr "انتقلت المنظمة إلى منطقة بيانات أخرى بعد آخر بناء."
 
-#: app/routes/_admin+/print-shop.tsx:97
+#: app/routes/_admin+/print-shop.tsx:91
 msgid "The parcel went back to the vendor: reship or refund (the prints were made)"
 msgstr "عاد الطرد إلى المورّد: أعد الشحن أو استرد المبلغ (تمت الطباعة)"
 
-#: app/routes/_admin+/print-shop.tsx:91
+#: app/routes/_admin+/print-shop.tsx:85
 msgid "The payment failed"
 msgstr "فشل الدفع"
 
@@ -6786,7 +6838,7 @@ msgstr "قد تظل المؤسسة السابقة تحوّل خطها إلى ه�
 #~ msgid "The previous restaurant may still forward its line to this number, so its callers could reach the new organization's agent."
 #~ msgstr "قد يظل المطعم السابق يحوّل خطه إلى هذا الرقم، لذا قد يصل المتصلون به إلى وكيل المؤسسة الجديدة."
 
-#: app/routes/_admin+/print-shop.tsx:83
+#: app/routes/_admin+/print-shop.tsx:77
 msgid "The print file could not be made"
 msgstr "تعذّر إنشاء ملف الطباعة"
 
@@ -6830,43 +6882,43 @@ msgstr "بيانات الاعتماد المخزّنة تُفك تشفيرها �
 msgid "The stored credential is missing or damaged. Upload it again."
 msgstr "بيانات الاعتماد المخزّنة مفقودة أو تالفة. ارفعها مرة أخرى."
 
-#: app/routes/_admin+/print-shop.tsx:98
+#: app/routes/_admin+/print-shop.tsx:92
 msgid "The vendor cancelled or failed the order after it shipped: check before refunding"
 msgstr "ألغى المورّد الطلب أو تعثّر بعد شحنه: تحقّق قبل الاسترداد"
 
-#: app/routes/_admin+/print-shop.tsx:88
+#: app/routes/_admin+/print-shop.tsx:82
 msgid "The vendor cancelled the order"
 msgstr "ألغى المورّد الطلب"
 
-#: app/routes/_admin+/print-shop.tsx:84
+#: app/routes/_admin+/print-shop.tsx:78
 msgid "The vendor did not answer"
 msgstr "لم يستجب المورّد"
 
-#: app/routes/_admin+/print-shop.tsx:227
+#: app/routes/_admin+/print-shop.tsx:221
 msgid "The vendor does not know that order id. Check it and try again."
 msgstr "لا يعرف المورد رقم الطلب هذا. تحقق منه وحاول مرة أخرى."
 
-#: app/routes/_admin+/print-shop.tsx:87
+#: app/routes/_admin+/print-shop.tsx:81
 msgid "The vendor failed the order"
 msgstr "أخفق المورّد في الطلب"
 
-#: app/routes/_admin+/print-shop.tsx:590
+#: app/routes/_admin+/print-shop.tsx:588
 msgid "The vendor may already have this order: search the vendor dashboard first and cancel it there if you find it."
 msgstr "قد يكون هذا الطلب لدى المورد بالفعل: ابحث في لوحة المورد أولًا وألغِه هناك إن وجدته."
 
-#: app/routes/_admin+/print-shop.tsx:217
+#: app/routes/_admin+/print-shop.tsx:211
 msgid "The vendor may already have this order. Search the vendor dashboard for its references first."
 msgstr "قد يكون هذا الطلب لدى المورد بالفعل. ابحث أولًا في لوحة المورد عن مراجعه."
 
-#: app/routes/_admin+/print-shop.tsx:85
+#: app/routes/_admin+/print-shop.tsx:79
 msgid "The vendor may have the order: check before retrying"
 msgstr "قد يكون الطلب لدى المورد: تحقق قبل إعادة المحاولة"
 
-#: app/routes/_admin+/print-shop.tsx:93
+#: app/routes/_admin+/print-shop.tsx:87
 msgid "The vendor order was cancelled but the refund failed"
 msgstr "أُلغي طلب المورّد لكن فشل الاسترداد"
 
-#: app/routes/_admin+/print-shop.tsx:86
+#: app/routes/_admin+/print-shop.tsx:80
 msgid "The vendor refused the order"
 msgstr "رفض المورّد الطلب"
 
@@ -6990,7 +7042,7 @@ msgstr "أُعيد هذا الرقم في {releasedOn} من مؤسسة لم تع
 msgid "This operator has no verified phone number on file."
 msgstr "لا يوجد رقم هاتف موثّق لهذا المشغّل."
 
-#: app/routes/_admin+/print-shop.tsx:222
+#: app/routes/_admin+/print-shop.tsx:216
 msgid "This order is changing right now. Refresh and try again."
 msgstr "يجري تغيير هذا الطلب الآن. حدّث الصفحة وحاول مرة أخرى."
 
@@ -7143,7 +7195,7 @@ msgstr "الأدوات"
 msgid "Top Action"
 msgstr "الإجراء الأعلى"
 
-#: app/routes/_admin+/print-shop.tsx:798
+#: app/routes/_admin+/print-shop.tsx:796
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -7316,11 +7368,11 @@ msgstr "حتى"
 msgid "Upcoming reservation"
 msgstr "حجز قادم"
 
-#: app/routes/_admin+/print-shop.tsx:477
+#: app/routes/_admin+/print-shop.tsx:471
 msgid "Update"
 msgstr "تحديث"
 
-#: app/routes/_admin+/print-shop.tsx:475
+#: app/routes/_admin+/print-shop.tsx:469
 msgid "Update {item}"
 msgstr "تحديث {item}"
 
@@ -7460,39 +7512,39 @@ msgstr "القيمة"
 msgid "Variables"
 msgstr "المتغيرات"
 
-#: app/routes/_admin+/print-shop.tsx:373
+#: app/routes/_admin+/print-shop.tsx:367
 msgid "Vendor"
 msgstr "المورّد"
 
-#: app/routes/_admin+/print-shop.tsx:358
+#: app/routes/_admin+/print-shop.tsx:352
 msgid "Vendor catalog"
 msgstr "كتالوج المورّدين"
 
-#: app/routes/_admin+/print-shop.tsx:511
+#: app/routes/_admin+/print-shop.tsx:505
 msgid "Vendor order id for {reference}"
 msgstr "رقم طلب المورد لـ{reference}"
 
-#: app/routes/_admin+/print-shop.tsx:259
+#: app/routes/_admin+/print-shop.tsx:253
 msgid "Vendor order recorded. Tracking resumes."
 msgstr "سُجّل طلب المورد. تُستأنف المتابعة."
 
-#: app/routes/_admin+/print-shop.tsx:706
+#: app/routes/_admin+/print-shop.tsx:704
 msgid "Vendor orders not yet printing are cancelled first, then the full amount goes back to the card they paid with. If a vendor already started, nothing is refunded. This cannot be undone."
 msgstr "تُلغى أولًا طلبات الموردين التي لم تبدأ طباعتها، ثم يعود المبلغ كاملًا إلى البطاقة المستخدمة في الدفع. إذا بدأ مورد بالفعل، فلا يُسترد شيء. لا يمكن التراجع عن ذلك."
 
-#: app/routes/_admin+/print-shop.tsx:374
+#: app/routes/_admin+/print-shop.tsx:368
 msgid "Vendor SKU"
 msgstr "رمز المنتج لدى المورّد"
 
-#: app/routes/_admin+/print-shop.tsx:455
+#: app/routes/_admin+/print-shop.tsx:449
 msgid "Vendor SKU, {item}"
 msgstr "رمز المنتج لدى المورد، {item}"
 
-#: app/routes/_admin+/print-shop.tsx:440
+#: app/routes/_admin+/print-shop.tsx:434
 msgid "Vendor, {item}"
 msgstr "المورد، {item}"
 
-#: app/routes/_admin+/print-shop.tsx:224
+#: app/routes/_admin+/print-shop.tsx:218
 msgid "Vendors were cancelled for this order: refund it instead of retrying."
 msgstr "أُلغيت طلبات الموردين لهذا الطلب: استرده بدلًا من إعادة المحاولة."
 
@@ -7596,7 +7648,7 @@ msgstr "انتظر {0} {1}"
 msgid "Wait for a specified duration before next step"
 msgstr "انتظر مدة محددة قبل الخطوة التالية"
 
-#: app/routes/_admin+/print-shop.tsx:66
+#: app/routes/_admin+/print-shop.tsx:60
 msgid "Waiting for payment"
 msgstr "بانتظار الدفع"
 
@@ -7706,11 +7758,11 @@ msgstr "من يتولى هذا المطعم. يرى المطعم الاسم ال
 msgid "Who worked overtime over the last 30 days, and how much."
 msgstr "من عمل ساعات إضافية خلال آخر 30 يومًا، وكم عمل."
 
-#: app/routes/_admin+/print-shop.tsx:799
+#: app/routes/_admin+/print-shop.tsx:797
 msgid "Wholesale"
 msgstr "سعر الجملة"
 
-#: app/routes/_admin+/print-shop.tsx:82
+#: app/routes/_admin+/print-shop.tsx:76
 msgid "Wholesale price rose past the drift limit"
 msgstr "ارتفع سعر الجملة فوق حد التغيّر"
 
@@ -7728,7 +7780,7 @@ msgstr "استعادة الضيوف"
 msgid "Win back guests who have not ordered in a while"
 msgstr "استعد الضيوف الذين لم يطلبوا منذ فترة"
 
-#: app/routes/_admin+/print-shop.tsx:57
+#: app/routes/_admin+/print-shop.tsx:51
 msgid "Window sticker"
 msgstr "ملصق نافذة"
 

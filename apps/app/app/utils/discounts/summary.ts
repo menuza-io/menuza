@@ -1,4 +1,5 @@
 import { msg, plural } from '@lingui/core/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type LoyaltyCatalog } from '#app/utils/loyalty/catalog.ts'
 import { parsePercentToBp } from '#app/utils/loyalty/loyalty-view.ts'
 import { parseMoneyToMinor } from '#app/utils/money-input.ts'
@@ -20,7 +21,6 @@ import {
 	DISCOUNT_ELIGIBILITY_LABELS,
 	DISCOUNT_FULFILLMENT_LABELS,
 	DISCOUNT_VALUE_TYPE_LABELS,
-	formatMoney,
 	listText,
 	numberText,
 	orListText,
@@ -29,7 +29,6 @@ import {
 	valueSummary,
 	whenSummary,
 } from './labels.ts'
-
 /**
  * The discount in plain words, read from the form as it stands. It works from
  * raw field values rather than a validated definition, so it describes a
@@ -229,7 +228,7 @@ export function buildDiscountSummary({
 				min: 1,
 			})
 			if (names && get && spend !== null) {
-				const amount = formatMoney(spend, currency, locale)
+				const amount = formatMinor(spend, currency, locale)
 				covers = tx(msg`Spend ${amount} on ${names}, get ${get}`)
 			}
 		} else {
@@ -318,7 +317,7 @@ export function buildDiscountSummary({
 				each,
 			)
 			if (spend) {
-				const amount = formatMoney(at, currency, locale)
+				const amount = formatMinor(at, currency, locale)
 				return [tx(msg`${amount} or more: ${value}`)]
 			}
 			return [tx(msg`${at} or more items: ${value}`)]
@@ -330,7 +329,7 @@ export function buildDiscountSummary({
 		)
 		// A cap on a percentage ladder is not in any one step.
 		if (state.valueType === 'percent' && maxMinor !== null) {
-			add('cap', tx(msg`Maximum off`), formatMoney(maxMinor, currency, locale))
+			add('cap', tx(msg`Maximum off`), formatMinor(maxMinor, currency, locale))
 		}
 	}
 
@@ -468,7 +467,7 @@ export function buildDiscountSummary({
 		? parseMoneyToMinor(state.minSubtotal, { currency, min: 1 })
 		: null
 	if (minSpend !== null) {
-		const amount = formatMoney(minSpend, currency, locale)
+		const amount = formatMinor(minSpend, currency, locale)
 		who.push(tx(msg`Minimum spend ${amount}`))
 	}
 	if (state.audienceId.trim()) who.push(tx(msg`In a saved audience`))
@@ -476,7 +475,7 @@ export function buildDiscountSummary({
 	if (state.weeklyBudget.trim() && state.application !== 'manual') {
 		const budget = parseMoneyToMinor(state.weeklyBudget, { currency, min: 1 })
 		if (budget !== null) {
-			const amount = formatMoney(budget, currency, locale)
+			const amount = formatMinor(budget, currency, locale)
 			add(
 				'weeklyBudget',
 				tx(msg`Weekly budget`),
@@ -498,7 +497,7 @@ export function buildDiscountSummary({
 	if (state.valueType === 'free_delivery' && state.maxDeliveryFee.trim()) {
 		const fee = parseMoneyToMinor(state.maxDeliveryFee, { currency, min: 1 })
 		if (fee !== null) {
-			const amount = formatMoney(fee, currency, locale)
+			const amount = formatMinor(fee, currency, locale)
 			add(
 				'fee',
 				tx(msg`Delivery fee limit`),

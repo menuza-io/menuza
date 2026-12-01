@@ -17,26 +17,12 @@ const nav = {
 	reports: true,
 	settings: true,
 }
-const twoLocations = [
-	{ id: 'loc-1', name: 'Downtown' },
-	{ id: 'loc-2', name: 'Harbor' },
-]
-
 function renderChrome(
 	route: string,
-	{
-		locations = twoLocations.slice(0, 1),
-		children = <p>screen</p>,
-	}: { locations?: typeof twoLocations; children?: React.ReactNode } = {},
+	{ children = <p>screen</p> }: { children?: React.ReactNode } = {},
 ) {
 	return renderStaff(
-		<ReservationsChrome
-			orgSlug="acme"
-			nav={nav}
-			locations={locations}
-			selectedLocationId="loc-1"
-			onLocationChange={vi.fn()}
-		>
+		<ReservationsChrome orgSlug="acme" nav={nav}>
 			{children}
 		</ReservationsChrome>,
 		{ route },
@@ -110,9 +96,9 @@ describe('ReservationsChrome', () => {
 		expect(screen.getByTestId('host-date-input')).toBeTruthy()
 	})
 
-	it('shows the Location picker in the header on Settings when there are several locations', () => {
-		renderChrome('/acme/reservations/settings', { locations: twoLocations })
-		expect(screen.getByLabelText('Location')).toBeTruthy()
+	it('has no Location picker of its own: the app-wide switcher decides (#226)', () => {
+		renderChrome('/acme/reservations/settings')
+		expect(screen.queryByLabelText('Location')).toBeNull()
 		expect(screen.queryByTestId('host-context-bar')).toBeNull()
 	})
 

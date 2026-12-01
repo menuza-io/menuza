@@ -2,6 +2,11 @@ import { type MessageDescriptor } from '@lingui/core'
 import { Trans, msg, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import {
+	parseRecents,
+	pushRecent,
+	type RecentEntry,
+} from '@repo/common/operator-search'
+import {
 	CommandDialog,
 	CommandEmpty,
 	CommandGroup,
@@ -14,7 +19,15 @@ import {
 import { Icon, type IconName } from '@repo/ui/icon'
 import { useEffect, useState, useCallback } from 'react'
 import { useRouteLoaderData, useFetcher, useNavigate } from 'react-router'
+import {
+	RECORD_VALUE_PREFIX,
+	ResultChips,
+	type ResultChip,
+	resultChips,
+	SearchResultGroups,
+} from '#app/components/command-menu-results.tsx'
 import { useOptionalHelp } from '#app/components/help/help-context.tsx'
+import { useCommandSearch } from '#app/hooks/use-command-search.ts'
 import { type loader as rootLoader } from '#app/root.tsx'
 import {
 	HIDDEN_PRINT_SHOP_NAV,
@@ -28,15 +41,6 @@ import {
 	HIDDEN_STAFFING_NAV,
 	type StaffingNavAccess,
 } from '#app/utils/staffing/nav.ts'
-
-interface Note {
-	id: string
-	title: string
-	content: string
-	createdAt: string
-	updatedAt: string
-	createdByName: string
-}
 
 interface NavigationCommand {
 	label: MessageDescriptor
@@ -166,15 +170,15 @@ export function getNavigationCommands({
 	return commands.filter((command) => command !== false)
 }
 
-const NOTE_VALUE_PREFIX = 'note-'
+const RECENTS_KEY = 'menuza:command-recents:'
 
 // cmdk's default filter is fuzzy (the letters only have to appear in order),
 // so "Test" matches sections like Website through their keywords. Require the
 // typed text to appear as-is instead.
 function matchesSearch(value: string, search: string, keywords?: string[]) {
-	// The server already matched notes, so they always pass. Going through the
+	// The server already matched records, so they always pass. Going through the
 	// filter (not forceMount) keeps cmdk's empty state and group visibility right.
-	if (value.startsWith(NOTE_VALUE_PREFIX)) return 1
+	if (value.startsWith(RECORD_VALUE_PREFIX)) return 1
 	const needle = search.trim().toLowerCase()
 	if (!needle) return 1
 	return [value, ...(keywords ?? [])].some((text) =>
@@ -190,9 +194,9 @@ interface CommandMenuProps {
 }
 
 export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
-	const [notes, setNotes] = useState<Note[]>([])
-	const [loading, setLoading] = useState(false)
 	const [query, setQuery] = useState('')
+	const [chip, setChip] = useState<ResultChip | null>(null)
+	const [recents, setRecents] = useState<RecentEntry[]>([])
 	const [hasTrackedUsage, setHasTrackedUsage] = useState(false)
 	const rootData = useRouteLoaderData<typeof rootLoader>('root')
 	const fetcher = useFetcher()
@@ -230,49 +234,52 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
 		}
 	}, [open, hasTrackedUsage, organizationId, fetcher])
 
-	const searchNotes = useCallback(
-		async (searchQuery: string, signal: AbortSignal) => {
-			if (!orgSlug) return
+	// Orders, guests and menu records (#225), as you type. The active location
+	// narrows the regional search; text is only ever sent where it may go.
+	const activeLocationId = rootData?.activeLocationId ?? 'all'
+	const search = useCommandSearch({
+		open,
+		query,
+		orgSlug,
+		locationId: activeLocationId,
+	})
+	const chips = resultChips(search)
+	const searching = search.active
+	const loading =
+		search.menu.status === 'loading' ||
+		search.orders.status === 'loading' ||
+		search.guests.status === 'loading'
+	// A chip whose group is gone (the text changed) no longer filters.
+	const activeChip = chips.some((entry) => entry.id === chip) ? chip : null
 
-			setLoading(true)
-			try {
-				const params = new URLSearchParams({
-					orgSlug,
-					...(searchQuery && { q: searchQuery }),
-				})
-				const response = await fetch(`/resources/search-notes?${params}`, {
-					signal,
-				})
-				if (response.ok && !signal.aborted) {
-					const data = (await response.json()) as { notes: Note[] }
-					if (!signal.aborted) setNotes(data.notes)
-				}
-			} catch (error) {
-				if (signal.aborted) return
-				console.error('Failed to search notes:', error)
-				setNotes([])
-			} finally {
-				if (!signal.aborted) setLoading(false)
-			}
-		},
-		[orgSlug],
-	)
-
-	// Debounce search. Aborting on cleanup keeps a slow response for an older
-	// query (e.g. a no-match one) from overwriting the notes for the current one.
+	// Recent commands and records, kept in this browser only.
+	const recentsKey = orgSlug ? `${RECENTS_KEY}${orgSlug}` : null
 	useEffect(() => {
-		if (!open) return
-
-		const controller = new AbortController()
-		const timeoutId = setTimeout(() => {
-			void searchNotes(query, controller.signal)
-		}, 300)
-
-		return () => {
-			clearTimeout(timeoutId)
-			controller.abort()
+		if (!open || !recentsKey) return
+		try {
+			setRecents(parseRecents(window.localStorage.getItem(recentsKey)))
+		} catch {
+			setRecents([])
 		}
-	}, [open, query, searchNotes])
+	}, [open, recentsKey])
+	const openEntry = useCallback(
+		(entry: RecentEntry) => {
+			if (recentsKey) {
+				try {
+					const next = pushRecent(
+						parseRecents(window.localStorage.getItem(recentsKey)),
+						entry,
+					)
+					window.localStorage.setItem(recentsKey, JSON.stringify(next))
+				} catch {
+					// Storage can be blocked; the menu works without it.
+				}
+			}
+			void navigate(entry.href)
+			onOpenChange(false)
+		},
+		[recentsKey, navigate, onOpenChange],
+	)
 
 	return (
 		<CommandDialog
@@ -284,8 +291,12 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
 				<CommandInput
 					placeholder={_(t`Search or jump to…`)}
 					value={query}
-					onValueChange={setQuery}
+					onValueChange={(value) => {
+						setQuery(value)
+						setChip(null)
+					}}
 				/>
+				<ResultChips chips={chips} active={activeChip} onChange={setChip} />
 				<CommandList className="md:min-h-[400px]">
 					<CommandEmpty>
 						{loading ? (
@@ -295,16 +306,53 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
 						)}
 					</CommandEmpty>
 
-					{navigationCommands.length > 0 && (
+					{orgSlug ? (
+						<SearchResultGroups
+							search={search}
+							query={query}
+							orgSlug={orgSlug}
+							chip={activeChip}
+							onOpen={openEntry}
+						/>
+					) : null}
+
+					{!searching && !query.trim() && recents.length > 0 ? (
+						<CommandGroup heading={_(t`Recent`)} data-testid="recent-group">
+							{recents.map((entry) => (
+								<CommandItem
+									key={`${entry.kind}-${entry.id}`}
+									value={`${RECORD_VALUE_PREFIX}recent-${entry.kind}-${entry.id}`}
+									onSelect={() => openEntry(entry)}
+								>
+									<Icon
+										name={
+											entry.kind === 'order'
+												? 'receipt'
+												: entry.kind === 'guest'
+													? 'user'
+													: 'history'
+										}
+									/>
+									<span className="min-w-0 flex-1 truncate">{entry.label}</span>
+								</CommandItem>
+							))}
+						</CommandGroup>
+					) : null}
+
+					{activeChip === null && navigationCommands.length > 0 && (
 						<CommandGroup heading={_(t`Go to`)}>
 							{navigationCommands.map((command) => (
 								<CommandItem
 									key={command.url}
 									keywords={command.keywords?.map((keyword) => _(keyword))}
-									onSelect={() => {
-										void navigate(command.url)
-										onOpenChange(false)
-									}}
+									onSelect={() =>
+										openEntry({
+											kind: 'command',
+											id: command.url,
+											label: _(command.label),
+											href: command.url,
+										})
+									}
 								>
 									<Icon name={command.icon} />
 									<span>{_(command.label)}</span>
@@ -313,28 +361,30 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
 						</CommandGroup>
 					)}
 
-					<CommandGroup heading={_(t`Actions`)}>
-						<CommandItem
-							onSelect={() => {
-								void navigate(`/${orgSlug}/notes/new`)
-								onOpenChange(false)
-							}}
-						>
-							<Icon name="plus" />
-							<Trans>Create new note</Trans>
-						</CommandItem>
-						<CommandItem
-							onSelect={() => {
-								void navigate(`/${orgSlug}/settings/members`)
-								onOpenChange(false)
-							}}
-						>
-							<Icon name="user-plus" />
-							<Trans>Invite new members</Trans>
-						</CommandItem>
-					</CommandGroup>
+					{activeChip === null ? (
+						<CommandGroup heading={_(t`Actions`)}>
+							<CommandItem
+								onSelect={() => {
+									void navigate(`/${orgSlug}/notes/new`)
+									onOpenChange(false)
+								}}
+							>
+								<Icon name="plus" />
+								<Trans>Create new note</Trans>
+							</CommandItem>
+							<CommandItem
+								onSelect={() => {
+									void navigate(`/${orgSlug}/settings/members`)
+									onOpenChange(false)
+								}}
+							>
+								<Icon name="user-plus" />
+								<Trans>Invite new members</Trans>
+							</CommandItem>
+						</CommandGroup>
+					) : null}
 
-					{help ? (
+					{help && activeChip === null ? (
 						<CommandGroup heading={_(t`Help`)}>
 							<CommandItem
 								keywords={[_(t`support`), _(t`contact`), _(t`question`)]}
@@ -398,69 +448,46 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
 						</CommandGroup>
 					) : null}
 
-					{notes.length > 0 && (
-						<CommandGroup heading={_(t`Notes`)}>
-							{notes.map((note) => {
-								const createdByName = note.createdByName
-								return (
-									<CommandItem
-										key={note.id}
-										value={`${NOTE_VALUE_PREFIX}${note.id}`}
-										onSelect={() => {
-											void navigate(`/${orgSlug}/notes/${note.id}`)
-											onOpenChange(false)
-										}}
-									>
-										<Icon name="file-text" />
-										<div className="flex flex-col items-start">
-											<span className="font-medium">{note.title}</span>
-											<span className="text-muted-foreground text-xs">
-												<Trans>by {createdByName}</Trans>
-											</span>
-										</div>
-									</CommandItem>
-								)
-							})}
+					{activeChip === null ? (
+						<CommandGroup heading={_(t`Settings`)}>
+							<CommandItem
+								onSelect={() => {
+									void navigate('/profile')
+									onOpenChange(false)
+								}}
+							>
+								<Icon name="user" />
+								<span>
+									<Trans>Account settings</Trans>
+								</span>
+								<CommandShortcut>P</CommandShortcut>
+							</CommandItem>
+							<CommandItem
+								onSelect={() => {
+									void navigate(`/${orgSlug}/settings/billing`)
+									onOpenChange(false)
+								}}
+							>
+								<Icon name="credit-card" />
+								<span>
+									<Trans>Billing</Trans>
+								</span>
+								<CommandShortcut>B</CommandShortcut>
+							</CommandItem>
+							<CommandItem
+								onSelect={() => {
+									void navigate(`/${orgSlug}/settings`)
+									onOpenChange(false)
+								}}
+							>
+								<Icon name="settings" />
+								<span>
+									<Trans>Settings</Trans>
+								</span>
+								<CommandShortcut>S</CommandShortcut>
+							</CommandItem>
 						</CommandGroup>
-					)}
-					<CommandGroup heading={_(t`Settings`)}>
-						<CommandItem
-							onSelect={() => {
-								void navigate('/profile')
-								onOpenChange(false)
-							}}
-						>
-							<Icon name="user" />
-							<span>
-								<Trans>Account settings</Trans>
-							</span>
-							<CommandShortcut>P</CommandShortcut>
-						</CommandItem>
-						<CommandItem
-							onSelect={() => {
-								void navigate(`/${orgSlug}/settings/billing`)
-								onOpenChange(false)
-							}}
-						>
-							<Icon name="credit-card" />
-							<span>
-								<Trans>Billing</Trans>
-							</span>
-							<CommandShortcut>B</CommandShortcut>
-						</CommandItem>
-						<CommandItem
-							onSelect={() => {
-								void navigate(`/${orgSlug}/settings`)
-								onOpenChange(false)
-							}}
-						>
-							<Icon name="settings" />
-							<span>
-								<Trans>Settings</Trans>
-							</span>
-							<CommandShortcut>S</CommandShortcut>
-						</CommandItem>
-					</CommandGroup>
+					) : null}
 				</CommandList>
 			</Command>
 		</CommandDialog>

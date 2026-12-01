@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { requireUserId, userHasOrganizationPermission } from '@repo/auth'
+import { formatMinor } from '@repo/common/money-format'
 import { and, db, eq, PaymentDispute } from '@repo/database'
 import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
 import { Badge } from '@repo/ui/badge'
@@ -161,13 +162,6 @@ type RegionalOrderDetail = {
 	createdAt: string | null
 }
 
-function formatMoney(cents: number, currency: string, locale: string) {
-	return new Intl.NumberFormat(locale, {
-		style: 'currency',
-		currency: currency || 'USD',
-	}).format(cents / 100)
-}
-
 export default function OrderDisputeDetailRoute() {
 	const { organization, canAnswer, dispute } = useLoaderData<typeof loader>()
 	const actionData = useActionData<typeof action>() as
@@ -214,7 +208,7 @@ export default function OrderDisputeDetailRoute() {
 	}, [isKsa, dispute.orderKind, dispute.orderRef, organization.slug])
 
 	const money = (cents: number, currency = dispute.currency) =>
-		formatMoney(cents, currency, i18n.locale)
+		formatMinor(cents, currency, i18n.locale)
 	const orderNumber = orderDetail?.number ?? ''
 	const submittedAtLabel = dispute.submittedAt
 		? new Date(dispute.submittedAt).toLocaleString(i18n.locale)

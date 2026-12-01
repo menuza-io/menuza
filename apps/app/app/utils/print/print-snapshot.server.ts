@@ -1,5 +1,6 @@
 import crypto from 'node:crypto'
 import { resolveEmailTheme, solidEmailTheme } from '@repo/common/email-theme'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	localeDirection,
 	PRINT_TEMPLATE_VERSION,
@@ -126,19 +127,6 @@ export async function listFeaturableItems(
 			currency: org.dataRegion === 'ksa' ? 'SAR' : 'USD',
 		}
 	)
-}
-
-function formatMoney(cents: number, currency: string, locale: string) {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-			// Prices print in Latin digits so they read the same in every copy.
-			numberingSystem: 'latn',
-		}).format(cents / 100)
-	} catch {
-		return `${(cents / 100).toFixed(2)} ${currency}`
-	}
 }
 
 function siteUrl(origin: string, path: string, params: Record<string, string>) {
@@ -309,7 +297,7 @@ export async function buildPrintSnapshot(input: {
 					withImages && item.imageKey
 						? await mediaObjectKey(org.id, item.imageKey)
 						: null
-				const price = formatMoney(item.priceCents, currency, locales[0]!)
+				const price = formatMinor(item.priceCents, currency, locales[0]!)
 				featuredFacts.push({ id: item.id, name: item.name, price })
 				return {
 					id: item.id,

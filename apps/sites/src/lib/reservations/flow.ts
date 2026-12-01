@@ -59,7 +59,7 @@ import {
 } from './ui.ts'
 import { randomUuid } from './uuid.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 const TERMS_VERSION = '2026-10'
 const LARGE = 'large'

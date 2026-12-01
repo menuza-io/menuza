@@ -1,9 +1,14 @@
-import { msg } from '@lingui/core/macro'
 import { type MessageDescriptor } from '@lingui/core'
-import { type GiftCardLedgerKind, type GiftCardStatus } from '@repo/common/gift-cards'
-import { minorToMajor } from '#app/utils/money-input.ts'
+import { msg } from '@lingui/core/macro'
+import {
+	type GiftCardLedgerKind,
+	type GiftCardStatus,
+} from '@repo/common/gift-cards'
 
-export const GIFT_CARD_STATUS_LABELS: Record<GiftCardStatus, MessageDescriptor> = {
+export const GIFT_CARD_STATUS_LABELS: Record<
+	GiftCardStatus,
+	MessageDescriptor
+> = {
 	pending: msg`Unpaid`,
 	inactive: msg`Not activated`,
 	active: msg`Active`,
@@ -13,7 +18,10 @@ export const GIFT_CARD_STATUS_LABELS: Record<GiftCardStatus, MessageDescriptor> 
 	expired: msg`Expired`,
 }
 
-export const GIFT_CARD_KIND_LABELS: Record<GiftCardLedgerKind, MessageDescriptor> = {
+export const GIFT_CARD_KIND_LABELS: Record<
+	GiftCardLedgerKind,
+	MessageDescriptor
+> = {
 	issue: msg`Card sold`,
 	top_up: msg`Topped up`,
 	redeem: msg`Spent`,
@@ -31,20 +39,6 @@ export const GIFT_CARD_CHANNEL_LABELS: Record<string, MessageDescriptor> = {
 	app: msg`App`,
 	import: msg`Import`,
 	system: msg`Menuza`,
-}
-
-export function formatGiftCardMoney(
-	minor: number,
-	currency: string,
-	locale: string,
-): string {
-	try {
-		return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(
-			minorToMajor(minor, currency),
-		)
-	} catch {
-		return `${minorToMajor(minor, currency)} ${currency}`
-	}
 }
 
 export function formatGiftCardDate(ms: number | null, locale: string): string {

@@ -203,22 +203,6 @@ export function emailImageUrl(
 	return `${base}/cdn-cgi/image/width=${width},format=jpeg,quality=85${path}`
 }
 
-/** `1250` in `USD` as "$12.50", in the email's language. */
-export function formatEmailPrice(
-	minor: number,
-	currency: string,
-	locale: string,
-): string {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency: currency || 'USD',
-		}).format(minor / 100)
-	} catch {
-		return (minor / 100).toFixed(2)
-	}
-}
-
 const ORDER_LABELS: Record<string, string> = {
 	en: 'Order',
 	ar: 'اطلب',

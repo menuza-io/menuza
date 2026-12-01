@@ -1,23 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
 	appliedDiscounts,
-	formatMoney,
 	isPaymentNotRequired,
 	orderSchema,
 	paymentDisplayStatus,
 	refundableCents,
 } from './order-model.ts'
-
-describe('formatMoney', () => {
-	it('divides by the currency exponent, not always by 100', () => {
-		expect(formatMoney(1550, 'USD', 'en-US')).toBe('$15.50')
-		expect(formatMoney(1550, 'usd', 'en-US')).toBe('$15.50')
-		expect(formatMoney(1550, 'SAR', 'en-US')).toBe('SAR\u00a015.50')
-		expect(formatMoney(1550, 'KWD', 'en-US')).toBe('KWD\u00a01.550')
-		expect(formatMoney(1550, 'JPY', 'en-US')).toBe('¥1,550')
-	})
-})
-
 describe('paymentDisplayStatus', () => {
 	it('keeps every status but paid as stored', () => {
 		for (const paymentStatus of ['unpaid', 'pending', 'failed', 'review']) {

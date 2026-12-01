@@ -419,9 +419,11 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 
 	const currentOrgSlug =
 		userOrganizations?.currentOrganization?.organization.slug
-	const [locations, selectedLocationId] = await Promise.all([
-		currentOrgId
-			? db
+	// One active-location decision per request (#226): the locations this
+	// member may see, the link or remembered choice, and the cookie to write.
+	const orgLocations =
+		currentOrgId && userId
+			? await db
 					.select({
 						id: OrganizationLocation.id,
 						name: OrganizationLocation.name,
@@ -435,13 +437,22 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 						desc(OrganizationLocation.isDefault),
 						asc(OrganizationLocation.createdAt),
 					)
-			: [],
-		currentOrgSlug
-			? (
-					await import('./utils/location/location-cookie.server.ts')
-				).getSelectedLocation(request, currentOrgSlug)
-			: 'all',
-	])
+			: []
+	const activeLocation =
+		currentOrgId && currentOrgSlug && userId
+			? await (
+					await import('./utils/location/active-location.server.ts')
+				).resolveActiveLocationState({
+					request,
+					userId,
+					organizationId: currentOrgId,
+					orgSlug: currentOrgSlug,
+					locations: orgLocations,
+				})
+			: null
+	const locations = activeLocation?.visibleLocations ?? []
+	const activeLocationId = activeLocation?.activeLocationId ?? 'all'
+	const activeLocationIds = activeLocation?.activeLocationIds ?? []
 
 	// Staff nav links: shown only when the org-level staffing flags and the
 	// member's permissions both allow it. Best-effort and briefly cached; every
@@ -726,7 +737,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 			locale,
 			userOrganizations,
 			locations,
-			selectedLocationId,
+			activeLocationId,
+			activeLocationIds,
 			favoriteNotes,
 			impersonationInfo,
 			cookieConsent,
@@ -760,6 +772,9 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 					'Server-Timing': timings.toString(),
 					'Set-Cookie': await serializeLocaleCookie(locale, request),
 				},
+				activeLocation?.rememberCookie
+					? { 'Set-Cookie': activeLocation.rememberCookie }
+					: {},
 				toastHeaders,
 				utmHeaders,
 			),

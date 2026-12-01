@@ -1,5 +1,6 @@
 import { msg } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type VarianceRow,
 	varianceMovementsSchema,
@@ -28,7 +29,6 @@ import { EmptyState } from '#app/components/empty-state.tsx'
 import { useQuantityFormat } from '#app/components/inventory/inventory-prefs.tsx'
 import { FilterSelect } from '#app/components/staff/controls.tsx'
 import { useInventoryQuery } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 
 /**
@@ -72,7 +72,7 @@ export function VarianceScreen({
 		)
 	}
 	const money = (minor: number | undefined, code = currency) =>
-		minor === undefined ? '—' : formatMoney(minor, code, i18n.locale)
+		minor === undefined ? '—' : formatMinor(minor, code, i18n.locale)
 	const percent = (bp: number | null | undefined) =>
 		bp == null
 			? '—'
@@ -333,7 +333,7 @@ function VarianceRowView({
 			units: row.units,
 		})
 	const money = (minor: number | undefined) =>
-		minor === undefined ? '—' : formatMoney(minor, currency, i18n.locale)
+		minor === undefined ? '—' : formatMinor(minor, currency, i18n.locale)
 	const trend = row.trend.map((point) =>
 		canSeeCost && point.gapMinor !== undefined
 			? point.gapMinor
@@ -496,7 +496,7 @@ function Movements({
 								<span className="text-muted-foreground">
 									{' · '}
 									<bdi dir="ltr">
-										{formatMoney(
+										{formatMinor(
 											movement.valueMinor,
 											movement.currency ?? currency,
 											i18n.locale,

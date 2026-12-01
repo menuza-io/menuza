@@ -23,7 +23,7 @@ import {
 	posterQuerySource,
 	type SiteMenuChannel,
 } from '~/lib/ordering/menu-channel'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 import { alcoholIdsFromMenu } from '~/lib/ordering/alcohol-checkout'
 import { buildPriceBook, EMPTY_PRICE_BOOK } from '~/lib/ordering/price-book'
 import { orderLimitMetaFromMenus } from '~/lib/ordering/order-limits'
@@ -164,7 +164,7 @@ const loyaltyLabels = buildLoyaltyLabels(i18n)
 const menuHref = getLocaleHref('/menu', requestedLocale, requestedLocale, defaultLocale)
 const successHref = getLocaleHref('/menu/success', requestedLocale, requestedLocale, defaultLocale)
 
-const price = (amount: number) => formatMoney(amount, currency, requestedLocale)
+const price = (amount: number) => formatMajor(amount, currency, requestedLocale)
 
 const checkoutTitle = i18n._(msg`Checkout`)
 const backToMenuLabel = i18n._(msg`Back to menu`)
@@ -1201,7 +1201,8 @@ import { photoTestsForCart } from '~/lib/photo-test-client'
 			loadPickupSelection,
 			resolvePickup,
 		} from '~/lib/ordering/pickup'
-		import { createMoneyFormatter, fillTemplate } from '~/lib/ordering/money'
+		import { fillTemplate } from '~/lib/ordering/fill-template'
+import { createMajorMoneyFormatter } from '@repo/common/money-format'
 		import { posterSource } from '~/lib/ordering/table-session'
 		import { deliveryFeeForCart, deliveryFeeHint } from '~/lib/ordering/delivery-fee'
 		import { requestDeliveryQuote } from '~/lib/ordering/delivery-client'
@@ -1434,7 +1435,7 @@ import { photoTestsForCart } from '~/lib/photo-test-client'
 		}
 
 		// Display only: the org currency and locale, same formatter as the menu.
-		const formatCurrency = createMoneyFormatter(meta.currency || 'USD', meta.locale || 'en')
+		const formatCurrency = createMajorMoneyFormatter(meta.currency || 'USD', meta.locale || 'en')
 
 		// Build nodes with textContent so operator/guest text is never parsed as HTML.
 		function createEl(tag: string, className?: string, text?: string) {

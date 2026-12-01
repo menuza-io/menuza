@@ -1,4 +1,5 @@
 import { Trans } from '@lingui/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Button } from '@repo/ui/button'
 import {
 	Card,
@@ -17,7 +18,7 @@ import {
 import { z } from 'zod'
 import { getPaymentsEmulator } from '#app/utils/payments-mock/emulator.server.ts'
 import { requirePaymentsMock } from '#app/utils/payments-mock/gate.server.ts'
-import { formatMinor, MockPage } from './__mock-page.tsx'
+import { MockPage } from './__mock-page.tsx'
 
 /** The 3D Secure challenge a 3DS test card is sent to: `/mock-payments/stripe/3ds/:attemptId`. */
 export async function loader({ request, params }: LoaderFunctionArgs) {
@@ -78,7 +79,7 @@ export default function MockStripeThreeDS() {
 					<CardDescription>
 						{view.amountTotal !== null ? (
 							<span data-testid="mock-amount">
-								{formatMinor(view.amountTotal, view.currency)}
+								{formatMinor(view.amountTotal, view.currency, 'en')}
 							</span>
 						) : (
 							<Trans>Your bank needs to confirm it is you.</Trans>

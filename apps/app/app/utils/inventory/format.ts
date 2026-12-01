@@ -1,3 +1,4 @@
+import { formatMajor } from '@repo/common/money-format'
 import {
 	displayUnitFor,
 	type InventoryBaseUnit,
@@ -194,24 +195,6 @@ export function defaultEntryUnit(
 	return baseUnit === 'g' ? 'kg' : 'l'
 }
 
-/** Money in minor units, in the currency's own decimals ("SAR 168.00"). */
-export function formatMoney(
-	minor: number,
-	currency: string | undefined,
-	locale: string,
-): string {
-	const code = currency ?? 'USD'
-	const major = minor / 10 ** currencyExponent(code)
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency: code,
-		}).format(major)
-	} catch {
-		return `${major.toFixed(2)} ${code}`
-	}
-}
-
 /** Cost of one count unit from the cost per base unit ("SAR 28.00" per box). */
 export function formatCostPerUnit(
 	costMicro: number,
@@ -224,19 +207,13 @@ export function formatCostPerUnit(
 	// micro-minor per base unit x thousandths in one unit / 1e9 = minor per unit.
 	const minorPerUnit = (costMicro * perUnitThousandths) / 1_000_000_000
 	const major = minorPerUnit / 10 ** exponent
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency: code,
-			minimumFractionDigits: exponent,
-			maximumFractionDigits: Math.max(
-				exponent,
-				major < 1 ? exponent + 2 : exponent,
-			),
-		}).format(major)
-	} catch {
-		return `${major.toFixed(exponent)} ${code}`
-	}
+	// A small cost per unit (a gram of rice) needs two more decimals to read.
+	return formatMajor(major, code, locale, {
+		fractionDigits: {
+			min: exponent,
+			max: Math.max(exponent, major < 1 ? exponent + 2 : exponent),
+		},
+	})
 }
 
 /** What a quantity is worth at a known cost, or null when the cost is unknown. */

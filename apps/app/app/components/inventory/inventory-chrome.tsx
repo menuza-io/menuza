@@ -1,5 +1,6 @@
 import { msg } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { ACTIVE_LOCATION_PARAM } from '@repo/common/active-location'
 import { Button } from '@repo/ui/button'
 import { Icon } from '@repo/ui/icon'
 import { PageHeader } from '@repo/ui/page-header'
@@ -8,7 +9,6 @@ import { createContext, type ReactNode, useContext, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 import { LogWasteDialog } from '#app/components/inventory/log-waste-dialog.tsx'
-import { FilterSelect } from '#app/components/staff/controls.tsx'
 import {
 	type InventoryNavAccess,
 	type InventoryRoute,
@@ -81,40 +81,15 @@ export function InventoryHeaderActions({ children }: { children: ReactNode }) {
 	return createPortal(children, target)
 }
 
-/** The location picker: no control at all for a single location. */
-export function InventoryHeaderControls({
-	locations,
-	selectedLocationId,
-	onChange,
-}: {
-	locations: readonly InventoryChromeLocation[]
-	selectedLocationId: string
-	onChange: (locationId: string) => void
-}) {
-	const { t } = useLingui()
-	return locations.length > 1 ? (
-		<FilterSelect
-			id="inventory-location-select"
-			testId="inventory-location-select"
-			label={t`Location`}
-			options={locations.map((loc) => ({ value: loc.id, label: loc.name }))}
-			value={selectedLocationId}
-			onValueChange={onChange}
-		/>
-	) : null
-}
-
 /**
  * The Inventory page chrome: one PageHeader (per-tab title and description,
- * actions, location picker), one underline tab bar with the five tabs, then
+ * actions), one underline tab bar with the five tabs, then
  * the screen.
  */
 export function InventoryChrome({
 	orgSlug,
 	nav,
-	locations,
 	selectedLocationId,
-	onLocationChange,
 	canLogWaste = false,
 	dishesEnabled = false,
 	canSeeCost = false,
@@ -124,9 +99,8 @@ export function InventoryChrome({
 }: {
 	orgSlug: string
 	nav: InventoryNavAccess
-	locations: readonly InventoryChromeLocation[]
+	/** The app-wide location (#226) that Log waste records against. */
 	selectedLocationId: string
-	onLocationChange: (locationId: string) => void
 	/** Shows "Log waste" in every tab's header (needs `update:inventory:any`). */
 	canLogWaste?: boolean
 	/** Dishes can be picked in Log waste (the recipes flag, #517). */
@@ -148,11 +122,12 @@ export function InventoryChrome({
 		inventoryTabFromPath(location.pathname, orgSlug) ??
 		(activeRoute === 'settings' || activeRoute === 'transfers' ? null : 'today')
 	const header = TAB_HEADERS[activeRoute]
-	const locParam = new URLSearchParams(location.search).get('locationId')
-	const search =
-		locations.length > 1 && locParam
-			? `?locationId=${encodeURIComponent(locParam)}`
-			: ''
+	const locParam = new URLSearchParams(location.search).get(
+		ACTIVE_LOCATION_PARAM,
+	)
+	const search = locParam
+		? `?${ACTIVE_LOCATION_PARAM}=${encodeURIComponent(locParam)}`
+		: ''
 
 	const tabs = visibleInventoryTabs(nav).map((tab) => ({
 		label: i18n._(TAB_LABELS[tab]),
@@ -192,11 +167,6 @@ export function InventoryChrome({
 									<Icon name="settings" />
 								</Button>
 								<div ref={setActionsSlot} className="contents" />
-								<InventoryHeaderControls
-									locations={locations}
-									selectedLocationId={selectedLocationId}
-									onChange={onLocationChange}
-								/>
 							</>
 						}
 					/>

@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMajor } from '@repo/common/money-format'
 import {
 	figureChangePercent,
 	keptByOrderingDirect,
@@ -149,14 +150,7 @@ export function MonthlyResultsScreen({ data }: { data: MonthlyResultsData }) {
 	const format = (entry: FigureEntry, f: FigureValue) => {
 		if (f.format === 'currency' && entry.currency) {
 			// Engine values are major units.
-			try {
-				return new Intl.NumberFormat(i18n.locale, {
-					style: 'currency',
-					currency: entry.currency,
-				}).format(entry.value)
-			} catch {
-				return `${entry.value.toFixed(2)} ${entry.currency}`
-			}
+			return formatMajor(entry.value, entry.currency, i18n.locale)
 		}
 		if (f.format === 'percent') return `${entry.value.toFixed(1)}%`
 		if (f.format === 'rating') return entry.value.toFixed(2)

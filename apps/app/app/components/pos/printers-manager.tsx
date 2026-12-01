@@ -34,6 +34,7 @@ import {
 	OperatorRequestError,
 	useOperatorClient,
 } from '#app/hooks/use-operator-client.ts'
+import { useActiveLocation } from '#app/utils/location/locations.ts'
 
 const healthValues = [
 	'online',
@@ -193,7 +194,9 @@ export function PrintersManager({
 			setState({
 				status: 'error',
 				message:
-					error instanceof Error ? error.message : _(t`Could not load printers.`),
+					error instanceof Error
+						? error.message
+						: _(t`Could not load printers.`),
 			})
 		}
 	}, [printerRequest, _])
@@ -215,14 +218,12 @@ export function PrintersManager({
 		setBusy(`${kind}:${printer.id}`)
 		setNotice(null)
 		try {
-			const result = z
-				.object({ jobId: z.string() })
-				.parse(
-					await printers.request(`/${printer.id}/test`, {
-						method: 'POST',
-						body: JSON.stringify({ kind }),
-					}),
-				)
+			const result = z.object({ jobId: z.string() }).parse(
+				await printers.request(`/${printer.id}/test`, {
+					method: 'POST',
+					body: JSON.stringify({ kind }),
+				}),
+			)
 			// The printer collects it on its next poll: ask until it answers.
 			for (let i = 0; i < 20; i++) {
 				await new Promise((resolve) => setTimeout(resolve, 1500))
@@ -376,7 +377,9 @@ export function PrintersManager({
 										{printer.name}
 									</h4>
 									<Badge
-										variant={printer.health === 'online' ? 'secondary' : 'outline'}
+										variant={
+											printer.health === 'online' ? 'secondary' : 'outline'
+										}
 										data-testid="printer-health"
 										data-health={printer.health}
 									>
@@ -489,7 +492,9 @@ export function PrintersManager({
 					loadStations={async (locationId) =>
 						z
 							.object({
-								stations: z.array(z.object({ id: z.string(), name: z.string() })),
+								stations: z.array(
+									z.object({ id: z.string(), name: z.string() }),
+								),
 							})
 							.parse(
 								await pos.request(
@@ -598,14 +603,23 @@ function AddPrinterDialog({
 	onCreate,
 }: {
 	locations: LocationOption[]
-	loadStations: (locationId: string) => Promise<Array<{ id: string; name: string }>>
+	loadStations: (
+		locationId: string,
+	) => Promise<Array<{ id: string; name: string }>>
 	onClose: () => void
 	onCreate: (body: NewPrinter) => Promise<void>
 }) {
 	const { _ } = useLingui()
-	const [locationId, setLocationId] = useState(locations[0]?.id ?? '')
+	// A new printer starts on the location the whole app follows (#226).
+	const { activeLocationId } = useActiveLocation()
+	const [locationId, setLocationId] = useState(
+		locations.find((location) => location.id === activeLocationId)?.id ??
+			locations[0]?.id ??
+			'',
+	)
 	const [name, setName] = useState('')
-	const [protocol, setProtocol] = useState<NewPrinter['protocol']>('star_cloudprnt')
+	const [protocol, setProtocol] =
+		useState<NewPrinter['protocol']>('star_cloudprnt')
 	const [widthMm, setWidthMm] = useState<'58' | '80'>('80')
 	const [copies, setCopies] = useState('1')
 	const [kitchen, setKitchen] = useState<PrinterRoutes['kitchen']>('all')
@@ -615,7 +629,9 @@ function AddPrinterDialog({
 	const [deliveryAddress, setDeliveryAddress] = useState(false)
 	const [arabicFont, setArabicFont] = useState(false)
 	const [labels, setLabels] = useState(false)
-	const [stations, setStations] = useState<Array<{ id: string; name: string }>>([])
+	const [stations, setStations] = useState<Array<{ id: string; name: string }>>(
+		[],
+	)
 	const [error, setError] = useState<string | null>(null)
 	const [saving, setSaving] = useState(false)
 
@@ -673,8 +689,8 @@ function AddPrinterDialog({
 					</DialogTitle>
 					<DialogDescription>
 						<Trans>
-							A printer belongs to one location and only prints that
-							location's tickets.
+							A printer belongs to one location and only prints that location's
+							tickets.
 						</Trans>
 					</DialogDescription>
 				</DialogHeader>
@@ -745,7 +761,10 @@ function AddPrinterDialog({
 								<Trans>Stations</Trans>
 							</legend>
 							{stations.map((station) => (
-								<label key={station.id} className="flex items-center gap-2 text-sm">
+								<label
+									key={station.id}
+									className="flex items-center gap-2 text-sm"
+								>
 									<Checkbox
 										checked={stationIds.includes(station.id)}
 										onCheckedChange={(on) =>
@@ -761,7 +780,11 @@ function AddPrinterDialog({
 							))}
 						</fieldset>
 					) : null}
-					<Row label={_(t`Print guest receipts`)} checked={receipts} onChange={setReceipts} />
+					<Row
+						label={_(t`Print guest receipts`)}
+						checked={receipts}
+						onChange={setReceipts}
+					/>
 					<Row
 						label={_(t`Default printer: dishes of stations with no printer`)}
 						checked={isDefault}

@@ -3,7 +3,6 @@ import {
 	alertCopy,
 	alertLocale,
 	alertSmsText,
-	formatAlertMoney,
 	type AlertSubject,
 } from './operator-alert-copy.ts'
 
@@ -131,8 +130,6 @@ describe('alert copy', () => {
 		expect(alertLocale('ar-SA')).toBe('ar')
 		expect(alertLocale('en-US')).toBe('en')
 		expect(alertLocale(null)).toBe('en')
-		expect(formatAlertMoney(3850, 'USD', 'en')).toBe('$38.50')
-		expect(formatAlertMoney(1000, 'JPY', 'en')).toContain('1,000')
 	})
 
 	it('ends a text with the opt-out phrase and the link', () => {

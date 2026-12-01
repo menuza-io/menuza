@@ -509,7 +509,7 @@ export async function getStockDay(
 	return result
 }
 
-const formatMoney = (minor: number): string => (minor / 100).toFixed(2)
+const plainAmount = (minor: number): string => (minor / 100).toFixed(2)
 const formatQuantity = (thousandths: number): string =>
 	(thousandths / 1000).toFixed(3).replace(/\.?0+$/, '')
 
@@ -559,7 +559,7 @@ export async function getStockValueExportChunk(
 			formatQuantity(item.onHand),
 			item.valueMinor === null || item.valueMinor === undefined
 				? ''
-				: formatMoney(item.valueMinor),
+				: plainAmount(item.valueMinor),
 		]),
 		nextCursor: last ? null : String(next),
 		total: stock.items.length,
@@ -572,7 +572,7 @@ export async function getStockValueExportChunk(
 						'',
 						'',
 						'',
-						formatMoney(stock.totalValueMinor ?? 0),
+						plainAmount(stock.totalValueMinor ?? 0),
 					],
 				]
 			: null,

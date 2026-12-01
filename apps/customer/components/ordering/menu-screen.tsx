@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { type DietaryTag } from '@repo/common/menu-types'
+import { formatMajor } from '@repo/common/money-format'
 import { menuItemSalePrice } from '@repo/discounts'
 import { useEffect, useState } from 'react'
 import { Pressable, RefreshControl, ScrollView, View } from 'react-native'
@@ -9,7 +10,6 @@ import {
 	dietaryTagsOnMenu,
 	fetchPublishedMenu,
 	filterSectionsByDiet,
-	formatMenuPrice,
 	isMissingCatalog,
 	type MenuItemView,
 	type MenuPromotionView,
@@ -348,15 +348,15 @@ function MenuItemRow({
 				currency,
 				excludeFromDiscounts: item.excludeFromDiscounts,
 			})
-	const originalPrice = formatMenuPrice(item.price, currency, locale)
+	const originalPrice = formatMajor(item.price, currency, locale)
 	const price = sale
-		? formatMenuPrice(sale.saleMinor / 100, currency, locale)
+		? formatMajor(sale.saleMinor / 100, currency, locale)
 		: originalPrice
 	const name = item.name
 	const dietLabel = useDietaryLabel()
 	const deliveryPriceText =
 		item.deliveryPrice !== undefined
-			? formatMenuPrice(item.deliveryPrice, currency, locale)
+			? formatMajor(item.deliveryPrice, currency, locale)
 			: ''
 	// What a screen reader says for the row: the name alone would hide the
 	// price, the offer and the description that sit inside it.
@@ -453,7 +453,7 @@ function useOfferLabeler(
 			// A capped offer says its limit next to its name (#273).
 			const name = promotion.name
 			if (promotion.maxDiscountMinor) {
-				const amount = formatMenuPrice(
+				const amount = formatMajor(
 					promotion.maxDiscountMinor / 100,
 					promotion.currency || currency,
 					locale,
@@ -474,7 +474,7 @@ function useOfferLabeler(
 			return t`${percentText} off`
 		}
 		if (promotion.valueType === 'fixed' && promotion.amountMinor) {
-			const amount = formatMenuPrice(
+			const amount = formatMajor(
 				promotion.amountMinor / 100,
 				promotion.currency || currency,
 				locale,
@@ -482,7 +482,7 @@ function useOfferLabeler(
 			return t`${amount} off`
 		}
 		if (promotion.valueType === 'fixed_price' && promotion.amountMinor) {
-			const amount = formatMenuPrice(
+			const amount = formatMajor(
 				promotion.amountMinor / 100,
 				promotion.currency || currency,
 				locale,

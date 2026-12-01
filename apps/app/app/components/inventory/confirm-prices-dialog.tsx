@@ -1,5 +1,6 @@
 import { plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	type DeliveryDetail,
 	INVENTORY_BASE_UNITS,
@@ -40,7 +41,6 @@ import {
 	confirmLineHint,
 	matchInvoiceReadToConfirm,
 } from '#app/utils/inventory/confirm-prices.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import {
 	inventorySaveErrorMessage,
 	invoiceReadErrorMessage,
@@ -255,7 +255,7 @@ export function ConfirmPricesDialog({
 								invoiceRead &&
 								invoiceRead.totalMinor !== undefined &&
 								invoiceRead.totalMinor !== null
-									? formatMoney(invoiceRead.totalMinor, currency, i18n.locale)
+									? formatMinor(invoiceRead.totalMinor, currency, i18n.locale)
 									: null
 							return (
 								<div className="flex flex-wrap items-center justify-between gap-2">
@@ -332,7 +332,7 @@ export function ConfirmPricesDialog({
 									</div>
 									{invLine.lineTotalMinor !== undefined ? (
 										<bdi dir="ltr" className="shrink-0 tabular-nums">
-											{formatMoney(
+											{formatMinor(
 												invLine.lineTotalMinor,
 												currency,
 												i18n.locale,

@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { minorToMajor, minorToMajorText } from '#app/utils/money-input.ts'
 
 /** Mirrors operatorOrder() in apps/tenant-api/src/services/order-service.ts. */
 export const orderSchema = z.object({
@@ -414,21 +413,6 @@ export function localizedName(value: string, locale: string): string {
 		// Not a locale map; fall through to the raw value.
 	}
 	return value
-}
-
-export function formatMoney(
-	cents: number,
-	currency: string,
-	locale: string,
-): string {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(minorToMajor(cents, currency))
-	} catch {
-		return `${minorToMajorText(cents, currency)} ${currency.toUpperCase()}`
-	}
 }
 
 /** Next forward step for the primary button, or undefined when there is none. */

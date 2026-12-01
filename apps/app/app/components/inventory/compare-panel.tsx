@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { type CompareRow, compareSchema } from '@repo/inventory'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Badge } from '@repo/ui/badge'
@@ -8,7 +9,6 @@ import { WorkspacePanel } from '@repo/ui/workspace'
 import { Link } from 'react-router'
 import { type InventoryChromeLocation } from '#app/components/inventory/inventory-chrome.tsx'
 import { useInventoryQuery } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 import { percentFromBp } from '#app/utils/inventory/today-view.ts'
 
@@ -108,7 +108,7 @@ function CompareCard({
 	const incoming = row.incomingTransfers
 	const outgoing = row.outgoingTransfers
 	const money = (minor: number) =>
-		formatMoney(minor, row.currency ?? currency, i18n.locale)
+		formatMinor(minor, row.currency ?? currency, i18n.locale)
 	const lastCount = row.lastCountAt
 		? new Intl.DateTimeFormat(i18n.locale, { dateStyle: 'medium' }).format(
 				row.lastCountAt,

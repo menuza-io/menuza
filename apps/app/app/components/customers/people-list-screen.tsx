@@ -1,5 +1,6 @@
 import { Plural, Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
@@ -28,7 +29,6 @@ import { EmptyState } from '#app/components/empty-state.tsx'
 import { ExportProgressPanel } from '#app/components/exports/export-progress-panel.tsx'
 import { useChunkedExport } from '#app/components/exports/use-chunked-export.ts'
 import { FilterSelect } from '#app/components/staff/controls.tsx'
-import { formatMoney } from '#app/utils/orders/order-model.ts'
 import { customersHref } from '#app/utils/people/customers-link.ts'
 import { type PeopleAccess } from '#app/utils/people/people-access.ts'
 import {
@@ -115,6 +115,22 @@ export function PeopleListScreen({
 	const [loadingMore, setLoadingMore] = useState(false)
 	const [error, setError] = useState<'denied' | 'failed' | null>(null)
 	const requestId = useRef(0)
+
+	// The command menu's "Show all guests" (#225) hands the typed text over in
+	// the address fragment, which the browser never sends to the App.
+	useEffect(() => {
+		const handedOver = new URLSearchParams(
+			window.location.hash.replace(/^#/, ''),
+		).get('q')
+		if (handedOver) {
+			setQuery(handedOver.slice(0, 120))
+			window.history.replaceState(
+				null,
+				'',
+				`${window.location.pathname}${window.location.search}`,
+			)
+		}
+	}, [])
 
 	useEffect(() => {
 		const id = window.setTimeout(
@@ -643,7 +659,7 @@ export function PeopleListScreen({
 															<div className="flex flex-col items-end">
 																{person.spend.map((entry) => (
 																	<bdi key={entry.currency}>
-																		{formatMoney(
+																		{formatMinor(
 																			entry.minor,
 																			entry.currency,
 																			i18n.locale,

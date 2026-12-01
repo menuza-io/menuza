@@ -6,7 +6,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@repo/ui/tooltip'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { DateStepper } from '#app/components/reservations/date-stepper.tsx'
-import { ReservationsHeaderControls } from '#app/components/reservations/header-controls.tsx'
 import { HostFilters } from '#app/components/reservations/host-filters.tsx'
 import {
 	ReservationsHeaderActions,
@@ -204,14 +203,6 @@ export function HostSubnav({
 				data-testid="host-context-bar"
 			>
 				<div className="flex min-w-0 items-center gap-3 max-lg:w-full">
-					{shell ? (
-						<ReservationsHeaderControls
-							locations={shell.locations}
-							selectedLocationId={shell.selectedLocationId}
-							onChange={(_key, value) => shell.onLocationChange(value)}
-						/>
-					) : null}
-
 					{activeView !== 'calendar' && visibleViewTabs.length > 1 ? (
 						<nav
 							aria-label={t`Day views`}

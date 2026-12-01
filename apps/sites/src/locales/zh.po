@@ -44,7 +44,7 @@ msgstr "再获得 {amount} 即可兑换 {reward}"
 msgid "{amount} off"
 msgstr "立减 {amount}"
 
-#: src/lib/careers/labels.ts:66
+#: src/lib/careers/labels.ts:64
 msgid "{amount} per {unit}"
 msgstr "每{unit} {amount}"
 
@@ -1296,7 +1296,7 @@ msgstr "继续"
 msgid "Continue to payment"
 msgstr "继续付款"
 
-#: src/lib/careers/labels.ts:22
+#: src/lib/careers/labels.ts:23
 msgid "Contract"
 msgstr "合同工"
 
@@ -1936,7 +1936,7 @@ msgstr "取餐方式"
 msgid "Full name"
 msgstr "全名"
 
-#: src/lib/careers/labels.ts:14
+#: src/lib/careers/labels.ts:15
 msgid "Full time"
 msgstr "全职"
 
@@ -2100,7 +2100,7 @@ msgstr "家、公司…"
 msgid "Host"
 msgstr "发起人"
 
-#: src/lib/careers/labels.ts:31
+#: src/lib/careers/labels.ts:32
 msgid "hour"
 msgstr "小时"
 
@@ -2193,7 +2193,7 @@ msgstr "含增值税"
 msgid "Increase quantity"
 msgstr "增加数量"
 
-#: src/lib/careers/labels.ts:24
+#: src/lib/careers/labels.ts:25
 msgid "Internship"
 msgstr "实习"
 
@@ -2503,7 +2503,7 @@ msgstr "错过了这一场？"
 msgid "Mobile"
 msgstr "移动端"
 
-#: src/lib/careers/labels.ts:35
+#: src/lib/careers/labels.ts:36
 msgid "month"
 msgstr "月"
 
@@ -3179,7 +3179,7 @@ msgstr "已付金额"
 msgid "Paid. Thank you!"
 msgstr "已支付。谢谢！"
 
-#: src/lib/careers/labels.ts:16
+#: src/lib/careers/labels.ts:17
 msgid "Part time"
 msgstr "兼职"
 
@@ -3888,7 +3888,7 @@ msgstr "搜索街道地址"
 msgid "Search the menu"
 msgstr "搜索菜单"
 
-#: src/lib/careers/labels.ts:18
+#: src/lib/careers/labels.ts:19
 msgid "Seasonal"
 msgstr "季节性"
 
@@ -4329,7 +4329,7 @@ msgstr "请简单介绍一下自己，只需几分钟。"
 msgid "Tell us when you would like to dine. We will contact you if a table becomes available."
 msgstr "告诉我们您想用餐的时间。如果有餐位空出，我们会联系您。"
 
-#: src/lib/careers/labels.ts:20
+#: src/lib/careers/labels.ts:21
 msgid "Temporary"
 msgstr "临时工"
 
@@ -5775,7 +5775,7 @@ msgstr "我们已收到您的订单，厨房正在准备您的餐点。"
 msgid "We've sent a 6-digit code to"
 msgstr "我们已将6位验证码发送至"
 
-#: src/lib/careers/labels.ts:33
+#: src/lib/careers/labels.ts:34
 msgid "week"
 msgstr "周"
 
@@ -5858,7 +5858,7 @@ msgstr "整份"
 msgid "Work"
 msgstr "公司"
 
-#: src/lib/careers/labels.ts:37
+#: src/lib/careers/labels.ts:38
 msgid "year"
 msgstr "年"
 

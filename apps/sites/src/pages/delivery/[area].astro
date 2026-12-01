@@ -7,7 +7,7 @@ import SitePage from '~/components/SitePage.astro'
 import { resolveAreaPage } from '~/lib/landing-pages'
 import { siteContainer } from '~/lib/media'
 import { fetchPublishedLanding, fetchPublishedSiteMenu } from '~/lib/org'
-import { formatMoney } from '~/lib/ordering/money'
+import { formatMajor } from '@repo/common/money-format'
 import { translate } from '~/lib/translate'
 
 /**
@@ -50,10 +50,10 @@ const locationName = location ? pickLocalized(location.name, locale, defaultLoca
 const intro = area?.intro ? pickLocalized(area.intro, locale, defaultLocale) : ''
 const heading = area ? translate(i18n, msg`Delivery to {area}`, { area: area.name }) : ''
 const servedBy = locationName ? translate(i18n, msg`Delivered from {location}`, { location: locationName }) : ''
-const minimum = area ? translate(i18n, msg`Minimum order {amount}`, { amount: formatMoney(area.minimumOrder, currency, locale) }) : ''
+const minimum = area ? translate(i18n, msg`Minimum order {amount}`, { amount: formatMajor(area.minimumOrder, currency, locale) }) : ''
 const fee = area
 	? area.deliveryFee > 0
-		? translate(i18n, msg`Delivery fee {amount}`, { amount: formatMoney(area.deliveryFee, currency, locale) })
+		? translate(i18n, msg`Delivery fee {amount}`, { amount: formatMajor(area.deliveryFee, currency, locale) })
 		: i18n._(msg`Free delivery`)
 	: ''
 const orderLabel = i18n._(msg`Order delivery`)

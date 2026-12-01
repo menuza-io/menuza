@@ -1,17 +1,16 @@
+import { formatMinor } from '@repo/common/money-format'
 import { describe, expect, it } from 'vitest'
 import {
 	canRefundPurchase,
-	formatLoyaltyMoney,
 	minorToMoneyInput,
 	parsePercentToBp,
 } from './loyalty-view.ts'
-
-describe('formatLoyaltyMoney', () => {
+describe('formatMinor', () => {
 	it('divides by the currency exponent, not always by 100', () => {
-		expect(formatLoyaltyMoney(1550, 'USD', 'en-US')).toBe('$15.50')
-		expect(formatLoyaltyMoney(1550, 'SAR', 'en-US')).toBe('SAR\u00a015.50')
-		expect(formatLoyaltyMoney(1550, 'KWD', 'en-US')).toBe('KWD\u00a01.550')
-		expect(formatLoyaltyMoney(1550, 'JPY', 'en-US')).toBe('¥1,550')
+		expect(formatMinor(1550, 'USD', 'en-US')).toBe('$15.50')
+		expect(formatMinor(1550, 'SAR', 'en-US')).toBe('SAR\u00a015.50')
+		expect(formatMinor(1550, 'KWD', 'en-US')).toBe('KWD\u00a01.550')
+		expect(formatMinor(1550, 'JPY', 'en-US')).toBe('¥1,550')
 	})
 })
 

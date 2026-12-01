@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import {
 	dishProfitabilityResultSchema,
 	type DishProfitabilityResult,
@@ -24,7 +25,6 @@ import {
 import { useEffect, useMemo, useState } from 'react'
 import { EmptyState } from '#app/components/empty-state.tsx'
 import { useInventoryClient } from '#app/hooks/use-inventory-client.ts'
-import { formatMoney } from '#app/utils/inventory/format.ts'
 import { inventoryErrorMessage } from '#app/utils/inventory/inventory-errors.ts'
 
 export type ProfitabilityDishInput = {
@@ -131,7 +131,7 @@ export function ProfitabilityScreen({
 		}
 	}, [days, currency, dishes, locationId, request])
 
-	const money = (minor: number) => formatMoney(minor, currency, i18n.locale)
+	const money = (minor: number) => formatMinor(minor, currency, i18n.locale)
 	const result = state.result
 	const sorted = useMemo(() => {
 		const rows = [...(result?.dishes ?? [])]

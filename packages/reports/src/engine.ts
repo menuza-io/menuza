@@ -37,7 +37,8 @@ import {
 	isValueFieldType,
 	valueMeasureLabel,
 } from './catalog.ts'
-import { formatCurrency, formatDuration, formatNumber } from './format.ts'
+import { formatMajor } from '@repo/common/money-format'
+import { formatDuration, formatNumber } from './format.ts'
 
 export type ReportRecord = Record<string, unknown>
 
@@ -846,7 +847,7 @@ function formatListCell(
 		if (amount === null) return '—'
 		const currency = recordCurrency(record, subject)
 		if (field.type === 'currency' && currency) {
-			return formatCurrency(amount, currency, { locale: 'en-US' })
+			return formatMajor(amount, currency, 'en-US')
 		}
 		return formatNumber(amount, { locale: 'en-US' })
 	}
@@ -1019,7 +1020,8 @@ export function validateReportDefinition(
 			: null
 		const usable =
 			field !== null &&
-			valueMeasureLabel(measure as ValueMeasure | 'ratio' | 'share', field) !== null &&
+			valueMeasureLabel(measure as ValueMeasure | 'ratio' | 'share', field) !==
+				null &&
 			(!isRatioMeasure(measure) || ratioParts(subject, field) !== null)
 		if (!usable) {
 			return {

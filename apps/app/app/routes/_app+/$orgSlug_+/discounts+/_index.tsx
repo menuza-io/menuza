@@ -1,5 +1,6 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import { userHasOrganizationPermission } from '@repo/auth'
+import { formatMinor } from '@repo/common/money-format'
 import { db, eq, OrganizationLocation } from '@repo/database'
 import { type DiscountUsageEntry, isoWeekKey } from '@repo/discounts'
 import { Badge } from '@repo/ui/badge'
@@ -51,7 +52,6 @@ import {
 	amountEach,
 	appliesSummary,
 	discountDisplayState,
-	formatMoney,
 	listText,
 	localNowText,
 	numberText,
@@ -709,7 +709,7 @@ function DiscountRow({
 						{usage && usage.discountMinor > 0 ? (
 							<span className="text-muted-foreground">
 								{' '}
-								· {formatMoney(usage.discountMinor, currency, locale)}
+								· {formatMinor(usage.discountMinor, currency, locale)}
 							</span>
 						) : null}
 						{definition?.weeklyBudgetMinor != null &&
@@ -719,12 +719,12 @@ function DiscountRow({
 								className="text-muted-foreground block text-xs"
 							>
 								{(() => {
-									const spent = formatMoney(
+									const spent = formatMinor(
 										usage.weekGivenMinor,
 										currency,
 										locale,
 									)
-									const budget = formatMoney(
+									const budget = formatMinor(
 										definition.weeklyBudgetMinor,
 										currency,
 										locale,

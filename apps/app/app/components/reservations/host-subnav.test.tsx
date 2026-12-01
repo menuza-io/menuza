@@ -30,9 +30,6 @@ function shell(overrides: Partial<ReservationsShell> = {}): ReservationsShell {
 	return {
 		orgSlug: 'acme',
 		nav: fullNav,
-		locations: [{ id: 'loc-1', name: 'Downtown' }],
-		selectedLocationId: 'loc-1',
-		onLocationChange: vi.fn(),
 		actionsSlot: null,
 		metaSlot: null,
 		...overrides,
@@ -101,8 +98,8 @@ describe('HostSubnav', () => {
 		expect(screen.queryByTestId('host-view-tab-timeline')).toBeNull()
 	})
 
-	it('shows Location only for several locations, in the context bar', () => {
-		const one = renderStaff(
+	it('has no location control: the location is the app-wide switcher (#226)', () => {
+		renderStaff(
 			<ReservationsShellProvider value={shell()}>
 				<HostSubnav
 					orgSlug="acme"
@@ -112,24 +109,7 @@ describe('HostSubnav', () => {
 			</ReservationsShellProvider>,
 		)
 		expect(screen.queryByLabelText('Location')).toBeNull()
-		one.unmount()
-		renderStaff(
-			<ReservationsShellProvider
-				value={shell({
-					locations: [
-						{ id: 'loc-1', name: 'Downtown' },
-						{ id: 'loc-2', name: 'Harbor' },
-					],
-				})}
-			>
-				<HostSubnav
-					orgSlug="acme"
-					activeView="today"
-					businessDate="2026-10-20"
-				/>
-			</ReservationsShellProvider>,
-		)
-		expect(screen.getByLabelText('Location')).toBeTruthy()
+		expect(screen.getByTestId('host-context-bar')).toBeTruthy()
 	})
 
 	it('steps the date and jumps back to today', () => {

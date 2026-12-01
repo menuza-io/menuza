@@ -1,3 +1,5 @@
+import { formatMinor } from '@repo/common/money-format'
+
 /**
  * Provider-facing consent text for a card guarantee (Stripe setup mode,
  * `custom_text.submit.message`, at most 1200 characters). It states amounts,
@@ -61,17 +63,6 @@ function dictionaryFor(locale: string | null | undefined) {
 		: { key: 'en' as const, dictionary: DICTIONARY.en }
 }
 
-function formatMoney(minor: number, currency: string, locale: string) {
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: 'currency',
-			currency,
-		}).format(minor / 100)
-	} catch {
-		return `${(minor / 100).toFixed(2)} ${currency}`
-	}
-}
-
 function formatWindow(minutes: number, dictionary: Dictionary) {
 	if (minutes > 0 && minutes % 60 === 0) return dictionary.hours(minutes / 60)
 	return dictionary.minutes(minutes)
@@ -103,7 +94,7 @@ export function buildGuaranteeConsentText(
 	const { key, dictionary } = dictionaryFor(locale)
 	const intlLocale = key === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US'
 	const money = (minor: number) =>
-		formatMoney(minor, facts.currency, intlLocale)
+		formatMinor(minor, facts.currency, intlLocale)
 	const deadline = formatDeadline(facts, intlLocale)
 	const zone = facts.timeZone
 	const lines = [dictionary.intro]

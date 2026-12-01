@@ -4,6 +4,7 @@ import {
 	type ReportValueInfo,
 } from './dsl.ts'
 
+import { formatCompactMajor, formatMajor } from '@repo/common/money-format'
 type FormatOptions = {
 	locale?: string
 	/** Short axis-style output such as "$1.2K". */
@@ -19,24 +20,15 @@ export function formatNumber(value: number, options: FormatOptions = {}) {
 	).format(value)
 }
 
-export function formatCurrency(
+/** A report amount in major units, written in its currency (compact: "$1.2K"). */
+function reportMoney(
 	amount: number,
 	currency: string,
-	options: FormatOptions = {},
-) {
-	const code = currency.trim().toUpperCase()
-	try {
-		return new Intl.NumberFormat(options.locale, {
-			style: 'currency',
-			currency: code,
-			...(options.compact
-				? { notation: 'compact', maximumFractionDigits: 1 }
-				: {}),
-		}).format(amount)
-	} catch {
-		// Not an ISO 4217 code Intl knows; show the amount and the raw code.
-		return `${formatNumber(amount, options)} ${code}`.trim()
-	}
+	options: FormatOptions,
+): string {
+	return options.compact
+		? formatCompactMajor(amount, currency, options.locale)
+		: formatMajor(amount, currency, options.locale)
 }
 
 export function formatPercent(value: number) {
@@ -81,12 +73,12 @@ export function formatMeasuredValue(
 	if (info?.perHour) {
 		const amount =
 			info.type === 'currency' && info.currency
-				? formatCurrency(value, info.currency, options)
+				? reportMoney(value, info.currency, options)
 				: formatNumber(value, options)
 		return `${amount}/h`
 	}
 	if (info?.type === 'currency' && info.currency) {
-		return formatCurrency(value, info.currency, options)
+		return reportMoney(value, info.currency, options)
 	}
 	if (info?.type === 'currency' && !options.compact) {
 		return new Intl.NumberFormat(options.locale, {

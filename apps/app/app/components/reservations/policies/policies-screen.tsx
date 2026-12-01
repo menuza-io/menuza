@@ -1,5 +1,6 @@
 import { msg, plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { formatMinor } from '@repo/common/money-format'
 import { Alert, AlertDescription } from '@repo/ui/alert'
 import {
 	AlertDialog,
@@ -34,7 +35,6 @@ import { toast } from 'sonner'
 import { EmptyState } from '#app/components/empty-state.tsx'
 import { PolicySheet } from '#app/components/reservations/policies/policy-sheet.tsx'
 import { type Option, SelectField } from '#app/components/staff/controls.tsx'
-import { formatMoney } from '#app/utils/reservations/payments-view.ts'
 import {
 	archivePolicy,
 	createPolicy,
@@ -230,7 +230,7 @@ export function PoliciesScreen({
 	function amountText(policy: PolicyDto): string {
 		if (policy.kind === 'none') return '—'
 		if (policy.kind === 'card_guarantee') return t`Card only`
-		const amount = formatMoney(policy.amountMinor, policy.currency, i18n.locale)
+		const amount = formatMinor(policy.amountMinor, policy.currency, i18n.locale)
 		return policy.perCover ? t`${amount} per guest` : t`${amount} per booking`
 	}
 
@@ -238,7 +238,7 @@ export function PoliciesScreen({
 		if (policy.kind === 'none') return '—'
 		const parts: string[] = []
 		if (policy.noShowFeeMinor > 0) {
-			const fee = formatMoney(
+			const fee = formatMinor(
 				policy.noShowFeeMinor,
 				policy.currency,
 				i18n.locale,
@@ -246,7 +246,7 @@ export function PoliciesScreen({
 			parts.push(t`No-show ${fee}`)
 		}
 		if (policy.lateCancelFeeMinor > 0) {
-			const fee = formatMoney(
+			const fee = formatMinor(
 				policy.lateCancelFeeMinor,
 				policy.currency,
 				i18n.locale,

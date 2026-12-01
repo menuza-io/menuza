@@ -1,5 +1,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { formatMajor } from '@repo/common/money-format'
 import {
 	keptByOrderingDirect,
 	type FigureEntry,
@@ -87,10 +88,7 @@ export function KeptByDirectCard({ view }: { view: KeptByDirectView }) {
 							key={entry.currency}
 							data-testid={`billing-kept-${entry.currency}`}
 						>
-							{new Intl.NumberFormat(i18n.locale, {
-								style: 'currency',
-								currency: entry.currency ?? 'USD',
-							}).format(entry.value)}
+							{formatMajor(entry.value, entry.currency ?? 'USD', i18n.locale)}
 						</div>
 					))}
 				</div>

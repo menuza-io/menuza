@@ -1,18 +1,8 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
-import {
-	ReservationsHeaderControls,
-	reservationsHeaderShowsDate,
-} from '#app/components/reservations/header-controls.tsx'
-import { renderStaff } from '#tests/staff-render.tsx'
-
-const locations = [
-	{ id: 'loc-1', name: 'Downtown' },
-	{ id: 'loc-2', name: 'Harbor' },
-]
+import { describe, expect, it } from 'vitest'
+import { reservationsHeaderShowsDate } from '#app/components/reservations/header-controls.tsx'
 
 describe('reservationsHeaderShowsDate', () => {
 	it.each([
@@ -31,31 +21,7 @@ describe('reservationsHeaderShowsDate', () => {
 	})
 })
 
-describe('ReservationsHeaderControls', () => {
-	it('renders nothing for a single location', () => {
-		const { container } = renderStaff(
-			<ReservationsHeaderControls
-				locations={locations.slice(0, 1)}
-				selectedLocationId="loc-1"
-				onChange={vi.fn()}
-			/>,
-		)
-		expect(container.textContent).toBe('')
-	})
-
-	it('shows the Location picker for several locations and never a date or service', () => {
-		renderStaff(
-			<ReservationsHeaderControls
-				locations={locations}
-				selectedLocationId="loc-1"
-				onChange={vi.fn()}
-			/>,
-		)
-		expect(screen.getByLabelText('Location')).toBeTruthy()
-		expect(screen.queryByLabelText('Date')).toBeNull()
-		expect(screen.queryByLabelText('Service')).toBeNull()
-	})
-
+describe('Reservations layout', () => {
 	it('has no made-up service id in the layout', () => {
 		const layout = readFileSync(
 			path.resolve(

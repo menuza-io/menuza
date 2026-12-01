@@ -1,6 +1,6 @@
 import { formatHoldClock, holdRemainingMs } from './hold.ts'
 import { type ReservationLabels } from './labels.ts'
-import { formatMinor } from './money.ts'
+import { formatMinor } from '@repo/common/money-format'
 import { type PaymentPurpose } from './types.ts'
 import {
 	bannerErrorClass,
@@ -10,7 +10,7 @@ import {
 	secondaryButtonClass,
 } from './ui.ts'
 import { el } from '~/lib/ordering/dom'
-import { fillTemplate } from '~/lib/ordering/money'
+import { fillTemplate } from '~/lib/ordering/fill-template'
 
 /**
  * The payment hand-off page: `/reserve/pay#r=<reservationId>&t=<token>` (or

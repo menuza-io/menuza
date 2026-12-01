@@ -49,6 +49,7 @@ import {
 	OperatorRequestError,
 	useOperatorClient,
 } from '#app/hooks/use-operator-client.ts'
+import { useActiveLocation } from '#app/utils/location/locations.ts'
 import { buildPosPairingUrl } from '#app/utils/pos/pairing.ts'
 import { terminalStatus } from '#app/utils/pos/terminal-status.ts'
 import {
@@ -1517,8 +1518,17 @@ function PairDialog({
 	suggestedCode: string
 }) {
 	const { _ } = useLingui()
-	/** One location is the obvious choice; with several the manager picks (or none). */
-	const firstLocation = locations.length === 1 ? locations[0]!.id : NO_LOCATION
+	/**
+	 * One location is the obvious choice; with several, the location the whole
+	 * app follows (#226) is the default; otherwise the manager picks (or none).
+	 */
+	const { activeLocationId } = useActiveLocation()
+	const firstLocation =
+		locations.length === 1
+			? locations[0]!.id
+			: locations.some((location) => location.id === activeLocationId)
+				? activeLocationId
+				: NO_LOCATION
 	const [locationId, setLocationId] = useState(firstLocation)
 	const [timeclockEnabled, setTimeclockEnabled] = useState(false)
 	const [reservationsEnabled, setReservationsEnabled] = useState(false)

@@ -13,7 +13,9 @@ import {
 } from 'react-native'
 import { z } from 'zod'
 import { Screen, Button, ErrorText, LoadingOverlay } from '../../components/ui'
-import { useVerify } from '../../lib/auth/hooks'
+import { AuthFlowError } from '../../lib/auth/recovery'
+import { useResendCode, verifyCode } from '../../lib/auth/use-account-recovery'
+import { useFailureMessage } from '../../lib/auth/use-failure-message'
 import {
 	triggerSuccessHaptic,
 	triggerErrorHaptic,
@@ -33,18 +35,20 @@ type VerifyCodeFormData = z.infer<typeof VerifyCodeSchema>
 
 export default function VerifyCodeScreen() {
 	const { t } = useLingui()
-	const {
-		email,
-		type = 'onboarding',
-		redirectTo,
-	} = useLocalSearchParams<{
+	const { email, redirectTo } = useLocalSearchParams<{
 		email?: string
 		type?: string
 		redirectTo?: string
 	}>()
 
-	const { verify, isLoading, error, clearError } = useVerify()
-	const [isResending, setIsResending] = useState(false)
+	const failureMessage = useFailureMessage()
+	// A wrong or expired code stays on this screen with a message; only a
+	// success from the server moves on (#346).
+	const [isLoading, setIsLoading] = useState(false)
+	const [failure, setFailure] = useState<AuthFlowError | null>(null)
+	const resendState = useResendCode('onboarding')
+	const [resent, setResent] = useState(false)
+	const { secondsLeft } = resendState
 
 	const {
 		control,
@@ -78,10 +82,12 @@ export default function VerifyCodeScreen() {
 		try {
 			// Dismiss keyboard before submitting
 			dismissKeyboard()
+			setIsLoading(true)
+			setFailure(null)
 
-			await verify({
+			await verifyCode({
 				code: data.code,
-				type: type as 'onboarding',
+				type: 'onboarding',
 				target: email,
 				redirectTo,
 			})
@@ -98,9 +104,16 @@ export default function VerifyCodeScreen() {
 					...(redirectTo && { redirectTo }),
 				},
 			})
-		} catch {
+		} catch (error) {
+			setFailure(
+				error instanceof AuthFlowError
+					? error
+					: new AuthFlowError('unavailable'),
+			)
 			// Trigger error haptic feedback
 			await triggerErrorHaptic()
+		} finally {
+			setIsLoading(false)
 		}
 	}
 
@@ -109,31 +122,11 @@ export default function VerifyCodeScreen() {
 			Alert.alert(t`Error`, t`No email address provided for resending code.`)
 			return
 		}
-
-		setIsResending(true)
-		try {
-			// TODO: Implement resend verification code API call
-
-			// Clear any existing errors
-			if (error) {
-				clearError()
-			}
-
-			// Reset the form
+		const sent = await resendState.resend(email)
+		if (sent) {
+			setFailure(null)
 			reset()
-
-			Alert.alert(
-				t`Code Sent`,
-				t`We've sent a new verification code to your email address.`,
-				[{ text: t`OK` }],
-			)
-		} catch {
-			Alert.alert(
-				t`Error`,
-				t`Failed to resend verification code. Please try again later.`,
-			)
-		} finally {
-			setIsResending(false)
+			setResent(true)
 		}
 	}
 
@@ -215,9 +208,23 @@ export default function VerifyCodeScreen() {
 							</ErrorText>
 						)}
 
-						{error && (
-							<ErrorText className="mt-2 text-center">{error}</ErrorText>
+						{failure && (
+							<ErrorText className="mt-2 text-center">
+								{failureMessage(failure)}
+							</ErrorText>
 						)}
+
+						{resent && !failure && !resendState.error ? (
+							<Text className="text-muted-foreground mt-2 text-center text-sm">
+								<Trans>We've sent a new code to your email.</Trans>
+							</Text>
+						) : null}
+
+						{resendState.error ? (
+							<ErrorText className="mt-2 text-center">
+								{failureMessage(resendState.error)}
+							</ErrorText>
+						) : null}
 
 						<View className="mt-6 items-center gap-4">
 							<Button
@@ -239,9 +246,13 @@ export default function VerifyCodeScreen() {
 								onPress={handleResendCode}
 								variant="outline"
 								className="w-full"
-								disabled={isResending}
+								disabled={!resendState.canResend}
 							>
-								{isResending ? t`Sending...` : t`Resend code`}
+								{resendState.isSending
+									? t`Sending...`
+									: resendState.secondsLeft > 0
+										? t`Resend code in ${secondsLeft}s`
+										: t`Resend code`}
 							</Button>
 						</View>
 					</View>
