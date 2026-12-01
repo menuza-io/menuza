@@ -119,30 +119,43 @@ describe('hasActiveSession', () => {
 		expect(lookup).toHaveBeenCalledTimes(1)
 	})
 
-	it('falls back to a fresh lookup when the owning request aborts mid-query', async () => {
+	it('shares a single fallback lookup across multiple waiters when the owner aborts', async () => {
 		const user = await insertTestUser()
 		const { cookie } = await createTestSession(user.id)
 		const ownerController = new AbortController()
 		let callCount = 0
+		let resolveFallback!: (status: 'active') => void
 		const lookup = vi.fn(async () => {
 			callCount += 1
 			if (callCount === 1) {
 				// Simulate a Workers I/O promise abandoned on owner disconnect.
 				return new Promise<'active'>(() => {})
 			}
-			return 'active' as const
+			return new Promise<'active'>((resolve) => {
+				resolveFallback = resolve
+			})
 		})
 
 		// Start owner request and wait until it registers the in-flight lookup.
 		void sessionStatus(requestWith(cookie, ownerController.signal), { lookup })
 		await vi.waitFor(() => expect(lookup).toHaveBeenCalledTimes(1))
 
-		// Second request joins the in-flight lookup, then the owner disconnects.
-		const waiter = sessionStatus(requestWith(cookie), { lookup })
-		await Promise.resolve()
+		// Three waiters join the in-flight lookup, then the owner disconnects.
+		const waiters = Promise.all([
+			sessionStatus(requestWith(cookie), { lookup }),
+			sessionStatus(requestWith(cookie), { lookup }),
+			sessionStatus(requestWith(cookie), { lookup }),
+		])
+		await new Promise((resolve) => setImmediate(resolve))
 		ownerController.abort()
 
-		expect(await waiter).toBe('active')
+		// All three waiters should collapse onto one shared fallback lookup.
+		await vi.waitFor(() => expect(lookup).toHaveBeenCalledTimes(2))
+		await new Promise((resolve) => setImmediate(resolve))
+		expect(lookup).toHaveBeenCalledTimes(2)
+
+		resolveFallback('active')
+		expect(await waiters).toEqual(['active', 'active', 'active'])
 		expect(lookup).toHaveBeenCalledTimes(2)
 	})
 

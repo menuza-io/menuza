@@ -62,26 +62,60 @@ export async function sessionStatus(
 	//
 	// Guard against Cloudflare Workers abandoning an owner's I/O when that
 	// request disconnects: clear the entry on owner abort and bound how long
-	// waiters will wait before falling back to their own lookup.
-	const pending = inFlight.get(sessionId)
-	if (pending) {
-		const remainingMs = IN_FLIGHT_TIMEOUT_MS - (now - pending.startedAt)
-		if (remainingMs > 0) {
-			const shared = await raceWithTimeout(pending.promise, remainingMs)
-			if (shared !== 'abandoned' && shared !== 'timeout') return shared
+	// waiters will wait. On fallback, re-check positiveCache and re-enter
+	// inFlight once so multiple woken waiters collapse onto a single new owner.
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const checkNow = attempt === 0 ? now : Date.now()
+		const freshCachedAt = positiveCache.get(sessionId)
+		if (
+			freshCachedAt !== undefined &&
+			checkNow - freshCachedAt < POSITIVE_CACHE_MS
+		) {
+			return 'active'
 		}
-		if (inFlight.get(sessionId) === pending) {
-			inFlight.delete(sessionId)
+
+		const pending = inFlight.get(sessionId)
+		if (pending) {
+			const remainingMs = IN_FLIGHT_TIMEOUT_MS - (checkNow - pending.startedAt)
+			if (remainingMs > 0) {
+				const shared = await raceWithTimeout(pending.promise, remainingMs)
+				if (shared !== 'abandoned' && shared !== 'timeout') return shared
+			}
+			if (inFlight.get(sessionId) === pending) {
+				inFlight.delete(sessionId)
+			}
+			continue
 		}
-		return runAndCacheLookup(sessionId, Date.now(), runLookup)
+
+		if (request.signal?.aborted) {
+			return runAndCacheLookup(sessionId, checkNow, runLookup)
+		}
+
+		return startOwnedLookup(sessionId, checkNow, request.signal, runLookup)
 	}
 
+	const finalNow = Date.now()
+	const finalCachedAt = positiveCache.get(sessionId)
+	if (
+		finalCachedAt !== undefined &&
+		finalNow - finalCachedAt < POSITIVE_CACHE_MS
+	) {
+		return 'active'
+	}
+	return runAndCacheLookup(sessionId, finalNow, runLookup)
+}
+
+function startOwnedLookup(
+	sessionId: string,
+	now: number,
+	signal: AbortSignal | undefined,
+	runLookup: (sessionId: string, now: number) => Promise<SessionGateStatus>,
+): Promise<SessionGateStatus> {
 	let resolveAbandoned!: (value: InFlightResult) => void
 	const abandoned = new Promise<InFlightResult>((resolve) => {
 		resolveAbandoned = resolve
 	})
 
-	const signal = request.signal
 	let entry: InFlightEntry
 	const onAbort = () => {
 		if (inFlight.get(sessionId) === entry) {
@@ -90,9 +124,6 @@ export async function sessionStatus(
 		resolveAbandoned('abandoned')
 	}
 
-	if (signal?.aborted) {
-		return runAndCacheLookup(sessionId, now, runLookup)
-	}
 	signal?.addEventListener('abort', onAbort, { once: true })
 
 	const ownedLookup = runAndCacheLookup(sessionId, now, runLookup).finally(
