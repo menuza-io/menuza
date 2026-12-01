@@ -1,5 +1,7 @@
 import { usePostHog } from '@posthog/react'
 import { getErrorMessage } from '@repo/common'
+import { useTraceId } from '@repo/common/trace-id'
+import { ErrorReference } from '@repo/ui/error-reference'
 import { NotFoundPage } from '@repo/ui/not-found-page'
 import {
 	createContext,
@@ -50,6 +52,7 @@ export function GeneralErrorBoundary({
 	const params = useParams()
 	const isResponse = isRouteErrorResponse(error)
 	const inAppShell = useContext(InAppShellContext)
+	const traceId = useTraceId()
 
 	if (typeof document !== 'undefined') {
 		console.error(error)
@@ -61,8 +64,9 @@ export function GeneralErrorBoundary({
 		posthog?.captureException(error)
 		posthog?.logger.error('Unhandled React route error', {
 			path: window.location.pathname,
+			...(traceId ? { traceId } : {}),
 		})
-	}, [error, isResponse, posthog])
+	}, [error, isResponse, posthog, traceId])
 
 	// A route without its own 404 handler (for example Staff while the module
 	// is off) gets the not-found page. Inside the App shell it fills the
@@ -72,13 +76,14 @@ export function GeneralErrorBoundary({
 	}
 
 	return (
-		<div className="container flex items-center justify-center p-20 text-2xl">
+		<div className="container flex flex-col items-center justify-center gap-4 p-20 text-2xl">
 			{isResponse
 				? (statusHandlers?.[error.status] ?? defaultStatusHandler)({
 						error,
 						params,
 					})
 				: unexpectedErrorHandler(error)}
+			{traceId ? <ErrorReference traceId={traceId} /> : null}
 		</div>
 	)
 }

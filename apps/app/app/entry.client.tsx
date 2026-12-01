@@ -1,4 +1,10 @@
 import { PostHogProvider } from '@posthog/react'
+import {
+	installTraceIdFetch,
+	parseTraceId,
+	TRACE_ID_GLOBAL,
+	TraceIdProvider,
+} from '@repo/common/trace-id'
 import { i18n, I18nProvider, detect, fromHtmlTag } from '@repo/i18n'
 import posthog from 'posthog-js'
 import { startTransition } from 'react'
@@ -42,9 +48,17 @@ await loadCatalog(locale)
 
 // Start hydration immediately - translations will be available soon
 startTransition(() => {
+	const pageTraceId = parseTraceId(
+		(window as unknown as Record<string, unknown>)[TRACE_ID_GLOBAL],
+	)
+	if (pageTraceId) {
+		installTraceIdFetch(pageTraceId)
+	}
 	const app = (
 		<I18nProvider i18n={i18n}>
-			<HydratedRouter />
+			<TraceIdProvider value={pageTraceId}>
+				<HydratedRouter />
+			</TraceIdProvider>
 		</I18nProvider>
 	)
 
