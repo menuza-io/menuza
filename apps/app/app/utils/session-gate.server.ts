@@ -20,6 +20,11 @@ export async function hasActiveSession(request: Request): Promise<boolean> {
 }
 
 type SessionGateStatus = 'active' | 'none' | 'unavailable'
+type InFlightResult = SessionGateStatus | 'abandoned'
+type InFlightEntry = {
+	promise: Promise<InFlightResult>
+	startedAt: number
+}
 
 /**
  * Like {@link hasActiveSession}, but tells a failed database lookup
@@ -49,29 +54,98 @@ export async function sessionStatus(
 	if (cachedAt !== undefined && now - cachedAt < POSITIVE_CACHE_MS)
 		return 'active'
 
+	const runLookup = options?.lookup ?? lookupSessionStatus
+
 	// Deduplicate concurrent checks for the same session (e.g. a navigation
 	// fetching 10+ `/assets/app/*.js` chunks in parallel after a cache miss)
 	// so only one database query runs per isolate.
+	//
+	// Guard against Cloudflare Workers abandoning an owner's I/O when that
+	// request disconnects: clear the entry on owner abort and bound how long
+	// waiters will wait before falling back to their own lookup.
 	const pending = inFlight.get(sessionId)
-	if (pending) return pending
-
-	const runLookup = options?.lookup ?? lookupSessionStatus
-	const lookup = runLookup(sessionId, now)
-		.then((status) => {
-			if (status === 'active') {
-				if (positiveCache.size >= MAX_CACHE_ENTRIES) {
-					const oldest = positiveCache.keys().next().value
-					if (oldest !== undefined) positiveCache.delete(oldest)
-				}
-				positiveCache.set(sessionId, now)
-			}
-			return status
-		})
-		.finally(() => {
+	if (pending) {
+		const remainingMs = IN_FLIGHT_TIMEOUT_MS - (now - pending.startedAt)
+		if (remainingMs > 0) {
+			const shared = await raceWithTimeout(pending.promise, remainingMs)
+			if (shared !== 'abandoned' && shared !== 'timeout') return shared
+		}
+		if (inFlight.get(sessionId) === pending) {
 			inFlight.delete(sessionId)
-		})
-	inFlight.set(sessionId, lookup)
-	return lookup
+		}
+		return runAndCacheLookup(sessionId, Date.now(), runLookup)
+	}
+
+	let resolveAbandoned!: (value: InFlightResult) => void
+	const abandoned = new Promise<InFlightResult>((resolve) => {
+		resolveAbandoned = resolve
+	})
+
+	const signal = request.signal
+	let entry: InFlightEntry
+	const onAbort = () => {
+		if (inFlight.get(sessionId) === entry) {
+			inFlight.delete(sessionId)
+		}
+		resolveAbandoned('abandoned')
+	}
+
+	if (signal?.aborted) {
+		return runAndCacheLookup(sessionId, now, runLookup)
+	}
+	signal?.addEventListener('abort', onAbort, { once: true })
+
+	const ownedLookup = runAndCacheLookup(sessionId, now, runLookup).finally(
+		() => {
+			signal?.removeEventListener('abort', onAbort)
+			if (inFlight.get(sessionId) === entry) {
+				inFlight.delete(sessionId)
+			}
+		},
+	)
+
+	entry = {
+		promise: Promise.race([ownedLookup, abandoned]),
+		startedAt: now,
+	}
+	inFlight.set(sessionId, entry)
+	return ownedLookup
+}
+
+function runAndCacheLookup(
+	sessionId: string,
+	now: number,
+	runLookup: (sessionId: string, now: number) => Promise<SessionGateStatus>,
+): Promise<SessionGateStatus> {
+	return runLookup(sessionId, now).then((status) => {
+		if (status === 'active') {
+			if (positiveCache.size >= MAX_CACHE_ENTRIES) {
+				const oldest = positiveCache.keys().next().value
+				if (oldest !== undefined) positiveCache.delete(oldest)
+			}
+			positiveCache.set(sessionId, now)
+		}
+		return status
+	})
+}
+
+function raceWithTimeout(
+	promise: Promise<InFlightResult>,
+	timeoutMs: number,
+): Promise<InFlightResult | 'timeout'> {
+	return new Promise((resolve) => {
+		const timer = setTimeout(() => resolve('timeout'), timeoutMs)
+		void promise.then(
+			(value) => {
+				clearTimeout(timer)
+				resolve(value)
+			},
+			() => {
+				clearTimeout(timer)
+				resolve('abandoned')
+			},
+		)
+	})
 }
 
 async function lookupSessionStatus(
@@ -104,9 +178,10 @@ async function lookupSessionStatus(
 }
 
 export const POSITIVE_CACHE_MS = 5 * 60_000
+export const IN_FLIGHT_TIMEOUT_MS = 3_000
 const MAX_CACHE_ENTRIES = 1_000
 const positiveCache = new Map<string, number>()
-const inFlight = new Map<string, Promise<SessionGateStatus>>()
+const inFlight = new Map<string, InFlightEntry>()
 
 /** Test helper. */
 export function clearSessionGateCache() {

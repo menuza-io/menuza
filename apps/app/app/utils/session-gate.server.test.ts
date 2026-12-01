@@ -1,3 +1,4 @@
+import { authSessionStorage } from '@repo/auth'
 import { db, eq, Session, User } from '@repo/database'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { insertTestUser } from '#tests/dashboard-utils.ts'
@@ -5,13 +6,15 @@ import { createTestSession } from '#tests/test-utils.ts'
 import {
 	clearSessionGateCache,
 	hasActiveSession,
+	IN_FLIGHT_TIMEOUT_MS,
 	POSITIVE_CACHE_MS,
 	sessionStatus,
 } from './session-gate.server.ts'
 
-function requestWith(cookie?: string) {
+function requestWith(cookie?: string, signal?: AbortSignal) {
 	return new Request('https://app.example.test/assets/app/x.js', {
 		headers: cookie ? { Cookie: cookie } : {},
+		signal,
 	})
 }
 
@@ -74,6 +77,23 @@ describe('hasActiveSession', () => {
 	it('deduplicates concurrent database lookups for the same session', async () => {
 		const user = await insertTestUser()
 		const { cookie } = await createTestSession(user.id)
+		const realGetSession =
+			authSessionStorage.getSession.bind(authSessionStorage)
+		let parsedCount = 0
+		let releaseBarrier!: () => void
+		const barrier = new Promise<void>((resolve) => {
+			releaseBarrier = resolve
+		})
+		vi.spyOn(authSessionStorage, 'getSession').mockImplementation(
+			async (...args) => {
+				const session = await realGetSession(...args)
+				parsedCount += 1
+				if (parsedCount === 4) releaseBarrier()
+				await barrier
+				return session
+			},
+		)
+
 		let resolveLookup!: (status: 'active') => void
 		const lookup = vi.fn(
 			() =>
@@ -88,13 +108,65 @@ describe('hasActiveSession', () => {
 			sessionStatus(requestWith(cookie), { lookup }),
 			sessionStatus(requestWith(cookie), { lookup }),
 		])
-		// Yield until all four calls have parsed the signed cookie and joined
-		// the in-flight lookup.
-		await vi.waitFor(() => expect(lookup).toHaveBeenCalledTimes(1))
-		resolveLookup('active')
+		// Wait until all four callers finished parsing their cookies and joined
+		// the pending lookup while it is still unresolved.
+		await barrier
+		await new Promise((resolve) => setImmediate(resolve))
+		expect(lookup).toHaveBeenCalledTimes(1)
 
+		resolveLookup('active')
 		expect(await pending).toEqual(['active', 'active', 'active', 'active'])
 		expect(lookup).toHaveBeenCalledTimes(1)
+	})
+
+	it('falls back to a fresh lookup when the owning request aborts mid-query', async () => {
+		const user = await insertTestUser()
+		const { cookie } = await createTestSession(user.id)
+		const ownerController = new AbortController()
+		let callCount = 0
+		const lookup = vi.fn(async () => {
+			callCount += 1
+			if (callCount === 1) {
+				// Simulate a Workers I/O promise abandoned on owner disconnect.
+				return new Promise<'active'>(() => {})
+			}
+			return 'active' as const
+		})
+
+		// Start owner request and wait until it registers the in-flight lookup.
+		void sessionStatus(requestWith(cookie, ownerController.signal), { lookup })
+		await vi.waitFor(() => expect(lookup).toHaveBeenCalledTimes(1))
+
+		// Second request joins the in-flight lookup, then the owner disconnects.
+		const waiter = sessionStatus(requestWith(cookie), { lookup })
+		await Promise.resolve()
+		ownerController.abort()
+
+		expect(await waiter).toBe('active')
+		expect(lookup).toHaveBeenCalledTimes(2)
+	})
+
+	it('clears a hung in-flight lookup after timeout so waiting requests complete', async () => {
+		vi.useFakeTimers()
+		const user = await insertTestUser()
+		const { cookie } = await createTestSession(user.id)
+		let callCount = 0
+		const lookup = vi.fn(async () => {
+			callCount += 1
+			if (callCount === 1) {
+				return new Promise<'active'>(() => {})
+			}
+			return 'active' as const
+		})
+
+		void sessionStatus(requestWith(cookie), { lookup })
+		await vi.waitFor(() => expect(lookup).toHaveBeenCalledTimes(1))
+
+		const waiter = sessionStatus(requestWith(cookie), { lookup })
+		await vi.advanceTimersByTimeAsync(IN_FLIGHT_TIMEOUT_MS)
+
+		expect(await waiter).toBe('active')
+		expect(lookup).toHaveBeenCalledTimes(2)
 	})
 
 	it('is false for a banned user until the ban expires', async () => {
