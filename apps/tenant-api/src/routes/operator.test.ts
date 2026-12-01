@@ -435,6 +435,17 @@ describe('Operator Routes', () => {
 			c: subscribed!.id,
 			t: 'marketing',
 		})
+
+		// The summary the App server reads carries id and name, never recipients.
+		const summary = await app.request(
+			`/operator/marketing/campaigns/${body.campaignId}/summary`,
+			{ headers: { Authorization: `Bearer ${validToken}` } },
+		)
+		expect(summary.status).toBe(200)
+		const summaryBody = await summary.json()
+		expect(Object.keys(summaryBody.campaign).sort()).toEqual(['id', 'name'])
+		const summaryText = JSON.stringify(summaryBody)
+		expect(summaryText).not.toContain('in@example.com')
 	})
 
 	it('fails the broadcast fast in production without TENANT_API_URL', async () => {
