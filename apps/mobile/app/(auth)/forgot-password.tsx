@@ -1,30 +1,45 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useLingui } from '@lingui/react/macro'
+import { Trans, useLingui } from '@lingui/react/macro'
 import { useLocalSearchParams } from 'expo-router'
 import React from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
 import { z } from 'zod'
 import { Screen, Input, Button, ErrorText } from '../../components/ui'
+import { useForgotPassword } from '../../lib/auth/use-account-recovery'
+import { useFailureMessage } from '../../lib/auth/use-failure-message'
 import { navigateToSignIn } from '../../lib/navigation'
 
-const ForgotPasswordSchema = z.object({
-	email: z.string().email('Please enter a valid email address'),
-})
-
-type ForgotPasswordFormData = z.infer<typeof ForgotPasswordSchema>
+type ForgotPasswordFormData = { email: string }
 
 export default function ForgotPasswordScreen() {
 	const { t } = useLingui()
 	const { redirectTo } = useLocalSearchParams<{
 		redirectTo?: string
 	}>()
+	const failureMessage = useFailureMessage()
+	const {
+		request,
+		isSending,
+		error,
+		requestedFor,
+		secondsLeft,
+		canSend,
+		reset,
+	} = useForgotPassword()
+
+	const ForgotPasswordSchema = React.useMemo(
+		() =>
+			z.object({
+				email: z.string().email(t`Please enter a valid email address`),
+			}),
+		[t],
+	)
 
 	const {
 		control,
 		handleSubmit,
 		formState: { errors, isValid },
-		reset,
 	} = useForm<ForgotPasswordFormData>({
 		resolver: zodResolver(ForgotPasswordSchema),
 		mode: 'onBlur',
@@ -33,13 +48,8 @@ export default function ForgotPasswordScreen() {
 		},
 	})
 
-	const onSubmit = async (_data: ForgotPasswordFormData) => {
-		// TODO: Implement forgot password API call
-		// For now, just show a success message
-		alert(
-			t`If an account with that email exists, we've sent you a password reset link.`,
-		)
-		reset()
+	const onSubmit = async (data: ForgotPasswordFormData) => {
+		await request(data.email.trim())
 	}
 
 	const handleBackToSignIn = () => {
@@ -56,62 +66,101 @@ export default function ForgotPasswordScreen() {
 				{/* Header */}
 				<View className="mb-10 items-center">
 					<Text className="text-foreground mb-3 text-center text-3xl font-bold">
-						Reset your password
+						<Trans>Reset your password</Trans>
 					</Text>
 					<Text className="text-muted-foreground text-center text-base leading-6">
-						Enter your email address and we'll send you a link to reset your
-						password.
+						<Trans>
+							Enter your email address and we'll send you a link to reset your
+							password.
+						</Trans>
 					</Text>
 				</View>
 
 				{/* Content */}
 				<View className="flex-1">
-					<View className="gap-4">
-						<View className="gap-2">
-							<Text className="text-foreground text-base">Email</Text>
-							<Controller
-								control={control}
-								name="email"
-								render={({ field: { onChange, onBlur, value } }) => (
-									<Input
-										placeholder="m@example.com"
-										value={value}
-										onChangeText={onChange}
-										onBlur={onBlur}
-										autoCapitalize="none"
-										autoCorrect={false}
-										autoComplete="email"
-										keyboardType="email-address"
-										returnKeyType="done"
-										onSubmitEditing={handleSubmit(onSubmit)}
-										error={!!errors.email}
-										autoFocus
-									/>
-								)}
-							/>
-							{errors.email && <ErrorText>{errors.email.message}</ErrorText>}
+					{requestedFor ? (
+						<View className="gap-4" testID="forgot-password-sent">
+							{/* The same words for every address: never confirms an account. */}
+							<Text className="text-foreground text-center text-base leading-6">
+								{t`If an account exists for ${requestedFor}, we've sent a link to reset your password. Open it on this phone or any browser. It stays valid for 10 minutes.`}
+							</Text>
+							{error ? (
+								<ErrorText className="text-center">
+									{failureMessage(error)}
+								</ErrorText>
+							) : null}
+							<Button
+								onPress={() => void request(requestedFor)}
+								variant="outline"
+								disabled={!canSend}
+								className="w-full"
+							>
+								{secondsLeft > 0
+									? t`Send again in ${secondsLeft}s`
+									: isSending
+										? t`Sending...`
+										: t`Send again`}
+							</Button>
+							<TouchableOpacity onPress={reset} accessibilityRole="button">
+								<Text className="text-primary text-center text-base">
+									<Trans>Use a different email</Trans>
+								</Text>
+							</TouchableOpacity>
 						</View>
+					) : (
+						<View className="gap-4">
+							<View className="gap-2">
+								<Text className="text-foreground text-base">
+									<Trans>Email</Trans>
+								</Text>
+								<Controller
+									control={control}
+									name="email"
+									render={({ field: { onChange, onBlur, value } }) => (
+										<Input
+											placeholder="m@example.com"
+											value={value}
+											onChangeText={onChange}
+											onBlur={onBlur}
+											autoCapitalize="none"
+											autoCorrect={false}
+											autoComplete="email"
+											keyboardType="email-address"
+											returnKeyType="done"
+											onSubmitEditing={handleSubmit(onSubmit)}
+											error={!!errors.email}
+											autoFocus
+										/>
+									)}
+								/>
+								{errors.email && <ErrorText>{errors.email.message}</ErrorText>}
+							</View>
 
-						<Button
-							onPress={() => void handleSubmit(onSubmit)()}
-							disabled={!isValid}
-							className="mt-2"
-						>
-							Send reset link
-						</Button>
-					</View>
+							{error ? <ErrorText>{failureMessage(error)}</ErrorText> : null}
+
+							<Button
+								onPress={() => handleSubmit(onSubmit)()}
+								disabled={!isValid || isSending}
+								className="mt-2"
+							>
+								{isSending ? t`Sending...` : t`Send reset link`}
+							</Button>
+						</View>
+					)}
 				</View>
 
 				{/* Footer */}
 				<View className="mt-auto flex-row items-center justify-center pt-8">
 					<Text className="text-muted-foreground text-base">
-						Remember your password?{' '}
+						<Trans>Remember your password?</Trans>{' '}
 					</Text>
 					<TouchableOpacity
 						onPress={handleBackToSignIn}
 						accessibilityRole="link"
 					>
-						<Text className="text-primary text-base">Back to sign in</Text>
+						<Text className="text-primary text-base">
+							<Trans>Back to sign in</Trans>
+						</Text>
 					</TouchableOpacity>
 				</View>
 			</ScrollView>

@@ -22,7 +22,7 @@ msgstr "{orgName} هي الآن مؤسستك الافتراضية"
 msgid "+{0} more organizations"
 msgstr "+{0} مؤسسات أخرى"
 
-#: app/(auth)/verify-code.tsx:194
+#: app/(auth)/verify-code.tsx:187
 msgid "ABC123"
 msgstr "ABC123"
 
@@ -60,7 +60,7 @@ msgid "Add Organization"
 msgstr "إضافة مؤسسة"
 
 #: app/(auth)/sign-up.tsx:271
-#: app/(auth)/verify-code.tsx:265
+#: app/(auth)/verify-code.tsx:276
 msgid "Already have an account?"
 msgstr "لديك حساب بالفعل؟"
 
@@ -85,7 +85,12 @@ msgstr "المصادقة"
 msgid "Authentication Error"
 msgstr "خطأ في المصادقة"
 
-#: app/(auth)/verify-code.tsx:257
+#: app/(auth)/forgot-password.tsx:162
+#: app/(auth)/verify-email.tsx:185
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
+
+#: app/(auth)/verify-code.tsx:268
 msgid "Back to sign up"
 msgstr "العودة للتسجيل"
 
@@ -93,7 +98,7 @@ msgstr "العودة للتسجيل"
 msgid "Brief description of your organization"
 msgstr "وصف موجز لمؤسستك"
 
-#: app/(auth)/landing.tsx:40
+#: app/(auth)/landing.tsx:41
 msgid "Build amazing apps ⚡"
 msgstr "بناء تطبيقات رائعة ⚡"
 
@@ -116,9 +121,9 @@ msgstr "تغيير كلمة المرور"
 msgid "Check your email"
 msgstr "تحقق من بريدك الإلكتروني"
 
-#: app/(auth)/verify-code.tsx:126
-msgid "Code Sent"
-msgstr "تم إرسال الرمز"
+#: app/(auth)/verify-email.tsx:125
+msgid "Check your email for a verification link to complete your account setup."
+msgstr "تحقق من بريدك الإلكتروني للعثور على رابط التحقق لإكمال إعداد حسابك."
 
 #: app/(auth)/sign-up.tsx:160
 msgid "Complete your signup to join the organization"
@@ -171,9 +176,13 @@ msgstr "افتراضي"
 msgid "Description (optional)"
 msgstr "الوصف (اختياري)"
 
-#: app/(auth)/verify-code.tsx:232
+#: app/(auth)/verify-code.tsx:239
 msgid "Didn't receive the code? Check your spam folder or request a new one."
 msgstr "لم تستلم الرمز؟ تحقق من مجلد البريد العشوائي أو اطلب رمزاً جديداً."
+
+#: app/(auth)/verify-email.tsx:155
+msgid "Didn't receive the email? Check your spam folder or request a new one."
+msgstr "لم يصلك البريد؟ تحقق من مجلد الرسائل غير المرغوب فيها أو اطلب رسالة جديدة."
 
 #: app/(auth)/sign-in.tsx:328
 msgid "Don't have an account?"
@@ -184,25 +193,38 @@ msgstr "ليس لديك حساب؟"
 msgid "Edit Profile"
 msgstr "تعديل الملف الشخصي"
 
+#: app/(auth)/forgot-password.tsx:114
 #: app/(auth)/sign-up.tsx:214
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: app/(auth)/verify-code.tsx:175
+#: app/(auth)/verify-code.tsx:168
 msgid "Enter 6-character code:"
 msgstr "أدخل الرمز المكون من 6 أحرف:"
+
+#: lib/auth/use-failure-message.ts:25
+msgid "Enter a valid email address."
+msgstr "أدخل عنوان بريد إلكتروني صالحًا."
 
 #: app/(dashboard)/create-organization.tsx:144
 msgid "Enter organization name"
 msgstr "أدخل اسم المؤسسة"
 
-#: app/(auth)/verify-code.tsx:162
+#: app/(auth)/verify-code.tsx:155
 msgid "Enter the 6-character verification code sent to your email."
 msgstr "أدخل رمز التحقق المكون من 6 أحرف المرسل إلى بريدك الإلكتروني."
 
-#: app/(auth)/verify-code.tsx:157
+#: app/(auth)/verify-email.tsx:150
+msgid "Enter the code"
+msgstr "أدخل الرمز"
+
+#: app/(auth)/verify-code.tsx:150
 msgid "Enter verification code"
 msgstr "أدخل رمز التحقق"
+
+#: app/(auth)/forgot-password.tsx:72
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr "أدخل عنوان بريدك الإلكتروني وسنرسل إليك رابطًا لإعادة تعيين كلمة المرور."
 
 #: app/(auth)/sign-in.tsx:267
 msgid "Enter your password"
@@ -220,9 +242,8 @@ msgstr "Epic Stack Mobile"
 msgid "Epic Stack Mobile v1.0.0"
 msgstr "Epic Stack Mobile v1.0.0"
 
-#: app/(auth)/verify-code.tsx:74
-#: app/(auth)/verify-code.tsx:109
-#: app/(auth)/verify-code.tsx:132
+#: app/(auth)/verify-code.tsx:78
+#: app/(auth)/verify-code.tsx:122
 #: app/(dashboard)/create-organization.tsx:67
 #: app/(dashboard)/create-organization.tsx:74
 #: app/(dashboard)/create-organization.tsx:99
@@ -236,10 +257,6 @@ msgstr "خطأ"
 #: app/(dashboard)/create-organization.tsx:99
 msgid "Failed to create organization"
 msgstr "فشل في إنشاء المؤسسة"
-
-#: app/(auth)/verify-code.tsx:133
-msgid "Failed to resend verification code. Please try again later."
-msgstr "فشل في إعادة إرسال رمز التحقق. يرجى المحاولة مرة أخرى لاحقاً."
 
 #: app/(dashboard)/organizations.tsx:49
 msgid "Failed to set default organization"
@@ -265,8 +282,8 @@ msgstr "ستتوفر وظيفة نسيت كلمة المرور قريباً. ي�
 msgid "Forgot password?"
 msgstr "نسيت كلمة المرور؟"
 
+#: app/(auth)/landing.tsx:168
 #: app/(auth)/landing.tsx:171
-#: app/(auth)/landing.tsx:174
 msgid "Get Started"
 msgstr "ابدأ الآن"
 
@@ -274,9 +291,9 @@ msgstr "ابدأ الآن"
 msgid "Hide password"
 msgstr "إخفاء كلمة المرور"
 
-#: app/(auth)/forgot-password.tsx:40
-msgid "If an account with that email exists, we've sent you a password reset link."
-msgstr "إذا كان هناك حساب بهذا البريد الإلكتروني، فقد أرسلنا لك رابط إعادة تعيين كلمة المرور."
+#: app/(auth)/forgot-password.tsx:85
+msgid "If an account exists for {requestedFor}, we've sent a link to reset your password. Open it on this phone or any browser. It stays valid for 10 minutes."
+msgstr "إذا كان هناك حساب لـ {requestedFor}، فقد أرسلنا رابطًا لإعادة تعيين كلمة المرور. افتحه على هذا الهاتف أو في أي متصفح. يبقى صالحًا لمدة 10 دقائق."
 
 #: app/(auth)/sign-up.tsx:153
 msgid "Join organization"
@@ -304,11 +321,11 @@ msgstr "m@example.com"
 msgid "Manage your logged-in devices"
 msgstr "إدارة الأجهزة المسجلة"
 
-#: app/(auth)/verify-code.tsx:109
+#: app/(auth)/verify-code.tsx:122
 msgid "No email address provided for resending code."
 msgstr "لم يتم توفير عنوان بريد إلكتروني لإعادة إرسال الرمز."
 
-#: app/(auth)/verify-code.tsx:74
+#: app/(auth)/verify-code.tsx:78
 msgid "No email address provided for verification."
 msgstr "لم يتم توفير عنوان بريد إلكتروني للتحقق."
 
@@ -319,7 +336,6 @@ msgstr "لم يتم العثور على مؤسسات"
 
 #: app/(auth)/sign-in.tsx:133
 #: app/(auth)/sign-up.tsx:84
-#: app/(auth)/verify-code.tsx:128
 #: app/(dashboard)/create-organization.tsx:93
 #: app/(dashboard)/settings/profile.tsx:56
 #: app/(dashboard)/settings/security.tsx:41
@@ -376,7 +392,7 @@ msgstr "المؤسسات"
 
 #. placeholder {0}: currentIndex + 1
 #. placeholder {1}: slides.length
-#: app/(auth)/landing.tsx:154
+#: app/(auth)/landing.tsx:151
 msgid "Page {0} of {1}"
 msgstr "صفحة {0} من {1}"
 
@@ -391,6 +407,14 @@ msgstr "ستتوفر وظيفة تغيير كلمة المرور قريباً."
 #: app/(auth)/sign-in.tsx:183
 msgid "Please email support@example.com for assistance."
 msgstr "يرجى مراسلة support@example.com للمساعدة."
+
+#: app/(auth)/forgot-password.tsx:34
+msgid "Please enter a valid email address"
+msgstr "يرجى إدخال عنوان بريد إلكتروني صالح"
+
+#: app/(auth)/verify-email.tsx:103
+msgid "Please wait while we verify your email address."
+msgstr "يرجى الانتظار أثناء التحقق من عنوان بريدك الإلكتروني."
 
 #: app/(auth)/sign-up.tsx:262
 msgid "Privacy Policy"
@@ -408,15 +432,50 @@ msgstr "إجراءات سريعة"
 msgid "Remember me"
 msgstr "تذكرني"
 
-#: app/(auth)/verify-code.tsx:244
+#: app/(auth)/forgot-password.tsx:155
+msgid "Remember your password?"
+msgstr "هل تتذكر كلمة المرور؟"
+
+#: app/(auth)/verify-code.tsx:255
 msgid "Resend code"
 msgstr "إعادة إرسال الرمز"
+
+#: app/(auth)/verify-code.tsx:254
+msgid "Resend code in {secondsLeft}s"
+msgstr "إعادة إرسال الرمز بعد {secondsLeft} ثانية"
+
+#: app/(auth)/verify-email.tsx:172
+msgid "Resend verification email"
+msgstr "إعادة إرسال رسالة التحقق"
+
+#: app/(auth)/verify-email.tsx:171
+msgid "Resend verification email in {secondsLeft}s"
+msgstr "إعادة إرسال رسالة التحقق بعد {secondsLeft} ثانية"
+
+#: app/(auth)/forgot-password.tsx:69
+msgid "Reset your password"
+msgstr "إعادة تعيين كلمة المرور"
 
 #: app/(dashboard)/settings/index.tsx:109
 msgid "Security"
 msgstr "الأمان"
 
-#: app/(auth)/verify-code.tsx:244
+#: app/(auth)/forgot-password.tsx:102
+msgid "Send again"
+msgstr "إرسال مرة أخرى"
+
+#: app/(auth)/forgot-password.tsx:99
+msgid "Send again in {secondsLeft}s"
+msgstr "إرسال مرة أخرى بعد {secondsLeft} ثانية"
+
+#: app/(auth)/forgot-password.tsx:146
+msgid "Send reset link"
+msgstr "إرسال رابط إعادة التعيين"
+
+#: app/(auth)/forgot-password.tsx:101
+#: app/(auth)/forgot-password.tsx:146
+#: app/(auth)/verify-code.tsx:252
+#: app/(auth)/verify-email.tsx:169
 msgid "Sending..."
 msgstr "جاري الإرسال..."
 
@@ -444,7 +503,7 @@ msgstr "تعيين المؤسسة الافتراضية"
 msgid "Set up a new organization for your team"
 msgstr "أنشئ مؤسسة جديدة لفريقك"
 
-#: app/(auth)/landing.tsx:47
+#: app/(auth)/landing.tsx:48
 msgid "Ship faster 🚀"
 msgstr "الإطلاق بشكل أسرع 🚀"
 
@@ -452,8 +511,8 @@ msgstr "الإطلاق بشكل أسرع 🚀"
 msgid "Show password"
 msgstr "إظهار كلمة المرور"
 
+#: app/(auth)/landing.tsx:91
 #: app/(auth)/landing.tsx:94
-#: app/(auth)/landing.tsx:97
 #: app/(auth)/sign-up.tsx:278
 msgid "Sign in"
 msgstr "تسجيل الدخول"
@@ -504,6 +563,10 @@ msgstr "يمكن أن يحتوي المعرف فقط على أحرف صغيرة 
 msgid "Slug must be at least 2 characters"
 msgstr "يجب أن يكون المعرف على الأقل حرفين"
 
+#: lib/auth/use-failure-message.ts:27
+msgid "Something went wrong on our side. Please try again."
+msgstr "حدث خطأ من جانبنا. يرجى المحاولة مرة أخرى."
+
 #: app/(dashboard)/create-organization.tsx:89
 #: app/(dashboard)/organizations.tsx:42
 #: app/(dashboard)/settings/profile.tsx:54
@@ -527,13 +590,25 @@ msgstr "اضغط لإعادة المحاولة"
 msgid "Terms of Service"
 msgstr "شروط الخدمة"
 
-#: app/(auth)/landing.tsx:32
-#: app/(auth)/landing.tsx:39
-#: app/(auth)/landing.tsx:46
+#: lib/auth/use-failure-message.ts:19
+msgid "That code has expired. Ask for a new one."
+msgstr "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا."
+
+#: lib/auth/use-failure-message.ts:17
+msgid "That code isn't right. Check it and try again."
+msgstr "هذا الرمز غير صحيح. تحقق منه وحاول مرة أخرى."
+
+#: app/(auth)/landing.tsx:33
+#: app/(auth)/landing.tsx:40
+#: app/(auth)/landing.tsx:47
 msgid "The easiest way to..."
 msgstr "أسهل طريقة لـ..."
 
-#: app/(auth)/landing.tsx:33
+#: lib/auth/use-failure-message.ts:23
+msgid "Too many tries. Wait a minute and try again."
+msgstr "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
+
+#: app/(auth)/landing.tsx:34
 msgid "Track what you eat 🍎"
 msgstr "تتبع ما تأكله 🍎"
 
@@ -554,6 +629,10 @@ msgstr "تحديث كلمة مرور حسابك"
 msgid "URL-friendly identifier (lowercase letters, numbers, hyphens only)"
 msgstr "معرف صديق للروابط (أحرف صغيرة وأرقام وشرطات فقط)"
 
+#: app/(auth)/forgot-password.tsx:106
+msgid "Use a different email"
+msgstr "استخدم بريدًا إلكترونيًا آخر"
+
 #: app/(auth)/sign-in.tsx:223
 msgid "Username"
 msgstr "اسم المستخدم"
@@ -562,19 +641,27 @@ msgstr "اسم المستخدم"
 msgid "Username is required"
 msgstr "اسم المستخدم مطلوب"
 
-#: app/(auth)/verify-code.tsx:201
+#: app/(auth)/verify-code.tsx:194
 msgid "Verification code"
 msgstr "رمز التحقق"
 
-#: app/(auth)/verify-code.tsx:228
+#: app/(auth)/verify-code.tsx:235
 msgid "Verify Code"
 msgstr "تحقق من الرمز"
 
-#: app/(auth)/verify-code.tsx:272
+#: app/(auth)/verify-email.tsx:120
+msgid "Verify your email"
+msgstr "تحقق من بريدك الإلكتروني"
+
+#: app/(auth)/verify-code.tsx:283
 msgid "Verifying code..."
 msgstr "جاري التحقق من الرمز..."
 
-#: app/(auth)/verify-code.tsx:228
+#: app/(auth)/verify-email.tsx:100
+msgid "Verifying your email..."
+msgstr "جارٍ التحقق من بريدك الإلكتروني..."
+
+#: app/(auth)/verify-code.tsx:235
 msgid "Verifying..."
 msgstr "جاري التحقق..."
 
@@ -586,13 +673,18 @@ msgstr "الإصدار 1.0.0"
 msgid "View All"
 msgstr "عرض الكل"
 
-#: app/(auth)/verify-code.tsx:161
+#: app/(auth)/verify-code.tsx:154
 msgid "We've sent a 6-character code to {email}. Enter it below to verify your account."
 msgstr "لقد أرسلنا رمزاً مكوناً من 6 أحرف إلى {email}. أدخله أدناه للتحقق من حسابك."
 
-#: app/(auth)/verify-code.tsx:127
-msgid "We've sent a new verification code to your email address."
-msgstr "لقد أرسلنا رمز تحقق جديد إلى بريدك الإلكتروني."
+#: app/(auth)/verify-code.tsx:219
+#: app/(auth)/verify-email.tsx:143
+msgid "We've sent a new code to your email."
+msgstr "أرسلنا رمزًا جديدًا إلى بريدك الإلكتروني."
+
+#: app/(auth)/verify-email.tsx:124
+msgid "We've sent a verification code to {email}. Open the link in the email, or enter the code."
+msgstr "أرسلنا رمز التحقق إلى {email}. افتح الرابط في البريد الإلكتروني أو أدخل الرمز."
 
 #: app/(auth)/sign-up.tsx:81
 msgid "We've sent you a verification link to complete your signup."
@@ -614,6 +706,10 @@ msgstr "مرحباً بعودتك!"
 #: app/(dashboard)/index.tsx:70
 msgid "Working in {0}"
 msgstr "تعمل في {0}"
+
+#: lib/auth/use-failure-message.ts:21
+msgid "You're offline. Check your connection and try again."
+msgstr "أنت غير متصل بالإنترنت. تحقق من اتصالك وحاول مرة أخرى."
 
 #: app/(auth)/sign-up.tsx:179
 msgid "You've been invited to join an organization. Complete your signup to get started."

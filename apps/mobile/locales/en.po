@@ -22,7 +22,7 @@ msgstr "{orgName} is now your default organization"
 msgid "+{0} more organizations"
 msgstr "+{0} more organizations"
 
-#: app/(auth)/verify-code.tsx:194
+#: app/(auth)/verify-code.tsx:187
 msgid "ABC123"
 msgstr "ABC123"
 
@@ -60,7 +60,7 @@ msgid "Add Organization"
 msgstr "Add Organization"
 
 #: app/(auth)/sign-up.tsx:271
-#: app/(auth)/verify-code.tsx:265
+#: app/(auth)/verify-code.tsx:276
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
@@ -85,7 +85,12 @@ msgstr "Authentication"
 msgid "Authentication Error"
 msgstr "Authentication Error"
 
-#: app/(auth)/verify-code.tsx:257
+#: app/(auth)/forgot-password.tsx:162
+#: app/(auth)/verify-email.tsx:185
+msgid "Back to sign in"
+msgstr "Back to sign in"
+
+#: app/(auth)/verify-code.tsx:268
 msgid "Back to sign up"
 msgstr "Back to sign up"
 
@@ -93,7 +98,7 @@ msgstr "Back to sign up"
 msgid "Brief description of your organization"
 msgstr "Brief description of your organization"
 
-#: app/(auth)/landing.tsx:40
+#: app/(auth)/landing.tsx:41
 msgid "Build amazing apps ⚡"
 msgstr "Build amazing apps ⚡"
 
@@ -116,9 +121,9 @@ msgstr "Change Password"
 msgid "Check your email"
 msgstr "Check your email"
 
-#: app/(auth)/verify-code.tsx:126
-msgid "Code Sent"
-msgstr "Code Sent"
+#: app/(auth)/verify-email.tsx:125
+msgid "Check your email for a verification link to complete your account setup."
+msgstr "Check your email for a verification link to complete your account setup."
 
 #: app/(auth)/sign-up.tsx:160
 msgid "Complete your signup to join the organization"
@@ -171,9 +176,13 @@ msgstr "Default"
 msgid "Description (optional)"
 msgstr "Description (optional)"
 
-#: app/(auth)/verify-code.tsx:232
+#: app/(auth)/verify-code.tsx:239
 msgid "Didn't receive the code? Check your spam folder or request a new one."
 msgstr "Didn't receive the code? Check your spam folder or request a new one."
+
+#: app/(auth)/verify-email.tsx:155
+msgid "Didn't receive the email? Check your spam folder or request a new one."
+msgstr "Didn't receive the email? Check your spam folder or request a new one."
 
 #: app/(auth)/sign-in.tsx:328
 msgid "Don't have an account?"
@@ -184,25 +193,38 @@ msgstr "Don't have an account?"
 msgid "Edit Profile"
 msgstr "Edit Profile"
 
+#: app/(auth)/forgot-password.tsx:114
 #: app/(auth)/sign-up.tsx:214
 msgid "Email"
 msgstr "Email"
 
-#: app/(auth)/verify-code.tsx:175
+#: app/(auth)/verify-code.tsx:168
 msgid "Enter 6-character code:"
 msgstr "Enter 6-character code:"
+
+#: lib/auth/use-failure-message.ts:25
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
 
 #: app/(dashboard)/create-organization.tsx:144
 msgid "Enter organization name"
 msgstr "Enter organization name"
 
-#: app/(auth)/verify-code.tsx:162
+#: app/(auth)/verify-code.tsx:155
 msgid "Enter the 6-character verification code sent to your email."
 msgstr "Enter the 6-character verification code sent to your email."
 
-#: app/(auth)/verify-code.tsx:157
+#: app/(auth)/verify-email.tsx:150
+msgid "Enter the code"
+msgstr "Enter the code"
+
+#: app/(auth)/verify-code.tsx:150
 msgid "Enter verification code"
 msgstr "Enter verification code"
+
+#: app/(auth)/forgot-password.tsx:72
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr "Enter your email address and we'll send you a link to reset your password."
 
 #: app/(auth)/sign-in.tsx:267
 msgid "Enter your password"
@@ -220,9 +242,8 @@ msgstr "Epic Stack Mobile"
 msgid "Epic Stack Mobile v1.0.0"
 msgstr "Epic Stack Mobile v1.0.0"
 
-#: app/(auth)/verify-code.tsx:74
-#: app/(auth)/verify-code.tsx:109
-#: app/(auth)/verify-code.tsx:132
+#: app/(auth)/verify-code.tsx:78
+#: app/(auth)/verify-code.tsx:122
 #: app/(dashboard)/create-organization.tsx:67
 #: app/(dashboard)/create-organization.tsx:74
 #: app/(dashboard)/create-organization.tsx:99
@@ -236,10 +257,6 @@ msgstr "Error"
 #: app/(dashboard)/create-organization.tsx:99
 msgid "Failed to create organization"
 msgstr "Failed to create organization"
-
-#: app/(auth)/verify-code.tsx:133
-msgid "Failed to resend verification code. Please try again later."
-msgstr "Failed to resend verification code. Please try again later."
 
 #: app/(dashboard)/organizations.tsx:49
 msgid "Failed to set default organization"
@@ -265,8 +282,8 @@ msgstr "Forgot password functionality will be available soon. Please contact sup
 msgid "Forgot password?"
 msgstr "Forgot password?"
 
+#: app/(auth)/landing.tsx:168
 #: app/(auth)/landing.tsx:171
-#: app/(auth)/landing.tsx:174
 msgid "Get Started"
 msgstr "Get Started"
 
@@ -274,9 +291,9 @@ msgstr "Get Started"
 msgid "Hide password"
 msgstr "Hide password"
 
-#: app/(auth)/forgot-password.tsx:40
-msgid "If an account with that email exists, we've sent you a password reset link."
-msgstr "If an account with that email exists, we've sent you a password reset link."
+#: app/(auth)/forgot-password.tsx:85
+msgid "If an account exists for {requestedFor}, we've sent a link to reset your password. Open it on this phone or any browser. It stays valid for 10 minutes."
+msgstr "If an account exists for {requestedFor}, we've sent a link to reset your password. Open it on this phone or any browser. It stays valid for 10 minutes."
 
 #: app/(auth)/sign-up.tsx:153
 msgid "Join organization"
@@ -304,11 +321,11 @@ msgstr "m@example.com"
 msgid "Manage your logged-in devices"
 msgstr "Manage your logged-in devices"
 
-#: app/(auth)/verify-code.tsx:109
+#: app/(auth)/verify-code.tsx:122
 msgid "No email address provided for resending code."
 msgstr "No email address provided for resending code."
 
-#: app/(auth)/verify-code.tsx:74
+#: app/(auth)/verify-code.tsx:78
 msgid "No email address provided for verification."
 msgstr "No email address provided for verification."
 
@@ -319,7 +336,6 @@ msgstr "No organizations found"
 
 #: app/(auth)/sign-in.tsx:133
 #: app/(auth)/sign-up.tsx:84
-#: app/(auth)/verify-code.tsx:128
 #: app/(dashboard)/create-organization.tsx:93
 #: app/(dashboard)/settings/profile.tsx:56
 #: app/(dashboard)/settings/security.tsx:41
@@ -376,7 +392,7 @@ msgstr "Organizations"
 
 #. placeholder {0}: currentIndex + 1
 #. placeholder {1}: slides.length
-#: app/(auth)/landing.tsx:154
+#: app/(auth)/landing.tsx:151
 msgid "Page {0} of {1}"
 msgstr "Page {0} of {1}"
 
@@ -391,6 +407,14 @@ msgstr "Password change functionality will be available soon."
 #: app/(auth)/sign-in.tsx:183
 msgid "Please email support@example.com for assistance."
 msgstr "Please email support@example.com for assistance."
+
+#: app/(auth)/forgot-password.tsx:34
+msgid "Please enter a valid email address"
+msgstr "Please enter a valid email address"
+
+#: app/(auth)/verify-email.tsx:103
+msgid "Please wait while we verify your email address."
+msgstr "Please wait while we verify your email address."
 
 #: app/(auth)/sign-up.tsx:262
 msgid "Privacy Policy"
@@ -408,15 +432,50 @@ msgstr "Quick Actions"
 msgid "Remember me"
 msgstr "Remember me"
 
-#: app/(auth)/verify-code.tsx:244
+#: app/(auth)/forgot-password.tsx:155
+msgid "Remember your password?"
+msgstr "Remember your password?"
+
+#: app/(auth)/verify-code.tsx:255
 msgid "Resend code"
 msgstr "Resend code"
+
+#: app/(auth)/verify-code.tsx:254
+msgid "Resend code in {secondsLeft}s"
+msgstr "Resend code in {secondsLeft}s"
+
+#: app/(auth)/verify-email.tsx:172
+msgid "Resend verification email"
+msgstr "Resend verification email"
+
+#: app/(auth)/verify-email.tsx:171
+msgid "Resend verification email in {secondsLeft}s"
+msgstr "Resend verification email in {secondsLeft}s"
+
+#: app/(auth)/forgot-password.tsx:69
+msgid "Reset your password"
+msgstr "Reset your password"
 
 #: app/(dashboard)/settings/index.tsx:109
 msgid "Security"
 msgstr "Security"
 
-#: app/(auth)/verify-code.tsx:244
+#: app/(auth)/forgot-password.tsx:102
+msgid "Send again"
+msgstr "Send again"
+
+#: app/(auth)/forgot-password.tsx:99
+msgid "Send again in {secondsLeft}s"
+msgstr "Send again in {secondsLeft}s"
+
+#: app/(auth)/forgot-password.tsx:146
+msgid "Send reset link"
+msgstr "Send reset link"
+
+#: app/(auth)/forgot-password.tsx:101
+#: app/(auth)/forgot-password.tsx:146
+#: app/(auth)/verify-code.tsx:252
+#: app/(auth)/verify-email.tsx:169
 msgid "Sending..."
 msgstr "Sending..."
 
@@ -444,7 +503,7 @@ msgstr "Set Default Organization"
 msgid "Set up a new organization for your team"
 msgstr "Set up a new organization for your team"
 
-#: app/(auth)/landing.tsx:47
+#: app/(auth)/landing.tsx:48
 msgid "Ship faster 🚀"
 msgstr "Ship faster 🚀"
 
@@ -452,8 +511,8 @@ msgstr "Ship faster 🚀"
 msgid "Show password"
 msgstr "Show password"
 
+#: app/(auth)/landing.tsx:91
 #: app/(auth)/landing.tsx:94
-#: app/(auth)/landing.tsx:97
 #: app/(auth)/sign-up.tsx:278
 msgid "Sign in"
 msgstr "Sign in"
@@ -504,6 +563,10 @@ msgstr "Slug can only contain lowercase letters, numbers, and hyphens"
 msgid "Slug must be at least 2 characters"
 msgstr "Slug must be at least 2 characters"
 
+#: lib/auth/use-failure-message.ts:27
+msgid "Something went wrong on our side. Please try again."
+msgstr "Something went wrong on our side. Please try again."
+
 #: app/(dashboard)/create-organization.tsx:89
 #: app/(dashboard)/organizations.tsx:42
 #: app/(dashboard)/settings/profile.tsx:54
@@ -527,13 +590,25 @@ msgstr "Tap to retry"
 msgid "Terms of Service"
 msgstr "Terms of Service"
 
-#: app/(auth)/landing.tsx:32
-#: app/(auth)/landing.tsx:39
-#: app/(auth)/landing.tsx:46
+#: lib/auth/use-failure-message.ts:19
+msgid "That code has expired. Ask for a new one."
+msgstr "That code has expired. Ask for a new one."
+
+#: lib/auth/use-failure-message.ts:17
+msgid "That code isn't right. Check it and try again."
+msgstr "That code isn't right. Check it and try again."
+
+#: app/(auth)/landing.tsx:33
+#: app/(auth)/landing.tsx:40
+#: app/(auth)/landing.tsx:47
 msgid "The easiest way to..."
 msgstr "The easiest way to..."
 
-#: app/(auth)/landing.tsx:33
+#: lib/auth/use-failure-message.ts:23
+msgid "Too many tries. Wait a minute and try again."
+msgstr "Too many tries. Wait a minute and try again."
+
+#: app/(auth)/landing.tsx:34
 msgid "Track what you eat 🍎"
 msgstr "Track what you eat 🍎"
 
@@ -554,6 +629,10 @@ msgstr "Update your account password"
 msgid "URL-friendly identifier (lowercase letters, numbers, hyphens only)"
 msgstr "URL-friendly identifier (lowercase letters, numbers, hyphens only)"
 
+#: app/(auth)/forgot-password.tsx:106
+msgid "Use a different email"
+msgstr "Use a different email"
+
 #: app/(auth)/sign-in.tsx:223
 msgid "Username"
 msgstr "Username"
@@ -562,19 +641,27 @@ msgstr "Username"
 msgid "Username is required"
 msgstr "Username is required"
 
-#: app/(auth)/verify-code.tsx:201
+#: app/(auth)/verify-code.tsx:194
 msgid "Verification code"
 msgstr "Verification code"
 
-#: app/(auth)/verify-code.tsx:228
+#: app/(auth)/verify-code.tsx:235
 msgid "Verify Code"
 msgstr "Verify Code"
 
-#: app/(auth)/verify-code.tsx:272
+#: app/(auth)/verify-email.tsx:120
+msgid "Verify your email"
+msgstr "Verify your email"
+
+#: app/(auth)/verify-code.tsx:283
 msgid "Verifying code..."
 msgstr "Verifying code..."
 
-#: app/(auth)/verify-code.tsx:228
+#: app/(auth)/verify-email.tsx:100
+msgid "Verifying your email..."
+msgstr "Verifying your email..."
+
+#: app/(auth)/verify-code.tsx:235
 msgid "Verifying..."
 msgstr "Verifying..."
 
@@ -586,13 +673,18 @@ msgstr "Version 1.0.0"
 msgid "View All"
 msgstr "View All"
 
-#: app/(auth)/verify-code.tsx:161
+#: app/(auth)/verify-code.tsx:154
 msgid "We've sent a 6-character code to {email}. Enter it below to verify your account."
 msgstr "We've sent a 6-character code to {email}. Enter it below to verify your account."
 
-#: app/(auth)/verify-code.tsx:127
-msgid "We've sent a new verification code to your email address."
-msgstr "We've sent a new verification code to your email address."
+#: app/(auth)/verify-code.tsx:219
+#: app/(auth)/verify-email.tsx:143
+msgid "We've sent a new code to your email."
+msgstr "We've sent a new code to your email."
+
+#: app/(auth)/verify-email.tsx:124
+msgid "We've sent a verification code to {email}. Open the link in the email, or enter the code."
+msgstr "We've sent a verification code to {email}. Open the link in the email, or enter the code."
 
 #: app/(auth)/sign-up.tsx:81
 msgid "We've sent you a verification link to complete your signup."
@@ -614,6 +706,10 @@ msgstr "Welcome back!"
 #: app/(dashboard)/index.tsx:70
 msgid "Working in {0}"
 msgstr "Working in {0}"
+
+#: lib/auth/use-failure-message.ts:21
+msgid "You're offline. Check your connection and try again."
+msgstr "You're offline. Check your connection and try again."
 
 #: app/(auth)/sign-up.tsx:179
 msgid "You've been invited to join an organization. Complete your signup to get started."
