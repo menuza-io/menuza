@@ -226,8 +226,10 @@ export default async function handleRequest(...args: DocRequestArgs) {
 			'Content-Type': 'text/plain; charset=utf-8',
 			'Cache-Control': 'no-store',
 			'Retry-After': '5',
+			[TRACE_ID_HEADER]: traceId,
 		})
 		applySecurityHeaders(headers)
+		logFailedRequest(request, 503, traceId)
 		return new Response('Service Unavailable', { status: 503, headers })
 	}
 	const authenticated = session === 'active'
@@ -237,6 +239,7 @@ export default async function handleRequest(...args: DocRequestArgs) {
 		const headers = new Headers({
 			Location: `/login?${new URLSearchParams({ redirectTo })}`,
 			'Cache-Control': 'no-store',
+			[TRACE_ID_HEADER]: traceId,
 		})
 		applySecurityHeaders(headers)
 		return new Response(null, { status: 302, headers })
@@ -296,10 +299,17 @@ export function logFailedRequest(
 	traceId: string,
 ) {
 	if (status < 500) return
+	let loggedUrl: string
+	try {
+		const parsed = new URL(request.url)
+		loggedUrl = `${parsed.origin}${parsed.pathname}`
+	} catch {
+		loggedUrl = sanitizeUrl(request.url)
+	}
 	logger.error(
 		{
 			traceId,
-			url: sanitizeUrl(request.url),
+			url: loggedUrl,
 			method: request.method,
 			statusCode: status,
 		},

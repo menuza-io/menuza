@@ -2,6 +2,7 @@
 
 // Worker entry for the operator app (Cloudflare Workers).
 import './polyfill-crypto.ts'
+import { withTraceId } from '@repo/common/trace-id'
 import {
 	createContext,
 	createRequestHandler,
@@ -126,9 +127,14 @@ export default {
 		loadContext.set(cloudflareContext, { env, ctx })
 		loadContext.set(executionContext, ctx)
 
-		const response = await requestHandler(request, loadContext)
-		return privateClientCodeModule.filterRouteDiscovery(request, response, {
-			hasSession: hasActiveSession,
-		})
+		const { request: tracedRequest } = withTraceId(request)
+		const response = await requestHandler(tracedRequest, loadContext)
+		return privateClientCodeModule.filterRouteDiscovery(
+			tracedRequest,
+			response,
+			{
+				hasSession: hasActiveSession,
+			},
+		)
 	},
 } satisfies ExportedHandler<Env>

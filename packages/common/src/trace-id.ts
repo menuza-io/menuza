@@ -10,7 +10,7 @@ import * as React from 'react'
 
 export const TRACE_ID_HEADER = 'x-trace-id'
 /** The global the server writes before the app starts, read by the client entry. */
-export const TRACE_ID_GLOBAL = '__MENUZA_TRACE_ID__'
+export const TRACE_ID_GLOBAL = '__APP_TRACE_ID__'
 
 const TRACE_ID_PATTERN = /^[a-f0-9]{16}$/
 

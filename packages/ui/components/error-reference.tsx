@@ -83,6 +83,11 @@ export function ErrorReference({
 			<Button type="button" variant="outline" size="sm" onClick={copy}>
 				{status === 'copied' ? labels.copied : labels.copy}
 			</Button>
+			{status === 'failed' ? (
+				<span className="text-muted-foreground text-xs">
+					{labels.copyFailed}
+				</span>
+			) : null}
 			<span className="sr-only" role="status" aria-live="polite">
 				{status === 'copied'
 					? labels.copied
