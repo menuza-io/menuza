@@ -17,8 +17,10 @@ import {
 	db,
 	eq,
 	inArray,
+	ne,
 	Organization,
 	OrganizationAnnouncement,
+	WebsitePage,
 	WebsiteRedirect,
 } from '@repo/database'
 import { isSafeAnnouncementLink } from '#app/utils/safe-link.ts'
@@ -250,21 +252,39 @@ export async function findPublishedSiteOrganization(options: {
 				eq(OrganizationAnnouncement.isEnabled, true),
 			),
 		)
-	const redirects = await db
-		.select({
-			id: WebsiteRedirect.id,
-			fromPath: WebsiteRedirect.fromPath,
-			toPath: WebsiteRedirect.toPath,
-			statusCode: WebsiteRedirect.statusCode,
-		})
-		.from(WebsiteRedirect)
-		.where(
-			and(
-				eq(WebsiteRedirect.organizationId, organization.id),
-				eq(WebsiteRedirect.isEnabled, true),
+	const [redirects, unpublishedPages] = await Promise.all([
+		db
+			.select({
+				id: WebsiteRedirect.id,
+				fromPath: WebsiteRedirect.fromPath,
+				toPath: WebsiteRedirect.toPath,
+				statusCode: WebsiteRedirect.statusCode,
+			})
+			.from(WebsiteRedirect)
+			.where(
+				and(
+					eq(WebsiteRedirect.organizationId, organization.id),
+					eq(WebsiteRedirect.isEnabled, true),
+				),
 			),
-		)
-	return { ...organization, announcements, redirects }
+		db
+			.select({ slug: WebsitePage.slug })
+			.from(WebsitePage)
+			.where(
+				and(
+					eq(WebsitePage.organizationId, organization.id),
+					ne(WebsitePage.status, 'published'),
+				),
+			),
+	])
+	const unpublishedPaths = unpublishedPages.map((p) =>
+		p.slug.startsWith('/') ? p.slug : `/${p.slug}`,
+	)
+	return {
+		...organization,
+		announcements,
+		redirects: redirectsWithUnpublishedFallback(redirects, unpublishedPaths),
+	}
 }
 
 export function redirectsWithUnpublishedFallback<

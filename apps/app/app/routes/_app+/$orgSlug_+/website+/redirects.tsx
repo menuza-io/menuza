@@ -79,8 +79,11 @@ import {
 } from '#app/utils/organization/permissions.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 import {
+	checkRedirectDestination,
 	isValidRedirectDestination,
 	REDIRECT_DESTINATION_ERROR,
+	REDIRECT_DESTINATION_MESSAGES,
+	siteHostsOf,
 } from '#app/utils/website/redirect-destination.ts'
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
@@ -286,6 +289,21 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		}
 
+		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
+			siteHosts: siteHostsOf(organization),
+		})
+		if (!destinationCheck.ok) {
+			return Response.json(
+				{
+					status: 'error',
+					errors: {
+						toPath: [REDIRECT_DESTINATION_MESSAGES[destinationCheck.code]],
+					},
+				},
+				{ status: 400 },
+			)
+		}
+
 		const fromPath = normalizePath(parsed.data.fromPath)
 		const toPath = normalizePath(parsed.data.toPath)
 
@@ -380,6 +398,21 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		if (!parsed.success) {
 			return Response.json(
 				{ status: 'error', errors: z.flattenError(parsed.error).fieldErrors },
+				{ status: 400 },
+			)
+		}
+
+		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
+			siteHosts: siteHostsOf(organization),
+		})
+		if (!destinationCheck.ok) {
+			return Response.json(
+				{
+					status: 'error',
+					errors: {
+						toPath: [REDIRECT_DESTINATION_MESSAGES[destinationCheck.code]],
+					},
+				},
 				{ status: 400 },
 			)
 		}

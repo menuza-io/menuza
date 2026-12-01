@@ -66,7 +66,13 @@ function hostKey(host: string) {
 }
 
 function isSystemPath(path: string) {
-	const clean = path.split(/[?#]/u)[0]!.toLowerCase().replace(/\/+$/u, '')
+	let pathname = path.split(/[?#]/u)[0]!
+	try {
+		pathname = new URL(path, 'https://example.invalid').pathname
+	} catch {
+		// Fall back to the raw prefix when URL parsing rejects the input.
+	}
+	const clean = pathname.toLowerCase().replace(/\/+$/u, '')
 	return SYSTEM_REDIRECT_PATHS.some(
 		(prefix) => clean === prefix || clean.startsWith(`${prefix}/`),
 	)
