@@ -79,7 +79,18 @@ export function legalRegionFor(input: {
 	// A saudi, british or european address in the text is a good signal too.
 	const address = (input.address ?? '').toLowerCase()
 	if (/saudi|riyadh|jeddah|ksa/u.test(address)) return 'ksa'
-	if (/united kingdom|\buk\b|england|scotland|wales/u.test(address)) return 'uk'
+	if (
+		/united kingdom|\buk\b|england|scotland|wales|northern ireland/u.test(
+			address,
+		)
+	)
+		return 'uk'
+	if (
+		/\b(france|germany|deutschland|spain|españa|italy|italia|netherlands|belgium|austria|ireland|portugal|sweden|denmark|finland|poland|greece|czech|hungary|romania|switzerland|norway|european union|\beu\b)\b/u.test(
+			address,
+		)
+	)
+		return 'eu'
 	return regionOfLocale(input.defaultLocale) ?? 'us'
 }
 
