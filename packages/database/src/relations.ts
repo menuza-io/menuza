@@ -58,6 +58,7 @@ import {
 	OrganizationMediaAsset,
 	WebsitePage,
 	WebsiteVersion,
+	WebsiteScheduledPublish,
 	WebsitePageSection,
 	WebsiteRedirect,
 	WebsiteNotFoundLog,
@@ -822,6 +823,20 @@ export const WebsiteVersionRelations = relations(WebsiteVersion, ({ one }) => ({
 		references: [Organization.id],
 	}),
 }))
+
+export const WebsiteScheduledPublishRelations = relations(
+	WebsiteScheduledPublish,
+	({ one }) => ({
+		createdBy: one(User, {
+			fields: [WebsiteScheduledPublish.createdById],
+			references: [User.id],
+		}),
+		page: one(WebsitePage, {
+			fields: [WebsiteScheduledPublish.pageId],
+			references: [WebsitePage.id],
+		}),
+	}),
+)
 
 export const WebsitePageSectionRelations = relations(
 	WebsitePageSection,
