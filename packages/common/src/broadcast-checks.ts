@@ -213,6 +213,9 @@ export const MIN_LATE_AFTER_MINUTES = 60
 export const MAX_LATE_AFTER_MINUTES = 72 * 60
 
 export function clampLateAfterMinutes(value: unknown): number {
+	if (value == null || (typeof value === 'string' && value.trim() === '')) {
+		return DEFAULT_LATE_AFTER_MINUTES
+	}
 	const minutes = typeof value === 'number' ? value : Number(value)
 	if (!Number.isFinite(minutes)) return DEFAULT_LATE_AFTER_MINUTES
 	return Math.min(
