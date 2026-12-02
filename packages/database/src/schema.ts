@@ -2516,6 +2516,9 @@ export const Organization = sqliteTable(
 		siteIconKey: text(),
 		siteHeaderConfig: text(),
 		siteFooterConfig: text(),
+		draftHeaderConfig: text(),
+		draftFooterConfig: text(),
+		draftSiteTheme: text(),
 		stripeConnectAccountId: text(),
 		stripeConnectChargesEnabled: integer({ mode: 'boolean' })
 			.default(false)
@@ -3707,3 +3710,58 @@ export const SsoFailureNotice = sqliteTable('SsoFailureNotice', {
 	lastNotifiedAt: integer({ mode: 'timestamp_ms' }).notNull(),
 	lastErrorType: text().notNull(),
 })
+
+export const WebsiteVersion = sqliteTable(
+	'WebsiteVersion',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		/** Null for `chrome` and `theme`. */
+		pageId: text(),
+		/** `page`, `chrome` or `theme`. */
+		kind: text().notNull(),
+		/** The page's title and slug when it was published (shown after deletion). */
+		title: text(),
+		slug: text(),
+		/**
+		 * JSON. Page: the sections array the site serves. Chrome:
+		 * `{ header, footer }` (config strings). Theme: the theme config string.
+		 */
+		snapshot: text().notNull(),
+		contentHash: text().notNull(),
+		/** JSON counts of what changed against the version before it. */
+		summary: text(),
+		publishedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		publishedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		/** The version this one was restored from, when its draft came from one. */
+		restoredFromId: text(),
+		/** Set when the page was deleted; the purge job uses it. */
+		deletedAt: integer({ mode: 'timestamp_ms' }),
+	},
+	(table) => [
+		index('WebsiteVersion_organizationId_pageId_publishedAt_idx').on(
+			table.organizationId,
+			table.pageId,
+			table.publishedAt,
+		),
+		index('WebsiteVersion_organizationId_kind_publishedAt_idx').on(
+			table.organizationId,
+			table.kind,
+			table.publishedAt,
+		),
+		index('WebsiteVersion_deletedAt_idx').on(table.deletedAt),
+	],
+)
