@@ -327,6 +327,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		})
 	}
 
+	// Sample before `next()` so a boundary that falls during render is not
+	// skipped when clamping Cache-Control afterwards.
+	const renderStartedAt = Date.now()
 	// `next(path)` rewrites without re-running this middleware. `context.rewrite()`
 	// would start a new render, reset locals, and serve the default locale.
 	const response =
@@ -337,7 +340,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	const now = Date.now()
 	const htmlCacheControl = cacheHtml
 		? cacheControlBeforeBoundary(
-				nextAnnouncementBoundary(organization?.announcements ?? [], now),
+				nextAnnouncementBoundary(
+					organization?.announcements ?? [],
+					renderStartedAt,
+				),
 				now,
 				{ maxAge: 60, staleWhileRevalidate: 300 },
 			)
@@ -351,7 +357,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		response.status === 200 ? htmlCacheControl : undefined,
 	)
 
-	if (cache && cacheHtml && secured.status === 200) {
+	if (
+		cache &&
+		cacheHtml &&
+		secured.status === 200 &&
+		htmlCacheControl !== 'no-store'
+	) {
 		waitUntil(context, cache.put(cacheKey, secured.clone()))
 	}
 
