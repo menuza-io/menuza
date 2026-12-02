@@ -158,13 +158,17 @@ export async function scheduleWebsitePublish(input: {
 			}),
 		])
 	} catch (error) {
-		const message = error instanceof Error ? error.message : String(error)
-		if (
-			/UNIQUE constraint failed|WebsiteScheduledPublish_active_scope_key/i.test(
-				message,
-			)
-		) {
-			return { ok: false, error: 'publish_in_progress' }
+		let cur: unknown = error
+		while (cur) {
+			const msg = cur instanceof Error ? cur.message : String(cur)
+			if (
+				/UNIQUE constraint failed|WebsiteScheduledPublish_active_scope_key/i.test(
+					msg,
+				)
+			) {
+				return { ok: false, error: 'publish_in_progress' }
+			}
+			cur = cur instanceof Error ? cur.cause : null
 		}
 		throw error
 	}
