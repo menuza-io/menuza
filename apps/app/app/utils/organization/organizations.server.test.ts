@@ -1,4 +1,5 @@
 import { auditService, AuditAction } from '@repo/audit'
+import { Organization } from '@repo/database'
 import type * as DatabaseModule from '@repo/database'
 import { logger } from '@repo/observability'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -271,7 +272,9 @@ describe('createOrganization', () => {
 			slug: 'acme',
 			dataRegion: 'us',
 		})
-		expect(mockDb.delete).toHaveBeenCalledOnce()
+		expect(
+			mockDb.delete.mock.calls.filter(([table]) => table === Organization),
+		).toHaveLength(1)
 		expect(auditService.log).not.toHaveBeenCalled()
 	})
 
@@ -290,7 +293,9 @@ describe('createOrganization', () => {
 
 		expect(provisionTenantDatabase).toHaveBeenCalledOnce()
 		expect(deprovisionTenantDatabase).toHaveBeenCalledOnce()
-		expect(mockDb.delete).toHaveBeenCalledOnce()
+		expect(
+			mockDb.delete.mock.calls.filter(([table]) => table === Organization),
+		).toHaveLength(1)
 		expect(auditService.log).not.toHaveBeenCalled()
 	})
 
@@ -310,8 +315,9 @@ describe('createOrganization', () => {
 			} else {
 				failReadinessUpdate(originalError)
 			}
-			mockDb.delete.mockImplementationOnce(() => {
-				throw deleteError
+			mockDb.delete.mockImplementation((table: unknown) => {
+				if (table === Organization) throw deleteError
+				return { where: vi.fn().mockResolvedValue(undefined) }
 			})
 			const warning = vi.spyOn(logger, 'warn').mockImplementation(() => {})
 
