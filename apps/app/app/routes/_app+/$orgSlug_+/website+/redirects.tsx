@@ -78,9 +78,13 @@ import {
 	ORG_PERMISSIONS,
 } from '#app/utils/organization/permissions.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
+import { resolveSitesOrigin } from '#app/utils/sites/sites-origin.server.ts'
 import {
+	checkRedirectDestination,
 	isValidRedirectDestination,
 	REDIRECT_DESTINATION_ERROR,
+	REDIRECT_DESTINATION_MESSAGES,
+	siteHostsOf,
 } from '#app/utils/website/redirect-destination.ts'
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
@@ -228,11 +232,7 @@ async function detectRedirectCycle(
 
 const CreateRedirectSchema = z.object({
 	fromPath: z.string().trim().min(1, 'Source path is required'),
-	toPath: z
-		.string()
-		.trim()
-		.min(1, 'Destination is required')
-		.refine(isValidRedirectDestination, REDIRECT_DESTINATION_ERROR),
+	toPath: z.string().trim().min(1, 'Destination is required'),
 	statusCode: z.coerce
 		.number()
 		.refine((val) => val === 301 || val === 302, 'Must be 301 or 302'),
@@ -242,11 +242,7 @@ const CreateRedirectSchema = z.object({
 const UpdateRedirectSchema = z.object({
 	id: z.string().min(1),
 	fromPath: z.string().trim().min(1, 'Source path is required'),
-	toPath: z
-		.string()
-		.trim()
-		.min(1, 'Destination is required')
-		.refine(isValidRedirectDestination, REDIRECT_DESTINATION_ERROR),
+	toPath: z.string().trim().min(1, 'Destination is required'),
 	statusCode: z.coerce
 		.number()
 		.refine((val) => val === 301 || val === 302, 'Must be 301 or 302'),
@@ -282,6 +278,32 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		if (!parsed.success) {
 			return Response.json(
 				{ status: 'error', errors: z.flattenError(parsed.error).fieldErrors },
+				{ status: 400 },
+			)
+		}
+
+		const platformHost = new URL(
+			resolveSitesOrigin({
+				slug: organization.slug,
+				customDomain: null,
+				baseUrl: request.url,
+			}),
+		).hostname
+		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
+			siteHosts: siteHostsOf({
+				slug: organization.slug,
+				customDomain: organization.customDomain,
+				platformHost,
+			}),
+		})
+		if (!destinationCheck.ok) {
+			return Response.json(
+				{
+					status: 'error',
+					errors: {
+						toPath: [REDIRECT_DESTINATION_MESSAGES[destinationCheck.code]],
+					},
+				},
 				{ status: 400 },
 			)
 		}
@@ -380,6 +402,32 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		if (!parsed.success) {
 			return Response.json(
 				{ status: 'error', errors: z.flattenError(parsed.error).fieldErrors },
+				{ status: 400 },
+			)
+		}
+
+		const platformHost = new URL(
+			resolveSitesOrigin({
+				slug: organization.slug,
+				customDomain: null,
+				baseUrl: request.url,
+			}),
+		).hostname
+		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
+			siteHosts: siteHostsOf({
+				slug: organization.slug,
+				customDomain: organization.customDomain,
+				platformHost,
+			}),
+		})
+		if (!destinationCheck.ok) {
+			return Response.json(
+				{
+					status: 'error',
+					errors: {
+						toPath: [REDIRECT_DESTINATION_MESSAGES[destinationCheck.code]],
+					},
+				},
 				{ status: 400 },
 			)
 		}
