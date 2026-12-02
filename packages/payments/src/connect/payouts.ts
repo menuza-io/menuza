@@ -156,16 +156,28 @@ export async function fetchStripeConnectPayoutDetail(
 	connectedAccountId: string,
 	payoutId: string,
 ): Promise<ProviderPayoutDetail> {
-	const [payout, txns] = await Promise.all([
-		stripe.payouts.retrieve(payoutId, { stripeAccount: connectedAccountId }),
-		stripe.balanceTransactions.list(
-			{ payout: payoutId, limit: 100, expand: ['data.source'] },
+	const payout = await stripe.payouts.retrieve(payoutId, {
+		stripeAccount: connectedAccountId,
+	})
+	const allTxns: Stripe.BalanceTransaction[] = []
+	let startingAfter: string | undefined
+	for (let page = 0; page < 50; page++) {
+		const pageResult = await stripe.balanceTransactions.list(
+			{
+				payout: payoutId,
+				limit: 100,
+				expand: ['data.source'],
+				...(startingAfter ? { starting_after: startingAfter } : {}),
+			},
 			{ stripeAccount: connectedAccountId },
-		),
-	])
+		)
+		allTxns.push(...pageResult.data)
+		if (!pageResult.has_more || pageResult.data.length === 0) break
+		startingAfter = pageResult.data.at(-1)?.id
+	}
 
 	const transactions: ProviderPayoutTransaction[] = []
-	for (const bt of txns.data) {
+	for (const bt of allTxns) {
 		if (bt.type === 'payout') continue
 		const src =
 			bt.source && typeof bt.source === 'object'

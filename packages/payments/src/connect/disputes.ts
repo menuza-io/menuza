@@ -32,18 +32,20 @@ export function mapStripeDisputeToControlPlane(
 	if (
 		dispute.status === 'warning_needs_response' ||
 		dispute.status === 'warning_under_review' ||
-		dispute.status === 'warning_closed'
+		dispute.status === 'warning_closed' ||
+		(dispute.status as string) === 'prevented'
 	) {
 		return null
 	}
-	const status: ControlPlaneDisputeStatus =
-		dispute.status === 'won'
-			? 'won'
-			: dispute.status === 'lost'
-				? 'lost'
-				: dispute.status === 'under_review'
-					? 'under_review'
-					: 'needs_response'
+	if (
+		dispute.status !== 'won' &&
+		dispute.status !== 'lost' &&
+		dispute.status !== 'under_review' &&
+		dispute.status !== 'needs_response'
+	) {
+		return null
+	}
+	const status: ControlPlaneDisputeStatus = dispute.status
 
 	const paymentId =
 		typeof dispute.payment_intent === 'string'
@@ -62,7 +64,10 @@ export function mapStripeDisputeToControlPlane(
 
 	const charge =
 		dispute.charge && typeof dispute.charge === 'object' ? dispute.charge : null
-	const alreadyRefunded = Boolean(charge?.refunded)
+	const alreadyRefunded = Boolean(
+		charge?.refunded ||
+		(typeof charge?.amount_refunded === 'number' && charge.amount_refunded > 0),
+	)
 
 	return {
 		provider: 'connect',
@@ -206,18 +211,22 @@ export async function submitProviderDisputeEvidence(input: {
 					id: string,
 					body: Record<string, unknown>,
 				) => Promise<unknown>
+				submit?: (id: string) => Promise<unknown>
 				submitEvidence?: (id: string) => Promise<unknown>
 			}
 		}
 	).disputes
-	if (disputesApi?.provideEvidence) {
-		await disputesApi.provideEvidence(input.providerDisputeId, {
-			proof_of_delivery_or_service_text: uncategorizedText,
-		})
+	if (!disputesApi?.provideEvidence) {
+		throw new Error('Checkout disputes client does not support provideEvidence')
 	}
-	if (disputesApi?.submitEvidence) {
-		await disputesApi.submitEvidence(input.providerDisputeId)
+	await disputesApi.provideEvidence(input.providerDisputeId, {
+		proof_of_delivery_or_service_text: uncategorizedText,
+	})
+	const submitFn = disputesApi.submit ?? disputesApi.submitEvidence
+	if (!submitFn) {
+		throw new Error('Checkout disputes client does not support submit')
 	}
+	await submitFn.call(disputesApi, input.providerDisputeId)
 	return { submitted: true, providerDisputeId: input.providerDisputeId }
 }
 
