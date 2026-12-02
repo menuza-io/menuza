@@ -66,6 +66,11 @@ const workflows = [
 		name: 'note-comment-workflow',
 		critical: false,
 	},
+	{
+		id: 'sso-failure-workflow',
+		name: 'sso-failure-workflow',
+		critical: false,
+	},
 ]
 
 // Time clock alerts: only offered to members who can actually receive them
