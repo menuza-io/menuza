@@ -25,7 +25,9 @@ import {
 	skipLaunchStep,
 } from './launch.server.ts'
 
-const billing = vi.hoisted(() => ({ sync: vi.fn(async () => undefined) }))
+const billing = vi.hoisted(() => ({
+	sync: vi.fn(async (..._args: [string, ...unknown[]]) => undefined),
+}))
 vi.mock('#app/utils/billing/location-billing.server.ts', () => ({
 	syncLocationBilling: billing.sync,
 }))

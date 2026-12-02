@@ -813,6 +813,7 @@ export default function CreateOrganizationPage() {
 						<SubscriptionStep
 							orgId={orgId}
 							plansAndPrices={plansAndPrices}
+							perLocationBilling={perLocationBilling}
 							actionData={actionData}
 						/>
 					)}
@@ -1124,10 +1125,12 @@ function Step1({ actionData }: { actionData: any }) {
 function SubscriptionStep({
 	orgId,
 	plansAndPrices,
+	perLocationBilling,
 	actionData,
 }: {
 	orgId: string
 	plansAndPrices: Awaited<ReturnType<typeof getPlansAndPrices>>
+	perLocationBilling: boolean
 	actionData: any
 }) {
 	const [form] = useForm({
