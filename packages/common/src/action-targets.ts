@@ -107,7 +107,11 @@ export function validateActionUrl(
 	if (ownHosts.some((own) => hostMatches(host, own))) {
 		return { ok: false, error: 'own_domain' }
 	}
-	return { ok: true, url: url.toString() }
+	const normalized = url.toString()
+	if (normalized.length > MAX_ACTION_URL_LENGTH) {
+		return { ok: false, error: 'invalid_url' }
+	}
+	return { ok: true, url: normalized }
 }
 
 /** A stored value, read defensively: anything unreadable means Menuza. */
@@ -280,12 +284,11 @@ export function resolveActionHref(
 export function actionReplacedEverywhere(
 	targets: PublicActionTargets,
 	kind: ActionKind,
-	locationIds: readonly string[] = [],
+	locationIds?: readonly string[],
 ) {
 	if (targets.organization[kind]?.mode !== 'external') return false
-	return !locationIds.some(
-		(id) => targets.locations[id]?.[kind]?.mode === 'menuza',
-	)
+	const ids = locationIds ?? Object.keys(targets.locations)
+	return !ids.some((id) => targets.locations[id]?.[kind]?.mode === 'menuza')
 }
 
 /** Whether a page of our site should be left out of search and the sitemap. */

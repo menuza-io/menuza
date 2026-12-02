@@ -616,9 +616,12 @@ export function resolveLink(
 		return { kind: 'web', url: url.toString(), reason: 'other_host' }
 	}
 	const fragment = parseFragment(url.hash)
+	const stripTrailing = (p: string) =>
+		p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p
+	const normalizedPath = stripTrailing(url.pathname)
 	const candidates = [
-		url.pathname,
-		url.pathname.replace(LOCALE_PREFIX, '') || '/',
+		normalizedPath,
+		stripTrailing(normalizedPath.replace(LOCALE_PREFIX, '') || '/'),
 	]
 	for (const type of GUEST_TYPES_BY_SPECIFICITY) {
 		const def: GuestLinkDef = GUEST_LINK_TYPES[type]
@@ -654,13 +657,13 @@ export function resolveLink(
 		)
 		const isTrackingKey = (key: string) =>
 			/^utm_/i.test(key) ||
-			['fbclid', 'gclid', 'msclkid', 'mc_cid', 'mc_eid'].includes(
+			['src', 'fbclid', 'gclid', 'msclkid', 'mc_cid', 'mc_eid'].includes(
 				key.toLowerCase(),
 			)
 		const stray = [...url.searchParams.keys()].some(
 			(key) => !knownKeys.has(key) && !isTrackingKey(key),
 		)
-		if (stray && type !== 'menu_home') continue
+		if (stray) continue
 		const web = url.toString()
 		if (!def.platforms.includes(context.platform) || def.appRoute === null) {
 			return {

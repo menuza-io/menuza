@@ -57,7 +57,27 @@ export const sitePopupInputSchema = z
 				message: 'Scroll is a percent between 1 and 100.',
 			})
 		}
-		if (value.startsAt && value.endsAt && value.endsAt <= value.startsAt) {
+		if (value.startsAt && !Number.isFinite(Date.parse(value.startsAt))) {
+			context.addIssue({
+				code: 'custom',
+				path: ['startsAt'],
+				message: 'Invalid start timestamp.',
+			})
+		}
+		if (value.endsAt && !Number.isFinite(Date.parse(value.endsAt))) {
+			context.addIssue({
+				code: 'custom',
+				path: ['endsAt'],
+				message: 'Invalid end timestamp.',
+			})
+		}
+		if (
+			value.startsAt &&
+			value.endsAt &&
+			Number.isFinite(Date.parse(value.startsAt)) &&
+			Number.isFinite(Date.parse(value.endsAt)) &&
+			Date.parse(value.endsAt) <= Date.parse(value.startsAt)
+		) {
 			context.addIssue({
 				code: 'custom',
 				path: ['endsAt'],
@@ -151,7 +171,11 @@ export function popupExcludedPath(pathname: string): boolean {
 	const [first, second] = withoutLocale(pathSegments(pathname))
 	if (!first) return false
 	if (EXCLUDED_FIRST_SEGMENTS.has(first)) return true
-	return Boolean(second && EXCLUDED_NESTED[first]?.has(second))
+	return Boolean(
+		second &&
+		Object.prototype.hasOwnProperty.call(EXCLUDED_NESTED, first) &&
+		EXCLUDED_NESTED[first]?.has(second),
+	)
 }
 
 export function popupPageKey(
