@@ -209,6 +209,21 @@
       "types": "./src/legal/index.ts",
       "import": "./src/legal/index.ts",
       "default": "./src/legal/index.ts"
+    },
+    "./broadcast-checks": {
+      "types": "./src/broadcast-checks.ts",
+      "import": "./src/broadcast-checks.ts",
+      "default": "./src/broadcast-checks.ts"
+    },
+    "./email-boilerplate": {
+      "types": "./src/email-boilerplate.ts",
+      "import": "./src/email-boilerplate.ts",
+      "default": "./src/email-boilerplate.ts"
+    },
+    "./marketing-notify": {
+      "types": "./src/marketing-notify.ts",
+      "import": "./src/marketing-notify.ts",
+      "default": "./src/marketing-notify.ts"
     }
   },
   "scripts": {
