@@ -14,6 +14,7 @@ import {
 	WebsiteScheduledPublish,
 } from '@repo/database'
 import { sql } from 'drizzle-orm'
+import { ENV } from 'varlock/env'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 import {
 	insertVersionStatement,
@@ -177,8 +178,8 @@ export async function scheduleWebsitePublish(input: {
 }
 
 async function wakeWebsitePublisherAt(scheduleId: string, runAt: Date) {
-	const workerUrl = process.env.WORKFLOW_WORKER_URL?.trim()
-	const token = process.env.INTERNAL_COMMAND_TOKEN?.trim()
+	const workerUrl = ENV.JOBS_CRON_WORKER_URL?.trim()
+	const token = ENV.INTERNAL_COMMAND_TOKEN?.trim()
 	if (!workerUrl || !token) return
 	try {
 		await fetch(
