@@ -416,7 +416,7 @@ function validIds(spec: ProviderSpec, ids: unknown): ids is EmbedIds {
 	if (!ids || typeof ids !== 'object' || Array.isArray(ids)) return false
 	const entries = Object.entries(ids as Record<string, unknown>)
 	if (entries.length === 0 || entries.length > 4) return false
-	return entries.every(([key, value]) => {
+	const allValid = entries.every(([key, value]) => {
 		if (!Object.prototype.hasOwnProperty.call(spec.idPatterns, key))
 			return false
 		const pattern = spec.idPatterns[key]
@@ -424,6 +424,10 @@ function validIds(spec: ProviderSpec, ids: unknown): ids is EmbedIds {
 			pattern !== undefined && typeof value === 'string' && pattern.test(value)
 		)
 	})
+	if (!allValid) return false
+	const typed = ids as EmbedIds
+	if (spec.frameSrc(typed).includes('undefined')) return false
+	return true
 }
 
 export type ParsedEmbed =

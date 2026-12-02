@@ -131,8 +131,8 @@ export function buildStoryboard(input: {
 	photoCount: number
 }): Storyboard {
 	const n = Math.max(
-		HERO_VIDEO_MIN_PHOTOS,
-		Math.min(HERO_VIDEO_MAX_PHOTOS, input.photoCount),
+		1,
+		Math.min(HERO_VIDEO_MAX_PHOTOS, Math.floor(input.photoCount)),
 	)
 	const durationS = heroVideoDuration(input.style, n)
 	// Quick cuts cycle through the photos until the clip is full.
