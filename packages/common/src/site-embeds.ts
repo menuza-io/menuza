@@ -240,13 +240,14 @@ const PROVIDERS: Record<EmbedProvider, ProviderSpec> = {
 			}
 			if (!hostIs(url.hostname, 'youtube.com', 'youtube-nocookie.com'))
 				return null
-			const list = url.searchParams.get('list')
-			if (list && /^[A-Za-z0-9_-]{10,64}$/u.test(list))
-				return { playlist: list }
 			const watch = url.searchParams.get('v')
 			if (watch && /^[A-Za-z0-9_-]{11}$/u.test(watch)) return { video: watch }
 			const embed = /^\/embed\/([A-Za-z0-9_-]{11})$/u.exec(url.pathname)
-			return embed ? { video: embed[1]! } : null
+			if (embed) return { video: embed[1]! }
+			const list = url.searchParams.get('list')
+			if (list && /^[A-Za-z0-9_-]{10,64}$/u.test(list))
+				return { playlist: list }
+			return null
 		},
 		frameSrc: (ids) =>
 			ids.playlist
