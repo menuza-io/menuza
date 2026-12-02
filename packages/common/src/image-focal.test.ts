@@ -111,7 +111,7 @@ describe('delivery crops', () => {
 	const url = '/resources/images?mediaId=abc123&v=5'
 	it('hands a delivery platform a crop around the focal point', () => {
 		expect(focalCropUrl(url, { x: 0, y: 0 })).toBe(
-			`${url}&fit=cover&w=1200&h=1200&fp=0,0`,
+			`${url}&fit=cover&w=1200&h=1200&fp=0%2C0`,
 		)
 	})
 	it('leaves a photo without a point, or a foreign address, unchanged', () => {

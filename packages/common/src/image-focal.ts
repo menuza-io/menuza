@@ -105,8 +105,17 @@ export function coverCropRect(input: {
 	const source = sourceWidth / sourceHeight
 	let width = sourceWidth
 	let height = sourceHeight
-	if (source > target) width = Math.round(sourceHeight * target)
-	else height = Math.round(sourceWidth / target)
+	if (source > target) {
+		width = Math.min(
+			sourceWidth,
+			Math.max(1, Math.round(sourceHeight * target)),
+		)
+	} else {
+		height = Math.min(
+			sourceHeight,
+			Math.max(1, Math.round(sourceWidth / target)),
+		)
+	}
 	const point = input.focal
 		? (normalizeFocalPoint(input.focal.x, input.focal.y) ?? CENTER_FOCAL_POINT)
 		: CENTER_FOCAL_POINT
@@ -147,9 +156,29 @@ export function focalCropUrl(
 ): string | null {
 	if (!url) return null
 	const clean = point ? normalizeFocalPoint(point.x, point.y) : null
-	if (!clean || !/[?&]mediaId=/.test(url)) return url
-	const joiner = url.includes('?') ? '&' : '?'
-	return `${url}${joiner}fit=cover&w=${size}&h=${size}&fp=${formatFocalPoint(clean)}`
+	if (!clean) return url
+	const isAbsolute = /^https?:\/\//i.test(url)
+	let parsed: URL
+	try {
+		parsed = isAbsolute
+			? new URL(url)
+			: new URL(url, 'https://placeholder.invalid')
+	} catch {
+		return url
+	}
+	if (
+		parsed.pathname !== '/resources/images' ||
+		!parsed.searchParams.get('mediaId')
+	) {
+		return url
+	}
+	parsed.searchParams.set('fit', 'cover')
+	parsed.searchParams.set('w', String(size))
+	parsed.searchParams.set('h', String(size))
+	parsed.searchParams.set('fp', formatFocalPoint(clean))
+	return isAbsolute
+		? parsed.toString()
+		: `${parsed.pathname}${parsed.search}${parsed.hash}`
 }
 
 /** The library asset id inside a `/resources/images?mediaId=...` address. */
