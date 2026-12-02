@@ -46,6 +46,11 @@ import {
 	type SsoReasonKind,
 } from '#app/utils/sso/sso-alerts.ts'
 import { staffingAlertCopy } from '#app/utils/staffing/alert-copy.ts'
+import {
+	websiteAlertCopy,
+	websiteAlertKindFromNotificationType,
+	websiteAlertPath,
+} from '#app/utils/website/website-alerts.ts'
 
 interface Notification {
 	id: string
@@ -129,8 +134,18 @@ function NotificationItem({
 			}
 		: null
 
+	const websiteKind = websiteAlertKindFromNotificationType(notification.type)
+	const websiteAlert = websiteKind
+		? websiteAlertCopy(
+				websiteKind,
+				typeof payload?.pageTitle === 'string' ? payload.pageTitle : null,
+				_,
+			)
+		: null
+
 	const subject =
 		ssoAlert?.subject ??
+		websiteAlert?.subject ??
 		printAlert?.subject ??
 		staffing?.subject ??
 		(notification.type === 'mention'
@@ -138,6 +153,7 @@ function NotificationItem({
 			: `**${payload?.commenterName || 'Someone'}** commented on your note`)
 	const body =
 		ssoAlert?.body ??
+		websiteAlert?.body ??
 		printAlert?.body ??
 		staffing?.body ??
 		payload?.commentContent ??
@@ -149,6 +165,12 @@ function NotificationItem({
 		}
 		if (ssoFailure && typeof payload?.orgSlug === 'string') {
 			void navigate(`/${payload.orgSlug}${ssoAlertPath()}`)
+		} else if (websiteKind && typeof payload?.orgSlug === 'string') {
+			void navigate(
+				`/${payload.orgSlug}${websiteAlertPath(
+					typeof payload?.pageId === 'string' ? payload.pageId : null,
+				)}`,
+			)
 		} else if (
 			printKind &&
 			typeof payload?.orgSlug === 'string' &&

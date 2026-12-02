@@ -3765,3 +3765,57 @@ export const WebsiteVersion = sqliteTable(
 		index('WebsiteVersion_deletedAt_idx').on(table.deletedAt),
 	],
 )
+
+export const WebsiteScheduledPublish = sqliteTable(
+	'WebsiteScheduledPublish',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		pageId: text().references(() => WebsitePage.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+		scopeKey: text().notNull(),
+		/** `page` or `site`. */
+		kind: text().notNull(),
+		snapshot: text().notNull(),
+		runAt: integer({ mode: 'timestamp_ms' }).notNull(),
+		/** `scheduled`, `running`, `done`, `cancelled` or `failed`. */
+		status: text().default('scheduled').notNull(),
+		attempts: integer().default(0).notNull(),
+		lastError: text(),
+		createdById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		claimedAt: integer({ mode: 'timestamp_ms' }),
+		completedAt: integer({ mode: 'timestamp_ms' }),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('WebsiteScheduledPublish_active_scope_key')
+			.on(table.organizationId, table.scopeKey)
+			.where(sql`${table.status} IN ('scheduled', 'running')`),
+		index('WebsiteScheduledPublish_status_runAt_idx').on(
+			table.status,
+			table.runAt,
+		),
+		index('WebsiteScheduledPublish_organizationId_idx').on(
+			table.organizationId,
+		),
+	],
+)

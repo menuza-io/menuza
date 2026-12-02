@@ -110,7 +110,8 @@ export type SuggestionView = z.infer<typeof suggestionViewSchema>
 // Removing caller numbers and names
 // ---------------------------------------------------------------------------
 
-const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu
+const EMAIL =
+	/(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}.-]{1,253}\.[\p{L}]{2,24}/gu
 /** A run of digits with the usual separators: `+1 (212) 555-1234`, `212.555.1234`. */
 const NUMBER_RUN = /(?<![\p{L}\p{N}])\+?\d[\d\s().-]{4,}\d(?![\p{L}\p{N}])/gu
 const SPOKEN_DIGITS = [

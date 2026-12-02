@@ -6,6 +6,11 @@ import {
 } from './social-post-workflow'
 import { StorageMigrationWorkflow } from './storage-migration-workflow'
 import type { MarketingJourneyWorkflowParams } from './types'
+import {
+	WEBSITE_PUBLISH_PATH,
+	WebsitePublishWorkflow,
+	type WebsitePublishWorkflowParams,
+} from './website-publish-workflow'
 
 export interface Env {
 	APP_BASE_URL: string
@@ -15,12 +20,16 @@ export interface Env {
 	STORAGE_MIGRATION_WORKFLOW: Workflow<{ migrationId: string }>
 	MARKETING_JOURNEY_WORKFLOW: Workflow<MarketingJourneyWorkflowParams>
 	SOCIAL_POST_WORKFLOW: Workflow<SocialPostWorkflowParams>
+	WEBSITE_PUBLISH_WORKFLOW?: Workflow<WebsitePublishWorkflowParams>
 }
 
 // The Workers free plan allows five cron triggers per Worker, so daily jobs
 // share a trigger instead of each getting its own.
 export const JOB_ROUTES: Record<string, readonly string[]> = {
-	'0 2 * * *': ['/resources/jobs/audit-log-archival'],
+	'0 2 * * *': [
+		'/resources/jobs/audit-log-archival',
+		'/resources/jobs/website-version-prune',
+	],
 	'0 3 * * *': [
 		'/resources/jobs/mcp-token-cleanup',
 		'/resources/jobs/job-postings-expiry',
@@ -414,6 +423,67 @@ export default {
 		}
 
 		// =========================================================================
+		// Website Publish Workflow: wake the App when a scheduled publish is due
+		// POST /workflows/website-publish/start  { scheduleId, runAt }
+		// =========================================================================
+		if (
+			(pathname === '/workflows/website-publish/start' ||
+				pathname === '/api/workflows/website-publish/start') &&
+			request.method === 'POST'
+		) {
+			const unauthorized = await requireInternalAuth(request, env)
+			if (unauthorized) return unauthorized
+			if (!env.WEBSITE_PUBLISH_WORKFLOW) {
+				return Response.json(
+					{ error: 'Website publish workflow is not configured' },
+					{ status: 503 },
+				)
+			}
+
+			const body = ((await request.json().catch(() => ({}))) || {}) as {
+				scheduleId?: unknown
+				runAt?: unknown
+			}
+			const scheduleId =
+				typeof body.scheduleId === 'string' ? body.scheduleId : ''
+			const runAt =
+				typeof body.runAt === 'string' ? new Date(body.runAt) : new Date('')
+			if (
+				!/^[a-z0-9]{8,64}$/i.test(scheduleId) ||
+				Number.isNaN(runAt.getTime())
+			) {
+				return Response.json(
+					{ error: 'scheduleId and runAt are required' },
+					{ status: 400 },
+				)
+			}
+			if (runAt.getTime() - Date.now() > SOCIAL_POST_MAX_LEAD_MS) {
+				return Response.json(
+					{ error: 'runAt is too far ahead to wait for' },
+					{ status: 400 },
+				)
+			}
+
+			const instanceId = `website-${scheduleId}-${runAt.getTime()}`
+			try {
+				const instance = await env.WEBSITE_PUBLISH_WORKFLOW.create({
+					id: instanceId,
+					params: { scheduleId, runAt: runAt.toISOString() },
+				})
+				return Response.json({ success: true, instanceId: instance.id })
+			} catch (err) {
+				const message = err instanceof Error ? err.message : String(err)
+				if (/already[ _]exists/i.test(message)) {
+					return Response.json({ success: true, instanceId })
+				}
+				return Response.json(
+					{ error: 'Failed to start website publish workflow', message },
+					{ status: 500 },
+				)
+			}
+		}
+
+		// =========================================================================
 		// 3. Marketing Journey Workflow: Cancel / Terminate
 		// POST /api/workflows/marketing-journey/:instanceId/cancel
 		// POST /workflows/marketing-journey/:instanceId/cancel
@@ -510,6 +580,10 @@ export default {
 					'Impersonation cleanup',
 					(jobEnv: Env) => invokeJob(jobEnv, IMPERSONATION_CLEANUP_PATH),
 				],
+				[
+					'Website publish sweep',
+					(jobEnv: Env) => invokeJob(jobEnv, WEBSITE_PUBLISH_PATH),
+				],
 			] as const) {
 				ctx.waitUntil(
 					run(env).catch((error) => {
@@ -549,4 +623,5 @@ export {
 	StorageMigrationWorkflow,
 	MarketingJourneyWorkflow,
 	SocialPostWorkflow,
+	WebsitePublishWorkflow,
 }

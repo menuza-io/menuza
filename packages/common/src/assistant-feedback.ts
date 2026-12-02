@@ -101,7 +101,8 @@ export const assistantFeedbackWithdrawSchema = z.object({
 // Masking guest details
 // ---------------------------------------------------------------------------
 
-const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu
+const EMAIL =
+	/(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}.-]{1,253}\.[\p{L}]{2,24}/gu
 const NUMBER_RUN = /(?<![\p{L}\p{N}])\+?\d[\d\s().-]{4,}\d(?![\p{L}\p{N}])/gu
 const ARABIC_DIGITS = /[٠-٩۰-۹]/g
 const MASK = '[hidden]'
