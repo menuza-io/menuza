@@ -68,14 +68,13 @@ export function entriesFor(
 			entries.push({ type: 'ALIAS', host, value: record.value })
 			if (aEntry) fallbacks.push(aEntry)
 		} else {
-			entries.push(aEntry)
+			for (const ip of a!.values) {
+				entries.push({ type: 'A', host, value: ip })
+			}
 			if (aaaa) {
-				entries.push({
-					type: 'AAAA',
-					host,
-					value: aaaa.values[0]!,
-					values: aaaa.values,
-				})
+				for (const ip of aaaa.values) {
+					entries.push({ type: 'AAAA', host, value: ip })
+				}
 			}
 		}
 	}

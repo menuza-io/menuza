@@ -436,8 +436,32 @@ export function parseMxAnswer(data: string): MxRecord | null {
 
 /** Joins the quoted chunks of a TXT answer (resolvers split long records). */
 export function parseTxtAnswer(data: string): string {
-	const chunks = [...data.matchAll(/"((?:[^"\\]|\\.)*)"/gu)].map((match) =>
-		match[1]!.replace(/\\(.)/gu, '$1'),
-	)
+	const chunks: string[] = []
+	let i = 0
+	while (i < data.length) {
+		if (data[i] !== '"') {
+			i++
+			continue
+		}
+		i++
+		let chunk = ''
+		let closed = false
+		while (i < data.length) {
+			const ch = data[i]!
+			if (ch === '\\' && i + 1 < data.length) {
+				chunk += data[i + 1]!
+				i += 2
+				continue
+			}
+			if (ch === '"') {
+				closed = true
+				i++
+				break
+			}
+			chunk += ch
+			i++
+		}
+		if (closed) chunks.push(chunk)
+	}
 	return chunks.length ? chunks.join('') : data
 }
