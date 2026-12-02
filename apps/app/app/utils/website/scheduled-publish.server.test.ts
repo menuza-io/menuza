@@ -13,7 +13,7 @@ import {
 	WebsiteScheduledPublish,
 	WebsiteVersion,
 } from '@repo/database'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type * as KvCacheModule from '#app/utils/sites/kv-cache.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 import { insertTestUser } from '#tests/dashboard-utils.ts'
@@ -30,6 +30,17 @@ import {
 vi.mock('#app/utils/sites/kv-cache.server.ts', async (importOriginal) => {
 	const actual = await importOriginal<typeof KvCacheModule>()
 	return { ...actual, purgeOrganizationSiteCache: vi.fn() }
+})
+
+beforeEach(() => {
+	vi.stubGlobal(
+		'fetch',
+		vi.fn().mockResolvedValue(new Response(null, { status: 202 })),
+	)
+})
+
+afterEach(() => {
+	vi.unstubAllGlobals()
 })
 
 const MINUTE = 60_000
