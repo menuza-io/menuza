@@ -28,6 +28,8 @@ export const PERSONAL_REPORT_FIELDS: Readonly<
 export const REPORT_HAS_PERSONAL_FIELDS = 'report_has_personal_fields' as const
 
 export function isPersonalReportField(subjectId: string, fieldId: string) {
+	if (!Object.prototype.hasOwnProperty.call(PERSONAL_REPORT_FIELDS, subjectId))
+		return false
 	return PERSONAL_REPORT_FIELDS[subjectId]?.includes(fieldId) === true
 }
 

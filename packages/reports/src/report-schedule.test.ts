@@ -45,8 +45,8 @@ describe('report schedule timing (#121)', () => {
 	})
 
 	it('does not run before the schedule existed', () => {
-		const t = daily({ createdAt: new Date('2026-11-27T21:00:00Z') }) // 15:00 local
-		expect(dueRunKey(t, new Date('2026-11-27T21:05:00Z'))).toBeNull()
+		const t = daily({ createdAt: new Date('2026-11-27T15:00:00Z') }) // 09:00 local
+		expect(dueRunKey(t, new Date('2026-11-27T15:05:00Z'))).toBeNull()
 		expect(dueRunKey(t, new Date('2026-11-28T14:00:00Z'))).toBe('2026-11-28')
 	})
 

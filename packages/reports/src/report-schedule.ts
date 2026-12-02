@@ -91,21 +91,26 @@ function runsOn(timing: ScheduleTiming, dateKey: string): boolean {
  * tomorrow). The key is the run's identity: one send per key.
  */
 export function dueRunKey(timing: ScheduleTiming, now: Date): string | null {
-	const p = localParts(now.getTime(), timing.timeZone)
-	const dateKey = formatDate(p.year, p.month, p.day)
-	if (!runsOn(timing, dateKey)) return null
-	if (p.hour < timing.hour) return null
-	if (p.hour >= timing.hour + REPORT_SEND_CATCH_UP_HOURS) return null
-	const scheduledAt = zonedLocalToUtc(
-		p.year,
-		p.month,
-		p.day,
-		timing.hour,
-		0,
-		timing.timeZone,
-	)
-	if (scheduledAt < timing.createdAt.getTime()) return null
-	return dateKey
+	const nowMs = now.getTime()
+	const catchUpMs = REPORT_SEND_CATCH_UP_HOURS * 60 * 60_000
+	const p = localParts(nowMs, timing.timeZone)
+	const todayKey = formatDate(p.year, p.month, p.day)
+	for (const dateKey of [todayKey, addDays(todayKey, -1)]) {
+		if (!runsOn(timing, dateKey)) continue
+		const [year, month, day] = dateKey.split('-').map(Number)
+		const scheduledAt = zonedLocalToUtc(
+			year!,
+			month!,
+			day!,
+			timing.hour,
+			0,
+			timing.timeZone,
+		)
+		if (nowMs < scheduledAt || nowMs >= scheduledAt + catchUpMs) continue
+		if (scheduledAt < timing.createdAt.getTime()) continue
+		return dateKey
+	}
+	return null
 }
 
 export function nextRetryAt(attempt: number, now: Date): Date | null {
