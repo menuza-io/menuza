@@ -164,6 +164,11 @@
       "types": "./src/vitest-env.ts",
       "import": "./src/vitest-env.ts",
       "default": "./src/vitest-env.ts"
+    },
+    "./site-seo": {
+      "types": "./src/site-seo.ts",
+      "import": "./src/site-seo.ts",
+      "default": "./src/site-seo.ts"
     }
   },
   "scripts": {
