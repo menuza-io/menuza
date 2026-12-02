@@ -15,9 +15,34 @@ import {
 	type SubscriptionUpdateOptions,
 	type CustomerPortalSession,
 	type CustomerPortalOptions,
+	type BillingIssue,
 	type Invoice,
+	type PayInvoiceResult,
 	type WebhookEvent,
 } from '../types'
+
+/**
+ * Whether an invoice belongs to a subscription. The Basil API moved the
+ * subscription onto `parent.subscription_details`; older versions had it on the
+ * invoice itself.
+ */
+function invoiceBelongsToSubscription(
+	invoice: Stripe.Invoice,
+	subscriptionId: string,
+): boolean {
+	const parent = (
+		invoice as unknown as {
+			parent?: { subscription_details?: { subscription?: unknown } }
+		}
+	).parent?.subscription_details?.subscription
+	const direct = (invoice as unknown as { subscription?: unknown }).subscription
+	const id = parent ?? direct
+	return typeof id === 'string'
+		? id === subscriptionId
+		: typeof id === 'object' && id !== null
+			? (id as { id?: string }).id === subscriptionId
+			: false
+}
 
 export class StripeProvider implements PaymentProvider {
 	private stripe: Stripe
@@ -438,6 +463,211 @@ export class StripeProvider implements PaymentProvider {
 			)
 			console.error('StripeProvider: Error fetching invoices:', publicError)
 			return []
+		}
+	}
+
+	async getBillingIssue(
+		customerId: string,
+		subscriptionId: string,
+	): Promise<BillingIssue> {
+		try {
+			const open = await this.stripe.invoices.list({
+				customer: customerId,
+				subscription: subscriptionId,
+				status: 'open',
+				limit: 10,
+			})
+			// Only the invoice of THIS subscription: never another subscription's,
+			// an add-on's or a one-off invoice, which Retry payment must not charge.
+			const invoice =
+				open.data.find((candidate) =>
+					invoiceBelongsToSubscription(candidate, subscriptionId),
+				) ?? null
+			if (!invoice) return { invoice: null, attempts: [] }
+
+			const failedCharges: Stripe.Charge[] = []
+			const invoiceId = invoice.id ?? ''
+
+			// Prefer Basil InvoicePayment -> PaymentIntent charge lookup when
+			// available so charges are strictly bound to this invoice.
+			const invoicePaymentsApi = (
+				this.stripe as unknown as {
+					invoicePayments?: {
+						list: (params: {
+							invoice: string
+							limit?: number
+							starting_after?: string
+						}) => Promise<{
+							data: Array<{
+								id: string
+								payment?: { payment_intent?: string | { id?: string } | null }
+							}>
+							has_more?: boolean
+						}>
+					}
+				}
+			).invoicePayments
+
+			let usedInvoicePayments = false
+			if (invoiceId && invoicePaymentsApi?.list) {
+				const paymentIntentIds = new Set<string>()
+				let piAfter: string | undefined
+				for (let page = 0; page < 10; page++) {
+					const payments = await invoicePaymentsApi.list({
+						invoice: invoiceId,
+						limit: 100,
+						...(piAfter ? { starting_after: piAfter } : {}),
+					})
+					usedInvoicePayments = true
+					for (const item of payments.data) {
+						const pi = item.payment?.payment_intent
+						const piId = typeof pi === 'string' ? pi : pi?.id
+						if (piId) paymentIntentIds.add(piId)
+					}
+					if (!payments.has_more || payments.data.length === 0) break
+					piAfter = payments.data.at(-1)?.id
+				}
+				for (const piId of paymentIntentIds) {
+					let chargeAfter: string | undefined
+					for (let page = 0; page < 10; page++) {
+						const pageResult = await this.stripe.charges.list({
+							payment_intent: piId,
+							limit: 100,
+							...(chargeAfter ? { starting_after: chargeAfter } : {}),
+						})
+						for (const charge of pageResult.data) {
+							if (charge.status === 'failed') failedCharges.push(charge)
+						}
+						if (!pageResult.has_more || pageResult.data.length === 0) break
+						chargeAfter = pageResult.data.at(-1)?.id
+					}
+				}
+			}
+
+			if (!usedInvoicePayments) {
+				let chargeAfter: string | undefined
+				for (let page = 0; page < 10; page++) {
+					const pageResult = await this.stripe.charges.list({
+						customer: customerId,
+						limit: 100,
+						...(chargeAfter ? { starting_after: chargeAfter } : {}),
+					})
+					let reachedBeforeInvoice = false
+					for (const charge of pageResult.data) {
+						if (charge.created < invoice.created - 1) {
+							reachedBeforeInvoice = true
+							continue
+						}
+						if (charge.status !== 'failed') continue
+						const chargeInvoice = (charge as unknown as { invoice?: unknown })
+							.invoice
+						if (chargeInvoice !== undefined && chargeInvoice !== null) {
+							const id =
+								typeof chargeInvoice === 'string'
+									? chargeInvoice
+									: (chargeInvoice as { id?: string }).id
+							if (id === invoiceId) failedCharges.push(charge)
+						} else {
+							failedCharges.push(charge)
+						}
+					}
+					if (
+						reachedBeforeInvoice ||
+						!pageResult.has_more ||
+						pageResult.data.length === 0
+					) {
+						break
+					}
+					chargeAfter = pageResult.data.at(-1)?.id
+				}
+			}
+
+			const attempts = failedCharges
+				.sort((a, b) => b.created - a.created)
+				.map((charge) => ({
+					at: charge.created,
+					brand: charge.payment_method_details?.card?.brand ?? null,
+					last4: charge.payment_method_details?.card?.last4 ?? null,
+					reason: charge.failure_code ?? null,
+				}))
+			return {
+				invoice: {
+					id: invoiceId,
+					amountDue: invoice.amount_due,
+					currency: invoice.currency,
+					attemptCount: invoice.attempt_count,
+					nextPaymentAttempt: invoice.next_payment_attempt ?? null,
+					hostedInvoiceUrl: invoice.hosted_invoice_url ?? null,
+					created: invoice.created,
+				},
+				attempts,
+			}
+		} catch (error: unknown) {
+			const publicError = toPublicStripeError(
+				error,
+				'Failed to fetch the Stripe billing issue',
+			)
+			console.error(
+				'StripeProvider: Error fetching billing issue:',
+				publicError,
+			)
+			throw publicError
+		}
+	}
+
+	async payInvoice(
+		invoiceId: string,
+		options: { idempotencyKey: string; subscriptionId: string },
+	): Promise<PayInvoiceResult> {
+		try {
+			// Second guard: pay only an invoice of the named subscription.
+			const current = await this.stripe.invoices.retrieve(invoiceId)
+			if (!invoiceBelongsToSubscription(current, options.subscriptionId)) {
+				return { status: 'failed', reason: 'invoice_not_payable' }
+			}
+			// Preserve idempotent success when an earlier attempt or automatic
+			// collection already paid this invoice.
+			if (current.status === 'paid') {
+				return { status: 'paid' }
+			}
+			if (current.status !== 'open') {
+				return { status: 'failed', reason: 'invoice_not_payable' }
+			}
+			const invoice = await this.stripe.invoices.pay(
+				invoiceId,
+				{},
+				{ idempotencyKey: options.idempotencyKey },
+			)
+			return invoice.status === 'paid'
+				? { status: 'paid' }
+				: { status: 'failed', reason: null }
+		} catch (error: unknown) {
+			const errorType = (error as { type?: string })?.type
+			if (errorType === 'StripeCardError') {
+				return {
+					status: 'failed',
+					reason: (error as { code?: string }).code ?? null,
+				}
+			}
+			if (errorType === 'StripeInvalidRequestError') {
+				try {
+					const rechecked = await this.stripe.invoices.retrieve(invoiceId)
+					if (
+						invoiceBelongsToSubscription(rechecked, options.subscriptionId) &&
+						rechecked.status === 'paid'
+					) {
+						return { status: 'paid' }
+					}
+				} catch {
+					// Fall through to public error handling below.
+				}
+			}
+			const publicError = toPublicStripeError(
+				error,
+				'Failed to pay the Stripe invoice',
+			)
+			console.error('StripeProvider: Error paying invoice:', publicError)
+			throw publicError
 		}
 	}
 
