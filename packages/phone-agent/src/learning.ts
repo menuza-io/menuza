@@ -181,6 +181,8 @@ export function redactCallerDetails(
 		match.replace(/\D/g, '').length >= 6 ? NUMBER_MARK : match,
 	)
 	out = out.replace(SPOKEN_NUMBER, NUMBER_MARK)
+	out = out.replace(NAME_INTRO, `$1 ${NAME_MARK}`)
+	out = out.replace(NAME_INTRO_AR, `$1 ${NAME_MARK}`)
 	for (const token of nameTokens(knownNames)) {
 		out = out.replace(
 			new RegExp(
@@ -190,8 +192,6 @@ export function redactCallerDetails(
 			NAME_MARK,
 		)
 	}
-	out = out.replace(NAME_INTRO, `$1 ${NAME_MARK}`)
-	out = out.replace(NAME_INTRO_AR, `$1 ${NAME_MARK}`)
 	return out
 }
 
