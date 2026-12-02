@@ -78,6 +78,7 @@ import {
 	ORG_PERMISSIONS,
 } from '#app/utils/organization/permissions.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
+import { resolveSitesOrigin } from '#app/utils/sites/sites-origin.server.ts'
 import {
 	checkRedirectDestination,
 	isValidRedirectDestination,
@@ -281,8 +282,13 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		}
 
-		const platformUrl = new URL(request.url)
-		const platformHost = `${organization.slug}.${platformUrl.hostname.replace(/^app\./, '')}`
+		const platformHost = new URL(
+			resolveSitesOrigin({
+				slug: organization.slug,
+				customDomain: null,
+				baseUrl: request.url,
+			}),
+		).hostname
 		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
 			siteHosts: siteHostsOf({
 				slug: organization.slug,
@@ -400,8 +406,13 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		}
 
-		const platformUrl = new URL(request.url)
-		const platformHost = `${organization.slug}.${platformUrl.hostname.replace(/^app\./, '')}`
+		const platformHost = new URL(
+			resolveSitesOrigin({
+				slug: organization.slug,
+				customDomain: null,
+				baseUrl: request.url,
+			}),
+		).hostname
 		const destinationCheck = checkRedirectDestination(parsed.data.toPath, {
 			siteHosts: siteHostsOf({
 				slug: organization.slug,
