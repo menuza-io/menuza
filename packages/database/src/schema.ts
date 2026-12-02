@@ -2176,6 +2176,8 @@ export const OrganizationMediaAsset = sqliteTable(
 		fileSize: integer(),
 		width: integer(),
 		height: integer(),
+		focalX: real(),
+		focalY: real(),
 		altText: text(),
 		caption: text(),
 		source: text().default('library').notNull(),
