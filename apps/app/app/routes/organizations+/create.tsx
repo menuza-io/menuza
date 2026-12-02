@@ -85,6 +85,7 @@ import {
 	requireUserWithOrganizationPermission,
 } from '#app/utils/organization/permissions.server.ts'
 import { requireOrganizationAdmin } from '#app/utils/organization/require-org-admin.server.ts'
+import { isPerLocationBillingOn } from '#app/utils/billing/location-billing.server.ts'
 import {
 	getTrialConfig,
 	getPlansAndPrices,
@@ -276,6 +277,8 @@ export async function loader({ request }: { request: Request }) {
 		trialConfig,
 		plansAndPrices,
 		launchStatus,
+		// New subscriptions are priced per live location while this is on (#128).
+		perLocationBilling: await isPerLocationBillingOn(),
 		posProviders: getAvailablePosProviders(),
 		onboardingLocationId,
 		onboardingOrgSlug,
@@ -706,6 +709,7 @@ export default function CreateOrganizationPage() {
 		trialConfig,
 		plansAndPrices,
 		launchStatus,
+		perLocationBilling,
 		posProviders,
 		onboardingLocationId,
 		onboardingOrgSlug,
@@ -1214,6 +1218,7 @@ function SubscriptionStep({
 							plan="base"
 							title={PLANS.Base.name}
 							seats={PLANS.Base.seats}
+							perLocation={perLocationBilling}
 							stripePrice={plansAndPrices?.prices.base?.[billingInterval]}
 							billingInterval={billingInterval}
 							selectedPriceId={selectedPriceId}
@@ -1225,6 +1230,7 @@ function SubscriptionStep({
 							plan="plus"
 							title={PLANS.Plus.name}
 							seats={PLANS.Plus.seats}
+							perLocation={perLocationBilling}
 							stripePrice={plansAndPrices?.prices.plus?.[billingInterval]}
 							billingInterval={billingInterval}
 							selectedPriceId={selectedPriceId}
@@ -1768,6 +1774,7 @@ function PlanCard({
 	plan: _plan,
 	title,
 	seats,
+	perLocation = false,
 	stripePrice,
 	billingInterval,
 	selectedPriceId,
@@ -1777,6 +1784,8 @@ function PlanCard({
 	plan: 'base' | 'plus'
 	title: string
 	seats: number
+	/** New subscriptions are billed per live location (#128). */
+	perLocation?: boolean
 	stripePrice?: {
 		id: string
 		productId: string
@@ -1885,9 +1894,13 @@ function PlanCard({
 			</div>
 			<ul className="text-muted-foreground space-y-2 text-sm">
 				<li>
-					<Trans>Includes {seats} user seats</Trans>
+					{perLocation ? (
+						<Trans>Billed per live location</Trans>
+					) : (
+						<Trans>Includes {seats} user seats</Trans>
+					)}
 				</li>
-				{additionalUserPrice > 0 && (
+				{!perLocation && additionalUserPrice > 0 && (
 					<li>
 						{billingInterval === 'yearly' ? (
 							<Trans>

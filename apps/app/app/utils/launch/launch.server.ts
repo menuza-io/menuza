@@ -386,6 +386,7 @@ export async function loadLaunchChecklist({
 	)
 
 	const writes: Array<Promise<unknown>> = []
+	let newlyLaunched = false
 	const views: LaunchLocationView[] = locations.map((location) => {
 		const off = channelsOff(location)
 		const zones = parseJsonArray(location.deliveryZones)
@@ -411,6 +412,7 @@ export async function loadLaunchChecklist({
 		let liveAt = location.liveAt
 		if (live && !liveAt) {
 			liveAt = now
+			newlyLaunched = true
 			writes.push(
 				db
 					.update(OrganizationLocation)
@@ -494,6 +496,18 @@ export async function loadLaunchChecklist({
 	})
 	// Recording is best effort: a failed write must not break the page.
 	await Promise.allSettled(writes)
+	// A location went live (#128): a per-location subscription is billed for it
+	// from now. Every launch found in this read is one change; a seat
+	// subscription is left alone, and a failure never breaks the page.
+	if (newlyLaunched) {
+		try {
+			const { syncLocationBilling } =
+				await import('#app/utils/billing/location-billing.server.ts')
+			await syncLocationBilling(organizationId, now)
+		} catch {
+			// The daily reconcile settles the quantity.
+		}
+	}
 	return {
 		locations: views,
 		siteUrl: orgSiteUrl(organization),

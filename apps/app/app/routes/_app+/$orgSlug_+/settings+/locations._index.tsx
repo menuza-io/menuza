@@ -61,6 +61,7 @@ import {
 import { EmptyState } from '#app/components/empty-state.tsx'
 import { BulkOrderingDialog } from '#app/components/locations/bulk-ordering-dialog.tsx'
 import { CopySettingsDialog } from '#app/components/locations/copy-settings-dialog.tsx'
+import { syncLocationBilling } from '#app/utils/billing/location-billing.server.ts'
 import {
 	bulkOrderingControl,
 	bulkOrderingInputSchema,
@@ -544,6 +545,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		await purgeOrganizationSiteCache(organization.id, organization.slug)
 		await notifyReservationsContextChanged(organization.id, 'locations')
+		// A location switched on or off, or removed, changes what a per-location
+		// subscription bills (#128); a seat subscription is left alone.
+		await syncLocationBilling(organization.id)
 
 		return { success: true }
 	}
@@ -572,6 +576,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		})
 		await purgeOrganizationSiteCache(organization.id, organization.slug)
 		await notifyReservationsContextChanged(organization.id, 'locations')
+		// A location switched on or off, or removed, changes what a per-location
+		// subscription bills (#128); a seat subscription is left alone.
+		await syncLocationBilling(organization.id)
 
 		return { success: true }
 	}
@@ -627,6 +634,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		await deleteScopeData(organization.id, locationId, { userId, request })
 		await purgeOrganizationSiteCache(organization.id, organization.slug)
 		await notifyReservationsContextChanged(organization.id, 'locations')
+		// A location switched on or off, or removed, changes what a per-location
+		// subscription bills (#128); a seat subscription is left alone.
+		await syncLocationBilling(organization.id)
 
 		return { success: true }
 	}

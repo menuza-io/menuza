@@ -16,6 +16,8 @@ type HoursLocation = {
 	specialHours?: unknown
 	onlineOrderingSettings?: unknown
 	isActive?: boolean | null
+	/** A season pause (#128). */
+	seasonClosure?: { from: string; until: string | null } | null
 }
 
 function formatInstant(
@@ -50,6 +52,7 @@ export function summarizeHours(
 	const hours = buildOnlineHours({
 		timezone,
 		isActive: location.isActive,
+		seasonClosure: location.seasonClosure,
 		storeHours: location.storeHours,
 		onlineHours: location.onlineHours,
 		specialHours: location.specialHours,

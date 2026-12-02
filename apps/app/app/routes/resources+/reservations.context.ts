@@ -1,5 +1,6 @@
 import { resolveEmailTheme, solidEmailTheme } from '@repo/common/email-theme'
 import { getLocationCurrency } from '@repo/common/location-currency'
+import { seasonClosureFor } from '@repo/common/season-pause'
 import {
 	and,
 	asc,
@@ -157,6 +158,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
 					specialHours: OrganizationLocation.specialHours,
 					isDefault: OrganizationLocation.isDefault,
 					isActive: OrganizationLocation.isActive,
+					seasonPausedAt: OrganizationLocation.seasonPausedAt,
+					seasonResumesAt: OrganizationLocation.seasonResumesAt,
 				})
 				.from(OrganizationLocation)
 				.where(eq(OrganizationLocation.organizationId, org.id))
@@ -238,6 +241,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
 			storeHours: locationHours.get(loc.id)?.storeHours ?? null,
 			specialHours: locationHours.get(loc.id)?.specialHours ?? null,
 			isActive: Boolean(loc.isActive),
+			// A season pause closes booking for the dates in it (#128).
+			seasonClosure: seasonClosureFor(loc, loc.timezone || defaultTimeZone),
 		})),
 		payments: {
 			processor: paymentActive ? onlinePayment.processor : null,

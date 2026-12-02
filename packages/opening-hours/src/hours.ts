@@ -44,9 +44,19 @@ export type LocationSpecialHour = {
 
 export type MalformedHoursPolicy = 'open' | 'closed'
 
+/**
+ * A season pause (#128): the location is closed on every local date from
+ * `from` (inclusive) up to `until` (exclusive, the day it reopens); `until`
+ * null stays closed until someone resumes it. Dates are `YYYY-MM-DD` in the
+ * location's time zone.
+ */
+export type SeasonClosure = { from: string; until: string | null }
+
 export type LocationHours = {
 	timeZone: string
 	isActive: boolean
+	/** A season pause; null or absent means none. */
+	seasonClosure?: SeasonClosure | null
 	/** `null` or empty: no weekly schedule configured (open when policy is `open`). */
 	storeHours: LocationWeeklyDay[] | null
 	/** Custom online ordering pattern; `null` uses `storeHours`. */
@@ -192,10 +202,36 @@ function resolveWeekly(
 	return parsed.value
 }
 
+/** A well-formed season closure, or null: a malformed value never closes a location. */
+export function parseSeasonClosure(raw: unknown): SeasonClosure | null {
+	if (!raw || typeof raw !== 'object') return null
+	const { from, until } = raw as { from?: unknown; until?: unknown }
+	if (typeof from !== 'string' || !DATE.test(from)) return null
+	if (until !== null && until !== undefined) {
+		if (typeof until !== 'string' || !DATE.test(until) || until <= from) {
+			return null
+		}
+		return { from, until }
+	}
+	return { from, until: null }
+}
+
+/** Whether a local date falls inside a season closure. */
+export function isDateInSeasonClosure(
+	closure: SeasonClosure | null | undefined,
+	date: string,
+): boolean {
+	if (!closure) return false
+	return (
+		date >= closure.from && (closure.until === null || date < closure.until)
+	)
+}
+
 export function parseLocationHours(
 	raw: {
 		timeZone: string
 		isActive?: boolean | null
+		seasonClosure?: unknown
 		storeHours?: unknown
 		onlineHours?: unknown
 		specialHours?: unknown
@@ -231,6 +267,7 @@ export function parseLocationHours(
 		hours: {
 			timeZone: raw.timeZone,
 			isActive: raw.isActive !== false,
+			seasonClosure: parseSeasonClosure(raw.seasonClosure),
 			storeHours: resolveWeekly(weekly, policy),
 			onlineHours: resolveWeekly(online, policy),
 			specialHours: specialValue,
@@ -274,7 +311,11 @@ export function weeklyScheduleHasOpenDay(raw: unknown): boolean {
 }
 
 export type LocationClosedReason =
-	'inactive' | 'special_closed' | 'closed_weekday' | 'outside_hours'
+	| 'inactive'
+	| 'season_closed'
+	| 'special_closed'
+	| 'closed_weekday'
+	| 'outside_hours'
 
 export type LocationOpenResult = {
 	open: boolean
@@ -305,6 +346,10 @@ export function ruleForDate(
 	date: string,
 	kind: HoursScheduleKind = 'store',
 ): DayRule {
+	// A season pause closes the whole date, whatever the hours say.
+	if (isDateInSeasonClosure(hours.seasonClosure, date)) {
+		return { kind: 'closed', reason: 'season_closed' }
+	}
 	const special = findSpecialHourForDate(hours.specialHours, date)
 	if (special) {
 		if (!special.isOpen) {
@@ -372,7 +417,10 @@ export function rangesForDate(
 		}
 	}
 	// Overnight tail from the previous date, unless this date is closed outright.
-	if (!(rule.kind === 'closed' && rule.reason === 'special_closed')) {
+	if (!(
+		rule.kind === 'closed' &&
+		(rule.reason === 'special_closed' || rule.reason === 'season_closed')
+	)) {
 		const prev = ruleForDate(hours, addDays(date, -1), kind)
 		if (prev.kind === 'slots') {
 			for (const slot of prev.slots) {
@@ -442,7 +490,11 @@ export function locationOpenIntervals(
 	kind: HoursScheduleKind = 'store',
 ): OpenInterval[] | null {
 	if (hours.isActive === false) return []
-	if (!hasConfiguredHours(hours) && !(hours.specialHours?.length ?? 0)) {
+	if (
+		!hasConfiguredHours(hours) &&
+		!(hours.specialHours?.length ?? 0) &&
+		!hours.seasonClosure
+	) {
 		return null
 	}
 	const zone = isValidTimeZone(hours.timeZone) ? hours.timeZone : 'UTC'

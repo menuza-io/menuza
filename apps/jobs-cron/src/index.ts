@@ -111,6 +111,12 @@ export const JOB_ROUTES: Record<string, readonly string[]> = {
 		'/resources/jobs/mcp-token-cleanup',
 		'/resources/jobs/job-postings-expiry',
 		'/resources/jobs/seat-reconcile',
+		// Modules whose plan stopped including them go read only for 30 days and
+		// then off (#127).
+		'/resources/jobs/module-downgrades',
+		// Season-paused locations whose date came resume, and owners are told 7
+		// days before an automatic resume (#128).
+		'/resources/jobs/season-resume',
 		// Weekly per keyword; daily so new keywords get a baseline next day (#182).
 		'/resources/jobs/seo-rank-check',
 		// Daily Search Console fetch (#138).

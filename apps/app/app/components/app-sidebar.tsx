@@ -31,6 +31,7 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useRouteLoaderData, Link } from 'react-router'
 import { useCommandPalette } from '#app/components/command-palette-context.tsx'
 import { LocationSwitcher } from '#app/components/location-switcher.tsx'
+import { ModuleLocks } from '#app/components/modules/module-locks.tsx'
 import { NavMain } from '#app/components/nav-main.tsx'
 import { NavUser } from '#app/components/nav-user.tsx'
 import { OnboardingChecklist } from '#app/components/onboarding-checklist.tsx'
@@ -775,6 +776,16 @@ function OrganizationSidebar({
 						]
 					: []),
 				{
+					title: _(msg`Apps`),
+					url: `/${orgSlug}/settings/apps`,
+					isActive: location.pathname === `/${orgSlug}/settings/apps`,
+				},
+				{
+					title: _(msg`Labs`),
+					url: `/${orgSlug}/settings/labs`,
+					isActive: location.pathname === `/${orgSlug}/settings/labs`,
+				},
+				{
 					title: _(msg`Integrations`),
 					url: `/${orgSlug}/settings/integrations`,
 					isActive: location.pathname === `/${orgSlug}/settings/integrations`,
@@ -1125,6 +1136,9 @@ function OrganizationSidebar({
 					)}
 
 				<NavMain items={visibleNavMain} />
+
+				{/* Modules the next plan up includes (#127), loaded after the page. */}
+				{orgSlug ? <ModuleLocks orgSlug={orgSlug} /> : null}
 
 				{/* Favorite Notes */}
 				{favoriteNotes && orgSlug && (

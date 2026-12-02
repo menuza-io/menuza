@@ -126,6 +126,41 @@ export const ORGANIZATION_EVENT_DEFINITIONS = {
 		label: 'Reminder sent',
 		payload: z.strictObject({ reminderKind: short }),
 	},
+	// Modules and plans (#127): a flag key, a state and a source. Never a person.
+	module_changed: {
+		group: 'plan',
+		label: 'Module changed',
+		payload: z.strictObject({
+			module: short,
+			state: z.enum(['on', 'off', 'read_only']),
+			source: short,
+		}),
+	},
+	// Season pause and per-location billing (#128): ids, dates and counts.
+	location_season_paused: {
+		group: 'plan',
+		label: 'Location paused for the season',
+		payload: z.strictObject({ resumesOn: short.nullable() }),
+	},
+	location_season_notice: {
+		group: 'plan',
+		label: 'Reopening notice sent',
+		payload: z.strictObject({ resumesOn: short }),
+	},
+	location_season_resumed: {
+		group: 'plan',
+		label: 'Location resumed after a season pause',
+		payload: z.strictObject({ automatic: z.boolean() }),
+	},
+	billing_quantity_changed: {
+		group: 'billing',
+		label: 'Billed quantity changed',
+		payload: z.strictObject({
+			model: z.enum(['seat', 'location']),
+			previousQuantity: z.number().int().min(0).max(100_000).nullable(),
+			quantity: z.number().int().min(0).max(100_000),
+		}),
+	},
 } as const
 
 export type OrganizationEventKind = keyof typeof ORGANIZATION_EVENT_DEFINITIONS

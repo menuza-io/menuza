@@ -1,0 +1,152 @@
+import {
+	ConfigFlag,
+	db,
+	eq,
+	FeatureDefinition,
+	FeatureRequest,
+	Notification,
+	Organization,
+	UserOrganization,
+} from '@repo/database'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { createTestOrganization, createTestUser } from '#tests/test-utils.ts'
+import { notifyFeatureRequesters } from './notify.server.ts'
+
+const KEY = 'ordering.catering_portal'
+
+const sendEmail = vi.fn(async () => ({ status: 'sent' }) as never)
+const deps = { sendEmail: sendEmail as never }
+
+async function requester() {
+	const user = await createTestUser()
+	const organization = await createTestOrganization(user.id, 'admin')
+	await db.insert(FeatureRequest).values({
+		organizationId: organization.id,
+		featureKey: KEY,
+		userId: user.id,
+	})
+	return { user, organization }
+}
+
+async function open(organizationId: string) {
+	await db.insert(ConfigFlag).values({
+		key: KEY,
+		value: true,
+		level: 'organization',
+		organizationId,
+	})
+}
+
+async function noticesFor(organizationId: string) {
+	return db
+		.select()
+		.from(Notification)
+		.where(eq(Notification.organizationId, organizationId))
+}
+
+describe('telling the organizations that asked (#323)', () => {
+	beforeEach(async () => {
+		sendEmail.mockClear()
+		await db.delete(ConfigFlag).where(eq(ConfigFlag.key, KEY))
+		await db.delete(FeatureRequest).where(eq(FeatureRequest.featureKey, KEY))
+		await db.delete(FeatureDefinition).where(eq(FeatureDefinition.key, KEY))
+		await db.insert(FeatureDefinition).values({
+			key: KEY,
+			title: 'Catering portal',
+			announced: true,
+		})
+	})
+
+	it('sends one email and one in-app notice to an organization the feature is open for', async () => {
+		const { organization } = await requester()
+		await open(organization.id)
+		const result = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(result).toMatchObject({ notified: 1 })
+		expect(sendEmail).toHaveBeenCalledTimes(1)
+		const notices = await noticesFor(organization.id)
+		expect(notices).toHaveLength(1)
+		expect(notices[0]).toMatchObject({ type: 'plan-feature-ready' })
+		const payload = JSON.parse(notices[0]!.payload)
+		expect(payload).toMatchObject({ title: 'Catering portal' })
+		expect(JSON.stringify(payload)).not.toMatch(/@/)
+	})
+
+	it('tells nobody twice: a second click or a retry sends nothing more', async () => {
+		const { organization } = await requester()
+		await open(organization.id)
+		await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		const again = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(again.notified).toBe(0)
+		expect(sendEmail).toHaveBeenCalledTimes(1)
+		expect(await noticesFor(organization.id)).toHaveLength(1)
+	})
+
+	it('leaves organizations the feature is not open for waiting, and tells them later', async () => {
+		const ready = await requester()
+		const waiting = await requester()
+		await open(ready.organization.id)
+		const first = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(first).toMatchObject({ notified: 1, stillClosed: 1 })
+		expect(await noticesFor(waiting.organization.id)).toHaveLength(0)
+		await open(waiting.organization.id)
+		const second = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(second).toMatchObject({ notified: 1, stillClosed: 0 })
+		expect(sendEmail).toHaveBeenCalledTimes(2)
+	})
+
+	it('can be limited to one organization (the call after Admin turns it on for it)', async () => {
+		const a = await requester()
+		const b = await requester()
+		await open(a.organization.id)
+		await open(b.organization.id)
+		const result = await notifyFeatureRequesters(
+			{ featureKey: KEY, organizationId: a.organization.id },
+			deps,
+		)
+		expect(result.notified).toBe(1)
+		expect(await noticesFor(b.organization.id)).toHaveLength(0)
+	})
+
+	it('tells the owners when the member who asked has left', async () => {
+		const { user, organization } = await requester()
+		const owner = await createTestUser()
+		await db.insert(UserOrganization).values({
+			userId: owner.id,
+			organizationId: organization.id,
+			organizationRoleId: 'org_role_admin',
+		})
+		await db
+			.update(UserOrganization)
+			.set({ active: false })
+			.where(eq(UserOrganization.userId, user.id))
+		await open(organization.id)
+		const result = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(result.notified).toBe(1)
+		const notices = await noticesFor(organization.id)
+		expect(notices.map((n) => n.userId)).toEqual([owner.id])
+	})
+
+	it('says so when nobody is left to tell', async () => {
+		const { user, organization } = await requester()
+		await db
+			.update(UserOrganization)
+			.set({ active: false })
+			.where(eq(UserOrganization.userId, user.id))
+		await open(organization.id)
+		const result = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(result).toMatchObject({ notified: 0, nobodyToTell: 1 })
+		expect(sendEmail).not.toHaveBeenCalled()
+	})
+
+	it('writes the email in the organization’s language', async () => {
+		const { organization } = await requester()
+		await db
+			.update(Organization)
+			.set({ siteDefaultLocale: 'ar' })
+			.where(eq(Organization.id, organization.id))
+		await open(organization.id)
+		await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		const call = sendEmail.mock.calls[0] as unknown as [{ subject: string }]
+		expect(call[0].subject).toContain('جاهز')
+	})
+})

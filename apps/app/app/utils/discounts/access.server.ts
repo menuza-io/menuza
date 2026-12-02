@@ -5,6 +5,7 @@ import {
 	foldDiscountsFeatures,
 } from '@repo/common/discounts-flags'
 import { getFeatureFlag } from '@repo/common/feature-flags'
+import { requireModuleWritable } from '#app/utils/modules/guard.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	ORG_PERMISSIONS,
@@ -82,6 +83,7 @@ export async function requireDiscountsAccess(
 	})
 	const features = await getDiscountsFeatures(organization.id)
 	if (!features.enabled) throw new Response('Not Found', { status: 404 })
+	await requireModuleWritable(request, organization.id, 'discounts')
 
 	const userId = await requireUserWithOrganizationPermission(
 		request,

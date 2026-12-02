@@ -14,6 +14,7 @@ import { ENV } from 'varlock/env'
 import { json } from './http.ts'
 import { findActiveOrganizationById } from './origin.ts'
 import { getNodeRegion, orgMatchesNodeRegion } from './region.ts'
+import { refuseWriteAtPausedLocation } from './reservations-season-pause.ts'
 import {
 	type ReservationsOperatorContext,
 	requireAnyReservationsGrant,
@@ -116,6 +117,14 @@ export function rsvGuard(options: RsvGuardOptions = {}): MiddlewareHandler {
 			const locCheck = requireReservationsLocation(ctx, requestedLocationId)
 			if (!locCheck.ok) return locCheck.response
 		}
+
+		// A location paused for the season is read only (#128).
+		const paused = await refuseWriteAtPausedLocation(
+			c,
+			ctx.orgId,
+			requestedLocationId,
+		)
+		if (paused) return paused
 
 		c.set(RSV_AUTH_KEY, ctx)
 		await next()

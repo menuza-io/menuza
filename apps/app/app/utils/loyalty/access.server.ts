@@ -13,6 +13,7 @@ import {
 	type LoyaltyFeatures,
 	type LoyaltyPermission,
 } from '@repo/loyalty'
+import { requireModuleWritable } from '#app/utils/modules/guard.server.ts'
 import { resolveMemberLocationIds } from '#app/utils/location/member-scope.server.ts'
 import {
 	computeLoyaltyCapabilities,
@@ -122,6 +123,7 @@ export async function requireLoyaltyAccess(
 	})
 	const organizationId = organization.id
 	const features = await requireLoyaltyFeature(organizationId)
+	await requireModuleWritable(request, organizationId, 'loyalty')
 
 	const userId = await getUserId(request)
 	if (!userId) {

@@ -19,6 +19,7 @@ import { getFeatureFlag } from '@repo/common/feature-flags'
 import { GROUP_ORDER_FLAG } from '@repo/common/group-orders'
 import { focalPointOf, type FocalPoint } from '@repo/common/image-focal'
 import { readCourseSettings } from '@repo/common/kitchen-ticket'
+import { seasonClosureFor } from '@repo/common/season-pause'
 import {
 	DEFAULT_DELIVERY_CONFIG,
 	DEFAULT_FULFILLMENT_OPTIONS,
@@ -236,6 +237,16 @@ export interface PublicSiteMenuOrgContext {
  * currency-bearing location in `organization.currency` (and filters location
  * channel overrides when `buildOptions.channel` is provided).
  */
+/** The closure of a season-paused location, nothing for any other. */
+function seasonClosureField(loc: {
+	timezone: string | null
+	seasonPausedAt: Date | null
+	seasonResumesAt: Date | null
+}) {
+	const closure = seasonClosureFor(loc, loc.timezone || 'UTC')
+	return closure ? { seasonClosure: closure } : {}
+}
+
 export async function buildPublicSiteMenuPayload(
 	org: PublicSiteMenuOrgContext,
 	locationId: string | null,
@@ -332,6 +343,9 @@ export async function buildPublicSiteMenuPayload(
 			readyText: textsGuests && Boolean(loc.readyTextEnabled),
 			courses: readCourseSettings(safeJsonParse(loc.courseSettings, null)),
 			...publicOrderingControls(loc, new Date()),
+			// A season pause (#128): the region and Sites read the local dates, so
+			// a copy kept past the resume date stops closing by itself.
+			...seasonClosureField(loc),
 			onlineOrderingSettings: safeJsonParse(loc.onlineOrderingSettings, null),
 			slotLimitSettings: safeJsonParse(loc.slotLimitSettings, null),
 			prepSchedule: safeJsonParse(loc.prepSchedule, null),
