@@ -767,6 +767,16 @@ describe('StripeProvider', () => {
 					idempotencyKey: 'k',
 					subscriptionId: 'sub_1',
 				}),
+			).toEqual({ status: 'paid' })
+			mockStripeInstance.invoices.retrieve.mockResolvedValue({
+				...mine,
+				status: 'void',
+			})
+			expect(
+				await stripeProvider.payInvoice('in_x', {
+					idempotencyKey: 'k',
+					subscriptionId: 'sub_1',
+				}),
 			).toEqual({ status: 'failed', reason: 'invoice_not_payable' })
 			expect(mockStripeInstance.invoices.pay).not.toHaveBeenCalled()
 		})
