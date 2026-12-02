@@ -129,7 +129,7 @@ export function maskGuestDetails(
 	out = out.replace(NUMBER_RUN, (match) =>
 		match.replace(/\D/g, '').length >= 6 ? MASK : match,
 	)
-	const sorted = [...new Set(terms.map((term) => term.trim()))]
+	const sorted = [...new Set(terms.map((term) => westernDigits(term).trim()))]
 		.filter((term) => term.length >= 2)
 		.sort((a, b) => b.length - a.length)
 	for (const term of sorted) {

@@ -133,7 +133,7 @@ const SPOKEN_NUMBER = new RegExp(
 const ARABIC_DIGITS = /[٠-٩۰-۹]/g
 /** Words that introduce a name: "my name is Maria", "this is Sam", "اسمي سارة". */
 const NAME_INTRO =
-	/\b(my name is|my name's|name is|this is|i am|i'm|it's|speaking with|calling for|under the name|ask for|speak to|speaking to)\s+(\p{Lu}[\p{L}'’-]*(?:\s+\p{Lu}[\p{L}'’-]*){0,2})/gu
+	/\b([Mm]y name is|[Mm]y name's|[Nn]ame is|[Tt]his is|[Ii] am|[Ii]'m|[Ii]t's|[Ss]peaking with|[Cc]alling for|[Uu]nder the name|[Aa]sk for|[Ss]peak to|[Ss]peaking to)\s+(\p{Lu}[\p{L}'’-]*(?:\s+\p{Lu}[\p{L}'’-]*){0,2})/gu
 const NAME_INTRO_AR = /(اسمي|معك|الاسم)\s+(\S+(?:\s+\S+)?)/gu
 
 const NUMBER_MARK = '[number]'
