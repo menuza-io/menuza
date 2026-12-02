@@ -172,7 +172,29 @@ export async function scheduleWebsitePublish(input: {
 		}
 		throw error
 	}
+	await wakeWebsitePublisherAt(id, input.runAt)
 	return { ok: true, id, runAt: input.runAt }
+}
+
+async function wakeWebsitePublisherAt(scheduleId: string, runAt: Date) {
+	const workerUrl = process.env.WORKFLOW_WORKER_URL?.trim()
+	const token = process.env.INTERNAL_COMMAND_TOKEN?.trim()
+	if (!workerUrl || !token) return
+	try {
+		await fetch(
+			`${workerUrl.replace(/\/$/, '')}/workflows/website-publish/start`,
+			{
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					Authorization: `Bearer ${token}`,
+				},
+				body: JSON.stringify({ scheduleId, runAt: runAt.toISOString() }),
+			},
+		)
+	} catch {
+		// Hourly website-publish sweep will pick up the schedule as backup.
+	}
 }
 
 /**
