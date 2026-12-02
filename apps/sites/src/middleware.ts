@@ -1,4 +1,8 @@
 import { resolveSiteLocaleRequest } from '@repo/common/site-locales'
+import {
+	cacheControlBeforeBoundary,
+	nextAnnouncementBoundary,
+} from '@repo/common/announcement-window'
 import { defineMiddleware } from 'astro:middleware'
 import { createSiteI18n } from '~/lib/i18n'
 import {
@@ -330,8 +334,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
 			? await next(`${localeResult.pathname}${localeResult.search}`)
 			: await next()
 
+	const now = Date.now()
 	const htmlCacheControl = cacheHtml
-		? 'public, max-age=60, s-maxage=60, stale-while-revalidate=300'
+		? cacheControlBeforeBoundary(
+				nextAnnouncementBoundary(organization?.announcements ?? [], now),
+				now,
+				{ maxAge: 60, staleWhileRevalidate: 300 },
+			)
 		: isCareersPage(url.pathname) || isShopOrderStatusPage(url.pathname)
 			? 'no-store'
 			: undefined

@@ -45,10 +45,16 @@ export function announcementStatus(
 	return 'showing'
 }
 
-/** "Until" must be after "from" when both are set. */
+function isPresent(value: AnnouncementWindow['startsAt']): boolean {
+	return value !== null && value !== undefined && value !== ''
+}
+
+/** "Until" must be after "from" when both are set; malformed values are rejected. */
 export function isAnnouncementWindowValid(window: AnnouncementWindow): boolean {
 	const start = instant(window.startsAt)
 	const end = instant(window.endsAt)
+	if (isPresent(window.startsAt) && start === null) return false
+	if (isPresent(window.endsAt) && end === null) return false
 	return start === null || end === null || end > start
 }
 
