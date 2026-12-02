@@ -245,6 +245,36 @@
       "import": "./src/site-embeds.ts",
       "default": "./src/site-embeds.ts"
     },
+    "./form-alerts": {
+      "types": "./src/form-alerts.ts",
+      "import": "./src/form-alerts.ts",
+      "default": "./src/form-alerts.ts"
+    },
+    "./mailbox": {
+      "types": "./src/mailbox.ts",
+      "import": "./src/mailbox.ts",
+      "default": "./src/mailbox.ts"
+    },
+    "./site-funnel": {
+      "types": "./src/site-funnel.ts",
+      "import": "./src/site-funnel.ts",
+      "default": "./src/site-funnel.ts"
+    },
+    "./site-popup": {
+      "types": "./src/site-popup.ts",
+      "import": "./src/site-popup.ts",
+      "default": "./src/site-popup.ts"
+    },
+    "./action-targets": {
+      "types": "./src/action-targets.ts",
+      "import": "./src/action-targets.ts",
+      "default": "./src/action-targets.ts"
+    },
+    "./links": {
+      "types": "./src/links.ts",
+      "import": "./src/links.ts",
+      "default": "./src/links.ts"
+    },
     "./assistant-feedback": {
       "types": "./src/assistant-feedback.ts",
       "import": "./src/assistant-feedback.ts",
