@@ -218,6 +218,7 @@ export async function runChunkedCsvExport(options: {
 			if (done) break
 			await yieldTurn()
 		}
+		if (controller.signal.aborted) return { status: 'cancelled' }
 		const blob = new Blob(parts, { type: 'text/csv;charset=utf-8' })
 		return { status: 'done', blob, rowCount, matching, truncated }
 	} catch (error) {
