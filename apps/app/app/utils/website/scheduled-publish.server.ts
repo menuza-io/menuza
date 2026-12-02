@@ -43,7 +43,8 @@ export const STALE_RUNNING_MS = 10 * 60_000
 
 export const SITE_SCOPE = 'site'
 
-export type ScheduleError = 'invalid_schedule_time' | 'nothing_to_publish'
+export type ScheduleError =
+	'invalid_schedule_time' | 'nothing_to_publish' | 'publish_in_progress'
 
 /** What a site-design schedule freezes: only the parts that have a draft. */
 export type SiteSchedulePayload = {
