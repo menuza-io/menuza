@@ -164,6 +164,26 @@
       "types": "./src/vitest-env.ts",
       "import": "./src/vitest-env.ts",
       "default": "./src/vitest-env.ts"
+    },
+    "./font-licence": {
+      "types": "./src/font-licence.ts",
+      "import": "./src/font-licence.ts",
+      "default": "./src/font-licence.ts"
+    },
+    "./hero-video": {
+      "types": "./src/hero-video.ts",
+      "import": "./src/hero-video.ts",
+      "default": "./src/hero-video.ts"
+    },
+    "./media-library": {
+      "types": "./src/media-library.ts",
+      "import": "./src/media-library.ts",
+      "default": "./src/media-library.ts"
+    },
+    "./site-embeds": {
+      "types": "./src/site-embeds.ts",
+      "import": "./src/site-embeds.ts",
+      "default": "./src/site-embeds.ts"
     }
   },
   "scripts": {
