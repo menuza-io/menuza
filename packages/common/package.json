@@ -165,6 +165,41 @@
       "import": "./src/vitest-env.ts",
       "default": "./src/vitest-env.ts"
     },
+    "./site-seo": {
+      "types": "./src/site-seo.ts",
+      "import": "./src/site-seo.ts",
+      "default": "./src/site-seo.ts"
+    },
+    "./domains": {
+      "types": "./src/domains.ts",
+      "import": "./src/domains.ts",
+      "default": "./src/domains.ts"
+    },
+    "./domain-dns": {
+      "types": "./src/domain-dns.ts",
+      "import": "./src/domain-dns.ts",
+      "default": "./src/domain-dns.ts"
+    },
+    "./domain-providers": {
+      "types": "./src/domain-providers.ts",
+      "import": "./src/domain-providers.ts",
+      "default": "./src/domain-providers.ts"
+    },
+    "./domain-steps": {
+      "types": "./src/domain-steps.ts",
+      "import": "./src/domain-steps.ts",
+      "default": "./src/domain-steps.ts"
+    },
+    "./domain-zone": {
+      "types": "./src/domain-zone.ts",
+      "import": "./src/domain-zone.ts",
+      "default": "./src/domain-zone.ts"
+    },
+    "./email-sender": {
+      "types": "./src/email-sender.ts",
+      "import": "./src/email-sender.ts",
+      "default": "./src/email-sender.ts"
+    },
     "./site-consent": {
       "types": "./src/site-consent.ts",
       "import": "./src/site-consent.ts",
