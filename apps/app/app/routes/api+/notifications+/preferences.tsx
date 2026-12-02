@@ -6,6 +6,7 @@ import { STAFFING_NOTIFICATION_WORKFLOWS } from '@repo/staffing'
 import { type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router'
 import { z } from 'zod'
 import { userHasOrgAccess } from '#app/utils/organization/organizations.server.ts'
+import { SSO_FAILURE_WORKFLOW } from '#app/utils/sso/sso-alerts.ts'
 
 export async function loader({ request }: LoaderFunctionArgs) {
 	const userId = await requireUserId(request)
@@ -34,6 +35,7 @@ const preferenceSchema = z.object({
 	workflow: z.enum([
 		'comment-mention-workflow',
 		'note-comment-workflow',
+		SSO_FAILURE_WORKFLOW,
 		...STAFFING_NOTIFICATION_WORKFLOWS,
 	]),
 	channel: z.enum(['email', 'inApp']),

@@ -622,7 +622,7 @@ msgstr "{dayName}: عدد المجدولين {people}، والورديات ال�
 msgid "{days} days"
 msgstr "{days} يومًا"
 
-#: app/components/ui/notification-bell.tsx:71
+#: app/components/ui/notification-bell.tsx:81
 msgid "{days}d ago"
 msgstr "منذ {days} يوم"
 
@@ -720,7 +720,7 @@ msgstr "{hours} س"
 msgid "{hours}h {rest}m"
 msgstr "{hours} س {rest} د"
 
-#: app/components/ui/notification-bell.tsx:67
+#: app/components/ui/notification-bell.tsx:77
 msgid "{hours}h ago"
 msgstr "منذ {hours} ساعة"
 
@@ -778,7 +778,7 @@ msgstr "{minutes} دقيقة"
 msgid "{minutes}m {remainingSec}s"
 msgstr "{minutes} د {remainingSec} ث"
 
-#: app/components/ui/notification-bell.tsx:63
+#: app/components/ui/notification-bell.tsx:73
 msgid "{minutes}m ago"
 msgstr "منذ {minutes} دقيقة"
 
@@ -858,7 +858,7 @@ msgstr "أُعيد {name} إلى مكانه."
 msgid "{name} was rehired. Add their workplaces again."
 msgstr "أُعيد توظيف {name}. أضف أماكن عمله من جديد."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1129
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1177
 msgid "{notFoundCount} missing URLs logged"
 msgstr "تم تسجيل {notFoundCount} عناوين URL مفقودة"
 
@@ -989,7 +989,7 @@ msgstr "{readyCount} جاهزة، و{needFix} تحتاج إلى تصحيح. يت
 msgid "{recipientCount} recipients"
 msgstr "{recipientCount} مستلم"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1006
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1054
 msgid "{redirectCount} redirects"
 msgstr "{redirectCount} عمليات إعادة توجيه"
 
@@ -1029,7 +1029,7 @@ msgstr "{runsCount} تشغيل"
 msgid "{seconds, plural, one {Closing in # second} other {Closing in # seconds}}"
 msgstr "{seconds, plural, one {يُغلق خلال ثانية} two {يُغلق خلال ثانيتين} few {يُغلق خلال # ثوانٍ} many {يُغلق خلال # ثانية} other {يُغلق خلال # ثانية}}"
 
-#: app/components/ui/notification-bell.tsx:59
+#: app/components/ui/notification-bell.tsx:69
 msgid "{seconds}s ago"
 msgstr "منذ {seconds} ثانية"
 
@@ -1133,6 +1133,10 @@ msgstr "**تم دفع طلب الطباعة**"
 msgid "**Print order refunded**"
 msgstr "**تم استرداد مبلغ طلب الطباعة**"
 
+#: app/utils/sso/sso-alert-copy.ts:24
+msgid "**Single sign-on is failing**"
+msgstr "**فشل تسجيل الدخول الموحد**"
+
 #: app/utils/print/print-notifications.ts:27
 msgid "**Your prints are on the way**"
 msgstr "**مطبوعاتك في الطريق**"
@@ -1211,7 +1215,7 @@ msgstr "نموذج واحد"
 msgid "1 means no premium. Holiday hours are not counted toward overtime."
 msgstr "القيمة 1 تعني بلا علاوة. ساعات العطل لا تُحتسب ضمن العمل الإضافي."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1127
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1175
 msgid "1 missing URL logged"
 msgstr "تم تسجيل عنوان URL مفقود واحد"
 
@@ -1223,7 +1227,7 @@ msgstr "مهمة تهيئة واحدة ما زالت مفتوحة"
 msgid "1 page"
 msgstr "صفحة واحدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1004
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1052
 msgid "1 redirect"
 msgstr "إعادة توجيه واحدة"
 
@@ -1251,7 +1255,7 @@ msgstr "2026-03-31 (السنة أولًا)"
 msgid "31/03/2026 (day first)"
 msgstr "31/03/2026 (اليوم أولًا)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:794
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:842
 msgid "404 Error History"
 msgstr "سجل أخطاء 404"
 
@@ -1638,8 +1642,8 @@ msgstr "على مستوى مؤسستك"
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:640
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:217
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:635
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:877
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1054
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:925
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1102
 msgid "Actions"
 msgstr "الإجراءات"
 
@@ -2490,8 +2494,8 @@ msgstr "كل الوظائف"
 msgid "All messages in this channel are permanently deleted for everyone. This can't be undone."
 msgstr "ستُحذف جميع الرسائل في هذه القناة نهائياً للجميع. لا يمكن التراجع عن هذا الإجراء."
 
-#: app/components/ui/notification-bell.tsx:386
-#: app/components/ui/notification-bell.tsx:486
+#: app/components/ui/notification-bell.tsx:414
+#: app/components/ui/notification-bell.tsx:514
 msgid "All Notifications"
 msgstr "جميع الإشعارات"
 
@@ -2582,11 +2586,11 @@ msgstr "محجوز مسبقًا"
 msgid "Already exists."
 msgstr "موجود بالفعل."
 
-#: app/routes/_auth+/signup.tsx:300
+#: app/routes/_auth+/signup.tsx:262
 msgid "Already have an account?"
 msgstr "هل لديك حساب بالفعل؟"
 
-#: app/components/ui/notification-bell.tsx:214
+#: app/components/ui/notification-bell.tsx:242
 msgid "Already read"
 msgstr "تمت قراءتها بالفعل"
 
@@ -3288,7 +3292,7 @@ msgid "Back to latest"
 msgstr "العودة إلى أحدث الرسائل"
 
 #: app/routes/_auth+/forgot-password.sent.tsx:49
-#: app/routes/_auth+/forgot-password.tsx:302
+#: app/routes/_auth+/forgot-password.tsx:254
 msgid "Back to login"
 msgstr "العودة لتسجيل الدخول"
 
@@ -3949,10 +3953,10 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:513
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:510
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1731
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1459
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1497
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1543
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1581
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1507
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1545
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1591
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1629
 #: app/routes/organizations+/create.tsx:849
 #: app/routes/organizations+/create.tsx:984
 msgid "Cancel"
@@ -4717,7 +4721,7 @@ msgstr "أبيض نظيف"
 msgid "Clear"
 msgstr "مسح"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1570
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1618
 msgid "Clear all 404 history?"
 msgstr "هل تريد مسح كل سجل 404؟"
 
@@ -4733,11 +4737,11 @@ msgstr "مسح المسودة"
 msgid "Clear filters"
 msgstr "مسح عوامل التصفية"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:831
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:879
 msgid "Clear history"
 msgstr "مسح السجل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1592
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1640
 msgid "Clear History"
 msgstr "مسح السجل"
 
@@ -5110,7 +5114,7 @@ msgstr "إكمال إعداد المصادقة الثنائية"
 msgid "Complete your profile"
 msgstr "أكمل ملفك الشخصي"
 
-#: app/routes/_auth+/signup.tsx:219
+#: app/routes/_auth+/signup.tsx:181
 msgid "Complete your signup to join the organization"
 msgstr "أكمل التسجيل للانضمام إلى المنظمة"
 
@@ -5764,7 +5768,7 @@ msgstr "إنشاء حساب"
 msgid "Create action items"
 msgstr "إنشاء عناصر العمل"
 
-#: app/routes/_auth+/signup.tsx:214
+#: app/routes/_auth+/signup.tsx:176
 msgid "Create an account"
 msgstr "إنشاء حساب"
 
@@ -5889,8 +5893,8 @@ msgstr "إنشاء كلمة المرور"
 msgid "Create PIN"
 msgstr "إنشاء رمز PIN"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1104
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1152
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
 msgid "Create redirect"
 msgstr "إنشاء إعادة توجيه"
 
@@ -5986,7 +5990,7 @@ msgstr "إكراميات البطاقات"
 msgid "Credit tips: {from} to {to}"
 msgstr "إكراميات البطاقات: من {from} إلى {to}"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:210
+#: app/components/settings/cards/notification-preferences-card.tsx:219
 msgid "Critical"
 msgstr "حرجة"
 
@@ -6084,7 +6088,7 @@ msgstr "مهمة مخصصة"
 msgid "Custom trigger event"
 msgstr "حدث تشغيل مخصص"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1252
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1300
 msgid "Custom URL"
 msgstr "عنوان URL مخصص"
 
@@ -6436,9 +6440,9 @@ msgstr "وحدة التأخير مطلوبة."
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:527
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:485
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:524
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:991
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1513
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1559
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1039
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1561
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1607
 msgid "Delete"
 msgstr "حذف"
 
@@ -6462,7 +6466,7 @@ msgstr "حذف {channelName}؟"
 msgid "Delete {name}'s application?"
 msgstr "حذف طلب {name}؟"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1529
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1577
 msgid "Delete 404 log entry?"
 msgstr "هل تريد حذف إدخال سجل 404؟"
 
@@ -6542,7 +6546,7 @@ msgstr "حذف آخر رقم"
 msgid "Delete link"
 msgstr "حذف الرابط"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1113
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1161
 msgid "Delete log entry"
 msgstr "حذف إدخال السجل"
 
@@ -6588,7 +6592,7 @@ msgstr "حذف المنشور"
 msgid "Delete question"
 msgstr "حذف السؤال"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1479
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1527
 msgid "Delete redirect rule?"
 msgstr "هل تريد حذف قاعدة إعادة التوجيه؟"
 
@@ -6737,7 +6741,7 @@ msgstr "تصميم البريد"
 msgid "Desktop"
 msgstr "سطح المكتب"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1219
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1267
 msgid "Destination"
 msgstr "الوجهة"
 
@@ -6806,7 +6810,7 @@ msgstr "لم تستلم البريد الإلكتروني؟ تحقق من مجل
 msgid "Dimensions:"
 msgstr "الأبعاد:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1081
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1129
 msgid "Direct / Unknown"
 msgstr "مباشر / غير معروف"
 
@@ -7292,7 +7296,7 @@ msgstr "انصراف مبكر"
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:240
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:483
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:442
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:984
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1032
 msgid "Edit"
 msgstr "تعديل"
 
@@ -7383,7 +7387,7 @@ msgstr "تعديل المنشور"
 msgid "Edit private details"
 msgstr "تعديل التفاصيل الخاصة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1149
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
 msgid "Edit redirect"
 msgstr "تعديل إعادة التوجيه"
 
@@ -7460,7 +7464,7 @@ msgstr "مؤهل لإعادة التوظيف."
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:188
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:237
 #: app/routes/_auth+/login.tsx:828
-#: app/routes/_auth+/signup.tsx:258
+#: app/routes/_auth+/signup.tsx:220
 #: app/routes/mock-payments+/__card-form.tsx:30
 #: app/utils/website/field-types.ts:37
 #: app/utils/website/field-types.ts:40
@@ -7563,7 +7567,7 @@ msgstr "تفعيل تخزين S3 مخصص"
 msgid "Enable hosted checkout"
 msgstr "تمكين الدفع المستضاف"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1430
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1478
 msgid "Enable redirect immediately"
 msgstr "تفعيل إعادة التوجيه فوراً"
 
@@ -7752,7 +7756,7 @@ msgstr "أدخل مبلغًا مثل 15.50."
 msgid "Enter an email address"
 msgstr "أدخل عنوان بريد إلكتروني"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1331
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1379
 msgid "Enter an internal path (e.g. /new-page) or full external URL."
 msgstr "أدخل مساراً داخلياً (مثل /new-page) أو عنوان URL خارجياً كاملاً."
 
@@ -7887,7 +7891,7 @@ msgstr "أدخل رقمك السري"
 msgid "Enter your username"
 msgstr "أدخل اسم المستخدم"
 
-#: app/routes/_auth+/forgot-password.tsx:260
+#: app/routes/_auth+/forgot-password.tsx:212
 msgid "Enter your username or email"
 msgstr "أدخل اسم المستخدم أو البريد الإلكتروني"
 
@@ -8089,7 +8093,7 @@ msgstr "سجل التنفيذ ({runCount})"
 msgid "Execution runs and step history, triggered by \"{triggerLabel}\"."
 msgstr "عمليات التشغيل وسجل الخطوات، المُطلقة بواسطة \"{triggerLabel}\"."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1240
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1288
 msgid "Existing page"
 msgstr "صفحة موجودة"
 
@@ -8574,7 +8578,7 @@ msgstr "لمعرفة ساعات العمل، اضغط 1. للتحدث مع فر�
 msgid "For shifts longer than"
 msgstr "للورديات الأطول من"
 
-#: app/routes/_auth+/forgot-password.tsx:224
+#: app/routes/_auth+/forgot-password.tsx:176
 msgid "Forgot Password"
 msgstr "نسيت كلمة المرور"
 
@@ -8630,7 +8634,7 @@ msgstr "عضو سابق"
 msgid "Forms"
 msgstr "النماذج"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:760
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:808
 msgid "Forward old or broken URLs to your new pages to preserve SEO rank and customer traffic."
 msgstr "وجّه عناوين URL القديمة أو المعطلة إلى صفحاتك الجديدة للحفاظ على ترتيب محركات البحث وزيارات العملاء."
 
@@ -9209,17 +9213,17 @@ msgstr "جارٍ التوظيف…"
 msgid "History"
 msgstr "السجل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:950
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1072
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
 msgid "hit"
 msgstr "زيارة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:950
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1072
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
 msgid "hits"
 msgstr "زيارات"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1044
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1092
 msgid "Hits"
 msgstr "الزيارات"
 
@@ -9437,7 +9441,7 @@ msgstr "إذا لم يختر المتصل"
 msgid "If you change your email, you'll need to verify the new address"
 msgstr "إذا قمت بتغيير بريدك الإلكتروني، ستحتاج إلى التحقق من العنوان الجديد"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:843
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:891
 msgid "If you moved from an older website or changed page URLs, create redirects so visitors and search engines are automatically forwarded."
 msgstr "إذا انتقلت من موقع ويب أقدم أو غيّرت عناوين URL للصفحات، فأنشئ عمليات إعادة توجيه ليتم توجيه الزوار ومحركات البحث تلقائياً."
 
@@ -9954,7 +9958,7 @@ msgstr "وظائف يمكن للناس رؤيتها والتقديم عليها 
 msgid "Join Discord server"
 msgstr "انضم إلى خادم Discord"
 
-#: app/routes/_auth+/signup.tsx:212
+#: app/routes/_auth+/signup.tsx:174
 msgid "Join organization"
 msgstr "الانضمام إلى المنظمة"
 
@@ -10057,7 +10061,7 @@ msgstr "استمر بالانتظار"
 msgid "Keep who works each shift"
 msgstr "الإبقاء على من يعمل في كل وردية"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1396
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1444
 msgid "Keeps original indexing"
 msgstr "يحافظ على الفهرسة الأصلية"
 
@@ -10240,7 +10244,7 @@ msgstr "آخر نشاط {lastActiveValue}"
 msgid "Last day"
 msgstr "آخر يوم"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1047
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1095
 msgid "Last Encountered"
 msgstr "آخر ظهور"
 
@@ -10535,7 +10539,7 @@ msgstr "يستمع"
 
 #: app/components/hiring/job-labels.ts:50
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:624
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:861
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:909
 msgid "Live"
 msgstr "مباشر"
 
@@ -10857,7 +10861,7 @@ msgstr "التقييمات المنخفضة"
 msgid "m"
 msgstr "د"
 
-#: app/routes/_auth+/signup.tsx:264
+#: app/routes/_auth+/signup.tsx:226
 msgid "m@example.com"
 msgstr "م@مثال.com"
 
@@ -10990,7 +10994,7 @@ msgstr "إدارة جلساتك النشطة. أنت مسجل الدخول عل�
 msgid "Manage your connected accounts here."
 msgstr "إدارة حساباتك المتصلة هنا."
 
-#: app/components/settings/cards/notification-preferences-card.tsx:267
+#: app/components/settings/cards/notification-preferences-card.tsx:279
 msgid "Manage your notification settings for different channels and workflows."
 msgstr "إدارة إعدادات الإشعارات للقنوات ومسارات العمل المختلفة."
 
@@ -11044,6 +11048,10 @@ msgstr "تشغيل يدوي"
 msgid "Many answers differ"
 msgstr "إجابات كثيرة مختلفة"
 
+#: app/utils/sso/sso-alert-copy.ts:20
+msgid "Many sign-in attempts were blocked as suspicious."
+msgstr "تم حظر العديد من محاولات تسجيل الدخول باعتبارها مشبوهة."
+
 #: app/components/staff/kiosk-manager.tsx:424
 msgid "Many wrong PINs"
 msgstr "أرقام سرية خاطئة كثيرة"
@@ -11056,7 +11064,7 @@ msgstr "رخام"
 msgid "Mark {reviewableCount} as reviewed"
 msgstr "تحديد {reviewableCount} كمراجَعة"
 
-#: app/components/ui/notification-bell.tsx:511
+#: app/components/ui/notification-bell.tsx:539
 msgid "Mark all as read"
 msgstr "تحديد الكل كمقروء"
 
@@ -11068,7 +11076,7 @@ msgstr "تحديد كمنتهية"
 msgid "Mark as not done"
 msgstr "وضع علامة غير منجزة"
 
-#: app/components/ui/notification-bell.tsx:216
+#: app/components/ui/notification-bell.tsx:244
 msgid "Mark as read"
 msgstr "تحديد كمقروء"
 
@@ -11348,7 +11356,7 @@ msgstr "التحويلات الفائتة"
 msgid "Missing clock-out"
 msgstr "انصراف غير مسجّل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1041
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1089
 msgid "Missing Path"
 msgstr "المسار المفقود"
 
@@ -11700,7 +11708,7 @@ msgid "Never"
 msgstr "أبدًا"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:997
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:961
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
 msgid "Never used"
 msgstr "لم يُستخدم أبداً"
 
@@ -11742,7 +11750,7 @@ msgstr "رحلة عميل جديدة"
 msgid "New dashboard"
 msgstr "لوحة تحكم جديدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:867
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:915
 msgid "New Destination"
 msgstr "الوجهة الجديدة"
 
@@ -11832,11 +11840,11 @@ msgstr "منشور جديد في {label}"
 msgid "New print"
 msgstr "مطبوعة جديدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1149
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
 msgid "New redirect"
 msgstr "إعادة توجيه جديدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:774
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:822
 msgid "New Redirect"
 msgstr "إعادة توجيه جديدة"
 
@@ -11905,11 +11913,11 @@ msgstr "التالي: اختيار النمط"
 msgid "No"
 msgstr "لا"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1029
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1077
 msgid "No 404 errors match that search"
 msgstr "لا توجد أخطاء 404 تطابق هذا البحث"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1021
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1069
 msgid "No 404 errors recorded"
 msgstr "لم تُسجَّل أي أخطاء 404"
 
@@ -12463,11 +12471,11 @@ msgstr "بدون رمز QR"
 msgid "No rate"
 msgstr "بلا أجر ساعي"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:841
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:889
 msgid "No redirects created yet"
 msgstr "لا توجد عمليات إعادة توجيه بعد"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:849
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:897
 msgid "No redirects match that search"
 msgstr "لا توجد عمليات إعادة توجيه تطابق هذا البحث"
 
@@ -12620,7 +12628,7 @@ msgstr "لا توجد أماكن عمل للعرض"
 msgid "No workplaces yet"
 msgstr "لا توجد أماكن عمل بعد"
 
-#: app/routes/_auth+/forgot-password.tsx:227
+#: app/routes/_auth+/forgot-password.tsx:179
 msgid "No worries, we'll send you reset instructions."
 msgstr "لا تقلق، سنرسل لك تعليمات إعادة التعيين."
 
@@ -12964,7 +12972,7 @@ msgstr "لم يُحصَّل أي مبلغ بعد."
 msgid "Nothing has been set up for this person."
 msgstr "لم يتم إعداد أي شيء لهذا الشخص."
 
-#: app/components/ui/notification-bell.tsx:269
+#: app/components/ui/notification-bell.tsx:297
 msgid "Nothing here yet!"
 msgstr "لا شيء هنا بعد!"
 
@@ -13049,7 +13057,7 @@ msgstr "لم يتم نشر أي شيء."
 msgid "Nothing yet."
 msgstr "لا شيء بعد."
 
-#: app/components/settings/cards/notification-preferences-card.tsx:264
+#: app/components/settings/cards/notification-preferences-card.tsx:276
 msgid "Notification Preferences"
 msgstr "تفضيلات الإشعارات"
 
@@ -13115,11 +13123,11 @@ msgstr "غير متصل"
 msgid "Offline punch"
 msgstr "تسجيل دون اتصال"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1188
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1236
 msgid "Old path (Source)"
 msgstr "المسار القديم (المصدر)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:864
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:912
 msgid "Old URL (Source)"
 msgstr "عنوان URL القديم (المصدر)"
 
@@ -13450,7 +13458,7 @@ msgstr "افتح إعدادات Kiro IDE"
 msgid "Open link"
 msgstr "فتح الرابط"
 
-#: app/components/ui/notification-bell.tsx:501
+#: app/components/ui/notification-bell.tsx:529
 msgid "Open menu"
 msgstr "فتح القائمة"
 
@@ -13628,7 +13636,7 @@ msgstr "اختياري. يعرّف الذكاء الاصطناعي نفسه دا
 msgid "Options"
 msgstr "الخيارات"
 
-#: app/routes/_auth+/signup.tsx:244
+#: app/routes/_auth+/signup.tsx:206
 msgid "Or continue with"
 msgstr "أو تابع باستخدام"
 
@@ -14239,6 +14247,10 @@ msgstr "الأشخاص أو الأقسام التي يمكن للوكيل الت
 msgid "People show up here the moment they punch in on a paired tablet."
 msgstr "يظهر الأشخاص هنا لحظة تسجيل حضورهم على جهاز لوحي مرتبط."
 
+#: app/utils/sso/sso-alert-copy.ts:19
+msgid "People signed in, but their accounts could not be created or linked."
+msgstr "تم تسجيل دخول الأشخاص، لكن تعذر إنشاء حساباتهم أو ربطها."
+
 #: app/components/staff/kiosk-manager.tsx:478
 msgid "People tap their name, then type their PIN. Names are shown with a last initial on the tablet."
 msgstr "يضغط الموظفون على أسمائهم ثم يكتبون رقمهم السري. تظهر الأسماء مع الحرف الأول من اسم العائلة."
@@ -14296,7 +14308,7 @@ msgstr "في السنة"
 msgid "Performance metrics"
 msgstr "مقاييس الأداء"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1408
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1456
 msgid "Permanent (301) tells search engines (like Google) that the page has moved permanently, passing ranking and backlinks."
 msgstr "تشير إعادة التوجيه الدائمة (301) لمحركات البحث (مثل Google) إلى أن الصفحة انتقلت نهائياً، مع نقل الترتيب والروابط الخلفية."
 
@@ -15534,7 +15546,7 @@ msgstr "موصى به"
 msgid "Recommended for"
 msgstr "موصى به لـ"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1358
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1406
 msgid "Recommended for SEO"
 msgstr "موصى به لتحسين محركات البحث"
 
@@ -15604,15 +15616,15 @@ msgstr "أحمر"
 msgid "Redeliver"
 msgstr "إعادة التسليم"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:973
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1021
 msgid "Redirect actions"
 msgstr "إجراءات إعادة التوجيه"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1353
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1401
 msgid "Redirect type"
 msgstr "نوع إعادة التوجيه"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1094
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1142
 msgid "Redirected"
 msgstr "تمت إعادة التوجيه"
 
@@ -15623,11 +15635,11 @@ msgstr "تمت إعادة التوجيه"
 msgid "Redirects"
 msgstr "عمليات إعادة التوجيه"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:758
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:806
 msgid "Redirects & 404 History"
 msgstr "سجل عمليات إعادة التوجيه وأخطاء 404"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1050
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1098
 msgid "Referrer"
 msgstr "المُحيل"
 
@@ -15742,7 +15754,7 @@ msgid "Remember me"
 msgstr "تذكرني"
 
 #: app/routes/_auth+/forgot-password.sent.tsx:47
-#: app/routes/_auth+/forgot-password.tsx:300
+#: app/routes/_auth+/forgot-password.tsx:252
 msgid "Remember your password?"
 msgstr "هل تتذكر كلمة المرور الخاصة بك؟"
 
@@ -16446,7 +16458,7 @@ msgstr "خطوة التقريب"
 msgid "Rounds clock-in and clock-out when hours are added up. The exact punch times are always kept."
 msgstr "يقرّب وقت الحضور والانصراف عند جمع الساعات. تُحفظ أوقات البصمة الدقيقة دائمًا."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1152
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1200
 msgid "Route incoming traffic from an old path to a new destination."
 msgstr "وجّه الزيارات الواردة من مسار قديم إلى وجهة جديدة."
 
@@ -16715,7 +16727,7 @@ msgstr "حفظ البطاقة للمعاملات اللاحقة"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2194
 #: app/routes/_app+/$orgSlug_+/notes-cards.tsx:446
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:432
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
@@ -17073,7 +17085,7 @@ msgstr "البحث في مكتبة الوسائط"
 msgid "Search messages"
 msgstr "ابحث في الرسائل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:815
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:863
 msgid "Search missing URLs..."
 msgstr "ابحث في عناوين URL المفقودة..."
 
@@ -17119,7 +17131,7 @@ msgstr "البحث عن أشخاص"
 msgid "Search preview"
 msgstr "معاينة البحث"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:814
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:862
 msgid "Search redirects..."
 msgstr "ابحث في عمليات إعادة التوجيه..."
 
@@ -17337,7 +17349,7 @@ msgstr "اختر ردًا لقراءة تفاصيله وبدء الإجابة ع
 msgid "Select a subscription plan to get started with your organization. Your trial will begin after payment setup."
 msgstr "اختر خطة اشتراك للبدء مع منظمتك. ستبدأ تجربتك بعد إعداد الدفع."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1270
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1318
 msgid "Select a website page"
 msgstr "اختر صفحة موقع ويب"
 
@@ -17492,7 +17504,7 @@ msgstr "إرسال الآن"
 msgid "Send request"
 msgstr "إرسال الطلب"
 
-#: app/routes/_auth+/forgot-password.tsx:294
+#: app/routes/_auth+/forgot-password.tsx:246
 msgid "Send reset instructions"
 msgstr "إرسال تعليمات إعادة التعيين"
 
@@ -18016,7 +18028,7 @@ msgstr "مرضية"
 msgid "Sick leave"
 msgstr "إجازة مرضية"
 
-#: app/routes/_auth+/signup.tsx:309
+#: app/routes/_auth+/signup.tsx:271
 msgid "Sign in"
 msgstr "تسجيل الدخول"
 
@@ -18036,7 +18048,7 @@ msgstr "تسجيل الخروج"
 msgid "Sign out of all other devices"
 msgstr "تسجيل الخروج من جميع الأجهزة الأخرى"
 
-#: app/routes/_auth+/signup.tsx:293
+#: app/routes/_auth+/signup.tsx:255
 msgid "Sign up"
 msgstr "إنشاء حساب"
 
@@ -18044,9 +18056,13 @@ msgstr "إنشاء حساب"
 msgid "Sign Up"
 msgstr "إنشاء حساب"
 
-#: app/routes/_auth+/signup.tsx:221
+#: app/routes/_auth+/signup.tsx:183
 msgid "Sign up with your social account or email"
 msgstr "أنشئ حساباً باستخدام حساب التواصل الاجتماعي أو البريد الإلكتروني"
+
+#: app/utils/sso/sso-alert-copy.ts:21
+msgid "Sign-ins are failing for a reason we could not classify."
+msgstr "تفشل محاولات تسجيل الدخول لسبب لم نتمكن من تصنيفه."
 
 #: app/components/settings/cards/sessions-card.tsx:260
 msgid "Signed in"
@@ -18082,9 +18098,21 @@ msgstr "منذ {startedOn}"
 msgid "Single choice"
 msgstr "اختيار واحد"
 
+#: app/utils/sso/sso-alert-copy.ts:13
+msgid "Single sign-on is not set up, so nobody can sign in with it."
+msgstr "لم يتم إعداد تسجيل الدخول الموحد، لذا لا يمكن لأحد تسجيل الدخول به."
+
+#: app/utils/sso/sso-alert-copy.ts:14
+msgid "Single sign-on is switched off, so sign-ins through it are refused."
+msgstr "تسجيل الدخول الموحد متوقف، لذا يتم رفض محاولات الدخول عبره."
+
 #: app/components/settings/cards/organization/billing-card.tsx:312
 msgid "Single sign-on, custom SLA, private support channel, and more."
 msgstr "تسجيل دخول موحد، اتفاقية مستوى خدمة مخصصة، قناة دعم خاصة، والمزيد."
+
+#: app/components/settings/cards/notification-preferences-card.tsx:43
+msgid "Single sign-on: repeated sign-in failures"
+msgstr "تسجيل الدخول الموحد: فشل متكرر في تسجيل الدخول"
 
 #: app/components/settings/cards/organization/site-icon-card.tsx:132
 #: app/routes/_app+/$orgSlug_+/media.tsx:1471
@@ -19086,11 +19114,11 @@ msgstr "القوالب…"
 msgid "Temporary"
 msgstr "مؤقت"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1414
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
 msgid "Temporary (302) keeps original search indexing. Best for short-term promotions, maintenance, or seasonal campaigns."
 msgstr "تحافظ إعادة التوجيه المؤقتة (302) على فهرسة البحث الأصلية. الأفضل للعروض قصيرة المدى أو الصيانة أو الحملات الموسمية."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1362
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1410
 msgid "Temporary forward"
 msgstr "إعادة توجيه مؤقتة"
 
@@ -19730,6 +19758,14 @@ msgstr "يُستخدم الترحيب عندما يرد المساعد الذك�
 msgid "The header is shared across every page."
 msgstr "الترويسة مشتركة عبر كل صفحة."
 
+#: app/utils/sso/sso-alert-copy.ts:16
+msgid "The identity provider returned an error or could not be reached."
+msgstr "أرجع مزود الهوية خطأ أو تعذر الوصول إليه."
+
+#: app/utils/sso/sso-alert-copy.ts:18
+msgid "The identity provider sent back a response that could not be read."
+msgstr "أرسل مزود الهوية استجابة تعذر قراءتها."
+
 #: app/components/phone-agent/agent-details.tsx:175
 msgid "The instructions the AI assistant gets at the start of a call, built from your settings, answers, and training rules. Saved changes show up here."
 msgstr "التعليمات التي يتلقاها المساعد الذكي في بداية المكالمة، والمبنية من إعداداتك وإجاباتك وقواعد التدريب. تظهر التغييرات المحفوظة هنا."
@@ -19849,7 +19885,7 @@ msgstr "تم شحن الطرد. التتبع متاح في صفحة الطلب."
 msgid "The passwords must match"
 msgstr "يجب أن تتطابق كلمات المرور"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1200
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1248
 msgid "The path on your old site that visitors or search engines request."
 msgstr "المسار في موقعك القديم الذي يطلبه الزوار أو محركات البحث."
 
@@ -19932,6 +19968,14 @@ msgstr "تعذّر على الخدمة قبول هذا الصف."
 #: app/components/staff/labor-example.tsx:119
 msgid "The shift as a bar, with any deducted break marked"
 msgstr "الوردية على شكل شريط، مع تمييز أي استراحة مخصومة"
+
+#: app/utils/sso/sso-alert-copy.ts:17
+msgid "The sign-in token could not be exchanged. Check the client secret and redirect address."
+msgstr "تعذر تبادل رمز تسجيل الدخول. تحقق من سر العميل وعنوان إعادة التوجيه."
+
+#: app/utils/sso/sso-alert-copy.ts:15
+msgid "The single sign-on settings look wrong, such as an expired client secret."
+msgstr "تبدو إعدادات تسجيل الدخول الموحد غير صحيحة، مثل انتهاء صلاحية سر العميل."
 
 #: app/components/phone-agent/voice-picker.tsx:634
 msgid "The standard voice for your agent's language."
@@ -20741,15 +20785,15 @@ msgstr "لم يُنشر هذا الأسبوع بعد."
 msgid "This will be the URL path for this page."
 msgstr "سيكون هذا مسار الرابط لهذه الصفحة."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1532
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1580
 msgid "This will delete the 404 record for <0>{deleteLogPath}</0> from your history."
 msgstr "سيؤدي ذلك إلى حذف سجل 404 للمسار <0>{deleteLogPath}</0> من سجلك."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1573
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1621
 msgid "This will permanently delete all recorded 404 errors for your organization website. This action cannot be undone."
 msgstr "سيؤدي ذلك إلى حذف جميع أخطاء 404 المسجلة لموقع مؤسستك نهائياً. لا يمكن التراجع عن هذا الإجراء."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1482
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1530
 msgid "This will permanently delete the redirect from <0>{deleteRedirectFrom}</0> to <1>{deleteRedirectTo}</1>. Visitors requesting this old URL will no longer be forwarded."
 msgstr "سيؤدي ذلك إلى حذف إعادة التوجيه نهائياً من <0>{deleteRedirectFrom}</0> إلى <1>{deleteRedirectTo}</1>. لن يُعاد توجيه الزوار الذين يطلبون عنوان URL القديم بعد الآن."
 
@@ -21039,11 +21083,11 @@ msgstr "اليوم"
 msgid "Toggle announcement visibility"
 msgstr "تبديل ظهور الإعلان"
 
-#: app/components/ui/notification-bell.tsx:442
+#: app/components/ui/notification-bell.tsx:470
 msgid "Toggle notifications"
 msgstr "تبديل الإشعارات"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:897
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:945
 msgid "Toggle redirect active status"
 msgstr "تبديل حالة تفعيل إعادة التوجيه"
 
@@ -21059,7 +21103,7 @@ msgstr "أُبلغوا"
 msgid "Too many hashtags for Facebook."
 msgstr "عدد الوسوم كبير جدًا لفيسبوك."
 
-#: app/routes/_auth+/forgot-password.tsx:239
+#: app/routes/_auth+/forgot-password.tsx:191
 msgid "Too Many Requests"
 msgstr "طلبات كثيرة جداً"
 
@@ -21206,7 +21250,7 @@ msgstr "التحويلات"
 #~ msgid "Transfers are paused"
 #~ msgstr "التحويلات متوقفة مؤقتًا"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1381
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1429
 msgid "Transfers search rank"
 msgstr "ينقل ترتيب البحث"
 
@@ -21307,8 +21351,8 @@ msgid "Try a different search or clear the filters."
 msgstr "جرّب بحثًا مختلفًا أو امسح عوامل التصفية."
 
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:612
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:851
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1031
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:899
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1079
 msgid "Try a different search term or clear the search."
 msgstr "جرّب مصطلح بحث مختلفاً أو امسح البحث."
 
@@ -21473,7 +21517,7 @@ msgstr "المصادقة الثنائية مفعّلة حالياً. تعطيل�
 #: app/components/website/link-inspector.tsx:341
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:630
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3889
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:870
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:918
 #: app/routes/mock-payments+/dashboard.tsx:155
 msgid "Type"
 msgstr "النوع"
@@ -21655,8 +21699,8 @@ msgstr "إلغاء النشر"
 msgid "Unread"
 msgstr "غير مقروء"
 
-#: app/components/ui/notification-bell.tsx:387
-#: app/components/ui/notification-bell.tsx:491
+#: app/components/ui/notification-bell.tsx:415
+#: app/components/ui/notification-bell.tsx:519
 msgid "Unread Notifications"
 msgstr "الإشعارات غير المقروءة"
 
@@ -21889,7 +21933,7 @@ msgstr "الرابط"
 msgid "URL copied to clipboard"
 msgstr "تم نسخ الرابط إلى الحافظة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:788
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:836
 msgid "URL Redirects"
 msgstr "عمليات إعادة توجيه عناوين URL"
 
@@ -21897,7 +21941,7 @@ msgstr "عمليات إعادة توجيه عناوين URL"
 msgid "URL:"
 msgstr "الرابط:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:873
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:921
 msgid "Usage"
 msgstr "الاستخدام"
 
@@ -22100,7 +22144,7 @@ msgstr "مفيد إذا كان على الفريق تسجيل ما حدث بعد
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: app/routes/_auth+/forgot-password.tsx:255
+#: app/routes/_auth+/forgot-password.tsx:207
 msgid "Username or Email"
 msgstr "اسم المستخدم أو البريد الإلكتروني"
 
@@ -22957,7 +23001,7 @@ msgstr "عند اتصال المكالمة"
 msgid "When a caller asks for a callback, leaves a message, or needs help your agent couldn’t give, the call appears here."
 msgstr "عندما يطلب متصل معاودة الاتصال، أو يترك رسالة، أو يحتاج إلى مساعدة لم يستطع وكيلك تقديمها، تظهر المكالمة هنا."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1433
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1481
 msgid "When active, visitors requesting the old URL will be forwarded right away."
 msgstr "عند التفعيل، سيتم توجيه الزوار الذين يطلبون عنوان URL القديم فوراً."
 
@@ -23013,7 +23057,7 @@ msgstr "متى تُطبَّق، مثل: يذكر المتصل وجود حساس�
 msgid "When to transfer a call or take a message for staff."
 msgstr "متى يتم تحويل المكالمة أو تسجيل رسالة للفريق."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1023
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1071
 msgid "When visitors or search engines request a URL that doesn't exist, it will appear here so you can set up redirects."
 msgstr "عندما يطلب الزوار أو محركات البحث عنوان URL غير موجود، سيظهر هنا لتتمكن من إعداد عمليات إعادة توجيه."
 
@@ -23021,7 +23065,7 @@ msgstr "عندما يطلب الزوار أو محركات البحث عنوان
 msgid "When you close it"
 msgstr "عندما تغلقها"
 
-#: app/components/ui/notification-bell.tsx:272
+#: app/components/ui/notification-bell.tsx:300
 msgid "When you get notifications, they'll show up here."
 msgstr "عند وصول الإشعارات، ستظهر هنا."
 
@@ -23169,7 +23213,7 @@ msgstr "لماذا تغيّر هذه؟"
 msgid "Width"
 msgstr "العرض"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1306
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1354
 msgid "Will redirect to"
 msgstr "ستتم إعادة التوجيه إلى"
 

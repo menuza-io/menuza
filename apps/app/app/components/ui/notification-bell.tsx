@@ -35,6 +35,16 @@ import {
 	PRINT_ALERT_COPY,
 	printAlertKindFromNotificationType,
 } from '#app/utils/print/print-notifications.ts'
+import {
+	SSO_NOTICE_SUBJECT,
+	SSO_REASON_TEXT,
+} from '#app/utils/sso/sso-alert-copy.ts'
+import {
+	SSO_FAILURE_NOTIFICATION_TYPE,
+	isSsoReasonKind,
+	ssoAlertPath,
+	type SsoReasonKind,
+} from '#app/utils/sso/sso-alerts.ts'
 import { staffingAlertCopy } from '#app/utils/staffing/alert-copy.ts'
 
 interface Notification {
@@ -108,20 +118,38 @@ function NotificationItem({
 			}
 		: null
 
+	const ssoFailure = notification.type === SSO_FAILURE_NOTIFICATION_TYPE
+	const ssoReason: SsoReasonKind = isSsoReasonKind(payload?.reasonKind)
+		? payload.reasonKind
+		: 'unknown_error'
+	const ssoAlert = ssoFailure
+		? {
+				subject: _(SSO_NOTICE_SUBJECT),
+				body: _(SSO_REASON_TEXT[ssoReason]),
+			}
+		: null
+
 	const subject =
+		ssoAlert?.subject ??
 		printAlert?.subject ??
 		staffing?.subject ??
 		(notification.type === 'mention'
 			? `**${payload?.commenterName || 'Someone'}** mentioned you`
 			: `**${payload?.commenterName || 'Someone'}** commented on your note`)
 	const body =
-		printAlert?.body ?? staffing?.body ?? payload?.commentContent ?? ''
+		ssoAlert?.body ??
+		printAlert?.body ??
+		staffing?.body ??
+		payload?.commentContent ??
+		''
 
 	const handlePress = () => {
 		if (!notification.isRead) {
 			onMarkRead(notification.id)
 		}
-		if (
+		if (ssoFailure && typeof payload?.orgSlug === 'string') {
+			void navigate(`/${payload.orgSlug}${ssoAlertPath()}`)
+		} else if (
 			printKind &&
 			typeof payload?.orgSlug === 'string' &&
 			typeof payload?.orderId === 'string'

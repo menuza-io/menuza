@@ -3670,3 +3670,40 @@ export const SocialPostTarget = sqliteTable(
 		index('SocialPostTarget_socialAccountId_idx').on(table.socialAccountId),
 	],
 )
+
+export const SsoFailureEvent = sqliteTable(
+	'SsoFailureEvent',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		errorType: text().notNull(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('SsoFailureEvent_organizationId_createdAt_idx').on(
+			table.organizationId,
+			table.createdAt,
+		),
+	],
+)
+
+export const SsoFailureNotice = sqliteTable('SsoFailureNotice', {
+	organizationId: text()
+		.primaryKey()
+		.references(() => Organization.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+	lastNotifiedAt: integer({ mode: 'timestamp_ms' }).notNull(),
+	lastErrorType: text().notNull(),
+})

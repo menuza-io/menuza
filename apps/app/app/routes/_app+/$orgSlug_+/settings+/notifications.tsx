@@ -4,6 +4,7 @@ import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
 import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
 import { GeneralErrorBoundary } from '#app/components/error-boundary.tsx'
 import { NotificationPreferencesCard } from '#app/components/settings/cards/notification-preferences-card.tsx'
+import { resolveDomainAlertRecipients } from '#app/utils/domains/recipients.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	isStaffingFeatureEnabled,
@@ -42,11 +43,15 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 			org.id,
 			STAFFING_PERMISSIONS.READ_HIRING,
 		))
+	const showSsoAlerts = (await resolveDomainAlertRecipients(org.id)).some(
+		(recipient) => recipient.userId === userId,
+	)
 	return {
 		organizationId: org.id,
 		showStaffingAlerts,
 		showScheduleAlerts,
 		showHiringAlerts,
+		showSsoAlerts,
 	}
 }
 
@@ -56,6 +61,7 @@ export default function NotificationSettings() {
 		showStaffingAlerts,
 		showScheduleAlerts,
 		showHiringAlerts,
+		showSsoAlerts,
 	} = useLoaderData<typeof loader>()
 	return (
 		<AnnotatedLayout>
@@ -65,6 +71,7 @@ export default function NotificationSettings() {
 					showStaffingAlerts={showStaffingAlerts}
 					showScheduleAlerts={showScheduleAlerts}
 					showHiringAlerts={showHiringAlerts}
+					showSsoAlerts={showSsoAlerts}
 				/>
 			</AnnotatedSection>
 		</AnnotatedLayout>
