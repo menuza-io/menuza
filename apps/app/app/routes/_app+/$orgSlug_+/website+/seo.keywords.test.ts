@@ -15,7 +15,7 @@ import {
 } from '@repo/database'
 import { RouterContextProvider } from 'react-router'
 import { ENV } from 'varlock/env'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { action as jobAction } from '#app/routes/resources+/jobs.seo-rank-check.ts'
 import {
 	type RankQuery,
@@ -253,11 +253,21 @@ describe('weekly rank check', () => {
 				),
 			)
 		expect(usage).toMatchObject({ checks: 1, skipped: 1 })
-		const data = (await callLoader(loader, {
-			url: url(ctx.organization.slug),
-			cookie: ctx.cookie,
-			params: { orgSlug: ctx.organization.slug },
-		})) as Awaited<ReturnType<typeof loader>>
+		// The loader reads the current month; pin it to the month the job ran in.
+		vi.useFakeTimers({
+			toFake: ['Date'],
+			now: new Date('2026-11-05T12:00:00Z'),
+		})
+		let data: Awaited<ReturnType<typeof loader>>
+		try {
+			data = (await callLoader(loader, {
+				url: url(ctx.organization.slug),
+				cookie: ctx.cookie,
+				params: { orgSlug: ctx.organization.slug },
+			})) as Awaited<ReturnType<typeof loader>>
+		} finally {
+			vi.useRealTimers()
+		}
 		expect(data.usage).toEqual({ used: 1, budget: 1 })
 		expect(
 			data.locations[0]!.keywords.flatMap((k) =>
