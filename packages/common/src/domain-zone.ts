@@ -215,9 +215,11 @@ export function validateRecord(input: {
 	// The site's own CNAME at the root is flattened by the zone host (it answers
 	// with addresses), so mail records may sit beside it; any other CNAME may not
 	// share its name with other records.
-	const sameName = others.filter(
+	const allSameName = others.filter(
+		(record) => trimDnsName(record.name) === name,
+	)
+	const sameName = allSameName.filter(
 		(record) =>
-			trimDnsName(record.name) === name &&
 			!(
 				name === domain &&
 				record.type === 'CNAME' &&
@@ -226,8 +228,10 @@ export function validateRecord(input: {
 	)
 	const isSiteApexCname =
 		name === domain && next.type === 'CNAME' && next.managedBy === 'site'
+	const hasAnyCname = allSameName.some((record) => record.type === 'CNAME')
 	if (
-		(!isSiteApexCname && next.type === 'CNAME' && sameName.length > 0) ||
+		(next.type === 'CNAME' &&
+			(hasAnyCname || (!isSiteApexCname && sameName.length > 0))) ||
 		(next.type !== 'CNAME' &&
 			sameName.some((record) => record.type === 'CNAME'))
 	) {
@@ -335,7 +339,38 @@ export function parseZoneFile(text: string, domain: string): ZoneFileResult {
 	let defaultTtl: number | undefined
 	let lastName = origin
 
-	// Join parenthesised multi-line records (SOA and long TXT) into one line.
+	// Join parenthesised multi-line records (SOA and long TXT) into one line,
+	// ignoring parentheses inside quoted strings.
+	const scanParens = (line: string) => {
+		let delta = 0
+		let inQuotes = false
+		let out = ''
+		for (let i = 0; i < line.length; i++) {
+			const ch = line[i]!
+			if (inQuotes) {
+				out += ch
+				if (ch === '\\' && i + 1 < line.length) {
+					out += line[++i]!
+				} else if (ch === '"') {
+					inQuotes = false
+				}
+				continue
+			}
+			if (ch === '"') {
+				inQuotes = true
+				out += ch
+			} else if (ch === '(') {
+				delta++
+				out += ' '
+			} else if (ch === ')') {
+				delta--
+				out += ' '
+			} else {
+				out += ch
+			}
+		}
+		return { delta, stripped: out }
+	}
 	const logical: Array<{ line: number; text: string; startsBlank: boolean }> =
 		[]
 	let buffer = ''
@@ -350,14 +385,14 @@ export function parseZoneFile(text: string, domain: string): ZoneFileResult {
 			startsBlank = /^\s/u.test(line)
 			buffer = ''
 		}
-		buffer += ` ${line}`
-		depth +=
-			(line.match(/\(/gu) ?? []).length - (line.match(/\)/gu) ?? []).length
+		const { delta, stripped } = scanParens(line)
+		buffer += ` ${stripped}`
+		depth += delta
 		if (depth <= 0) {
 			depth = 0
 			logical.push({
 				line: startLine,
-				text: buffer.replace(/[()]/gu, ' ').trim(),
+				text: buffer.trim(),
 				startsBlank,
 			})
 		}

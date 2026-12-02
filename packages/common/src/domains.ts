@@ -14,6 +14,12 @@ export type ParsedHostname =
 const LABEL_RE = /^(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?)$/
 const IPV4_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/
 
+function stripTrailingDots(value: string): string {
+	let end = value.length
+	while (end > 0 && value.charCodeAt(end - 1) === 46) end--
+	return end === value.length ? value : value.slice(0, end)
+}
+
 /**
  * Lower case, no scheme, credentials, port, path, query or trailing dot, and
  * punycode for non-ASCII labels. Returns '' for input that is not a host.
@@ -24,12 +30,12 @@ export function normalizeHostname(input: string): string {
 	value = value.split(/[/?#]/u)[0] ?? ''
 	value = value.includes('@') ? (value.split('@').pop() ?? '') : value
 	value = value.replace(/:\d*$/u, '')
-	value = value.replace(/\.+$/u, '')
+	value = stripTrailingDots(value)
 	if (!value) return ''
 	try {
 		// WHATWG URL converts IDN labels to punycode and lower-cases ASCII.
 		const url = new URL(`http://${value}`)
-		return url.hostname.replace(/\.+$/u, '')
+		return stripTrailingDots(url.hostname)
 	} catch {
 		return ''
 	}
