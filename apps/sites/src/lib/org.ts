@@ -30,6 +30,8 @@ export type PublicSiteAnnouncement = {
 	linkUrl: string | null
 	linkLabel: string | null
 	linkNewTab: boolean
+	startsAt?: string | null
+	endsAt?: string | null
 }
 
 export type PublicSiteRedirect = {

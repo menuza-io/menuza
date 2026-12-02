@@ -36,6 +36,8 @@ export type PublicSiteAnnouncement = {
 	linkUrl: string | null
 	linkLabel: string | null
 	linkNewTab: boolean
+	startsAt: string | null
+	endsAt: string | null
 }
 
 export type PublicSiteRedirect = {
@@ -66,6 +68,8 @@ export type PublicSiteOrganization = {
 		linkUrl: string | null
 		linkLabel: string | null
 		linkNewTab: boolean
+		startsAt?: Date | null
+		endsAt?: Date | null
 	}>
 	redirects: PublicSiteRedirect[]
 }
@@ -138,6 +142,8 @@ function toPublicAnnouncement(
 				: null,
 		linkLabel,
 		linkNewTab: announcement.linkNewTab,
+		startsAt: announcement.startsAt?.toISOString() ?? null,
+		endsAt: announcement.endsAt?.toISOString() ?? null,
 	}
 }
 
@@ -244,6 +250,8 @@ export async function findPublishedSiteOrganization(options: {
 			linkUrl: OrganizationAnnouncement.linkUrl,
 			linkLabel: OrganizationAnnouncement.linkLabel,
 			linkNewTab: OrganizationAnnouncement.linkNewTab,
+			startsAt: OrganizationAnnouncement.startsAt,
+			endsAt: OrganizationAnnouncement.endsAt,
 		})
 		.from(OrganizationAnnouncement)
 		.where(
