@@ -50,7 +50,7 @@ export function websitePagePath(page: {
 	return `/${slug}`
 }
 
-const key = (path: string) => path.toLowerCase()
+const key = (path: string) => normalizeRedirectPath(path).toLowerCase()
 
 /**
  * Whether adding `fromPath -> toPath` (replacing `ignoreId`) makes a loop or

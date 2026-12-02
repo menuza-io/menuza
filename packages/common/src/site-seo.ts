@@ -54,6 +54,7 @@ export function selectIndexNowUrls(
 	lastPinged: ReadonlyMap<string, number>,
 	nowMs: number,
 ): string[] {
+	const normalizedHost = host.trim().toLowerCase()
 	const out: string[] = []
 	for (const url of urls) {
 		let parsed: URL
@@ -62,7 +63,8 @@ export function selectIndexNowUrls(
 		} catch {
 			continue
 		}
-		if (parsed.host !== host || out.includes(parsed.toString())) continue
+		if (parsed.host !== normalizedHost || out.includes(parsed.toString()))
+			continue
 		const last = lastPinged.get(parsed.toString())
 		if (last !== undefined && nowMs - last < INDEXNOW_URL_INTERVAL_MS) continue
 		out.push(parsed.toString())
