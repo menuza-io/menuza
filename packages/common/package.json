@@ -14,6 +14,7 @@
     "./phone": "./src/phone.ts",
     "./trace-id": "./src/trace-id.ts",
     "./image-focal": "./src/image-focal.ts",
+    "./sms-compliance": "./src/sms-compliance.ts",
     "./ascii-digits": "./src/ascii-digits.ts",
     "./chat": "./src/chat.ts",
     "./zod-defaults": "./src/zod-defaults.ts",
