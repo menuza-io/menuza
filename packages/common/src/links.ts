@@ -652,8 +652,13 @@ export function resolveLink(
 				.filter((spec) => spec.in === 'query')
 				.map((spec) => spec.key),
 		)
+		const isTrackingKey = (key: string) =>
+			/^utm_/i.test(key) ||
+			['fbclid', 'gclid', 'msclkid', 'mc_cid', 'mc_eid'].includes(
+				key.toLowerCase(),
+			)
 		const stray = [...url.searchParams.keys()].some(
-			(key) => !knownKeys.has(key),
+			(key) => !knownKeys.has(key) && !isTrackingKey(key),
 		)
 		if (stray && type !== 'menu_home') continue
 		const web = url.toString()
@@ -817,7 +822,7 @@ export function buildAssetLinks(binding: AppBinding) {
 
 /** The Android intent filter paths (`pathPrefix`) for the app's own host. */
 export function androidIntentPaths(): string[] {
-	return [
+	const basePaths = [
 		...new Set(
 			(Object.values(GUEST_LINK_TYPES) as GuestLinkDef[])
 				.filter(
@@ -825,7 +830,12 @@ export function androidIntentPaths(): string[] {
 				)
 				.map((def) => def.path),
 		),
-	].sort()
+	]
+	const withLocales = basePaths.flatMap((path) => [
+		path,
+		...['ar', 'de', 'es', 'fr', 'zh'].map((locale) => `/${locale}${path}`),
+	])
+	return [...new Set(withLocales)].sort()
 }
 
 /** Which link types a sender may use for a platform, for the docs and a diagnostics screen. */

@@ -203,9 +203,9 @@ export function frequencyAllows(
 	now: number,
 	closedThisSession = false,
 ): boolean {
+	if (frequency === 'session') return !closedThisSession
 	if (closedAt === null) return true
 	if (frequency === 'ever') return false
-	if (frequency === 'session') return !closedThisSession
 	return now - closedAt >= FREQUENCY_MS[frequency]
 }
 
