@@ -36,8 +36,11 @@ import {
 	printAlertKindFromNotificationType,
 } from '#app/utils/print/print-notifications.ts'
 import {
+	SSO_NOTICE_SUBJECT,
+	SSO_REASON_TEXT,
+} from '#app/utils/sso/sso-alert-copy.ts'
+import {
 	SSO_FAILURE_NOTIFICATION_TYPE,
-	SSO_REASON_EMAIL,
 	isSsoReasonKind,
 	ssoAlertPath,
 	type SsoReasonKind,
@@ -121,8 +124,8 @@ function NotificationItem({
 		: 'unknown_error'
 	const ssoAlert = ssoFailure
 		? {
-				subject: '**Single sign-on is failing**',
-				body: SSO_REASON_EMAIL[ssoReason],
+				subject: _(SSO_NOTICE_SUBJECT),
+				body: _(SSO_REASON_TEXT[ssoReason]),
 			}
 		: null
 

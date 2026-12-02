@@ -30,7 +30,7 @@ export async function resolveDomainAlertRecipients(
 		.select({
 			userId: UserOrganization.userId,
 			email: User.email,
-			bannedAt: User.bannedAt,
+			isBanned: User.isBanned,
 			banExpiresAt: User.banExpiresAt,
 		})
 		.from(UserOrganization)
@@ -62,15 +62,11 @@ export async function resolveDomainAlertRecipients(
 	const out: DomainAlertRecipient[] = []
 	for (const row of rows.sort((a, b) => a.userId.localeCompare(b.userId))) {
 		if (seen.has(row.userId) || !row.email) continue
-		if (
-			row.bannedAt !== null &&
-			(row.banExpiresAt === null || row.banExpiresAt > now)
-		) {
+		if (row.isBanned && (row.banExpiresAt === null || row.banExpiresAt > now)) {
 			continue
 		}
 		seen.add(row.userId)
 		out.push({ userId: row.userId, email: row.email })
-		if (out.length >= MAX_RECIPIENTS) break
 	}
 	return out
 }

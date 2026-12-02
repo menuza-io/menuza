@@ -72,7 +72,9 @@ export function organizationSlugFromSsoRequestUrl(
 	} catch {
 		return null
 	}
-	const match = /^\/auth\/sso\/([A-Za-z0-9_-]{1,64})(?:\/|$)/.exec(pathname)
+	const match = /^\/auth\/sso\/([A-Za-z0-9_-]{1,64})(?:\.data)?(?:\/|$)/.exec(
+		pathname,
+	)
 	return match?.[1] ?? null
 }
 

@@ -624,7 +624,7 @@ msgstr "{dayName}: {people} people scheduled, {open} open shifts. Open this day.
 msgid "{days} days"
 msgstr "{days} days"
 
-#: app/components/ui/notification-bell.tsx:71
+#: app/components/ui/notification-bell.tsx:81
 msgid "{days}d ago"
 msgstr ""
 
@@ -722,7 +722,7 @@ msgstr "{hours}h"
 msgid "{hours}h {rest}m"
 msgstr "{hours}h {rest}m"
 
-#: app/components/ui/notification-bell.tsx:67
+#: app/components/ui/notification-bell.tsx:77
 msgid "{hours}h ago"
 msgstr ""
 
@@ -780,7 +780,7 @@ msgstr "{minutes} minutes"
 msgid "{minutes}m {remainingSec}s"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:63
+#: app/components/ui/notification-bell.tsx:73
 msgid "{minutes}m ago"
 msgstr ""
 
@@ -860,7 +860,7 @@ msgstr "{name} was put back."
 msgid "{name} was rehired. Add their workplaces again."
 msgstr "{name} was rehired. Add their workplaces again."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1129
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1177
 msgid "{notFoundCount} missing URLs logged"
 msgstr "{notFoundCount} missing URLs logged"
 
@@ -991,7 +991,7 @@ msgstr "{readyCount} ready, {needFix} need a fix. Rows with a problem are skippe
 msgid "{recipientCount} recipients"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1006
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1054
 msgid "{redirectCount} redirects"
 msgstr "{redirectCount} redirects"
 
@@ -1031,7 +1031,7 @@ msgstr ""
 msgid "{seconds, plural, one {Closing in # second} other {Closing in # seconds}}"
 msgstr "{seconds, plural, one {Closing in # second} other {Closing in # seconds}}"
 
-#: app/components/ui/notification-bell.tsx:59
+#: app/components/ui/notification-bell.tsx:69
 msgid "{seconds}s ago"
 msgstr ""
 
@@ -1135,6 +1135,10 @@ msgstr "**Print order paid**"
 msgid "**Print order refunded**"
 msgstr "**Print order refunded**"
 
+#: app/utils/sso/sso-alert-copy.ts:24
+msgid "**Single sign-on is failing**"
+msgstr "**Single sign-on is failing**"
+
 #: app/utils/print/print-notifications.ts:27
 msgid "**Your prints are on the way**"
 msgstr "**Your prints are on the way**"
@@ -1213,7 +1217,7 @@ msgstr "1 form"
 msgid "1 means no premium. Holiday hours are not counted toward overtime."
 msgstr "1 means no premium. Holiday hours are not counted toward overtime."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1127
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1175
 msgid "1 missing URL logged"
 msgstr "1 missing URL logged"
 
@@ -1225,7 +1229,7 @@ msgstr "1 onboarding task is still open"
 msgid "1 page"
 msgstr "1 page"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1004
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1052
 msgid "1 redirect"
 msgstr "1 redirect"
 
@@ -1253,7 +1257,7 @@ msgstr "2026-03-31 (year first)"
 msgid "31/03/2026 (day first)"
 msgstr "31/03/2026 (day first)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:794
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:842
 msgid "404 Error History"
 msgstr "404 Error History"
 
@@ -1640,8 +1644,8 @@ msgstr "Across your organization"
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:640
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:217
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:635
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:877
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1054
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:925
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1102
 msgid "Actions"
 msgstr ""
 
@@ -2492,8 +2496,8 @@ msgstr "All jobs"
 msgid "All messages in this channel are permanently deleted for everyone. This can't be undone."
 msgstr "All messages in this channel are permanently deleted for everyone. This can't be undone."
 
-#: app/components/ui/notification-bell.tsx:386
-#: app/components/ui/notification-bell.tsx:486
+#: app/components/ui/notification-bell.tsx:414
+#: app/components/ui/notification-bell.tsx:514
 msgid "All Notifications"
 msgstr ""
 
@@ -2584,11 +2588,11 @@ msgstr "already booked"
 msgid "Already exists."
 msgstr "Already exists."
 
-#: app/routes/_auth+/signup.tsx:300
+#: app/routes/_auth+/signup.tsx:262
 msgid "Already have an account?"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:214
+#: app/components/ui/notification-bell.tsx:242
 msgid "Already read"
 msgstr ""
 
@@ -3290,7 +3294,7 @@ msgid "Back to latest"
 msgstr "Back to latest"
 
 #: app/routes/_auth+/forgot-password.sent.tsx:49
-#: app/routes/_auth+/forgot-password.tsx:302
+#: app/routes/_auth+/forgot-password.tsx:254
 msgid "Back to login"
 msgstr ""
 
@@ -3951,10 +3955,10 @@ msgstr "Can't text that number"
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:513
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:510
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1731
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1459
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1497
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1543
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1581
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1507
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1545
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1591
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1629
 #: app/routes/organizations+/create.tsx:849
 #: app/routes/organizations+/create.tsx:984
 msgid "Cancel"
@@ -4719,7 +4723,7 @@ msgstr "Clean white"
 msgid "Clear"
 msgstr "Clear"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1570
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1618
 msgid "Clear all 404 history?"
 msgstr "Clear all 404 history?"
 
@@ -4735,11 +4739,11 @@ msgstr "Clear draft"
 msgid "Clear filters"
 msgstr "Clear filters"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:831
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:879
 msgid "Clear history"
 msgstr "Clear history"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1592
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1640
 msgid "Clear History"
 msgstr "Clear History"
 
@@ -5112,7 +5116,7 @@ msgstr ""
 msgid "Complete your profile"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:219
+#: app/routes/_auth+/signup.tsx:181
 msgid "Complete your signup to join the organization"
 msgstr ""
 
@@ -5766,7 +5770,7 @@ msgstr ""
 msgid "Create action items"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:214
+#: app/routes/_auth+/signup.tsx:176
 msgid "Create an account"
 msgstr ""
 
@@ -5891,8 +5895,8 @@ msgstr ""
 msgid "Create PIN"
 msgstr "Create PIN"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1104
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1152
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
 msgid "Create redirect"
 msgstr "Create redirect"
 
@@ -5988,7 +5992,7 @@ msgstr "Credit tips"
 msgid "Credit tips: {from} to {to}"
 msgstr "Credit tips: {from} to {to}"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:210
+#: app/components/settings/cards/notification-preferences-card.tsx:219
 msgid "Critical"
 msgstr ""
 
@@ -6086,7 +6090,7 @@ msgstr "Custom task"
 msgid "Custom trigger event"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1252
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1300
 msgid "Custom URL"
 msgstr "Custom URL"
 
@@ -6438,9 +6442,9 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:527
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:485
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:524
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:991
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1513
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1559
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1039
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1561
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1607
 msgid "Delete"
 msgstr ""
 
@@ -6464,7 +6468,7 @@ msgstr "Delete {channelName}?"
 msgid "Delete {name}'s application?"
 msgstr "Delete {name}'s application?"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1529
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1577
 msgid "Delete 404 log entry?"
 msgstr "Delete 404 log entry?"
 
@@ -6544,7 +6548,7 @@ msgstr "Delete last digit"
 msgid "Delete link"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1113
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1161
 msgid "Delete log entry"
 msgstr "Delete log entry"
 
@@ -6590,7 +6594,7 @@ msgstr "Delete post"
 msgid "Delete question"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1479
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1527
 msgid "Delete redirect rule?"
 msgstr "Delete redirect rule?"
 
@@ -6739,7 +6743,7 @@ msgstr "Design email"
 msgid "Desktop"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1219
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1267
 msgid "Destination"
 msgstr "Destination"
 
@@ -6808,7 +6812,7 @@ msgstr ""
 msgid "Dimensions:"
 msgstr "Dimensions:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1081
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1129
 msgid "Direct / Unknown"
 msgstr "Direct / Unknown"
 
@@ -7294,7 +7298,7 @@ msgstr "Early out"
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:240
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:483
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:442
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:984
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1032
 msgid "Edit"
 msgstr ""
 
@@ -7385,7 +7389,7 @@ msgstr "Edit post"
 msgid "Edit private details"
 msgstr "Edit private details"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1149
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
 msgid "Edit redirect"
 msgstr "Edit redirect"
 
@@ -7462,7 +7466,7 @@ msgstr "Eligible for rehire."
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:188
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:237
 #: app/routes/_auth+/login.tsx:828
-#: app/routes/_auth+/signup.tsx:258
+#: app/routes/_auth+/signup.tsx:220
 #: app/routes/mock-payments+/__card-form.tsx:30
 #: app/utils/website/field-types.ts:37
 #: app/utils/website/field-types.ts:40
@@ -7565,7 +7569,7 @@ msgstr ""
 msgid "Enable hosted checkout"
 msgstr "Enable hosted checkout"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1430
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1478
 msgid "Enable redirect immediately"
 msgstr "Enable redirect immediately"
 
@@ -7754,7 +7758,7 @@ msgstr "Enter an amount like 15.50."
 msgid "Enter an email address"
 msgstr "Enter an email address"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1331
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1379
 msgid "Enter an internal path (e.g. /new-page) or full external URL."
 msgstr "Enter an internal path (e.g. /new-page) or full external URL."
 
@@ -7889,7 +7893,7 @@ msgstr "Enter your PIN"
 msgid "Enter your username"
 msgstr ""
 
-#: app/routes/_auth+/forgot-password.tsx:260
+#: app/routes/_auth+/forgot-password.tsx:212
 msgid "Enter your username or email"
 msgstr ""
 
@@ -8091,7 +8095,7 @@ msgstr ""
 msgid "Execution runs and step history, triggered by \"{triggerLabel}\"."
 msgstr "Execution runs and step history, triggered by \"{triggerLabel}\"."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1240
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1288
 msgid "Existing page"
 msgstr "Existing page"
 
@@ -8576,7 +8580,7 @@ msgstr "For our hours, press 1. To speak with our team, press 2."
 msgid "For shifts longer than"
 msgstr "For shifts longer than"
 
-#: app/routes/_auth+/forgot-password.tsx:224
+#: app/routes/_auth+/forgot-password.tsx:176
 msgid "Forgot Password"
 msgstr ""
 
@@ -8632,7 +8636,7 @@ msgstr "Former member"
 msgid "Forms"
 msgstr "Forms"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:760
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:808
 msgid "Forward old or broken URLs to your new pages to preserve SEO rank and customer traffic."
 msgstr "Forward old or broken URLs to your new pages to preserve SEO rank and customer traffic."
 
@@ -9211,17 +9215,17 @@ msgstr "Hiring…"
 msgid "History"
 msgstr "History"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:950
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1072
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
 msgid "hit"
 msgstr "hit"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:950
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1072
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
 msgid "hits"
 msgstr "hits"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1044
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1092
 msgid "Hits"
 msgstr "Hits"
 
@@ -9439,7 +9443,7 @@ msgstr "If the caller doesn't choose"
 msgid "If you change your email, you'll need to verify the new address"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:843
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:891
 msgid "If you moved from an older website or changed page URLs, create redirects so visitors and search engines are automatically forwarded."
 msgstr "If you moved from an older website or changed page URLs, create redirects so visitors and search engines are automatically forwarded."
 
@@ -9956,7 +9960,7 @@ msgstr "Jobs people can see and apply to on your website."
 msgid "Join Discord server"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:212
+#: app/routes/_auth+/signup.tsx:174
 msgid "Join organization"
 msgstr ""
 
@@ -10059,7 +10063,7 @@ msgstr "Keep waiting"
 msgid "Keep who works each shift"
 msgstr "Keep who works each shift"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1396
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1444
 msgid "Keeps original indexing"
 msgstr "Keeps original indexing"
 
@@ -10242,7 +10246,7 @@ msgstr ""
 msgid "Last day"
 msgstr "Last day"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1047
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1095
 msgid "Last Encountered"
 msgstr "Last Encountered"
 
@@ -10537,7 +10541,7 @@ msgstr "Listening"
 
 #: app/components/hiring/job-labels.ts:50
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:624
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:861
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:909
 msgid "Live"
 msgstr ""
 
@@ -10859,7 +10863,7 @@ msgstr "Low ratings"
 msgid "m"
 msgstr "m"
 
-#: app/routes/_auth+/signup.tsx:264
+#: app/routes/_auth+/signup.tsx:226
 msgid "m@example.com"
 msgstr ""
 
@@ -10992,7 +10996,7 @@ msgstr ""
 msgid "Manage your connected accounts here."
 msgstr ""
 
-#: app/components/settings/cards/notification-preferences-card.tsx:267
+#: app/components/settings/cards/notification-preferences-card.tsx:279
 msgid "Manage your notification settings for different channels and workflows."
 msgstr ""
 
@@ -11046,6 +11050,10 @@ msgstr ""
 msgid "Many answers differ"
 msgstr "Many answers differ"
 
+#: app/utils/sso/sso-alert-copy.ts:20
+msgid "Many sign-in attempts were blocked as suspicious."
+msgstr "Many sign-in attempts were blocked as suspicious."
+
 #: app/components/staff/kiosk-manager.tsx:424
 msgid "Many wrong PINs"
 msgstr "Many wrong PINs"
@@ -11058,7 +11066,7 @@ msgstr "Marble"
 msgid "Mark {reviewableCount} as reviewed"
 msgstr "Mark {reviewableCount} as reviewed"
 
-#: app/components/ui/notification-bell.tsx:511
+#: app/components/ui/notification-bell.tsx:539
 msgid "Mark all as read"
 msgstr ""
 
@@ -11070,7 +11078,7 @@ msgstr "Mark as done"
 msgid "Mark as not done"
 msgstr "Mark as not done"
 
-#: app/components/ui/notification-bell.tsx:216
+#: app/components/ui/notification-bell.tsx:244
 msgid "Mark as read"
 msgstr ""
 
@@ -11350,7 +11358,7 @@ msgstr "Missed transfers"
 msgid "Missing clock-out"
 msgstr "Missing clock-out"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1041
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1089
 msgid "Missing Path"
 msgstr "Missing Path"
 
@@ -11702,7 +11710,7 @@ msgid "Never"
 msgstr "Never"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:997
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:961
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
 msgid "Never used"
 msgstr ""
 
@@ -11744,7 +11752,7 @@ msgstr ""
 msgid "New dashboard"
 msgstr "New dashboard"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:867
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:915
 msgid "New Destination"
 msgstr "New Destination"
 
@@ -11834,11 +11842,11 @@ msgstr "New post on {label}"
 msgid "New print"
 msgstr "New print"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1149
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
 msgid "New redirect"
 msgstr "New redirect"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:774
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:822
 msgid "New Redirect"
 msgstr "New Redirect"
 
@@ -11907,11 +11915,11 @@ msgstr "Next: choose style"
 msgid "No"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1029
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1077
 msgid "No 404 errors match that search"
 msgstr "No 404 errors match that search"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1021
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1069
 msgid "No 404 errors recorded"
 msgstr "No 404 errors recorded"
 
@@ -12465,11 +12473,11 @@ msgstr "No QR code"
 msgid "No rate"
 msgstr "No rate"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:841
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:889
 msgid "No redirects created yet"
 msgstr "No redirects created yet"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:849
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:897
 msgid "No redirects match that search"
 msgstr "No redirects match that search"
 
@@ -12622,7 +12630,7 @@ msgstr "No workplaces to show"
 msgid "No workplaces yet"
 msgstr "No workplaces yet"
 
-#: app/routes/_auth+/forgot-password.tsx:227
+#: app/routes/_auth+/forgot-password.tsx:179
 msgid "No worries, we'll send you reset instructions."
 msgstr ""
 
@@ -12966,7 +12974,7 @@ msgstr "Nothing has been charged yet."
 msgid "Nothing has been set up for this person."
 msgstr "Nothing has been set up for this person."
 
-#: app/components/ui/notification-bell.tsx:269
+#: app/components/ui/notification-bell.tsx:297
 msgid "Nothing here yet!"
 msgstr ""
 
@@ -13051,7 +13059,7 @@ msgstr "Nothing was published."
 msgid "Nothing yet."
 msgstr "Nothing yet."
 
-#: app/components/settings/cards/notification-preferences-card.tsx:264
+#: app/components/settings/cards/notification-preferences-card.tsx:276
 msgid "Notification Preferences"
 msgstr ""
 
@@ -13117,11 +13125,11 @@ msgstr "Offline"
 msgid "Offline punch"
 msgstr "Offline punch"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1188
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1236
 msgid "Old path (Source)"
 msgstr "Old path (Source)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:864
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:912
 msgid "Old URL (Source)"
 msgstr "Old URL (Source)"
 
@@ -13452,7 +13460,7 @@ msgstr ""
 msgid "Open link"
 msgstr "Open link"
 
-#: app/components/ui/notification-bell.tsx:501
+#: app/components/ui/notification-bell.tsx:529
 msgid "Open menu"
 msgstr ""
 
@@ -13630,7 +13638,7 @@ msgstr "Optional. The AI always introduces itself as an AI assistant first. Leav
 msgid "Options"
 msgstr "Options"
 
-#: app/routes/_auth+/signup.tsx:244
+#: app/routes/_auth+/signup.tsx:206
 msgid "Or continue with"
 msgstr ""
 
@@ -14241,6 +14249,10 @@ msgstr "People or departments the agent can transfer to, like a manager. Use num
 msgid "People show up here the moment they punch in on a paired tablet."
 msgstr "People show up here the moment they punch in on a paired tablet."
 
+#: app/utils/sso/sso-alert-copy.ts:19
+msgid "People signed in, but their accounts could not be created or linked."
+msgstr "People signed in, but their accounts could not be created or linked."
+
 #: app/components/staff/kiosk-manager.tsx:478
 msgid "People tap their name, then type their PIN. Names are shown with a last initial on the tablet."
 msgstr "People tap their name, then type their PIN. Names are shown with a last initial on the tablet."
@@ -14298,7 +14310,7 @@ msgstr "Per year"
 msgid "Performance metrics"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1408
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1456
 msgid "Permanent (301) tells search engines (like Google) that the page has moved permanently, passing ranking and backlinks."
 msgstr "Permanent (301) tells search engines (like Google) that the page has moved permanently, passing ranking and backlinks."
 
@@ -15536,7 +15548,7 @@ msgstr "Recommended"
 msgid "Recommended for"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1358
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1406
 msgid "Recommended for SEO"
 msgstr "Recommended for SEO"
 
@@ -15606,15 +15618,15 @@ msgstr "Red"
 msgid "Redeliver"
 msgstr "Redeliver"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:973
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1021
 msgid "Redirect actions"
 msgstr "Redirect actions"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1353
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1401
 msgid "Redirect type"
 msgstr "Redirect type"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1094
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1142
 msgid "Redirected"
 msgstr "Redirected"
 
@@ -15625,11 +15637,11 @@ msgstr "Redirected"
 msgid "Redirects"
 msgstr "Redirects"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:758
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:806
 msgid "Redirects & 404 History"
 msgstr "Redirects & 404 History"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1050
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1098
 msgid "Referrer"
 msgstr "Referrer"
 
@@ -15744,7 +15756,7 @@ msgid "Remember me"
 msgstr ""
 
 #: app/routes/_auth+/forgot-password.sent.tsx:47
-#: app/routes/_auth+/forgot-password.tsx:300
+#: app/routes/_auth+/forgot-password.tsx:252
 msgid "Remember your password?"
 msgstr ""
 
@@ -16448,7 +16460,7 @@ msgstr "Rounding step"
 msgid "Rounds clock-in and clock-out when hours are added up. The exact punch times are always kept."
 msgstr "Rounds clock-in and clock-out when hours are added up. The exact punch times are always kept."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1152
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1200
 msgid "Route incoming traffic from an old path to a new destination."
 msgstr "Route incoming traffic from an old path to a new destination."
 
@@ -16717,7 +16729,7 @@ msgstr "Save card for later charges"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2194
 #: app/routes/_app+/$orgSlug_+/notes-cards.tsx:446
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:432
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
 msgid "Save changes"
 msgstr ""
 
@@ -17075,7 +17087,7 @@ msgstr "Search media library"
 msgid "Search messages"
 msgstr "Search messages"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:815
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:863
 msgid "Search missing URLs..."
 msgstr "Search missing URLs..."
 
@@ -17121,7 +17133,7 @@ msgstr "Search people"
 msgid "Search preview"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:814
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:862
 msgid "Search redirects..."
 msgstr "Search redirects..."
 
@@ -17339,7 +17351,7 @@ msgstr "Select a submission to read the details and start a reply."
 msgid "Select a subscription plan to get started with your organization. Your trial will begin after payment setup."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1270
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1318
 msgid "Select a website page"
 msgstr "Select a website page"
 
@@ -17494,7 +17506,7 @@ msgstr ""
 msgid "Send request"
 msgstr "Send request"
 
-#: app/routes/_auth+/forgot-password.tsx:294
+#: app/routes/_auth+/forgot-password.tsx:246
 msgid "Send reset instructions"
 msgstr ""
 
@@ -18018,7 +18030,7 @@ msgstr "Sick"
 msgid "Sick leave"
 msgstr "Sick leave"
 
-#: app/routes/_auth+/signup.tsx:309
+#: app/routes/_auth+/signup.tsx:271
 msgid "Sign in"
 msgstr ""
 
@@ -18038,7 +18050,7 @@ msgstr ""
 msgid "Sign out of all other devices"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:293
+#: app/routes/_auth+/signup.tsx:255
 msgid "Sign up"
 msgstr ""
 
@@ -18046,9 +18058,13 @@ msgstr ""
 msgid "Sign Up"
 msgstr ""
 
-#: app/routes/_auth+/signup.tsx:221
+#: app/routes/_auth+/signup.tsx:183
 msgid "Sign up with your social account or email"
 msgstr ""
+
+#: app/utils/sso/sso-alert-copy.ts:21
+msgid "Sign-ins are failing for a reason we could not classify."
+msgstr "Sign-ins are failing for a reason we could not classify."
 
 #: app/components/settings/cards/sessions-card.tsx:260
 msgid "Signed in"
@@ -18084,9 +18100,21 @@ msgstr "Since {startedOn}"
 msgid "Single choice"
 msgstr "Single choice"
 
+#: app/utils/sso/sso-alert-copy.ts:13
+msgid "Single sign-on is not set up, so nobody can sign in with it."
+msgstr "Single sign-on is not set up, so nobody can sign in with it."
+
+#: app/utils/sso/sso-alert-copy.ts:14
+msgid "Single sign-on is switched off, so sign-ins through it are refused."
+msgstr "Single sign-on is switched off, so sign-ins through it are refused."
+
 #: app/components/settings/cards/organization/billing-card.tsx:312
 msgid "Single sign-on, custom SLA, private support channel, and more."
 msgstr ""
+
+#: app/components/settings/cards/notification-preferences-card.tsx:43
+msgid "Single sign-on: repeated sign-in failures"
+msgstr "Single sign-on: repeated sign-in failures"
 
 #: app/components/settings/cards/organization/site-icon-card.tsx:132
 #: app/routes/_app+/$orgSlug_+/media.tsx:1471
@@ -19088,11 +19116,11 @@ msgstr "Templates…"
 msgid "Temporary"
 msgstr "Temporary"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1414
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
 msgid "Temporary (302) keeps original search indexing. Best for short-term promotions, maintenance, or seasonal campaigns."
 msgstr "Temporary (302) keeps original search indexing. Best for short-term promotions, maintenance, or seasonal campaigns."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1362
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1410
 msgid "Temporary forward"
 msgstr "Temporary forward"
 
@@ -19732,6 +19760,14 @@ msgstr "The greeting is used when the AI assistant answers first. The closing li
 msgid "The header is shared across every page."
 msgstr ""
 
+#: app/utils/sso/sso-alert-copy.ts:16
+msgid "The identity provider returned an error or could not be reached."
+msgstr "The identity provider returned an error or could not be reached."
+
+#: app/utils/sso/sso-alert-copy.ts:18
+msgid "The identity provider sent back a response that could not be read."
+msgstr "The identity provider sent back a response that could not be read."
+
 #: app/components/phone-agent/agent-details.tsx:175
 msgid "The instructions the AI assistant gets at the start of a call, built from your settings, answers, and training rules. Saved changes show up here."
 msgstr "The instructions the AI assistant gets at the start of a call, built from your settings, answers, and training rules. Saved changes show up here."
@@ -19851,7 +19887,7 @@ msgstr "The parcel has shipped. Tracking is on the order page."
 msgid "The passwords must match"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1200
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1248
 msgid "The path on your old site that visitors or search engines request."
 msgstr "The path on your old site that visitors or search engines request."
 
@@ -19934,6 +19970,14 @@ msgstr "The service could not accept this row."
 #: app/components/staff/labor-example.tsx:119
 msgid "The shift as a bar, with any deducted break marked"
 msgstr "The shift as a bar, with any deducted break marked"
+
+#: app/utils/sso/sso-alert-copy.ts:17
+msgid "The sign-in token could not be exchanged. Check the client secret and redirect address."
+msgstr "The sign-in token could not be exchanged. Check the client secret and redirect address."
+
+#: app/utils/sso/sso-alert-copy.ts:15
+msgid "The single sign-on settings look wrong, such as an expired client secret."
+msgstr "The single sign-on settings look wrong, such as an expired client secret."
 
 #: app/components/phone-agent/voice-picker.tsx:634
 msgid "The standard voice for your agent's language."
@@ -20743,15 +20787,15 @@ msgstr "This week has not been published yet."
 msgid "This will be the URL path for this page."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1532
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1580
 msgid "This will delete the 404 record for <0>{deleteLogPath}</0> from your history."
 msgstr "This will delete the 404 record for <0>{deleteLogPath}</0> from your history."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1573
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1621
 msgid "This will permanently delete all recorded 404 errors for your organization website. This action cannot be undone."
 msgstr "This will permanently delete all recorded 404 errors for your organization website. This action cannot be undone."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1482
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1530
 msgid "This will permanently delete the redirect from <0>{deleteRedirectFrom}</0> to <1>{deleteRedirectTo}</1>. Visitors requesting this old URL will no longer be forwarded."
 msgstr "This will permanently delete the redirect from <0>{deleteRedirectFrom}</0> to <1>{deleteRedirectTo}</1>. Visitors requesting this old URL will no longer be forwarded."
 
@@ -21041,11 +21085,11 @@ msgstr "Today"
 msgid "Toggle announcement visibility"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:442
+#: app/components/ui/notification-bell.tsx:470
 msgid "Toggle notifications"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:897
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:945
 msgid "Toggle redirect active status"
 msgstr "Toggle redirect active status"
 
@@ -21061,7 +21105,7 @@ msgstr "Told"
 msgid "Too many hashtags for Facebook."
 msgstr "Too many hashtags for Facebook."
 
-#: app/routes/_auth+/forgot-password.tsx:239
+#: app/routes/_auth+/forgot-password.tsx:191
 msgid "Too Many Requests"
 msgstr "Too Many Requests"
 
@@ -21208,7 +21252,7 @@ msgstr "Transfers"
 #~ msgid "Transfers are paused"
 #~ msgstr "Transfers are paused"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1381
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1429
 msgid "Transfers search rank"
 msgstr "Transfers search rank"
 
@@ -21309,8 +21353,8 @@ msgid "Try a different search or clear the filters."
 msgstr "Try a different search or clear the filters."
 
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:612
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:851
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1031
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:899
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1079
 msgid "Try a different search term or clear the search."
 msgstr ""
 
@@ -21475,7 +21519,7 @@ msgstr ""
 #: app/components/website/link-inspector.tsx:341
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:630
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3889
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:870
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:918
 #: app/routes/mock-payments+/dashboard.tsx:155
 msgid "Type"
 msgstr ""
@@ -21657,8 +21701,8 @@ msgstr ""
 msgid "Unread"
 msgstr "Unread"
 
-#: app/components/ui/notification-bell.tsx:387
-#: app/components/ui/notification-bell.tsx:491
+#: app/components/ui/notification-bell.tsx:415
+#: app/components/ui/notification-bell.tsx:519
 msgid "Unread Notifications"
 msgstr ""
 
@@ -21891,7 +21935,7 @@ msgstr ""
 msgid "URL copied to clipboard"
 msgstr "URL copied to clipboard"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:788
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:836
 msgid "URL Redirects"
 msgstr "URL Redirects"
 
@@ -21899,7 +21943,7 @@ msgstr "URL Redirects"
 msgid "URL:"
 msgstr "URL:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:873
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:921
 msgid "Usage"
 msgstr "Usage"
 
@@ -22102,7 +22146,7 @@ msgstr "Useful if staff should log what happened after a transfer."
 msgid "Username"
 msgstr ""
 
-#: app/routes/_auth+/forgot-password.tsx:255
+#: app/routes/_auth+/forgot-password.tsx:207
 msgid "Username or Email"
 msgstr ""
 
@@ -22959,7 +23003,7 @@ msgstr "When a call connects"
 msgid "When a caller asks for a callback, leaves a message, or needs help your agent couldn’t give, the call appears here."
 msgstr "When a caller asks for a callback, leaves a message, or needs help your agent couldn’t give, the call appears here."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1433
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1481
 msgid "When active, visitors requesting the old URL will be forwarded right away."
 msgstr "When active, visitors requesting the old URL will be forwarded right away."
 
@@ -23015,7 +23059,7 @@ msgstr "When to apply, e.g. The caller mentions an allergy"
 msgid "When to transfer a call or take a message for staff."
 msgstr "When to transfer a call or take a message for staff."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1023
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1071
 msgid "When visitors or search engines request a URL that doesn't exist, it will appear here so you can set up redirects."
 msgstr "When visitors or search engines request a URL that doesn't exist, it will appear here so you can set up redirects."
 
@@ -23023,7 +23067,7 @@ msgstr "When visitors or search engines request a URL that doesn't exist, it wil
 msgid "When you close it"
 msgstr "When you close it"
 
-#: app/components/ui/notification-bell.tsx:272
+#: app/components/ui/notification-bell.tsx:300
 msgid "When you get notifications, they'll show up here."
 msgstr ""
 
@@ -23171,7 +23215,7 @@ msgstr "Why are you changing this?"
 msgid "Width"
 msgstr "Width"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1306
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1354
 msgid "Will redirect to"
 msgstr "Will redirect to"
 

@@ -93,7 +93,13 @@ async function claimNotice(
 	organizationId: string,
 	reasonKind: SsoReasonKind,
 	now: Date,
-): Promise<{ claimed: false } | { claimed: true; previous: Date | null }> {
+): Promise<
+	| { claimed: false }
+	| {
+			claimed: true
+			previous: { lastNotifiedAt: Date; lastErrorType: string } | null
+	  }
+> {
 	const inserted = await db
 		.insert(SsoFailureNotice)
 		.values({ organizationId, lastNotifiedAt: now, lastErrorType: reasonKind })
@@ -101,7 +107,10 @@ async function claimNotice(
 		.returning({ id: SsoFailureNotice.organizationId })
 	if (inserted.length > 0) return { claimed: true, previous: null }
 	const [existing] = await db
-		.select({ lastNotifiedAt: SsoFailureNotice.lastNotifiedAt })
+		.select({
+			lastNotifiedAt: SsoFailureNotice.lastNotifiedAt,
+			lastErrorType: SsoFailureNotice.lastErrorType,
+		})
 		.from(SsoFailureNotice)
 		.where(eq(SsoFailureNotice.organizationId, organizationId))
 		.limit(1)
@@ -117,7 +126,7 @@ async function claimNotice(
 		)
 		.returning({ id: SsoFailureNotice.organizationId })
 	return moved.length > 0
-		? { claimed: true, previous: existing?.lastNotifiedAt ?? null }
+		? { claimed: true, previous: existing ?? null }
 		: { claimed: false }
 }
 
@@ -177,20 +186,40 @@ export async function recordSsoFailure(
 						SsoFailureEvent.createdAt,
 						new Date(now.getTime() - SSO_FAILURE_WINDOW_MS),
 					),
+					lte(SsoFailureEvent.createdAt, now),
 				),
 			)
 		const failures = row?.value ?? 0
 		if (failures < SSO_FAILURE_THRESHOLD)
 			return { status: 'recorded', failures }
 
+		// Resolve recipients and preferences before claiming so a failed read or
+		// all-muted admins never start a silent one-hour cooldown.
+		const allRecipients = await resolveDomainAlertRecipients(
+			organization.id,
+			now,
+		)
+		const preferences = await channelPreferences(
+			organization.id,
+			allRecipients.map((recipient) => recipient.userId),
+		)
+		const activeRecipients = allRecipients
+			.map((recipient) => ({
+				recipient,
+				channels: preferences.get(recipient.userId) ?? {
+					inApp: true,
+					email: true,
+				},
+			}))
+			.filter(({ channels }) => channels.inApp || channels.email)
+			.slice(0, 20)
+		if (activeRecipients.length === 0) {
+			return { status: 'throttled', failures }
+		}
+
 		const claim = await claimNotice(organization.id, reasonKind, now)
 		if (!claim.claimed) return { status: 'throttled', failures }
 
-		const recipients = await resolveDomainAlertRecipients(organization.id, now)
-		const preferences = await channelPreferences(
-			organization.id,
-			recipients.map((recipient) => recipient.userId),
-		)
 		const hourBucket = Math.floor(now.getTime() / SSO_NOTICE_INTERVAL_MS)
 		const copy = ssoFailureEmail({
 			organizationName: organization.name,
@@ -199,32 +228,30 @@ export async function recordSsoFailure(
 		})
 		let inApp = 0
 		let emailed = 0
-		let attempted = 0
-		for (const recipient of recipients) {
-			const channels = preferences.get(recipient.userId) ?? {
-				inApp: true,
-				email: true,
-			}
+		for (const { recipient, channels } of activeRecipients) {
 			if (channels.inApp) {
-				const created = await db
-					.insert(Notification)
-					.values({
-						userId: recipient.userId,
-						organizationId: organization.id,
-						type: SSO_FAILURE_NOTIFICATION_TYPE,
-						entityId: `sso:${organization.id}:${hourBucket}`,
-						payload: JSON.stringify({
-							orgSlug: organization.slug,
-							reasonKind,
-							failures,
-						}),
-					})
-					.onConflictDoNothing()
-					.returning({ id: Notification.id })
-				if (created.length > 0) inApp++
+				try {
+					const created = await db
+						.insert(Notification)
+						.values({
+							userId: recipient.userId,
+							organizationId: organization.id,
+							type: SSO_FAILURE_NOTIFICATION_TYPE,
+							entityId: `sso:${organization.id}:${hourBucket}`,
+							payload: JSON.stringify({
+								orgSlug: organization.slug,
+								reasonKind,
+								failures,
+							}),
+						})
+						.onConflictDoNothing()
+						.returning({ id: Notification.id })
+					if (created.length > 0) inApp++
+				} catch {
+					// Continue to email and remaining recipients.
+				}
 			}
 			if (channels.email) {
-				attempted++
 				try {
 					const result = await deps.sendEmail({
 						to: recipient.email,
@@ -244,9 +271,9 @@ export async function recordSsoFailure(
 				}
 			}
 		}
-		// Every email failed and nothing reached the bell: give the claim back, so
-		// the next failure tries again instead of waiting an hour in silence.
-		if (attempted > 0 && emailed === 0 && inApp === 0) {
+		// Every delivery channel failed: give the claim back, so the next failure
+		// tries again instead of waiting an hour in silence.
+		if (emailed === 0 && inApp === 0) {
 			if (claim.previous === null) {
 				await db
 					.delete(SsoFailureNotice)
@@ -254,7 +281,10 @@ export async function recordSsoFailure(
 			} else {
 				await db
 					.update(SsoFailureNotice)
-					.set({ lastNotifiedAt: claim.previous })
+					.set({
+						lastNotifiedAt: claim.previous.lastNotifiedAt,
+						lastErrorType: claim.previous.lastErrorType,
+					})
 					.where(eq(SsoFailureNotice.organizationId, organization.id))
 			}
 			return { status: 'throttled', failures }

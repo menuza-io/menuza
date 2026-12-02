@@ -40,8 +40,9 @@ function getWorkflowLabel(
 		'staffing-overtime-workflow': msg`Time clock: someone is close to overtime or has reached it`,
 		'staffing-schedule-workflow': msg`Schedule: a week was published`,
 		'staffing-hiring-workflow': msg`Hiring: someone applied for a job`,
+		'sso-failure-workflow': msg`Single sign-on: repeated sign-in failures`,
 	}
-	return _(labels[workflowName]) || workflowName
+	return labels[workflowName] ? _(labels[workflowName]) : workflowName
 }
 
 function getChannelIcon(channel: string): IconName {
@@ -66,6 +67,9 @@ const workflows = [
 		name: 'note-comment-workflow',
 		critical: false,
 	},
+]
+
+const ssoWorkflows = [
 	{
 		id: 'sso-failure-workflow',
 		name: 'sso-failure-workflow',
@@ -233,11 +237,13 @@ export function NotificationPreferencesCard({
 	showStaffingAlerts = false,
 	showScheduleAlerts = false,
 	showHiringAlerts = false,
+	showSsoAlerts = false,
 }: {
 	organizationId: string
 	showStaffingAlerts?: boolean
 	showScheduleAlerts?: boolean
 	showHiringAlerts?: boolean
+	showSsoAlerts?: boolean
 }) {
 	const fetcher = useFetcher<{ preferences: Preference[] }>()
 
@@ -255,6 +261,7 @@ export function NotificationPreferencesCard({
 		...(showStaffingAlerts ? staffingWorkflows : []),
 		...(showScheduleAlerts ? scheduleWorkflows : []),
 		...(showHiringAlerts ? hiringWorkflows : []),
+		...(showSsoAlerts ? ssoWorkflows : []),
 	]
 
 	const getPreference = (workflowId: string): Preference => {
