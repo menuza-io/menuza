@@ -106,6 +106,7 @@ export async function restoreVersion(input: {
 			return { ok: false, error: 'stale_version' }
 		}
 		const sections = parseSnapshotSections(version.snapshot)
+		const missingMedia = await findMissingMedia(input.organizationId, sections)
 		await db.batch(
 			replaceDraftSectionsStatements(
 				input.pageId,
@@ -115,7 +116,7 @@ export async function restoreVersion(input: {
 		return {
 			ok: true,
 			kind: 'page',
-			missingMedia: await findMissingMedia(input.organizationId, sections),
+			missingMedia,
 		}
 	}
 
@@ -144,13 +145,31 @@ export async function restoreVersion(input: {
 		const snapshot = parseChromeSnapshot(version.snapshot)
 		const draftFor = (next: string | null, live: string | null) =>
 			next === null || canonicalJson(next) === canonicalJson(live) ? null : next
-		await db
+		const updated = await db
 			.update(Organization)
 			.set({
 				draftHeaderConfig: draftFor(snapshot.header, org.siteHeaderConfig),
 				draftFooterConfig: draftFor(snapshot.footer, org.siteFooterConfig),
 			})
-			.where(eq(Organization.id, input.organizationId))
+			.where(
+				and(
+					eq(Organization.id, input.organizationId),
+					org.siteHeaderConfig === null
+						? isNull(Organization.siteHeaderConfig)
+						: eq(Organization.siteHeaderConfig, org.siteHeaderConfig),
+					org.siteFooterConfig === null
+						? isNull(Organization.siteFooterConfig)
+						: eq(Organization.siteFooterConfig, org.siteFooterConfig),
+					org.draftHeaderConfig === null
+						? isNull(Organization.draftHeaderConfig)
+						: eq(Organization.draftHeaderConfig, org.draftHeaderConfig),
+					org.draftFooterConfig === null
+						? isNull(Organization.draftFooterConfig)
+						: eq(Organization.draftFooterConfig, org.draftFooterConfig),
+				),
+			)
+			.returning({ id: Organization.id })
+		if (updated.length === 0) return { ok: false, error: 'stale_version' }
 		return { ok: true, kind: 'chrome', missingMedia: [] }
 	}
 
@@ -159,7 +178,7 @@ export async function restoreVersion(input: {
 		if (current !== input.expectedDraftHash) {
 			return { ok: false, error: 'stale_version' }
 		}
-		await db
+		const updated = await db
 			.update(Organization)
 			.set({
 				draftSiteTheme:
@@ -167,7 +186,19 @@ export async function restoreVersion(input: {
 						? null
 						: version.snapshot,
 			})
-			.where(eq(Organization.id, input.organizationId))
+			.where(
+				and(
+					eq(Organization.id, input.organizationId),
+					org.siteTheme === null
+						? isNull(Organization.siteTheme)
+						: eq(Organization.siteTheme, org.siteTheme),
+					org.draftSiteTheme === null
+						? isNull(Organization.draftSiteTheme)
+						: eq(Organization.draftSiteTheme, org.draftSiteTheme),
+				),
+			)
+			.returning({ id: Organization.id })
+		if (updated.length === 0) return { ok: false, error: 'stale_version' }
 		return { ok: true, kind: 'theme', missingMedia: [] }
 	}
 

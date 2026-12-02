@@ -220,6 +220,7 @@ export async function buildPublishSiteDesign(
 				snapshot: theme ?? '',
 				contentHash: await hashTheme(theme),
 				publishedById: options.publishedById ?? null,
+				restoredFromId: options.restoredFromId ?? null,
 			},
 			guard,
 		)
@@ -269,6 +270,14 @@ export async function publishPageWithSiteDesign(
 			.where(eq(Organization.id, organizationId))
 			.limit(1)
 		if (!row) throw new Error('Organization not found')
+		const [pageOwner] = await db
+			.select({ organizationId: WebsitePage.organizationId })
+			.from(WebsitePage)
+			.where(eq(WebsitePage.id, pageId))
+			.limit(1)
+		if (!pageOwner || pageOwner.organizationId !== organizationId) {
+			throw new Error('Page not found')
+		}
 		const guard = siteDesignUnchanged(organizationId, row)
 		const page = await buildPublishWebsitePageUpdate(pageId, db, guard, options)
 		const design = await buildPublishSiteDesign(
@@ -324,10 +333,12 @@ export async function publishSiteDesign(
 		if (!design.changes.any) {
 			// Nothing differs from live; make sure no equal draft lingers.
 			if (design.hasWrites) {
-				await db
+				const cleared = await db
 					.update(Organization)
 					.set(design.set)
-					.where(eq(Organization.id, organizationId))
+					.where(and(eq(Organization.id, organizationId), guard))
+					.returning({ id: Organization.id })
+				if (cleared.length === 0) continue
 			}
 			return { publishedChrome: false, publishedTheme: false }
 		}

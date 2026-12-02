@@ -1438,12 +1438,13 @@ export async function action({ request, params }: ActionFunctionArgs) {
 					organization.id,
 					(current) => ({ ...current, ...theme }),
 					async (themeUnchanged) => {
-						const { update } = await buildPublishWebsitePageUpdate(
+						const { statements } = await buildPublishWebsitePageUpdate(
 							page.id,
 							db,
 							themeUnchanged,
+							{ publishedById: userId },
 						)
-						return [update]
+						return statements
 					},
 				)
 			} catch (error) {
@@ -1454,7 +1455,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 				)
 			}
 		} else {
-			await publishWebsitePage(page.id)
+			await publishWebsitePage(page.id, db, { publishedById: userId })
 		}
 		await purgeOrganizationSiteCache(
 			organization.id,
