@@ -273,7 +273,9 @@ describe('createOrganization', () => {
 			dataRegion: 'us',
 		})
 		expect(
-			mockDb.delete.mock.calls.filter(([table]) => table === Organization),
+			(mockDb.delete.mock.calls as unknown[][]).filter(
+				([table]) => table === Organization,
+			),
 		).toHaveLength(1)
 		expect(auditService.log).not.toHaveBeenCalled()
 	})
@@ -294,7 +296,9 @@ describe('createOrganization', () => {
 		expect(provisionTenantDatabase).toHaveBeenCalledOnce()
 		expect(deprovisionTenantDatabase).toHaveBeenCalledOnce()
 		expect(
-			mockDb.delete.mock.calls.filter(([table]) => table === Organization),
+			(mockDb.delete.mock.calls as unknown[][]).filter(
+				([table]) => table === Organization,
+			),
 		).toHaveLength(1)
 		expect(auditService.log).not.toHaveBeenCalled()
 	})
@@ -315,10 +319,10 @@ describe('createOrganization', () => {
 			} else {
 				failReadinessUpdate(originalError)
 			}
-			mockDb.delete.mockImplementation((table: unknown) => {
+			mockDb.delete.mockImplementation(((table?: unknown) => {
 				if (table === Organization) throw deleteError
 				return { where: vi.fn().mockResolvedValue(undefined) }
-			})
+			}) as () => any)
 			const warning = vi.spyOn(logger, 'warn').mockImplementation(() => {})
 
 			await expect(
