@@ -165,9 +165,9 @@ const PROVIDERS: Record<EmbedProvider, ProviderSpec> = {
 				? `https://widgets.resy.com/#/reservations?venueId=${ids.venueId}&apiKey=${ids.apiKey}`
 				: `https://resy.com/cities/${ids.city}/venues/${ids.venue}`,
 		pageUrl: (ids) =>
-			ids.venueId
-				? 'https://resy.com/'
-				: `https://resy.com/cities/${ids.city}/venues/${ids.venue}`,
+			ids.city && ids.venue
+				? `https://resy.com/cities/${ids.city}/venues/${ids.venue}`
+				: `https://widgets.resy.com/#/reservations?venueId=${ids.venueId}&apiKey=${ids.apiKey}`,
 		idPatterns: {
 			venueId: DIGITS,
 			apiKey: /^[A-Za-z0-9]{8,64}$/u,
@@ -321,8 +321,10 @@ const PROVIDERS: Record<EmbedProvider, ProviderSpec> = {
 			) {
 				return { eventId: eid }
 			}
-			const slug = /^\/e\/[a-z0-9-]*?-?(\d{8,14})\/?$/iu.exec(url.pathname)
-			return slug ? { eventId: slug[1]! } : null
+			const slug = /^\/e\/(?:[a-z0-9-]*-)?(\d+)\/?$/iu.exec(url.pathname)
+			return slug && slug[1]!.length >= 8 && slug[1]!.length <= 14
+				? { eventId: slug[1]! }
+				: null
 		},
 		frameSrc: (ids) =>
 			`https://www.eventbrite.com/tickets-external?eid=${ids.eventId}&ref=etckt`,
@@ -381,7 +383,10 @@ const ATTRIBUTE =
 function addressesIn(input: string): URL[] {
 	const out: URL[] = []
 	for (const match of input.match(URL_IN_TEXT) ?? []) {
-		const raw = match.startsWith('//') ? `https:${match}` : match
+		const raw = (match.startsWith('//') ? `https:${match}` : match).replace(
+			/&amp;/giu,
+			'&',
+		)
 		// `http:` is upgraded: a frame is only ever built as https.
 		const secured = raw.replace(/^http:/iu, 'https:')
 		try {
@@ -412,6 +417,8 @@ function validIds(spec: ProviderSpec, ids: unknown): ids is EmbedIds {
 	const entries = Object.entries(ids as Record<string, unknown>)
 	if (entries.length === 0 || entries.length > 4) return false
 	return entries.every(([key, value]) => {
+		if (!Object.prototype.hasOwnProperty.call(spec.idPatterns, key))
+			return false
 		const pattern = spec.idPatterns[key]
 		return (
 			pattern !== undefined && typeof value === 'string' && pattern.test(value)
@@ -467,7 +474,12 @@ export function normalizeEmbedHeight(
 	) {
 		return spec.autoHeight ? 'auto' : spec.defaultHeight
 	}
-	const number = typeof value === 'number' ? value : Number(value)
+	const number =
+		typeof value === 'number'
+			? value
+			: typeof value === 'string' && value.trim() !== ''
+				? Number(value)
+				: Number.NaN
 	if (!Number.isFinite(number))
 		return spec.autoHeight ? 'auto' : spec.defaultHeight
 	return Math.min(

@@ -195,6 +195,7 @@ export type StoryboardError = 'duration' | 'photos' | 'timing' | 'size'
 /** A plan a renderer may be asked to make. */
 export function checkStoryboard(plan: Storyboard): StoryboardError | null {
 	if (
+		!Number.isFinite(plan.durationS) ||
 		plan.durationS < HERO_VIDEO_MIN_SECONDS ||
 		plan.durationS > HERO_VIDEO_MAX_SECONDS
 	) {
@@ -207,8 +208,19 @@ export function checkStoryboard(plan: Storyboard): StoryboardError | null {
 	) {
 		return 'photos'
 	}
-	const total = plan.shots.reduce((sum, shot) => sum + shot.durationS, 0)
-	if (Math.abs(total - plan.durationS) > 0.05) return 'timing'
+	let expectedStart = 0
+	for (const shot of plan.shots) {
+		if (
+			!Number.isFinite(shot.startS) ||
+			!Number.isFinite(shot.durationS) ||
+			shot.durationS <= 0 ||
+			Math.abs(shot.startS - expectedStart) > 0.05
+		) {
+			return 'timing'
+		}
+		expectedStart += shot.durationS
+	}
+	if (Math.abs(expectedStart - plan.durationS) > 0.05) return 'timing'
 	if (
 		plan.size.width !== HERO_VIDEO_SIZE.width ||
 		plan.size.height !== HERO_VIDEO_SIZE.height
@@ -263,7 +275,11 @@ export function pickHeroPhotos(
 		}
 		return value
 	}
-	return [...candidates]
+	return candidates
+		.filter(
+			(photo) =>
+				photo.width == null || photo.width >= HERO_VIDEO_MIN_PHOTO_WIDTH,
+		)
 		.sort(
 			(a, b) =>
 				score(b) - score(a) ||

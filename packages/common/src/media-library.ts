@@ -29,8 +29,8 @@ export type MediaLibraryError =
 	| 'asset_not_ready'
 	| 'invalid_parent'
 
-// Letters and digits of any script, then letters, digits, spaces, `-` and `_`.
-const TAG_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} _-]*$/u
+// Letters and digits of any script, then letters, combining marks, digits, spaces, `-` and `_`.
+const TAG_PATTERN = /^[\p{L}\p{N}][\p{L}\p{M}\p{N} _-]*$/u
 
 /** Lowercase, trimmed, inner whitespace collapsed; null when it is not a tag. */
 export function normalizeTag(input: unknown): string | null {
@@ -99,12 +99,13 @@ export function chainRoot(
 	parentOf: ReadonlyMap<string, string | null>,
 ): string {
 	let current = assetId
-	for (let depth = 0; depth < MAX_VERSION_DEPTH; depth += 1) {
+	const visited = new Set<string>([current])
+	while (true) {
 		const parent = parentOf.get(current)
-		if (!parent) return current
+		if (!parent || visited.has(parent)) return current
+		visited.add(parent)
 		current = parent
 	}
-	return current
 }
 
 /**
