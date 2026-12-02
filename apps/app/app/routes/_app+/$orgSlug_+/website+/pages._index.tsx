@@ -313,7 +313,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 
 		if (intent === publishPageIntent) {
-			await publishWebsitePage(pageId)
+			await publishWebsitePage(pageId, db, { publishedById: userId })
 			await purgeSiteCache()
 			return Response.json({ status: 'success' as const })
 		}
