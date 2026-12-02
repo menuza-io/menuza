@@ -161,6 +161,7 @@ export async function fetchStripeConnectPayoutDetail(
 	})
 	const allTxns: Stripe.BalanceTransaction[] = []
 	let startingAfter: string | undefined
+	let hasMore = false
 	for (let page = 0; page < 50; page++) {
 		const pageResult = await stripe.balanceTransactions.list(
 			{
@@ -172,8 +173,14 @@ export async function fetchStripeConnectPayoutDetail(
 			{ stripeAccount: connectedAccountId },
 		)
 		allTxns.push(...pageResult.data)
-		if (!pageResult.has_more || pageResult.data.length === 0) break
+		hasMore = Boolean(pageResult.has_more)
+		if (!hasMore || pageResult.data.length === 0) break
 		startingAfter = pageResult.data.at(-1)?.id
+	}
+	if (hasMore) {
+		throw new Error(
+			`Payout ${payoutId} exceeded the 5,000-transaction pagination limit`,
+		)
 	}
 
 	const transactions: ProviderPayoutTransaction[] = []
@@ -203,16 +210,41 @@ export async function fetchStripeConnectPayoutDetail(
 				metadata = src.source_transaction.metadata
 			}
 		}
+		if (!metadata.orderId) {
+			const sourceTransfer = (
+				src as { source_transfer?: string | { id?: string } } | null
+			)?.source_transfer
+			const transferId =
+				typeof sourceTransfer === 'string' ? sourceTransfer : sourceTransfer?.id
+			if (transferId) {
+				try {
+					const transfer = await stripe.transfers.retrieve(transferId)
+					if (transfer.metadata?.orderId) {
+						metadata = transfer.metadata
+					} else if (typeof transfer.source_transaction === 'string') {
+						const platformCharge = await stripe.charges.retrieve(
+							transfer.source_transaction,
+						)
+						metadata = platformCharge.metadata ?? {}
+					}
+				} catch {
+					// Keep empty metadata; transaction surfaces as unmatched.
+				}
+			}
+		}
 
 		const kind: ProviderPayoutTransaction['kind'] =
 			bt.type === 'refund' || bt.type === 'payment_refund'
 				? 'refund'
-				: bt.type === 'adjustment' &&
-					  (bt.description ?? '').toLowerCase().includes('dispute')
-					? 'dispute'
+				: bt.type === 'adjustment'
+					? (bt.description ?? '').toLowerCase().includes('dispute')
+						? 'dispute'
+						: 'adjustment'
 					: bt.type === 'reserve_transaction'
 						? 'reserve'
-						: bt.type === 'stripe_fee' || bt.type === 'application_fee'
+						: bt.type === 'stripe_fee' ||
+							  bt.type === 'stripe_fx_fee' ||
+							  bt.type === 'application_fee'
 							? 'fee'
 							: 'payment'
 
@@ -279,7 +311,7 @@ export function buildMockPayoutsSnapshot(input: {
 		balance: {
 			currency,
 			availableCents: 18450,
-			inTransitCents: 12190,
+			inTransitCents: 8950,
 			pendingCents: 6400,
 			reservedCents: 1500,
 		},
@@ -321,6 +353,35 @@ export function buildMockPayoutDetail(input: {
 	// Refund on ord2: gross -2000, fees 0 -> net -2000
 	// Dispute debit: gross -2838, fees 0 -> net -2838
 	// Total net = 9480 + 5676 + 1872 - 2000 - 2838 = 12190 (exact match!)
+	if (input.payoutId === `po_mock_${input.provider}_2`) {
+		return {
+			payout: {
+				id: input.payoutId,
+				provider: input.provider,
+				amountCents: 8950,
+				currency,
+				status: 'in_transit',
+				createdAt: '2026-11-26T08:00:00.000Z',
+				arrivalDate: '2026-11-28T08:00:00.000Z',
+			},
+			transactions: [
+				{
+					id: 'txn_mock_pay_2_1',
+					kind: 'payment',
+					createdAt: '2026-11-25T18:10:00.000Z',
+					grossCents: 9450,
+					providerFeeCents: 310,
+					platformFeeCents: 190,
+					netCents: 8950,
+					currency,
+					orderKind: 'restaurant_order',
+					orderId: ord1,
+					providerPaymentId: 'pi_mock_2_1',
+					description: null,
+				},
+			],
+		}
+	}
 	return {
 		payout: {
 			id: input.payoutId,

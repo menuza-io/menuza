@@ -64,10 +64,7 @@ export function mapStripeDisputeToControlPlane(
 
 	const charge =
 		dispute.charge && typeof dispute.charge === 'object' ? dispute.charge : null
-	const alreadyRefunded = Boolean(
-		charge?.refunded ||
-		(typeof charge?.amount_refunded === 'number' && charge.amount_refunded > 0),
-	)
+	const alreadyRefunded = Boolean(charge?.refunded)
 
 	return {
 		provider: 'connect',
@@ -122,7 +119,10 @@ export function mapCheckoutDisputeToControlPlane(event: {
 			status = 'accepted'
 			break
 		case 'dispute_resolved':
-			status = raw.status === 'won' ? 'won' : 'lost'
+			// Checkout emits dispute_resolved for automatically resolved refunded
+			// payments rather than lost disputes; ignore non-won resolutions.
+			if (raw.status !== 'won') return null
+			status = 'won'
 			break
 		default:
 			return null
@@ -220,7 +220,7 @@ export async function submitProviderDisputeEvidence(input: {
 		throw new Error('Checkout disputes client does not support provideEvidence')
 	}
 	await disputesApi.provideEvidence(input.providerDisputeId, {
-		proof_of_delivery_or_service_text: uncategorizedText,
+		proof_of_delivery_or_service_text: uncategorizedText.slice(0, 500),
 	})
 	const submitFn = disputesApi.submit ?? disputesApi.submitEvidence
 	if (!submitFn) {
