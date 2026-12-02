@@ -164,6 +164,26 @@
       "types": "./src/vitest-env.ts",
       "import": "./src/vitest-env.ts",
       "default": "./src/vitest-env.ts"
+    },
+    "./assistant-feedback": {
+      "types": "./src/assistant-feedback.ts",
+      "import": "./src/assistant-feedback.ts",
+      "default": "./src/assistant-feedback.ts"
+    },
+    "./assistant-speech": {
+      "types": "./src/assistant-speech.ts",
+      "import": "./src/assistant-speech.ts",
+      "default": "./src/assistant-speech.ts"
+    },
+    "./phone-usage": {
+      "types": "./src/phone-usage.ts",
+      "import": "./src/phone-usage.ts",
+      "default": "./src/phone-usage.ts"
+    },
+    "./marketing-allowance": {
+      "types": "./src/marketing-allowance.ts",
+      "import": "./src/marketing-allowance.ts",
+      "default": "./src/marketing-allowance.ts"
     }
   },
   "scripts": {
