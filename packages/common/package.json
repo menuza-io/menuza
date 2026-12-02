@@ -164,6 +164,16 @@
       "types": "./src/vitest-env.ts",
       "import": "./src/vitest-env.ts",
       "default": "./src/vitest-env.ts"
+    },
+    "./site-consent": {
+      "types": "./src/site-consent.ts",
+      "import": "./src/site-consent.ts",
+      "default": "./src/site-consent.ts"
+    },
+    "./legal": {
+      "types": "./src/legal/index.ts",
+      "import": "./src/legal/index.ts",
+      "default": "./src/legal/index.ts"
     }
   },
   "scripts": {
