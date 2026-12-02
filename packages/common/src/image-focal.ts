@@ -35,12 +35,17 @@ export function normalizeFocalPoint(x: unknown, y: unknown): FocalPoint | null {
 	return isCenterFocalPoint(point) ? null : point
 }
 
+const DECIMAL_NUMBER = /^(?:\d+(?:\.\d+)?|\.\d+)$/
+
 /** Reads `"0.2,0.35"` (a query value or a stored string). */
 export function parseFocalPoint(value: unknown): FocalPoint | null {
 	if (typeof value !== 'string') return null
-	const match = /^\s*(\d*\.?\d+)\s*,\s*(\d*\.?\d+)\s*$/.exec(value)
-	if (!match) return null
-	return normalizeFocalPoint(Number(match[1]), Number(match[2]))
+	const parts = value.split(',')
+	if (parts.length !== 2) return null
+	const rawX = parts[0]!.trim()
+	const rawY = parts[1]!.trim()
+	if (!DECIMAL_NUMBER.test(rawX) || !DECIMAL_NUMBER.test(rawY)) return null
+	return normalizeFocalPoint(Number(rawX), Number(rawY))
 }
 
 /** The `x,y` string for URLs; empty for the default centre. */
