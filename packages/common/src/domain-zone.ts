@@ -104,7 +104,9 @@ export function isMailRecord(record: ZoneRecord, domain: string): boolean {
 	if (record.type === 'TXT' && name === domain) {
 		return (
 			isSpf(record.content) ||
-			/^(google-site-verification=|ms=)/iu.test(record.content)
+			/^(google-site-verification=|ms=|zoho-verification=|protonmail-verification=|fastmail-verification|apple-domain=|atlassian-domain|facebook-domain)/iu.test(
+				record.content,
+			)
 		)
 	}
 	return false
@@ -222,8 +224,10 @@ export function validateRecord(input: {
 				record.managedBy === 'site'
 			),
 	)
+	const isSiteApexCname =
+		name === domain && next.type === 'CNAME' && next.managedBy === 'site'
 	if (
-		(next.type === 'CNAME' && sameName.length > 0) ||
+		(!isSiteApexCname && next.type === 'CNAME' && sameName.length > 0) ||
 		(next.type !== 'CNAME' &&
 			sameName.some((record) => record.type === 'CNAME'))
 	) {
@@ -474,8 +478,7 @@ export function exportZoneFile(domain: string, records: ZoneRecord[]): string {
 		const ttl = record.ttl && record.ttl > 1 ? record.ttl : 3600
 		let rdata = record.content
 		if (record.type === 'TXT') {
-			rdata = record.content
-				.match(/.{1,255}/gu)!
+			rdata = (record.content.match(/.{1,255}/gu) ?? [''])
 				.map(
 					(chunk) => `"${chunk.replace(/\\/gu, '\\\\').replace(/"/gu, '\\"')}"`,
 				)

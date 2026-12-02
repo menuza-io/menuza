@@ -196,7 +196,7 @@ export type MailInput = {
 	/** TXT strings at `_dmarc.<domain>`. */
 	dmarcTxt: string[]
 	/** TXT or CNAME values found at `<selector>._domainkey.<domain>`. */
-	dkim: Array<{ selector: string; values: string[] }>
+	dkim: Array<{ selector: string; type?: 'TXT' | 'CNAME'; values: string[] }>
 }
 
 export type MailProvider = {
@@ -259,7 +259,7 @@ export type MailFindings = {
 	mx: MxRecord[]
 	spf: string[]
 	dmarc: string[]
-	dkim: Array<{ selector: string; values: string[] }>
+	dkim: Array<{ selector: string; type?: 'TXT' | 'CNAME'; values: string[] }>
 	/** Records a change must keep so mail keeps flowing. */
 	recordsToKeep: MailRecordToKeep[]
 }
@@ -305,7 +305,7 @@ export function analyzeMail(input: MailInput, domain: string): MailFindings {
 		})),
 		...dkim.flatMap((entry) =>
 			entry.values.map((value) => ({
-				type: 'TXT' as const,
+				type: entry.type ?? ('TXT' as const),
 				name: `${entry.selector}._domainkey.${domain}`,
 				value,
 				label: 'dkim' as const,
@@ -389,11 +389,17 @@ export function analyzeWebsite(input: {
 	wwwA: string[]
 	wwwCname: string[]
 	cnameTarget: string
+	knownAddresses?: readonly string[]
 }): WebsiteFindings {
 	const target = trimDnsName(input.cnameTarget)
 	const cnames = [...input.apexCname, ...input.wwwCname].map(trimDnsName)
 	const others = cnames.filter((value) => value !== target)
-	const addresses = [...input.apexA, ...input.apexAaaa, ...input.wwwA]
+	const knownIps = new Set(
+		(input.knownAddresses ?? []).map((ip) => ip.trim().toLowerCase()),
+	)
+	const addresses = [...input.apexA, ...input.apexAaaa, ...input.wwwA].filter(
+		(ip) => !knownIps.has(ip.trim().toLowerCase()),
+	)
 	const pointsAt = [...new Set([...others, ...addresses])]
 	const builder =
 		others
