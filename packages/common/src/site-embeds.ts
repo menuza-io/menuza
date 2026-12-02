@@ -426,7 +426,11 @@ function validIds(spec: ProviderSpec, ids: unknown): ids is EmbedIds {
 	})
 	if (!allValid) return false
 	const typed = ids as EmbedIds
-	if (spec.frameSrc(typed).includes('undefined')) return false
+	if (spec === PROVIDERS.resy) {
+		return Boolean(
+			(typed.venueId && typed.apiKey) || (typed.city && typed.venue),
+		)
+	}
 	return true
 }
 
