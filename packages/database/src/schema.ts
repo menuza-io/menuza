@@ -1983,6 +1983,8 @@ export const OrganizationAnnouncement = sqliteTable(
 		linkLabel: text(),
 		linkNewTab: integer({ mode: 'boolean' }).default(true).notNull(),
 		position: real(),
+		startsAt: integer({ mode: 'timestamp_ms' }),
+		endsAt: integer({ mode: 'timestamp_ms' }),
 		createdAt: integer({ mode: 'timestamp_ms' })
 			.$defaultFn(() => new Date())
 			.notNull(),

@@ -1,4 +1,5 @@
 ---
+import { activeAnnouncements } from '@repo/common/announcement-window'
 import {
 	getLocaleHref,
 	getSiteLocaleDirection,
@@ -40,7 +41,10 @@ const {
 	noIndex = false,
 } = Astro.props
 
-const announcements = organization.announcements ?? []
+const announcements = activeAnnouncements(
+	organization.announcements ?? [],
+	Date.now(),
+)
 const locales = organization.locales ?? ['en']
 const activeLocale =
 	Astro.locals.requestedLocale ||

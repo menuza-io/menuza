@@ -211,6 +211,13 @@
 			"when": 1794174690033,
 			"tag": "0029_impersonation_one_per_admin",
 			"breakpoints": true
+		},
+		{
+			"idx": 30,
+			"version": "6",
+			"when": 1796176734534,
+			"tag": "0030_announcement_windows",
+			"breakpoints": true
 		}
 	]
 }

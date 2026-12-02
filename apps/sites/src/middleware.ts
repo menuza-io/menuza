@@ -1,4 +1,8 @@
 import { resolveSiteLocaleRequest } from '@repo/common/site-locales'
+import {
+	cacheControlBeforeBoundary,
+	nextAnnouncementBoundary,
+} from '@repo/common/announcement-window'
 import { defineMiddleware } from 'astro:middleware'
 import { createSiteI18n } from '~/lib/i18n'
 import {
@@ -323,6 +327,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		})
 	}
 
+	// Sample before `next()` so a boundary that falls during render is not
+	// skipped when clamping Cache-Control afterwards.
+	const renderStartedAt = Date.now()
 	// `next(path)` rewrites without re-running this middleware. `context.rewrite()`
 	// would start a new render, reset locals, and serve the default locale.
 	const response =
@@ -330,8 +337,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
 			? await next(`${localeResult.pathname}${localeResult.search}`)
 			: await next()
 
+	const now = Date.now()
 	const htmlCacheControl = cacheHtml
-		? 'public, max-age=60, s-maxage=60, stale-while-revalidate=300'
+		? cacheControlBeforeBoundary(
+				nextAnnouncementBoundary(
+					organization?.announcements ?? [],
+					renderStartedAt,
+				),
+				now,
+				{ maxAge: 60, staleWhileRevalidate: 300 },
+			)
 		: isCareersPage(url.pathname) || isShopOrderStatusPage(url.pathname)
 			? 'no-store'
 			: undefined
@@ -342,7 +357,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		response.status === 200 ? htmlCacheControl : undefined,
 	)
 
-	if (cache && cacheHtml && secured.status === 200) {
+	if (
+		cache &&
+		cacheHtml &&
+		secured.status === 200 &&
+		htmlCacheControl !== 'no-store'
+	) {
 		waitUntil(context, cache.put(cacheKey, secured.clone()))
 	}
 
