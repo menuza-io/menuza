@@ -47,11 +47,13 @@ export type ActionUrlError = 'invalid_url' | 'https_required' | 'own_domain'
  * `xn--bcher-kva.de` are one name.
  */
 function plainHost(value: string) {
-	const clean = value
-		.trim()
-		.toLowerCase()
-		.replace(/^https?:\/\//u, '')
-		.replace(/[/?#].*$/u, '')
+	const clean = (
+		value
+			.trim()
+			.toLowerCase()
+			.replace(/^https?:\/\//u, '')
+			.split(/[/?#]/u)[0] ?? ''
+	)
 		.replace(/:\d+$/u, '')
 		.replace(/\.$/u, '')
 	if (!clean) return ''
@@ -199,12 +201,18 @@ export function stripLocale(pathname: string, locales: readonly string[] = []) {
 	return rest === '' ? '/' : rest
 }
 
+function stripTrailingSlashes(value: string): string {
+	let end = value.length
+	while (end > 0 && value.charCodeAt(end - 1) === 47) end--
+	return end === value.length ? value : value.slice(0, end)
+}
+
 /** Which action, if any, a path of our site belongs to. */
 export function actionForPath(
 	pathname: string,
 	locales: readonly string[] = [],
 ): ActionKind | null {
-	const path = stripLocale(pathname, locales).replace(/\/+$/u, '') || '/'
+	const path = stripTrailingSlashes(stripLocale(pathname, locales)) || '/'
 	for (const kind of ACTION_KINDS) {
 		const pages = OWN_PAGES[kind]
 		if (

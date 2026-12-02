@@ -833,7 +833,9 @@ export function androidIntentPaths(): string[] {
 	]
 	const withLocales = basePaths.flatMap((path) => [
 		path,
-		...['ar', 'de', 'es', 'fr', 'zh'].map((locale) => `/${locale}${path}`),
+		...['en', 'ar', 'de', 'es', 'fr', 'zh'].map(
+			(locale) => `/${locale}${path}`,
+		),
 	])
 	return [...new Set(withLocales)].sort()
 }
