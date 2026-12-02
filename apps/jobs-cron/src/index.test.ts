@@ -557,8 +557,9 @@ describe('Jobs-Cron Worker Endpoints', () => {
 		it('triggers scheduled cron jobs', async () => {
 			const fetchMock = vi
 				.fn()
-				.mockResolvedValue(
-					new Response(JSON.stringify({ success: true }), { status: 200 }),
+				.mockImplementation(
+					async () =>
+						new Response(JSON.stringify({ success: true }), { status: 200 }),
 				)
 			globalThis.fetch = fetchMock
 
@@ -686,6 +687,7 @@ describe('Jobs-Cron Worker Endpoints', () => {
 					'fulfilled',
 					'fulfilled',
 					'fulfilled',
+					'fulfilled',
 				])
 				const calls = fetchMock.mock.calls.map(([url, init]: any) => [
 					url,
@@ -722,9 +724,14 @@ describe('Jobs-Cron Worker Endpoints', () => {
 							'POST',
 							token,
 						],
+						[
+							'https://app.example.com/resources/jobs/website-publish',
+							'POST',
+							token,
+						],
 					]),
 				)
-				expect(calls).toHaveLength(7)
+				expect(calls).toHaveLength(8)
 			})
 
 			it('sends the staff tick an empty body so each node runs every organization', async () => {
@@ -762,6 +769,7 @@ describe('Jobs-Cron Worker Endpoints', () => {
 					'fulfilled',
 					'fulfilled',
 					'fulfilled',
+					'fulfilled',
 				])
 				// The healthy node still ran its tick.
 				expect(fetchMock.mock.calls.map(([url]) => url)).toContain(
@@ -787,6 +795,7 @@ describe('Jobs-Cron Worker Endpoints', () => {
 					'https://app.example.com/resources/jobs/print-sync',
 					'https://app.example.com/resources/jobs/social-publish',
 					'https://app.example.com/resources/jobs/impersonation-cleanup',
+					'https://app.example.com/resources/jobs/website-publish',
 				])
 			})
 		})

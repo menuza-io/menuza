@@ -133,28 +133,40 @@ export async function scheduleWebsitePublish(input: {
 	const id = crypto.randomUUID().replaceAll('-', '').slice(0, 24)
 	// Replace the earlier schedule and add this one in one batch, so there is
 	// never a moment with two (the unique index would refuse it) or none.
-	await db.batch([
-		db
-			.update(WebsiteScheduledPublish)
-			.set({ status: 'cancelled', completedAt: now })
-			.where(
-				and(
-					eq(WebsiteScheduledPublish.organizationId, input.organizationId),
-					eq(WebsiteScheduledPublish.scopeKey, scopeKey),
-					eq(WebsiteScheduledPublish.status, 'scheduled'),
+	try {
+		await db.batch([
+			db
+				.update(WebsiteScheduledPublish)
+				.set({ status: 'cancelled', completedAt: now })
+				.where(
+					and(
+						eq(WebsiteScheduledPublish.organizationId, input.organizationId),
+						eq(WebsiteScheduledPublish.scopeKey, scopeKey),
+						eq(WebsiteScheduledPublish.status, 'scheduled'),
+					),
 				),
-			),
-		db.insert(WebsiteScheduledPublish).values({
-			id,
-			organizationId: input.organizationId,
-			pageId: input.pageId,
-			scopeKey,
-			kind: input.pageId ? 'page' : 'site',
-			snapshot,
-			runAt: input.runAt,
-			createdById: input.userId,
-		}),
-	])
+			db.insert(WebsiteScheduledPublish).values({
+				id,
+				organizationId: input.organizationId,
+				pageId: input.pageId,
+				scopeKey,
+				kind: input.pageId ? 'page' : 'site',
+				snapshot,
+				runAt: input.runAt,
+				createdById: input.userId,
+			}),
+		])
+	} catch (error) {
+		const message = error instanceof Error ? error.message : String(error)
+		if (
+			/UNIQUE constraint failed|WebsiteScheduledPublish_active_scope_key/i.test(
+				message,
+			)
+		) {
+			return { ok: false, error: 'publish_in_progress' }
+		}
+		throw error
+	}
 	return { ok: true, id, runAt: input.runAt }
 }
 
@@ -414,17 +426,9 @@ export async function runClaimedSchedule(
 		.from(Organization)
 		.where(eq(Organization.id, schedule.organizationId))
 		.limit(1)
+	let result: Awaited<ReturnType<typeof applySchedule>>
 	try {
-		const result = await applySchedule(schedule)
-		if (org) {
-			await purgeOrganizationSiteCache(
-				schedule.organizationId,
-				org.slug,
-				org.customDomain,
-			)
-		}
-		await notifyScheduler(schedule, 'live', result.title)
-		return 'published'
+		result = await applySchedule(schedule)
 	} catch (error) {
 		const message = (
 			error instanceof Error ? error.message : String(error)
@@ -457,6 +461,23 @@ export async function runClaimedSchedule(
 		}
 		return exhausted ? 'failed' : 'retry'
 	}
+	if (org) {
+		try {
+			await purgeOrganizationSiteCache(
+				schedule.organizationId,
+				org.slug,
+				org.customDomain,
+			)
+		} catch {
+			// Cache purge failure must not undo or misreport a committed publish.
+		}
+	}
+	try {
+		await notifyScheduler(schedule, 'live', result.title)
+	} catch {
+		// Notification failure must not misreport a committed publish.
+	}
+	return 'published'
 }
 
 /**
@@ -481,7 +502,7 @@ export async function publishDueSchedules(
 				lt(WebsiteScheduledPublish.attempts, MAX_SCHEDULE_ATTEMPTS),
 			),
 		)
-	await db
+	const exhaustedStale = await db
 		.update(WebsiteScheduledPublish)
 		.set({ status: 'failed', lastError: 'interrupted', completedAt: now })
 		.where(
@@ -493,6 +514,23 @@ export async function publishDueSchedules(
 				),
 			),
 		)
+		.returning()
+	for (const stale of exhaustedStale) {
+		let title: string | null = null
+		if (stale.pageId) {
+			const [page] = await db
+				.select({ title: WebsitePage.title })
+				.from(WebsitePage)
+				.where(eq(WebsitePage.id, stale.pageId))
+				.limit(1)
+			title = page?.title ?? null
+		}
+		try {
+			await notifyScheduler(stale, 'failed', title)
+		} catch {
+			// Continue notifying remaining stale schedules.
+		}
+	}
 	const due = await db
 		.select({ id: WebsiteScheduledPublish.id })
 		.from(WebsiteScheduledPublish)

@@ -20,7 +20,10 @@ export interface Env {
 // The Workers free plan allows five cron triggers per Worker, so daily jobs
 // share a trigger instead of each getting its own.
 export const JOB_ROUTES: Record<string, readonly string[]> = {
-	'0 2 * * *': ['/resources/jobs/audit-log-archival'],
+	'0 2 * * *': [
+		'/resources/jobs/audit-log-archival',
+		'/resources/jobs/website-version-prune',
+	],
 	'0 3 * * *': [
 		'/resources/jobs/mcp-token-cleanup',
 		'/resources/jobs/job-postings-expiry',
@@ -509,6 +512,10 @@ export default {
 				[
 					'Impersonation cleanup',
 					(jobEnv: Env) => invokeJob(jobEnv, IMPERSONATION_CLEANUP_PATH),
+				],
+				[
+					'Website publish sweep',
+					(jobEnv: Env) => invokeJob(jobEnv, '/resources/jobs/website-publish'),
 				],
 			] as const) {
 				ctx.waitUntil(
