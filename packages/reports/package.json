@@ -26,6 +26,11 @@
       "types": "./src/control-plane.server.ts",
       "import": "./src/control-plane.server.ts",
       "default": "./src/control-plane.server.ts"
+    },
+    "./unsubscribe-token": {
+      "types": "./src/report-unsubscribe-token.ts",
+      "import": "./src/report-unsubscribe-token.ts",
+      "default": "./src/report-unsubscribe-token.ts"
     }
   },
   "scripts": {

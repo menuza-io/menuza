@@ -165,6 +165,86 @@
       "import": "./src/vitest-env.ts",
       "default": "./src/vitest-env.ts"
     },
+    "./site-seo": {
+      "types": "./src/site-seo.ts",
+      "import": "./src/site-seo.ts",
+      "default": "./src/site-seo.ts"
+    },
+    "./domains": {
+      "types": "./src/domains.ts",
+      "import": "./src/domains.ts",
+      "default": "./src/domains.ts"
+    },
+    "./domain-dns": {
+      "types": "./src/domain-dns.ts",
+      "import": "./src/domain-dns.ts",
+      "default": "./src/domain-dns.ts"
+    },
+    "./domain-providers": {
+      "types": "./src/domain-providers.ts",
+      "import": "./src/domain-providers.ts",
+      "default": "./src/domain-providers.ts"
+    },
+    "./domain-steps": {
+      "types": "./src/domain-steps.ts",
+      "import": "./src/domain-steps.ts",
+      "default": "./src/domain-steps.ts"
+    },
+    "./domain-zone": {
+      "types": "./src/domain-zone.ts",
+      "import": "./src/domain-zone.ts",
+      "default": "./src/domain-zone.ts"
+    },
+    "./email-sender": {
+      "types": "./src/email-sender.ts",
+      "import": "./src/email-sender.ts",
+      "default": "./src/email-sender.ts"
+    },
+    "./site-consent": {
+      "types": "./src/site-consent.ts",
+      "import": "./src/site-consent.ts",
+      "default": "./src/site-consent.ts"
+    },
+    "./legal": {
+      "types": "./src/legal/index.ts",
+      "import": "./src/legal/index.ts",
+      "default": "./src/legal/index.ts"
+    },
+    "./broadcast-checks": {
+      "types": "./src/broadcast-checks.ts",
+      "import": "./src/broadcast-checks.ts",
+      "default": "./src/broadcast-checks.ts"
+    },
+    "./email-boilerplate": {
+      "types": "./src/email-boilerplate.ts",
+      "import": "./src/email-boilerplate.ts",
+      "default": "./src/email-boilerplate.ts"
+    },
+    "./marketing-notify": {
+      "types": "./src/marketing-notify.ts",
+      "import": "./src/marketing-notify.ts",
+      "default": "./src/marketing-notify.ts"
+    },
+    "./font-licence": {
+      "types": "./src/font-licence.ts",
+      "import": "./src/font-licence.ts",
+      "default": "./src/font-licence.ts"
+    },
+    "./hero-video": {
+      "types": "./src/hero-video.ts",
+      "import": "./src/hero-video.ts",
+      "default": "./src/hero-video.ts"
+    },
+    "./media-library": {
+      "types": "./src/media-library.ts",
+      "import": "./src/media-library.ts",
+      "default": "./src/media-library.ts"
+    },
+    "./site-embeds": {
+      "types": "./src/site-embeds.ts",
+      "import": "./src/site-embeds.ts",
+      "default": "./src/site-embeds.ts"
+    },
     "./form-alerts": {
       "types": "./src/form-alerts.ts",
       "import": "./src/form-alerts.ts",
