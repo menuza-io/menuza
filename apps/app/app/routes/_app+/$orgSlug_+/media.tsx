@@ -446,7 +446,12 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 			? isNotNull(OrganizationMediaAsset.archivedAt)
 			: isNull(OrganizationMediaAsset.archivedAt),
 	]
-	if (picker) whereConditions.push(eq(OrganizationMediaAsset.status, 'ready'))
+	if (picker) {
+		whereConditions.push(
+			eq(OrganizationMediaAsset.status, 'ready'),
+			like(OrganizationMediaAsset.mimeType, 'image/%'),
+		)
+	}
 	// A restyle draft (#146) is reviewed on its own page, not mixed into the
 	// library until the operator uses it; a used one is an ordinary photo.
 	if (!picker) {

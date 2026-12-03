@@ -246,6 +246,21 @@ export async function removeSiteFont(input: {
 	})
 	// Live first, so a request between the two writes never reads the font.
 	await updateSiteTheme(input.organizationId, clear)
+	if (org.draftSiteTheme) {
+		try {
+			const draft = JSON.parse(org.draftSiteTheme) as Record<string, unknown>
+			const fontKey = input.role === 'heading' ? 'headingFont' : 'bodyFont'
+			const customKey =
+				input.role === 'heading' ? 'headingCustomFont' : 'bodyCustomFont'
+			const nextDraft = { ...draft, [fontKey]: 'inter', [customKey]: null }
+			await db
+				.update(Organization)
+				.set({ draftSiteTheme: JSON.stringify(nextDraft) })
+				.where(eq(Organization.id, input.organizationId))
+		} catch {
+			// Ignore malformed draft JSON.
+		}
+	}
 	if (keys.size > 0) {
 		await db
 			.update(FontLicenceAcceptance)

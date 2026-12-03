@@ -837,10 +837,22 @@ export async function listHeroVideos(organizationId: string, now = Date.now()) {
 				.where(inArray(OrganizationMediaAsset.id, ids))
 		: []
 	const keyOf = new Map(assets.map((asset) => [asset.id, asset.objectKey]))
-	const since = now - 24 * 60 * 60 * 1000
+	const since = new Date(now - 24 * 60 * 60 * 1000)
+	const recentRows = await db
+		.select({ id: HeroVideoGeneration.id, error: HeroVideoGeneration.error })
+		.from(HeroVideoGeneration)
+		.where(
+			and(
+				eq(HeroVideoGeneration.organizationId, organizationId),
+				gte(HeroVideoGeneration.createdAt, since),
+			),
+		)
+	const usedToday = recentRows.filter(
+		(row) => row.error !== 'renderer_failed',
+	).length
 	return {
 		limit: HERO_VIDEO_MAX_PER_DAY,
-		usedToday: rows.filter((row) => row.createdAt.getTime() >= since).length,
+		usedToday,
 		maxBytes: HERO_VIDEO_MAX_BYTES,
 		generations: rows.map((row) => {
 			const videoKey = row.videoAssetId ? keyOf.get(row.videoAssetId) : null
