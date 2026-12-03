@@ -37,6 +37,12 @@ import {
 	domainAlertPath,
 } from '#app/utils/domains/domain-alerts.ts'
 import {
+	FORM_ALERT_COPY,
+	formAlertPath,
+	isFormResponseNotificationType,
+	plainMarkdown,
+} from '#app/utils/forms/form-alerts.ts'
+import {
 	PRINT_ALERT_COPY,
 	printAlertKindFromNotificationType,
 } from '#app/utils/print/print-notifications.ts'
@@ -157,7 +163,21 @@ function NotificationItem({
 			)
 		: null
 
+	const formKind = isFormResponseNotificationType(notification.type)
+	const safeFormName =
+		typeof payload?.formName === 'string' ? plainMarkdown(payload.formName) : ''
+	const formAlert = formKind
+		? {
+				// The form's name only; never an answer (#142).
+				subject: safeFormName
+					? _(msg`**New response to ${safeFormName}**`)
+					: _(FORM_ALERT_COPY.subject),
+				body: _(FORM_ALERT_COPY.body),
+			}
+		: null
+
 	const subject =
+		formAlert?.subject ??
 		domainAlert?.subject ??
 		ssoAlert?.subject ??
 		websiteAlert?.subject ??
@@ -167,6 +187,7 @@ function NotificationItem({
 			? `**${payload?.commenterName || 'Someone'}** mentioned you`
 			: `**${payload?.commenterName || 'Someone'}** commented on your note`)
 	const body =
+		formAlert?.body ??
 		domainAlert?.body ??
 		ssoAlert?.body ??
 		websiteAlert?.body ??
@@ -179,7 +200,13 @@ function NotificationItem({
 		if (!notification.isRead) {
 			onMarkRead(notification.id)
 		}
-		if (domainKind && typeof payload?.orgSlug === 'string') {
+		if (
+			formKind &&
+			typeof payload?.orgSlug === 'string' &&
+			typeof payload?.formId === 'string'
+		) {
+			void navigate(`/${payload.orgSlug}${formAlertPath(payload.formId)}`)
+		} else if (domainKind && typeof payload?.orgSlug === 'string') {
 			void navigate(`/${payload.orgSlug}${domainAlertPath(domainKind)}`)
 		} else if (ssoFailure && typeof payload?.orgSlug === 'string') {
 			void navigate(`/${payload.orgSlug}${ssoAlertPath()}`)

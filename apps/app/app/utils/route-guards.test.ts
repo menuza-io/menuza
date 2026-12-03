@@ -158,6 +158,8 @@ const PUBLIC_ROUTES: Record<string, string> = {
 	'resources+/sites.not-found.ts': 'public site 404 counter; rate limited',
 	'resources+/sites.pages.ts':
 		'public list of published, indexable page slugs for sitemaps; rate limited, 404 unless published',
+	'resources+/sites.popups.ts':
+		'public published promotional popups and the funnel flag; rate limited',
 	'resources+/sites.redirect-hit.ts':
 		'public site redirect counter; rate limited',
 	'resources+/sites.shop.checkout.return.ts':

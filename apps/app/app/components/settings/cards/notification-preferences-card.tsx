@@ -40,6 +40,7 @@ function getWorkflowLabel(
 		'staffing-overtime-workflow': msg`Time clock: someone is close to overtime or has reached it`,
 		'staffing-schedule-workflow': msg`Schedule: a week was published`,
 		'staffing-hiring-workflow': msg`Hiring: someone applied for a job`,
+		'form-response-workflow': msg`Website forms: a form got a new response`,
 		'sso-failure-workflow': msg`Single sign-on: repeated sign-in failures`,
 	}
 	return labels[workflowName] ? _(labels[workflowName]) : workflowName
@@ -104,6 +105,16 @@ const hiringWorkflows = [
 	{
 		id: 'staffing-hiring-workflow',
 		name: 'staffing-hiring-workflow',
+		critical: false,
+	},
+]
+
+// Form response alerts are offered to members who can read website forms, the
+// people the alerts are sent to (#142).
+const formWorkflows = [
+	{
+		id: 'form-response-workflow',
+		name: 'form-response-workflow',
 		critical: false,
 	},
 ]
@@ -237,12 +248,14 @@ export function NotificationPreferencesCard({
 	showStaffingAlerts = false,
 	showScheduleAlerts = false,
 	showHiringAlerts = false,
+	showFormAlerts = false,
 	showSsoAlerts = false,
 }: {
 	organizationId: string
 	showStaffingAlerts?: boolean
 	showScheduleAlerts?: boolean
 	showHiringAlerts?: boolean
+	showFormAlerts?: boolean
 	showSsoAlerts?: boolean
 }) {
 	const fetcher = useFetcher<{ preferences: Preference[] }>()
@@ -261,6 +274,7 @@ export function NotificationPreferencesCard({
 		...(showStaffingAlerts ? staffingWorkflows : []),
 		...(showScheduleAlerts ? scheduleWorkflows : []),
 		...(showHiringAlerts ? hiringWorkflows : []),
+		...(showFormAlerts ? formWorkflows : []),
 		...(showSsoAlerts ? ssoWorkflows : []),
 	]
 

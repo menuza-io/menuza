@@ -1,0 +1,50 @@
+---
+import HeroBlock from './HeroBlock.astro'
+import ContentBlock from './ContentBlock.astro'
+import FaqBlock from './FaqBlock.astro'
+import FeaturesBlock from './FeaturesBlock.astro'
+import GalleryBlock from './GalleryBlock.astro'
+import CardsBlock from './CardsBlock.astro'
+import VideoBlock from './VideoBlock.astro'
+import EmbedBlock from './EmbedBlock.astro'
+import CtaBlock from './CtaBlock.astro'
+import TestimonialsBlock from './TestimonialsBlock.astro'
+import FormBlock from './FormBlock.astro'
+
+interface Props {
+	type: string
+	id: string
+	// Each block validates its own config shape.
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	config: any
+	consentMode?: 'off' | 'required' | 'notice'
+}
+
+const { type, id, config, consentMode = 'off' } = Astro.props
+---
+
+{
+	type === 'hero' ? (
+		<HeroBlock config={config} />
+	) : type === 'content' ? (
+		<ContentBlock config={config} />
+	) : type === 'faq' ? (
+		<FaqBlock config={config} />
+	) : type === 'features' ? (
+		<FeaturesBlock config={config} />
+	) : type === 'gallery' ? (
+		<GalleryBlock config={config} />
+	) : type === 'cards' ? (
+		<CardsBlock config={config} />
+	) : type === 'testimonials' ? (
+		<TestimonialsBlock config={config} />
+	) : type === 'video' ? (
+		<VideoBlock config={config} />
+	) : type === 'embed' ? (
+		<EmbedBlock config={config} consentMode={consentMode} />
+	) : type === 'cta' ? (
+		<CtaBlock config={config} />
+	) : type === 'form' ? (
+		<FormBlock config={config} sectionId={id} />
+	) : null
+}

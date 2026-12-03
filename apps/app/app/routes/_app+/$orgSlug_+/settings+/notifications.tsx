@@ -1,4 +1,8 @@
-import { requireUserId } from '@repo/auth'
+import {
+	ORG_PERMISSIONS,
+	requireUserId,
+	userHasOrganizationPermission,
+} from '@repo/auth'
 import { STAFFING_PERMISSIONS } from '@repo/staffing'
 import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
 import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
@@ -43,6 +47,11 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 			org.id,
 			STAFFING_PERMISSIONS.READ_HIRING,
 		))
+	const showFormAlerts = await userHasOrganizationPermission(
+		userId,
+		org.id,
+		ORG_PERMISSIONS.READ_WEBSITE_ANY,
+	)
 	const showSsoAlerts = (await resolveDomainAlertRecipients(org.id)).some(
 		(recipient) => recipient.userId === userId,
 	)
@@ -51,6 +60,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		showStaffingAlerts,
 		showScheduleAlerts,
 		showHiringAlerts,
+		showFormAlerts,
 		showSsoAlerts,
 	}
 }
@@ -61,6 +71,7 @@ export default function NotificationSettings() {
 		showStaffingAlerts,
 		showScheduleAlerts,
 		showHiringAlerts,
+		showFormAlerts,
 		showSsoAlerts,
 	} = useLoaderData<typeof loader>()
 	return (
@@ -71,6 +82,7 @@ export default function NotificationSettings() {
 					showStaffingAlerts={showStaffingAlerts}
 					showScheduleAlerts={showScheduleAlerts}
 					showHiringAlerts={showHiringAlerts}
+					showFormAlerts={showFormAlerts}
 					showSsoAlerts={showSsoAlerts}
 				/>
 			</AnnotatedSection>

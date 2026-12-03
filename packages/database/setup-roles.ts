@@ -157,6 +157,17 @@ const ORG_PERMISSIONS = [
 		context: 'organization',
 		description: 'Edit website pages, forms, redirects, and translations',
 	},
+	// Responses of restricted website forms (#357). Keep in sync with
+	// 0041_website_forms_popups_ab. Admins (the owner's preset) only by default.
+	{
+		id: 'org_perm_read_form_restricted_any',
+		action: 'read',
+		entity: 'form_restricted',
+		access: 'any',
+		context: 'organization',
+		description:
+			'Read, export and unrestrict responses of restricted website forms',
+	},
 	{
 		id: 'org_perm_update_media_any',
 		action: 'update',

@@ -256,6 +256,11 @@
       "import": "./src/form-alerts.ts",
       "default": "./src/form-alerts.ts"
     },
+    "./public-form-submission": {
+      "types": "./src/public-form-submission.ts",
+      "import": "./src/public-form-submission.ts",
+      "default": "./src/public-form-submission.ts"
+    },
     "./mailbox": {
       "types": "./src/mailbox.ts",
       "import": "./src/mailbox.ts",

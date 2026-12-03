@@ -47,7 +47,7 @@ export type OperatorArea = 'marketing' | 'customers' | 'automations'
 
 export async function authenticateOperator(
 	c: Context,
-	scope?: 'mailbox' | 'phone_calls',
+	scope?: 'mailbox' | 'phone_calls' | 'funnel',
 	area?: OperatorArea,
 ) {
 	const token = getBearerToken(c.req.header('Authorization')) || null
@@ -68,6 +68,11 @@ export async function authenticateOperator(
 		area?: string
 		canUpdate?: boolean
 		canDelete?: boolean
+		/**
+		 * Minted only for members holding `read:form_restricted:any` (#357): may
+		 * read, export and unrestrict responses of a restricted form.
+		 */
+		restrictedForms?: boolean
 	}
 	try {
 		const secret = new TextEncoder().encode(operatorToken)
