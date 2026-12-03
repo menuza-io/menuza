@@ -206,7 +206,11 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	}
 	// Coupons the member may attach (`read:discount:any`, discounts and coupons
 	// on); null hides the picker.
-	const coupons = [] as Array<{ id: string; name: string; codes: string[] }>
+	const coupons = null as Array<{
+		id: string
+		name: string
+		codes: string[]
+	}> | null
 	return {
 		popupId: params.popupId ?? 'new',
 		status,

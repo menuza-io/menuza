@@ -323,8 +323,7 @@ export async function deliverFormResponseAlert(
 				})
 				.onConflictDoNothing()
 				.returning({ id: Notification.id })
-			if (claimed.length === 0) continue // already handled for this member
-			inApp++
+			if (claimed.length > 0) inApp++
 		}
 		if (channels.email) {
 			const sent = await recordAndMaybeEmail(deps, {

@@ -217,8 +217,10 @@ export async function applyExperiment(input: {
 				eq(SiteExperiment.status, 'running'),
 			),
 		)
+		.returning({ id: SiteExperiment.id })
 	if (input.arm === 'a') {
-		await finish
+		const [claimed] = await finish
+		if (!claimed) return { ok: false, error: 'not_running' }
 		return { ok: true }
 	}
 
@@ -254,8 +256,9 @@ export async function applyExperiment(input: {
 		summary: summarizeSectionChange(previous, next),
 		publishedById: input.userId,
 	})
+	const [claimed] = await finish
+	if (!claimed) return { ok: false, error: 'not_running' }
 	await db.batch([
-		finish,
 		db
 			.update(WebsitePage)
 			.set({ publishedData: snapshot })
