@@ -124,7 +124,7 @@ export default function SignInHelpPage() {
 	const { _ } = useLingui()
 	const ok = result && 'operator' in result ? result : null
 	const last = ok?.lastSent ?? null
-	const otherChannel = last?.channel === 'sms' ? 'email' : 'sms'
+	const otherChannel = !last || last.channel === 'sms' ? 'email' : 'sms'
 	const activeSessions = ok?.operator?.activeSessions ?? 0
 	const endedSessions =
 		actionData?.intent === 'end-sessions' ? actionData.outcome.ended : 0

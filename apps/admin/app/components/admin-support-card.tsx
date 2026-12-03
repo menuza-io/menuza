@@ -165,7 +165,9 @@ export function AdminSupportCard({
 									name="code"
 									inputMode="numeric"
 									autoComplete="off"
+									minLength={6}
 									maxLength={7}
+									pattern="[0-9 ]{6,7}"
 									placeholder="000000"
 									className="w-36 font-mono"
 									required
@@ -174,7 +176,8 @@ export function AdminSupportCard({
 							<Button type="submit" disabled={submitFetcher.state !== 'idle'}>
 								<Trans>Check code</Trans>
 							</Button>
-							{submitted?.status === 'wrong' ? (
+							{submitted?.status === 'wrong' ||
+							submitted?.status === 'invalid_format' ? (
 								<p className="text-destructive text-sm" role="alert">
 									<Trans>Wrong code. {attemptsLeft} tries left.</Trans>
 								</p>
