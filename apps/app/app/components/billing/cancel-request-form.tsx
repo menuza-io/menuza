@@ -49,7 +49,7 @@ export function CancelRequestForm({
 }) {
 	const { _, i18n } = useLingui()
 	const kinds: CancelRequestKind[] = [
-		'cancel_locations',
+		...(context.locations.length > 0 ? (['cancel_locations'] as const) : []),
 		'cancel_organization',
 		...(context.downgradeTo ? (['downgrade'] as const) : []),
 	]
