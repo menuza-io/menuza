@@ -169,6 +169,30 @@ export const RESEND_CODE_IP_RATE_LIMIT: RateLimitConfig = {
 
 export const RESEND_CODE_COOLDOWN_SECONDS = 60
 
+export const SUPPORT_REQUEST_RATE_LIMIT: RateLimitConfig = {
+	scope: 'support-request',
+	maxRequests: isDev ? 1000 : 5,
+	windowMs: 60 * 60 * 1000, // 1 hour
+}
+
+export const SUPPORT_REPLY_RATE_LIMIT: RateLimitConfig = {
+	scope: 'support-reply',
+	maxRequests: isDev ? 1000 : 20,
+	windowMs: 60 * 60 * 1000, // 1 hour
+}
+
+export const SIGN_IN_HELP_RESEND_RATE_LIMIT: RateLimitConfig = {
+	scope: 'sign-in-help-resend',
+	maxRequests: isDev ? 1000 : 3,
+	windowMs: 60 * 60 * 1000, // 1 hour
+}
+
+export const SUPPORT_VERIFICATION_REVEAL_RATE_LIMIT: RateLimitConfig = {
+	scope: 'support-verification-reveal',
+	maxRequests: isDev ? 1000 : 10,
+	windowMs: 60 * 60 * 1000, // 1 hour
+}
+
 /**
  * Check if a request should be rate limited.
  *

@@ -692,6 +692,10 @@ msgstr "{field}"
 msgid "{first}, {second}, +{remainingCount} more"
 msgstr "{first}، {second}، +{remainingCount} أخرى"
 
+#: app/components/settings/cards/support-verification-card.tsx:49
+msgid "{firstName} from Menuza support is asking you to read out a code."
+msgstr "{firstName} من دعم Menuza يطلب منك قراءة رمز."
+
 #: app/components/chat/chat-view.tsx:786
 msgid "{firstTypingName} is typing…"
 msgstr "{firstTypingName} يكتب…"
@@ -1447,7 +1451,7 @@ msgstr "نُشرت نسخة أحدث من هذا الأسبوع بعد هذه ا
 msgid "A newer version of this week was published since. Resend from the latest one."
 msgstr "نُشرت نسخة أحدث من هذا الأسبوع منذ ذلك الحين. أعد الإرسال من آخر نسخة."
 
-#: app/components/legal/agreement-dialog.tsx:187
+#: app/components/legal/agreement-dialog.tsx:189
 msgid "A newer version was just published. Reload to read it."
 msgstr "تم نشر نسخة أحدث للتو. أعد التحميل لقراءتها."
 
@@ -1532,7 +1536,7 @@ msgstr "أحد أرقام الفريق أو أرقام التحويل يصل إ�
 msgid "A summary after each call. Can be a lot of texts on busy days."
 msgstr "ملخص بعد كل مكالمة. قد يعني ذلك رسائل نصية كثيرة في الأيام المزدحمة."
 
-#: app/components/legal/agreement-dialog.tsx:178
+#: app/components/legal/agreement-dialog.tsx:180
 msgid "A support session cannot accept on your behalf. The owner of the restaurant has to accept these."
 msgstr "لا يمكن لجلسة دعم أن تقبل نيابةً عنك. على مالك المطعم أن يقبل هذه الاتفاقيات."
 
@@ -1614,7 +1618,7 @@ msgstr "معرف مفتاح الوصول"
 msgid "Access to personal and shared team notes."
 msgstr "الوصول إلى الملاحظات الشخصية وملاحظات الفريق المشتركة."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:218
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:224
 msgid "Accessibility statement"
 msgstr "بيان إمكانية الوصول"
 
@@ -1759,11 +1763,11 @@ msgstr "أضف سجل CNAME لنطاقك (أو نطاقك الفرعي) يشير
 msgid "Add a comment..."
 msgstr "أضف تعليقاً..."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:445
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:454
 msgid "Add a contact email and phone number first."
 msgstr "أضف بريدًا إلكترونيًا للتواصل ورقم هاتف أولًا."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:452
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:461
 msgid "Add a contact email first."
 msgstr "أضف بريدًا إلكترونيًا للتواصل أولًا."
 
@@ -1771,7 +1775,7 @@ msgstr "أضف بريدًا إلكترونيًا للتواصل أولًا."
 msgid "Add a contact first."
 msgstr "أضف جهة اتصال أولًا."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:447
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:456
 msgid "Add a contact phone number first: the accessibility statement names it so guests can ask for help."
 msgstr "أضف رقم هاتف للتواصل أولًا: يذكره بيان إمكانية الوصول ليتمكن الضيوف من طلب المساعدة."
 
@@ -2307,7 +2311,7 @@ msgstr "مستخدمون إضافيون: ${monthlyPrice}/مستخدم/شهر"
 
 #: app/components/phone-agent/business-details-section.tsx:137
 #: app/components/staff/details-tab.tsx:409
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:371
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:379
 msgid "Address"
 msgstr "العنوان"
 
@@ -3463,7 +3467,7 @@ msgstr "غامق"
 msgid "Bold color"
 msgstr "ألوان جريئة"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:398
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:406
 msgid "Booking deposits and cancellations (optional)"
 msgstr "عربون الحجز والإلغاء (اختياري)"
 
@@ -3918,6 +3922,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/dashboard/dashboard-name-dialog.tsx:149
 #: app/components/dashboard/dashboard-options-menu.tsx:78
 #: app/components/form-actions.tsx:27
+#: app/components/help/help-dialog.tsx:244
 #: app/components/hiring/decline-dialog.tsx:164
 #: app/components/hiring/hire-dialog.tsx:311
 #: app/components/hiring/interview-dialog.tsx:279
@@ -4539,6 +4544,14 @@ msgstr "اختر منصبًا"
 msgid "Choose a position."
 msgstr "اختر منصبًا."
 
+#: app/routes/_app+/$orgSlug_+/support.tsx:328
+msgid "Choose a request to read the thread."
+msgstr "اختر طلبًا لقراءة المحادثة."
+
+#: app/components/help/help-dialog.tsx:95
+msgid "Choose a restaurant first, then contact support."
+msgstr "اختر مطعمًا أولًا ثم تواصل مع الدعم."
+
 #: app/components/my-schedule/shift-change-sheet.tsx:218
 msgid "Choose a shift"
 msgstr "اختر ورديّة"
@@ -4985,6 +4998,7 @@ msgstr "إغلاق، سأكمل لاحقًا"
 #: app/components/phone-agent/business-details-section.tsx:244
 #: app/components/phone-agent/flow-editor/flow-meta.ts:98
 #: app/components/staff/timesheets/issue-copy.ts:56
+#: app/routes/_app+/$orgSlug_+/support.tsx:139
 msgid "Closed"
 msgstr "مغلق"
 
@@ -5380,7 +5394,7 @@ msgstr "الاتصالات"
 msgid "Contact"
 msgstr "اتصل"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:335
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:343
 msgid "Contact email"
 msgstr "البريد الإلكتروني للتواصل"
 
@@ -5388,7 +5402,7 @@ msgstr "البريد الإلكتروني للتواصل"
 msgid "Contact form"
 msgstr "نموذج اتصال"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:348
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:356
 msgid "Contact phone"
 msgstr "هاتف التواصل"
 
@@ -5396,6 +5410,8 @@ msgstr "هاتف التواصل"
 msgid "Contact sales"
 msgstr "تواصل مع المبيعات"
 
+#: app/components/help/help-dialog.tsx:83
+#: app/routes/_app+/$orgSlug_+/support.tsx:200
 #: app/routes/organizations+/create.tsx:1405
 msgid "Contact support"
 msgstr "اتصل بالدعم"
@@ -5482,11 +5498,11 @@ msgstr "محادثة"
 msgid "Cookie banner"
 msgstr "شريط ملفات تعريف الارتباط"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:648
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:657
 msgid "Cookie banner settings"
 msgstr "إعدادات شريط ملفات تعريف الارتباط"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:216
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:222
 msgid "Cookie policy"
 msgstr "سياسة ملفات تعريف الارتباط"
 
@@ -5769,7 +5785,7 @@ msgstr "احتساب الساعات الإضافية في كل مكان عمل"
 msgid "Count paid online orders as sales. The share is shown but never judged against a target, because walk-in sales are missing."
 msgstr "احتسب الطلبات المدفوعة عبر الإنترنت كمبيعات. تُعرض النسبة ولا تُقيَّم أبدًا مقابل هدف، لأن مبيعات الزبائن الحاضرين غير محتسبة."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:360
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:368
 msgid "Country (two letters, for example US or SA)"
 msgstr "الدولة (حرفان، مثل US أو SA)"
 
@@ -7116,7 +7132,7 @@ msgstr "مسودة"
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:903
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:413
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:254
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:473
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:482
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:416
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5816
 msgid "Draft"
@@ -7377,7 +7393,7 @@ msgstr "انصراف مبكر"
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:159
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:240
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:483
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:500
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:509
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:442
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1032
 msgid "Edit"
@@ -7509,7 +7525,7 @@ msgstr "تعديل محتوى الموقع"
 #: app/components/my-schedule/time-cards-view.tsx:136
 #: app/components/staff/timesheets/card-history.tsx:48
 #: app/components/staff/timesheets/issue-copy.ts:19
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:478
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:487
 msgid "Edited"
 msgstr "معدّلة"
 
@@ -8825,15 +8841,15 @@ msgstr "المدير العام"
 msgid "General Settings"
 msgstr "الإعدادات العامة"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:559
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:568
 msgid "Generate"
 msgstr "إنشاء"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:287
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:295
 msgid "Generate a privacy policy, terms of service, cookie policy and accessibility statement from a template filled with your details. They are normal pages you can edit."
 msgstr "أنشئ سياسة خصوصية وشروط خدمة وسياسة ملفات تعريف الارتباط وبيان إمكانية الوصول من قالب معبأ ببياناتك. وهي صفحات عادية يمكنك تعديلها."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:581
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:590
 msgid "Generate all missing pages"
 msgstr "إنشاء كل الصفحات الناقصة"
 
@@ -8845,7 +8861,7 @@ msgstr "إنشاء رموز احتياطية"
 msgid "Generate with AI"
 msgstr "إنشاء بالذكاء الاصطناعي"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:435
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:443
 msgid "Generated in every site language: {localeNames}. Publish a page to link it from the footer, checkout, booking, job applications and sign-in."
 msgstr "تُنشأ بكل لغات الموقع: {localeNames}. انشر الصفحة لربطها من التذييل وإتمام الطلب والحجز وطلبات التوظيف وتسجيل الدخول."
 
@@ -8881,6 +8897,7 @@ msgstr "احصل على إضافة كروم"
 
 #: app/components/app-sidebar.tsx:167
 #: app/components/app-sidebar.tsx:655
+#: app/components/help/help-context.tsx:52
 msgid "Get help"
 msgstr "احصل على المساعدة"
 
@@ -9451,6 +9468,10 @@ msgstr "كيف يمكنني مساعدتك؟"
 msgid "How can I implement this?"
 msgstr "كيف يمكنني تنفيذ هذا؟"
 
+#: app/components/help/help-dialog.tsx:150
+msgid "How can we help?"
+msgstr "كيف يمكننا مساعدتك؟"
+
 #: app/components/staff/labor/sales-import-dialog.tsx:165
 msgid "How dates are written in the file"
 msgstr "كيف تُكتب التواريخ في الملف"
@@ -9496,7 +9517,7 @@ msgstr "طريقة إرسال الرمز"
 msgid "How to talk about your business and what to offer."
 msgstr "كيفية التحدث عن نشاطك التجاري وما يجب عرضه."
 
-#: app/components/legal/agreement-dialog.tsx:224
+#: app/components/legal/agreement-dialog.tsx:226
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:224
 msgid "I agree"
 msgstr "أوافق"
@@ -9509,6 +9530,10 @@ msgstr "أوافق على شروط الخدمة وسياسة الخصوصية"
 #: app/components/my-schedule/shift-change-sheet.tsx:162
 msgid "I cannot work it"
 msgstr "لا أستطيع العمل فيها"
+
+#: app/components/help/help-dialog.tsx:126
+msgid "I have a question"
+msgstr "لديّ سؤال"
 
 #: app/components/settings/cards/organization/danger-zone-card.tsx:121
 msgid "I'll not be able to access the organization and its data anymore"
@@ -10012,6 +10037,10 @@ msgstr "تم نشره في الوقت الذي اخترته."
 msgid "It will not be published."
 msgstr "لن يتم نشره."
 
+#: app/components/settings/cards/support-verification-card.tsx:68
+msgid "It works once and stops working in 10 minutes."
+msgstr "يعمل مرة واحدة فقط ويتوقف بعد 10 دقائق."
+
 #: app/components/hiring/description-editor.tsx:109
 msgid "Italic"
 msgstr "مائل"
@@ -10128,7 +10157,7 @@ msgstr "متابعة التعديل"
 msgid "Keep it"
 msgstr "إبقاؤه"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:619
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:628
 msgid "Keep my text"
 msgstr "الإبقاء على نصي"
 
@@ -10524,7 +10553,7 @@ msgstr "اليسار"
 msgid "Left {leftAt}"
 msgstr "غادر {leftAt}"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:391
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:399
 msgid "Left empty, the terms say to contact the restaurant."
 msgstr "إذا تُرك فارغًا، تطلب الشروط التواصل مع المطعم."
 
@@ -10543,12 +10572,12 @@ msgstr "غادر الفريق"
 msgid "Legal"
 msgstr "قانوني"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:324
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:332
 msgid "Legal name of the business"
 msgstr "الاسم القانوني للنشاط التجاري"
 
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:67
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:285
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:293
 msgid "Legal pages"
 msgstr "الصفحات القانونية"
 
@@ -11149,7 +11178,7 @@ msgstr "إدارة اشتراك مؤسستك"
 msgid "Manage your password and two-factor authentication settings."
 msgstr "إدارة كلمة المرور وإعدادات المصادقة الثنائية."
 
-#: app/routes/_app+/security.tsx:411
+#: app/routes/_app+/security.tsx:427
 msgid "Manage your password, two-factor authentication, connected accounts, and advanced security settings."
 msgstr "إدارة كلمة المرور والمصادقة الثنائية والحسابات المتصلة وإعدادات الأمان المتقدمة."
 
@@ -11210,6 +11239,10 @@ msgstr "وضع علامة غير منجزة"
 #: app/components/ui/notification-bell.tsx:266
 msgid "Mark as read"
 msgstr "تحديد كمقروء"
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:275
+msgid "Mark as solved"
+msgstr "تحديد كمحلول"
 
 #: app/components/phone-agent/call-follow-up.tsx:151
 msgid "Mark complete"
@@ -11366,6 +11399,14 @@ msgstr "الأعضاء والدعوات"
 #: app/utils/dashboards/config.ts:100
 msgid "Members who created the most notes."
 msgstr "الأعضاء الذين أنشأوا أكبر عدد من الملاحظات."
+
+#: app/utils/support-alerts.ts:21
+msgid "Menuza support **replied** to your request"
+msgstr "ردّ دعم Menuza على طلبك"
+
+#: app/components/settings/cards/support-verification-card.tsx:46
+msgid "Menuza support asked to confirm it's you"
+msgstr "طلب دعم Menuza التأكد من أنك أنت"
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:90
 #: ../../packages/marketing/src/components/campaign-form.tsx:118
@@ -11704,6 +11745,10 @@ msgstr "جدولي"
 msgid "My schedule link"
 msgstr "رابط جدولي"
 
+#: app/components/help/help-dialog.tsx:240
+msgid "My support requests"
+msgstr "طلبات الدعم الخاصة بي"
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:468
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:307
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
@@ -12004,7 +12049,7 @@ msgstr "الراتب السنوي الجديد"
 msgid "New, moved, edited and removed shifts."
 msgstr "ورديات جديدة ونُقلت وعُدّلت وحُذفت."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:483
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:492
 msgid "Newer template available"
 msgstr "يتوفر قالب أحدث"
 
@@ -12683,6 +12728,10 @@ msgstr "لا توجد ردود بعد"
 msgid "No summary for this call."
 msgstr "لا يوجد ملخص لهذه المكالمة."
 
+#: app/routes/_app+/$orgSlug_+/support.tsx:208
+msgid "No support requests yet. Use Help, then Contact support, and we will reply here."
+msgstr "لا توجد طلبات دعم بعد. استخدم المساعدة ثم تواصل مع الدعم وسنرد عليك هنا."
+
 #: app/components/staff/kiosk-manager.tsx:221
 msgid "No tablets paired yet"
 msgstr "لا توجد أجهزة لوحية مرتبطة بعد"
@@ -12908,7 +12957,7 @@ msgstr "غير مؤهل لإعادة التوظيف."
 msgid "Not entered"
 msgstr "غير مُدخل"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:469
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:478
 msgid "Not generated"
 msgstr "لم تُنشأ"
 
@@ -13538,6 +13587,7 @@ msgstr "فريقك وحده يرى الملاحظات. ولا يراها الم�
 #: app/components/staff/timesheets/timesheet-table.tsx:325
 #: app/components/staff/timesheets/timesheet-table.tsx:529
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:525
+#: app/routes/_app+/$orgSlug_+/support.tsx:135
 msgid "Open"
 msgstr "فتح"
 
@@ -13553,7 +13603,7 @@ msgstr "هل تريد فتح {routeTitle}؟"
 msgid "Open a copy in Canva to change anything freely. Bring it back with Import from Canva."
 msgstr "افتح نسخة في Canva لتعديل ما تشاء بحرية، ثم أعدها عبر الاستيراد من Canva."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:646
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:655
 msgid "Open Analytics"
 msgstr "فتح التحليلات"
 
@@ -13691,6 +13741,10 @@ msgstr "ورديات شاغرة"
 #: app/components/staff/schedule/copy-week-dialog.tsx:219
 msgid "Open shifts are left out when you copy only some people."
 msgstr "تُترك الورديات الشاغرة عند نسخ بعض الأشخاص فقط."
+
+#: app/utils/support-alerts.ts:22
+msgid "Open Support to read the reply and answer."
+msgstr "افتح الدعم لقراءة الرد والإجابة عليه."
 
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:95
 msgid "Open team chat"
@@ -14081,7 +14135,7 @@ msgstr "رابط الصفحة"
 #: app/components/command-menu.tsx:147
 #: app/components/workspace-breadcrumb.tsx:56
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:28
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:432
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:440
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:560
 msgid "Pages"
 msgstr "الصفحات"
@@ -15302,7 +15356,7 @@ msgstr "الخصوصية"
 msgid "Privacy & Data Rights"
 msgstr "الخصوصية وحقوق البيانات"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:212
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:218
 msgid "Privacy policy"
 msgstr "سياسة الخصوصية"
 
@@ -15396,7 +15450,7 @@ msgstr "الوصول العام"
 #: app/components/staff/schedule/publish-dialog.tsx:273
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:430
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:491
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:543
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:552
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:460
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5928
 msgid "Publish"
@@ -15457,7 +15511,7 @@ msgstr "انشر موقعك قبل مشاركة رابط المتجر مع ال�
 #: app/components/website/form-builder-sidebar.tsx:721
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:411
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:252
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:471
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:480
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:414
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5814
 msgid "Published"
@@ -15649,7 +15703,7 @@ msgstr "تمت قراءة تفاصيل الصفحة"
 msgid "Read the announcement banners shown on the public site."
 msgstr "قراءة لافتات الإعلانات المعروضة على الموقع العام."
 
-#: app/components/legal/agreement-dialog.tsx:170
+#: app/components/legal/agreement-dialog.tsx:172
 msgid "Read the full text"
 msgstr "قراءة النص الكامل"
 
@@ -15855,7 +15909,7 @@ msgstr "تحديث المعاينة"
 msgid "Refresh status"
 msgstr "تحديث الحالة"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:382
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:390
 msgid "Refund policy (optional)"
 msgstr "سياسة الاسترداد (اختياري)"
 
@@ -15869,7 +15923,7 @@ msgstr "تم الاسترداد"
 msgid "Refunds"
 msgstr "المستردات"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:513
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:522
 msgid "Regenerate"
 msgstr "إعادة الإنشاء"
 
@@ -15877,7 +15931,7 @@ msgstr "إعادة الإنشاء"
 msgid "Regenerate Codes"
 msgstr "إعادة إنشاء الرموز"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:598
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:607
 msgid "Regenerating replaces your text with the new version. Here is what would change. Lines in red are removed, lines in green are added."
 msgstr "إعادة الإنشاء تستبدل نصك بالنسخة الجديدة. هذا ما سيتغير. الأسطر الحمراء تُحذف والأسطر الخضراء تُضاف."
 
@@ -15970,7 +16024,7 @@ msgstr "التذكير بعد انتهاء الوردية بـ"
 msgid "Remind before the shift starts by"
 msgstr "التذكير قبل بدء الوردية بمقدار"
 
-#: app/components/legal/agreement-dialog.tsx:205
+#: app/components/legal/agreement-dialog.tsx:207
 msgid "Remind me later"
 msgstr "ذكّرني لاحقًا"
 
@@ -16286,7 +16340,7 @@ msgstr "استبدال الأصلية"
 msgid "Replace their weekly pattern"
 msgstr "استبدال نمطه الأسبوعي"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:633
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:642
 msgid "Replace with the new text"
 msgstr "الاستبدال بالنص الجديد"
 
@@ -16325,6 +16379,10 @@ msgstr "رد…"
 #: app/utils/dashboards/config.ts:107
 msgid "Report"
 msgstr "تقرير"
+
+#: app/components/help/help-dialog.tsx:81
+msgid "Report a problem"
+msgstr "الإبلاغ عن مشكلة"
 
 #: app/components/dashboard/blocks/report-block.tsx:104
 msgid "Report not found"
@@ -16380,6 +16438,14 @@ msgstr "جاري طلب التفويض"
 msgid "Requests"
 msgstr "الطلبات"
 
+#: app/routes/_app+/$orgSlug_+/support.tsx:194
+msgid "Requests you have sent to Menuza support, and the replies."
+msgstr "الطلبات التي أرسلتها إلى دعم Menuza والردود عليها."
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:191
+msgid "Requests your team has sent to Menuza support, and the replies."
+msgstr "الطلبات التي أرسلها فريقك إلى دعم Menuza والردود عليها."
+
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1090
 msgid "Require re-authorization to reconnect"
 msgstr "يتطلب إعادة التفويض لإعادة الاتصال"
@@ -16398,11 +16464,11 @@ msgstr "مطلوب"
 msgid "Required"
 msgstr "مطلوب"
 
-#: app/components/legal/agreement-dialog.tsx:160
+#: app/components/legal/agreement-dialog.tsx:162
 msgid "Required by {requiredBy}"
 msgstr "مطلوبة قبل {requiredBy}"
 
-#: app/components/legal/agreement-dialog.tsx:158
+#: app/components/legal/agreement-dialog.tsx:160
 msgid "Required since {requiredBy}"
 msgstr "مطلوبة منذ {requiredBy}"
 
@@ -16961,7 +17027,7 @@ msgstr "حفظ البطاقة للمعاملات اللاحقة"
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:418
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:426
 msgid "Save details"
 msgstr "حفظ البيانات"
 
@@ -17052,7 +17118,7 @@ msgstr "احفظ تغييراتك قبل الإغلاق."
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:154
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:95
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:422
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:430
 msgid "Saved"
 msgstr "تم الحفظ"
 
@@ -17267,6 +17333,10 @@ msgstr "الساعات المجدولة مقابل الفعلية وتسجيلا
 #: app/components/hiring/applicant-labels.ts:23
 msgid "Screening"
 msgstr "الفرز"
+
+#: app/components/help/help-dialog.tsx:163
+msgid "Screenshot (optional)"
+msgstr "لقطة شاشة (اختياري)"
 
 #: app/utils/media/photo-studio.ts:66
 msgid "Seamless white backdrop, soft even light"
@@ -17483,7 +17553,7 @@ msgid "Security Key"
 msgstr "مفتاح الأمان"
 
 #: app/components/settings/cards/security-card.tsx:78
-#: app/routes/_app+/security.tsx:409
+#: app/routes/_app+/security.tsx:425
 msgid "Security Settings"
 msgstr "إعدادات الأمان"
 
@@ -17678,6 +17748,7 @@ msgid "Sell one product on your public site. The platform keeps {SHOP_PLATFORM_F
 msgstr "قم ببيع منتج واحد على موقعك العام. تحتفظ المنصة بنسبة {SHOP_PLATFORM_FEE_PERCENT}% ويتم دفع الباقي لك."
 
 #: ../../packages/ai/src/components/ai-chat.tsx:1133
+#: app/components/help/help-dialog.tsx:247
 #: app/components/home-prompt.tsx:373
 #: app/components/my-schedule/availability-sheet.tsx:203
 msgid "Send"
@@ -17733,6 +17804,10 @@ msgstr "إرسال رسالة"
 #: ../../packages/marketing/src/components/campaign-form.tsx:50
 msgid "Send now"
 msgstr "إرسال الآن"
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:320
+msgid "Send reply"
+msgstr "إرسال الرد"
 
 #: app/components/my-schedule/shift-change-sheet.tsx:264
 #: app/components/my-schedule/time-off-sheet.tsx:230
@@ -17824,6 +17899,10 @@ msgstr "أُرسل لاحقًا"
 #: app/components/phone-agent/call-detail-sheet.tsx:89
 msgid "Sent to {formatted}"
 msgstr "أُرسل إلى {formatted}"
+
+#: app/components/help/help-dialog.tsx:64
+msgid "Sent to Menuza support"
+msgstr "تم الإرسال إلى دعم Menuza"
 
 #: app/components/print/print-order-labels.ts:14
 msgid "Sent to the printer"
@@ -18153,6 +18232,10 @@ msgstr "مهلة قصيرة."
 msgid "Show"
 msgstr "إظهار"
 
+#: app/components/settings/cards/support-verification-card.tsx:88
+msgid "Show a new code"
+msgstr "إظهار رمز جديد"
+
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:131
 msgid "Show archived"
 msgstr "إظهار المؤرشفة"
@@ -18164,6 +18247,10 @@ msgstr "عرض التوفر"
 #: app/components/my-schedule/time-cards-view.tsx:149
 msgid "Show changes"
 msgstr "عرض التغييرات"
+
+#: app/components/settings/cards/support-verification-card.tsx:90
+msgid "Show code"
+msgstr "إظهار الرمز"
 
 #: app/components/staff/schedule/schedule-toolbar.tsx:295
 msgid "Show conflicts"
@@ -18503,6 +18590,10 @@ msgstr "عدّل شخص آخر بطاقة الدوام هذه. أعد تحميل
 #: app/utils/hiring/applicant-errors.ts:22
 msgid "Someone on your team already has this email or phone number. Check the team list before hiring."
 msgstr "يوجد شخص في فريقك بهذا البريد الإلكتروني أو رقم الهاتف. راجع قائمة الفريق قبل التوظيف."
+
+#: app/components/help/help-dialog.tsx:135
+msgid "Something is broken"
+msgstr "هناك شيء معطّل"
 
 #: app/components/phone-agent/phrase-fields.tsx:87
 msgid "Something went wrong"
@@ -18961,6 +19052,10 @@ msgstr "رابط النطاق الفرعي"
 msgid "Subject"
 msgstr "الموضوع"
 
+#: app/components/help/help-dialog.tsx:141
+msgid "Subject (optional)"
+msgstr "الموضوع (اختياري)"
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:268
 msgid "Subject Line"
 msgstr "سطر الموضوع"
@@ -19048,6 +19143,18 @@ msgstr "الأحد"
 #: app/components/nav-user.tsx:207
 msgid "Super Admin"
 msgstr "المسؤول الأعلى"
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:187
+msgid "Support"
+msgstr "الدعم"
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:259
+msgid "Support request"
+msgstr "طلب دعم"
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:216
+msgid "Support requests"
+msgstr "طلبات الدعم"
 
 #: ../../packages/marketing/src/components/campaign-form.tsx:125
 msgid "supported"
@@ -19303,6 +19410,10 @@ msgstr "أخبرنا عن منظمتك..."
 msgid "Tell us more about your organization"
 msgstr "أخبرنا المزيد عن منظمتك"
 
+#: app/components/help/help-dialog.tsx:87
+msgid "Tell us what you need. We already have the page you are on, so you do not have to explain where you were."
+msgstr "أخبرنا بما تحتاجه. لدينا الصفحة التي أنت عليها بالفعل، فلا داعي لشرح مكانك."
+
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.terminate.tsx:110
 msgid "Tell us why and when. You confirm on the next step."
 msgstr "أخبرنا بالسبب والموعد. ستؤكد في الخطوة التالية."
@@ -19382,7 +19493,7 @@ msgstr "إنهاء الخدمة…"
 msgid "Terminating…"
 msgstr "جارٍ إنهاء الخدمة…"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:214
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:220
 msgid "Terms of service"
 msgstr "شروط الخدمة"
 
@@ -19791,6 +19902,10 @@ msgstr "تعذّرت قراءة المبلغ."
 msgid "The API key will expire on this date. Leave unchecked for no expiration."
 msgstr "سينتهي صلاحية مفتاح API في هذا التاريخ. اترك بدون تحديد لعدم انتهاء الصلاحية."
 
+#: app/components/help/help-dialog.tsx:203
+msgid "The app version"
+msgstr "إصدار التطبيق"
+
 #: app/components/hiring/interview-dialog.tsx:160
 msgid "The applicant is told the time and details you enter here."
 msgstr "يُبلَّغ المتقدّم بالوقت والتفاصيل التي تدخلها هنا."
@@ -19863,7 +19978,7 @@ msgstr "لم يُسمح بالربط في Canva."
 msgid "The conversation and your key presses will appear here."
 msgstr "ستظهر المحادثة وضغطات المفاتيح هنا."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:639
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:648
 msgid "The cookie banner is set under Analytics, next to your tracking tags."
 msgstr "يُضبط شريط ملفات تعريف الارتباط ضمن التحليلات، بجانب علامات التتبع لديك."
 
@@ -19965,6 +20080,10 @@ msgstr "يجب أن يأتي الانتهاء بعد البدء."
 #: app/utils/staffing/schedule-errors.ts:19
 msgid "The end time cannot be the same as the start time, and a shift cannot be longer than 25 hours."
 msgstr "لا يمكن أن يكون وقت النهاية هو وقت البداية نفسه، ولا يمكن أن تتجاوز الوردية 25 ساعة."
+
+#: app/components/help/help-dialog.tsx:207
+msgid "The error reference: {errorId}"
+msgstr "مرجع الخطأ: {errorId}"
 
 #: app/components/settings/cards/organization/consent-banner-card.tsx:51
 msgid "the EU"
@@ -20139,7 +20258,11 @@ msgstr "تعذّر إكمال الطلب، لذلك استرددنا المبل�
 msgid "The page will not mention pay. Showing a range tends to bring more applications."
 msgstr "لن تذكر الصفحة الأجر. إظهار نطاق للأجر يجلب عادةً طلبات أكثر."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:312
+#: app/components/help/help-dialog.tsx:200
+msgid "The page you are on: {path}"
+msgstr "الصفحة التي أنت عليها: {path}"
+
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:320
 msgid "The pages are filled with these. An email is needed; the accessibility statement also needs a phone number so guests can ask for help."
 msgstr "تُعبّأ الصفحات بهذه البيانات. البريد الإلكتروني مطلوب؛ ويحتاج بيان إمكانية الوصول أيضًا إلى رقم هاتف ليتمكن الضيوف من طلب المساعدة."
 
@@ -20212,6 +20335,14 @@ msgstr "يقارن الجدول الطلبات التي تصلك عادة كل �
 msgid "The schedule is not available right now"
 msgstr "الجدول غير متاح الآن"
 
+#: app/components/help/help-dialog.tsx:222
+msgid "The screenshot could not be used. Use a PNG, JPEG or WebP of 4 MB or less."
+msgstr "تعذّر استخدام لقطة الشاشة. استخدم صورة PNG أو JPEG أو WebP بحجم 4 ميغابايت أو أقل."
+
+#: app/components/help/help-dialog.tsx:174
+msgid "The screenshot must be 4 MB or smaller."
+msgstr "يجب ألا يتجاوز حجم لقطة الشاشة 4 ميغابايت."
+
 #: app/components/staff/schedule/shift-editor-sheet.tsx:111
 msgid "The second shift cannot end when it starts."
 msgstr "لا يمكن أن تنتهي الوردية الثانية عند وقت بدايتها."
@@ -20268,7 +20399,7 @@ msgstr "يتوقف الجهاز اللوحي عن العمل فورًا ولا �
 msgid "The tasks a new hire starts with. Due dates count from the day they are hired."
 msgstr "المهام التي يبدأ بها الموظف الجديد. تُحسب تواريخ الاستحقاق من يوم توظيفه."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:407
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:415
 msgid "The terms already say that deposits and cancellation rules are shown when a guest books. Add your own wording here if you want it in the terms too."
 msgstr "تنص الشروط أصلًا على أن العربون وقواعد الإلغاء تُعرض عند الحجز. أضف صياغتك الخاصة هنا إن أردتها في الشروط أيضًا."
 
@@ -20437,7 +20568,7 @@ msgstr "لا تمنع هذه النشر، لكن قد لا يحصل المتصل
 msgid "These settings changed in another tab or by someone else. Reload to see the latest, then save again."
 msgstr "تم تغيير هذه الإعدادات في علامة تبويب أخرى أو بواسطة شخص آخر. أعد التحميل لرؤية أحدث نسخة، ثم احفظ مرة أخرى."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:300
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:308
 msgid "These texts are a starting point, not legal advice. Have them reviewed by a lawyer before you rely on them."
 msgstr "هذه النصوص نقطة انطلاق وليست استشارة قانونية. اعرضها على محامٍ قبل الاعتماد عليها."
 
@@ -20967,6 +21098,10 @@ msgstr "حُذف هذا التقرير."
 #: app/components/dashboard/blocks/report-block.tsx:107
 msgid "This report was deleted. Remove the block or add another report."
 msgstr "حُذف هذا التقرير. أزل الكتلة أو أضف تقريرًا آخر."
+
+#: app/components/settings/cards/support-verification-card.tsx:73
+msgid "This request has ended. Ask support to start a new one."
+msgstr "انتهى هذا الطلب. اطلب من الدعم بدء طلب جديد."
 
 #: app/utils/staffing/schedule-errors.ts:32
 msgid "This request was already decided."
@@ -21977,7 +22112,7 @@ msgid "Unpaid time off"
 msgstr "إجازة غير مدفوعة"
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:515
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:541
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:550
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:475
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5985
 msgid "Unpublish"
@@ -21995,6 +22130,10 @@ msgstr "الإشعارات غير المقروءة"
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:343
 msgid "Unread only"
 msgstr "غير المقروء فقط"
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:233
+msgid "Unread reply"
+msgstr "رد غير مقروء"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:496
@@ -22477,6 +22616,10 @@ msgstr "رمز التحقق"
 msgid "Verification Code"
 msgstr "رمز التحقق"
 
+#: app/components/settings/cards/support-verification-card.tsx:79
+msgid "Verification is locked for an hour after too many wrong codes."
+msgstr "تم قفل التحقق لمدة ساعة بسبب كثرة الرموز الخاطئة."
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:477
 msgid "Verification Status"
 msgstr "حالة التوثيق"
@@ -22792,6 +22935,10 @@ msgstr "بانتظار الجهاز اللوحي…"
 msgid "Waiting for your acceptance"
 msgstr "بانتظار قبولك"
 
+#: app/routes/_app+/$orgSlug_+/support.tsx:137
+msgid "Waiting on you"
+msgstr "بانتظار ردك"
+
 #: app/components/staff/kiosk-manager.tsx:167
 msgid "Waiting to be paired"
 msgstr "بانتظار الربط"
@@ -23018,7 +23165,7 @@ msgstr "تعذّرت قراءة هذا الملف."
 msgid "We could not record your acceptance."
 msgstr "تعذّر تسجيل قبولك."
 
-#: app/components/legal/agreement-dialog.tsx:188
+#: app/components/legal/agreement-dialog.tsx:190
 msgid "We could not record your acceptance. Try again."
 msgstr "تعذّر تسجيل قبولك. حاول مرة أخرى."
 
@@ -23029,6 +23176,10 @@ msgstr "تعذّر حفظ المنطقة الزمنية. حاول مرة أخر�
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:430
 msgid "We could not save this print"
 msgstr "تعذّر حفظ هذه المطبوعة"
+
+#: app/components/help/help-dialog.tsx:227
+msgid "We could not send that. Check the message and try again."
+msgstr "تعذّر الإرسال. راجع الرسالة وحاول مرة أخرى."
 
 #: app/components/staff/pin-panel.tsx:55
 msgid "We do not keep a copy, so it cannot be looked up later. Give it to them now, then press Done."
@@ -23046,6 +23197,10 @@ msgstr "وجدنا منظمتك:"
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:525
 msgid "We just sent you a text with a link to our website."
 msgstr "أرسلنا لك للتو رسالة نصية تحتوي على رابط إلى موقعنا الإلكتروني."
+
+#: app/components/help/help-dialog.tsx:212
+msgid "We never attach a guest's name, phone, email or order."
+msgstr "لا نرفق أبدًا اسم الضيف أو هاتفه أو بريده الإلكتروني أو طلبه."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:982
 msgid "We print and ship it to your door."
@@ -23070,6 +23225,14 @@ msgstr "سنرسل إلى {email} رابطًا لإنشاء تسجيل دخول.
 #: app/components/hiring/hire-dialog.tsx:352
 msgid "We will email {email} a link to create a login. They join as a member, without access to staff or pay data. This is optional; they can clock in with a PIN either way."
 msgstr "سنرسل إلى {email} رابطًا لإنشاء حساب دخول. ينضمون كأعضاء، دون صلاحية الوصول إلى بيانات الموظفين أو الأجور. هذا اختياري؛ يمكنهم تسجيل الحضور برمز PIN في الحالتين."
+
+#: app/components/help/help-dialog.tsx:65
+msgid "We will reply under Support and by email."
+msgstr "سنرد عليك في قسم الدعم وبالبريد الإلكتروني."
+
+#: app/components/help/help-dialog.tsx:191
+msgid "We will send with your message"
+msgstr "سنرسل مع رسالتك"
 
 #: app/components/core/feedback-modal.tsx:72
 msgid "We'd love to hear what went well or how we can improve the product experience."
@@ -23220,6 +23383,10 @@ msgstr "كم الأجر؟"
 msgid "What else should I know?"
 msgstr "ماذا يجب أن أعرف أيضاً؟"
 
+#: app/components/help/help-dialog.tsx:148
+msgid "What happened, and what did you expect?"
+msgstr "ماذا حدث، وماذا كنت تتوقع؟"
+
 #: app/components/staff/onboarding/certificate-form.tsx:102
 msgid "What is it called"
 msgstr "ما اسمها"
@@ -23227,6 +23394,10 @@ msgstr "ما اسمها"
 #: app/components/hiring/job-editor.tsx:330
 msgid "What is the job?"
 msgstr "ما هي الوظيفة؟"
+
+#: app/components/help/help-dialog.tsx:117
+msgid "What is this about"
+msgstr "ما موضوع هذا الطلب"
 
 #: app/components/phone-agent/settings-nav.tsx:56
 msgid "What it knows"
@@ -23647,6 +23818,10 @@ msgstr "اكتب وصفًا من جملتين على الأقل."
 msgid "Write a draft"
 msgstr "كتابة مسودة"
 
+#: app/routes/_app+/$orgSlug_+/support.tsx:313
+msgid "Write a message before sending."
+msgstr "اكتب رسالة قبل الإرسال."
+
 #: app/components/chat/chat-composer.tsx:84
 msgid "Write a message…"
 msgstr "اكتب رسالة…"
@@ -23654,6 +23829,10 @@ msgstr "اكتب رسالة…"
 #: app/components/staff/onboarding/onboarding-labels.ts:27
 msgid "Write a policy. You record when they have read and accepted it."
 msgstr "اكتب سياسة. أنت تسجّل متى قرأوها ووافقوا عليها."
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:309
+msgid "Write a reply"
+msgstr "اكتب ردًا"
 
 #: app/components/phone-agent/training-rules-section.tsx:465
 msgid "Write it the way you'd explain it to a new staff member."
@@ -23894,7 +24073,7 @@ msgstr "ليست لديك صلاحية للقيام بذلك."
 msgid "You don't have permission to see this report's data."
 msgstr "ليست لديك صلاحية لعرض بيانات هذا التقرير."
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:595
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:604
 msgid "You edited this page"
 msgstr "لقد عدّلت هذه الصفحة"
 
@@ -24090,7 +24269,7 @@ msgstr "تعذّر حفظ تغييرات لوحة التحكم."
 msgid "Your department"
 msgstr "قسمك"
 
-#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:309
+#: app/routes/_app+/$orgSlug_+/website+/legal.tsx:317
 msgid "Your details"
 msgstr "بياناتك"
 
@@ -24205,6 +24384,14 @@ msgstr "منطقتك"
 #: app/utils/dashboards/config.ts:92
 msgid "Your remaining setup steps."
 msgstr "خطوات الإعداد المتبقية."
+
+#: app/routes/_app+/$orgSlug_+/support.tsx:308
+msgid "Your reply"
+msgstr "ردك"
+
+#: app/components/help/help-dialog.tsx:195
+msgid "Your restaurant and the place you were working in"
+msgstr "مطعمك والمكان الذي كنت تعمل فيه"
 
 #: app/components/settings/cards/organization/s3-storage-card.tsx:233
 msgid "Your S3 credentials will be encrypted and stored securely. However, we recommend using IAM credentials with minimal required permissions (read/write access to the specific bucket only)."
