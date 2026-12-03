@@ -3,7 +3,11 @@ import { Hono, type Context } from 'hono'
 import { jwtVerify } from 'jose'
 import { randomUUID } from 'node:crypto'
 import { brand } from '@repo/config/brand'
-import { emailBlocksSchema } from '@repo/common/email-blocks'
+import {
+	checkBroadcast,
+	hasBlockingProblems,
+} from '@repo/common/broadcast-checks'
+import { emailBlocksSchema, parseEmailBlocks } from '@repo/common/email-blocks'
 import {
 	getOciMarketingMetrics,
 	isOciEngagementLoggingConfigured,
@@ -568,6 +572,35 @@ const createCampaignSchema = z.object({
 	scheduledAt: z.string().datetime().optional().nullable(),
 })
 
+/**
+ * The blocking half of the pre-send check, judged again here so a client that
+ * skipped the dialog cannot send an empty message or a placeholder-only push.
+ * Warnings are the operator's call and are not checked. Returns the codes.
+ */
+function blockingBroadcastProblems(message: {
+	channel: 'email' | 'sms'
+	subject?: string | null
+	content: string
+	contentHtml?: string | null
+	contentBlocks?: z.infer<typeof emailBlocksSchema> | null
+}) {
+	const problems = checkBroadcast({
+		channel: message.channel,
+		subject: message.subject,
+		content: message.content,
+		contentHtml: message.contentHtml,
+		blocks: message.contentBlocks,
+		hasOffer: false,
+		usesCouponTag: false,
+		audienceCount: null,
+	})
+	return hasBlockingProblems(problems)
+		? problems
+				.filter((item) => item.severity === 'blocking')
+				.map((item) => item.code)
+		: []
+}
+
 operatorRoutes.post('/marketing/campaigns', async (c) => {
 	let auth
 	try {
@@ -598,6 +631,17 @@ operatorRoutes.post('/marketing/campaigns', async (c) => {
 			{ error: 'SMS campaigns can only target verified customers' },
 			400,
 		)
+	}
+
+	const blocked = blockingBroadcastProblems({
+		channel,
+		subject,
+		content,
+		contentHtml: body.contentHtml,
+		contentBlocks: body.contentBlocks,
+	})
+	if (blocked.length > 0) {
+		return c.json({ error: 'broadcast_blocked', problems: blocked }, 400)
 	}
 
 	try {
@@ -696,6 +740,10 @@ operatorRoutes.patch('/marketing/campaigns/:campaignId', async (c) => {
 			.select({
 				channel: marketingCampaigns.channel,
 				segmentationRules: marketingCampaigns.segmentationRules,
+				subject: marketingCampaigns.subject,
+				content: marketingCampaigns.content,
+				contentHtml: marketingCampaigns.contentHtml,
+				contentBlocks: marketingCampaigns.contentBlocks,
 			})
 			.from(marketingCampaigns)
 			.where(eq(marketingCampaigns.id, campaignId))
@@ -725,6 +773,29 @@ operatorRoutes.patch('/marketing/campaigns/:campaignId', async (c) => {
 				{ error: 'SMS campaigns can only target verified customers' },
 				400,
 			)
+		}
+
+		if (
+			body.sendNow &&
+			(current.channel === 'email' || current.channel === 'sms')
+		) {
+			// Judge the message as it will go out: the edit over what is stored.
+			const blocked = blockingBroadcastProblems({
+				channel: current.channel,
+				subject: body.subject === undefined ? current.subject : body.subject,
+				content: body.content ?? current.content,
+				contentHtml:
+					body.contentHtml === undefined
+						? current.contentHtml
+						: body.contentHtml,
+				contentBlocks:
+					body.contentBlocks === undefined
+						? parseEmailBlocks(current.contentBlocks)
+						: body.contentBlocks,
+			})
+			if (blocked.length > 0) {
+				return c.json({ error: 'broadcast_blocked', problems: blocked }, 400)
+			}
 		}
 
 		const result = await updateCampaign(db, campaignId, {

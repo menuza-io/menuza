@@ -231,6 +231,10 @@ msgstr "A new code was sent."
 msgid "A picture, logo, or product shot."
 msgstr "A picture, logo, or product shot."
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:34
+msgid "A push notification cannot use merge tags such as {{name}}."
+msgstr "A push notification cannot use merge tags such as {{name}}."
+
 #: app/routes/_admin+/request-lookup.tsx:77
 msgid "A reference is 16 letters and digits, for example a1b2c3d4e5f6a7b8."
 msgstr "A reference is 16 letters and digits, for example a1b2c3d4e5f6a7b8."
@@ -569,6 +573,10 @@ msgstr "An offer was shown."
 msgid "Another account already uses that address."
 msgstr "Another account already uses that address."
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:24
+msgid "Another broadcast in the same window reaches many of the same people."
+msgstr "Another broadcast in the same window reaches many of the same people."
+
 #: app/routes/_admin+/phone-numbers.tsx:167
 msgid "Answering"
 msgstr "Answering"
@@ -840,6 +848,10 @@ msgstr "Bleed (mm)"
 msgid "Bleed in millimetres, {item}"
 msgstr "Bleed in millimetres, {item}"
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:77
+msgid "Block {position}: {name}"
+msgstr "Block {position}: {name}"
+
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:83
 msgid "Block types"
 msgstr "Block types"
@@ -915,12 +927,12 @@ msgstr "Called the owner, will fix bank details Monday"
 msgid "Caller (current admin)"
 msgstr "Caller (current admin)"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:110
+#: ../../packages/marketing/src/components/campaign-form.tsx:180
 msgid "Campaign name"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
-#: ../../packages/marketing/src/components/campaign-form.tsx:188
+#: ../../packages/marketing/src/components/campaign-form.tsx:258
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/admin-ban-user-dialog.tsx:166
@@ -968,16 +980,20 @@ msgstr "Center"
 msgid "Change email"
 msgstr "Change email"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:78
+#: ../../packages/marketing/src/components/campaign-form.tsx:148
 #: app/routes/_admin+/sign-in-help.tsx:292
 msgid "Channel"
 msgstr ""
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:88
+msgid "Check before it goes out"
+msgstr "Check before it goes out"
 
 #: app/components/admin-support-card.tsx:177
 msgid "Check code"
 msgstr "Check code"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:127
+#: ../../packages/marketing/src/components/campaign-form.tsx:197
 msgid "Check out our new summer menu"
 msgstr ""
 
@@ -1587,6 +1603,7 @@ msgstr "Each day’s published hours and shifts next to the hours worked and the
 msgid "Each shippable product and size prints at one vendor. Changing the vendor here is how orders are rerouted: retrying a held order picks up the new mapping."
 msgstr "Each shippable product and size prints at one vendor. Changing the vendor here is how orders are rerouted: retrying a held order picks up the new mapping."
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:146
 #: app/components/admin/feature-flags.tsx:433
 #: app/components/roles/roles-table-rows.tsx:59
 #: app/components/sso-configuration-overview.tsx:118
@@ -1643,7 +1660,7 @@ msgstr ""
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
-#: ../../packages/marketing/src/components/campaign-form.tsx:135
+#: ../../packages/marketing/src/components/campaign-form.tsx:205
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
@@ -1965,6 +1982,10 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:250
 msgid "Fit canvas view"
 msgstr ""
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:86
+msgid "Fix this before it goes out"
+msgstr "Fix this before it goes out"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:208
 msgid "Fix validation errors before publishing"
@@ -2627,7 +2648,7 @@ msgstr "Menuza contacts"
 #~ msgstr "Merge tags are replaced per recipient when the email is sent."
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:103
-#: ../../packages/marketing/src/components/campaign-form.tsx:141
+#: ../../packages/marketing/src/components/campaign-form.tsx:211
 #: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
 msgstr ""
@@ -2949,6 +2970,10 @@ msgstr ""
 msgid "Nobody is assigned yet."
 msgstr "Nobody is assigned yet."
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:33
+msgid "Nobody would receive this: no one in the audience is subscribed."
+msgstr "Nobody would receive this: no one in the audience is subscribed."
+
 #: ../../packages/marketing-workflow/src/node-palette.tsx:50
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:289
 msgid "Nodes"
@@ -2984,6 +3009,10 @@ msgstr ""
 #: app/components/admin-user-detail.tsx:291
 msgid "Notes Created"
 msgstr ""
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:97
+msgid "Nothing is broken, but you may want to look at this first."
+msgstr "Nothing is broken, but you may want to look at this first."
 
 #: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:242
 msgid "Nothing to show for these filters."
@@ -3435,7 +3464,7 @@ msgid "Printing"
 msgstr "Printing"
 
 #: ../../packages/marketing-workflow/src/node-palette.tsx:40
-#: ../../packages/marketing/src/components/campaign-form.tsx:98
+#: ../../packages/marketing/src/components/campaign-form.tsx:168
 msgid "Pro"
 msgstr ""
 
@@ -4084,6 +4113,10 @@ msgstr ""
 msgid "Saving…"
 msgstr "Saving…"
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:151
+msgid "Schedule anyway"
+msgstr "Schedule anyway"
+
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:7
 #: app/routes/_admin+/gdpr-requests.tsx:428
 msgid "Scheduled"
@@ -4217,11 +4250,15 @@ msgstr ""
 msgid "Send a one-time message to tenant operators."
 msgstr ""
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:153
+msgid "Send anyway"
+msgstr "Send anyway"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:76
 msgid "Send Email"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:70
+#: ../../packages/marketing/src/components/campaign-form.tsx:129
 msgid "Send now"
 msgstr ""
 
@@ -4245,7 +4282,7 @@ msgstr "Sending to the printer"
 msgid "Sending to the vendor failed unexpectedly"
 msgstr "Sending to the vendor failed unexpectedly"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:71
+#: ../../packages/marketing/src/components/campaign-form.tsx:130
 msgid "Sending..."
 msgstr ""
 
@@ -4566,7 +4603,7 @@ msgstr ""
 msgid "Style"
 msgstr "Style"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:122
+#: ../../packages/marketing/src/components/campaign-form.tsx:192
 msgid "Subject"
 msgstr ""
 
@@ -4593,7 +4630,7 @@ msgstr ""
 msgid "Subscription Status"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:115
+#: ../../packages/marketing/src/components/campaign-form.tsx:185
 msgid "Summer promo"
 msgstr ""
 
@@ -4605,7 +4642,7 @@ msgstr "Support request"
 msgid "Support requests with this reference"
 msgstr "Support requests with this reference"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:148
+#: ../../packages/marketing/src/components/campaign-form.tsx:218
 msgid "supported"
 msgstr ""
 
@@ -4816,6 +4853,14 @@ msgstr "The code could not be sent."
 msgid "The code is shown under Profile, Security in the App and works for 10 minutes."
 msgstr "The code is shown under Profile, Security in the App and works for 10 minutes."
 
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:32
+msgid "The coupon's discount ends before this would go out. Change its end date or choose another coupon."
+msgstr "The coupon's discount ends before this would go out. Change its end date or choose another coupon."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:31
+msgid "The coupon's discount is paused, archived or gone. Resume it or choose another coupon."
+msgstr "The coupon's discount is paused, archived or gone. Resume it or choose another coupon."
+
 #. placeholder {0}: data.duration || 1
 #. placeholder {1}: delayUnitLabel(data.unit || 'hours')
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:255
@@ -4841,6 +4886,18 @@ msgstr "The log provider is not set up here. Add the Better Stack Telemetry toke
 #: ../../packages/marketing/src/components/email/block-meta.ts:24
 msgid "The main paragraph copy of your email."
 msgstr "The main paragraph copy of your email."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:25
+msgid "The message is empty."
+msgstr "The message is empty."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:23
+msgid "The message still holds placeholder text such as \"lorem ipsum\"."
+msgstr "The message still holds placeholder text such as \"lorem ipsum\"."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:30
+msgid "The message uses the coupon code tag but has no coupon. Choose a coupon, or remove the tag."
+msgstr "The message uses the coupon code tag but has no coupon. Choose a coupon, or remove the tag."
 
 #: app/routes/_admin+/sign-in-help.tsx:232
 msgid "The number could not be checked."
@@ -4933,6 +4990,30 @@ msgstr "There is nothing to save yet. Add a block first."
 #: app/components/admin-support-card.tsx:231
 msgid "These need a verification from the last 15 minutes. The server checks it."
 msgstr "These need a verification from the last 15 minutes. The server checks it."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:93
+msgid "These problems stop this broadcast. Fix them, then try again."
+msgstr "These problems stop this broadcast. Fix them, then try again."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:28
+msgid "This block has no item chosen."
+msgstr "This block has no item chosen."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:22
+msgid "This block still has the text a new block starts with."
+msgstr "This block still has the text a new block starts with."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:27
+msgid "This button has no link."
+msgstr "This button has no link."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:29
+msgid "This coupon block needs a coupon. Choose one, or remove the block."
+msgstr "This coupon block needs a coupon. Choose one, or remove the block."
+
+#: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:26
+msgid "This image block has no picture."
+msgstr "This image block has no picture."
 
 #: app/routes/_admin+/sign-in-help.tsx:219
 msgid "This is a mobile number that can receive texts."
@@ -5520,7 +5601,7 @@ msgstr ""
 msgid "Write a reply"
 msgstr "Write a reply"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:170
+#: ../../packages/marketing/src/components/campaign-form.tsx:240
 msgid "Write your email. Use {{name}} to personalize."
 msgstr ""
 
@@ -5528,7 +5609,7 @@ msgstr ""
 msgid "Write your message"
 msgstr "Write your message"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:159
+#: ../../packages/marketing/src/components/campaign-form.tsx:229
 msgid "Write your text message"
 msgstr "Write your text message"
 

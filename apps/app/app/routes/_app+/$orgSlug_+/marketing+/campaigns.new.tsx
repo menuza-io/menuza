@@ -190,6 +190,13 @@ export async function action({ request, params }: ActionFunctionArgs) {
 
 	if (!createRes.ok) {
 		const err = await createRes.json().catch(() => ({}))
+		if ((err as { error?: string }).error === 'broadcast_blocked') {
+			return {
+				error: i18n._(
+					t`This broadcast has a problem that stops it from going out. Check the message and try again.`,
+				),
+			}
+		}
 		return {
 			error:
 				(err as { error?: string }).error ||

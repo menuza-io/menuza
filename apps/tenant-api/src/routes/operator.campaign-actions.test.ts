@@ -333,4 +333,48 @@ describe('broadcast actions: edit, cancel, delete, duplicate', () => {
 		expect(ok.status).toBe(200)
 		expect((await row(id))?.contentHtml).toBeNull()
 	})
+	it('refuses to send an empty message, whatever the client checked', async () => {
+		const created = await call('POST', '/campaigns', {
+			name: 'Blank',
+			channel: 'sms',
+			audience: 'all',
+			content: '   ',
+		})
+		expect(created.status).toBe(400)
+		expect(await created.json()).toEqual({
+			error: 'broadcast_blocked',
+			problems: ['empty_message'],
+		})
+		const id = await campaign()
+		const sent = await call('PATCH', `/campaigns/${id}`, {
+			content: ' ',
+			contentHtml: null,
+			contentBlocks: null,
+			sendNow: true,
+		})
+		expect(sent.status).toBe(400)
+		expect((await row(id))?.status).toBe('Draft')
+		// A warning (placeholder text) is the operator's call: it still sends.
+		const warned = await call('PATCH', `/campaigns/${id}`, {
+			content: 'lorem ipsum',
+			contentHtml: null,
+			contentBlocks: null,
+		})
+		expect(warned.status).toBe(200)
+	})
+
+	it('judges the stored message when send-now brings none', async () => {
+		const id = await campaign({ content: '  ', contentHtml: null })
+		const res = await call('PATCH', `/campaigns/${id}`, { sendNow: true })
+		expect(res.status).toBe(400)
+		expect(await res.json()).toEqual({
+			error: 'broadcast_blocked',
+			problems: ['empty_message'],
+		})
+		expect((await row(id))?.status).toBe('Draft')
+		const good = await campaign()
+		expect(
+			(await call('PATCH', `/campaigns/${good}`, { sendNow: true })).status,
+		).toBe(200)
+	})
 })

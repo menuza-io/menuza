@@ -1,6 +1,7 @@
 export * from './types/campaign.ts'
 export * from './types/platform.ts'
 export * from './utils/merge-tags.ts'
+export * from './components/broadcast-check-dialog.tsx'
 export * from './components/campaign-form.tsx'
 export * from './components/campaign-list.tsx'
 export * from './components/campaign-detail.tsx'

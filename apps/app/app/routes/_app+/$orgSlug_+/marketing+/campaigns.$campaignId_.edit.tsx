@@ -97,6 +97,7 @@ const ERRORS: Record<string, MessageDescriptor> = {
 	campaign_already_sending: msg`It is already sending, so it can no longer be changed.`,
 	campaign_not_editable: msg`This broadcast can no longer be edited.`,
 	not_found: msg`That broadcast no longer exists.`,
+	broadcast_blocked: msg`This broadcast has a problem that stops it from going out. Check the message and try again.`,
 }
 
 export async function action({ request, params }: ActionFunctionArgs) {
@@ -226,6 +227,7 @@ export default function EditCampaignRoute() {
 			<Form method="post">
 				<CampaignForm
 					lockChannel
+					checkBeforeSend={isDraft}
 					defaults={{
 						name: campaign.name,
 						channel: campaign.channel,

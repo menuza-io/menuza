@@ -264,3 +264,16 @@ describe('audience overlap (#393)', () => {
 		])
 	})
 })
+
+describe('placeholder phrases in designed emails', () => {
+	it('warns when a block holds a placeholder phrase', () => {
+		const block = getDefaultEmailBlock('paragraph')
+		if (block.type !== 'paragraph') throw new Error('unexpected block')
+		const edited: EmailBlock = {
+			...block,
+			config: { ...block.config, text: 'Our July menu: lorem ipsum' },
+		}
+		const found = checkBroadcast({ ...base, content: '', blocks: [edited] })
+		expect(found.map((item) => item.code)).toContain('boilerplate_phrase')
+	})
+})

@@ -1,13 +1,19 @@
 import { msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import {
+	checkBroadcast,
+	type BroadcastProblem,
+} from '@repo/common/broadcast-checks'
+import { parseEmailBlocks, type EmailBlock } from '@repo/common/email-blocks'
 import { cn } from '@repo/ui'
 import { Button } from '@repo/ui/button'
 import { Input } from '@repo/ui/input'
 import { Label } from '@repo/ui/label'
 import { Textarea } from '@repo/ui/textarea'
 import { Icon } from '@repo/ui/icon'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { BroadcastCheckDialog } from './broadcast-check-dialog.tsx'
 import { useCampaignLabels } from '../i18n/campaign-labels.ts'
 import { type CampaignChannel } from '../types/campaign.ts'
 
@@ -32,6 +38,12 @@ export interface CampaignFormProps {
 	lockChannel?: boolean
 	/** Rendered before the main submit button, e.g. a second submit. */
 	secondaryAction?: ReactNode
+	/**
+	 * Check the message when the main button is pressed and show what is wrong
+	 * before it posts (default on). A submit button with an `intent` (save
+	 * draft, preview) is never checked.
+	 */
+	checkBeforeSend?: boolean
 }
 
 export function CampaignForm({
@@ -46,6 +58,7 @@ export function CampaignForm({
 	defaults,
 	lockChannel = false,
 	secondaryAction,
+	checkBeforeSend = true,
 }: CampaignFormProps) {
 	const { _ } = useLingui()
 	const { channelLabel } = useCampaignLabels()
@@ -59,6 +72,53 @@ export function CampaignForm({
 		defaults?.channel === 'email' ? (defaults.content ?? '') : '',
 	)
 
+	const rootRef = useRef<HTMLDivElement>(null)
+	const bypassRef = useRef(false)
+	const submitRef = useRef<HTMLButtonElement>(null)
+	const [problems, setProblems] = useState<BroadcastProblem[]>([])
+	const [checkedBlocks, setCheckedBlocks] = useState<EmailBlock[]>([])
+	const [checkOpen, setCheckOpen] = useState(false)
+
+	useEffect(() => {
+		const form = rootRef.current?.closest('form')
+		if (!form || !checkBeforeSend) return
+		const onSubmit = (event: SubmitEvent) => {
+			if (bypassRef.current) {
+				bypassRef.current = false
+				return
+			}
+			const submitter = event.submitter as HTMLButtonElement | null
+			if (submitter?.name === 'intent') return
+			const data = new FormData(form)
+			const field = (name: string) => {
+				const value = data.get(name)
+				return typeof value === 'string' ? value : ''
+			}
+			const formChannel = field('channel') === 'sms' ? 'sms' : 'email'
+			let blocks: EmailBlock[] = []
+			const raw = field('blocks')
+			if (formChannel === 'email' && raw) {
+				blocks = parseEmailBlocks(raw)
+			}
+			const found = checkBroadcast({
+				channel: formChannel,
+				subject: field('subject'),
+				content: field('content'),
+				blocks,
+				hasOffer: false,
+				usesCouponTag: false,
+				audienceCount: null,
+			})
+			if (found.length === 0) return
+			event.preventDefault()
+			setProblems(found)
+			setCheckedBlocks(blocks)
+			setCheckOpen(true)
+		}
+		form.addEventListener('submit', onSubmit)
+		return () => form.removeEventListener('submit', onSubmit)
+	}, [checkBeforeSend])
+
 	const channels: Array<{
 		value: CampaignChannel
 		icon: 'mail' | 'smartphone'
@@ -71,7 +131,20 @@ export function CampaignForm({
 	const resolvedSubmittingLabel = submittingLabel ?? _(msg`Sending...`)
 
 	return (
-		<div className="space-y-6">
+		<div ref={rootRef} className="space-y-6">
+			<BroadcastCheckDialog
+				open={checkOpen}
+				onOpenChange={setCheckOpen}
+				problems={problems}
+				blocks={checkedBlocks}
+				onSendAnyway={() => {
+					setCheckOpen(false)
+					bypassRef.current = true
+					rootRef.current
+						?.closest('form')
+						?.requestSubmit(submitRef.current ?? undefined)
+				}}
+			/>
 			{error ? <p className="text-destructive text-sm">{error}</p> : null}
 
 			<div className="space-y-2">
@@ -192,7 +265,12 @@ export function CampaignForm({
 				)}
 				<div className="flex items-center gap-2">
 					{secondaryAction}
-					<Button type="submit" disabled={isSubmitting} className="gap-2">
+					<Button
+						ref={submitRef}
+						type="submit"
+						disabled={isSubmitting}
+						className="gap-2"
+					>
 						{isSubmitting ? (
 							<>
 								<Icon name="loader" className="size-4 animate-spin" />

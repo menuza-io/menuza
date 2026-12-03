@@ -135,6 +135,22 @@ function linkIsEmpty(url: string) {
 	return value === '' || /^https?:\/\/$/i.test(value)
 }
 
+/** The words a block shows, so placeholder phrases in a designed email are found. */
+function blockCopy(block: EmailBlock): string {
+	switch (block.type) {
+		case 'heading':
+		case 'body':
+		case 'paragraph':
+			return block.config.text
+		case 'button':
+			return block.config.label
+		case 'image':
+			return block.config.alt
+		default:
+			return ''
+	}
+}
+
 export function checkBroadcast(input: BroadcastCheckInput): BroadcastProblem[] {
 	const found: BroadcastProblem[] = []
 	const blocks = input.channel === 'email' ? (input.blocks ?? []) : []
@@ -186,7 +202,14 @@ export function checkBroadcast(input: BroadcastCheckInput): BroadcastProblem[] {
 			found.push(problem('starter_text', blockId))
 		}
 	}
-	if (hasBoilerplatePhrase(input.subject, input.content, input.contentHtml)) {
+	if (
+		hasBoilerplatePhrase(
+			input.subject,
+			input.content,
+			input.contentHtml,
+			...blocks.map(blockCopy),
+		)
+	) {
 		found.push(problem('boilerplate_phrase'))
 	}
 	for (const overlap of input.overlaps ?? []) {
