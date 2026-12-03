@@ -388,6 +388,9 @@ export async function setupSearchConsole(
 			await db
 				.delete(SearchConsoleDaily)
 				.where(eq(SearchConsoleDaily.organizationId, organization.id))
+			await db
+				.delete(SearchConsoleTop)
+				.where(eq(SearchConsoleTop.organizationId, organization.id))
 		}
 		config = { siteUrl, status: 'verifying' }
 	}

@@ -142,12 +142,14 @@ export class GoogleSearchConsoleProvider extends BaseIntegrationProvider {
 				grant_type: 'authorization_code',
 			}),
 		)
-		const granted = new Set((token.scope ?? '').split(/\s+/).filter(Boolean))
-		const missing = SEARCH_CONSOLE_SCOPES.filter((s) => !granted.has(s))
-		if (missing.length > 0) {
-			throw new Error(
-				'Google Search Console requires all requested permissions to connect',
-			)
+		if (token.scope) {
+			const granted = new Set(token.scope.split(/\s+/).filter(Boolean))
+			const missing = SEARCH_CONSOLE_SCOPES.filter((s) => !granted.has(s))
+			if (missing.length > 0) {
+				throw new Error(
+					'Google Search Console requires all requested permissions to connect',
+				)
+			}
 		}
 		return token
 	}

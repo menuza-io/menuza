@@ -13334,6 +13334,11 @@
 					"name": "WebsiteRedirect_organizationId_isEnabled_idx",
 					"columns": ["organizationId", "isEnabled"],
 					"isUnique": false
+				},
+				"WebsiteRedirect_pageId_idx": {
+					"name": "WebsiteRedirect_pageId_idx",
+					"columns": ["pageId"],
+					"isUnique": false
 				}
 			},
 			"foreignKeys": {
