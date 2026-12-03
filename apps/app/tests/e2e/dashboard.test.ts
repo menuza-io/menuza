@@ -18,7 +18,10 @@ import {
 import { organizationTemplates } from '@repo/reports'
 import { saveReport } from '@repo/reports/server'
 import { expect, test } from '#tests/playwright-utils.ts'
-import { createTestOrganization } from '#tests/test-utils.ts'
+import {
+	acceptPlatformAgreements,
+	createTestOrganization,
+} from '#tests/test-utils.ts'
 // Removed db import - using test utilities instead
 import { initializeOnboardingSteps } from '../../../../packages/database/setup-onboarding.ts'
 
@@ -302,6 +305,7 @@ test.describe('Dashboard', () => {
 			})
 			.returning()
 		if (!org) throw new Error('Failed to create organization')
+		await acceptPlatformAgreements(org.id, user.id)
 		await db.insert(UserOrganization).values({
 			userId: user.id,
 			organizationId: org.id,
@@ -403,6 +407,7 @@ test.describe('Dashboard', () => {
 			})
 			.returning()
 		if (!org) throw new Error('Failed to create organization')
+		await acceptPlatformAgreements(org.id, user.id)
 		await db.insert(UserOrganization).values([
 			{
 				userId: user.id,
@@ -491,6 +496,7 @@ test.describe('Dashboard', () => {
 			})
 			.returning()
 		if (!org) throw new Error('Failed to create organization')
+		await acceptPlatformAgreements(org.id, user.id)
 		await db.insert(UserOrganization).values({
 			userId: user.id,
 			organizationId: org.id,
