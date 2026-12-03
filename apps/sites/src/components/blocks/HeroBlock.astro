@@ -25,6 +25,8 @@ interface Props {
 		imageUrl?: string
 		media?: { url?: string; alt?: string }
 		videoSrc?: string
+		/** The still shown first and to visitors who prefer reduced motion. */
+		videoPoster?: string
 		videoAutoPlay?: boolean
 		videoLoop?: boolean
 		videoMuted?: boolean
@@ -44,6 +46,7 @@ const {
 	imageUrl,
 	media,
 	videoSrc,
+	videoPoster,
 	videoAutoPlay = true,
 	videoLoop = true,
 	videoMuted = true,
@@ -54,6 +57,9 @@ const rawImageMedia = media?.url ?? imageUrl
 const imageSrc = resolveMediaUrl(rawImageMedia)
 const imageSrcSet = resolveImageSrcSet(rawImageMedia)
 const videoUrl = resolveMediaUrl(videoSrc)
+// A poster means the video is only given its source by script, for a visitor who
+// has not asked for less motion: everyone else sees the still.
+const posterUrl = resolveMediaUrl(videoPoster)
 const hasMedia =
 	(assetType === 'image' && Boolean(imageSrc)) ||
 	(assetType === 'video' && Boolean(videoUrl))
@@ -84,8 +90,13 @@ const secondary = links[1]
 	{hasMedia && assetType === 'video' && videoUrl ? (
 		<video
 			class="absolute inset-0 size-full object-cover"
-			src={videoUrl}
-			autoplay={videoAutoPlay}
+			data-hero-video
+			data-autoplay={videoAutoPlay ? 'true' : 'false'}
+			src={posterUrl ? undefined : videoUrl}
+			data-src={posterUrl ? videoUrl : undefined}
+			poster={posterUrl ?? undefined}
+			preload={posterUrl ? 'none' : undefined}
+			autoplay={posterUrl ? undefined : videoAutoPlay}
 			loop={videoLoop}
 			muted={videoMuted}
 			controls={videoControls}
@@ -159,3 +170,9 @@ const secondary = links[1]
 		) : null}
 	</div>
 </section>
+
+<script>
+	import { initHeroVideos } from '~/lib/hero-video-client'
+
+	initHeroVideos()
+</script>

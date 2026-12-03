@@ -7,6 +7,7 @@ import FeaturesBlock from './FeaturesBlock.astro'
 import GalleryBlock from './GalleryBlock.astro'
 import CardsBlock from './CardsBlock.astro'
 import VideoBlock from './VideoBlock.astro'
+import EmbedBlock from './EmbedBlock.astro'
 import CtaBlock from './CtaBlock.astro'
 import TestimonialsBlock from './TestimonialsBlock.astro'
 import FormBlock from './FormBlock.astro'
@@ -16,6 +17,8 @@ interface Props {
 }
 
 const { sections } = Astro.props
+// Embeds wait for the cookie choice under Required mode.
+const consentMode = Astro.locals.organization?.consent?.mode ?? 'off'
 const bodySections = sections.filter(
 	(section) => section.type !== 'header' && section.type !== 'footer',
 )
@@ -40,6 +43,13 @@ const bodySections = sections.filter(
 				return <TestimonialsBlock config={section.config} />
 			case 'video':
 				return <VideoBlock config={section.config} />
+			case 'embed':
+				return (
+					<EmbedBlock
+						config={section.config}
+						consentMode={consentMode}
+					/>
+				)
 			case 'cta':
 				return <CtaBlock config={section.config} />
 			case 'form':

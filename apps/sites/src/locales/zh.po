@@ -120,6 +120,7 @@ msgstr "Cookie 选项"
 msgid "Cookie policy"
 msgstr "Cookie 政策"
 
+#: src/components/blocks/EmbedBlock.astro.ts:3
 #: src/components/SiteFooter.astro.ts:3
 msgid "Cookie settings"
 msgstr "Cookie 设置"
@@ -217,6 +218,10 @@ msgstr "姓"
 msgid "Link copied"
 msgstr "链接已复制"
 
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "Load content"
+msgstr "加载内容"
+
 #: src/components/SiteHeader.astro.ts:3
 msgid "Logout"
 msgstr "退出"
@@ -268,6 +273,10 @@ msgstr "暂无已保存的支付方式。"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Online applications are not available right now. Ask a team member."
 msgstr "目前无法在线申请。请询问店内的团队成员。"
+
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "Open in a new tab"
+msgstr "在新标签页中打开"
 
 #: src/pages/careers/index.astro.ts:3
 msgid "Open positions at {name}"
@@ -472,6 +481,10 @@ msgstr "验证未通过，请重试。"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "this business"
 msgstr "该商家"
+
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "This content is provided by another service and may set cookies."
+msgstr "此内容由其他服务提供，可能会设置 Cookie。"
 
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "This form is currently unavailable."

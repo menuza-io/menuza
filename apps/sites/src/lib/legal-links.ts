@@ -49,15 +49,19 @@ export function legalLinks(
  * Whether the cookie banner applies: a mode other than `off`, and at least one
  * tracking tag to ask about. Without a tag there is nothing to consent to.
  */
-export function bannerApplies(organization: {
-	consent?: { mode: 'required' | 'notice' | 'off' }
-	facebookPixelId?: string | null
-	googleTagManagerId?: string | null
-	googleAnalyticsId?: string | null
-	tiktokPixelId?: string | null
-}) {
+export function bannerApplies(
+	organization: {
+		consent?: { mode: 'required' | 'notice' | 'off' }
+		facebookPixelId?: string | null
+		googleTagManagerId?: string | null
+		googleAnalyticsId?: string | null
+		tiktokPixelId?: string | null
+	},
+	options?: { hasEmbeds?: boolean },
+) {
 	const mode = organization.consent?.mode ?? 'off'
 	if (mode === 'off') return false
+	if (options?.hasEmbeds) return true
 	return Boolean(
 		organization.facebookPixelId?.trim() ||
 		organization.googleTagManagerId?.trim() ||

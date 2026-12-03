@@ -120,6 +120,7 @@ msgstr "Cookie choices"
 msgid "Cookie policy"
 msgstr "Cookie policy"
 
+#: src/components/blocks/EmbedBlock.astro.ts:3
 #: src/components/SiteFooter.astro.ts:3
 msgid "Cookie settings"
 msgstr "Cookie settings"
@@ -217,6 +218,10 @@ msgstr "Last name"
 msgid "Link copied"
 msgstr "Link copied"
 
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "Load content"
+msgstr "Load content"
+
 #: src/components/SiteHeader.astro.ts:3
 msgid "Logout"
 msgstr "Logout"
@@ -268,6 +273,10 @@ msgstr "No saved payment methods yet."
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Online applications are not available right now. Ask a team member."
 msgstr "Online applications are not available right now. Ask a team member."
+
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "Open in a new tab"
+msgstr "Open in a new tab"
 
 #: src/pages/careers/index.astro.ts:3
 msgid "Open positions at {name}"
@@ -472,6 +481,10 @@ msgstr "The verification check did not pass. Please try again."
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "this business"
 msgstr "this business"
+
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "This content is provided by another service and may set cookies."
+msgstr "This content is provided by another service and may set cookies."
 
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "This form is currently unavailable."
