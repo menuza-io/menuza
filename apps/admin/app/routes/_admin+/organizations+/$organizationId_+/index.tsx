@@ -16,6 +16,7 @@ import { useLoaderData } from 'react-router'
 import { AdminChangeRequestsCard } from '#app/components/admin-change-requests-card.tsx'
 import { AdminContactsCard } from '#app/components/admin-contacts-card.tsx'
 import { AdminLaunchCard } from '#app/components/admin-launch-card.tsx'
+import { AdminModulesCard } from '#app/components/admin-modules-card.tsx'
 import { AdminOrganizationDetail } from '#app/components/admin-organization-detail.tsx'
 import { AdminOwnershipTransferCard } from '#app/components/admin-ownership-transfer-card.tsx'
 import { AdminSetupReminderCard } from '#app/components/admin-setup-reminder-card.tsx'
@@ -25,6 +26,7 @@ import {
 	listTeamMembers,
 } from '#app/utils/assignments.server.ts'
 import { loadLaunchStatus } from '#app/utils/launch-status.server.ts'
+import { loadOrganizationModules } from '#app/utils/modules-overview.server.ts'
 import { listSetupReminders } from '#app/utils/setup-reminder.server.ts'
 import { listChangeRequests } from '../../subscription-requests.server.ts'
 import { type Route } from './+types/$organizationId.ts'
@@ -150,6 +152,7 @@ export async function loader({ request, params }: Route['LoaderArgs']) {
 				isAdmin: membership.organizationRoleId === 'org_role_admin',
 			})),
 		launch: await launchPromise,
+		modules: await loadOrganizationModules(params.organizationId),
 		changeRequests: await changeRequestsPromise,
 		reminderHistory: await reminderHistoryPromise,
 		recentActivity: recentActivity.map((activity) => ({
@@ -187,6 +190,7 @@ export default function AdminOrganizationDetailPage() {
 				recentActivity={data.recentActivity}
 			/>
 			<AdminChangeRequestsCard requests={data.changeRequests} />
+			<AdminModulesCard view={data.modules} />
 			<AdminLaunchCard result={data.launch} />
 			<AdminSetupReminderCard
 				organizationId={data.organization.id}

@@ -211,6 +211,19 @@ function eventDetail(
 			return pick('provider')
 		case 'reminder_sent':
 			return pick('reminderKind')
+		case 'module_changed':
+			return pick('module', 'state', 'source')
+		case 'location_season_paused':
+			return payload.resumesOn ? `back ${payload.resumesOn}` : 'until resumed'
+		case 'location_season_notice':
+			return pick('resumesOn')
+		case 'location_season_resumed':
+			return payload.automatic ? 'automatic' : 'by hand'
+		case 'billing_quantity_changed':
+			return payload.previousQuantity === null ||
+				payload.previousQuantity === undefined
+				? `${payload.quantity} billed`
+				: `${payload.previousQuantity} → ${payload.quantity} billed`
 		default:
 			return null
 	}

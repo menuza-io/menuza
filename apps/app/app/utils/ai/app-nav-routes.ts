@@ -161,6 +161,22 @@ export const APP_NAV_ROUTES: readonly AppNavRoute[] = [
 		requiresOrg: true,
 	},
 	{
+		id: 'org-settings-apps',
+		title: 'Apps',
+		aliases: ['modules', 'features', 'turn on', 'plan features'],
+		description: 'Turn on the modules your plan includes',
+		path: '/:orgSlug/settings/apps',
+		requiresOrg: true,
+	},
+	{
+		id: 'org-settings-labs',
+		title: 'Labs',
+		aliases: ['previews', 'beta features', 'preview features'],
+		description: 'Try preview features',
+		path: '/:orgSlug/settings/labs',
+		requiresOrg: true,
+	},
+	{
 		id: 'org-settings-integrations',
 		title: 'Integrations',
 		aliases: ['apps', 'connected apps'],

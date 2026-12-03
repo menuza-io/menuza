@@ -1196,6 +1196,18 @@ msgstr "Cerrado"
 msgid "Closed · opens {time}"
 msgstr "Cerrado · abre {time}"
 
+#: src/components/blocks/LocationsBlock.astro.ts:3
+#: src/pages/locations/[slug].astro.ts:3
+#: src/pages/menu.astro.ts:3
+msgid "Closed for the season"
+msgstr "Cerrado por temporada"
+
+#: src/components/blocks/LocationsBlock.astro.ts:3
+#: src/pages/locations/[slug].astro.ts:3
+#: src/pages/menu.astro.ts:3
+msgid "Closed for the season, back on {date}"
+msgstr "Cerrado por temporada, volvemos el {date}"
+
 #: src/lib/ordering-labels.ts:202
 msgid "Closed now. Schedule your order for later."
 msgstr "Cerrado ahora. Programa tu pedido para más tarde."

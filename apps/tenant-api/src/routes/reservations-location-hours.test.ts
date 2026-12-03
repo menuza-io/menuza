@@ -197,6 +197,7 @@ type Hours = {
 	specialHours?: LocationSpecialHour[] | null
 	isActive?: boolean
 	timeZone?: string
+	seasonClosure?: { from: string; until: string | null } | null
 }
 
 const DAYS = [
@@ -233,6 +234,7 @@ function setHours(hours: Hours) {
 		specialHours: hours.specialHours ?? null,
 		isActive: hours.isActive ?? true,
 		timeZone: hours.timeZone ?? 'UTC',
+		seasonClosure: hours.seasonClosure ?? null,
 	}
 	seedReservationsContextForTest(ORG, ctx)
 }
@@ -430,5 +432,72 @@ describe('location hours govern public availability', () => {
 			(d: { date: string }) => d.date === dateAhead(9),
 		)
 		expect(other.closed).toBe(false)
+	})
+})
+
+describe('a season pause closes public booking for the dates in it (#128)', () => {
+	const hours = weekly([['16:00', '23:00']])
+
+	it('offers no slots on a date inside the pause, with the location closed reason', async () => {
+		setHours({
+			storeHours: hours,
+			seasonClosure: { from: dateAhead(5), until: dateAhead(40) },
+		})
+		const inside = await availability(2, DAY)
+		expect(inside.status).toBe(200)
+		expect(inside.body.status).toBe('closed')
+		expect(inside.body.slots).toEqual([])
+		expect(inside.body.closed).toMatchObject({ reason: 'location_closed' })
+	})
+
+	it('dates before the pause and from the day it reopens are bookable', async () => {
+		setHours({
+			storeHours: hours,
+			seasonClosure: { from: dateAhead(5), until: dateAhead(40) },
+		})
+		expect(
+			(await availability(2, dateAhead(4))).body.slots.length,
+		).toBeGreaterThan(0)
+		expect((await availability(2, dateAhead(39))).body.status).toBe('closed')
+		expect(
+			(await availability(2, dateAhead(40))).body.slots.length,
+		).toBeGreaterThan(0)
+	})
+
+	it('a pause with no resume date closes every later date', async () => {
+		setHours({
+			storeHours: hours,
+			seasonClosure: { from: dateAhead(5), until: null },
+		})
+		// Inside the booking horizon (60 days; the last day opens at a release time).
+		expect((await availability(2, dateAhead(50))).body.status).toBe('closed')
+	})
+
+	it('no hold can be taken inside the pause', async () => {
+		setHours({
+			storeHours: hours,
+			seasonClosure: { from: dateAhead(5), until: dateAhead(40) },
+		})
+		const hold = await createHold(19 * 60)
+		expect(hold.status).toBe(409)
+		expect(hold.body.error).toBe('slot_unavailable')
+	})
+
+	it('a hold taken before the owner paused the location cannot be confirmed', async () => {
+		setHours({ storeHours: hours })
+		const hold = await createHold(19 * 60)
+		expect(hold.status).toBe(201)
+		setHours({
+			storeHours: hours,
+			seasonClosure: { from: dateAhead(5), until: dateAhead(40) },
+		})
+		const booked = await book(hold.body.holdToken, 1)
+		expect(booked.status).toBe(409)
+		expect(booked.body.error).toBe('slot_unavailable')
+	})
+
+	it('an older context without the field behaves exactly as before', async () => {
+		setHours({ storeHours: hours })
+		expect((await availability()).body.slots.length).toBeGreaterThan(0)
 	})
 })

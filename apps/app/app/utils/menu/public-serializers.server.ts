@@ -85,6 +85,11 @@ export interface PublicLocationData {
 	orderingPause: OrderingPause | null
 	/** Active busy mode (extra prep minutes), or null. */
 	busyMode: BusyMode | null
+	/**
+	 * Season pause (#128): the location is closed from `from` to `until` (local
+	 * dates; `until` null: until someone resumes it). Absent when there is none.
+	 */
+	seasonClosure?: { from: string; until: string | null }
 	onlineOrderingSettings?: unknown
 	slotLimitSettings?: unknown
 	prepSchedule?: unknown

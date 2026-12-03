@@ -59,10 +59,12 @@ import {
 	LocationForm,
 } from '#app/components/locations/location-form.tsx'
 import { LocationOrderAlertsCard } from '#app/components/locations/location-order-alerts-card.tsx'
+import { LocationSeasonCard } from '#app/components/locations/location-season-card.tsx'
 import { LocationUnstartedCallCard } from '#app/components/locations/location-unstarted-call-card.tsx'
 import { LocationWebsiteCard } from '#app/components/locations/location-website-card.tsx'
 import { type OrderPolicyValues } from '#app/components/locations/order-policies-card.tsx'
 import { CopyLocationOverridesDialog } from '#app/components/menu/copy-location-overrides-dialog.tsx'
+import { syncLocationBilling } from '#app/utils/billing/location-billing.server.ts'
 import { gbpFlags } from '#app/utils/gbp/context.server.ts'
 import { enqueueGbpPush } from '#app/utils/gbp/sync.server.ts'
 import { isStoreSettingsEnabled } from '#app/utils/integrations/flags.server.ts'
@@ -546,6 +548,8 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		await deleteScopeData(organization.id, locationId, { userId, request })
 		await purgeOrganizationSiteCache(organization.id, organization.slug)
 		await notifyReservationsContextChanged(organization.id, 'locations')
+		// A removed location no longer counts toward a per-location subscription.
+		await syncLocationBilling(organization.id)
 
 		return redirectWithToast(`/${organization.slug}/settings/locations`, {
 			type: 'success',
@@ -822,6 +826,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
 
 	await purgeOrganizationSiteCache(organization.id, organization.slug)
 	await notifyReservationsContextChanged(organization.id, 'locations')
+	// Switching a location on or off changes what a per-location subscription
+	// bills (#128).
+	await syncLocationBilling(organization.id)
 	await enqueueGbpPush({
 		organizationId: organization.id,
 		organizationLocationId: locationId,
@@ -1062,6 +1069,13 @@ export default function EditLocationRoute() {
 
 					{location.id ? (
 						<LocationUnstartedCallCard
+							orgSlug={organization.slug}
+							locationId={location.id}
+						/>
+					) : null}
+
+					{location.id ? (
+						<LocationSeasonCard
 							orgSlug={organization.slug}
 							locationId={location.id}
 						/>

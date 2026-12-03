@@ -625,4 +625,162 @@ describe('Guestbook and Bookings today', () => {
 			).toBe(403)
 		})
 	})
+
+	describe('GET /book/upcoming-count (season pause, #128)', () => {
+		const url = (query: string) =>
+			`/operator/reservations/book/upcoming-count?locationId=${LOC}&${query}`
+
+		it('counts the live bookings in the window as a number and nothing else', async () => {
+			const g = await insertGuest({
+				firstName: 'Countprobe',
+				lastName: 'Surname',
+				phoneE164: '+14155550177',
+			})
+			await insertBooking({ guestId: g, businessDate: '2031-04-01' })
+			await insertBooking({
+				guestId: g,
+				businessDate: '2031-04-02',
+				status: 'confirmed',
+			})
+			await insertBooking({
+				guestId: g,
+				businessDate: '2031-04-03',
+				status: 'cancelled',
+			})
+			await insertBooking({
+				guestId: g,
+				businessDate: '2031-04-04',
+				status: 'no_show',
+			})
+			await insertBooking({
+				guestId: g,
+				businessDate: '2031-04-05',
+				status: 'finished',
+			})
+			await insertBooking({ guestId: g, businessDate: '2031-03-31' })
+			await insertBooking({ guestId: g, businessDate: '2031-06-01' })
+			const token = await mint({ scope: 'book', grants: [P.READ_RESERVATION] })
+			const open = await api('GET', url('from=2031-04-01'), token)
+			expect(open.status).toBe(200)
+			// 04-01, 04-02 and 06-01 are live from the 1st on.
+			expect(open.body).toMatchObject({ ok: true, locationId: LOC, count: 3 })
+			expect(Object.keys(open.body).sort()).toEqual([
+				'count',
+				'locationId',
+				'ok',
+				'orgId',
+			])
+			expect(open.text).not.toContain('Surname')
+			expect(open.text).not.toContain('+14155550177')
+
+			// A dated pause only counts the dates inside it.
+			const dated = await api(
+				'GET',
+				url('from=2031-04-01&until=2031-05-01'),
+				token,
+			)
+			expect(dated.body.count).toBe(2)
+			const none = await api('GET', url('from=2032-01-01'), token)
+			expect(none.body.count).toBe(0)
+		})
+
+		it('needs the reservation read grant, a permitted location and valid dates', async () => {
+			const noRead = await mint({ scope: 'book', grants: [] })
+			expect((await api('GET', url('from=2031-04-01'), noRead)).status).toBe(
+				403,
+			)
+			const scoped = await mint({
+				scope: 'book',
+				grants: [P.READ_RESERVATION],
+				locationIds: [OTHER_LOC],
+			})
+			expect((await api('GET', url('from=2031-04-01'), scoped)).status).toBe(
+				403,
+			)
+			const ok = await mint({ scope: 'book', grants: [P.READ_RESERVATION] })
+			expect((await api('GET', url('from=soon'), ok)).status).toBe(400)
+			expect((await api('GET', url(''), ok)).status).toBe(400)
+		})
+	})
+
+	describe('a location paused for the season is read only (#128)', () => {
+		function pauseLocation(from: string, until: string | null) {
+			const ctx = publicContext(ORG_ID)
+			seedReservationsContextForTest(ORG_ID, {
+				...ctx,
+				locations: [
+					{
+						id: LOC,
+						name: 'Acme Downtown',
+						slug: 'downtown',
+						timeZone: 'UTC',
+						currency: 'USD',
+						phone: null,
+						address: null,
+						storeHours: null,
+						specialHours: null,
+						isActive: true,
+						seasonClosure: { from, until },
+					},
+				],
+			})
+		}
+		const yesterday = () =>
+			new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
+		const later = (days: number) =>
+			new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
+		const walkIn = {
+			locationId: LOC,
+			date: new Date().toISOString().slice(0, 10),
+			time: '19:00',
+			partySize: 2,
+			guest: { firstName: 'Pat', lastName: 'Walker' },
+		}
+
+		it('refuses a write that names the location, and still reads', async () => {
+			pauseLocation(yesterday(), later(40))
+			const token = await mint({
+				scope: 'book',
+				grants: [P.READ_RESERVATION, P.UPDATE_RESERVATION],
+			})
+			const refused = await api(
+				'POST',
+				'/operator/reservations/book/reservations',
+				token,
+				walkIn,
+			)
+			expect(refused.status).toBe(409)
+			expect(refused.body.error).toBe('location_paused')
+			// Reading the paused location is still fine: its data is kept.
+			const read = await api(
+				'GET',
+				`/operator/reservations/book/today?locationId=${LOC}`,
+				token,
+			)
+			expect(read.status).toBe(200)
+		})
+
+		it('is writable again on the day the pause ends, and with no pause at all', async () => {
+			const token = await mint({
+				scope: 'book',
+				grants: [P.READ_RESERVATION, P.UPDATE_RESERVATION],
+			})
+			pauseLocation(yesterday(), later(0))
+			const after = await api(
+				'POST',
+				'/operator/reservations/book/reservations',
+				token,
+				walkIn,
+			)
+			expect(after.body?.error).not.toBe('location_paused')
+			pauseLocation(later(10), later(40))
+			const before = await api(
+				'POST',
+				'/operator/reservations/book/reservations',
+				token,
+				walkIn,
+			)
+			expect(before.body?.error).not.toBe('location_paused')
+		})
+	})
 })

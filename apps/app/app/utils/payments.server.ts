@@ -4,6 +4,8 @@
  */
 
 import { requireUserId } from '@repo/auth'
+import { parsePlanModules } from '@repo/common/modules'
+import { billedLocationQuantity } from '@repo/common/season-pause'
 import {
 	and,
 	ConfigFlag,
@@ -32,7 +34,17 @@ import {
 	calculateManualTrialDaysRemaining,
 } from '@repo/payments'
 import { data, redirect } from 'react-router'
+import {
+	ensureLocationsLaunched,
+	getOrganizationBillableLocationCount,
+	isPerLocationBillingOn,
+} from '#app/utils/billing/location-billing.server.ts'
+import { recordOrganizationPlanModules } from '#app/utils/modules/plan-sync.server.ts'
 import { recordOrganizationEvent } from '#app/utils/organization-events.server.ts'
+import {
+	resolveOrganizationOwners,
+	sendPlanNotice,
+} from '#app/utils/plan-notices/notify.server.ts'
 import {
 	BILLING_RETRY_RATE_LIMIT,
 	checkRateLimit,
@@ -215,7 +227,9 @@ export async function upgradeSubscription(
 		throw new Error('Organization must have existing subscription to upgrade')
 	}
 
-	const quantity = await getOrganizationSeatQuantity(organization.id)
+	// What the subscription bills: members, or live locations for a
+	// per-location subscription (#128).
+	const { quantity } = await getOrganizationBillableQuantity(organization.id)
 
 	// Get current subscription
 	const subscription = await paymentProvider.retrieveSubscription(
@@ -327,7 +341,19 @@ export async function createCheckoutSession(
 		}
 	}
 
-	const quantity = await getOrganizationSeatQuantity(organization.id)
+	// A new subscription is priced per live location while the system flag
+	// `billing.per_location` is on, by members otherwise (#128). The model is
+	// chosen here, only when there is no live subscription, so a subscription
+	// that already exists is never moved to the other model.
+	if (!hasLiveSubscription(organization)) {
+		const model = (await isPerLocationBillingOn()) ? 'location' : 'seat'
+		await db
+			.update(OrganizationTable)
+			.set({ billingModel: model })
+			.where(eq(OrganizationTable.id, organization.id))
+		if (model === 'location') await ensureLocationsLaunched(organization.id)
+	}
+	const { quantity } = await getOrganizationBillableQuantity(organization.id)
 
 	let testCustomerId: string | undefined
 
@@ -483,6 +509,19 @@ export async function handleSubscriptionChange(subscription: {
 				subscriptionStatus: status,
 			})
 
+			// The modules the new plan includes (#127). A module the plan no
+			// longer includes starts its 30-day read-only window; replays of the
+			// same event write the same modules and change nothing.
+			if (product) {
+				await recordOrganizationPlanModules({
+					organizationId: organization.id,
+					modules: parsePlanModules({
+						metadata: product.metadata ?? null,
+						name: product.name,
+					}),
+				})
+			}
+
 			// A new active subscription replaces the previous one. A failed
 			// cancel throws, so the webhook answers 500 and Stripe retries.
 			if (previousIsLive) {
@@ -502,6 +541,12 @@ export async function handleSubscriptionChange(subscription: {
 				stripeProductId: null,
 				planName: null,
 				subscriptionStatus: status,
+			})
+			// The plan ended: every module it included starts its read-only
+			// window (#127). Data is kept.
+			await recordOrganizationPlanModules({
+				organizationId: organization.id,
+				modules: [],
 			})
 		}
 	} else if (organization.stripeSubscriptionId === subscriptionId) {
@@ -579,6 +624,15 @@ async function reconcileCustomerSubscriptions(
 		planName: product?.name || null,
 		subscriptionStatus: kept.status,
 	})
+	if (product) {
+		await recordOrganizationPlanModules({
+			organizationId,
+			modules: parsePlanModules({
+				metadata: product.metadata ?? null,
+				name: product.name,
+			}),
+		})
+	}
 }
 
 export async function handleTrialEnd(subscription: {
@@ -758,8 +812,45 @@ const getOrganizationSeatQuantity = async (organizationId: string) => {
 	return row?.value ?? 0
 }
 
+/**
+ * What the organization's subscription should bill right now (#128): its
+ * active members (every subscription before per-location billing), or its
+ * live, launched, not season-paused locations, never fewer than one, for a
+ * subscription created while `billing.per_location` was on. Read from the
+ * database each time, so the answer is always the real count.
+ */
+export async function getOrganizationBillableQuantity(
+	organizationId: string,
+	now: Date = new Date(),
+): Promise<{ model: 'seat' | 'location'; quantity: number }> {
+	const [org] = await db
+		.select({ billingModel: OrganizationTable.billingModel })
+		.from(OrganizationTable)
+		.where(eq(OrganizationTable.id, organizationId))
+		.limit(1)
+	if (org?.billingModel === 'location') {
+		return {
+			model: 'location',
+			quantity: billedLocationQuantity(
+				await getOrganizationBillableLocationCount(organizationId, now),
+			),
+		}
+	}
+	return {
+		model: 'seat',
+		quantity: await getOrganizationSeatQuantity(organizationId),
+	}
+}
+
 const seatUpdateQueues = new Map<string, Promise<unknown>>()
 
+/**
+ * Puts the subscription's quantity back to what the organization should be
+ * billed (members, or live locations). The write is the absolute quantity and
+ * is skipped when the provider already has it, so a retried webhook, a second
+ * job run or a concurrent change never changes the quantity twice. The
+ * provider prorates a change.
+ */
 export const updateSeatQuantity = async (organizationId: string) => {
 	const [organization] = await db
 		.select()
@@ -774,8 +865,8 @@ export const updateSeatQuantity = async (organizationId: string) => {
 	const stripeSubscriptionId = organization.stripeSubscriptionId
 	const previous = seatUpdateQueues.get(organizationId) ?? Promise.resolve()
 	const run = previous.then(
-		() => syncSeatQuantity(organizationId, stripeSubscriptionId),
-		() => syncSeatQuantity(organizationId, stripeSubscriptionId),
+		() => syncBillableQuantity(organizationId, stripeSubscriptionId),
+		() => syncBillableQuantity(organizationId, stripeSubscriptionId),
 	)
 	seatUpdateQueues.set(
 		organizationId,
@@ -787,19 +878,25 @@ export const updateSeatQuantity = async (organizationId: string) => {
 	return run
 }
 
-async function syncSeatQuantity(
+/** The same function under the name the per-location work uses (#128). */
+export const updateBillableQuantity = updateSeatQuantity
+
+async function syncBillableQuantity(
 	organizationId: string,
 	stripeSubscriptionId: string,
 ) {
 	let lastResult: Awaited<
 		ReturnType<typeof paymentProvider.updateSubscription>
 	> | null = null
+	let model: 'seat' | 'location' = 'seat'
+	let before: number | null = null
+	let after: number | null = null
 
-	// Re-count after each Stripe write so concurrent accepts cannot leave
-	// quantity stuck on a stale snapshot (last-write-wins).
+	// Re-count after each provider write so concurrent changes cannot leave
+	// the quantity stuck on a stale snapshot (last-write-wins).
 	for (let attempt = 0; attempt < 3; attempt++) {
-		const numUsersInOrganization =
-			await getOrganizationSeatQuantity(organizationId)
+		const target = await getOrganizationBillableQuantity(organizationId)
+		model = target.model
 
 		const subscription =
 			await paymentProvider.retrieveSubscription(stripeSubscriptionId)
@@ -813,19 +910,72 @@ async function syncSeatQuantity(
 			throw new Error('Subscription item not found')
 		}
 
+		// Already right: nothing to write (a retry, a replay, a second run).
+		if (firstItem.quantity === target.quantity) break
+
+		if (before === null) before = firstItem.quantity ?? null
 		lastResult = await paymentProvider.updateSubscription({
 			subscriptionId: stripeSubscriptionId,
 			priceId: firstItem.priceId,
-			quantity: numUsersInOrganization,
+			quantity: target.quantity,
+			prorationBehavior: 'create_prorations',
 		})
+		after = target.quantity
 
-		const recount = await getOrganizationSeatQuantity(organizationId)
-		if (recount === numUsersInOrganization) {
-			return lastResult
-		}
+		const recount = await getOrganizationBillableQuantity(organizationId)
+		if (recount.quantity === target.quantity) break
 	}
 
+	if (model === 'location' && after !== null && before !== after) {
+		await announceBilledLocationsChanged({
+			organizationId,
+			subscriptionId: stripeSubscriptionId,
+			previousQuantity: before,
+			quantity: after,
+		})
+	}
 	return lastResult
+}
+
+/**
+ * A per-location subscription's quantity changed (#128): one Timeline event
+ * and one email and in-app notice to the owners. The event is the claim, so a
+ * replay or a concurrent run in the same minutes tells nobody twice. Counts
+ * only: never a card or an amount.
+ */
+async function announceBilledLocationsChanged({
+	organizationId,
+	subscriptionId,
+	previousQuantity,
+	quantity,
+	now = new Date(),
+}: {
+	organizationId: string
+	subscriptionId: string
+	previousQuantity: number | null
+	quantity: number
+	now?: Date
+}) {
+	try {
+		const key = `qty:${subscriptionId}:${previousQuantity ?? 'x'}->${quantity}:${Math.floor(now.getTime() / 600_000)}`
+		const claimed = await recordOrganizationEvent({
+			organizationId,
+			kind: 'billing_quantity_changed',
+			payload: { model: 'location', previousQuantity, quantity },
+			dedupeKey: key,
+			at: now,
+		})
+		if (!claimed) return
+		await sendPlanNotice({
+			organizationId,
+			kind: 'billing_changed',
+			entityId: key,
+			recipients: await resolveOrganizationOwners(organizationId, now),
+			params: { quantity, previousQuantity },
+		})
+	} catch {
+		console.error('Could not announce a billing change')
+	}
 }
 
 /**
@@ -883,7 +1033,7 @@ async function writeSeatReconcileCursor(cursor: string) {
  * Stripe read per organization, done serially). The next run carries on from
  * there, so every organization is checked however many there are.
  */
-export async function reconcileSeatQuantities({
+export async function reconcileBillableQuantity({
 	maxOrganizations = 500,
 	timeBudgetMs = 20_000,
 	now = Date.now,
@@ -910,6 +1060,7 @@ export async function reconcileSeatQuantities({
 			.select({
 				id: OrganizationTable.id,
 				stripeSubscriptionId: OrganizationTable.stripeSubscriptionId,
+				billingModel: OrganizationTable.billingModel,
 			})
 			.from(OrganizationTable)
 			.where(
@@ -954,8 +1105,13 @@ export async function reconcileSeatQuantities({
 				) {
 					continue
 				}
-				const seats = await getOrganizationSeatQuantity(organization.id)
-				if (subscription.items[0]?.quantity === seats) continue
+				// A location went live without anyone opening the launch page: stamp
+				// it first so it is billed from the day it did (#128).
+				if (organization.billingModel === 'location') {
+					await ensureLocationsLaunched(organization.id)
+				}
+				const target = await getOrganizationBillableQuantity(organization.id)
+				if (subscription.items[0]?.quantity === target.quantity) continue
 				await updateSeatQuantity(organization.id)
 				result.updated += 1
 			} catch (error) {
@@ -1207,6 +1363,37 @@ export async function getSubscriptionPeriodEnd(
 		return subscription.currentPeriodEnd ?? null
 	} catch (error) {
 		console.error('Failed to read the billing period end:', error)
+		return null
+	}
+}
+
+/** The daily job's old name (seats); it now settles members or locations (#128). */
+export const reconcileSeatQuantities = reconcileBillableQuantity
+
+/**
+ * What one billed unit of this organization's subscription costs per month,
+ * in minor units, when the price is a flat one (a tiered price has no single
+ * amount): for the price shown before a location is added (#128). Read from the
+ * provider; null when it cannot be read. Never throws.
+ */
+export async function getSubscriptionUnitPrice(subscriptionId: string | null) {
+	if (!subscriptionId) return null
+	try {
+		const subscription =
+			await paymentProvider.retrieveSubscription(subscriptionId)
+		const priceId = subscription.items[0]?.priceId
+		if (!priceId) return null
+		const price = (await paymentProvider.getPrices()).find(
+			(candidate) => candidate.id === priceId,
+		)
+		if (!price?.unitAmount) return null
+		return {
+			unitAmountMinor: Math.round(
+				price.interval === 'year' ? price.unitAmount / 12 : price.unitAmount,
+			),
+			currency: price.currency,
+		}
+	} catch {
 		return null
 	}
 }

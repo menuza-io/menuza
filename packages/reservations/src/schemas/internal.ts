@@ -60,6 +60,21 @@ export const reservationsContextLocationSchema = z.strictObject({
 	storeHours: z.unknown().transform((raw) => parseWeeklyHours(raw).value),
 	specialHours: z.unknown().transform((raw) => parseSpecialHours(raw).value),
 	isActive: z.boolean(),
+	/**
+	 * Season pause (#128): no bookings from `from` up to, not including,
+	 * `until` (the day it reopens; null: until someone resumes it). Optional
+	 * so a node reading an older context keeps working; an old node ignores it.
+	 */
+	seasonClosure: z
+		.strictObject({
+			from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+			until: z
+				.string()
+				.regex(/^\d{4}-\d{2}-\d{2}$/)
+				.nullable(),
+		})
+		.nullable()
+		.optional(),
 })
 
 export const reservationsContextOrganizationSchema = z.strictObject({

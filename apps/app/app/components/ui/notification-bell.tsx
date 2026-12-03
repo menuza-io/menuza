@@ -88,6 +88,11 @@ import {
 	phoneUsageNoticeKind,
 	phoneUsageNoticePath,
 } from '#app/utils/phone-agent/usage-alert-copy.ts'
+import { planNoticeBellCopy } from '#app/utils/plan-notices/bell.ts'
+import {
+	planNoticeKindFromNotificationType,
+	planNoticePath,
+} from '#app/utils/plan-notices/copy.ts'
 import {
 	PRINT_ALERT_COPY,
 	printAlertKindFromNotificationType,
@@ -251,6 +256,30 @@ function NotificationItem({
 			}
 		: null
 
+	// Plan notices (#323, #322, #128): a feature that opened, a preview that
+	// ended, a seasonal reopening, a billing change.
+	const planKind = planNoticeKindFromNotificationType(notification.type)
+	const planAlert = planKind
+		? planNoticeBellCopy(
+				planKind,
+				{
+					title: typeof payload?.title === 'string' ? payload.title : undefined,
+					notice:
+						typeof payload?.notice === 'string' ? payload.notice : undefined,
+					locationName:
+						typeof payload?.locationName === 'string'
+							? payload.locationName
+							: undefined,
+					date: typeof payload?.date === 'string' ? payload.date : undefined,
+					quantity:
+						typeof payload?.quantity === 'number'
+							? payload.quantity
+							: undefined,
+				},
+				_,
+			)
+		: null
+
 	const occasionKind = occasionAlertKindFromNotificationType(notification.type)
 	const occasionAlert = occasionKind
 		? occasionAlertCopy(
@@ -367,6 +396,7 @@ function NotificationItem({
 		: null
 
 	const subject =
+		planAlert?.subject ??
 		ssoAlert?.subject ??
 		phoneUsageAlert?.subject ??
 		orderAlert?.subject ??
@@ -387,6 +417,7 @@ function NotificationItem({
 			? `**${payload?.commenterName || 'Someone'}** mentioned you`
 			: `**${payload?.commenterName || 'Someone'}** commented on your note`)
 	const body =
+		planAlert?.body ??
 		ssoAlert?.body ??
 		phoneUsageAlert?.body ??
 		orderAlert?.body ??
@@ -410,7 +441,16 @@ function NotificationItem({
 		if (!notification.isRead) {
 			onMarkRead(notification.id)
 		}
-		if (ssoFailure && typeof payload?.orgSlug === 'string') {
+		if (planKind && typeof payload?.orgSlug === 'string') {
+			void navigate(
+				`/${payload.orgSlug}${
+					planNoticePath(
+						planKind,
+						typeof payload.locationId === 'string' ? payload.locationId : null,
+					) || ''
+				}`,
+			)
+		} else if (ssoFailure && typeof payload?.orgSlug === 'string') {
 			void navigate(`/${payload.orgSlug}${ssoAlertPath()}`)
 		} else if (phoneUsageKind && typeof payload?.orgSlug === 'string') {
 			void navigate(`/${payload.orgSlug}${phoneUsageNoticePath()}`)

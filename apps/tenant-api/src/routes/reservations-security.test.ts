@@ -412,6 +412,7 @@ describe('Reservations security sweep: operator routes', () => {
 			'PUT /operator/reservations/setup/message-texts',
 			'GET /operator/reservations/setup/message-texts/preview',
 			'GET /operator/reservations/book/today',
+			'GET /operator/reservations/book/upcoming-count',
 			'GET /operator/reservations/guests/tags',
 			'POST /operator/reservations/guests/merge',
 			'POST /operator/reservations/guests/:id/notes',

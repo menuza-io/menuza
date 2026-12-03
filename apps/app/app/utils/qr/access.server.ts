@@ -10,6 +10,7 @@ import {
 	requireMenuRead,
 	requireMenuWrite,
 } from '#app/utils/menu/access.server.ts'
+import { requireModuleWritable } from '#app/utils/modules/guard.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import { ORG_PERMISSIONS } from '#app/utils/organization/permissions.server.ts'
 import { HIDDEN_QR_ORDERING_NAV, type QrOrderingNavAccess } from './nav.ts'
@@ -67,6 +68,7 @@ export async function requireQrOrderingAccess(
 	})
 	const features = await getQrOrderingFeatures(organization.id)
 	if (!features.enabled) throw new Response('Not Found', { status: 404 })
+	await requireModuleWritable(request, organization.id, 'qr_ordering')
 	const userId = options.write
 		? await requireMenuWrite(request, organization.id)
 		: await requireMenuRead(request, organization.id)

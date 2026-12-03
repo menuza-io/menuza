@@ -1,6 +1,14 @@
 import { i18n } from '@lingui/core'
 import { type BroadcastProblem } from '@repo/common/broadcast-checks'
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+	afterEach,
+	beforeAll,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	vi,
+} from 'vitest'
 import {
 	checkSmsSend,
 	releaseSmsSend,
@@ -337,7 +345,16 @@ describe('submitCampaign', () => {
 			allowance: { ...exhausted.allowance, used: 1, remaining: 3 },
 		}
 
+		afterEach(() => {
+			vi.useRealTimers()
+		})
+
 		beforeEach(() => {
+			// The fixtures are for November 2026, whatever month the suite runs in.
+			vi.useFakeTimers({
+				toFake: ['Date'],
+				now: new Date('2026-11-15T12:00:00Z'),
+			})
 			// A fresh body per call: a Response can be read once.
 			fetchTenant.mockImplementation(async () =>
 				Response.json({ success: true, campaignId: 'c-new' }),

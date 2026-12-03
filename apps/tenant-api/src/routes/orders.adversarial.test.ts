@@ -1306,6 +1306,66 @@ describe('Adversarial: restaurant ordering (public browser surface)', () => {
 		expect(placed.status).toBe(201)
 	})
 
+	// -----------------------------------------------------------------------
+	// Season pause (#128): a location closed for the season takes no orders
+	// -----------------------------------------------------------------------
+
+	function seasonContext(
+		from: string,
+		until: string | null,
+		extra: Record<string, unknown> = {},
+	) {
+		const context = menuContext()
+		Object.assign(context.menu.locations[0]!, {
+			seasonClosure: { from, until },
+			scheduling: { scheduledOrdersEnabled: true, advanceOrderDays: 10 },
+			...extra,
+		})
+		return context
+	}
+	const utcDate = (offsetDays: number) =>
+		new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10)
+
+	it('refuses an order at a location closed for the season, and says so in the options', async () => {
+		activeContext = seasonContext(utcDate(-1), utcDate(40))
+		const placed = await postOrder(orderBody())
+		expect(placed.status).toBe(422)
+		expect((await placed.json()).error).toBe('ordering_closed')
+
+		const options = await app.request(
+			'/orders/options?slug=test-org&locationId=loc-1',
+			{ headers: { origin: 'https://test-org.example.com' } },
+		)
+		const body = await options.json()
+		expect(body.ordering.open).toBe(false)
+
+		const db = await getTenantDb(orgId)
+		expect(await db.select().from(restaurantOrders)).toHaveLength(0)
+	})
+
+	it('refuses an order scheduled for a date inside the pause', async () => {
+		activeContext = seasonContext(utcDate(-1), utcDate(40))
+		const placed = await postOrder(
+			orderBody({
+				scheduledFor: new Date(Date.now() + 3 * 86_400_000).toISOString(),
+			}),
+		)
+		expect(placed.status).toBe(422)
+		expect((await placed.json()).error).toBe('schedule_unavailable')
+	})
+
+	it('takes orders again once the pause date has come', async () => {
+		activeContext = seasonContext(utcDate(-40), utcDate(0))
+		const placed = await postOrder(orderBody())
+		expect(placed.status).toBe(201)
+	})
+
+	it('an older context without the closure behaves exactly as before', async () => {
+		activeContext = menuContext()
+		const placed = await postOrder(orderBody())
+		expect(placed.status).toBe(201)
+	})
+
 	it('options requires a resolvable organization', async () => {
 		const response = await app.request(
 			'/orders/options?slug=other-org&locationId=loc-1',

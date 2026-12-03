@@ -12,6 +12,8 @@ export const ORDER_SLOT_MINUTES = 15
 export type AvailableTimesLocation = {
 	timezone: string
 	isActive?: boolean | null
+	/** A season pause (#128): `{ from, until }` local dates. */
+	seasonClosure?: unknown
 	storeHours?: unknown
 	onlineHours?: unknown
 	specialHours?: unknown
@@ -37,6 +39,7 @@ export function buildOnlineHours(
 	return buildOnlineLocationHours({
 		timeZone: location.timezone,
 		isActive: location.isActive,
+		seasonClosure: location.seasonClosure,
 		storeHours: location.storeHours,
 		onlineHours: location.onlineHours,
 		specialHours: location.specialHours,

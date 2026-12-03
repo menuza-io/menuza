@@ -34,6 +34,8 @@ export const DEFAULT_ONLINE_BUFFERS: OnlineOrderingBuffers = {
 export type OnlineAvailabilityInput = {
 	timeZone: string
 	isActive?: boolean | null
+	/** A season pause (#128): `{ from, until }` local dates. */
+	seasonClosure?: unknown
 	storeHours?: unknown
 	onlineHours?: unknown
 	specialHours?: unknown
@@ -47,6 +49,7 @@ export type OnlineAvailabilityResult = LocationOpenResult & {
 		| 'opens_tomorrow'
 		| 'opens_on_date'
 		| 'closed_special'
+		| 'closed_season'
 		| 'closed_weekday'
 		| 'outside_online_hours'
 		| 'inactive'
@@ -106,9 +109,11 @@ export function onlineAvailabilityAt(
 	const messageKey =
 		reason === 'special_closed'
 			? 'closed_special'
-			: reason === 'closed_weekday'
-				? 'closed_weekday'
-				: 'outside_online_hours'
+			: reason === 'season_closed'
+				? 'closed_season'
+				: reason === 'closed_weekday'
+					? 'closed_weekday'
+					: 'outside_online_hours'
 	return {
 		open: false,
 		reason,

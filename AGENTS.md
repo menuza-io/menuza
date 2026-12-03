@@ -2236,12 +2236,51 @@ screens, app update prompts, one money formatter; #226, #225, #346, #299,
   never receives that text. Menu search is the App's `/resources/search-menu`.
 - Mobile sign-in screens call `/api/auth/verify`, `/forgot-password` and
   `/resend-code` through the shared `account-emails.server.tsx`; no response may
-  tell an address with an account from one without (`docs/mobile-account-recovery.md`).
+  tell an address with an account from one without
+  (`docs/mobile-account-recovery.md`).
 - App update prompts: `AppVersionPolicy` (control plane `0089`), Admin App
   versions, public `GET /resources/app-version`, `@repo/common/app-update`
   (`docs/app-updates.md`).
 - Money display goes through `@repo/common/money-format` only; a guard test
   fails on a new formatter (`docs/money-format.md`).
+
+**Plans, modules, previews, Labs and per-location billing (#127, #326, #323,
+#322, #128):**
+
+- Control plane only (`0090_plans_and_modules`), no tenant migration. Docs:
+  `docs/plans-and-modules.md`.
+- ONE module registry (`packages/common/src/modules.ts`: key, master flag,
+  boolean sub-features, default plans). `getFeatureFlag` resolves registered
+  module flags: an Admin override (any user or organization `ConfigFlag` row, or
+  a system row that is `true`; the seeded system `false` rows are NOT an
+  override) wins, else `OrganizationModule.enabled` while the plan includes the
+  module. Never add a second resolver or read module flags another way. Plans
+  come from the product metadata key `modules` (`parsePlanModules`), cached on
+  `Organization.planModules`; a product with no metadata and no known plan name
+  includes nothing. A module the plan drops is read only for 30 days (actions
+  answer 403 `module_read_only` through `requireModuleWritable`, called by each
+  module's access guard; tokens carry read grants only), then the daily
+  `module-downgrades` job switches it off. Nothing is deleted. A new module flag
+  must be registered, with App copy in `utils/modules/module-copy.ts`.
+- Locks, the upgrade sheet and the comparison table read one model
+  (`computeModuleLocks`, `buildComparisonTable`). Branded previews are SVGs from
+  the logo, theme and dish names with sample names only
+  (`utils/modules/preview.ts`); never read a guest for a preview.
+- `FeatureDefinition` holds the `labs` and `announced` markers (no new flags).
+  Labs never offers payments, billing, data residency, secrets, accounts,
+  platform flags or modules (`isLabsEligibleFlag`, checked by Admin and the
+  App); an unannounced feature has no request page (404). Plan, Labs and season
+  notices go through `sendPlanNotice` (`utils/plan-notices`).
+- `billing.per_location` is a system flag, default off, for NEW subscriptions
+  only (`Organization.billingModel`). The billed quantity is the absolute real
+  count read each time (`getOrganizationBillableQuantity`; launched =
+  `OrganizationLocation.liveAt`, active, not season-paused, minimum one) and the
+  write is skipped when the provider already has it. A season pause is
+  `seasonPausedAt` / `seasonResumesAt` (not the 7-day ordering pause, not
+  `temporarilyClosed`) published as `seasonClosure` local dates and enforced by
+  the one hours engine in `@repo/opening-hours`; never add a second closure
+  concept. Daily jobs `module-downgrades` and `season-resume` share the 03:00
+  slot (no sixth cron).
 
 ## Known issues
 

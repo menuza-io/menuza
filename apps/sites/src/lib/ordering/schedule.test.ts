@@ -46,6 +46,32 @@ describe('schedulingSettings', () => {
 	})
 })
 
+describe('buildScheduleDays during a season pause (#128)', () => {
+	const now = new Date('2026-10-08T17:03:00Z')
+
+	it('offers no slot on a date inside the pause, and the dates around it as before', () => {
+		const days = buildScheduleDays(
+			{
+				...chicago,
+				seasonClosure: { from: '2026-10-09', until: '2026-10-10' },
+			},
+			{ now, locale: 'en-US', mode: 'pickup' },
+		)
+		const byDate = Object.fromEntries(days.map((d) => [d.date, d.slots.length]))
+		expect(byDate['2026-10-08']).toBeGreaterThan(0)
+		expect(byDate['2026-10-09'] ?? 0).toBe(0)
+		expect(byDate['2026-10-10']).toBeGreaterThan(0)
+	})
+
+	it('a pause with no end offers nothing at all', () => {
+		const days = buildScheduleDays(
+			{ ...chicago, seasonClosure: { from: '2026-10-08', until: null } },
+			{ now, locale: 'en-US', mode: 'pickup' },
+		)
+		expect(days.every((d) => d.slots.length === 0)).toBe(true)
+	})
+})
+
 describe('buildScheduleDays', () => {
 	it('returns nothing when scheduling is disabled', () => {
 		expect(

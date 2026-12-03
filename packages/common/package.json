@@ -204,6 +204,31 @@
       "import": "./src/discounts-flags.ts",
       "default": "./src/discounts-flags.ts"
     },
+    "./feature-definitions": {
+      "types": "./src/feature-definitions.ts",
+      "import": "./src/feature-definitions.ts",
+      "default": "./src/feature-definitions.ts"
+    },
+    "./season-pause": {
+      "types": "./src/season-pause.ts",
+      "import": "./src/season-pause.ts",
+      "default": "./src/season-pause.ts"
+    },
+    "./modules": {
+      "types": "./src/modules.ts",
+      "import": "./src/modules.ts",
+      "default": "./src/modules.ts"
+    },
+    "./modules-server": {
+      "types": "./src/modules.server.ts",
+      "import": "./src/modules.server.ts",
+      "default": "./src/modules.server.ts"
+    },
+    "./feature-flag-store": {
+      "types": "./src/feature-flag-store.server.ts",
+      "import": "./src/feature-flag-store.server.ts",
+      "default": "./src/feature-flag-store.server.ts"
+    },
     "./feature-flags": {
       "types": "./src/feature-flags.server.ts",
       "import": "./src/feature-flags.server.ts",

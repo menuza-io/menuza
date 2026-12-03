@@ -139,6 +139,8 @@ export function describeLocationClosedReason(
 			return 'Location inactive'
 		case 'special_closed':
 			return 'Closed for special hours'
+		case 'season_closed':
+			return 'Closed for the season'
 		case 'closed_weekday':
 			return 'Closed this weekday'
 		case 'outside_hours':
