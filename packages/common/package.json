@@ -7,6 +7,13 @@
   "module": "./index.ts",
   "types": "./index.ts",
   "exports": {
+    "./translation-status": "./src/translation-status.ts",
+    "./app-update": "./src/app-update.ts",
+    "./app-version": "./src/app-version.ts",
+    "./site-motion": "./src/site-motion.ts",
+    "./birthday": "./src/birthday.ts",
+    "./short-links": "./src/short-links.ts",
+    "./xlsx": "./src/xlsx.ts",
     "./announcement-window": "./src/announcement-window.ts",
     "./mailbox": "./src/mailbox.ts",
     "./money": "./src/money.ts",
