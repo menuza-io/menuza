@@ -709,6 +709,7 @@ export function ConnectCard({
 								) : null}
 								{method === 'automatic' && inspection.autoConnect ? (
 									<AutomaticConnect
+										key={`${inspection.hostname}:${primaryForm}`}
 										hostname={inspection.hostname}
 										primaryForm={primaryForm}
 										providerName={inspection.autoConnect.providerName}

@@ -249,13 +249,16 @@ export class CloudflareEmailRouting implements EmailRoutingProvider {
 	}
 
 	private async findDestination(email: string): Promise<CfDestination | null> {
-		const all = await this.call<CfDestination[]>(
-			`/accounts/${this.account}/email/routing/addresses?per_page=50`,
-		)
-		return (
-			all.find((item) => item.email.toLowerCase() === email.toLowerCase()) ??
-			null
-		)
+		const target = email.toLowerCase()
+		for (let page = 1; page <= 20; page++) {
+			const batch = await this.call<CfDestination[]>(
+				`/accounts/${this.account}/email/routing/addresses?per_page=50&page=${page}`,
+			)
+			const found = batch.find((item) => item.email.toLowerCase() === target)
+			if (found) return found
+			if (batch.length < 50) return null
+		}
+		return null
 	}
 
 	private toDestination(item: CfDestination): RoutingDestination {
@@ -334,7 +337,7 @@ export class CloudflareEmailRouting implements EmailRoutingProvider {
 					'Content-Type': 'application/json',
 				},
 				body: JSON.stringify({
-					query: `query($zone: string!, $since: Time!) { viewer { zones(filter: { zoneTag: $zone }) { emailRoutingAdaptive(limit: 1, orderBy: [datetime_DESC], filter: { datetime_geq: $since, status: "delivered" }) { datetime } } } }`,
+					query: `query($zone: String!, $since: Time!) { viewer { zones(filter: { zoneTag: $zone }) { emailRoutingAdaptive(limit: 1, orderBy: [datetime_DESC], filter: { datetime_geq: $since, status: "delivered" }) { datetime } } } }`,
 					variables: {
 						zone: zoneId,
 						since: new Date(Date.now() - 30 * 86_400_000).toISOString(),

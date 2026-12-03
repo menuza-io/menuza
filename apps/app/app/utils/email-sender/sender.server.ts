@@ -422,10 +422,15 @@ export async function startSenderDomain(input: {
 	const dataRegion = org?.dataRegion === 'ksa' ? 'ksa' : 'us'
 	const current = await ensureRow(input.organization.id)
 	const client = getSenderDomainClient()
-	// One custom domain per organization: a new one replaces the old one.
-	if (current.domain && current.providerRef && current.domain !== domain) {
-		await removeSenderDomain(input.organization.id)
-	}
+	// One custom domain per organization: register the new one before removing
+	// the old one so a provider failure leaves the current sender intact.
+	const previousToRemove =
+		current.domain && current.providerRef && current.domain !== domain
+			? {
+					providerRef: current.providerRef,
+					dataRegion: (current.dataRegion ?? dataRegion) as 'us' | 'ksa',
+				}
+			: null
 	let registration
 	try {
 		registration = await client.register({
@@ -461,6 +466,9 @@ export async function startSenderDomain(input: {
 			.remove({ dataRegion, providerRef: registration.providerRef })
 			.catch(() => undefined)
 		throw new SenderFlowError('domain_in_use')
+	}
+	if (previousToRemove) {
+		await client.remove(previousToRemove).catch(() => undefined)
 	}
 	const wroteToZone = await writeRecordsToZone(
 		input.organization.id,

@@ -21,7 +21,7 @@ import {
 import { Icon } from '@repo/ui/icon'
 import { Input } from '@repo/ui/input'
 import { Label } from '@repo/ui/label'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useFetcher, useParams } from 'react-router'
 import { type DomainOverview } from '#app/utils/domains/overview.server.ts'
 import { type DomainOffer } from '#app/utils/domains/registrar.server.ts'
@@ -70,13 +70,14 @@ function ContactFields() {
 		postalCode: _(msg`Postal code`),
 		country: _(msg`Country (2 letters, for example SA)`),
 	}
+	const fieldPrefix = useId()
 	return (
 		<div className="grid gap-3 sm:grid-cols-2">
 			{CONTACT_FIELDS.map(([key, , autoComplete]) => (
 				<div key={key} className="space-y-1">
-					<Label htmlFor={`contact_${key}`}>{labels[key]}</Label>
+					<Label htmlFor={`${fieldPrefix}_contact_${key}`}>{labels[key]}</Label>
 					<Input
-						id={`contact_${key}`}
+						id={`${fieldPrefix}_contact_${key}`}
 						name={`contact_${key}`}
 						autoComplete={autoComplete}
 						required={key !== 'address2'}
@@ -91,18 +92,20 @@ function ContactFields() {
 export function JobProgress({ job }: { job: Job }) {
 	const { _ } = useLingui()
 	const poller = useFetcher<Job>()
+	const pollerLoadRef = useRef(poller.load)
+	pollerLoadRef.current = poller.load
 	const { orgSlug } = useParams()
 	const [current, setCurrent] = useState<Job>(job)
 	const running = current.status === 'queued' || current.status === 'running'
 	useEffect(() => {
 		if (!running) return
 		const timer = setInterval(() => {
-			void poller.load(
+			void pollerLoadRef.current(
 				`/${orgSlug}/website/domain/job?job=${encodeURIComponent(job.id)}`,
 			)
 		}, 2500)
 		return () => clearInterval(timer)
-	}, [running, job.id, poller, orgSlug])
+	}, [running, job.id, orgSlug])
 	useEffect(() => {
 		if (poller.data) setCurrent(poller.data)
 	}, [poller.data])
