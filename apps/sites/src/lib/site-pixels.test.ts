@@ -145,8 +145,12 @@ describe('Required mode', () => {
 		const h = makeEnv()
 		const controller = startSiteTags(root({ consentMode: 'required' }), h.env)
 		h.choose(true, true)
-		expect(h.scripts.some((s) => s.includes('connect.facebook.net'))).toBe(true)
-		expect(h.scripts.some((s) => s.includes('analytics.tiktok.com'))).toBe(true)
+		expect(
+			h.scripts.some((s) => new URL(s).hostname === 'connect.facebook.net'),
+		).toBe(true)
+		expect(
+			h.scripts.some((s) => new URL(s).hostname === 'analytics.tiktok.com'),
+		).toBe(true)
 		expect(h.scripts.some((s) => s.includes('gtag/js?id=G-ABC123'))).toBe(true)
 		expect(h.scripts.some((s) => s.includes('gtm.js?id=GTM-ABC123'))).toBe(true)
 		expect([...controller.booted()].sort()).toEqual([

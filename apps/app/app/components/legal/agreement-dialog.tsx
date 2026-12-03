@@ -134,7 +134,9 @@ export function AgreementDialog({
 						const title = agreementText(agreement.title, i18n.locale)
 						const summary = agreementText(agreement.summary, i18n.locale)
 						const requiredBy = agreement.requiredBy
-							? new Date(agreement.requiredBy).toLocaleDateString(i18n.locale)
+							? new Date(agreement.requiredBy).toLocaleDateString(i18n.locale, {
+									timeZone: 'UTC',
+								})
 							: null
 						return (
 							<li

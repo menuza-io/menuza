@@ -81,7 +81,9 @@ export default function LegalAgreementsAdminRoute() {
 								<TableCell>{row.version}</TableCell>
 								<TableCell>
 									{row.requiredBy
-										? new Date(row.requiredBy).toLocaleDateString(i18n.locale)
+										? new Date(row.requiredBy).toLocaleDateString(i18n.locale, {
+												timeZone: 'UTC',
+											})
 										: '—'}
 								</TableCell>
 								<TableCell>
