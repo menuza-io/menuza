@@ -67,7 +67,7 @@ export async function getOperatorTenantClient(
 	request: Request,
 	orgSlug: string,
 	options: {
-		scope?: 'mailbox' | 'phone_calls'
+		scope?: 'mailbox' | 'phone_calls' | 'funnel'
 		/**
 		 * Names the area of a token that reaches the browser. tenant-api accepts
 		 * it only on that area's routes, so the permission checked before minting
@@ -78,6 +78,10 @@ export async function getOperatorTenantClient(
 		canUpdate?: boolean
 		/** Lets tenant-api accept destructive calls (e.g. deleting call logs). */
 		canDelete?: boolean
+		/** Extra signed claims (e.g. restrictedForms). */
+		claims?: Record<string, unknown>
+		/** Custom token lifetime (defaults to '1h'). */
+		expiresIn?: string
 	} = {},
 ): Promise<OperatorTenantClient> {
 	const userId = await requireUserId(request)
@@ -128,6 +132,7 @@ export async function getOperatorTenantClient(
 			role: 'operator',
 			scope: options.scope,
 			...(options.area ? { area: options.area } : {}),
+			...options.claims,
 			...(claims.canUpdate ? { canUpdate: true } : {}),
 			...(claims.canDelete ? { canDelete: true } : {}),
 		})

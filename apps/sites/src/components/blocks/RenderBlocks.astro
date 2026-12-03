@@ -1,22 +1,14 @@
 ---
 import type { PublicWebsitePageSection } from '~/lib/org'
-import HeroBlock from './HeroBlock.astro'
-import ContentBlock from './ContentBlock.astro'
-import FaqBlock from './FaqBlock.astro'
-import FeaturesBlock from './FeaturesBlock.astro'
-import GalleryBlock from './GalleryBlock.astro'
-import CardsBlock from './CardsBlock.astro'
-import VideoBlock from './VideoBlock.astro'
-import EmbedBlock from './EmbedBlock.astro'
-import CtaBlock from './CtaBlock.astro'
-import TestimonialsBlock from './TestimonialsBlock.astro'
-import FormBlock from './FormBlock.astro'
+import SectionBlock from './SectionBlock.astro'
 
 interface Props {
 	sections: PublicWebsitePageSection[]
+	/** The running A/B test of this page, if any (#338). */
+	experiment?: { id: string; sectionId: string; variantConfig: unknown } | null
 }
 
-const { sections } = Astro.props
+const { sections, experiment = null } = Astro.props
 // Embeds wait for the cookie choice under Required mode.
 const consentMode = Astro.locals.organization?.consent?.mode ?? 'off'
 const bodySections = sections.filter(
@@ -25,37 +17,60 @@ const bodySections = sections.filter(
 ---
 
 <div class="flex flex-col">
-	{bodySections.map((section) => {
-		switch (section.type) {
-			case 'hero':
-				return <HeroBlock config={section.config} />
-			case 'content':
-				return <ContentBlock config={section.config} />
-			case 'faq':
-				return <FaqBlock config={section.config} />
-			case 'features':
-				return <FeaturesBlock config={section.config} />
-			case 'gallery':
-				return <GalleryBlock config={section.config} />
-			case 'cards':
-				return <CardsBlock config={section.config} />
-			case 'testimonials':
-				return <TestimonialsBlock config={section.config} />
-			case 'video':
-				return <VideoBlock config={section.config} />
-			case 'embed':
-				return (
-					<EmbedBlock
+	{bodySections.map((section) =>
+		experiment && experiment.sectionId === section.id ? (
+			// A/B test (#338): the original renders as usual and is what crawlers
+			// and scriptless visitors get. Variant B waits in an inert template; the
+			// browser picks the visitor's arm and swaps it in before first paint
+			// (`data-exp` hides the wrapper until then, with a CSS timeout so a
+			// blocked script can never leave the section hidden).
+			<div data-exp={experiment.id} data-exp-pending class="exp-wrap">
+				<div data-exp-arm="a">
+					<SectionBlock
+						type={section.type}
+						id={section.id}
 						config={section.config}
 						consentMode={consentMode}
 					/>
-				)
-			case 'cta':
-				return <CtaBlock config={section.config} />
-			case 'form':
-				return <FormBlock config={section.config} sectionId={section.id} />
-			default:
-				return null
-		}
-	})}
+				</div>
+				<template data-exp-arm="b">
+					<SectionBlock
+						type={section.type}
+						id={section.id}
+						config={experiment.variantConfig}
+						consentMode={consentMode}
+					/>
+				</template>
+			</div>
+		) : (
+			<SectionBlock
+				type={section.type}
+				id={section.id}
+				config={section.config}
+				consentMode={consentMode}
+			/>
+		),
+	)}
 </div>
+
+<style is:global>
+	.exp-wrap[data-exp-pending] {
+		visibility: hidden;
+		animation: exp-reveal 0s 1.5s forwards;
+	}
+	@keyframes exp-reveal {
+		to {
+			visibility: visible;
+		}
+	}
+</style>
+
+{
+	experiment ? (
+		<script>
+			import { applyExperiments } from '~/lib/site-experiments-client'
+
+			applyExperiments()
+		</script>
+	) : null
+}

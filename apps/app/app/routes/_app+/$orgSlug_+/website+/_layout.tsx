@@ -2,11 +2,31 @@ import { t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { PageHeader } from '@repo/ui/page-header'
 import { WorkspacePage, WorkspaceTabBar } from '@repo/ui/workspace'
-import { Outlet, useLocation, useParams } from 'react-router'
+import {
+	Outlet,
+	type LoaderFunctionArgs,
+	useLoaderData,
+	useLocation,
+	useParams,
+} from 'react-router'
 import { useHasPermission } from '#app/hooks/use-organization-permissions.ts'
+import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
+import { popupsEnabled } from '#app/utils/popups/popups.server.ts'
+import { funnelEnabled } from '#app/utils/site-events/site-events.server.ts'
+
+export async function loader({ request, params }: LoaderFunctionArgs) {
+	const organization = await requireUserOrganization(request, params.orgSlug, {
+		id: true,
+	})
+	return {
+		popups: await popupsEnabled(organization.id),
+		experiments: await funnelEnabled(organization.id),
+	}
+}
 
 export default function WebsiteLayout() {
 	const { _ } = useLingui()
+	const features = useLoaderData<typeof loader>()
 	const location = useLocation()
 	const params = useParams()
 	const orgSlug = params.orgSlug
@@ -51,6 +71,28 @@ export default function WebsiteLayout() {
 						href: `/${orgSlug}/website/seo`,
 						isActive: location.pathname.includes(`/${orgSlug}/website/seo`),
 					},
+					...(features?.experiments
+						? [
+								{
+									label: _(t`Experiments`),
+									href: `/${orgSlug}/website/experiments`,
+									isActive: location.pathname.includes(
+										`/${orgSlug}/website/experiments`,
+									),
+								},
+							]
+						: []),
+					...(features?.popups
+						? [
+								{
+									label: _(t`Popups`),
+									href: `/${orgSlug}/website/popups`,
+									isActive: location.pathname.includes(
+										`/${orgSlug}/website/popups`,
+									),
+								},
+							]
+						: []),
 				]
 			: []),
 		...(canReadAnnouncements

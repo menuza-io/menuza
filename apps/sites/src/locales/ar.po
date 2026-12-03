@@ -96,11 +96,20 @@ msgstr "تحقق من هاتفك"
 msgid "Choose"
 msgstr "اختيار"
 
+#: src/components/blocks/FormBlock.astro.ts:3
+msgid "City"
+msgstr "المدينة"
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Close"
+msgstr "إغلاق"
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Complete the verification check before sending."
 msgstr "أكمل خطوة التحقق قبل الإرسال."
 
 #: src/components/blocks/FormBlock.astro.ts:3
+#: src/components/SitePopup.astro.ts:3
 msgid "Complete the verification check before submitting."
 msgstr "أكمل التحقق قبل الإرسال."
 
@@ -136,6 +145,10 @@ msgstr "CVC"
 #: src/components/careers/ApplyPanel.astro.ts:3
 #: src/pages/profile.astro.ts:3
 msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Email address"
 msgstr "البريد الإلكتروني"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
@@ -320,6 +333,10 @@ msgstr "طرق الدفع"
 msgid "Phone"
 msgstr "الهاتف"
 
+#: src/components/SitePopup.astro.ts:3
+msgid "Phone number"
+msgstr "رقم الجوال"
+
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
 msgid "Phone Number"
@@ -336,6 +353,10 @@ msgstr "يرجى الموافقة لنتمكن من الاحتفاظ بطلبك.
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Please check the answers marked below and try again."
 msgstr "يرجى مراجعة الإجابات المحددة أدناه والمحاولة مرة أخرى."
+
+#: src/components/blocks/FormBlock.astro.ts:3
+msgid "Postcode"
+msgstr "الرمز البريدي"
 
 #: src/pages/careers/[slug].astro.ts:3
 msgid "Posted {date}"
@@ -440,11 +461,23 @@ msgstr "المتجر"
 msgid "Sign in"
 msgstr "تسجيل الدخول"
 
+#: src/components/SitePopup.astro.ts:3
+msgid "Sign up"
+msgstr "سجّل"
+
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
 msgid "Something went wrong."
 msgstr "حدث خطأ ما."
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Something went wrong. Try again."
+msgstr "حدث خطأ ما. حاول مرة أخرى."
+
+#: src/components/blocks/FormBlock.astro.ts:3
+msgid "Street address"
+msgstr "عنوان الشارع"
 
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "Submitting..."
@@ -465,6 +498,10 @@ msgstr "شروط الخدمة"
 #: src/pages/shop/success.astro.ts:3
 msgid "Thank you for your purchase!"
 msgstr "شكرًا لشرائك!"
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Thank you."
+msgstr "شكراً لك."
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Thank you. Your application has been sent. If it looks like a good fit, they will be in touch."

@@ -32,9 +32,16 @@ export interface Env {
 // The Workers free plan allows five cron triggers per Worker, so daily jobs
 // share a trigger instead of each getting its own.
 export const JOB_ROUTES: Record<string, readonly string[]> = {
+	'*/15 * * * *': [
+		// Batched form response emails that waited out a member's 10-minute
+		// window (#142).
+		'/resources/jobs/form-alerts',
+	],
 	'0 2 * * *': [
 		'/resources/jobs/audit-log-archival',
 		'/resources/jobs/website-version-prune',
+		// A/B tests past 60 days or at the visitor cap end (#338).
+		'/resources/jobs/website-experiments',
 	],
 	'0 3 * * *': [
 		'/resources/jobs/mcp-token-cleanup',

@@ -96,11 +96,20 @@ msgstr "Vérifiez votre téléphone"
 msgid "Choose"
 msgstr "Choisir"
 
+#: src/components/blocks/FormBlock.astro.ts:3
+msgid "City"
+msgstr "Ville"
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Close"
+msgstr "Fermer"
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Complete the verification check before sending."
 msgstr "Terminez la vérification avant d'envoyer."
 
 #: src/components/blocks/FormBlock.astro.ts:3
+#: src/components/SitePopup.astro.ts:3
 msgid "Complete the verification check before submitting."
 msgstr "Terminez la vérification avant d’envoyer."
 
@@ -137,6 +146,10 @@ msgstr "CVC"
 #: src/pages/profile.astro.ts:3
 msgid "Email"
 msgstr "E-mail"
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Email address"
+msgstr "Adresse e-mail"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Enter a phone number with its country code, like +1 415 555 0123."
@@ -320,6 +333,10 @@ msgstr "Moyens de paiement"
 msgid "Phone"
 msgstr "Téléphone"
 
+#: src/components/SitePopup.astro.ts:3
+msgid "Phone number"
+msgstr "Numéro de téléphone"
+
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
 msgid "Phone Number"
@@ -336,6 +353,10 @@ msgstr "Veuillez accepter pour que nous puissions conserver votre candidature."
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Please check the answers marked below and try again."
 msgstr "Vérifiez les réponses signalées ci-dessous et réessayez."
+
+#: src/components/blocks/FormBlock.astro.ts:3
+msgid "Postcode"
+msgstr "Code postal"
 
 #: src/pages/careers/[slug].astro.ts:3
 msgid "Posted {date}"
@@ -440,11 +461,23 @@ msgstr "Boutique"
 msgid "Sign in"
 msgstr "Connexion"
 
+#: src/components/SitePopup.astro.ts:3
+msgid "Sign up"
+msgstr "S'inscrire"
+
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
 msgid "Something went wrong."
 msgstr "Une erreur s’est produite."
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Something went wrong. Try again."
+msgstr "Une erreur s'est produite. Réessayez."
+
+#: src/components/blocks/FormBlock.astro.ts:3
+msgid "Street address"
+msgstr "Adresse"
 
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "Submitting..."
@@ -465,6 +498,10 @@ msgstr "Conditions d’utilisation"
 #: src/pages/shop/success.astro.ts:3
 msgid "Thank you for your purchase!"
 msgstr "Merci pour votre achat !"
+
+#: src/components/SitePopup.astro.ts:3
+msgid "Thank you."
+msgstr "Merci."
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Thank you. Your application has been sent. If it looks like a good fit, they will be in touch."
