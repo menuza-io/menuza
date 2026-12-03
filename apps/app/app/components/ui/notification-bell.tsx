@@ -32,6 +32,11 @@ import { HoneypotInputs } from 'remix-utils/honeypot/react'
 import { useEventSource } from 'remix-utils/sse/react'
 import { BellIcon } from '#app/components/icons/bell-icon.tsx'
 import {
+	domainAlertCopy,
+	domainAlertKindFromNotificationType,
+	domainAlertPath,
+} from '#app/utils/domains/domain-alerts.ts'
+import {
 	PRINT_ALERT_COPY,
 	printAlertKindFromNotificationType,
 } from '#app/utils/print/print-notifications.ts'
@@ -143,7 +148,17 @@ function NotificationItem({
 			)
 		: null
 
+	const domainKind = domainAlertKindFromNotificationType(notification.type)
+	const domainAlert = domainKind
+		? domainAlertCopy(
+				domainKind,
+				typeof payload?.host === 'string' ? payload.host : null,
+				_,
+			)
+		: null
+
 	const subject =
+		domainAlert?.subject ??
 		ssoAlert?.subject ??
 		websiteAlert?.subject ??
 		printAlert?.subject ??
@@ -152,6 +167,7 @@ function NotificationItem({
 			? `**${payload?.commenterName || 'Someone'}** mentioned you`
 			: `**${payload?.commenterName || 'Someone'}** commented on your note`)
 	const body =
+		domainAlert?.body ??
 		ssoAlert?.body ??
 		websiteAlert?.body ??
 		printAlert?.body ??
@@ -163,7 +179,9 @@ function NotificationItem({
 		if (!notification.isRead) {
 			onMarkRead(notification.id)
 		}
-		if (ssoFailure && typeof payload?.orgSlug === 'string') {
+		if (domainKind && typeof payload?.orgSlug === 'string') {
+			void navigate(`/${payload.orgSlug}${domainAlertPath(domainKind)}`)
+		} else if (ssoFailure && typeof payload?.orgSlug === 'string') {
 			void navigate(`/${payload.orgSlug}${ssoAlertPath()}`)
 		} else if (websiteKind && typeof payload?.orgSlug === 'string') {
 			void navigate(
@@ -215,7 +233,9 @@ function NotificationItem({
 			<div className="flex items-start border-b border-dashed p-2">
 				<Avatar className="mr-2 h-8 w-8">
 					<AvatarFallback>
-						{printKind ? (
+						{domainKind ? (
+							<Icon name="globe" className="h-4 w-4" />
+						) : printKind ? (
 							<Icon name="printer" className="h-4 w-4" />
 						) : staffingKind ? (
 							<Icon name="clock" className="h-4 w-4" />
