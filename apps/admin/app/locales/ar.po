@@ -726,6 +726,7 @@ msgstr "الحجم المتوسط"
 msgid "Awaiting line verification"
 msgstr "بانتظار التحقق من الخط"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:217
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:167
 msgid "Back"
 msgstr "رجوع"
@@ -847,7 +848,7 @@ msgstr "أنواع الكتل"
 msgid "blocked"
 msgstr "محجوب"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:249
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:266
 msgid "Blocks"
 msgstr "الكتل"
 
@@ -921,7 +922,7 @@ msgstr "اسم الحملة"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
 #: ../../packages/marketing/src/components/campaign-form.tsx:165
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:168
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/admin-ban-user-dialog.tsx:166
 #: app/components/admin-cache-confirmation-dialog.tsx:111
 #: app/routes/_admin+/font-licences.tsx:88
@@ -1043,10 +1044,11 @@ msgid "Client Secret"
 msgstr "سر العميل"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
+#: ../../packages/marketing/src/components/email/email-templates.tsx:329
 msgid "Close"
 msgstr "إغلاق"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:136
 msgid "Close email design"
 msgstr "إغلاق تصميم البريد"
 
@@ -1474,11 +1476,11 @@ msgstr "تعطيل SSO"
 msgid "Disabled"
 msgstr "معطل"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:218
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:222
 msgid "Discard"
 msgstr "تجاهل"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:198
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:202
 msgid "Discard unsaved changes?"
 msgstr "تجاهل التغييرات غير المحفوظة؟"
 
@@ -1511,7 +1513,7 @@ msgstr "مسودة"
 msgid "Draft"
 msgstr "مسودة"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:125
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:131
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
 
@@ -1636,8 +1638,8 @@ msgstr "محتوى نص البريد الإلكتروني مطلوب."
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
 #: ../../packages/marketing/src/components/campaign-form.tsx:112
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:117
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:141
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
 msgstr "تصميم البريد"
 
@@ -2046,6 +2048,10 @@ msgstr "طلبات بيانات GDPR"
 msgid "GDPR Requests"
 msgstr "طلبات GDPR"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:55
+msgid "Give the template a name of up to 80 characters."
+msgstr "أدخل اسمًا للقالب لا يزيد عن 80 حرفًا."
+
 #: app/routes/_admin+/roles+/index.tsx:435
 msgid "Global roles that apply across the entire system"
 msgstr "الأدوار العامة التي تطبق على النظام بأكمله"
@@ -2324,7 +2330,7 @@ msgstr "رابط المُصدر:"
 msgid "Joined"
 msgstr "انضم"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:209
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:213
 msgid "Keep editing"
 msgstr "متابعة التعديل"
 
@@ -2876,6 +2882,10 @@ msgstr "لا توجد تعليقات حديثة"
 msgid "No requests."
 msgstr "لا توجد طلبات."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:259
+msgid "No saved templates yet. Design an email, then choose Save as template."
+msgstr "لا توجد قوالب محفوظة بعد. صمّم رسالة بريد إلكتروني، ثم اختر «حفظ كقالب»."
+
 #: app/components/sso-user-management.tsx:401
 msgid "No SSO activities have been recorded yet."
 msgstr "لم يتم تسجيل أي أنشطة SSO حتى الآن."
@@ -3320,7 +3330,8 @@ msgstr "الهاتف موثّق (نجاح OTP)"
 msgid "Pick a block to add to your email."
 msgstr "اختر كتلة لإضافتها إلى بريدك."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:180
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:188
+#: ../../packages/marketing/src/components/email/email-templates.tsx:243
 msgid "Pick a layout, then customize the blocks."
 msgstr "اختر تخطيطًا ثم خصّص الكتل."
 
@@ -3681,7 +3692,7 @@ msgstr "رفض"
 msgid "Remove"
 msgstr "إزالة"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:160
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 msgid "Remove block"
 msgstr "إزالة الكتلة"
@@ -3994,11 +4005,15 @@ msgstr "المبيعات مقسومة على ساعات العمل، يومًا 
 msgid "Sales per labor hour"
 msgstr "المبيعات لكل ساعة عمل"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/routes/_admin+/print-shop.tsx:330
 msgid "Save"
 msgstr "حفظ"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:184
+msgid "Save as template"
+msgstr "حفظ كقالب"
 
 #: app/routes/_admin+/roles+/$roleId.tsx:605
 #: app/routes/_admin+/roles+/system.$roleId.tsx:370
@@ -4021,11 +4036,19 @@ msgstr "حفظ السياسة"
 msgid "Save retention"
 msgstr "حفظ سياسة الاحتفاظ"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:226
+msgid "Save template"
+msgstr "حفظ القالب"
+
 #: app/routes/_admin+/marketing+/automations.new.tsx:181
 msgid "Save the automation first before running test triggers."
 msgstr "احفظ الأتمتة أولاً قبل تشغيل محفّزات الاختبار."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:154
+#: ../../packages/marketing/src/components/email/email-templates.tsx:326
+msgid "Save this design as a template"
+msgstr "حفظ هذا التصميم كقالب"
+
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:157
 msgid "Saved"
 msgstr "تم الحفظ"
 
@@ -4037,6 +4060,10 @@ msgstr "تم الحفظ: {item}"
 msgid "Saved."
 msgstr "تم الحفظ."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:187
+msgid "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
+msgstr "يحفظ هذا التخطيط للمرة القادمة. يحتفظ القالب بالكتل فقط: دون جمهور أو قسيمة أو جدولة."
+
 #: app/routes/_admin+/marketing+/automations.new.tsx:159
 msgid "Saving new automation draft..."
 msgstr "جارٍ حفظ مسودة الأتمتة الجديدة..."
@@ -4047,7 +4074,7 @@ msgstr "جارٍ حفظ مسودة الأتمتة الجديدة..."
 msgid "Saving..."
 msgstr "جاري الحفظ..."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
 
@@ -4378,6 +4405,10 @@ msgstr "أُلغيت بعض طلبات الموردين وبعضها قيد ال
 msgid "Something went wrong."
 msgstr "حدث خطأ ما."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:59
+msgid "Something went wrong. Try again."
+msgstr "حدث خطأ ما. حاول مرة أخرى."
+
 #: app/routes/_admin+/waitlist.tsx:281
 msgid "Sort by"
 msgstr "الترتيب حسب"
@@ -4453,6 +4484,10 @@ msgstr "تاريخ البداية"
 #~ msgid "Start Date"
 #~ msgstr "تاريخ البداية"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:234
+msgid "Start from a template"
+msgstr "البدء من قالب"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:69
 msgid "Start journey on lifecycle event"
 msgstr "بدء الرحلة عند حدث دورة الحياة"
@@ -4461,9 +4496,13 @@ msgstr "بدء الرحلة عند حدث دورة الحياة"
 msgid "Start transfer"
 msgstr "بدء النقل"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:185
 msgid "Start with a template"
 msgstr "ابدأ بقالب"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:288
+msgid "Starters"
+msgstr "قوالب جاهزة"
 
 #: app/components/admin-organizations-table.tsx:266
 #: app/components/admin-users-table.tsx:161
@@ -4671,6 +4710,14 @@ msgstr "الفريق"
 msgid "Team member"
 msgstr "عضو الفريق"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:195
+msgid "Template name"
+msgstr "اسم القالب"
+
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:280
+msgid "Templates"
+msgstr "القوالب"
+
 #: app/components/sso-configuration-form.tsx:522
 #: app/components/sso-configuration-overview.tsx:114
 msgid "Test Connection"
@@ -4714,6 +4761,10 @@ msgstr "كانت تلك المؤسسة قد تحققت من تحويل المك�
 #: app/routes/_admin+/print-shop.tsx:215
 msgid "That product and size cannot ship."
 msgstr "لا يمكن شحن هذا المنتج بهذا المقاس."
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:53
+msgid "That template no longer exists."
+msgstr "هذا القالب لم يعد موجودًا."
 
 #: app/routes/_admin+/print-shop.tsx:226
 msgid "That vendor order is not waiting to be sent."
@@ -4869,6 +4920,10 @@ msgstr "رفض المورّد الطلب"
 msgid "Theme"
 msgstr "المظهر"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:57
+msgid "There is nothing to save yet. Add a block first."
+msgstr "لا يوجد ما يمكن حفظه بعد. أضف كتلة أولًا."
+
 #: app/components/admin-support-card.tsx:231
 msgid "These need a verification from the last 15 minutes. The server checks it."
 msgstr "تتطلب هذه الإجراءات تحققًا خلال آخر 15 دقيقة. يتحقق الخادم من ذلك."
@@ -4900,6 +4955,10 @@ msgstr "يجري تغيير هذا الطلب الآن. حدّث الصفحة و
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:64
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "تنطبق هذه السياسة على جميع القنوات والرسائل المباشرة والمحادثات الجماعية في هذه المؤسسة. يمكن لمسؤولي المنصة فقط تغييرها."
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:238
+msgid "This replaces the blocks you have now with a copy of the template."
+msgstr "سيؤدي هذا إلى استبدال الكتل الحالية بنسخة من القالب."
 
 #: app/components/admin-support-card.tsx:192
 msgid "This request has ended. Ask for a new code."
@@ -5099,7 +5158,7 @@ msgstr "غير مدفوع"
 msgid "Unpin"
 msgstr "إلغاء التثبيت"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:155
 msgid "Unsaved changes"
 msgstr "تغييرات غير محفوظة"
 
@@ -5372,6 +5431,10 @@ msgstr "تحذيرات"
 msgid "We use cookies to enhance your experience, analyze site traffic and deliver personalized content."
 msgstr "نستخدم ملفات تعريف الارتباط لتحسين تجربتك وتحليل حركة المرور على الموقع وتقديم محتوى مخصص."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:202
+msgid "Weekly newsletter"
+msgstr "النشرة الأسبوعية"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:293
 msgid "weeks"
 msgstr "أسابيع"
@@ -5475,6 +5538,10 @@ msgstr "الرمز خاطئ. بقيت {attemptsLeft} محاولات."
 msgid "Yes"
 msgstr "نعم"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:51
+msgid "You already have a template with that name."
+msgstr "لديك قالب بهذا الاسم بالفعل."
+
 #: app/components/admin-ban-user-dialog.tsx:90
 msgid "You are about to ban <0>{displayName}</0> ({userEmail}). This will prevent them from accessing the application."
 msgstr "أنت على وشك حظر <0>{displayName}</0> ({userEmail}). سيمنع هذا وصولهم إلى التطبيق."
@@ -5483,12 +5550,16 @@ msgstr "أنت على وشك حظر <0>{displayName}</0> ({userEmail}). سيمن
 msgid "You are impersonating <0>{targetName}</0>"
 msgstr "أنت تنتحل شخصية <0>{targetName}</0>"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:48
+msgid "You can keep up to 100 templates. Delete one to save another."
+msgstr "يمكنك الاحتفاظ بما يصل إلى 100 قالب. احذف قالبًا لحفظ آخر."
+
 #: app/routes/_admin+/_layout.tsx:70
 #: app/routes/_admin+/cache.tsx:928
 msgid "You don't have permission to access this admin area."
 msgstr "ليس لديك إذن للوصول إلى منطقة المدير هذه."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:201
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:205
 msgid "Your email design has changes that haven't been saved. Leaving now will lose them."
 msgstr "تصميم بريدك يحتوي على تغييرات لم تُحفظ. المغادرة الآن ستفقدها."
 
@@ -5499,3 +5570,11 @@ msgstr "تحديثك الحصري"
 #: app/routes/_admin+/feedback_.$requestId.tsx:244
 msgid "Your reply"
 msgstr "ردك"
+
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:211
+msgid "Your saved templates"
+msgstr "قوالبك المحفوظة"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:255
+msgid "Your templates"
+msgstr "قوالبك"

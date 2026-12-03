@@ -28,6 +28,10 @@ import {
 } from '#app/components/media-library/media-library-picker.tsx'
 import { resolveEmailBrandingForOrg } from '#app/utils/email-branding.server.ts'
 import {
+	previewEmail,
+	resolveBlockImageUrls,
+} from '#app/utils/email/designer.server.ts'
+import {
 	ORG_PERMISSIONS,
 	requireUserWithOrganizationPermission,
 } from '#app/utils/organization/permissions.server.ts'
@@ -75,6 +79,9 @@ function EmailDesignerField({ orgSlug }: { orgSlug: string }) {
 				onChooseImageFromLibrary={orgSlug ? handleChooseImage : undefined}
 				// Sent broadcast emails carry a signed unsubscribe link.
 				unsubscribeLinkPreview
+				templatesEndpoint={
+					orgSlug ? `/${orgSlug}/marketing/templates/designer` : undefined
+				}
 			/>
 			{orgSlug ? (
 				<MediaLibraryPicker
@@ -120,40 +127,12 @@ export async function action({ request, params }: ActionFunctionArgs) {
 	const intent = formData.get('intent')
 	const baseUrl = getDomainUrl(request)
 
-	function resolveBlockImageUrls(
-		emailBlocks: EmailBlock[],
-		originUrl: string,
-	): EmailBlock[] {
-		return emailBlocks.map((block) => {
-			if (
-				block.type === 'image' &&
-				typeof block.config?.url === 'string' &&
-				!block.config.url.startsWith('http://') &&
-				!block.config.url.startsWith('https://')
-			) {
-				return {
-					...block,
-					config: {
-						...block.config,
-						url: `${originUrl}${block.config.url.startsWith('/') ? '' : '/'}${block.config.url}`,
-					},
-				}
-			}
-			return block
-		})
-	}
-
 	if (intent === 'email_preview') {
-		const branding = await resolveEmailBrandingForOrg(orgId)
-		const blocks = resolveBlockImageUrls(
-			normalizeEmailBlocks(formData.get('blocks')),
-			baseUrl,
-		)
-		const { html } = await renderMarketingEmail({
-			blocks,
-			theme: branding,
-			socials: branding.socials,
+		const { html } = await previewEmail({
+			organizationId: orgId,
+			blocks: formData.get('blocks'),
 			subject: String(formData.get('subject') || ''),
+			baseUrl,
 		})
 		return { html }
 	}

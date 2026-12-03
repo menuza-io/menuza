@@ -5105,3 +5105,45 @@ export const IndexNowPing = sqliteTable(
 		}),
 	],
 )
+
+/**
+ * An organization's own saved email layouts for broadcasts and automations.
+ * Control plane only: a template is a name and the designer's blocks, never an
+ * audience, coupon or schedule, and it holds no customer data.
+ */
+export const MarketingEmailTemplate = sqliteTable(
+	'MarketingEmailTemplate',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		name: text().notNull(),
+		// `emailBlocksSchema` JSON (`@repo/common/email-blocks`).
+		blocks: text().notNull(),
+		createdById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		// One name per organization (`template_name_taken`).
+		uniqueIndex('MarketingEmailTemplate_organizationId_name_key').on(
+			table.organizationId,
+			table.name,
+		),
+	],
+)

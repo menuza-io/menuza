@@ -46,6 +46,8 @@ export type EmailDesignOverlayProps = {
 	 * placeholder, never a signed link). Tenant broadcasts and journey emails.
 	 */
 	unsubscribeLinkPreview?: boolean
+	/** The designer resource route for saved templates (see the editor). */
+	templatesEndpoint?: string
 }
 
 /**
@@ -70,6 +72,7 @@ export function EmailDesignOverlay({
 	className,
 	onChooseImageFromLibrary,
 	unsubscribeLinkPreview,
+	templatesEndpoint,
 }: EmailDesignOverlayProps) {
 	const { _ } = useLingui()
 	const [draft, setDraft] = useState<EmailBlock[]>(initialBlocks)
@@ -186,6 +189,7 @@ export function EmailDesignOverlay({
 							className="h-full min-h-0 flex-1"
 							onChooseImageFromLibrary={onChooseImageFromLibrary}
 							unsubscribeLinkPreview={unsubscribeLinkPreview}
+							templatesEndpoint={templatesEndpoint}
 						/>
 					</div>
 				</DialogContent>

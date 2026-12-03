@@ -571,6 +571,10 @@ msgstr "{count, plural, one {أرسلت عدة رموز مؤخرًا. حاول �
 msgid "{count} need follow-up"
 msgstr "{count} بحاجة إلى متابعة"
 
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:348
+msgid "{count} of {limit} templates"
+msgstr "{count} من {limit} قالب"
+
 #: app/components/website/hero-video-maker.tsx:485
 msgid "{count} of {min} to {max} chosen"
 msgstr "تم اختيار {count} من {min} إلى {max}"
@@ -2134,7 +2138,7 @@ msgstr "أضف عضوًا آخر إلى الفريق لبدء محادثة."
 msgid "Add answers"
 msgstr "إضافة إجابات"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:182
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:161
 msgid "Add at least one email block"
 msgstr "أضف كتلة بريد إلكتروني واحدة على الأقل"
 
@@ -2230,7 +2234,7 @@ msgstr "إضافة رابط"
 msgid "Add meal break"
 msgstr "إضافة استراحة وجبة"
 
-#: app/components/app-sidebar.tsx:648
+#: app/components/app-sidebar.tsx:655
 msgid "Add members"
 msgstr "إضافة أعضاء"
 
@@ -2611,7 +2615,7 @@ msgid "After {days} days"
 msgstr "بعد {days} يوم"
 
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:118
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:622
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:629
 msgid "After a delay"
 msgstr "بعد مهلة"
 
@@ -2812,7 +2816,7 @@ msgstr "جميع مبيعات مكان العمل هذا طلبات عبر ال�
 msgid "All organization members can view this note"
 msgstr "يمكن لجميع أعضاء المنظمة عرض هذه الملاحظة"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:372
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:379
 msgid "All pages"
 msgstr "كل الصفحات"
 
@@ -2981,7 +2985,7 @@ msgstr "المنظمة هي مساحة عمل حيث تجمع الفرق وتن�
 msgid "An unregistered application is requesting access to your organization data"
 msgstr "يطلب تطبيق غير مسجّل الوصول إلى بيانات مؤسستك"
 
-#: app/components/app-sidebar.tsx:443
+#: app/components/app-sidebar.tsx:450
 #: app/components/workspace-breadcrumb.tsx:58
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:63
 msgid "Analytics"
@@ -2995,7 +2999,7 @@ msgstr "التحليلات والتتبع"
 msgid "Announcement actions"
 msgstr "إجراءات الإعلان"
 
-#: app/components/app-sidebar.tsx:459
+#: app/components/app-sidebar.tsx:466
 #: app/components/command-menu.tsx:149
 #: app/components/workspace-breadcrumb.tsx:59
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:101
@@ -3114,7 +3118,7 @@ msgstr "تم إنشاء مفتاح API"
 msgid "API Keys"
 msgstr "مفاتيح API"
 
-#: app/components/app-sidebar.tsx:675
+#: app/components/app-sidebar.tsx:682
 msgid "App header"
 msgstr "ترويسة التطبيق"
 
@@ -3539,7 +3543,7 @@ msgstr "تم نشر الأتمتة وتفعيلها!"
 msgid "Automation saved successfully"
 msgstr "تم حفظ الأتمتة بنجاح"
 
-#: app/components/app-sidebar.tsx:350
+#: app/components/app-sidebar.tsx:357
 #: app/components/command-menu.tsx:105
 #: app/components/workspace-breadcrumb.tsx:44
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:111
@@ -3609,6 +3613,7 @@ msgstr "المتوسط/يوم"
 msgid "B&W"
 msgstr "أبيض وأسود"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:217
 #: app/components/billing/cancel-request-form.tsx:300
 #: app/components/hiring/job-editor.tsx:398
 #: app/components/kiosk/kiosk-screens.tsx:264
@@ -3746,7 +3751,7 @@ msgstr "الوصول التجريبي"
 msgid "Billed monthly"
 msgstr "الفوترة الشهرية"
 
-#: app/components/app-sidebar.tsx:538
+#: app/components/app-sidebar.tsx:545
 #: app/components/command-menu.tsx:366
 #: app/components/workspace-breadcrumb.tsx:67
 msgid "Billing"
@@ -3772,7 +3777,7 @@ msgstr "منع تسجيل الحضور المبكر جدًا"
 msgid "Block types"
 msgstr "أنواع الكتل"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:249
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:266
 msgid "Blocks"
 msgstr "الكتل"
 
@@ -3817,7 +3822,7 @@ msgstr "تم شراؤه عبر Menuza"
 msgid "Branch on whether you're open right now."
 msgstr "التفرع حسب ما إذا كنت مفتوحًا الآن."
 
-#: app/components/app-sidebar.tsx:450
+#: app/components/app-sidebar.tsx:457
 #: app/components/website/branding-panel.tsx:291
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5487
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5488
@@ -3934,6 +3939,10 @@ msgstr "البثّات"
 msgid "Broadcasts & automations"
 msgstr "البثّات والأتمتة"
 
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:296
+msgid "Broadcasts and automations already made from it keep their design."
+msgstr "تحتفظ الرسائل الجماعية والأتمتة التي أُنشئت منه بتصميمها."
+
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:188
 msgid "Broadcasts, automations, and performance at a glance."
 msgstr "البثّات والأتمتة والأداء في لمحة واحدة."
@@ -4032,18 +4041,18 @@ msgstr "إعدادات نوع النشاط التجاري"
 
 #: ../../packages/marketing/src/components/email/block-meta.ts:38
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3801
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:894
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:901
 msgid "Button"
 msgstr "الزر"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:300
 #: app/components/website/create-form-dialog.tsx:258
 #: app/components/website/form-builder-sidebar.tsx:989
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:562
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:569
 msgid "Button label"
 msgstr "نص الزر"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:573
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:580
 msgid "Button link"
 msgstr "رابط الزر"
 
@@ -4215,7 +4224,7 @@ msgstr "يسمع المتصلون كل خطوة بالترتيب. تنتظر ق�
 msgid "Calling…"
 msgstr "جارٍ الاتصال…"
 
-#: app/components/app-sidebar.tsx:375
+#: app/components/app-sidebar.tsx:382
 #: app/components/command-menu.tsx:122
 #: app/components/workspace-breadcrumb.tsx:46
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:49
@@ -4285,7 +4294,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
 #: ../../packages/marketing/src/components/campaign-form.tsx:165
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:168
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/chat/chat-compose-dialog.tsx:411
 #: app/components/chat/chat-composer.tsx:350
 #: app/components/chat/chat-view.tsx:1021
@@ -4365,6 +4374,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/website/translate-provider.tsx:258
 #: app/routes/_app+/$orgSlug_+/customers.tsx:830
 #: app/routes/_app+/$orgSlug_+/marketing+/print.new.tsx:213
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:276
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:478
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1103
 #: app/routes/_app+/$orgSlug_+/media.tsx:2634
@@ -4750,7 +4760,7 @@ msgstr "المعاملات مفعلة"
 msgid "Chat"
 msgstr "الدردشة"
 
-#: app/components/app-sidebar.tsx:502
+#: app/components/app-sidebar.tsx:509
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:79
 msgid "Chat channels"
 msgstr "قنوات الدردشة"
@@ -5455,6 +5465,7 @@ msgid "Clocked out, {firstName}"
 msgstr "تم تسجيل انصرافك، {firstName}"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
+#: ../../packages/marketing/src/components/email/email-templates.tsx:329
 #: app/components/chat/chat-group-settings-dialog.tsx:181
 #: app/components/hiring/job-editor.tsx:923
 #: app/components/kiosk/kiosk-chrome.tsx:255
@@ -5463,6 +5474,7 @@ msgstr "تم تسجيل انصرافك، {firstName}"
 #: app/components/staff/kiosk-manager.tsx:792
 #: app/components/staff/timesheets/card-sheet.tsx:275
 #: app/components/website/hero-video-maker.tsx:464
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:244
 #: app/routes/_app+/$orgSlug_+/media.tsx:2582
 msgid "Close"
 msgstr "إغلاق"
@@ -5471,7 +5483,7 @@ msgstr "إغلاق"
 msgid "Close a live job before deleting it."
 msgstr "أغلق الوظيفة المنشورة قبل حذفها."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:136
 msgid "Close email design"
 msgstr "إغلاق تصميم البريد"
 
@@ -5541,7 +5553,7 @@ msgstr "تم إرسال الرمز. تنتهي صلاحيته خلال 10 دقا
 msgid "Collaborator visibility and access control."
 msgstr "رؤية المتعاونين والتحكم في الوصول."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:745
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:752
 msgid "Collect a contact (optional)"
 msgstr "جمع وسيلة تواصل (اختياري)"
 
@@ -5965,7 +5977,7 @@ msgstr "الاتصالات"
 
 #: app/components/hiring/candidate-sheet.tsx:371
 #: app/components/website/create-form-dialog.tsx:111
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:879
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:886
 msgid "Contact"
 msgstr "اتصل"
 
@@ -5995,7 +6007,7 @@ msgstr "اتصل بالدعم"
 msgid "Contact support for pricing"
 msgstr "اتصل بالدعم للحصول على الأسعار"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:748
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:755
 msgid "Contact to collect"
 msgstr "وسيلة التواصل المطلوب جمعها"
 
@@ -6388,7 +6400,7 @@ msgstr "رمز الدولة"
 msgid "Coupon"
 msgstr "القسيمة"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:488
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:495
 msgid "Coupon (optional)"
 msgstr "قسيمة (اختياري)"
 
@@ -7136,6 +7148,8 @@ msgstr "وحدة التأخير مطلوبة."
 #: app/components/staff/schedule/templates-dialog.tsx:250
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:473
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:194
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:218
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:310
 #: app/routes/_app+/$orgSlug_+/media.tsx:2597
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1053
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1128
@@ -7144,7 +7158,7 @@ msgstr "وحدة التأخير مطلوبة."
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:527
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:606
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:684
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:842
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:849
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1050
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1572
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1618
@@ -7341,13 +7355,17 @@ msgstr "حذف هذه الوظيفة؟"
 msgid "Delete this note?"
 msgstr "حذف هذه الملاحظة؟"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:837
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:844
 msgid "Delete this popup?"
 msgstr "حذف هذه النافذة؟"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:176
 msgid "Delete this post?"
 msgstr "هل تريد حذف هذا المنشور؟"
+
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:293
+msgid "Delete this template?"
+msgstr "حذف هذا القالب؟"
 
 #: app/components/staff/timesheets/card-sheet.tsx:429
 msgid "Delete this time card?"
@@ -7437,6 +7455,10 @@ msgstr "إلغاء تحديد الكل"
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:318
 msgid "Design"
 msgstr "التصميم"
+
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:341
+msgid "Design an email, then choose Templates, Save this design as a template."
+msgstr "صمّم رسالة بريد إلكتروني، ثم اختر القوالب ثم احفظ هذا التصميم كقالب."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:55
 msgid "Design branded posters, flyers and signs, and download a print-ready PDF for free."
@@ -7563,7 +7585,7 @@ msgstr "تعطيل"
 msgid "Disable 2FA"
 msgstr "تعطيل المصادقة الثنائية"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:218
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:222
 #: app/components/save-bar.tsx:345
 #: app/components/website/hero-video-maker.tsx:443
 msgid "Discard"
@@ -7573,7 +7595,7 @@ msgstr "تجاهل"
 msgid "Discard and switch"
 msgstr "تجاهل والتبديل"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:198
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:202
 #: app/components/staff/labor-policy-editor.tsx:280
 msgid "Discard unsaved changes?"
 msgstr "تجاهل التغييرات غير المحفوظة؟"
@@ -7825,7 +7847,7 @@ msgstr "مسودة"
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:537
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6237
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:138
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:466
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:473
 msgid "Draft"
 msgstr "مسودة"
 
@@ -7906,7 +7928,7 @@ msgstr "اسحب المؤشر للمقارنة."
 msgid "Drag to move"
 msgstr "اسحب للنقل"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:125
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:131
 #: app/components/website/form-builder-sidebar.tsx:357
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
@@ -7949,6 +7971,7 @@ msgid "Due today"
 msgstr "مستحقة اليوم"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:453
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:209
 msgid "Duplicate"
 msgstr "تكرار"
 
@@ -8276,8 +8299,8 @@ msgstr "مؤهل لإعادة التوظيف."
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:758
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:883
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:765
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:890
 msgid "Email address"
 msgstr "البريد الإلكتروني"
 
@@ -8293,8 +8316,8 @@ msgstr "محتوى نص البريد الإلكتروني مطلوب."
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
 #: ../../packages/marketing/src/components/campaign-form.tsx:112
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:117
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:141
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
 msgstr "تصميم البريد"
 
@@ -9160,7 +9183,7 @@ msgstr "فشل التحقق باستخدام مفتاح المرور: {errorMess
 msgid "Failed to copy account ID"
 msgstr "فشل نسخ معرف الحساب"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:217
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:196
 msgid "Failed to create and dispatch campaign"
 msgstr "فشل إنشاء الحملة وإرسالها"
 
@@ -9594,7 +9617,7 @@ msgstr "التنسيق"
 msgid "Former member"
 msgstr "عضو سابق"
 
-#: app/components/app-sidebar.tsx:438
+#: app/components/app-sidebar.tsx:445
 #: app/components/command-menu.tsx:148
 #: app/components/workspace-breadcrumb.tsx:57
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:48
@@ -9714,7 +9737,7 @@ msgstr "دوام كامل"
 msgid "Full width"
 msgstr "عرض كامل"
 
-#: app/components/app-sidebar.tsx:481
+#: app/components/app-sidebar.tsx:488
 #: app/components/phone-agent/vertical-labels.ts:27
 #: app/components/phone-agent/vertical-labels.ts:39
 #: app/components/workspace-breadcrumb.tsx:62
@@ -9725,7 +9748,7 @@ msgstr "عام"
 msgid "General manager"
 msgstr "المدير العام"
 
-#: app/components/app-sidebar.tsx:428
+#: app/components/app-sidebar.tsx:435
 #: app/components/settings/cards/organization/general-settings-card.tsx:65
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:41
 msgid "General Settings"
@@ -9785,12 +9808,12 @@ msgstr "احصل على نطاق"
 msgid "Get a new price"
 msgstr "الحصول على سعر جديد"
 
-#: app/components/app-sidebar.tsx:640
+#: app/components/app-sidebar.tsx:647
 msgid "Get chrome extension"
 msgstr "احصل على إضافة كروم"
 
 #: app/components/app-sidebar.tsx:167
-#: app/components/app-sidebar.tsx:655
+#: app/components/app-sidebar.tsx:662
 #: app/components/help/help-context.tsx:52
 msgid "Get help"
 msgstr "احصل على المساعدة"
@@ -9827,7 +9850,7 @@ msgid "Give away {when}"
 msgstr "التخلي عن {when}"
 
 #: app/components/app-sidebar.tsx:175
-#: app/components/app-sidebar.tsx:663
+#: app/components/app-sidebar.tsx:670
 #: app/components/core/feedback-modal.tsx:69
 msgid "Give feedback"
 msgstr "إرسال ملاحظات"
@@ -9847,6 +9870,10 @@ msgstr "أعطِ الجهاز اسمًا، مثل «الكاونتر الأما�
 #: app/components/staff/kiosk-manager.tsx:827
 msgid "Give the tablet a name."
 msgstr "أعطِ الجهاز اسمًا."
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:55
+msgid "Give the template a name of up to 80 characters."
+msgstr "أدخل اسمًا للقالب لا يزيد عن 80 حرفًا."
 
 #: app/components/staff/schedule/templates-dialog.tsx:156
 #: app/utils/staffing/onboarding-view.ts:210
@@ -10247,7 +10274,7 @@ msgid "Hired."
 msgstr "تم التوظيف."
 
 #: ../../packages/reports/src/ui/report-labels.ts:83
-#: app/components/app-sidebar.tsx:415
+#: app/components/app-sidebar.tsx:422
 #: app/components/command-menu.tsx:137
 #: app/components/roles/tenant-role-access-manager.tsx:399
 #: app/components/workspace-breadcrumb.tsx:37
@@ -10320,7 +10347,7 @@ msgid "Home"
 msgstr "الرئيسية"
 
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:807
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:373
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:380
 msgid "Home page"
 msgstr "الصفحة الرئيسية"
 
@@ -10592,7 +10619,7 @@ msgstr "صورة"
 msgid "Image added to your media library"
 msgstr "تمت إضافة الصورة إلى مكتبة الوسائط"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:587
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:594
 msgid "Image address (optional)"
 msgstr "عنوان الصورة (اختياري)"
 
@@ -10839,7 +10866,7 @@ msgstr "تفعيل Checkout.com فورًا (محاكاة)"
 msgid "Instantly enable Stripe (mock)"
 msgstr "تفعيل Stripe فورًا (محاكاة)"
 
-#: app/components/app-sidebar.tsx:509
+#: app/components/app-sidebar.tsx:516
 #: app/components/settings/cards/organization/integrations-card.tsx:101
 #: app/components/workspace-breadcrumb.tsx:65
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1035
@@ -11211,7 +11238,7 @@ msgstr "الإبقاء على المنطقة الحالية"
 msgid "Keep dishware"
 msgstr "الاحتفاظ بالأواني"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:209
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:213
 #: app/components/staff/labor-policy-editor.tsx:291
 msgid "Keep editing"
 msgstr "متابعة التعديل"
@@ -11222,6 +11249,7 @@ msgstr "متابعة التعديل"
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:1023
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:186
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:363
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:304
 msgid "Keep it"
 msgstr "إبقاؤه"
 
@@ -11367,7 +11395,7 @@ msgid "Label calls to find them later. With automatic tagging on, the agent appl
 msgstr "صنّف المكالمات بوسوم لتجدها لاحقًا. عند تفعيل الوسم التلقائي، يطبّق الوكيل الوسم عندما يتطابق الوصف مع المكالمة."
 
 #: ../../packages/reports/src/ui/report-labels.ts:82
-#: app/components/app-sidebar.tsx:410
+#: app/components/app-sidebar.tsx:417
 #: app/components/command-menu.tsx:136
 #: app/components/staff/labor/labor-page.tsx:211
 #: app/components/staff/labor/labor-page.tsx:240
@@ -11684,7 +11712,7 @@ msgstr "غادر في {leftOn}"
 msgid "Left the team"
 msgstr "غادر الفريق"
 
-#: app/components/app-sidebar.tsx:529
+#: app/components/app-sidebar.tsx:536
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:172
 msgid "Legal"
 msgstr "قانوني"
@@ -12529,7 +12557,7 @@ msgstr "تعليمات إعداد MCP OAuth"
 msgid "MCP server"
 msgstr "خادم MCP"
 
-#: app/components/app-sidebar.tsx:519
+#: app/components/app-sidebar.tsx:526
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1369
 msgid "MCP Server"
 msgstr "خادم MCP"
@@ -12594,7 +12622,7 @@ msgstr "عضو"
 msgid "members"
 msgstr "أعضاء"
 
-#: app/components/app-sidebar.tsx:486
+#: app/components/app-sidebar.tsx:493
 #: app/components/chat/chat-group-settings-dialog.tsx:83
 #: app/components/organization-members.tsx:169
 #: app/components/roles/tenant-role-access-manager.tsx:1148
@@ -12616,7 +12644,7 @@ msgstr "يعرف الأعضاء بكل رد جديد داخل التطبيق، �
 msgid "Members who created the most notes."
 msgstr "الأعضاء الذين أنشأوا أكبر عدد من الملاحظات."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:374
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:381
 msgid "Menu pages"
 msgstr "صفحات القائمة"
 
@@ -12649,7 +12677,7 @@ msgstr "طلب دعم Menuza التأكد من أنك أنت"
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:415
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:632
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:667
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:518
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:525
 msgid "Message"
 msgstr "الرسالة"
 
@@ -12669,7 +12697,7 @@ msgstr "إجراءات الرسالة"
 msgid "Message composer"
 msgstr "محرر الرسائل"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:196
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:175
 msgid "Message content is required"
 msgstr "محتوى الرسالة مطلوب"
 
@@ -13029,7 +13057,7 @@ msgstr "طلبات الدعم الخاصة بي"
 msgid "Name"
 msgstr "الاسم"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:476
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:483
 msgid "Name (only you see it)"
 msgstr "الاسم (تراه أنت فقط)"
 
@@ -13181,7 +13209,7 @@ msgid "New blocks are added at the bottom of the dashboard."
 msgstr "تُضاف الكتل الجديدة في أسفل لوحة التحكم."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:95
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:234
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:213
 msgid "New broadcast"
 msgstr "بث جديد"
 
@@ -13566,7 +13594,7 @@ msgstr "لا توجد جهات اتصال بعد."
 msgid "No content yet"
 msgstr "لا يوجد محتوى بعد"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:498
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:505
 msgid "No coupon"
 msgstr "بدون قسيمة"
 
@@ -14001,6 +14029,10 @@ msgstr "لا دليل للمبيعات"
 msgid "No sales to compare"
 msgstr "لا مبيعات للمقارنة"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:259
+msgid "No saved templates yet. Design an email, then choose Save as template."
+msgstr "لا توجد قوالب محفوظة بعد. صمّم رسالة بريد إلكتروني، ثم اختر «حفظ كقالب»."
+
 #: app/components/hiring/applicant-labels.ts:86
 msgid "No screening questions"
 msgstr "لا توجد أسئلة فرز"
@@ -14021,7 +14053,7 @@ msgstr "لا توجد ورديات منشورة لهذه التواريخ. عن�
 msgid "No shifts have been planned for this week."
 msgstr "لم يتم تخطيط أي ورديات لهذا الأسبوع."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:757
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:764
 msgid "No signup"
 msgstr "بدون تسجيل"
 
@@ -14061,6 +14093,10 @@ msgstr "لا توجد وسوم بعد"
 #: app/components/chat/chat-compose-dialog.tsx:209
 msgid "No teammates available"
 msgstr "لا يوجد زملاء متاحون"
+
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:339
+msgid "No templates yet"
+msgstr "لا توجد قوالب بعد"
 
 #: app/components/staff/schedule/templates-dialog.tsx:270
 msgid "No templates yet. Save a week you like and it will show up here."
@@ -14644,7 +14680,7 @@ msgstr "إشعار فقط"
 msgid "Notification Preferences"
 msgstr "تفضيلات الإشعارات"
 
-#: app/components/app-sidebar.tsx:524
+#: app/components/app-sidebar.tsx:531
 #: app/components/workspace-breadcrumb.tsx:66
 msgid "Notifications"
 msgstr "الإشعارات"
@@ -14820,15 +14856,15 @@ msgstr "مرة في الشهر"
 msgid "Once it is paired, your team can clock in with a PIN. This takes about a minute."
 msgstr "بعد الربط، يمكن لفريقك تسجيل الحضور بالرقم السري. يستغرق ذلك دقيقة تقريبًا."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:667
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:674
 msgid "Once per day"
 msgstr "مرة في اليوم"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:666
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:673
 msgid "Once per session"
 msgstr "مرة في الجلسة"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:668
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:675
 msgid "Once per week"
 msgstr "مرة في الأسبوع"
 
@@ -14934,7 +14970,7 @@ msgstr "يمكن قفل البطاقات المعتمدة أو إعادة فتح
 msgid "Only members with the “Read restricted form responses” permission can open or export the responses, including ones already received. Others see that the form exists and how many responses it has."
 msgstr "يمكن فقط للأعضاء الذين لديهم صلاحية «قراءة ردود النماذج المقيّدة» فتح الردود أو تصديرها، بما فيها التي وصلت سابقاً. يرى الآخرون أن النموذج موجود وعدد ردوده."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:669
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:676
 msgid "Only once, ever"
 msgstr "مرة واحدة فقط"
 
@@ -15464,7 +15500,7 @@ msgstr "أخرى"
 msgid "Other integrations"
 msgstr "تكاملات أخرى"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:375
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:382
 msgid "Other pages"
 msgstr "صفحات أخرى"
 
@@ -15620,13 +15656,13 @@ msgstr "عنوان الصفحة"
 msgid "Page URL"
 msgstr "رابط الصفحة"
 
-#: app/components/app-sidebar.tsx:433
+#: app/components/app-sidebar.tsx:440
 #: app/components/command-menu.tsx:147
 #: app/components/workspace-breadcrumb.tsx:56
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:53
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:440
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:721
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:675
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:682
 msgid "Pages"
 msgstr "الصفحات"
 
@@ -16052,7 +16088,7 @@ msgstr "في الأسبوع"
 msgid "Per year"
 msgstr "في السنة"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:635
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:642
 msgid "Percent of the page"
 msgstr "نسبة من الصفحة"
 
@@ -16136,7 +16172,7 @@ msgstr "الهاتف"
 msgid "Phone (with country code)"
 msgstr "الهاتف (مع رمز الدولة)"
 
-#: app/components/app-sidebar.tsx:369
+#: app/components/app-sidebar.tsx:376
 #: app/components/command-menu.tsx:115
 #: app/components/phone-agent/settings-nav.tsx:68
 #: app/components/workspace-breadcrumb.tsx:15
@@ -16164,8 +16200,8 @@ msgid "Phone links only work on devices that can place phone calls."
 msgstr "تعمل روابط الهاتف فقط على الأجهزة القادرة على إجراء مكالمات هاتفية."
 
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:534
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:759
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:884
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:766
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:891
 #: app/utils/website/field-types.ts:49
 #: app/utils/website/field-types.ts:52
 msgid "Phone number"
@@ -16283,7 +16319,8 @@ msgstr "اختر تصميمًا أدناه لتحويله إلى مطبوعة."
 msgid "Pick a field to add to your form."
 msgstr "اختر حقلاً لإضافته إلى نموذجك."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:180
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:188
+#: ../../packages/marketing/src/components/email/email-templates.tsx:243
 msgid "Pick a layout, then customize the blocks."
 msgstr "اختر تخطيطًا ثم خصّص الكتل."
 
@@ -16617,11 +16654,11 @@ msgid "Popup"
 msgstr "نافذة منبثقة"
 
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:88
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:457
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:464
 msgid "Popups"
 msgstr "النوافذ المنبثقة"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:704
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:711
 msgid "Popups never show on checkout, payment, account or booking management pages. Only one popup shows per page view."
 msgstr "لا تظهر النوافذ المنبثقة أبداً في صفحات الدفع أو الحساب أو إدارة الحجز. تظهر نافذة واحدة فقط لكل زيارة صفحة."
 
@@ -16790,10 +16827,11 @@ msgstr "الضغط على 0 لن يصل إلى أي أحد حتى تضبط رق�
 
 #: app/components/social/post-composer.tsx:361
 #: app/components/staff/schedule/recommend-dialog.tsx:241
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:187
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:686
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6335
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:850
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:854
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:857
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:861
 msgid "Preview"
 msgstr "معاينة"
 
@@ -16894,7 +16932,7 @@ msgstr "طلبات الطباعة"
 msgid "Print proof"
 msgstr "بروفة الطباعة"
 
-#: app/components/app-sidebar.tsx:362
+#: app/components/app-sidebar.tsx:369
 #: app/components/command-menu.tsx:106
 #: app/components/command-menu.tsx:110
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:46
@@ -17046,7 +17084,7 @@ msgstr "الوصول العام"
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:552
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:581
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6349
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:830
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:837
 msgid "Publish"
 msgstr "نشر"
 
@@ -17121,7 +17159,7 @@ msgstr "انشر موقعك أولًا."
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:535
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6235
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:136
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:464
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:471
 msgid "Published"
 msgstr "منشور"
 
@@ -17511,7 +17549,7 @@ msgstr "نوع إعادة التوجيه"
 msgid "Redirected"
 msgstr "تمت إعادة التوجيه"
 
-#: app/components/app-sidebar.tsx:466
+#: app/components/app-sidebar.tsx:473
 #: app/components/command-menu.tsx:150
 #: app/components/workspace-breadcrumb.tsx:60
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:112
@@ -17772,7 +17810,7 @@ msgstr "إزالة الوصول من جميع الأجهزة عدا هذا ال�
 msgid "Remove any default record that points the same name at a parking page, so only one record is left for it."
 msgstr "احذف أي سجل افتراضي يوجّه الاسم نفسه إلى صفحة ركن، حتى يبقى سجل واحد فقط لهذا الاسم."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:160
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 #: app/components/dashboard/dashboard-block-frame.tsx:51
 #: app/components/dashboard/dashboard-block-frame.tsx:52
@@ -17959,12 +17997,18 @@ msgid "Removing…"
 msgstr "جارٍ الإزالة…"
 
 #: app/components/dashboard/dashboard-options-menu.tsx:132
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:200
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:283
 msgid "Rename"
 msgstr "إعادة تسمية"
 
 #: app/components/dashboard/dashboard-options-menu.tsx:151
 msgid "Rename dashboard"
 msgstr "إعادة تسمية لوحة التحكم"
+
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:254
+msgid "Rename template"
+msgstr "إعادة تسمية القالب"
 
 #: ../../packages/marketing/src/components/email/email-preview.tsx:127
 msgid "Rendering…"
@@ -18455,7 +18499,7 @@ msgstr "اسم الدور"
 msgid "Roles"
 msgstr "الأدوار"
 
-#: app/components/app-sidebar.tsx:493
+#: app/components/app-sidebar.tsx:500
 #: app/components/workspace-breadcrumb.tsx:64
 msgid "Roles & access"
 msgstr "الأدوار والصلاحيات"
@@ -18689,7 +18733,7 @@ msgstr "المملكة العربية السعودية"
 msgid "Saudi Arabia (KSA)"
 msgstr "المملكة العربية السعودية (KSA)"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/components/chat/chat-message.tsx:222
 #: app/components/dashboard/dashboard-options-menu.tsx:153
@@ -18712,7 +18756,7 @@ msgstr "المملكة العربية السعودية (KSA)"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2650
 #: app/routes/_app+/$orgSlug_+/notes-kanban-board.tsx:863
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:458
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:813
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:820
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:339
 msgid "Save"
 msgstr "حفظ"
@@ -18742,6 +18786,10 @@ msgstr "حفظ وتحديث البروفة"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2935
 msgid "Save as copy"
 msgstr "حفظ كنسخة"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:184
+msgid "Save as template"
+msgstr "حفظ كقالب"
 
 #: app/components/settings/cards/organization/consent-banner-card.tsx:167
 msgid "Save banner setting"
@@ -18834,6 +18882,7 @@ msgstr "حفظ السجل"
 #~ msgid "Save settings"
 #~ msgstr "حفظ الإعدادات"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:226
 #: app/components/staff/onboarding/template-editor.tsx:94
 #: app/components/staff/schedule/templates-dialog.tsx:305
 msgid "Save template"
@@ -18855,6 +18904,10 @@ msgstr "احفظ الرحلة أولاً قبل تشغيل محفّزات الا
 msgid "Save these codes now!"
 msgstr "احفظ هذه الرموز الآن!"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:326
+msgid "Save this design as a template"
+msgstr "حفظ هذا التصميم كقالب"
+
 #: app/components/staff/schedule/templates-dialog.tsx:191
 msgid "Save this week"
 msgstr "حفظ هذا الأسبوع"
@@ -18871,7 +18924,7 @@ msgstr "احفظ تغييراتك قبل الإغلاق."
 msgid "Save. It can take up to {minutes} minutes (sometimes longer) to take effect."
 msgstr "احفظ. قد يستغرق التطبيق حتى {minutes} دقيقة (وأحيانًا أكثر)."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:154
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:157
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:95
 #: app/components/settings/cards/organization/email-sending-card.tsx:131
 #: app/components/website/domain/registered-panel.tsx:28
@@ -18915,6 +18968,10 @@ msgstr "تم الحفظ."
 msgid "Saved. It is on your home page now."
 msgstr "تم الحفظ. أصبح الآن في صفحتك الرئيسية."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:187
+msgid "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
+msgstr "يحفظ هذا التخطيط للمرة القادمة. يحتفظ القالب بالكتل فقط: دون جمهور أو قسيمة أو جدولة."
+
 #: app/routes/_app+/$orgSlug_+/media.tsx:1972
 msgid "Saving as new copy…"
 msgstr "جارٍ الحفظ كنسخة جديدة…"
@@ -18936,7 +18993,7 @@ msgstr "جارٍ حفظ مسودة الرحلة الجديدة..."
 msgid "Saving..."
 msgstr "جارٍ الحفظ..."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:95
 #: app/components/hiring/interview-dialog.tsx:283
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:493
@@ -19013,7 +19070,7 @@ msgstr "امسح الرمز بكاميرا هذا الجهاز اللوحي، أ
 msgid "Scan this domain"
 msgstr "فحص هذا النطاق"
 
-#: app/components/app-sidebar.tsx:405
+#: app/components/app-sidebar.tsx:412
 #: app/components/command-menu.tsx:135
 #: app/components/hiring/interview-dialog.tsx:287
 #: app/components/my-schedule/my-schedule-page.tsx:187
@@ -19277,7 +19334,7 @@ msgstr "ابحث في تصاميمك على Canva"
 msgid "Search..."
 msgstr "البحث..."
 
-#: app/components/app-sidebar.tsx:714
+#: app/components/app-sidebar.tsx:721
 msgid "Search…"
 msgstr "بحث…"
 
@@ -19314,7 +19371,7 @@ msgstr "ثانوي"
 msgid "Secondary button"
 msgstr "الزر الثانوي"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:637
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:644
 msgid "Seconds"
 msgstr "ثوانٍ"
 
@@ -19582,7 +19639,7 @@ msgstr "إرسال رمز"
 msgid "Send a new code"
 msgstr "إرسال رمز جديد"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:235
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.new.tsx:214
 msgid "Send a one-time email or SMS to your audience."
 msgstr "أرسل بريداً إلكترونياً أو رسالة نصية لمرة واحدة إلى جمهورك."
 
@@ -19895,8 +19952,8 @@ msgstr "جارٍ الإعداد"
 msgid "Setting up DNS"
 msgstr "إعداد DNS"
 
-#: app/components/app-sidebar.tsx:380
-#: app/components/app-sidebar.tsx:473
+#: app/components/app-sidebar.tsx:387
+#: app/components/app-sidebar.tsx:480
 #: app/components/command-menu.tsx:345
 #: app/components/command-menu.tsx:378
 #: app/components/media-library/photo-studio-dialog.tsx:705
@@ -20088,7 +20145,7 @@ msgstr "تُشحن إلى عنوان في الولايات المتحدة. تر�
 msgid "Shipping"
 msgstr "الشحن"
 
-#: app/components/app-sidebar.tsx:514
+#: app/components/app-sidebar.tsx:521
 #: app/components/workspace-breadcrumb.tsx:68
 msgid "Shop"
 msgstr "المتجر"
@@ -20170,11 +20227,11 @@ msgstr "عرض التفاصيل"
 msgid "Show form title"
 msgstr "إظهار عنوان النموذج"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:713
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:720
 msgid "Show from"
 msgstr "العرض من"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:605
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:612
 msgid "Show it"
 msgstr "إظهارها"
 
@@ -20231,11 +20288,11 @@ msgstr "إظهار الموقع الإلكتروني"
 msgid "Show this banner on your public site"
 msgstr "إظهار هذا الشريط على موقعك العام"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:654
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:661
 msgid "Show to a visitor"
 msgstr "الإظهار للزائر"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:726
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:733
 msgid "Show until"
 msgstr "العرض حتى"
 
@@ -20462,7 +20519,7 @@ msgstr "حسابات التواصل الاجتماعي"
 msgid "Social links"
 msgstr "روابط التواصل الاجتماعي"
 
-#: app/components/app-sidebar.tsx:357
+#: app/components/app-sidebar.tsx:364
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:121
 #: app/routes/_app+/$orgSlug_+/marketing+/social._index.tsx:126
 msgid "Social media"
@@ -20598,6 +20655,7 @@ msgid "Something went wrong. Reload the page and try again."
 msgstr "حدث خطأ ما. أعد تحميل الصفحة وحاول مرة أخرى."
 
 #: ../../packages/ai/src/components/ai-chat.tsx:237
+#: ../../packages/marketing/src/components/email/email-templates.tsx:59
 #: app/components/hiring/job-editor.tsx:486
 #: app/utils/staffing/staff-errors.ts:51
 msgid "Something went wrong. Try again."
@@ -20645,7 +20703,7 @@ msgstr "وردية مقسّمة"
 msgid "Square"
 msgstr "مربع"
 
-#: app/components/app-sidebar.tsx:389
+#: app/components/app-sidebar.tsx:396
 #: app/components/command-menu.tsx:129
 #: app/components/roles/tenant-role-access-manager.tsx:296
 #: app/components/workspace-breadcrumb.tsx:16
@@ -20787,6 +20845,7 @@ msgstr "ابدأ ببضع كلمات"
 msgid "Start from a past week. Shifts keep their people when they can work them, and open up when they cannot."
 msgstr "ابدأ من أسبوع سابق. تحتفظ الورديات بأصحابها عندما يستطيعون العمل فيها، وتصبح شاغرة عندما لا يستطيعون."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:234
 #: app/components/roles/tenant-role-access-manager.tsx:701
 msgid "Start from a template"
 msgstr "البدء من قالب"
@@ -20839,7 +20898,7 @@ msgstr "بدء النقل"
 msgid "Start with a poster for your door or window."
 msgstr "ابدأ بملصق لبابك أو نافذتك."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:185
 msgid "Start with a template"
 msgstr "ابدأ بقالب"
 
@@ -20858,6 +20917,10 @@ msgstr "بدأ الدفع"
 #: app/components/staff/onboarding/onboarding-tab.tsx:135
 msgid "Starter checklist"
 msgstr "القائمة المبدئية"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:288
+msgid "Starters"
+msgstr "قوالب جاهزة"
 
 #: app/components/staff/timesheets/pay-period-dialog.tsx:176
 msgid "Starting date"
@@ -21381,7 +21444,7 @@ msgid "Teal"
 msgstr "فيروزي"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:93
-#: app/components/app-sidebar.tsx:395
+#: app/components/app-sidebar.tsx:402
 #: app/components/command-menu.tsx:133
 #: app/components/staff/schedule/day-timeline.tsx:475
 #: app/components/staff/schedule/week-grid.tsx:359
@@ -21489,8 +21552,10 @@ msgstr "أخبر فريقك"
 msgid "Tells them the position has been filled."
 msgstr "تخبرهم بأن الوظيفة قد شُغلت."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:195
 #: app/components/staff/onboarding/template-editor.tsx:101
 #: app/components/staff/schedule/templates-dialog.tsx:280
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:259
 msgid "Template name"
 msgstr "اسم القالب"
 
@@ -21503,7 +21568,10 @@ msgstr "تمت إزالة القالب."
 msgid "Template saved."
 msgstr "تم حفظ القالب."
 
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:280
+#: app/components/app-sidebar.tsx:350
 #: app/components/staff/schedule/templates-dialog.tsx:80
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:332
 msgid "Templates"
 msgstr "القوالب"
 
@@ -21611,7 +21679,7 @@ msgstr "اختبار هذه المسودة"
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:193
 #: app/components/social/post-composer.tsx:264
 #: app/components/website/link-inspector.tsx:644
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:551
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:558
 msgid "Text"
 msgstr "نص"
 
@@ -21749,7 +21817,7 @@ msgstr "انتهت صلاحية هذا الرمز. أرسل رمزًا جديد�
 msgid "That code is not right."
 msgstr "هذا الرمز غير صحيح."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:397
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:404
 msgid "That coupon cannot be used online right now. It must be active, usable on your website, inside its dates and not used up."
 msgstr "لا يمكن استخدام هذه القسيمة عبر الإنترنت الآن. يجب أن تكون نشطة وقابلة للاستخدام على موقعك وضمن تواريخها وغير مستنفدة."
 
@@ -21933,6 +22001,10 @@ msgstr "وقت البدء هذا لم يحدث بعد."
 msgid "That tablet has already been removed."
 msgstr "تمت إزالة هذا الجهاز اللوحي بالفعل."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:53
+msgid "That template no longer exists."
+msgstr "هذا القالب لم يعد موجودًا."
+
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:224
 msgid "That text cannot be changed in a test."
 msgstr "لا يمكن تغيير هذا النص في تجربة."
@@ -22078,7 +22150,7 @@ msgstr "تعذّر إنشاء النسخة الاحتياطية. فعّل ميز
 msgid "The banner is switched off for this site by the platform; tags load as they did before."
 msgstr "أوقفت المنصة الشريط لهذا الموقع؛ وتُحمَّل العلامات كما كانت من قبل."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:772
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:779
 msgid "The box is never ticked for the visitor. Contacts are saved in your customer data region only, with their consent."
 msgstr "لا يُحدَّد المربع أبداً نيابة عن الزائر. تُحفظ جهات الاتصال في منطقة بيانات عملائك فقط وبموافقتهم."
 
@@ -22090,7 +22162,7 @@ msgstr "يجب أن تكون الاستراحة أقصر من الوردية."
 msgid "The break has to fall inside the shift."
 msgstr "يجب أن تقع الاستراحة داخل الوردية."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:508
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:515
 msgid "The button opens your menu with the code applied in the cart. If the coupon expires or is switched off, the popup stops showing."
 msgstr "يفتح الزر قائمتك مع تطبيق الرمز في السلة. إذا انتهت القسيمة أو أُوقفت، تتوقف النافذة عن الظهور."
 
@@ -22816,6 +22888,10 @@ msgstr "لا توجد خطة أصغر للانتقال إليها."
 msgid "There is nothing new to publish this week."
 msgstr "لا يوجد جديد للنشر هذا الأسبوع."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:57
+msgid "There is nothing to save yet. Add a block first."
+msgstr "لا يوجد ما يمكن حفظه بعد. أضف كتلة أولًا."
+
 #: app/routes/_auth+/login.tsx:350
 msgid "There was an issue with your login attempt. Please try again."
 msgstr "حدثت مشكلة في محاولة تسجيل الدخول. يرجى المحاولة مرة أخرى."
@@ -23169,6 +23245,14 @@ msgstr "هذه الميزة غير متاحة لحسابك بعد."
 msgid "This is not available on this tablet."
 msgstr "هذا غير متاح على هذا الجهاز اللوحي."
 
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:229
+msgid "This is the layout only. Names and other details fill in when you use it."
+msgstr "هذا هو التخطيط فقط. تُملأ الأسماء والتفاصيل الأخرى عند استخدامه."
+
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:229
+#~ msgid "This is the layout only. Names, coupons and dishes fill in when you use it."
+#~ msgstr ""
+
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:598
 msgid "This is the only time you'll see this API key. Make sure to copy it and store it securely."
 msgstr "هذه هي المرة الوحيدة التي سترى فيها مفتاح API. تأكد من نسخه وتخزينه بشكل آمن."
@@ -23443,6 +23527,10 @@ msgstr "هذا التسجيل لم يعد متاحًا."
 msgid "This removes the message for everyone in the channel. This can't be undone."
 msgstr "سيؤدي هذا إلى إزالة الرسالة للجميع في القناة. لا يمكن التراجع عن هذا الإجراء."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:238
+msgid "This replaces the blocks you have now with a copy of the template."
+msgstr "سيؤدي هذا إلى استبدال الكتل الحالية بنسخة من القالب."
+
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:765
 msgid "This replaces your draft, including unsaved changes. It can't be undone."
 msgstr "سيحل هذا محل مسودتك، بما في ذلك التغييرات غير المحفوظة. لا يمكن التراجع عن ذلك."
@@ -23671,7 +23759,7 @@ msgstr "بطاقات الدوام (CSV)"
 msgid "Time cards: {timeCardCount} (not included in the backup)"
 msgstr "بطاقات الدوام: {timeCardCount} (غير مشمولة في النسخة الاحتياطية)"
 
-#: app/components/app-sidebar.tsx:400
+#: app/components/app-sidebar.tsx:407
 #: app/components/command-menu.tsx:134
 #: app/components/workspace-breadcrumb.tsx:29
 #: app/routes/_app+/$orgSlug_+/staff+/timeclock.tsx:54
@@ -23745,7 +23833,7 @@ msgid "Time zone saved."
 msgstr "تم حفظ المنطقة الزمنية."
 
 #: app/components/social/post-composer.tsx:352
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:739
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:746
 msgid "Times are in {timeZone}."
 msgstr "الأوقات بتوقيت {timeZone}."
 
@@ -23803,7 +23891,7 @@ msgstr "البقشيش على الطلبات عبر الإنترنت المحت�
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3926
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4236
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4757
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:541
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:548
 msgid "Title"
 msgstr "العنوان"
 
@@ -24607,7 +24695,7 @@ msgstr "إجازة غير مدفوعة"
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:550
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:596
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6406
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:828
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:835
 msgid "Unpublish"
 msgstr "إلغاء النشر"
 
@@ -24628,7 +24716,7 @@ msgstr "غير المقروء فقط"
 msgid "Unread reply"
 msgstr "رد غير مقروء"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:155
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:496
 #: app/components/save-bar.tsx:342
 #: app/components/save-bar.tsx:344
@@ -25981,7 +26069,7 @@ msgstr "الويب"
 msgid "Webhooks: {webhookMode}"
 msgstr "الويب هوك: {webhookMode}"
 
-#: app/components/app-sidebar.tsx:422
+#: app/components/app-sidebar.tsx:429
 #: app/components/command-menu.tsx:141
 #: app/components/workspace-breadcrumb.tsx:13
 #: app/routes/_app+/$orgSlug_+/media.tsx:2041
@@ -26029,6 +26117,11 @@ msgstr "الأسبوع"
 #: app/components/staff/labor-policy-editor.tsx:1394
 msgid "Week starts on"
 msgstr "يبدأ الأسبوع يوم"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:202
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:266
+msgid "Weekly newsletter"
+msgstr "النشرة الأسبوعية"
 
 #: app/components/staff/labor-core-rules.tsx:373
 #: app/components/staff/labor-core-rules.tsx:374
@@ -26225,7 +26318,7 @@ msgstr "عند التفعيل، سيتم توجيه الزوار الذين يط
 msgid "When an owner accepts an agreement, it is listed here with the version and the date."
 msgstr "عندما يقبل المالك اتفاقية، تُدرج هنا مع الإصدار والتاريخ."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:600
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:607
 msgid "When it shows"
 msgstr "متى تظهر"
 
@@ -26269,11 +26362,11 @@ msgstr "عندما يتقدّم شخص عبر صفحة الوظائف لديك،
 #~ msgid "When the agent can't help, it transfers to your staff phone number from Setup."
 #~ msgstr "عندما لا يستطيع الوكيل المساعدة، يحوّل المكالمة إلى رقم هاتف الفريق المحدد في الإعداد."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:627
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:634
 msgid "When they are about to leave (desktop)"
 msgstr "عندما يوشكون على المغادرة (سطح المكتب)"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:624
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:631
 msgid "When they scroll down"
 msgstr "عندما يمررون للأسفل"
 
@@ -26510,7 +26603,7 @@ msgstr "الكلمة"
 msgid "Word, e.g. Nguyen"
 msgstr "الكلمة، مثل Nguyen"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:764
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:771
 msgid "Wording of the consent checkbox"
 msgstr "صياغة مربع الموافقة"
 
@@ -26619,7 +26712,7 @@ msgstr "اكتب سياسة. أنت تسجّل متى قرأوها ووافقو�
 msgid "Write a reply"
 msgstr "اكتب ردًا"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:535
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:542
 msgid "Write it for me"
 msgstr "اكتبها لي"
 
@@ -26670,7 +26763,7 @@ msgstr "اكتب رسالتك النصية"
 msgid "Write, schedule and track posts on Facebook and Instagram."
 msgstr "اكتب المنشورات على فيسبوك وإنستغرام وجدولها وتتبعها."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:404
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:411
 msgid "Writing copy for you is not set up yet."
 msgstr "كتابة النص لك غير مفعّلة بعد."
 
@@ -26753,6 +26846,10 @@ msgstr "لديك طلب مفتوح بالفعل"
 msgid "You already have a request open. Withdraw it first to send a new one."
 msgstr "لديك طلب مفتوح بالفعل. اسحبه أولًا لإرسال طلب جديد."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:51
+msgid "You already have a template with that name."
+msgstr "لديك قالب بهذا الاسم بالفعل."
+
 #: app/utils/kiosk/kiosk-messages.ts:62
 msgid "You are already clocked in."
 msgstr "لقد سجّلت حضورك بالفعل."
@@ -26816,6 +26913,10 @@ msgstr "يمكنك إنشاء ملاحظات لمنظمتك هنا."
 #: app/components/website/domain/domain-ui.tsx:76
 msgid "You can forward at most 10 addresses per domain."
 msgstr "يمكنك تحويل 10 عناوين كحد أقصى لكل نطاق."
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:48
+msgid "You can keep up to 100 templates. Delete one to save another."
+msgstr "يمكنك الاحتفاظ بما يصل إلى 100 قالب. احذف قالبًا لحفظ آخر."
 
 #: app/components/staff/schedule/time-off-page.tsx:467
 msgid "You can leave a note. It is kept with the request."
@@ -26951,7 +27052,7 @@ msgstr "لديك تغييرات غير محفوظة على مسار المكال
 msgid "You have unsaved changes. Leave this page and lose them?"
 msgstr "لديك تغييرات غير محفوظة. هل تريد مغادرة هذه الصفحة وفقدانها؟"
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:402
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:409
 msgid "You have used all drafts for now. Try again later."
 msgstr "استنفدت كل المسودات حالياً. حاول لاحقاً."
 
@@ -26978,7 +27079,7 @@ msgstr "يجب أن توافق على شروط الخدمة وسياسة الخ�
 msgid "You need pay access to change tips or rates."
 msgstr "تحتاج إلى صلاحية الأجور لتغيير الإكراميات أو الأجور الساعية."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:400
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:407
 msgid "You need permission to view discounts to attach a coupon."
 msgstr "تحتاج إلى صلاحية عرض الخصومات لإرفاق قسيمة."
 
@@ -27166,7 +27267,7 @@ msgstr "سيُجدَّد نطاقك قريبًا"
 msgid "Your domains"
 msgstr "نطاقاتك"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:201
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:205
 msgid "Your email design has changes that haven't been saved. Leaving now will lose them."
 msgstr "تصميم بريدك يحتوي على تغييرات لم تُحفظ. المغادرة الآن ستفقدها."
 
@@ -27338,6 +27439,14 @@ msgstr "اسم مطعمك"
 msgid "Your S3 credentials will be encrypted and stored securely. However, we recommend using IAM credentials with minimal required permissions (read/write access to the specific bucket only)."
 msgstr "سيتم تشفير بيانات اعتماد S3 الخاصة بك وتخزينها بشكل آمن. ومع ذلك، نوصي باستخدام بيانات اعتماد IAM بأقل الأذونات المطلوبة (الوصول للقراءة/الكتابة إلى الحاوية المحددة فقط)."
 
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:334
+msgid "Your saved email layouts. Start a broadcast or an automation email from one in the email designer."
+msgstr "تخطيطات البريد الإلكتروني المحفوظة لديك. ابدأ رسالة جماعية أو بريد أتمتة من أحدها في مصمم البريد الإلكتروني."
+
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:211
+msgid "Your saved templates"
+msgstr "قوالبك المحفوظة"
+
 #: app/utils/website/website-alerts.ts:63
 msgid "Your scheduled website change could not go live"
 msgstr "تعذر نشر تعديل الموقع المجدول"
@@ -27402,7 +27511,11 @@ msgstr "ستظهر القنوات هنا بعد إنشاء أول قناة. يف
 msgid "Your team, time clock, schedule, and hiring tools will appear here as they become available."
 msgstr "ستظهر هنا أدوات الفريق وساعة الدوام والجدول والتوظيف عند توفرها."
 
-#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:866
+#: ../../packages/marketing/src/components/email/email-templates.tsx:255
+msgid "Your templates"
+msgstr "قوالبك"
+
+#: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:873
 msgid "Your title"
 msgstr "عنوانك"
 

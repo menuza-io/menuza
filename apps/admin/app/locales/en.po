@@ -726,6 +726,7 @@ msgstr ""
 msgid "Awaiting line verification"
 msgstr "Awaiting line verification"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:217
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:167
 msgid "Back"
 msgstr ""
@@ -847,7 +848,7 @@ msgstr "Block types"
 msgid "blocked"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:249
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:266
 msgid "Blocks"
 msgstr "Blocks"
 
@@ -921,7 +922,7 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
 #: ../../packages/marketing/src/components/campaign-form.tsx:165
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:168
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/admin-ban-user-dialog.tsx:166
 #: app/components/admin-cache-confirmation-dialog.tsx:111
 #: app/routes/_admin+/font-licences.tsx:88
@@ -1043,10 +1044,11 @@ msgid "Client Secret"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
+#: ../../packages/marketing/src/components/email/email-templates.tsx:329
 msgid "Close"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:136
 msgid "Close email design"
 msgstr "Close email design"
 
@@ -1474,11 +1476,11 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:218
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:222
 msgid "Discard"
 msgstr "Discard"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:198
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:202
 msgid "Discard unsaved changes?"
 msgstr "Discard unsaved changes?"
 
@@ -1511,7 +1513,7 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:125
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:131
 msgid "Drag to reorder"
 msgstr "Drag to reorder"
 
@@ -1636,8 +1638,8 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
 #: ../../packages/marketing/src/components/campaign-form.tsx:112
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:117
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:141
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
 msgstr "Email design"
 
@@ -2046,6 +2048,10 @@ msgstr ""
 msgid "GDPR Requests"
 msgstr ""
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:55
+msgid "Give the template a name of up to 80 characters."
+msgstr "Give the template a name of up to 80 characters."
+
 #: app/routes/_admin+/roles+/index.tsx:435
 msgid "Global roles that apply across the entire system"
 msgstr ""
@@ -2324,7 +2330,7 @@ msgstr ""
 msgid "Joined"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:209
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:213
 msgid "Keep editing"
 msgstr "Keep editing"
 
@@ -2876,6 +2882,10 @@ msgstr ""
 msgid "No requests."
 msgstr "No requests."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:259
+msgid "No saved templates yet. Design an email, then choose Save as template."
+msgstr "No saved templates yet. Design an email, then choose Save as template."
+
 #: app/components/sso-user-management.tsx:401
 msgid "No SSO activities have been recorded yet."
 msgstr ""
@@ -3320,7 +3330,8 @@ msgstr ""
 msgid "Pick a block to add to your email."
 msgstr "Pick a block to add to your email."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:180
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:188
+#: ../../packages/marketing/src/components/email/email-templates.tsx:243
 msgid "Pick a layout, then customize the blocks."
 msgstr "Pick a layout, then customize the blocks."
 
@@ -3681,7 +3692,7 @@ msgstr ""
 msgid "Remove"
 msgstr "Remove"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:160
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 msgid "Remove block"
 msgstr "Remove block"
@@ -3994,11 +4005,15 @@ msgstr "Sales divided by the hours worked, day by day, on the days that have sal
 msgid "Sales per labor hour"
 msgstr "Sales per labor hour"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/routes/_admin+/print-shop.tsx:330
 msgid "Save"
 msgstr "Save"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:184
+msgid "Save as template"
+msgstr "Save as template"
 
 #: app/routes/_admin+/roles+/$roleId.tsx:605
 #: app/routes/_admin+/roles+/system.$roleId.tsx:370
@@ -4021,11 +4036,19 @@ msgstr ""
 msgid "Save retention"
 msgstr "Save retention"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:226
+msgid "Save template"
+msgstr "Save template"
+
 #: app/routes/_admin+/marketing+/automations.new.tsx:181
 msgid "Save the automation first before running test triggers."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:154
+#: ../../packages/marketing/src/components/email/email-templates.tsx:326
+msgid "Save this design as a template"
+msgstr "Save this design as a template"
+
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:157
 msgid "Saved"
 msgstr "Saved"
 
@@ -4037,6 +4060,10 @@ msgstr "Saved: {item}"
 msgid "Saved."
 msgstr "Saved."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:187
+msgid "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
+msgstr "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
+
 #: app/routes/_admin+/marketing+/automations.new.tsx:159
 msgid "Saving new automation draft..."
 msgstr ""
@@ -4047,7 +4074,7 @@ msgstr ""
 msgid "Saving..."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 msgid "Saving…"
 msgstr "Saving…"
 
@@ -4378,6 +4405,10 @@ msgstr "Some vendor orders were cancelled and others are printing: refund what w
 msgid "Something went wrong."
 msgstr "Something went wrong."
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:59
+msgid "Something went wrong. Try again."
+msgstr "Something went wrong. Try again."
+
 #: app/routes/_admin+/waitlist.tsx:281
 msgid "Sort by"
 msgstr "Sort by"
@@ -4453,6 +4484,10 @@ msgstr "Start date"
 #~ msgid "Start Date"
 #~ msgstr ""
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:234
+msgid "Start from a template"
+msgstr "Start from a template"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:69
 msgid "Start journey on lifecycle event"
 msgstr ""
@@ -4461,9 +4496,13 @@ msgstr ""
 msgid "Start transfer"
 msgstr "Start transfer"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:185
 msgid "Start with a template"
 msgstr "Start with a template"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:288
+msgid "Starters"
+msgstr "Starters"
 
 #: app/components/admin-organizations-table.tsx:266
 #: app/components/admin-users-table.tsx:161
@@ -4671,6 +4710,14 @@ msgstr ""
 msgid "Team member"
 msgstr "Team member"
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:195
+msgid "Template name"
+msgstr "Template name"
+
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:280
+msgid "Templates"
+msgstr "Templates"
+
 #: app/components/sso-configuration-form.tsx:522
 #: app/components/sso-configuration-overview.tsx:114
 msgid "Test Connection"
@@ -4714,6 +4761,10 @@ msgstr "That organization had verified call forwarding to this number. Its calle
 #: app/routes/_admin+/print-shop.tsx:215
 msgid "That product and size cannot ship."
 msgstr "That product and size cannot ship."
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:53
+msgid "That template no longer exists."
+msgstr "That template no longer exists."
 
 #: app/routes/_admin+/print-shop.tsx:226
 msgid "That vendor order is not waiting to be sent."
@@ -4869,6 +4920,10 @@ msgstr "The vendor refused the order"
 msgid "Theme"
 msgstr ""
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:57
+msgid "There is nothing to save yet. Add a block first."
+msgstr "There is nothing to save yet. Add a block first."
+
 #: app/components/admin-support-card.tsx:231
 msgid "These need a verification from the last 15 minutes. The server checks it."
 msgstr "These need a verification from the last 15 minutes. The server checks it."
@@ -4900,6 +4955,10 @@ msgstr "This order is changing right now. Refresh and try again."
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:64
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:238
+msgid "This replaces the blocks you have now with a copy of the template."
+msgstr "This replaces the blocks you have now with a copy of the template."
 
 #: app/components/admin-support-card.tsx:192
 msgid "This request has ended. Ask for a new code."
@@ -5099,7 +5158,7 @@ msgstr ""
 msgid "Unpin"
 msgstr "Unpin"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:155
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 
@@ -5372,6 +5431,10 @@ msgstr ""
 msgid "We use cookies to enhance your experience, analyze site traffic and deliver personalized content."
 msgstr ""
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:202
+msgid "Weekly newsletter"
+msgstr "Weekly newsletter"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:293
 msgid "weeks"
 msgstr ""
@@ -5475,6 +5538,10 @@ msgstr "Wrong code. {attemptsLeft} tries left."
 msgid "Yes"
 msgstr ""
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:51
+msgid "You already have a template with that name."
+msgstr "You already have a template with that name."
+
 #: app/components/admin-ban-user-dialog.tsx:90
 msgid "You are about to ban <0>{displayName}</0> ({userEmail}). This will prevent them from accessing the application."
 msgstr ""
@@ -5483,12 +5550,16 @@ msgstr ""
 msgid "You are impersonating <0>{targetName}</0>"
 msgstr ""
 
+#: ../../packages/marketing/src/components/email/email-templates.tsx:48
+msgid "You can keep up to 100 templates. Delete one to save another."
+msgstr "You can keep up to 100 templates. Delete one to save another."
+
 #: app/routes/_admin+/_layout.tsx:70
 #: app/routes/_admin+/cache.tsx:928
 msgid "You don't have permission to access this admin area."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:201
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:205
 msgid "Your email design has changes that haven't been saved. Leaving now will lose them."
 msgstr "Your email design has changes that haven't been saved. Leaving now will lose them."
 
@@ -5499,3 +5570,11 @@ msgstr ""
 #: app/routes/_admin+/feedback_.$requestId.tsx:244
 msgid "Your reply"
 msgstr "Your reply"
+
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:211
+msgid "Your saved templates"
+msgstr "Your saved templates"
+
+#: ../../packages/marketing/src/components/email/email-templates.tsx:255
+msgid "Your templates"
+msgstr "Your templates"

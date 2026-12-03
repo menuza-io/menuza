@@ -91,6 +91,14 @@ export const APP_NAV_ROUTES: readonly AppNavRoute[] = [
 		requiresOrg: true,
 	},
 	{
+		id: 'marketing-templates',
+		title: 'Email templates',
+		aliases: ['templates', 'email templates', 'saved templates'],
+		description: 'Saved email layouts for broadcasts and automations',
+		path: '/:orgSlug/marketing/templates',
+		requiresOrg: true,
+	},
+	{
 		id: 'marketing-automations',
 		title: 'Automations',
 		aliases: ['journeys', 'marketing automations'],

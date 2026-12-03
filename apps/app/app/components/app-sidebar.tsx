@@ -347,6 +347,13 @@ function OrganizationSidebar({
 					),
 				},
 				{
+					title: _(msg`Templates`),
+					url: `/${orgSlug}/marketing/templates`,
+					isActive: location.pathname.includes(
+						`/${orgSlug}/marketing/templates`,
+					),
+				},
+				{
 					title: _(msg`Automations`),
 					url: `/${orgSlug}/marketing/automations`,
 					isActive: location.pathname.includes(
