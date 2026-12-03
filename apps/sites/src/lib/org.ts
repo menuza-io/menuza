@@ -74,6 +74,10 @@ export type PublicOrganization = {
 	>
 	/** The cookie banner mode; absent means `off` (tags load as before). */
 	consent?: { mode: 'required' | 'notice' | 'off' }
+	/** Verification codes for the home page meta tags. */
+	siteVerification?: { google: string[]; bing: string | null }
+	/** IndexNow key served at `/<key>.txt`. */
+	indexNowKey?: string | null
 }
 
 function getAppUrl(): string {

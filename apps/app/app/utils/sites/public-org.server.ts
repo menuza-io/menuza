@@ -11,6 +11,7 @@ import {
 	type SiteContentLocale,
 	type SiteLocalesConfig,
 } from '@repo/common/site-locales'
+import { isIndexNowKey, parseVerificationCode } from '@repo/common/site-seo'
 import {
 	buildSiteThemeCss,
 	parseSiteThemeConfig,
@@ -36,6 +37,7 @@ import {
 } from '#app/utils/legal/consent-settings.server.ts'
 import { parseLegalContact } from '#app/utils/legal/contact.server.ts'
 import { isSafeAnnouncementLink } from '#app/utils/safe-link.ts'
+import { readSearchConsoleVerificationToken } from '#app/utils/seo/search-console.server.ts'
 import { siteHostCondition } from '#app/utils/sites/site-host.server.ts'
 import {
 	composePageSectionsWithChrome,
@@ -75,6 +77,11 @@ export type PublicSiteOrganization = {
 	googleTagManagerId: string | null
 	googleAnalyticsId: string | null
 	tiktokPixelId: string | null
+	googleSiteVerification?: string | null
+	bingSiteVerification?: string | null
+	indexNowKey?: string | null
+	/** The Search Console verification token, when connected. */
+	searchConsoleVerification?: string | null
 	/** Published generated legal pages: kind and address. */
 	legalPages?: Array<{ kind: string; slug: string }>
 	/** The platform's banner switch for this site; absent means on. */
@@ -128,6 +135,13 @@ export type PublicSitePayload = {
 	tiktokPixelId: string | null
 	legalPages?: Partial<Record<LegalKind, string>>
 	consent?: { mode: ConsentMode }
+	/**
+	 * Search engine verification codes for the home page meta tags:
+	 * the operator's own Google code and the Search Console one, and Bing's.
+	 */
+	siteVerification: { google: string[]; bing: string | null }
+	/** IndexNow key, served at `/<key>.txt`. */
+	indexNowKey: string | null
 }
 
 const ANNOUNCEMENT_TYPES = ['info', 'warning', 'error', 'success'] as const
@@ -241,6 +255,23 @@ export function toPublicSitePayload(
 		tiktokPixelId: organization.tiktokPixelId ?? null,
 		legalPages: publicLegalPages(organization.legalPages),
 		consent: { mode: publicConsentMode(organization) },
+		siteVerification: {
+			google: [
+				organization.googleSiteVerification,
+				organization.searchConsoleVerification,
+			]
+				.map((code) => (code ? parseVerificationCode('google', code) : null))
+				.filter(
+					(code, index, all): code is string =>
+						Boolean(code) && all.indexOf(code) === index,
+				),
+			bing: organization.bingSiteVerification
+				? parseVerificationCode('bing', organization.bingSiteVerification)
+				: null,
+		},
+		indexNowKey: isIndexNowKey(organization.indexNowKey)
+			? organization.indexNowKey
+			: null,
 	}
 }
 
@@ -369,12 +400,17 @@ export async function findPublishedSiteOrganization(options: {
 				),
 			)
 	).flatMap((row) => (row.kind ? [{ kind: row.kind, slug: row.slug }] : []))
+	const [consentBanner, searchConsoleVerification] = await Promise.all([
+		consentBannerEnabled(organization.id),
+		readSearchConsoleVerificationToken(organization.id),
+	])
 	return {
 		...organization,
 		announcements,
 		redirects: redirectsWithUnpublishedFallback(redirects, unpublishedPaths),
 		legalPages,
-		consentBanner: await consentBannerEnabled(organization.id),
+		consentBanner,
+		searchConsoleVerification,
 	}
 }
 

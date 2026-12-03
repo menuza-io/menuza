@@ -714,7 +714,7 @@ msgstr "{firstName} from Menuza support is asking you to read out a code."
 msgid "{firstTypingName} is typing…"
 msgstr "{firstTypingName} is typing…"
 
-#: app/components/website/domain/buy-card.tsx:336
+#: app/components/website/domain/buy-card.tsx:339
 msgid "{firstYear} for the first year, then {perYear}"
 msgstr "{firstYear} for the first year, then {perYear}"
 
@@ -880,7 +880,7 @@ msgstr "{name} was put back."
 msgid "{name} was rehired. Add their workplaces again."
 msgstr "{name} was rehired. Add their workplaces again."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1177
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1188
 msgid "{notFoundCount} missing URLs logged"
 msgstr "{notFoundCount} missing URLs logged"
 
@@ -941,7 +941,7 @@ msgstr "{overtimeText} of this week is paid at the overtime rate."
 msgid "{ownerName} · {access}"
 msgstr "{ownerName} · {access}"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:651
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:800
 msgid "{pageCount} pages"
 msgstr "{pageCount} pages"
 
@@ -1015,7 +1015,7 @@ msgstr "{readyCount} ready, {needFix} need a fix. Rows with a problem are skippe
 msgid "{recipientCount} recipients"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1054
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1065
 msgid "{redirectCount} redirects"
 msgstr "{redirectCount} redirects"
 
@@ -1286,7 +1286,7 @@ msgstr "1 form"
 msgid "1 means no premium. Holiday hours are not counted toward overtime."
 msgstr "1 means no premium. Holiday hours are not counted toward overtime."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1175
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1186
 msgid "1 missing URL logged"
 msgstr "1 missing URL logged"
 
@@ -1294,11 +1294,11 @@ msgstr "1 missing URL logged"
 msgid "1 onboarding task is still open"
 msgstr "1 onboarding task is still open"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:649
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:798
 msgid "1 page"
 msgstr "1 page"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1052
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1063
 msgid "1 redirect"
 msgstr "1 redirect"
 
@@ -1326,7 +1326,7 @@ msgstr "2026-03-31 (year first)"
 msgid "31/03/2026 (day first)"
 msgstr "31/03/2026 (day first)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:842
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:844
 msgid "404 Error History"
 msgstr "404 Error History"
 
@@ -1586,7 +1586,7 @@ msgstr "A polite note that you will not be moving forward right now."
 msgid "A position with that name already exists."
 msgstr "A position with that name already exists."
 
-#: app/components/website/domain/buy-card.tsx:340
+#: app/components/website/domain/buy-card.tsx:343
 msgid "A premium name; we do not sell those."
 msgstr "A premium name; we do not sell those."
 
@@ -1676,7 +1676,7 @@ msgstr "A text after a missed transfer is only offered once a call can reach sta
 msgid "A time card cannot be longer than 48 hours."
 msgstr "A time card cannot be longer than 48 hours."
 
-#: app/components/website/domain/buy-card.tsx:440
+#: app/components/website/domain/buy-card.tsx:443
 msgid "A transfer adds a year and is charged like one. It fails clearly, and refunds, if the domain is locked, the code is wrong or it was registered less than 60 days ago. The domain keeps its current DNS until you let Menuza manage it."
 msgstr "A transfer adds a year and is charged like one. It fails clearly, and refunds, if the domain is locked, the code is wrong or it was registered less than 60 days ago. The domain keeps its current DNS until you let Menuza manage it."
 
@@ -1792,9 +1792,9 @@ msgstr "Across your organization"
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:976
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:640
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:217
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:635
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:925
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1102
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:767
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:927
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1113
 msgid "Actions"
 msgstr ""
 
@@ -1841,7 +1841,7 @@ msgstr ""
 #: app/components/website/form-builder-sidebar.tsx:195
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1677
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:815
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1737
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1809
 msgid "Add"
 msgstr ""
 
@@ -1920,7 +1920,7 @@ msgstr "Add a general application"
 msgid "Add a heading"
 msgstr "Add a heading"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5605
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5702
 msgid "Add a hero, gallery, or any block between the header and footer."
 msgstr ""
 
@@ -1989,7 +1989,7 @@ msgstr "Add a rule to teach the agent how your business works."
 msgid "Add a second shift later the same day, like lunch and dinner."
 msgstr "Add a second shift later the same day, like lunch and dinner."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5713
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5810
 msgid "Add a section from the left to see a live preview."
 msgstr ""
 
@@ -2110,7 +2110,7 @@ msgstr "Add availability"
 msgid "Add block"
 msgstr "Add block"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3988
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4060
 msgid "Add card"
 msgstr ""
 
@@ -2128,7 +2128,7 @@ msgid "Add choice"
 msgstr "Add choice"
 
 #: app/routes/_app+/$orgSlug_+/notes-kanban-board.tsx:933
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4357
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4429
 msgid "Add column"
 msgstr ""
 
@@ -2140,7 +2140,7 @@ msgstr "Add contact"
 msgid "Add domain"
 msgstr "Add domain"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3678
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3750
 msgid "Add feature"
 msgstr ""
 
@@ -2164,8 +2164,8 @@ msgstr "Add image"
 msgid "Add images"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3182
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4420
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3254
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4492
 msgid "Add link"
 msgstr ""
 
@@ -2189,7 +2189,7 @@ msgstr ""
 msgid "Add name, email, choices, and more to start collecting responses."
 msgstr "Add name, email, choices, and more to start collecting responses."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5864
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5961
 msgid "Add new page"
 msgstr ""
 
@@ -2237,7 +2237,7 @@ msgstr "Add people"
 msgid "Add phone number"
 msgstr "Add phone number"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3846
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3918
 msgid "Add photo or video"
 msgstr ""
 
@@ -2257,7 +2257,7 @@ msgstr "Add positions on the Team page first."
 msgid "Add pronunciation"
 msgstr "Add pronunciation"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3609
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3681
 msgid "Add question"
 msgstr ""
 
@@ -2276,7 +2276,7 @@ msgstr "Add record"
 msgid "Add rest break"
 msgstr "Add rest break"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4285
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4357
 msgid "Add review"
 msgstr ""
 
@@ -2287,8 +2287,8 @@ msgstr ""
 msgid "Add rule"
 msgstr "Add rule"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1662
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1668
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1734
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1740
 msgid "Add section"
 msgstr ""
 
@@ -2296,7 +2296,7 @@ msgstr ""
 msgid "Add shift"
 msgstr "Add shift"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4454
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4526
 msgid "Add social link"
 msgstr ""
 
@@ -2392,7 +2392,7 @@ msgstr "Add to this week"
 msgid "Add transfer case"
 msgstr "Add transfer case"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2631
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2703
 msgid "Add URL"
 msgstr ""
 
@@ -2415,6 +2415,10 @@ msgstr "Added a shift"
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:354
 msgid "Added at payment"
 msgstr "Added at payment"
+
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:974
+msgid "Added automatically"
+msgstr "Added automatically"
 
 #: app/components/staff/timesheets/card-history.tsx:47
 msgid "Added by a manager"
@@ -2498,7 +2502,7 @@ msgstr "Address line 2 (optional)"
 msgid "Address removed"
 msgstr "Address removed"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2669
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2741
 msgid "Adds a noindex tag so this page stays off Google and Bing."
 msgstr ""
 
@@ -2633,7 +2637,7 @@ msgstr "AI photos are not set up for this workspace."
 msgid "AI studio"
 msgstr "AI studio"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2512
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2584
 msgid "Aim for one or two sentences that make someone click."
 msgstr ""
 
@@ -2818,7 +2822,7 @@ msgstr ""
 msgid "Already read"
 msgstr ""
 
-#: app/components/website/domain/buy-card.tsx:342
+#: app/components/website/domain/buy-card.tsx:345
 msgid "Already taken"
 msgstr "Already taken"
 
@@ -2827,7 +2831,7 @@ msgid "Already working then"
 msgstr "Already working then"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:241
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3919
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3991
 msgid "Alt text"
 msgstr ""
 
@@ -2909,7 +2913,7 @@ msgstr "Announcement actions"
 #: app/components/app-sidebar.tsx:459
 #: app/components/command-menu.tsx:149
 #: app/components/workspace-breadcrumb.tsx:59
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:54
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:59
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:584
 msgid "Announcements"
 msgstr ""
@@ -2928,7 +2932,7 @@ msgid "Another restaurant already uses that sending domain."
 msgstr "Another restaurant already uses that sending domain."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:589
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3625
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3697
 msgid "Answer"
 msgstr ""
 
@@ -3237,7 +3241,7 @@ msgstr ""
 msgid "Area"
 msgstr "Area"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3464
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3536
 msgid "Arrangement"
 msgstr ""
 
@@ -3368,7 +3372,7 @@ msgstr "Authenticate this payment"
 msgid "Authentication Code"
 msgstr ""
 
-#: app/components/website/domain/buy-card.tsx:416
+#: app/components/website/domain/buy-card.tsx:419
 msgid "Authorization code"
 msgstr "Authorization code"
 
@@ -3438,7 +3442,7 @@ msgstr ""
 msgid "Automations"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4120
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4192
 msgid "Autoplay"
 msgstr ""
 
@@ -3483,6 +3487,10 @@ msgstr "Available then"
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1288
 msgid "Available Tools"
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:451
+msgid "Average position"
+msgstr "Average position"
 
 #: app/routes/_app+/$orgSlug_+/index.tsx:196
 msgid "Avg per day"
@@ -3582,8 +3590,8 @@ msgstr "Back to submissions"
 msgid "Back to the list"
 msgstr "Back to the list"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3304
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4781
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3376
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4853
 msgid "Background"
 msgstr ""
 
@@ -3642,6 +3650,10 @@ msgstr ""
 #: app/components/settings/cards/organization/billing-card.tsx:108
 msgid "Billing & Subscription"
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:312
+msgid "Bing verification"
+msgstr "Bing verification"
 
 #: app/components/roles/tenant-role-access-manager.tsx:514
 msgid "Blank"
@@ -3702,8 +3714,8 @@ msgstr "Branch on whether you're open right now."
 
 #: app/components/app-sidebar.tsx:450
 #: app/components/website/branding-panel.tsx:244
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5093
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5094
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5165
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5166
 msgid "Branding"
 msgstr ""
 
@@ -3825,7 +3837,7 @@ msgstr ""
 msgid "Browse the voices your agent can use."
 msgstr "Browse the voices your agent can use."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3427
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3499
 msgid "Browsers only autoplay video when it is muted."
 msgstr ""
 
@@ -3834,7 +3846,7 @@ msgid "Bucket Name"
 msgstr ""
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:540
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5899
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5996
 msgid "Build"
 msgstr ""
 
@@ -3850,7 +3862,7 @@ msgstr "Build a landing page"
 msgid "Builder"
 msgstr "Builder"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5114
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5186
 msgid "Builder panels"
 msgstr "Builder panels"
 
@@ -3914,7 +3926,7 @@ msgid "Business type settings"
 msgstr "Business type settings"
 
 #: ../../packages/marketing/src/components/email/block-meta.ts:38
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3559
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3631
 msgid "Button"
 msgstr ""
 
@@ -3924,24 +3936,24 @@ msgstr ""
 msgid "Button label"
 msgstr "Button label"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3267
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4215
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3339
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4287
 msgid "Buttons"
 msgstr ""
 
-#: app/components/website/domain/buy-card.tsx:358
+#: app/components/website/domain/buy-card.tsx:361
 msgid "Buy"
 msgstr "Buy"
 
-#: app/components/website/domain/buy-card.tsx:192
+#: app/components/website/domain/buy-card.tsx:195
 msgid "Buy {fqdn}"
 msgstr "Buy {fqdn}"
 
-#: app/components/website/domain/buy-card.tsx:273
+#: app/components/website/domain/buy-card.tsx:276
 msgid "Buy a domain here and your site is live on it with a certificate, no DNS steps. Paid with the card on file; WHOIS privacy included."
 msgstr "Buy a domain here and your site is live on it with a certificate, no DNS steps. Paid with the card on file; WHOIS privacy included."
 
-#: app/components/website/domain/buy-card.tsx:287
+#: app/components/website/domain/buy-card.tsx:290
 msgid "Buying domains is not connected to a registrar in this environment."
 msgstr "Buying domains is not connected to a registrar in this environment."
 
@@ -4235,7 +4247,7 @@ msgstr "Can't text that number"
 #: app/components/staff/timesheets/reason-dialog.tsx:98
 #: app/components/ui/photo-crop-form.tsx:229
 #: app/components/website/create-form-dialog.tsx:292
-#: app/components/website/domain/buy-card.tsx:229
+#: app/components/website/domain/buy-card.tsx:232
 #: app/components/website/domain/records-panel.tsx:144
 #: app/components/website/form-builder-sidebar.tsx:190
 #: app/components/website/translate-provider.tsx:258
@@ -4256,12 +4268,12 @@ msgstr "Can't text that number"
 #: app/routes/_app+/$orgSlug_+/staff+/team.import.tsx:270
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:144
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:513
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:510
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1732
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1507
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1545
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1591
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1629
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:641
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1804
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1518
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1556
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1602
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1640
 #: app/routes/organizations+/create.tsx:849
 #: app/routes/organizations+/create.tsx:984
 msgid "Cancel"
@@ -4376,7 +4388,7 @@ msgid "Canva's file could not be read. Try again, or open the design in Canva an
 msgstr "Canva's file could not be read. Try again, or open the design in Canva and save it again."
 
 #: app/routes/_app+/$orgSlug_+/media.tsx:1726
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3929
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4001
 msgid "Caption"
 msgstr ""
 
@@ -4396,13 +4408,13 @@ msgstr "Card fee withheld from online tips (%)"
 msgid "Card number"
 msgstr "Card number"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4190
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4262
 msgid "Card position"
 msgstr ""
 
 #: app/components/staff/timesheets/payroll-summary.tsx:168
 #: app/routes/_app+/$orgSlug_+/notes.tsx:326
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3972
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4044
 msgid "Cards"
 msgstr ""
 
@@ -4444,8 +4456,8 @@ msgid "Category"
 msgstr "Category"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:94
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3328
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4201
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3400
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4273
 msgid "Center"
 msgstr ""
 
@@ -4586,7 +4598,7 @@ msgstr "Changes to this note will show up here as your team works on it."
 msgid "Changes undone."
 msgstr "Changes undone."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2415
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2487
 msgid "Changing this URL will break existing links to the page."
 msgstr ""
 
@@ -5087,19 +5099,19 @@ msgstr ""
 msgid "Choose…"
 msgstr "Choose…"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3546
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3786
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3618
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3858
 msgid "Circle"
 msgstr ""
 
 #: app/components/staff/details-tab.tsx:411
 #: app/components/website/domain/buy-card.tsx:68
-#: app/components/website/domain/buy-card.tsx:310
+#: app/components/website/domain/buy-card.tsx:313
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.new.tsx:387
 msgid "City"
 msgstr "City"
 
-#: app/components/website/domain/buy-card.tsx:309
+#: app/components/website/domain/buy-card.tsx:312
 msgid "City (optional)"
 msgstr "City (optional)"
 
@@ -5120,7 +5132,7 @@ msgstr "Clean white"
 msgid "Clear"
 msgstr "Clear"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1618
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1629
 msgid "Clear all 404 history?"
 msgstr "Clear all 404 history?"
 
@@ -5136,11 +5148,11 @@ msgstr "Clear draft"
 msgid "Clear filters"
 msgstr "Clear filters"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:879
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:881
 msgid "Clear history"
 msgstr "Clear history"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1640
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1651
 msgid "Clear History"
 msgstr "Clear History"
 
@@ -5181,6 +5193,11 @@ msgstr "Click the first day, then the last day. For one day, click it and close.
 #: ../../packages/marketing/src/components/campaign-detail.tsx:50
 msgid "Clicked {0}"
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:443
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:550
+msgid "Clicks"
+msgstr "Clicks"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:967
 msgid "Client"
@@ -5417,7 +5434,7 @@ msgstr ""
 
 #: app/components/staff/timesheets/payroll-summary.tsx:114
 #: app/components/staff/timesheets/payroll-summary.tsx:121
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3753
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3825
 msgid "Columns"
 msgstr ""
 
@@ -5667,13 +5684,21 @@ msgid "Connect Canva again: the connection has expired or was removed in Canva."
 msgstr "Connect Canva again: the connection has expired or was removed in Canva."
 
 #: app/components/settings/cards/organization/site-card.tsx:511
-#: app/components/website/domain/connect-card.tsx:737
+#: app/components/website/domain/connect-card.tsx:738
 msgid "Connect domain"
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:386
+msgid "Connect once: we add your website, verify it and submit your sitemap for you."
+msgstr "Connect once: we add your website, verify it and submit your sitemap for you."
 
 #: app/components/settings/cards/organization/shop-card.tsx:181
 msgid "Connect payout account"
 msgstr "Connect payout account"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:401
+msgid "Connect Search Console"
+msgstr "Connect Search Console"
 
 #: app/components/settings/cards/organization/site-analytics-card.tsx:92
 msgid "Connect the analytics platforms you use on your public website. Leave any field blank to disable that integration."
@@ -5731,7 +5756,7 @@ msgstr ""
 msgid "Connected domain"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4051
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4123
 msgid "Connected form"
 msgstr "Connected form"
 
@@ -5759,7 +5784,7 @@ msgstr "Connecting adds a sample account and nothing is really posted. A post co
 msgid "Connecting to team chat…"
 msgstr "Connecting to team chat…"
 
-#: app/components/website/domain/buy-card.tsx:113
+#: app/components/website/domain/buy-card.tsx:116
 msgid "Connecting your site and its certificate"
 msgstr "Connecting your site and its certificate"
 
@@ -5813,10 +5838,10 @@ msgstr ""
 #: app/components/settings/cards/organization/announcement-sheet.tsx:435
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:423
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:627
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3252
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3442
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3738
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4137
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3324
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3514
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3810
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4209
 msgid "Content"
 msgstr ""
 
@@ -6281,11 +6306,11 @@ msgstr "Create and enhance images with AI, which uses paid model credits. Needs 
 msgid "Create and manage API keys to authenticate your MCP clients"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:562
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:694
 msgid "Create and manage pages for your organization's website."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4076
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4148
 msgid "Create and publish a form from Website → Forms first."
 msgstr "Create and publish a form from Website → Forms first."
 
@@ -6382,8 +6407,8 @@ msgstr ""
 msgid "Create PIN"
 msgstr "Create PIN"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1152
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1163
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1521
 msgid "Create redirect"
 msgstr "Create redirect"
 
@@ -6417,7 +6442,7 @@ msgstr ""
 msgid "Create your first one-time email or SMS campaign."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:586
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:718
 msgid "Create your first page to start building your website."
 msgstr ""
 
@@ -6449,7 +6474,7 @@ msgstr "Created"
 msgid "Created {createdDate}"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:625
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:757
 msgid "Created By"
 msgstr ""
 
@@ -6577,7 +6602,7 @@ msgstr "Custom task"
 msgid "Custom trigger event"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1300
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1311
 msgid "Custom URL"
 msgstr "Custom URL"
 
@@ -6678,7 +6703,7 @@ msgid "Danger"
 msgstr ""
 
 #: app/components/settings/cards/organization/site-theme-card.tsx:738
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3346
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3418
 msgid "Dark"
 msgstr ""
 
@@ -6927,11 +6952,11 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:167
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:490
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:527
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:485
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:524
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1039
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1561
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1607
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:578
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:656
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1050
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1572
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1618
 msgid "Delete"
 msgstr ""
 
@@ -6955,7 +6980,7 @@ msgstr "Delete {channelName}?"
 msgid "Delete {name}'s application?"
 msgstr "Delete {name}'s application?"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1577
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1588
 msgid "Delete 404 log entry?"
 msgstr "Delete 404 log entry?"
 
@@ -6982,7 +7007,7 @@ msgstr "Delete calls"
 
 #: app/components/staff/timesheets/card-sheet.tsx:266
 #: app/components/staff/timesheets/card-sheet.tsx:436
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3989
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4061
 msgid "Delete card"
 msgstr ""
 
@@ -6990,7 +7015,7 @@ msgstr ""
 msgid "Delete channel"
 msgstr "Delete channel"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4358
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4430
 msgid "Delete column"
 msgstr ""
 
@@ -7015,7 +7040,7 @@ msgstr "Delete dashboard"
 msgid "Delete data and switch"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3679
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3751
 msgid "Delete feature"
 msgstr ""
 
@@ -7023,7 +7048,7 @@ msgstr ""
 msgid "Delete invitation"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3847
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3919
 msgid "Delete item"
 msgstr ""
 
@@ -7031,11 +7056,11 @@ msgstr ""
 msgid "Delete last digit"
 msgstr "Delete last digit"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3183
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3255
 msgid "Delete link"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1161
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1172
 msgid "Delete log entry"
 msgstr "Delete log entry"
 
@@ -7069,7 +7094,7 @@ msgstr ""
 msgid "Delete own notes"
 msgstr "Delete own notes"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:499
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:592
 msgid "Delete page?"
 msgstr ""
 
@@ -7077,15 +7102,15 @@ msgstr ""
 msgid "Delete post"
 msgstr "Delete post"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3610
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3682
 msgid "Delete question"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1527
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1538
 msgid "Delete redirect rule?"
 msgstr "Delete redirect rule?"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4286
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4358
 msgid "Delete review"
 msgstr ""
 
@@ -7093,7 +7118,7 @@ msgstr ""
 msgid "Delete rule"
 msgstr "Delete rule"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4455
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4527
 msgid "Delete social link"
 msgstr ""
 
@@ -7200,8 +7225,8 @@ msgstr "Describe when the agent should transfer to a specific contact. For examp
 #: app/components/website/create-form-dialog.tsx:124
 #: app/components/website/form-builder-sidebar.tsx:683
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:297
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3694
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4004
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3766
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4076
 #: app/routes/organizations+/create.tsx:826
 msgid "Description"
 msgstr ""
@@ -7226,11 +7251,11 @@ msgstr "Design branded posters, flyers and signs. Download a print-ready PDF for
 msgid "Design email"
 msgstr "Design email"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5654
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5751
 msgid "Desktop"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1267
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1278
 msgid "Destination"
 msgstr "Destination"
 
@@ -7303,7 +7328,7 @@ msgstr ""
 msgid "Dimensions:"
 msgstr "Dimensions:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1129
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1140
 msgid "Direct / Unknown"
 msgstr "Direct / Unknown"
 
@@ -7347,6 +7372,7 @@ msgstr "Discard unsaved changes?"
 #: app/components/settings/connections.tsx:89
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:346
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:377
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:503
 msgid "Disconnect"
 msgstr ""
 
@@ -7387,7 +7413,7 @@ msgstr ""
 msgid "Dispatch text message with merge tags"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4083
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4155
 msgid "Display"
 msgstr "Display"
 
@@ -7444,7 +7470,7 @@ msgid "Doing it in house"
 msgstr "Doing it in house"
 
 #: app/components/settings/cards/organization/site-card.tsx:496
-#: app/components/website/domain/buy-card.tsx:405
+#: app/components/website/domain/buy-card.tsx:408
 #: app/components/website/domain/connect-card.tsx:604
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:28
 msgid "Domain"
@@ -7480,7 +7506,7 @@ msgstr "Don't retry"
 #: app/components/staff/onboarding/task-row.tsx:272
 #: app/components/staff/pin-panel.tsx:96
 #: app/components/staff/schedule/publish-dialog.tsx:363
-#: app/components/website/domain/buy-card.tsx:114
+#: app/components/website/domain/buy-card.tsx:117
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:214
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:528
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:153
@@ -7501,7 +7527,7 @@ msgid "Double time must start after daily overtime."
 msgstr "Double time must start after daily overtime."
 
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:128
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1728
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1800
 msgid "Double-click a block to add it instantly"
 msgstr ""
 
@@ -7577,8 +7603,8 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:413
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:254
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:482
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:416
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5816
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:509
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5913
 msgid "Draft"
 msgstr ""
 
@@ -7843,8 +7869,8 @@ msgstr "Early out"
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:240
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:483
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:509
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:442
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1032
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:535
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1043
 msgid "Edit"
 msgstr ""
 
@@ -7935,7 +7961,7 @@ msgstr "Edit post"
 msgid "Edit private details"
 msgstr "Edit private details"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1208
 msgid "Edit redirect"
 msgstr "Edit redirect"
 
@@ -8157,7 +8183,7 @@ msgstr ""
 msgid "Enable hosted checkout"
 msgstr "Enable hosted checkout"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1478
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1489
 msgid "Enable redirect immediately"
 msgstr "Enable redirect immediately"
 
@@ -8359,7 +8385,7 @@ msgstr "Enter an amount like 15.50."
 msgid "Enter an email address"
 msgstr "Enter an email address"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1379
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1390
 msgid "Enter an internal path (e.g. /new-page) or full external URL."
 msgstr "Enter an internal path (e.g. /new-page) or full external URL."
 
@@ -8713,7 +8739,7 @@ msgstr ""
 msgid "Execution runs and step history, triggered by \"{triggerLabel}\"."
 msgstr "Execution runs and step history, triggered by \"{triggerLabel}\"."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1288
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1299
 msgid "Existing page"
 msgstr "Existing page"
 
@@ -8832,7 +8858,7 @@ msgstr "Facebook Pixel ID"
 msgid "Facebook takes at most {SOCIAL_MAX_MEDIA} images."
 msgstr "Facebook takes at most {SOCIAL_MAX_MEDIA} images."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3351
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3423
 msgid "Fade up"
 msgstr ""
 
@@ -8847,7 +8873,7 @@ msgstr "Fail authentication"
 #: app/components/settings/cards/organization/shop-card.tsx:49
 #: app/components/social/social-labels.ts:27
 #: app/components/social/social-labels.ts:37
-#: app/components/website/domain/buy-card.tsx:132
+#: app/components/website/domain/buy-card.tsx:135
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:152
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:69
 msgid "Failed"
@@ -9005,7 +9031,7 @@ msgstr ""
 msgid "Featured items"
 msgstr "Featured items"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3667
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3739
 msgid "Features"
 msgstr ""
 
@@ -9250,7 +9276,7 @@ msgid "Forgot your password?"
 msgstr ""
 
 #: app/components/workspace-breadcrumb.tsx:84
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4048
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4120
 msgid "Form"
 msgstr "Form"
 
@@ -9292,7 +9318,7 @@ msgstr "Former member"
 msgid "Forms"
 msgstr "Forms"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:808
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:810
 msgid "Forward old or broken URLs to your new pages to preserve SEO rank and customer traffic."
 msgstr "Forward old or broken URLs to your new pages to preserve SEO rank and customer traffic."
 
@@ -9324,7 +9350,7 @@ msgstr "Forwarding needs Menuza to run this domain's DNS, which it does not toda
 msgid "Found"
 msgstr "Found"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3769
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3841
 msgid "Four"
 msgstr ""
 
@@ -9465,7 +9491,7 @@ msgstr ""
 msgid "Generating…"
 msgstr "Generating…"
 
-#: app/components/website/domain/buy-card.tsx:270
+#: app/components/website/domain/buy-card.tsx:273
 msgid "Get a domain"
 msgstr "Get a domain"
 
@@ -9605,6 +9631,18 @@ msgstr "Goodbye message"
 #: app/components/settings/cards/organization/site-analytics-card.tsx:120
 msgid "Google Analytics ID"
 msgstr "Google Analytics ID"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:236
+msgid "Google could not see the verification tag yet. We will try again automatically."
+msgstr "Google could not see the verification tag yet. We will try again automatically."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:383
+msgid "Google Search Console"
+msgstr "Google Search Console"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:298
+msgid "Google site verification"
+msgstr "Google site verification"
 
 #: app/components/settings/cards/organization/site-analytics-card.tsx:111
 msgid "Google Tag Manager ID"
@@ -9843,7 +9881,7 @@ msgstr "Hide changes"
 msgid "Hide details"
 msgstr "Hide details"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2666
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2738
 msgid "Hide from search engines"
 msgstr ""
 
@@ -9933,17 +9971,17 @@ msgstr "Hiring…"
 msgid "History"
 msgstr "History"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1131
 msgid "hit"
 msgstr "hit"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1131
 msgid "hits"
 msgstr "hits"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1092
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1103
 msgid "Hits"
 msgstr "Hits"
 
@@ -9969,11 +10007,15 @@ msgstr "Holidays"
 #: app/components/workspace-breadcrumb.tsx:100
 #: app/components/workspace-breadcrumb.tsx:142
 #: app/components/workspace-breadcrumb.tsx:156
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:394
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5851
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5873
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:487
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5948
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5970
 msgid "Home"
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:778
+msgid "Home page"
+msgstr "Home page"
 
 #: app/components/settings/cards/organization/shop-card.tsx:262
 msgid "Hosted checkout becomes available once the platform configures a merchant-of-record processor."
@@ -10202,7 +10244,7 @@ msgstr "If the caller doesn't choose"
 msgid "If you change your email, you'll need to verify the new address"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:891
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:893
 msgid "If you moved from an older website or changed page URLs, create redirects so visitors and search engines are automatically forwarded."
 msgstr "If you moved from an older website or changed page URLs, create redirects so visitors and search engines are automatically forwarded."
 
@@ -10242,7 +10284,7 @@ msgid "Image to crop"
 msgstr ""
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:217
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4015
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4087
 msgid "Image URL"
 msgstr ""
 
@@ -10323,6 +10365,11 @@ msgstr "Importing from Canva…"
 msgid "Importing…"
 msgstr "Importing…"
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:447
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:553
+msgid "Impressions"
+msgstr "Impressions"
+
 #: app/components/staff/timesheets/timesheet-table.tsx:212
 msgid "In"
 msgstr "In"
@@ -10340,7 +10387,7 @@ msgid "In person"
 msgstr "In person"
 
 #: app/components/hiring/applicants-page.tsx:236
-#: app/components/website/domain/buy-card.tsx:133
+#: app/components/website/domain/buy-card.tsx:136
 msgid "In progress"
 msgstr "In progress"
 
@@ -10520,7 +10567,7 @@ msgstr ""
 msgid "Invalid Verification Type"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4797
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4869
 msgid "Inverted"
 msgstr ""
 
@@ -10634,7 +10681,7 @@ msgstr "It costs too much"
 msgid "It could not be completed or was cancelled, so the full amount went back to the card you paid with. It can take a few days to show."
 msgstr "It could not be completed or was cancelled, so the full amount went back to the card you paid with. It can take a few days to show."
 
-#: app/components/website/domain/buy-card.tsx:157
+#: app/components/website/domain/buy-card.tsx:160
 msgid "It could not be registered. You were not charged."
 msgstr "It could not be registered. You were not charged."
 
@@ -10893,7 +10940,7 @@ msgstr "Keep who works each shift"
 msgid "Keep your restaurant and switch to a plan that costs less."
 msgstr "Keep your restaurant and switch to a plan that costs less."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1444
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1455
 msgid "Keeps original indexing"
 msgstr "Keeps original indexing"
 
@@ -10904,6 +10951,10 @@ msgstr "Kept with the card and shown in its history."
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:182
 msgid "Key"
 msgstr "Key"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:363
+msgid "Key file:"
+msgstr "Key file:"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:413
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:555
@@ -11057,6 +11108,10 @@ msgstr "Last {days} days"
 msgid "Last {daysShown} days"
 msgstr ""
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:464
+msgid "Last 28 days, {start} to {end}. Search Console data is about two days late."
+msgstr "Last 28 days, {start} to {end}. Search Console data is about two days late."
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:360
 msgid "Last 30 days"
 msgstr "Last 30 days"
@@ -11084,7 +11139,7 @@ msgstr "Last checked {lastChecked}"
 msgid "Last day"
 msgstr "Last day"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1095
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1106
 msgid "Last Encountered"
 msgstr "Last Encountered"
 
@@ -11151,9 +11206,9 @@ msgstr ""
 msgid "Launch Test Run in Builder"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3302
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3462
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3751
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3374
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3534
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3823
 msgid "Layout"
 msgstr ""
 
@@ -11196,7 +11251,7 @@ msgstr "Leave empty if it never expires."
 msgid "Leave empty to keep existing secret key, or enter a new one to update."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2411
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2483
 msgid "Leave empty to keep this page at the root of your site."
 msgstr ""
 
@@ -11246,9 +11301,9 @@ msgstr "Leave this page?"
 #~ msgstr "Leave without saving?"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:93
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3323
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3519
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4196
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3395
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3591
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4268
 msgid "Left"
 msgstr ""
 
@@ -11283,7 +11338,7 @@ msgstr "Legal business name"
 msgid "Legal name of the business"
 msgstr "Legal name of the business"
 
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:72
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:77
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:293
 msgid "Legal pages"
 msgstr "Legal pages"
@@ -11363,7 +11418,7 @@ msgstr ""
 msgid "Link (optional)"
 msgstr "Link (optional)"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4343
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4415
 msgid "Link columns"
 msgstr ""
 
@@ -11419,7 +11474,7 @@ msgstr "Listening"
 #: app/components/hiring/job-labels.ts:50
 #: app/components/website/domain/site-domains-card.tsx:129
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:624
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:909
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:911
 msgid "Live"
 msgstr ""
 
@@ -11668,11 +11723,11 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3143
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3215
 msgid "Logo & colors"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3480
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3552
 msgid "Logo panel"
 msgstr ""
 
@@ -11709,7 +11764,7 @@ msgstr "Longer than usual."
 msgid "Longer than your long-shift limit. Check it is not a missed clock-out."
 msgstr "Longer than your long-shift limit. Check it is not a missed clock-out."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4153
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4225
 msgid "Look"
 msgstr ""
 
@@ -11726,7 +11781,7 @@ msgstr "Looks right"
 msgid "Looks right ({reviewCount})"
 msgstr "Looks right ({reviewCount})"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3818
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3890
 msgid "Loose"
 msgstr ""
 
@@ -11922,7 +11977,7 @@ msgstr ""
 msgid "Manage your personal data in accordance with GDPR Article 20."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:94
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:99
 msgid "Manage your public organization website and appearance."
 msgstr ""
 
@@ -12090,7 +12145,7 @@ msgstr "Meal (unpaid)"
 msgid "Meal break"
 msgstr "Meal break"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3370
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3442
 msgid "Media"
 msgstr ""
 
@@ -12111,14 +12166,14 @@ msgstr "Media details saved"
 msgid "Media library"
 msgstr "Media library"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3876
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3948
 msgid "Media URL"
 msgstr ""
 
 #: app/components/phone-agent/training-rules-section.tsx:65
 #: app/components/settings/cards/organization/site-theme-card.tsx:747
 #: app/components/settings/cards/organization/site-theme-card.tsx:750
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4906
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4978
 msgid "Medium"
 msgstr ""
 
@@ -12229,7 +12284,7 @@ msgstr "Message to the applicant"
 msgid "Messages"
 msgstr "Messages"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2484
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2556
 msgid "Meta description"
 msgstr ""
 
@@ -12300,7 +12355,7 @@ msgstr "Missed transfers"
 msgid "Missing clock-out"
 msgstr "Missing clock-out"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1089
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1100
 msgid "Missing Path"
 msgstr "Missing Path"
 
@@ -12312,7 +12367,7 @@ msgstr "Missing required segmentation field"
 msgid "Missing something the job needs"
 msgstr "Missing something the job needs"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5677
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5774
 msgid "Mobile"
 msgstr ""
 
@@ -12512,7 +12567,7 @@ msgstr "Mute"
 msgid "Mute microphone"
 msgstr "Mute microphone"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4792
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4864
 msgid "Muted"
 msgstr ""
 
@@ -12556,7 +12611,7 @@ msgstr "My support requests"
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:387
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:235
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:201
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4302
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4374
 #: app/routes/organizations+/create.tsx:743
 #: app/utils/website/field-types.ts:25
 #: app/utils/website/field-types.ts:28
@@ -12608,7 +12663,7 @@ msgstr ""
 msgid "Navigate to MCP Servers configuration"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3171
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3243
 msgid "Navigation links"
 msgstr ""
 
@@ -12684,7 +12739,7 @@ msgid "Never"
 msgstr "Never"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:997
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1020
 msgid "Never used"
 msgstr ""
 
@@ -12726,7 +12781,7 @@ msgstr ""
 msgid "New dashboard"
 msgstr "New dashboard"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:915
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:917
 msgid "New Destination"
 msgstr "New Destination"
 
@@ -12785,7 +12840,7 @@ msgstr ""
 msgid "New page"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:575
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:707
 msgid "New Page"
 msgstr ""
 
@@ -12816,11 +12871,11 @@ msgstr "New post on {label}"
 msgid "New print"
 msgstr "New print"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1208
 msgid "New redirect"
 msgstr "New redirect"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:822
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:824
 msgid "New Redirect"
 msgstr "New Redirect"
 
@@ -12897,11 +12952,11 @@ msgstr "Next: choose style"
 msgid "No"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1077
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1088
 msgid "No 404 errors match that search"
 msgstr "No 404 errors match that search"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1069
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1080
 msgid "No 404 errors recorded"
 msgstr "No 404 errors recorded"
 
@@ -13108,7 +13163,7 @@ msgstr ""
 msgid "No drafts."
 msgstr "No drafts."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2804
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2876
 msgid "No editor available for this block type."
 msgstr ""
 
@@ -13381,12 +13436,12 @@ msgstr ""
 msgid "No other members to share with"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:610
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:742
 msgid "No pages match that search"
 msgstr ""
 
 #: app/components/website/link-inspector.tsx:447
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:584
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:716
 msgid "No pages yet"
 msgstr ""
 
@@ -13475,11 +13530,11 @@ msgstr "No rate"
 msgid "No records yet."
 msgstr "No records yet."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:889
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:891
 msgid "No redirects created yet"
 msgstr "No redirects created yet"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:897
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:899
 msgid "No redirects match that search"
 msgstr "No redirects match that search"
 
@@ -13511,7 +13566,7 @@ msgstr "No sales to compare"
 msgid "No screening questions"
 msgstr "No screening questions"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5602
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5699
 msgid "No sections yet"
 msgstr ""
 
@@ -13711,9 +13766,9 @@ msgstr "none"
 #: app/components/website/link-inspector.tsx:615
 #: app/components/website/link-inspector.tsx:634
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:634
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3311
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3341
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3803
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3383
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3413
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3875
 msgid "None"
 msgstr ""
 
@@ -13839,7 +13894,7 @@ msgstr "Not sent"
 msgid "Not set up for this position here"
 msgstr "Not set up for this position here"
 
-#: app/components/website/domain/buy-card.tsx:284
+#: app/components/website/domain/buy-card.tsx:287
 msgid "Not set up yet"
 msgstr "Not set up yet"
 
@@ -14197,17 +14252,17 @@ msgstr "Offline"
 msgid "Offline punch"
 msgstr "Offline punch"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1236
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1247
 msgid "Old path (Source)"
 msgstr "Old path (Source)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:912
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:914
 msgid "Old URL (Source)"
 msgstr "Old URL (Source)"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:139
-#~ msgid "On"
-#~ msgstr "On"
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:361
+msgid "On"
+msgstr "On"
 
 #: app/components/staff/timeclock-today.tsx:124
 #: app/components/staff/timeclock-today.tsx:336
@@ -14507,7 +14562,7 @@ msgstr "Open command menu"
 msgid "Open Cursor Settings (Cmd/Ctrl + ,)"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2521
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2593
 msgid "Open Graph image"
 msgstr ""
 
@@ -14565,7 +14620,7 @@ msgstr "Open pages, forms, and themes in the site builder."
 msgid "Open payout dashboard"
 msgstr "Open payout dashboard"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5965
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6062
 msgid "Open preview"
 msgstr ""
 
@@ -15005,16 +15060,16 @@ msgstr "Ownership: {ownership}"
 #: app/components/website/link-inspector.tsx:419
 #: app/components/workspace-breadcrumb.tsx:83
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:743
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:622
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:754
 msgid "Page"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:431
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:524
 msgid "Page actions"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2366
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5100
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2438
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5172
 msgid "Page Settings"
 msgstr ""
 
@@ -15023,7 +15078,7 @@ msgid "Page Title"
 msgstr ""
 
 #: app/components/website/create-page-dialog.tsx:170
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2377
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2449
 msgid "Page URL"
 msgstr ""
 
@@ -15032,7 +15087,7 @@ msgstr ""
 #: app/components/workspace-breadcrumb.tsx:56
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:33
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:440
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:560
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:692
 msgid "Pages"
 msgstr ""
 
@@ -15181,6 +15236,10 @@ msgstr "Past due"
 msgid "Paste a list or choose a CSV file. You review it next."
 msgstr "Paste a list or choose a CSV file. You review it next."
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:286
+msgid "Paste the code Google Search Console or Bing Webmaster Tools gives you. We add it to your home page as a meta tag."
+msgstr "Paste the code Google Search Console or Bing Webmaster Tools gives you. We add it to your home page as a meta tag."
+
 #: app/components/staff/schedule/week-grid.tsx:143
 msgid "Paste the copied shift for {rowLabel} on {dayLabel}"
 msgstr "Paste the copied shift for {rowLabel} on {dayLabel}"
@@ -15238,7 +15297,7 @@ msgstr "Pay"
 msgid "Pay and rates"
 msgstr "Pay and rates"
 
-#: app/components/website/domain/buy-card.tsx:232
+#: app/components/website/domain/buy-card.tsx:235
 msgid "Pay and register"
 msgstr "Pay and register"
 
@@ -15450,7 +15509,7 @@ msgstr "Per year"
 msgid "Performance metrics"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1456
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1467
 msgid "Permanent (301) tells search engines (like Google) that the page has moved permanently, passing ranking and backlinks."
 msgstr "Permanent (301) tells search engines (like Google) that the page has moved permanently, passing ranking and backlinks."
 
@@ -15581,30 +15640,30 @@ msgid "Phone Verified (OTP Success)"
 msgstr ""
 
 #: app/components/media-library/photo-studio-dialog.tsx:512
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3312
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3492
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3894
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3384
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3564
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3966
 msgid "Photo"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4159
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4231
 msgid "Photo + card"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3475
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3547
 msgid "Photo + text"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3335
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3407
 msgid "Photo overlay"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3535
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3775
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3607
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3847
 msgid "Photo shape"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3513
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3585
 msgid "Photo side"
 msgstr ""
 
@@ -15612,7 +15671,7 @@ msgstr ""
 msgid "Photos"
 msgstr "Photos"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3829
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3901
 msgid "Photos and videos"
 msgstr ""
 
@@ -15625,7 +15684,7 @@ msgstr "Phrases"
 msgid "Pick a block to add to your email."
 msgstr "Pick a block to add to your email."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1671
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1743
 msgid "Pick a block to insert into your page."
 msgstr ""
 
@@ -15762,7 +15821,7 @@ msgstr "Pink"
 msgid "PINs"
 msgstr "PINs"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4787
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4859
 msgid "Plain"
 msgstr ""
 
@@ -15786,7 +15845,7 @@ msgstr ""
 msgid "Plan shifts, publish the week to your team, and handle time off and availability."
 msgstr "Plan shifts, publish the week to your team, and handle time off and availability."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4460
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4532
 msgid "Platform"
 msgstr ""
 
@@ -16147,7 +16206,7 @@ msgstr "Pressing 0 won't reach anyone until you set a staff phone number above."
 #: app/components/social/post-composer.tsx:361
 #: app/components/staff/schedule/recommend-dialog.tsx:241
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:549
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5914
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6011
 msgid "Preview"
 msgstr ""
 
@@ -16190,7 +16249,7 @@ msgstr ""
 msgid "Price ready"
 msgstr "Price ready"
 
-#: app/components/website/domain/buy-card.tsx:427
+#: app/components/website/domain/buy-card.tsx:430
 msgid "Price shown to you (cents)"
 msgstr "Price shown to you (cents)"
 
@@ -16207,8 +16266,8 @@ msgstr ""
 msgid "Primary"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3270
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4218
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3342
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4290
 msgid "Primary button"
 msgstr ""
 
@@ -16392,8 +16451,8 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:430
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:491
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:552
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:460
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5928
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:553
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6025
 msgid "Publish"
 msgstr ""
 
@@ -16435,13 +16494,17 @@ msgid "Publish this week"
 msgstr "Publish this week"
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:493
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5935
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6032
 msgid "Publish updates"
 msgstr ""
 
 #: app/components/settings/cards/organization/shop-card.tsx:385
 msgid "Publish your site before sharing the shop link with customers."
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:405
+msgid "Publish your website first."
+msgstr "Publish your website first."
 
 #: app/components/phone-agent/test-call-panel.tsx:489
 #: app/components/phone-agent/test-call-panel.tsx:548
@@ -16453,8 +16516,8 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:411
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:252
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:480
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:414
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5814
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:507
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5911
 msgid "Published"
 msgstr ""
 
@@ -16551,7 +16614,7 @@ msgstr "QR codes or labels changed since this print was approved. Approve the pr
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:558
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:559
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3615
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3687
 msgid "Question"
 msgstr ""
 
@@ -16562,7 +16625,7 @@ msgstr "Question {number}"
 
 #: app/components/hiring/job-editor.tsx:185
 #: app/components/hiring/job-summary.tsx:45
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3598
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3670
 msgid "Questions"
 msgstr ""
 
@@ -16587,7 +16650,7 @@ msgstr "Queued"
 msgid "Quick edit"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4291
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4363
 msgid "Quote"
 msgstr ""
 
@@ -16599,7 +16662,7 @@ msgstr "Rate updated."
 msgid "Rated {rating} out of 5"
 msgstr "Rated {rating} out of 5"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4311
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4383
 msgid "Rating"
 msgstr ""
 
@@ -16669,7 +16732,7 @@ msgid "Reading page details"
 msgstr "Reading page details"
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:570
-#: app/components/website/domain/buy-card.tsx:130
+#: app/components/website/domain/buy-card.tsx:133
 msgid "Ready"
 msgstr "Ready"
 
@@ -16738,7 +16801,7 @@ msgstr "Recommended"
 msgid "Recommended for"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1406
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1417
 msgid "Recommended for SEO"
 msgstr "Recommended for SEO"
 
@@ -16824,26 +16887,26 @@ msgstr "Red"
 msgid "Redeliver"
 msgstr "Redeliver"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1021
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1032
 msgid "Redirect actions"
 msgstr "Redirect actions"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1401
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1412
 msgid "Redirect type"
 msgstr "Redirect type"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1142
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1153
 msgid "Redirected"
 msgstr "Redirected"
 
 #: app/components/app-sidebar.tsx:466
 #: app/components/command-menu.tsx:150
 #: app/components/workspace-breadcrumb.tsx:60
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:65
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:70
 msgid "Redirects"
 msgstr "Redirects"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:806
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:808
 msgid "Redirects & 404 History"
 msgstr "Redirects & 404 History"
 
@@ -16851,7 +16914,7 @@ msgstr "Redirects & 404 History"
 msgid "Redirects to {primary}"
 msgstr "Redirects to {primary}"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1098
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1109
 msgid "Referrer"
 msgstr "Referrer"
 
@@ -16871,7 +16934,11 @@ msgstr "Refresh calls"
 msgid "Refresh Checkout setup"
 msgstr "Refresh Checkout setup"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5956
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:493
+msgid "Refresh now"
+msgstr "Refresh now"
+
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6053
 msgid "Refresh preview"
 msgstr ""
 
@@ -16925,7 +16992,7 @@ msgstr ""
 msgid "Registered {timeAgo} ago"
 msgstr ""
 
-#: app/components/website/domain/buy-card.tsx:111
+#: app/components/website/domain/buy-card.tsx:114
 msgid "Registering the domain"
 msgstr "Registering the domain"
 
@@ -16934,7 +17001,7 @@ msgid "Registration"
 msgstr "Registration"
 
 #: app/components/staff/timesheets/payroll-summary.tsx:169
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3813
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3885
 msgid "Regular"
 msgstr ""
 
@@ -17041,7 +17108,7 @@ msgstr "Removal not published"
 #: app/components/website/domain/forwarding-panel.tsx:194
 #: app/components/website/domain/records-panel.tsx:297
 #: app/components/website/domain/site-domains-card.tsx:274
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2598
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2670
 msgid "Remove"
 msgstr ""
 
@@ -17148,7 +17215,7 @@ msgstr ""
 msgid "Remove invite"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4407
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4479
 msgid "Remove link"
 msgstr ""
 
@@ -17324,7 +17391,7 @@ msgid "Repeat on other days"
 msgstr "Repeat on other days"
 
 #: app/components/settings/cards/organization/site-theme-card.tsx:289
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2572
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2644
 msgid "Replace"
 msgstr ""
 
@@ -17678,7 +17745,7 @@ msgstr "Review the time cards for the week."
 msgid "Review the time cards that need a look."
 msgstr "Review the time cards that need a look."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4273
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4345
 msgid "Reviews"
 msgstr ""
 
@@ -17712,8 +17779,8 @@ msgid "Revoking..."
 msgstr ""
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:95
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3524
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4206
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3596
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4278
 msgid "Right"
 msgstr ""
 
@@ -17758,8 +17825,8 @@ msgstr "Rotate right"
 msgid "Round hours"
 msgstr "Round hours"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3541
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3781
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3613
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3853
 msgid "Rounded"
 msgstr ""
 
@@ -17775,7 +17842,7 @@ msgstr "Rounding step"
 msgid "Rounds clock-in and clock-out when hours are added up. The exact punch times are always kept."
 msgstr "Rounds clock-in and clock-out when hours are added up. The exact punch times are always kept."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1200
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1211
 msgid "Route incoming traffic from an old path to a new destination."
 msgstr "Route incoming traffic from an old path to a new destination."
 
@@ -17997,6 +18064,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/media.tsx:1893
 #: app/routes/_app+/$orgSlug_+/notes-kanban-board.tsx:863
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:458
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:339
 msgid "Save"
 msgstr ""
 
@@ -18053,7 +18121,7 @@ msgstr "Save card for later charges"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2194
 #: app/routes/_app+/$orgSlug_+/notes-cards.tsx:446
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:432
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1521
 msgid "Save changes"
 msgstr ""
 
@@ -18189,6 +18257,10 @@ msgstr "Saved training rule \"{title}\""
 #: app/components/hiring/job-editor.tsx:145
 msgid "Saved."
 msgstr "Saved."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:332
+msgid "Saved. It is on your home page now."
+msgstr "Saved. It is on your home page now."
 
 #: app/routes/_app+/$orgSlug_+/media.tsx:1406
 msgid "Saving as new copy…"
@@ -18387,7 +18459,7 @@ msgid "Seamless white backdrop, soft even light"
 msgstr "Seamless white backdrop, soft even light"
 
 #: app/components/app-sidebar.tsx:232
-#: app/components/website/domain/buy-card.tsx:314
+#: app/components/website/domain/buy-card.tsx:317
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:305
 msgid "Search"
 msgstr ""
@@ -18416,7 +18488,27 @@ msgstr ""
 msgid "Search campaigns..."
 msgstr ""
 
-#: app/components/website/domain/buy-card.tsx:303
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:237
+msgid "Search Console did not answer. We will try again later."
+msgstr "Search Console did not answer. We will try again later."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:239
+msgid "Search Console found errors in your sitemap."
+msgstr "Search Console found errors in your sitemap."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:238
+msgid "Search Console is not connected."
+msgstr "Search Console is not connected."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:240
+msgid "Search Console reported warnings for your sitemap."
+msgstr "Search Console reported warnings for your sitemap."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:283
+msgid "Search engine verification"
+msgstr "Search engine verification"
+
+#: app/components/website/domain/buy-card.tsx:306
 msgid "Search for a domain"
 msgstr "Search for a domain"
 
@@ -18439,7 +18531,7 @@ msgstr "Search media library"
 msgid "Search messages"
 msgstr "Search messages"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:863
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:865
 msgid "Search missing URLs..."
 msgstr "Search missing URLs..."
 
@@ -18472,7 +18564,7 @@ msgstr "Search or filter to narrow the list."
 msgid "Search or jump to…"
 msgstr "Search or jump to…"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:600
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:732
 msgid "Search pages..."
 msgstr ""
 
@@ -18481,11 +18573,11 @@ msgstr ""
 msgid "Search people"
 msgstr "Search people"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2425
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2497
 msgid "Search preview"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:862
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:864
 msgid "Search redirects..."
 msgstr "Search redirects..."
 
@@ -18564,8 +18656,8 @@ msgstr "Second shift starts"
 msgid "Secondary"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3286
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4231
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3358
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4303
 msgid "Secondary button"
 msgstr ""
 
@@ -18573,14 +18665,14 @@ msgstr ""
 msgid "Secret Access Key"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3358
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3430
 msgid "Section height"
 msgstr ""
 
 #: app/components/staff/staff-profile-page.tsx:126
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5087
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5088
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5585
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5159
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5160
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5682
 msgid "Sections"
 msgstr ""
 
@@ -18691,7 +18783,7 @@ msgstr "Select {name}, {primary}"
 msgid "Select a call to read the summary and transcript, call the customer back, and mark it complete."
 msgstr "Select a call to read the summary and transcript, call the customer back, and mark it complete."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4066
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4138
 msgid "Select a form"
 msgstr "Select a form"
 
@@ -18707,7 +18799,7 @@ msgstr "Select a submission to read the details and start a reply."
 msgid "Select a subscription plan to get started with your organization. Your trial will begin after payment setup."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1318
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1329
 msgid "Select a website page"
 msgstr "Select a website page"
 
@@ -18742,7 +18834,7 @@ msgstr ""
 msgid "Select default language"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2623
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2695
 msgid "Select image"
 msgstr ""
 
@@ -18808,7 +18900,7 @@ msgstr "Selling the business"
 #: app/components/help/help-dialog.tsx:246
 #: app/components/home-prompt.tsx:373
 #: app/components/my-schedule/availability-sheet.tsx:203
-#: app/components/website/domain/connect-card.tsx:783
+#: app/components/website/domain/connect-card.tsx:784
 msgid "Send"
 msgstr "Send"
 
@@ -18866,6 +18958,10 @@ msgstr "Send invitations to join the organization workspace."
 msgid "Send it again"
 msgstr "Send it again"
 
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:604
+msgid "Send its visitors to"
+msgstr "Send its visitors to"
+
 #: app/components/website/domain/forwarding-panel.tsx:94
 msgid "Send mail for addresses like info@{fqdn} to your own inbox. Forwarding only: there is no mailbox and you cannot send from these addresses. We never store or read the messages."
 msgstr "Send mail for addresses like info@{fqdn} to your own inbox. Forwarding only: there is no mailbox and you cannot send from these addresses. We never store or read the messages."
@@ -18901,7 +18997,7 @@ msgstr ""
 msgid "Send the first message — your team will see it here."
 msgstr "Send the first message — your team will see it here."
 
-#: app/components/website/domain/connect-card.tsx:746
+#: app/components/website/domain/connect-card.tsx:747
 msgid "Send these steps to someone else"
 msgstr "Send these steps to someone else"
 
@@ -18999,7 +19095,11 @@ msgstr "Sent to Menuza support"
 msgid "Sent to the printer"
 msgstr "Sent to the printer"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2444
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:50
+msgid "SEO"
+msgstr "SEO"
+
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2516
 msgid "SEO title"
 msgstr ""
 
@@ -19113,10 +19213,11 @@ msgid "Sets the records at {autoProvider} after you approve each change."
 msgstr "Sets the records at {autoProvider} after you approve each change."
 
 #: app/components/website/domain/registered-panel.tsx:60
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:418
 msgid "Setting up"
 msgstr "Setting up"
 
-#: app/components/website/domain/buy-card.tsx:112
+#: app/components/website/domain/buy-card.tsx:115
 msgid "Setting up DNS"
 msgstr "Setting up DNS"
 
@@ -19129,7 +19230,7 @@ msgstr "Setting up DNS"
 #: app/components/staff/labor/labor-page.tsx:199
 #: app/components/workspace-breadcrumb.tsx:12
 #: app/routes/_app+/$orgSlug_+/settings+/_layout.tsx:14
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5099
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5171
 msgid "Settings"
 msgstr ""
 
@@ -19204,7 +19305,7 @@ msgstr "Share this link to let people join your organization. They'll see you in
 msgid "Share with others"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3146
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3218
 msgid "Shared across every page"
 msgstr ""
 
@@ -19326,7 +19427,7 @@ msgstr "Shop order reports are only available for US organizations."
 msgid "Shop payouts are available for US organizations only. KSA checkout will be supported separately."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4905
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4977
 msgid "Short"
 msgstr ""
 
@@ -19379,7 +19480,7 @@ msgstr "Show conflicts"
 msgid "Show details"
 msgstr "Show details"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4086
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4158
 msgid "Show form title"
 msgstr "Show form title"
 
@@ -19452,7 +19553,7 @@ msgstr "Showing 3 of {total} cards. Every card uses the same layout."
 msgid "Showing the newest {shown} of {total}. Search or filter to narrow the list."
 msgstr "Showing the newest {shown} of {total}. Search or filter to narrow the list."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2474
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2546
 msgid "Shown in browser tabs and search results. Falls back to the page title when empty."
 msgstr ""
 
@@ -19638,7 +19739,7 @@ msgstr ""
 msgid "Social accounts"
 msgstr "Social accounts"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4442
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4514
 msgid "Social links"
 msgstr ""
 
@@ -19656,7 +19757,7 @@ msgstr "Soft gray"
 msgid "Solid"
 msgstr "Solid"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4164
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4236
 msgid "Solid banner"
 msgstr ""
 
@@ -19684,6 +19785,10 @@ msgstr "Some images couldn't be added. Use PNG, JPEG, WebP or GIF under 10 MB, u
 #: app/utils/my-schedule/my-schedule-messages.ts:26
 msgid "Some of what you entered is not right. Check it and try again."
 msgstr "Some of what you entered is not right. Check it and try again."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:241
+msgid "Some pages in your sitemap are not indexed yet."
+msgstr "Some pages in your sitemap are not indexed yet."
 
 #: app/components/staff/schedule/scope-picker.tsx:57
 msgid "Some people"
@@ -19777,7 +19882,7 @@ msgstr "Something went wrong. Reload the page and try again."
 msgid "Something went wrong. Try again."
 msgstr "Something went wrong. Try again."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3797
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3869
 msgid "Spacing"
 msgstr ""
 
@@ -19814,8 +19919,8 @@ msgstr ""
 msgid "Split shift"
 msgstr "Split shift"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3551
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3791
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3623
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3863
 msgid "Square"
 msgstr ""
 
@@ -20001,7 +20106,7 @@ msgstr ""
 msgid "Start the new-hire checklist"
 msgstr "Start the new-hire checklist"
 
-#: app/components/website/domain/buy-card.tsx:453
+#: app/components/website/domain/buy-card.tsx:456
 msgid "Start transfer"
 msgstr "Start transfer"
 
@@ -20082,7 +20187,7 @@ msgstr "Stats"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:514
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:236
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:207
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:628
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:760
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:122
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:222
 msgid "Status"
@@ -20208,12 +20313,12 @@ msgstr "Studio"
 #: app/components/website/link-inspector.tsx:383
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:575
 #: app/routes/_app+/$orgSlug_+/marketing+/print.new.tsx:176
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3590
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3659
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3964
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4112
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4151
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4265
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3662
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3731
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4036
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4184
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4223
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4337
 msgid "Style"
 msgstr ""
 
@@ -20289,7 +20394,7 @@ msgstr "Success message"
 msgid "Suggest improvements"
 msgstr ""
 
-#: app/components/website/domain/buy-card.tsx:347
+#: app/components/website/domain/buy-card.tsx:350
 msgid "suggestion"
 msgstr "suggestion"
 
@@ -20464,7 +20569,7 @@ msgstr "Take me to the page where I can invite team members to my organization."
 msgid "Take your data with you first"
 msgstr "Take your data with you first"
 
-#: app/components/website/domain/buy-card.tsx:110
+#: app/components/website/domain/buy-card.tsx:113
 msgid "Taking the payment"
 msgstr "Taking the payment"
 
@@ -20480,7 +20585,7 @@ msgstr "Talk to your agent from this browser before callers do."
 msgid "Talks to customers"
 msgstr "Talks to customers"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4907
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4979
 msgid "Tall"
 msgstr ""
 
@@ -20594,6 +20699,10 @@ msgstr "Tell managers when someone has not clocked in"
 msgid "Tell me more"
 msgstr ""
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:348
+msgid "Tell search engines about new pages"
+msgstr "Tell search engines about new pages"
+
 #: app/routes/organizations+/create.tsx:831
 msgid "Tell us about your organization..."
 msgstr ""
@@ -20660,11 +20769,11 @@ msgstr "Templates…"
 msgid "Temporary"
 msgstr "Temporary"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1473
 msgid "Temporary (302) keeps original search indexing. Best for short-term promotions, maintenance, or seasonal campaigns."
 msgstr "Temporary (302) keeps original search indexing. Best for short-term promotions, maintenance, or seasonal campaigns."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1410
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1421
 msgid "Temporary forward"
 msgstr "Temporary forward"
 
@@ -20764,11 +20873,11 @@ msgstr "Text field"
 msgid "Text message"
 msgstr "Text message"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3470
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3542
 msgid "Text only"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3317
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3389
 msgid "Text position"
 msgstr ""
 
@@ -20906,6 +21015,10 @@ msgstr "That did not work"
 #: app/utils/my-schedule/my-schedule-messages.ts:45
 msgid "That did not work. Try again."
 msgstr "That did not work. Try again."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:234
+msgid "That does not look like a verification code. Paste the code or the whole meta tag."
+msgstr "That does not look like a verification code. Paste the code or the whole meta tag."
 
 #: app/components/website/domain/domain-ui.tsx:41
 msgid "That domain is already connected here."
@@ -21396,7 +21509,7 @@ msgstr "The first row should name the columns, for example Date and Net sales."
 #~ msgid "The fixed lines the phone system says outside of conversation with the AI assistant. Leave a line empty to use the default. {BUSINESS_TOKEN} is replaced with {businessName}."
 #~ msgstr "The fixed lines the phone system says outside of conversation with the AI assistant. Leave a line empty to use the default. {BUSINESS_TOKEN} is replaced with {businessName}."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4336
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4408
 msgid "The footer is shared across every page. Leave copyright blank to use the organization name and current year."
 msgstr ""
 
@@ -21408,7 +21521,7 @@ msgstr "The general application stays open until you close it."
 msgid "The greeting is used when the AI assistant answers first. The closing line ends calls when a step has no goodbye of its own."
 msgstr "The greeting is used when the AI assistant answers first. The closing line ends calls when a step has no goodbye of its own."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3156
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3228
 msgid "The header is shared across every page."
 msgstr ""
 
@@ -21567,7 +21680,7 @@ msgstr "The parcel has shipped. Tracking is on the order page."
 msgid "The passwords must match"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1248
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1259
 msgid "The path on your old site that visitors or search engines request."
 msgstr "The path on your old site that visitors or search engines request."
 
@@ -21807,7 +21920,7 @@ msgstr "Their current availability stays as it is. You can leave a note."
 msgid "Their details are removed on {retentionDate}."
 msgstr "Their details are removed on {retentionDate}."
 
-#: app/components/website/domain/connect-card.tsx:778
+#: app/components/website/domain/connect-card.tsx:779
 msgid "Their email address"
 msgstr "Their email address"
 
@@ -21835,7 +21948,7 @@ msgstr "Their shift"
 msgid "Their time cards are waiting for a review."
 msgstr "Their time cards are waiting for a review."
 
-#: app/components/website/domain/connect-card.tsx:777
+#: app/components/website/domain/connect-card.tsx:778
 msgid "their@email.com"
 msgstr "their@email.com"
 
@@ -22048,7 +22161,7 @@ msgstr "This account can look but not change jobs."
 msgid "This account is no longer connected. Connect it again, then retry."
 msgstr "This account is no longer connected. Connect it again, then retry."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:502
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:595
 msgid "This action cannot be undone. Are you sure you want to delete \"{pageTitle}\"?"
 msgstr ""
 
@@ -22631,15 +22744,15 @@ msgstr "This week has not been published yet."
 msgid "This will be the URL path for this page."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1580
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1591
 msgid "This will delete the 404 record for <0>{deleteLogPath}</0> from your history."
 msgstr "This will delete the 404 record for <0>{deleteLogPath}</0> from your history."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1621
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1632
 msgid "This will permanently delete all recorded 404 errors for your organization website. This action cannot be undone."
 msgstr "This will permanently delete all recorded 404 errors for your organization website. This action cannot be undone."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1530
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1541
 msgid "This will permanently delete the redirect from <0>{deleteRedirectFrom}</0> to <1>{deleteRedirectTo}</1>. Visitors requesting this old URL will no longer be forwarded."
 msgstr "This will permanently delete the redirect from <0>{deleteRedirectFrom}</0> to <1>{deleteRedirectTo}</1>. Visitors requesting this old URL will no longer be forwarded."
 
@@ -22668,7 +22781,7 @@ msgstr ""
 msgid "Thread"
 msgstr "Thread"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3764
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3836
 msgid "Three"
 msgstr ""
 
@@ -22676,7 +22789,7 @@ msgstr ""
 msgid "Thursday"
 msgstr "Thursday"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3808
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3880
 msgid "Tight"
 msgstr ""
 
@@ -22855,9 +22968,9 @@ msgid "Tips on online orders that count toward sales, by business day. How a poo
 msgstr "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 
 #: app/components/phone-agent/training-rules-section.tsx:516
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3684
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3994
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4363
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3756
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4066
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4435
 msgid "Title"
 msgstr ""
 
@@ -22933,7 +23046,7 @@ msgstr ""
 msgid "Toggle notifications"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:945
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:947
 msgid "Toggle redirect active status"
 msgstr "Toggle redirect active status"
 
@@ -22985,6 +23098,14 @@ msgstr "Top contributors"
 #: app/components/leadership-card.tsx:51
 msgid "Top Contributors"
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:477
+msgid "Top pages"
+msgstr "Top pages"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:472
+msgid "Top searches"
+msgstr "Top searches"
 
 #: app/components/hiring/screener-editor.tsx:178
 msgid "Topic"
@@ -23049,7 +23170,7 @@ msgstr "Transcript"
 msgid "Transfer"
 msgstr "Transfer"
 
-#: app/components/website/domain/buy-card.tsx:397
+#: app/components/website/domain/buy-card.tsx:400
 msgid "Transfer a domain in"
 msgstr "Transfer a domain in"
 
@@ -23090,7 +23211,7 @@ msgstr "Transfer out: unlock and get the code"
 msgid "Transfer reversals"
 msgstr "Transfer reversals"
 
-#: app/components/website/domain/buy-card.tsx:252
+#: app/components/website/domain/buy-card.tsx:255
 msgid "Transfer started"
 msgstr "Transfer started"
 
@@ -23128,7 +23249,7 @@ msgstr "Transfers"
 #~ msgid "Transfers are paused"
 #~ msgstr "Transfers are paused"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1429
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1440
 msgid "Transfers search rank"
 msgstr "Transfers search rank"
 
@@ -23140,7 +23261,7 @@ msgstr "Transfers unavailable"
 msgid "Transform"
 msgstr "Transform"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2167
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2239
 msgid "Translate"
 msgstr ""
 
@@ -23228,9 +23349,9 @@ msgstr "Try a different name or clear your search."
 msgid "Try a different search or clear the filters."
 msgstr "Try a different search or clear the filters."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:612
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:899
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1079
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:744
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:901
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1090
 msgid "Try a different search term or clear the search."
 msgstr ""
 
@@ -23359,6 +23480,7 @@ msgid "Turn off to save every shift as an open shift."
 msgstr "Turn off to save every shift as an open shift."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:370
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:372
 msgid "Turn on"
 msgstr "Turn on"
 
@@ -23398,7 +23520,7 @@ msgstr "Turning on…"
 msgid "Twice a month"
 msgstr "Twice a month"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3759
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3831
 msgid "Two"
 msgstr ""
 
@@ -23426,8 +23548,8 @@ msgstr ""
 #: app/components/website/form-builder-sidebar.tsx:521
 #: app/components/website/link-inspector.tsx:341
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:630
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3890
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:918
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3962
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:920
 #: app/routes/mock-payments+/dashboard.tsx:155
 msgid "Type"
 msgstr ""
@@ -23524,6 +23646,10 @@ msgstr "Undo changes"
 msgid "Undo draft"
 msgstr "Undo draft"
 
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5249
+msgid "Undo redirect"
+msgstr "Undo redirect"
+
 #: ../../packages/marketing-workflow/src/validation.ts:21
 msgid "Unedited boilerplate text detected in email body."
 msgstr ""
@@ -23618,8 +23744,8 @@ msgstr "Unpaid time off"
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:515
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:550
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:475
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5985
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:568
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6082
 msgid "Unpublish"
 msgstr ""
 
@@ -23706,7 +23832,7 @@ msgid "Upcoming"
 msgstr "Upcoming"
 
 #: app/components/media-library/photo-studio-dialog.tsx:922
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5932
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6029
 msgid "Update"
 msgstr ""
 
@@ -23748,7 +23874,7 @@ msgstr ""
 
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:636
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:210
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:631
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:763
 msgid "Updated"
 msgstr ""
 
@@ -23825,7 +23951,7 @@ msgstr "Upload failed."
 msgid "Upload failed. Please try again."
 msgstr "Upload failed. Please try again."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5054
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5126
 msgid "Upload file"
 msgstr ""
 
@@ -23865,7 +23991,7 @@ msgstr ""
 
 #: app/components/website/link-inspector.tsx:364
 #: app/components/website/link-inspector.tsx:406
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2580
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2652
 msgid "URL"
 msgstr ""
 
@@ -23873,7 +23999,7 @@ msgstr ""
 msgid "URL copied to clipboard"
 msgstr "URL copied to clipboard"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:836
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:838
 msgid "URL Redirects"
 msgstr "URL Redirects"
 
@@ -23881,7 +24007,7 @@ msgstr "URL Redirects"
 msgid "URL:"
 msgstr "URL:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:921
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:923
 msgid "Usage"
 msgstr "Usage"
 
@@ -23983,7 +24109,7 @@ msgstr "Use a US or Canada phone number."
 msgid "Use Add block to put stats, charts and reports on it."
 msgstr "Use Add block to put stats, charts and reports on it."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2524
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2596
 msgid "Use an image that's at least 1200px by 630px (1.91:1) for the best results."
 msgstr ""
 
@@ -24171,6 +24297,10 @@ msgstr ""
 msgid "Verified domain must match your current email address domain for security. <0>Learn more</0>"
 msgstr ""
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:414
+msgid "Verified, sitemap submitted"
+msgstr "Verified, sitemap submitted"
+
 #: app/components/phone-agent/phone-number-dialogs.tsx:622
 #: app/components/settings/cards/organization/email-sending-card.tsx:217
 #: app/routes/_auth+/verify.tsx:171
@@ -24209,8 +24339,8 @@ msgstr "version {version}"
 msgid "Version {versionCount}"
 msgstr "Version {versionCount}"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3313
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3895
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3385
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3967
 msgid "Video"
 msgstr ""
 
@@ -24273,7 +24403,7 @@ msgstr "View labor cost"
 msgid "View labor policy"
 msgstr "View labor policy"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5974
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6071
 msgid "View live site"
 msgstr ""
 
@@ -24560,6 +24690,10 @@ msgstr ""
 msgid "Warnings do not stop you from saving or publishing."
 msgstr "Warnings do not stop you from saving or publishing."
 
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:632
+msgid "We add a permanent redirect so links and search results keep working."
+msgstr "We add a permanent redirect so links and search results keep working."
+
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:288
 msgid "We are checking it with the printer and will update you by email. You can still cancel for a full refund."
 msgstr "We are checking it with the printer and will update you by email. You can still cancel for a full refund."
@@ -24760,11 +24894,11 @@ msgstr "We could not record your acceptance."
 msgid "We could not record your acceptance. Try again."
 msgstr "We could not record your acceptance. Try again."
 
-#: app/components/website/domain/buy-card.tsx:152
+#: app/components/website/domain/buy-card.tsx:155
 msgid "We could not register it, and the charge was refunded in full."
 msgstr "We could not register it, and the charge was refunded in full."
 
-#: app/components/website/domain/buy-card.tsx:159
+#: app/components/website/domain/buy-card.tsx:162
 msgid "We could not register it. Your refund is on its way."
 msgstr "We could not register it. Your refund is on its way."
 
@@ -24905,6 +25039,10 @@ msgstr ""
 msgid "We'll send a 6-digit code to <0>{line}</0>. The agent starts answering once you enter it."
 msgstr "We'll send a 6-digit code to <0>{line}</0>. The agent starts answering once you enter it."
 
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5246
+msgid "We'll send visitors from {fromPath} to {toPath}"
+msgstr "We'll send visitors from {fromPath} to {toPath}"
+
 #: app/routes/_auth+/waitlist.tsx:457
 msgid "We'll send you an email at <0>{userEmail}</0> when we're ready to welcome you."
 msgstr ""
@@ -24925,7 +25063,7 @@ msgstr "Webhooks: {webhookMode}"
 #: app/components/command-menu.tsx:141
 #: app/components/workspace-breadcrumb.tsx:13
 #: app/routes/_app+/$orgSlug_+/media.tsx:1475
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:92
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:97
 msgid "Website"
 msgstr ""
 
@@ -25152,7 +25290,7 @@ msgstr "When a call connects"
 msgid "When a caller asks for a callback, leaves a message, or needs help your agent couldn’t give, the call appears here."
 msgstr "When a caller asks for a callback, leaves a message, or needs help your agent couldn’t give, the call appears here."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1481
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1492
 msgid "When active, visitors requesting the old URL will be forwarded right away."
 msgstr "When active, visitors requesting the old URL will be forwarded right away."
 
@@ -25212,7 +25350,7 @@ msgstr "When to apply, e.g. The caller mentions an allergy"
 msgid "When to transfer a call or take a message for staff."
 msgstr "When to transfer a call or take a message for staff."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1071
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1082
 msgid "When visitors or search engines request a URL that doesn't exist, it will appear here so you can set up redirects."
 msgstr "When visitors or search engines request a URL that doesn't exist, it will appear here so you can set up redirects."
 
@@ -25223,6 +25361,10 @@ msgstr "When you close it"
 #: app/components/ui/notification-bell.tsx:342
 msgid "When you get notifications, they'll show up here."
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:351
+msgid "When you publish a page, Bing and other search engines that use IndexNow are told which addresses changed, so they visit sooner."
+msgstr "When you publish a page, Bing and other search engines that use IndexNow are told which addresses changed, so they visit sooner."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:838
 msgid "When you're closed"
@@ -25380,7 +25522,7 @@ msgstr "Why?"
 msgid "Width"
 msgstr "Width"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1354
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1365
 msgid "Will redirect to"
 msgstr "Will redirect to"
 
@@ -25458,7 +25600,7 @@ msgid "Workflow validation"
 msgstr ""
 
 #: app/components/staff/timeclock-today.tsx:123
-#: app/components/website/domain/buy-card.tsx:139
+#: app/components/website/domain/buy-card.tsx:142
 msgid "Working"
 msgstr "Working"
 
@@ -25885,7 +26027,7 @@ msgstr "You were clocked out automatically."
 msgid "You were not charged, or the charge was refunded in full."
 msgstr "You were not charged, or the charge was refunded in full."
 
-#: app/components/website/domain/buy-card.tsx:212
+#: app/components/website/domain/buy-card.tsx:215
 msgid "You will be charged {firstYear} now on the card on file, then {perYear} a year. Privacy protection is on and auto-renew is on by default."
 msgstr "You will be charged {firstYear} now on the card on file, then {perYear} a year. Privacy protection is on and auto-renew is on by default."
 
@@ -25949,7 +26091,7 @@ msgstr "Your blocks and their arrangement are replaced by the default blocks. Th
 msgid "Your browser paused the agent's audio. Tap Speaker to hear it."
 msgstr "Your browser paused the agent's audio. Tap Speaker to hear it."
 
-#: app/components/website/domain/buy-card.tsx:195
+#: app/components/website/domain/buy-card.tsx:198
 msgid "Your business is the registered owner. The registry emails the owner address; click its link to keep the domain."
 msgstr "Your business is the registered owner. The registry emails the owner address; click its link to keep the domain."
 
@@ -26061,6 +26203,10 @@ msgstr ""
 msgid "Your flow isn't published yet, so test the draft."
 msgstr "Your flow isn't published yet, so test the draft."
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:235
+msgid "Your Google account does not own this site in Search Console. Ask the owner to add you as an owner in Search Console, Settings, Users and permissions, then connect again."
+msgstr "Your Google account does not own this site in Search Console. Ask the owner to add you as an owner in Search Console, Settings, Users and permissions, then connect again."
+
 #: app/components/phone-agent/business-details-section.tsx:86
 msgid "Your hours, phone, and address. The agent quotes them and uses the hours to tell when you're open."
 msgstr "Your hours, phone, and address. The agent quotes them and uses the hours to tell when you're open."
@@ -26117,7 +26263,7 @@ msgstr ""
 msgid "Your own sending domain"
 msgstr "Your own sending domain"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5710
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5807
 msgid "Your page will appear here"
 msgstr ""
 
@@ -26189,7 +26335,7 @@ msgstr "Your request is with us"
 msgid "Your restaurant and the place you were working in"
 msgstr "Your restaurant and the place you were working in"
 
-#: app/components/website/domain/buy-card.tsx:302
+#: app/components/website/domain/buy-card.tsx:305
 msgid "Your restaurant's name"
 msgstr "Your restaurant's name"
 
@@ -26229,7 +26375,7 @@ msgstr "Your site already has a primary domain. Add this one as an extra domain 
 msgid "Your site goes back to its Menuza address."
 msgstr "Your site goes back to its Menuza address."
 
-#: app/components/website/domain/buy-card.tsx:144
+#: app/components/website/domain/buy-card.tsx:147
 msgid "Your site is being set up on it. This page updates as it goes live."
 msgstr "Your site is being set up on it. This page updates as it goes live."
 

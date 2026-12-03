@@ -48,6 +48,7 @@ import {
 	OrganizationSiteAsset,
 	WebsitePage,
 	WebsitePageSection,
+	WebsiteRedirect,
 } from '@repo/database'
 import { cn } from '@repo/ui'
 import { Badge } from '@repo/ui/badge'
@@ -108,6 +109,7 @@ import {
 	useParams,
 	useSearchParams,
 } from 'react-router'
+import { toast } from 'sonner'
 import { z } from 'zod'
 import {
 	useAIPanel,
@@ -147,6 +149,8 @@ import {
 	requireUserWithOrganizationPermission,
 	ORG_PERMISSIONS,
 } from '#app/utils/organization/permissions.server.ts'
+import { runAfterResponse } from '#app/utils/after-response.server.ts'
+import { notifyIndexNowForPages } from '#app/utils/seo/indexnow.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 import { signSitePreviewToken } from '#app/utils/sites/preview-token.server.ts'
 import {
@@ -176,6 +180,12 @@ import {
 	publishWebsitePage,
 } from '#app/utils/website/publish-page.server.ts'
 import {
+	automaticRedirectStatements,
+	loadRedirectRows,
+	planAutomaticRedirect,
+	websitePagePath,
+} from '#app/utils/website/redirects.server.ts'
+import {
 	SiteThemeConflictError,
 	updateSiteTheme,
 } from '#app/utils/website/site-theme.server.ts'
@@ -184,6 +194,8 @@ import { BULK_UPDATE_SECTIONS_INTENT } from '#app/utils/website/translation.ts'
 // --- Action Intents ---
 const updateTitleIntent = 'update-title'
 const updatePageSettingsIntent = 'update-page-settings'
+/** Removes the redirect a rename just added (the toast's Undo). */
+const undoAutoRedirectIntent = 'undo-auto-redirect'
 const uploadPageImageIntent = 'upload-page-image'
 const uploadBlockAssetIntent = 'upload-block-asset'
 const addSectionIntent = 'add-section'
@@ -623,7 +635,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 }
 
 // --- Action ---
-export async function action({ request, params }: ActionFunctionArgs) {
+export async function action({ request, params, context }: ActionFunctionArgs) {
 	const userId = await requireUserId(request)
 	const organization = await requireUserOrganization(request, params.orgSlug, {
 		id: true,
@@ -642,6 +654,8 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			id: WebsitePage.id,
 			isHomePage: WebsitePage.isHomePage,
 			slug: WebsitePage.slug,
+			status: WebsitePage.status,
+			publishedData: WebsitePage.publishedData,
 		})
 		.from(WebsitePage)
 		.where(
@@ -1001,7 +1015,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			}
 		}
 
-		await db
+		const pageUpdate = db
 			.update(WebsitePage)
 			.set({
 				...(nextSlug !== undefined ? { slug: nextSlug } : {}),
@@ -1011,6 +1025,61 @@ export async function action({ request, params }: ActionFunctionArgs) {
 				seoNoIndex,
 			})
 			.where(eq(WebsitePage.id, page.id))
+
+		let autoRedirect: { id: string; fromPath: string; toPath: string } | null =
+			null
+		const wasEverPublished =
+			page.status === 'published' || page.publishedData !== null
+		if (nextSlug !== undefined && !page.isHomePage && wasEverPublished) {
+			const plan = planAutomaticRedirect({
+				existing: await loadRedirectRows(organization.id),
+				oldPath: websitePagePath(page),
+				newPath: websitePagePath({ slug: nextSlug }),
+				source: 'page_rename',
+			})
+			const { statements, insertedId } = automaticRedirectStatements(
+				organization.id,
+				page.id,
+				plan,
+			)
+			await db.batch([pageUpdate, ...statements])
+			if (insertedId && plan.insert) {
+				autoRedirect = {
+					id: insertedId,
+					fromPath: plan.insert.fromPath,
+					toPath: plan.insert.toPath,
+				}
+			}
+		} else {
+			await pageUpdate
+		}
+		await purgeOrganizationSiteCache(
+			organization.id,
+			organization.slug,
+			organization.customDomain,
+		)
+		return Response.json({ status: 'success', redirect: autoRedirect })
+	}
+
+	if (intent === undoAutoRedirectIntent) {
+		const id = formData.get('id')
+		if (typeof id !== 'string' || !id) {
+			return Response.json({ status: 'error' }, { status: 400 })
+		}
+		const removed = await db
+			.delete(WebsiteRedirect)
+			.where(
+				and(
+					eq(WebsiteRedirect.id, id),
+					eq(WebsiteRedirect.organizationId, organization.id),
+					eq(WebsiteRedirect.pageId, page.id),
+					eq(WebsiteRedirect.source, 'page_rename'),
+				),
+			)
+			.returning({ id: WebsiteRedirect.id })
+		if (!removed.length) {
+			return Response.json({ status: 'error' }, { status: 404 })
+		}
 		await purgeOrganizationSiteCache(
 			organization.id,
 			organization.slug,
@@ -1461,6 +1530,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			organization.id,
 			organization.slug,
 			organization.customDomain,
+		)
+		runAfterResponse(context, () =>
+			notifyIndexNowForPages(organization.id, [page.id]),
 		)
 		return Response.json({ status: 'success' })
 	}
@@ -5159,7 +5231,32 @@ export default function PageBuilderRoute() {
 		status: string
 		result?: { error?: { slug?: string[] } }
 		error?: string
+		redirect?: { id: string; fromPath: string; toPath: string } | null
 	}>()
+	const undoRedirectFetcher = useFetcher()
+	const { _: translate } = useLingui()
+	const announcedRedirect = useRef<string | null>(null)
+	const addedRedirect = pageSettingsFetcher.data?.redirect ?? null
+	useEffect(() => {
+		if (!addedRedirect || announcedRedirect.current === addedRedirect.id) return
+		announcedRedirect.current = addedRedirect.id
+		const fromPath = addedRedirect.fromPath
+		const toPath = addedRedirect.toPath
+		toast.success(
+			translate(msg`We'll send visitors from ${fromPath} to ${toPath}`),
+			{
+				action: {
+					label: translate(msg`Undo redirect`),
+					onClick: () => {
+						void undoRedirectFetcher.submit(
+							{ intent: undoAutoRedirectIntent, id: addedRedirect.id },
+							{ method: 'POST' },
+						)
+					},
+				},
+			},
+		)
+	}, [addedRedirect, translate, undoRedirectFetcher])
 	const pageImageFetcher = useFetcher<{
 		status: string
 		seoImageUrl?: string

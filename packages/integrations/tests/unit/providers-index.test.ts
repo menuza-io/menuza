@@ -73,6 +73,13 @@ vi.mock('../../src/providers/github/provider', () => ({
 	},
 }))
 
+vi.mock('../../src/providers/google-search-console/provider', () => ({
+	GoogleSearchConsoleProvider: class {
+		name = 'google-search-console'
+		type = 'seo'
+	},
+}))
+
 vi.mock('../../src/provider', () => ({
 	providerRegistry: {
 		register: vi.fn(),
@@ -93,7 +100,7 @@ describe('Providers Index', () => {
 			initializeProviders()
 
 			// Verify that register was called for each provider
-			expect(providerRegistry.register).toHaveBeenCalledTimes(9)
+			expect(providerRegistry.register).toHaveBeenCalledTimes(10)
 
 			// Verify each provider was registered
 			const registerCalls = vi.mocked(providerRegistry.register).mock.calls

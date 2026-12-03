@@ -712,7 +712,7 @@ msgstr "{firstName} من دعم Menuza يطلب منك قراءة رمز."
 msgid "{firstTypingName} is typing…"
 msgstr "{firstTypingName} يكتب…"
 
-#: app/components/website/domain/buy-card.tsx:336
+#: app/components/website/domain/buy-card.tsx:339
 msgid "{firstYear} for the first year, then {perYear}"
 msgstr "{firstYear} للسنة الأولى، ثم {perYear}"
 
@@ -878,7 +878,7 @@ msgstr "أُعيد {name} إلى مكانه."
 msgid "{name} was rehired. Add their workplaces again."
 msgstr "أُعيد توظيف {name}. أضف أماكن عمله من جديد."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1177
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1188
 msgid "{notFoundCount} missing URLs logged"
 msgstr "تم تسجيل {notFoundCount} عناوين URL مفقودة"
 
@@ -939,7 +939,7 @@ msgstr "{overtimeText} من هذا الأسبوع تُدفع بأجر الساع
 msgid "{ownerName} · {access}"
 msgstr "{ownerName} · {access}"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:651
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:800
 msgid "{pageCount} pages"
 msgstr "{pageCount} صفحات"
 
@@ -1013,7 +1013,7 @@ msgstr "{readyCount} جاهزة، و{needFix} تحتاج إلى تصحيح. يت
 msgid "{recipientCount} recipients"
 msgstr "{recipientCount} مستلم"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1054
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1065
 msgid "{redirectCount} redirects"
 msgstr "{redirectCount} عمليات إعادة توجيه"
 
@@ -1284,7 +1284,7 @@ msgstr "نموذج واحد"
 msgid "1 means no premium. Holiday hours are not counted toward overtime."
 msgstr "القيمة 1 تعني بلا علاوة. ساعات العطل لا تُحتسب ضمن العمل الإضافي."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1175
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1186
 msgid "1 missing URL logged"
 msgstr "تم تسجيل عنوان URL مفقود واحد"
 
@@ -1292,11 +1292,11 @@ msgstr "تم تسجيل عنوان URL مفقود واحد"
 msgid "1 onboarding task is still open"
 msgstr "مهمة تهيئة واحدة ما زالت مفتوحة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:649
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:798
 msgid "1 page"
 msgstr "صفحة واحدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1052
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1063
 msgid "1 redirect"
 msgstr "إعادة توجيه واحدة"
 
@@ -1324,7 +1324,7 @@ msgstr "2026-03-31 (السنة أولًا)"
 msgid "31/03/2026 (day first)"
 msgstr "31/03/2026 (اليوم أولًا)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:842
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:844
 msgid "404 Error History"
 msgstr "سجل أخطاء 404"
 
@@ -1584,7 +1584,7 @@ msgstr "رسالة مهذبة تفيد بأنك لن تتابع مع الطلب 
 msgid "A position with that name already exists."
 msgstr "يوجد منصب بهذا الاسم بالفعل."
 
-#: app/components/website/domain/buy-card.tsx:340
+#: app/components/website/domain/buy-card.tsx:343
 msgid "A premium name; we do not sell those."
 msgstr "اسم مميز؛ لا نبيع هذا النوع."
 
@@ -1674,7 +1674,7 @@ msgstr "لا يُعرض إرسال رسالة بعد تحويل لم يرد عل
 msgid "A time card cannot be longer than 48 hours."
 msgstr "لا يمكن أن تتجاوز بطاقة الدوام 48 ساعة."
 
-#: app/components/website/domain/buy-card.tsx:440
+#: app/components/website/domain/buy-card.tsx:443
 msgid "A transfer adds a year and is charged like one. It fails clearly, and refunds, if the domain is locked, the code is wrong or it was registered less than 60 days ago. The domain keeps its current DNS until you let Menuza manage it."
 msgstr "يضيف النقل سنة ويُحاسَب مثل سنة. يفشل بوضوح مع استرداد المبلغ إذا كان النطاق مقفلًا أو الرمز خاطئًا أو سُجّل قبل أقل من 60 يومًا. يحتفظ النطاق بخوادم DNS الحالية حتى تسمح لـ Menuza بإدارته."
 
@@ -1790,9 +1790,9 @@ msgstr "على مستوى مؤسستك"
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:976
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:640
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:217
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:635
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:925
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1102
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:767
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:927
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1113
 msgid "Actions"
 msgstr "الإجراءات"
 
@@ -1839,7 +1839,7 @@ msgstr "النشاط"
 #: app/components/website/form-builder-sidebar.tsx:195
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1677
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:815
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1737
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1809
 msgid "Add"
 msgstr "إضافة"
 
@@ -1918,7 +1918,7 @@ msgstr "إضافة طلب توظيف عام"
 msgid "Add a heading"
 msgstr "أضف عنوانًا"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5605
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5702
 msgid "Add a hero, gallery, or any block between the header and footer."
 msgstr "أضف قسماً رئيسياً، معرض صور، أو أي كتلة بين الترويسة والتذييل."
 
@@ -1987,7 +1987,7 @@ msgstr "أضف قاعدة لتعلّم الوكيل كيف يعمل نشاطك �
 msgid "Add a second shift later the same day, like lunch and dinner."
 msgstr "أضف وردية ثانية لاحقًا في اليوم نفسه، مثل الغداء والعشاء."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5713
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5810
 msgid "Add a section from the left to see a live preview."
 msgstr "أضف قسماً من القائمة على اليسار لرؤية معاينة مباشرة."
 
@@ -2108,7 +2108,7 @@ msgstr "إضافة توفر"
 msgid "Add block"
 msgstr "إضافة كتلة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3988
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4060
 msgid "Add card"
 msgstr "إضافة بطاقة"
 
@@ -2126,7 +2126,7 @@ msgid "Add choice"
 msgstr "إضافة خيار"
 
 #: app/routes/_app+/$orgSlug_+/notes-kanban-board.tsx:933
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4357
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4429
 msgid "Add column"
 msgstr "إضافة عمود"
 
@@ -2138,7 +2138,7 @@ msgstr "إضافة جهة اتصال"
 msgid "Add domain"
 msgstr "إضافة نطاق"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3678
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3750
 msgid "Add feature"
 msgstr "إضافة ميزة"
 
@@ -2162,8 +2162,8 @@ msgstr "إضافة صورة"
 msgid "Add images"
 msgstr "إضافة صور"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3182
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4420
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3254
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4492
 msgid "Add link"
 msgstr "إضافة رابط"
 
@@ -2187,7 +2187,7 @@ msgstr "إضافة المزيد من الاتصالات"
 msgid "Add name, email, choices, and more to start collecting responses."
 msgstr "أضف الاسم والبريد الإلكتروني والخيارات وغيرها لبدء جمع الردود."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5864
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5961
 msgid "Add new page"
 msgstr "إضافة صفحة جديدة"
 
@@ -2235,7 +2235,7 @@ msgstr "إضافة أشخاص"
 msgid "Add phone number"
 msgstr "إضافة رقم هاتف"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3846
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3918
 msgid "Add photo or video"
 msgstr "إضافة صورة أو فيديو"
 
@@ -2255,7 +2255,7 @@ msgstr "أضف الوظائف أولًا من صفحة الفريق."
 msgid "Add pronunciation"
 msgstr "إضافة نطق"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3609
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3681
 msgid "Add question"
 msgstr "إضافة سؤال"
 
@@ -2274,7 +2274,7 @@ msgstr "إضافة سجل"
 msgid "Add rest break"
 msgstr "إضافة استراحة قصيرة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4285
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4357
 msgid "Add review"
 msgstr "إضافة مراجعة"
 
@@ -2285,8 +2285,8 @@ msgstr "إضافة مراجعة"
 msgid "Add rule"
 msgstr "إضافة قاعدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1662
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1668
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1734
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1740
 msgid "Add section"
 msgstr "إضافة قسم"
 
@@ -2294,7 +2294,7 @@ msgstr "إضافة قسم"
 msgid "Add shift"
 msgstr "إضافة وردية"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4454
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4526
 msgid "Add social link"
 msgstr "إضافة رابط تواصل اجتماعي"
 
@@ -2390,7 +2390,7 @@ msgstr "إضافة إلى هذا الأسبوع"
 msgid "Add transfer case"
 msgstr "إضافة حالة تحويل"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2631
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2703
 msgid "Add URL"
 msgstr "إضافة رابط"
 
@@ -2413,6 +2413,10 @@ msgstr "إضافة وردية"
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:354
 msgid "Added at payment"
 msgstr "تُضاف عند الدفع"
+
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:974
+msgid "Added automatically"
+msgstr "أُضيفت تلقائيًا"
 
 #: app/components/staff/timesheets/card-history.tsx:47
 msgid "Added by a manager"
@@ -2496,7 +2500,7 @@ msgstr "سطر العنوان الثاني (اختياري)"
 msgid "Address removed"
 msgstr "تمت إزالة العنوان"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2669
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2741
 msgid "Adds a noindex tag so this page stays off Google and Bing."
 msgstr "يضيف علامة noindex لإبقاء هذه الصفحة بعيدة عن نتائج بحث Google وBing."
 
@@ -2631,7 +2635,7 @@ msgstr "لم يتم إعداد صور الذكاء الاصطناعي لمساح
 msgid "AI studio"
 msgstr "استوديو الذكاء الاصطناعي"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2512
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2584
 msgid "Aim for one or two sentences that make someone click."
 msgstr "استهدف جملة أو جملتين تجعلان الزائر ينقر."
 
@@ -2816,7 +2820,7 @@ msgstr "هل لديك حساب بالفعل؟"
 msgid "Already read"
 msgstr "تمت قراءتها بالفعل"
 
-#: app/components/website/domain/buy-card.tsx:342
+#: app/components/website/domain/buy-card.tsx:345
 msgid "Already taken"
 msgstr "محجوز بالفعل"
 
@@ -2825,7 +2829,7 @@ msgid "Already working then"
 msgstr "يعمل في ذلك الوقت"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:241
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3919
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3991
 msgid "Alt text"
 msgstr "النص البديل"
 
@@ -2907,7 +2911,7 @@ msgstr "إجراءات الإعلان"
 #: app/components/app-sidebar.tsx:459
 #: app/components/command-menu.tsx:149
 #: app/components/workspace-breadcrumb.tsx:59
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:54
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:59
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:584
 msgid "Announcements"
 msgstr "الإعلانات"
@@ -2926,7 +2930,7 @@ msgid "Another restaurant already uses that sending domain."
 msgstr "يستخدم مطعم آخر نطاق الإرسال هذا بالفعل."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:589
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3625
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3697
 msgid "Answer"
 msgstr "الإجابة"
 
@@ -3235,7 +3239,7 @@ msgstr "هل أنت متأكد؟"
 msgid "Area"
 msgstr "القسم"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3464
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3536
 msgid "Arrangement"
 msgstr "الترتيب"
 
@@ -3366,7 +3370,7 @@ msgstr "مصادقة هذه العملية"
 msgid "Authentication Code"
 msgstr "رمز المصادقة"
 
-#: app/components/website/domain/buy-card.tsx:416
+#: app/components/website/domain/buy-card.tsx:419
 msgid "Authorization code"
 msgstr "رمز التفويض"
 
@@ -3436,7 +3440,7 @@ msgstr "تم حفظ الأتمتة بنجاح"
 msgid "Automations"
 msgstr "الأتمتة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4120
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4192
 msgid "Autoplay"
 msgstr "التشغيل التلقائي"
 
@@ -3481,6 +3485,10 @@ msgstr "متاح في ذلك الوقت"
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1288
 msgid "Available Tools"
 msgstr "الأدوات المتاحة"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:451
+msgid "Average position"
+msgstr "متوسط الترتيب"
 
 #: app/routes/_app+/$orgSlug_+/index.tsx:196
 msgid "Avg per day"
@@ -3580,8 +3588,8 @@ msgstr "العودة إلى الردود"
 msgid "Back to the list"
 msgstr "العودة إلى القائمة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3304
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4781
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3376
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4853
 msgid "Background"
 msgstr "الخلفية"
 
@@ -3640,6 +3648,10 @@ msgstr "الفواتير"
 #: app/components/settings/cards/organization/billing-card.tsx:108
 msgid "Billing & Subscription"
 msgstr "الفوترة والاشتراك"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:312
+msgid "Bing verification"
+msgstr "التحقق من Bing"
 
 #: app/components/roles/tenant-role-access-manager.tsx:514
 msgid "Blank"
@@ -3700,8 +3712,8 @@ msgstr "التفرع حسب ما إذا كنت مفتوحًا الآن."
 
 #: app/components/app-sidebar.tsx:450
 #: app/components/website/branding-panel.tsx:244
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5093
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5094
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5165
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5166
 msgid "Branding"
 msgstr "الهوية البصرية"
 
@@ -3823,7 +3835,7 @@ msgstr "البثّات والأتمتة والأداء في لمحة واحدة.
 msgid "Browse the voices your agent can use."
 msgstr "تصفّح الأصوات التي يمكن لمساعدك الذكي استخدامها."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3427
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3499
 msgid "Browsers only autoplay video when it is muted."
 msgstr "تقوم المتصفحات بتشغيل الفيديو تلقائياً فقط عند كتم الصوت."
 
@@ -3832,7 +3844,7 @@ msgid "Bucket Name"
 msgstr "اسم الحاوية"
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:540
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5899
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5996
 msgid "Build"
 msgstr "البناء"
 
@@ -3848,7 +3860,7 @@ msgstr "أنشئ صفحة هبوط"
 msgid "Builder"
 msgstr "المنشئ"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5114
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5186
 msgid "Builder panels"
 msgstr "لوحات المنشئ"
 
@@ -3912,7 +3924,7 @@ msgid "Business type settings"
 msgstr "إعدادات نوع النشاط التجاري"
 
 #: ../../packages/marketing/src/components/email/block-meta.ts:38
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3559
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3631
 msgid "Button"
 msgstr "الزر"
 
@@ -3922,24 +3934,24 @@ msgstr "الزر"
 msgid "Button label"
 msgstr "نص الزر"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3267
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4215
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3339
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4287
 msgid "Buttons"
 msgstr "الأزرار"
 
-#: app/components/website/domain/buy-card.tsx:358
+#: app/components/website/domain/buy-card.tsx:361
 msgid "Buy"
 msgstr "اشترِ"
 
-#: app/components/website/domain/buy-card.tsx:192
+#: app/components/website/domain/buy-card.tsx:195
 msgid "Buy {fqdn}"
 msgstr "شراء {fqdn}"
 
-#: app/components/website/domain/buy-card.tsx:273
+#: app/components/website/domain/buy-card.tsx:276
 msgid "Buy a domain here and your site is live on it with a certificate, no DNS steps. Paid with the card on file; WHOIS privacy included."
 msgstr "اشترِ نطاقًا من هنا ويعمل موقعك عليه مع شهادة أمان دون أي خطوات DNS. الدفع بالبطاقة المحفوظة، وخصوصية WHOIS مشمولة."
 
-#: app/components/website/domain/buy-card.tsx:287
+#: app/components/website/domain/buy-card.tsx:290
 msgid "Buying domains is not connected to a registrar in this environment."
 msgstr "شراء النطاقات غير مرتبط بمسجّل في هذه البيئة."
 
@@ -4233,7 +4245,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/staff/timesheets/reason-dialog.tsx:98
 #: app/components/ui/photo-crop-form.tsx:229
 #: app/components/website/create-form-dialog.tsx:292
-#: app/components/website/domain/buy-card.tsx:229
+#: app/components/website/domain/buy-card.tsx:232
 #: app/components/website/domain/records-panel.tsx:144
 #: app/components/website/form-builder-sidebar.tsx:190
 #: app/components/website/translate-provider.tsx:258
@@ -4254,12 +4266,12 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/routes/_app+/$orgSlug_+/staff+/team.import.tsx:270
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:144
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:513
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:510
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1732
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1507
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1545
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1591
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1629
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:641
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1804
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1518
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1556
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1602
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1640
 #: app/routes/organizations+/create.tsx:849
 #: app/routes/organizations+/create.tsx:984
 msgid "Cancel"
@@ -4374,7 +4386,7 @@ msgid "Canva's file could not be read. Try again, or open the design in Canva an
 msgstr "تعذّرت قراءة ملف Canva. حاول مرة أخرى، أو افتح التصميم في Canva واحفظه من جديد."
 
 #: app/routes/_app+/$orgSlug_+/media.tsx:1726
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3929
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4001
 msgid "Caption"
 msgstr "التسمية التوضيحية"
 
@@ -4394,13 +4406,13 @@ msgstr "رسوم البطاقة المخصومة من إكراميات الطل�
 msgid "Card number"
 msgstr "رقم البطاقة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4190
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4262
 msgid "Card position"
 msgstr "موضع البطاقة"
 
 #: app/components/staff/timesheets/payroll-summary.tsx:168
 #: app/routes/_app+/$orgSlug_+/notes.tsx:326
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3972
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4044
 msgid "Cards"
 msgstr "بطاقات"
 
@@ -4442,8 +4454,8 @@ msgid "Category"
 msgstr "التصنيف"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:94
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3328
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4201
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3400
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4273
 msgid "Center"
 msgstr "الوسط"
 
@@ -4584,7 +4596,7 @@ msgstr "ستظهر التغييرات في هذه الملاحظة هنا أثن
 msgid "Changes undone."
 msgstr "تم التراجع عن التغييرات."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2415
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2487
 msgid "Changing this URL will break existing links to the page."
 msgstr "تغيير هذا الرابط سيؤدي إلى تعطيل الروابط الحالية لهذه الصفحة."
 
@@ -5085,19 +5097,19 @@ msgstr "اختر خطتك"
 msgid "Choose…"
 msgstr "اختر…"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3546
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3786
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3618
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3858
 msgid "Circle"
 msgstr "دائرة"
 
 #: app/components/staff/details-tab.tsx:411
 #: app/components/website/domain/buy-card.tsx:68
-#: app/components/website/domain/buy-card.tsx:310
+#: app/components/website/domain/buy-card.tsx:313
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.new.tsx:387
 msgid "City"
 msgstr "المدينة"
 
-#: app/components/website/domain/buy-card.tsx:309
+#: app/components/website/domain/buy-card.tsx:312
 msgid "City (optional)"
 msgstr "المدينة (اختياري)"
 
@@ -5118,7 +5130,7 @@ msgstr "أبيض نظيف"
 msgid "Clear"
 msgstr "مسح"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1618
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1629
 msgid "Clear all 404 history?"
 msgstr "هل تريد مسح كل سجل 404؟"
 
@@ -5134,11 +5146,11 @@ msgstr "مسح المسودة"
 msgid "Clear filters"
 msgstr "مسح عوامل التصفية"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:879
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:881
 msgid "Clear history"
 msgstr "مسح السجل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1640
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1651
 msgid "Clear History"
 msgstr "مسح السجل"
 
@@ -5179,6 +5191,11 @@ msgstr "انقر على اليوم الأول ثم على اليوم الأخي�
 #: ../../packages/marketing/src/components/campaign-detail.tsx:50
 msgid "Clicked {0}"
 msgstr "نُقِر {0}"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:443
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:550
+msgid "Clicks"
+msgstr "النقرات"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:967
 msgid "Client"
@@ -5415,7 +5432,7 @@ msgstr "اسم العمود"
 
 #: app/components/staff/timesheets/payroll-summary.tsx:114
 #: app/components/staff/timesheets/payroll-summary.tsx:121
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3753
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3825
 msgid "Columns"
 msgstr "الأعمدة"
 
@@ -5665,13 +5682,21 @@ msgid "Connect Canva again: the connection has expired or was removed in Canva."
 msgstr "اربط Canva مرة أخرى: انتهت صلاحية الربط أو أُزيل في Canva."
 
 #: app/components/settings/cards/organization/site-card.tsx:511
-#: app/components/website/domain/connect-card.tsx:737
+#: app/components/website/domain/connect-card.tsx:738
 msgid "Connect domain"
 msgstr "ربط نطاق"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:386
+msgid "Connect once: we add your website, verify it and submit your sitemap for you."
+msgstr "اربط مرة واحدة: نضيف موقعك ونتحقق منه ونرسل خريطة الموقع نيابة عنك."
 
 #: app/components/settings/cards/organization/shop-card.tsx:181
 msgid "Connect payout account"
 msgstr "ربط حساب المدفوعات"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:401
+msgid "Connect Search Console"
+msgstr "ربط Search Console"
 
 #: app/components/settings/cards/organization/site-analytics-card.tsx:92
 msgid "Connect the analytics platforms you use on your public website. Leave any field blank to disable that integration."
@@ -5729,7 +5754,7 @@ msgstr "القنوات المتصلة"
 msgid "Connected domain"
 msgstr "النطاق المرتبط"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4051
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4123
 msgid "Connected form"
 msgstr "النموذج المرتبط"
 
@@ -5757,7 +5782,7 @@ msgstr "يؤدي الربط إلى إضافة حساب تجريبي ولا يُ�
 msgid "Connecting to team chat…"
 msgstr "جارٍ الاتصال بدردشة الفريق…"
 
-#: app/components/website/domain/buy-card.tsx:113
+#: app/components/website/domain/buy-card.tsx:116
 msgid "Connecting your site and its certificate"
 msgstr "ربط موقعك وشهادته"
 
@@ -5811,10 +5836,10 @@ msgstr "يحتوي (تطابق جزئي)"
 #: app/components/settings/cards/organization/announcement-sheet.tsx:435
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:423
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:627
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3252
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3442
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3738
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4137
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3324
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3514
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3810
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4209
 msgid "Content"
 msgstr "المحتوى"
 
@@ -6279,11 +6304,11 @@ msgstr "إنشاء الصور وتحسينها بالذكاء الاصطناعي
 msgid "Create and manage API keys to authenticate your MCP clients"
 msgstr "إنشاء وإدارة مفاتيح API لمصادقة عملاء MCP"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:562
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:694
 msgid "Create and manage pages for your organization's website."
 msgstr "إنشاء وإدارة صفحات موقع مؤسستك."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4076
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4148
 msgid "Create and publish a form from Website → Forms first."
 msgstr "أنشئ نموذجًا وانشره أولًا من الموقع الإلكتروني ← النماذج."
 
@@ -6380,8 +6405,8 @@ msgstr "إنشاء كلمة المرور"
 msgid "Create PIN"
 msgstr "إنشاء رمز PIN"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1152
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1163
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1521
 msgid "Create redirect"
 msgstr "إنشاء إعادة توجيه"
 
@@ -6415,7 +6440,7 @@ msgstr "أنشئ أول أتمتة تسويقية لك."
 msgid "Create your first one-time email or SMS campaign."
 msgstr "أنشئ أول حملة بريد إلكتروني أو رسالة نصية لمرة واحدة."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:586
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:718
 msgid "Create your first page to start building your website."
 msgstr "أنشئ صفحتك الأولى لبدء بناء موقعك."
 
@@ -6447,7 +6472,7 @@ msgstr "تم الإنشاء"
 msgid "Created {createdDate}"
 msgstr "تم الإنشاء {createdDate}"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:625
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:757
 msgid "Created By"
 msgstr "أنشأه"
 
@@ -6575,7 +6600,7 @@ msgstr "مهمة مخصصة"
 msgid "Custom trigger event"
 msgstr "حدث تشغيل مخصص"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1300
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1311
 msgid "Custom URL"
 msgstr "عنوان URL مخصص"
 
@@ -6676,7 +6701,7 @@ msgid "Danger"
 msgstr "خطر"
 
 #: app/components/settings/cards/organization/site-theme-card.tsx:738
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3346
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3418
 msgid "Dark"
 msgstr "داكن"
 
@@ -6925,11 +6950,11 @@ msgstr "وحدة التأخير مطلوبة."
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:167
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:490
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:527
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:485
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:524
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1039
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1561
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1607
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:578
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:656
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1050
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1572
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1618
 msgid "Delete"
 msgstr "حذف"
 
@@ -6953,7 +6978,7 @@ msgstr "حذف {channelName}؟"
 msgid "Delete {name}'s application?"
 msgstr "حذف طلب {name}؟"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1577
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1588
 msgid "Delete 404 log entry?"
 msgstr "هل تريد حذف إدخال سجل 404؟"
 
@@ -6980,7 +7005,7 @@ msgstr "حذف المكالمات"
 
 #: app/components/staff/timesheets/card-sheet.tsx:266
 #: app/components/staff/timesheets/card-sheet.tsx:436
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3989
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4061
 msgid "Delete card"
 msgstr "حذف البطاقة"
 
@@ -6988,7 +7013,7 @@ msgstr "حذف البطاقة"
 msgid "Delete channel"
 msgstr "حذف القناة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4358
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4430
 msgid "Delete column"
 msgstr "حذف العمود"
 
@@ -7013,7 +7038,7 @@ msgstr "حذف لوحة التحكم"
 msgid "Delete data and switch"
 msgstr "حذف البيانات والتبديل"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3679
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3751
 msgid "Delete feature"
 msgstr "حذف الميزة"
 
@@ -7021,7 +7046,7 @@ msgstr "حذف الميزة"
 msgid "Delete invitation"
 msgstr "حذف الدعوة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3847
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3919
 msgid "Delete item"
 msgstr "حذف العنصر"
 
@@ -7029,11 +7054,11 @@ msgstr "حذف العنصر"
 msgid "Delete last digit"
 msgstr "حذف آخر رقم"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3183
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3255
 msgid "Delete link"
 msgstr "حذف الرابط"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1161
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1172
 msgid "Delete log entry"
 msgstr "حذف إدخال السجل"
 
@@ -7067,7 +7092,7 @@ msgstr "حذف المؤسسة؟"
 msgid "Delete own notes"
 msgstr "حذف الملاحظات الخاصة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:499
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:592
 msgid "Delete page?"
 msgstr "حذف الصفحة؟"
 
@@ -7075,15 +7100,15 @@ msgstr "حذف الصفحة؟"
 msgid "Delete post"
 msgstr "حذف المنشور"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3610
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3682
 msgid "Delete question"
 msgstr "حذف السؤال"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1527
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1538
 msgid "Delete redirect rule?"
 msgstr "هل تريد حذف قاعدة إعادة التوجيه؟"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4286
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4358
 msgid "Delete review"
 msgstr "حذف المراجعة"
 
@@ -7091,7 +7116,7 @@ msgstr "حذف المراجعة"
 msgid "Delete rule"
 msgstr "حذف القاعدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4455
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4527
 msgid "Delete social link"
 msgstr "حذف رابط التواصل الاجتماعي"
 
@@ -7198,8 +7223,8 @@ msgstr "صف متى يجب على الوكيل التحويل إلى جهة ات
 #: app/components/website/create-form-dialog.tsx:124
 #: app/components/website/form-builder-sidebar.tsx:683
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:297
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3694
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4004
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3766
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4076
 #: app/routes/organizations+/create.tsx:826
 msgid "Description"
 msgstr "الوصف"
@@ -7224,11 +7249,11 @@ msgstr "صمّم ملصقات ومنشورات ولافتات بهويتك. نز
 msgid "Design email"
 msgstr "تصميم البريد"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5654
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5751
 msgid "Desktop"
 msgstr "سطح المكتب"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1267
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1278
 msgid "Destination"
 msgstr "الوجهة"
 
@@ -7301,7 +7326,7 @@ msgstr "لم تستلم البريد الإلكتروني؟ تحقق من مجل
 msgid "Dimensions:"
 msgstr "الأبعاد:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1129
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1140
 msgid "Direct / Unknown"
 msgstr "مباشر / غير معروف"
 
@@ -7345,6 +7370,7 @@ msgstr "تجاهل التغييرات غير المحفوظة؟"
 #: app/components/settings/connections.tsx:89
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:346
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:377
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:503
 msgid "Disconnect"
 msgstr "قطع الاتصال"
 
@@ -7385,7 +7411,7 @@ msgstr "إرسال بريد إلكتروني مخصص مع وسوم الدمج"
 msgid "Dispatch text message with merge tags"
 msgstr "إرسال رسالة نصية مع وسوم الدمج"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4083
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4155
 msgid "Display"
 msgstr "العرض"
 
@@ -7442,7 +7468,7 @@ msgid "Doing it in house"
 msgstr "التنفيذ داخليًا"
 
 #: app/components/settings/cards/organization/site-card.tsx:496
-#: app/components/website/domain/buy-card.tsx:405
+#: app/components/website/domain/buy-card.tsx:408
 #: app/components/website/domain/connect-card.tsx:604
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:28
 msgid "Domain"
@@ -7478,7 +7504,7 @@ msgstr "عدم إعادة المحاولة"
 #: app/components/staff/onboarding/task-row.tsx:272
 #: app/components/staff/pin-panel.tsx:96
 #: app/components/staff/schedule/publish-dialog.tsx:363
-#: app/components/website/domain/buy-card.tsx:114
+#: app/components/website/domain/buy-card.tsx:117
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:214
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:528
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:153
@@ -7499,7 +7525,7 @@ msgid "Double time must start after daily overtime."
 msgstr "يجب أن يبدأ الأجر المضاعف بعد العمل الإضافي اليومي."
 
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:128
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1728
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1800
 msgid "Double-click a block to add it instantly"
 msgstr "انقر نقراً مزدوجاً على الكتلة لإضافتها فوراً"
 
@@ -7575,8 +7601,8 @@ msgstr "مسودة"
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:413
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:254
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:482
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:416
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5816
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:509
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5913
 msgid "Draft"
 msgstr "مسودة"
 
@@ -7841,8 +7867,8 @@ msgstr "انصراف مبكر"
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:240
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:483
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:509
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:442
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1032
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:535
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1043
 msgid "Edit"
 msgstr "تعديل"
 
@@ -7933,7 +7959,7 @@ msgstr "تعديل المنشور"
 msgid "Edit private details"
 msgstr "تعديل التفاصيل الخاصة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1208
 msgid "Edit redirect"
 msgstr "تعديل إعادة التوجيه"
 
@@ -8155,7 +8181,7 @@ msgstr "تفعيل تخزين S3 مخصص"
 msgid "Enable hosted checkout"
 msgstr "تمكين الدفع المستضاف"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1478
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1489
 msgid "Enable redirect immediately"
 msgstr "تفعيل إعادة التوجيه فوراً"
 
@@ -8357,7 +8383,7 @@ msgstr "أدخل مبلغًا مثل 15.50."
 msgid "Enter an email address"
 msgstr "أدخل عنوان بريد إلكتروني"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1379
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1390
 msgid "Enter an internal path (e.g. /new-page) or full external URL."
 msgstr "أدخل مساراً داخلياً (مثل /new-page) أو عنوان URL خارجياً كاملاً."
 
@@ -8711,7 +8737,7 @@ msgstr "سجل التنفيذ ({runCount})"
 msgid "Execution runs and step history, triggered by \"{triggerLabel}\"."
 msgstr "عمليات التشغيل وسجل الخطوات، المُطلقة بواسطة \"{triggerLabel}\"."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1288
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1299
 msgid "Existing page"
 msgstr "صفحة موجودة"
 
@@ -8830,7 +8856,7 @@ msgstr "معرّف بكسل Facebook"
 msgid "Facebook takes at most {SOCIAL_MAX_MEDIA} images."
 msgstr "يقبل فيسبوك {SOCIAL_MAX_MEDIA} صور كحد أقصى."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3351
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3423
 msgid "Fade up"
 msgstr "التلاشي للأعلى"
 
@@ -8845,7 +8871,7 @@ msgstr "فشل المصادقة"
 #: app/components/settings/cards/organization/shop-card.tsx:49
 #: app/components/social/social-labels.ts:27
 #: app/components/social/social-labels.ts:37
-#: app/components/website/domain/buy-card.tsx:132
+#: app/components/website/domain/buy-card.tsx:135
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:152
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:69
 msgid "Failed"
@@ -9003,7 +9029,7 @@ msgstr "معاينة الميزة"
 msgid "Featured items"
 msgstr "عناصر مميزة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3667
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3739
 msgid "Features"
 msgstr "الميزات"
 
@@ -9248,7 +9274,7 @@ msgid "Forgot your password?"
 msgstr "هل نسيت كلمة المرور؟"
 
 #: app/components/workspace-breadcrumb.tsx:84
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4048
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4120
 msgid "Form"
 msgstr "النموذج"
 
@@ -9290,7 +9316,7 @@ msgstr "عضو سابق"
 msgid "Forms"
 msgstr "النماذج"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:808
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:810
 msgid "Forward old or broken URLs to your new pages to preserve SEO rank and customer traffic."
 msgstr "وجّه عناوين URL القديمة أو المعطلة إلى صفحاتك الجديدة للحفاظ على ترتيب محركات البحث وزيارات العملاء."
 
@@ -9322,7 +9348,7 @@ msgstr "يحتاج التحويل إلى أن تدير Menuza خوادم DNS ل�
 msgid "Found"
 msgstr "موجود"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3769
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3841
 msgid "Four"
 msgstr "أربعة"
 
@@ -9463,7 +9489,7 @@ msgstr "جاري الإنشاء..."
 msgid "Generating…"
 msgstr "جارٍ الإنشاء…"
 
-#: app/components/website/domain/buy-card.tsx:270
+#: app/components/website/domain/buy-card.tsx:273
 msgid "Get a domain"
 msgstr "احصل على نطاق"
 
@@ -9603,6 +9629,18 @@ msgstr "رسالة الوداع"
 #: app/components/settings/cards/organization/site-analytics-card.tsx:120
 msgid "Google Analytics ID"
 msgstr "معرّف Google Analytics"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:236
+msgid "Google could not see the verification tag yet. We will try again automatically."
+msgstr "لم يتمكن Google من رؤية وسم التحقق بعد. سنحاول مرة أخرى تلقائيًا."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:383
+msgid "Google Search Console"
+msgstr "Google Search Console"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:298
+msgid "Google site verification"
+msgstr "التحقق من الموقع لدى Google"
 
 #: app/components/settings/cards/organization/site-analytics-card.tsx:111
 msgid "Google Tag Manager ID"
@@ -9841,7 +9879,7 @@ msgstr "إخفاء التغييرات"
 msgid "Hide details"
 msgstr "إخفاء التفاصيل"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2666
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2738
 msgid "Hide from search engines"
 msgstr "إخفاء عن محركات البحث"
 
@@ -9931,17 +9969,17 @@ msgstr "جارٍ التوظيف…"
 msgid "History"
 msgstr "السجل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1131
 msgid "hit"
 msgstr "زيارة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:998
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1120
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1131
 msgid "hits"
 msgstr "زيارات"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1092
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1103
 msgid "Hits"
 msgstr "الزيارات"
 
@@ -9967,11 +10005,15 @@ msgstr "العطل"
 #: app/components/workspace-breadcrumb.tsx:100
 #: app/components/workspace-breadcrumb.tsx:142
 #: app/components/workspace-breadcrumb.tsx:156
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:394
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5851
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5873
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:487
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5948
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5970
 msgid "Home"
 msgstr "الرئيسية"
+
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:778
+msgid "Home page"
+msgstr "الصفحة الرئيسية"
 
 #: app/components/settings/cards/organization/shop-card.tsx:262
 msgid "Hosted checkout becomes available once the platform configures a merchant-of-record processor."
@@ -10200,7 +10242,7 @@ msgstr "إذا لم يختر المتصل"
 msgid "If you change your email, you'll need to verify the new address"
 msgstr "إذا قمت بتغيير بريدك الإلكتروني، ستحتاج إلى التحقق من العنوان الجديد"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:891
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:893
 msgid "If you moved from an older website or changed page URLs, create redirects so visitors and search engines are automatically forwarded."
 msgstr "إذا انتقلت من موقع ويب أقدم أو غيّرت عناوين URL للصفحات، فأنشئ عمليات إعادة توجيه ليتم توجيه الزوار ومحركات البحث تلقائياً."
 
@@ -10240,7 +10282,7 @@ msgid "Image to crop"
 msgstr "صورة للقص"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:217
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4015
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4087
 msgid "Image URL"
 msgstr "رابط الصورة"
 
@@ -10321,6 +10363,11 @@ msgstr "جارٍ الاستيراد من Canva…"
 msgid "Importing…"
 msgstr "جارٍ الاستيراد…"
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:447
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:553
+msgid "Impressions"
+msgstr "مرات الظهور"
+
 #: app/components/staff/timesheets/timesheet-table.tsx:212
 msgid "In"
 msgstr "الحضور"
@@ -10338,7 +10385,7 @@ msgid "In person"
 msgstr "حضوريًا"
 
 #: app/components/hiring/applicants-page.tsx:236
-#: app/components/website/domain/buy-card.tsx:133
+#: app/components/website/domain/buy-card.tsx:136
 msgid "In progress"
 msgstr "قيد المعالجة"
 
@@ -10518,7 +10565,7 @@ msgstr "اسم المستخدم أو كلمة المرور غير صحيحة"
 msgid "Invalid Verification Type"
 msgstr "نوع التحقق غير صالح"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4797
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4869
 msgid "Inverted"
 msgstr "معكوس"
 
@@ -10632,7 +10679,7 @@ msgstr "التكلفة مرتفعة جدًا"
 msgid "It could not be completed or was cancelled, so the full amount went back to the card you paid with. It can take a few days to show."
 msgstr "تعذّر إكماله أو أُلغي، لذلك أُعيد المبلغ كاملًا إلى البطاقة التي دفعت بها. قد يستغرق ظهوره بضعة أيام."
 
-#: app/components/website/domain/buy-card.tsx:157
+#: app/components/website/domain/buy-card.tsx:160
 msgid "It could not be registered. You were not charged."
 msgstr "تعذّر تسجيله. لم يتم خصم أي مبلغ منك."
 
@@ -10891,7 +10938,7 @@ msgstr "الإبقاء على من يعمل في كل وردية"
 msgid "Keep your restaurant and switch to a plan that costs less."
 msgstr "احتفظ بمطعمك وانتقل إلى خطة أقل تكلفة."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1444
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1455
 msgid "Keeps original indexing"
 msgstr "يحافظ على الفهرسة الأصلية"
 
@@ -10902,6 +10949,10 @@ msgstr "تُحفظ مع البطاقة وتظهر في سجلها."
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:182
 msgid "Key"
 msgstr "الزر"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:363
+msgid "Key file:"
+msgstr "ملف المفتاح:"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:413
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:555
@@ -11055,6 +11106,10 @@ msgstr "آخر {days} يوم"
 msgid "Last {daysShown} days"
 msgstr "آخر {daysShown} يوم"
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:464
+msgid "Last 28 days, {start} to {end}. Search Console data is about two days late."
+msgstr "آخر 28 يومًا، من {start} إلى {end}. تتأخر بيانات Search Console نحو يومين."
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:360
 msgid "Last 30 days"
 msgstr "آخر 30 يومًا"
@@ -11082,7 +11137,7 @@ msgstr "آخر فحص: {lastChecked}"
 msgid "Last day"
 msgstr "آخر يوم"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1095
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1106
 msgid "Last Encountered"
 msgstr "آخر ظهور"
 
@@ -11149,9 +11204,9 @@ msgstr "بدء التشغيل"
 msgid "Launch Test Run in Builder"
 msgstr "بدء تشغيل اختباري في المُنشئ"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3302
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3462
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3751
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3374
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3534
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3823
 msgid "Layout"
 msgstr "التخطيط"
 
@@ -11194,7 +11249,7 @@ msgstr "اتركه فارغًا إذا كانت لا تنتهي صلاحيتها
 msgid "Leave empty to keep existing secret key, or enter a new one to update."
 msgstr "اتركه فارغاً للاحتفاظ بالمفتاح السري الحالي، أو أدخل واحداً جديداً للتحديث."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2411
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2483
 msgid "Leave empty to keep this page at the root of your site."
 msgstr "اتركه فارغاً لإبقاء هذه الصفحة في جذر موقعك."
 
@@ -11244,9 +11299,9 @@ msgstr "هل تريد مغادرة هذه الصفحة؟"
 #~ msgstr "المغادرة دون حفظ؟"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:93
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3323
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3519
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4196
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3395
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3591
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4268
 msgid "Left"
 msgstr "اليسار"
 
@@ -11281,7 +11336,7 @@ msgstr "الاسم القانوني للنشاط التجاري"
 msgid "Legal name of the business"
 msgstr "الاسم القانوني للنشاط التجاري"
 
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:72
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:77
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:293
 msgid "Legal pages"
 msgstr "الصفحات القانونية"
@@ -11361,7 +11416,7 @@ msgstr "رابط"
 msgid "Link (optional)"
 msgstr "رابط (اختياري)"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4343
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4415
 msgid "Link columns"
 msgstr "أعمدة الروابط"
 
@@ -11417,7 +11472,7 @@ msgstr "يستمع"
 #: app/components/hiring/job-labels.ts:50
 #: app/components/website/domain/site-domains-card.tsx:129
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:624
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:909
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:911
 msgid "Live"
 msgstr "مباشر"
 
@@ -11666,11 +11721,11 @@ msgstr "تسجيل الدخول بمفتاح المرور"
 msgid "Logo"
 msgstr "الشعار"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3143
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3215
 msgid "Logo & colors"
 msgstr "الشعار والألوان"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3480
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3552
 msgid "Logo panel"
 msgstr "لوحة الشعار"
 
@@ -11707,7 +11762,7 @@ msgstr "أطول من المعتاد."
 msgid "Longer than your long-shift limit. Check it is not a missed clock-out."
 msgstr "أطول من حد الوردية الطويلة لديك. تأكد أنها ليست انصرافًا لم يُسجَّل."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4153
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4225
 msgid "Look"
 msgstr "الشكل"
 
@@ -11724,7 +11779,7 @@ msgstr "تبدو سليمة"
 msgid "Looks right ({reviewCount})"
 msgstr "تبدو سليمة ({reviewCount})"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3818
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3890
 msgid "Loose"
 msgstr "متباعد"
 
@@ -11920,7 +11975,7 @@ msgstr "إدارة كلمة المرور والمصادقة الثنائية و�
 msgid "Manage your personal data in accordance with GDPR Article 20."
 msgstr "إدارة بياناتك الشخصية وفقاً للمادة 20 من اللائحة العامة لحماية البيانات (GDPR)."
 
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:94
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:99
 msgid "Manage your public organization website and appearance."
 msgstr "إدارة موقع مؤسستك العام ومظهره."
 
@@ -12088,7 +12143,7 @@ msgstr "وجبة (غير مدفوعة)"
 msgid "Meal break"
 msgstr "استراحة وجبة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3370
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3442
 msgid "Media"
 msgstr "الوسائط"
 
@@ -12109,14 +12164,14 @@ msgstr "تم حفظ تفاصيل الوسائط"
 msgid "Media library"
 msgstr "مكتبة الوسائط"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3876
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3948
 msgid "Media URL"
 msgstr "رابط الوسائط"
 
 #: app/components/phone-agent/training-rules-section.tsx:65
 #: app/components/settings/cards/organization/site-theme-card.tsx:747
 #: app/components/settings/cards/organization/site-theme-card.tsx:750
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4906
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4978
 msgid "Medium"
 msgstr "متوسط"
 
@@ -12227,7 +12282,7 @@ msgstr "رسالة إلى المتقدّم"
 msgid "Messages"
 msgstr "الرسائل"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2484
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2556
 msgid "Meta description"
 msgstr "وصف الميتا"
 
@@ -12298,7 +12353,7 @@ msgstr "التحويلات الفائتة"
 msgid "Missing clock-out"
 msgstr "انصراف غير مسجّل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1089
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1100
 msgid "Missing Path"
 msgstr "المسار المفقود"
 
@@ -12310,7 +12365,7 @@ msgstr "لم يُحدَّد حقل التجميع المطلوب"
 msgid "Missing something the job needs"
 msgstr "ينقصه شيء تحتاجه الوظيفة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5677
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5774
 msgid "Mobile"
 msgstr "الجوال"
 
@@ -12510,7 +12565,7 @@ msgstr "كتم الصوت"
 msgid "Mute microphone"
 msgstr "كتم الميكروفون"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4792
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4864
 msgid "Muted"
 msgstr "بدون صوت"
 
@@ -12554,7 +12609,7 @@ msgstr "طلبات الدعم الخاصة بي"
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:387
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:235
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:201
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4302
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4374
 #: app/routes/organizations+/create.tsx:743
 #: app/utils/website/field-types.ts:25
 #: app/utils/website/field-types.ts:28
@@ -12606,7 +12661,7 @@ msgstr "انتقل إلى الميزات → خوادم MCP"
 msgid "Navigate to MCP Servers configuration"
 msgstr "انتقل إلى تكوين خوادم MCP"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3171
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3243
 msgid "Navigation links"
 msgstr "روابط التنقل"
 
@@ -12682,7 +12737,7 @@ msgid "Never"
 msgstr "أبدًا"
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:997
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1020
 msgid "Never used"
 msgstr "لم يُستخدم أبداً"
 
@@ -12724,7 +12779,7 @@ msgstr "رحلة عميل جديدة"
 msgid "New dashboard"
 msgstr "لوحة تحكم جديدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:915
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:917
 msgid "New Destination"
 msgstr "الوجهة الجديدة"
 
@@ -12783,7 +12838,7 @@ msgstr "ملاحظة جديدة"
 msgid "New page"
 msgstr "صفحة جديدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:575
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:707
 msgid "New Page"
 msgstr "صفحة جديدة"
 
@@ -12814,11 +12869,11 @@ msgstr "منشور جديد في {label}"
 msgid "New print"
 msgstr "مطبوعة جديدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1197
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1208
 msgid "New redirect"
 msgstr "إعادة توجيه جديدة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:822
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:824
 msgid "New Redirect"
 msgstr "إعادة توجيه جديدة"
 
@@ -12895,11 +12950,11 @@ msgstr "التالي: اختيار النمط"
 msgid "No"
 msgstr "لا"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1077
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1088
 msgid "No 404 errors match that search"
 msgstr "لا توجد أخطاء 404 تطابق هذا البحث"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1069
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1080
 msgid "No 404 errors recorded"
 msgstr "لم تُسجَّل أي أخطاء 404"
 
@@ -13106,7 +13161,7 @@ msgstr "لم تُسجَّل إرسالات خطوات إجراء منفصلة ل
 msgid "No drafts."
 msgstr "لا توجد مسودات."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2804
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2876
 msgid "No editor available for this block type."
 msgstr "لا يوجد محرر متاح لهذا النوع من الكتل."
 
@@ -13379,12 +13434,12 @@ msgstr "لا توجد منظمة بالمعرف \"{orgSlug}\""
 msgid "No other members to share with"
 msgstr "لا يوجد أعضاء آخرون للمشاركة معهم"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:610
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:742
 msgid "No pages match that search"
 msgstr "لا توجد صفحات تطابق هذا البحث"
 
 #: app/components/website/link-inspector.tsx:447
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:584
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:716
 msgid "No pages yet"
 msgstr "لا توجد صفحات بعد"
 
@@ -13473,11 +13528,11 @@ msgstr "بلا أجر ساعي"
 msgid "No records yet."
 msgstr "لا توجد سجلات بعد."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:889
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:891
 msgid "No redirects created yet"
 msgstr "لا توجد عمليات إعادة توجيه بعد"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:897
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:899
 msgid "No redirects match that search"
 msgstr "لا توجد عمليات إعادة توجيه تطابق هذا البحث"
 
@@ -13509,7 +13564,7 @@ msgstr "لا مبيعات للمقارنة"
 msgid "No screening questions"
 msgstr "لا توجد أسئلة فرز"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5602
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5699
 msgid "No sections yet"
 msgstr "لا توجد أقسام بعد"
 
@@ -13709,9 +13764,9 @@ msgstr "لا شيء"
 #: app/components/website/link-inspector.tsx:615
 #: app/components/website/link-inspector.tsx:634
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:634
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3311
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3341
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3803
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3383
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3413
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3875
 msgid "None"
 msgstr "بلا"
 
@@ -13837,7 +13892,7 @@ msgstr "لم يُرسل"
 msgid "Not set up for this position here"
 msgstr "غير مهيأ لهذا المنصب هنا"
 
-#: app/components/website/domain/buy-card.tsx:284
+#: app/components/website/domain/buy-card.tsx:287
 msgid "Not set up yet"
 msgstr "غير مُعدّ بعد"
 
@@ -14195,17 +14250,17 @@ msgstr "غير متصل"
 msgid "Offline punch"
 msgstr "تسجيل دون اتصال"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1236
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1247
 msgid "Old path (Source)"
 msgstr "المسار القديم (المصدر)"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:912
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:914
 msgid "Old URL (Source)"
 msgstr "عنوان URL القديم (المصدر)"
 
-#: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:139
-#~ msgid "On"
-#~ msgstr "تشغيل"
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:361
+msgid "On"
+msgstr "تشغيل"
 
 #: app/components/staff/timeclock-today.tsx:124
 #: app/components/staff/timeclock-today.tsx:336
@@ -14505,7 +14560,7 @@ msgstr "فتح قائمة الأوامر"
 msgid "Open Cursor Settings (Cmd/Ctrl + ,)"
 msgstr "افتح إعدادات Cursor (Cmd/Ctrl + ,)"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2521
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2593
 msgid "Open Graph image"
 msgstr "صورة Open Graph"
 
@@ -14563,7 +14618,7 @@ msgstr "فتح الصفحات والنماذج والسمات في منشئ ال
 msgid "Open payout dashboard"
 msgstr "فتح لوحة تحكم المدفوعات"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5965
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6062
 msgid "Open preview"
 msgstr "فتح المعاينة"
 
@@ -15003,16 +15058,16 @@ msgstr "الملكية: {ownership}"
 #: app/components/website/link-inspector.tsx:419
 #: app/components/workspace-breadcrumb.tsx:83
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:743
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:622
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:754
 msgid "Page"
 msgstr "صفحة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:431
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:524
 msgid "Page actions"
 msgstr "إجراءات الصفحة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2366
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5100
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2438
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5172
 msgid "Page Settings"
 msgstr "إعدادات الصفحة"
 
@@ -15021,7 +15076,7 @@ msgid "Page Title"
 msgstr "عنوان الصفحة"
 
 #: app/components/website/create-page-dialog.tsx:170
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2377
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2449
 msgid "Page URL"
 msgstr "رابط الصفحة"
 
@@ -15030,7 +15085,7 @@ msgstr "رابط الصفحة"
 #: app/components/workspace-breadcrumb.tsx:56
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:33
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:440
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:560
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:692
 msgid "Pages"
 msgstr "الصفحات"
 
@@ -15179,6 +15234,10 @@ msgstr "متأخر السداد"
 msgid "Paste a list or choose a CSV file. You review it next."
 msgstr "الصق قائمة أو اختر ملف CSV. ستراجعها في الخطوة التالية."
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:286
+msgid "Paste the code Google Search Console or Bing Webmaster Tools gives you. We add it to your home page as a meta tag."
+msgstr "الصق الرمز الذي يعطيك إياه Google Search Console أو Bing Webmaster Tools. نضيفه إلى صفحتك الرئيسية كوسم meta."
+
 #: app/components/staff/schedule/week-grid.tsx:143
 msgid "Paste the copied shift for {rowLabel} on {dayLabel}"
 msgstr "الصق الوردية المنسوخة لـ {rowLabel} يوم {dayLabel}"
@@ -15236,7 +15295,7 @@ msgstr "الأجر"
 msgid "Pay and rates"
 msgstr "الأجر والمعدلات"
 
-#: app/components/website/domain/buy-card.tsx:232
+#: app/components/website/domain/buy-card.tsx:235
 msgid "Pay and register"
 msgstr "ادفع وسجّل"
 
@@ -15448,7 +15507,7 @@ msgstr "في السنة"
 msgid "Performance metrics"
 msgstr "مقاييس الأداء"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1456
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1467
 msgid "Permanent (301) tells search engines (like Google) that the page has moved permanently, passing ranking and backlinks."
 msgstr "تشير إعادة التوجيه الدائمة (301) لمحركات البحث (مثل Google) إلى أن الصفحة انتقلت نهائياً، مع نقل الترتيب والروابط الخلفية."
 
@@ -15579,30 +15638,30 @@ msgid "Phone Verified (OTP Success)"
 msgstr "الهاتف موثّق (نجاح OTP)"
 
 #: app/components/media-library/photo-studio-dialog.tsx:512
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3312
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3492
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3894
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3384
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3564
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3966
 msgid "Photo"
 msgstr "صورة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4159
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4231
 msgid "Photo + card"
 msgstr "صورة + بطاقة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3475
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3547
 msgid "Photo + text"
 msgstr "صورة + نص"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3335
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3407
 msgid "Photo overlay"
 msgstr "تراكب الصورة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3535
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3775
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3607
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3847
 msgid "Photo shape"
 msgstr "شكل الصورة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3513
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3585
 msgid "Photo side"
 msgstr "جانب الصورة"
 
@@ -15610,7 +15669,7 @@ msgstr "جانب الصورة"
 msgid "Photos"
 msgstr "الصور"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3829
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3901
 msgid "Photos and videos"
 msgstr "الصور والفيديوهات"
 
@@ -15623,7 +15682,7 @@ msgstr "العبارات"
 msgid "Pick a block to add to your email."
 msgstr "اختر كتلة لإضافتها إلى بريدك."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1671
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1743
 msgid "Pick a block to insert into your page."
 msgstr "اختر كتلة لإدراجها في صفحتك."
 
@@ -15760,7 +15819,7 @@ msgstr "وردي"
 msgid "PINs"
 msgstr "رموز PIN"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4787
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4859
 msgid "Plain"
 msgstr "عادي"
 
@@ -15784,7 +15843,7 @@ msgstr "الخطة غير متاحة"
 msgid "Plan shifts, publish the week to your team, and handle time off and availability."
 msgstr "خطّط الورديات، وانشر الأسبوع لفريقك، وتعامل مع الإجازات والتوفر."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4460
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4532
 msgid "Platform"
 msgstr "المنصة"
 
@@ -16145,7 +16204,7 @@ msgstr "الضغط على 0 لن يصل إلى أي أحد حتى تضبط رق�
 #: app/components/social/post-composer.tsx:361
 #: app/components/staff/schedule/recommend-dialog.tsx:241
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:549
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5914
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6011
 msgid "Preview"
 msgstr "معاينة"
 
@@ -16188,7 +16247,7 @@ msgstr "السعر غير مكوّن"
 msgid "Price ready"
 msgstr "السعر جاهز"
 
-#: app/components/website/domain/buy-card.tsx:427
+#: app/components/website/domain/buy-card.tsx:430
 msgid "Price shown to you (cents)"
 msgstr "السعر المعروض لك (بالسنت)"
 
@@ -16205,8 +16264,8 @@ msgstr "الأسعار غير متاحة"
 msgid "Primary"
 msgstr "أساسي"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3270
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4218
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3342
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4290
 msgid "Primary button"
 msgstr "الزر الأساسي"
 
@@ -16390,8 +16449,8 @@ msgstr "الوصول العام"
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:430
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:491
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:552
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:460
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5928
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:553
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6025
 msgid "Publish"
 msgstr "نشر"
 
@@ -16433,13 +16492,17 @@ msgid "Publish this week"
 msgstr "نشر هذا الأسبوع"
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:493
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5935
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6032
 msgid "Publish updates"
 msgstr "نشر التحديثات"
 
 #: app/components/settings/cards/organization/shop-card.tsx:385
 msgid "Publish your site before sharing the shop link with customers."
 msgstr "انشر موقعك قبل مشاركة رابط المتجر مع العملاء."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:405
+msgid "Publish your website first."
+msgstr "انشر موقعك أولًا."
 
 #: app/components/phone-agent/test-call-panel.tsx:489
 #: app/components/phone-agent/test-call-panel.tsx:548
@@ -16451,8 +16514,8 @@ msgstr "انشر موقعك قبل مشاركة رابط المتجر مع ال�
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:411
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:252
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:480
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:414
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5814
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:507
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5911
 msgid "Published"
 msgstr "منشور"
 
@@ -16549,7 +16612,7 @@ msgstr "تغيّرت رموز QR أو التسميات منذ اعتماد هذ�
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:558
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:559
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3615
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3687
 msgid "Question"
 msgstr "السؤال"
 
@@ -16560,7 +16623,7 @@ msgstr "السؤال {number}"
 
 #: app/components/hiring/job-editor.tsx:185
 #: app/components/hiring/job-summary.tsx:45
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3598
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3670
 msgid "Questions"
 msgstr "الأسئلة"
 
@@ -16585,7 +16648,7 @@ msgstr "في الانتظار"
 msgid "Quick edit"
 msgstr "تعديل سريع"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4291
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4363
 msgid "Quote"
 msgstr "اقتباس"
 
@@ -16597,7 +16660,7 @@ msgstr "تم تحديث الأجر."
 msgid "Rated {rating} out of 5"
 msgstr "التقييم {rating} من 5"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4311
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4383
 msgid "Rating"
 msgstr "التقييم"
 
@@ -16667,7 +16730,7 @@ msgid "Reading page details"
 msgstr "قراءة تفاصيل الصفحة"
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:570
-#: app/components/website/domain/buy-card.tsx:130
+#: app/components/website/domain/buy-card.tsx:133
 msgid "Ready"
 msgstr "جاهز"
 
@@ -16736,7 +16799,7 @@ msgstr "موصى به"
 msgid "Recommended for"
 msgstr "موصى به لـ"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1406
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1417
 msgid "Recommended for SEO"
 msgstr "موصى به لتحسين محركات البحث"
 
@@ -16822,26 +16885,26 @@ msgstr "أحمر"
 msgid "Redeliver"
 msgstr "إعادة التسليم"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1021
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1032
 msgid "Redirect actions"
 msgstr "إجراءات إعادة التوجيه"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1401
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1412
 msgid "Redirect type"
 msgstr "نوع إعادة التوجيه"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1142
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1153
 msgid "Redirected"
 msgstr "تمت إعادة التوجيه"
 
 #: app/components/app-sidebar.tsx:466
 #: app/components/command-menu.tsx:150
 #: app/components/workspace-breadcrumb.tsx:60
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:65
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:70
 msgid "Redirects"
 msgstr "عمليات إعادة التوجيه"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:806
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:808
 msgid "Redirects & 404 History"
 msgstr "سجل عمليات إعادة التوجيه وأخطاء 404"
 
@@ -16849,7 +16912,7 @@ msgstr "سجل عمليات إعادة التوجيه وأخطاء 404"
 msgid "Redirects to {primary}"
 msgstr "يُحوَّل إلى {primary}"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1098
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1109
 msgid "Referrer"
 msgstr "المُحيل"
 
@@ -16869,7 +16932,11 @@ msgstr "تحديث المكالمات"
 msgid "Refresh Checkout setup"
 msgstr "تحديث إعدادات الدفع"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5956
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:493
+msgid "Refresh now"
+msgstr "التحديث الآن"
+
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6053
 msgid "Refresh preview"
 msgstr "تحديث المعاينة"
 
@@ -16923,7 +16990,7 @@ msgstr "تسجيل مفتاح مرور جديد"
 msgid "Registered {timeAgo} ago"
 msgstr "تم التسجيل منذ {timeAgo}"
 
-#: app/components/website/domain/buy-card.tsx:111
+#: app/components/website/domain/buy-card.tsx:114
 msgid "Registering the domain"
 msgstr "تسجيل النطاق"
 
@@ -16932,7 +16999,7 @@ msgid "Registration"
 msgstr "التسجيل"
 
 #: app/components/staff/timesheets/payroll-summary.tsx:169
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3813
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3885
 msgid "Regular"
 msgstr "عادي"
 
@@ -17039,7 +17106,7 @@ msgstr "الإزالة غير منشورة"
 #: app/components/website/domain/forwarding-panel.tsx:194
 #: app/components/website/domain/records-panel.tsx:297
 #: app/components/website/domain/site-domains-card.tsx:274
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2598
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2670
 msgid "Remove"
 msgstr "إزالة"
 
@@ -17146,7 +17213,7 @@ msgstr "إزالة الصورة"
 msgid "Remove invite"
 msgstr "إزالة الدعوة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4407
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4479
 msgid "Remove link"
 msgstr "إزالة الرابط"
 
@@ -17322,7 +17389,7 @@ msgid "Repeat on other days"
 msgstr "التكرار في أيام أخرى"
 
 #: app/components/settings/cards/organization/site-theme-card.tsx:289
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2572
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2644
 msgid "Replace"
 msgstr "استبدال"
 
@@ -17676,7 +17743,7 @@ msgstr "راجع بطاقات الوقت لهذا الأسبوع."
 msgid "Review the time cards that need a look."
 msgstr "راجع بطاقات الوقت التي تحتاج إلى نظرة."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4273
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4345
 msgid "Reviews"
 msgstr "المراجعات"
 
@@ -17710,8 +17777,8 @@ msgid "Revoking..."
 msgstr "جاري الإلغاء..."
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:95
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3524
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4206
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3596
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4278
 msgid "Right"
 msgstr "اليمين"
 
@@ -17756,8 +17823,8 @@ msgstr "تدوير لليمين"
 msgid "Round hours"
 msgstr "تقريب الساعات"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3541
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3781
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3613
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3853
 msgid "Rounded"
 msgstr "مستدير"
 
@@ -17773,7 +17840,7 @@ msgstr "خطوة التقريب"
 msgid "Rounds clock-in and clock-out when hours are added up. The exact punch times are always kept."
 msgstr "يقرّب وقت الحضور والانصراف عند جمع الساعات. تُحفظ أوقات البصمة الدقيقة دائمًا."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1200
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1211
 msgid "Route incoming traffic from an old path to a new destination."
 msgstr "وجّه الزيارات الواردة من مسار قديم إلى وجهة جديدة."
 
@@ -17995,6 +18062,7 @@ msgstr "المملكة العربية السعودية (KSA)"
 #: app/routes/_app+/$orgSlug_+/media.tsx:1893
 #: app/routes/_app+/$orgSlug_+/notes-kanban-board.tsx:863
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:458
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:339
 msgid "Save"
 msgstr "حفظ"
 
@@ -18051,7 +18119,7 @@ msgstr "حفظ البطاقة للمعاملات اللاحقة"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2194
 #: app/routes/_app+/$orgSlug_+/notes-cards.tsx:446
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:432
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1510
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1521
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
@@ -18187,6 +18255,10 @@ msgstr "تم حفظ قاعدة التدريب \"{title}\""
 #: app/components/hiring/job-editor.tsx:145
 msgid "Saved."
 msgstr "تم الحفظ."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:332
+msgid "Saved. It is on your home page now."
+msgstr "تم الحفظ. أصبح الآن في صفحتك الرئيسية."
 
 #: app/routes/_app+/$orgSlug_+/media.tsx:1406
 msgid "Saving as new copy…"
@@ -18385,7 +18457,7 @@ msgid "Seamless white backdrop, soft even light"
 msgstr "خلفية بيضاء سلسة وإضاءة ناعمة متساوية"
 
 #: app/components/app-sidebar.tsx:232
-#: app/components/website/domain/buy-card.tsx:314
+#: app/components/website/domain/buy-card.tsx:317
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:305
 msgid "Search"
 msgstr "بحث"
@@ -18414,7 +18486,27 @@ msgstr "البحث بالاسم أو البريد الإلكتروني..."
 msgid "Search campaigns..."
 msgstr "البحث في الحملات..."
 
-#: app/components/website/domain/buy-card.tsx:303
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:237
+msgid "Search Console did not answer. We will try again later."
+msgstr "لم يستجب Search Console. سنحاول مرة أخرى لاحقًا."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:239
+msgid "Search Console found errors in your sitemap."
+msgstr "وجد Search Console أخطاء في خريطة موقعك."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:238
+msgid "Search Console is not connected."
+msgstr "Search Console غير مرتبط."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:240
+msgid "Search Console reported warnings for your sitemap."
+msgstr "أبلغ Search Console عن تحذيرات في خريطة موقعك."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:283
+msgid "Search engine verification"
+msgstr "التحقق لدى محركات البحث"
+
+#: app/components/website/domain/buy-card.tsx:306
 msgid "Search for a domain"
 msgstr "ابحث عن نطاق"
 
@@ -18437,7 +18529,7 @@ msgstr "البحث في مكتبة الوسائط"
 msgid "Search messages"
 msgstr "ابحث في الرسائل"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:863
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:865
 msgid "Search missing URLs..."
 msgstr "ابحث في عناوين URL المفقودة..."
 
@@ -18470,7 +18562,7 @@ msgstr "ابحث أو صفِّ لتضييق القائمة."
 msgid "Search or jump to…"
 msgstr "ابحث أو انتقل إلى…"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:600
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:732
 msgid "Search pages..."
 msgstr "البحث في الصفحات..."
 
@@ -18479,11 +18571,11 @@ msgstr "البحث في الصفحات..."
 msgid "Search people"
 msgstr "البحث عن أشخاص"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2425
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2497
 msgid "Search preview"
 msgstr "معاينة البحث"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:862
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:864
 msgid "Search redirects..."
 msgstr "ابحث في عمليات إعادة التوجيه..."
 
@@ -18562,8 +18654,8 @@ msgstr "تبدأ الوردية الثانية"
 msgid "Secondary"
 msgstr "ثانوي"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3286
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4231
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3358
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4303
 msgid "Secondary button"
 msgstr "الزر الثانوي"
 
@@ -18571,14 +18663,14 @@ msgstr "الزر الثانوي"
 msgid "Secret Access Key"
 msgstr "مفتاح الوصول السري"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3358
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3430
 msgid "Section height"
 msgstr "ارتفاع القسم"
 
 #: app/components/staff/staff-profile-page.tsx:126
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5087
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5088
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5585
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5159
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5160
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5682
 msgid "Sections"
 msgstr "الأقسام"
 
@@ -18689,7 +18781,7 @@ msgstr "تحديد {name}، {primary}"
 msgid "Select a call to read the summary and transcript, call the customer back, and mark it complete."
 msgstr "اختر مكالمة لقراءة الملخص والنص، ومعاودة الاتصال بالعميل، ثم وضع علامة مكتملة عليها."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4066
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4138
 msgid "Select a form"
 msgstr "اختر نموذجًا"
 
@@ -18705,7 +18797,7 @@ msgstr "اختر ردًا لقراءة تفاصيله وبدء الإجابة ع
 msgid "Select a subscription plan to get started with your organization. Your trial will begin after payment setup."
 msgstr "اختر خطة اشتراك للبدء مع منظمتك. ستبدأ تجربتك بعد إعداد الدفع."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1318
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1329
 msgid "Select a website page"
 msgstr "اختر صفحة موقع ويب"
 
@@ -18740,7 +18832,7 @@ msgstr "اختر السمة"
 msgid "Select default language"
 msgstr "اختر اللغة الافتراضية"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2623
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2695
 msgid "Select image"
 msgstr "اختر صورة"
 
@@ -18806,7 +18898,7 @@ msgstr "بيع النشاط"
 #: app/components/help/help-dialog.tsx:246
 #: app/components/home-prompt.tsx:373
 #: app/components/my-schedule/availability-sheet.tsx:203
-#: app/components/website/domain/connect-card.tsx:783
+#: app/components/website/domain/connect-card.tsx:784
 msgid "Send"
 msgstr "إرسال"
 
@@ -18864,6 +18956,10 @@ msgstr "إرسال دعوات للانضمام إلى مساحة عمل المن
 msgid "Send it again"
 msgstr "إرسالها مرة أخرى"
 
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:604
+msgid "Send its visitors to"
+msgstr "إرسال زوارها إلى"
+
 #: app/components/website/domain/forwarding-panel.tsx:94
 msgid "Send mail for addresses like info@{fqdn} to your own inbox. Forwarding only: there is no mailbox and you cannot send from these addresses. We never store or read the messages."
 msgstr "حوّل البريد المرسل إلى عناوين مثل info@{fqdn} إلى بريدك الخاص. تحويل فقط: لا يوجد صندوق بريد ولا يمكنك الإرسال من هذه العناوين. لا نخزّن الرسائل ولا نقرؤها أبدًا."
@@ -18899,7 +18995,7 @@ msgstr "إرسال رسالة نصية"
 msgid "Send the first message — your team will see it here."
 msgstr "أرسل أول رسالة — سيراها فريقك هنا."
 
-#: app/components/website/domain/connect-card.tsx:746
+#: app/components/website/domain/connect-card.tsx:747
 msgid "Send these steps to someone else"
 msgstr "إرسال هذه الخطوات إلى شخص آخر"
 
@@ -18997,7 +19093,11 @@ msgstr "تم الإرسال إلى دعم Menuza"
 msgid "Sent to the printer"
 msgstr "أُرسل إلى المطبعة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2444
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:50
+msgid "SEO"
+msgstr "تحسين محركات البحث"
+
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2516
 msgid "SEO title"
 msgstr "عنوان SEO"
 
@@ -19111,10 +19211,11 @@ msgid "Sets the records at {autoProvider} after you approve each change."
 msgstr "يضبط السجلات لدى {autoProvider} بعد أن توافق على كل تغيير."
 
 #: app/components/website/domain/registered-panel.tsx:60
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:418
 msgid "Setting up"
 msgstr "جارٍ الإعداد"
 
-#: app/components/website/domain/buy-card.tsx:112
+#: app/components/website/domain/buy-card.tsx:115
 msgid "Setting up DNS"
 msgstr "إعداد DNS"
 
@@ -19127,7 +19228,7 @@ msgstr "إعداد DNS"
 #: app/components/staff/labor/labor-page.tsx:199
 #: app/components/workspace-breadcrumb.tsx:12
 #: app/routes/_app+/$orgSlug_+/settings+/_layout.tsx:14
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5099
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5171
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -19202,7 +19303,7 @@ msgstr "شارك هذا الرابط ليتمكن الأشخاص من الانض
 msgid "Share with others"
 msgstr "شارك مع الآخرين"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3146
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3218
 msgid "Shared across every page"
 msgstr "مشترك عبر كل صفحة"
 
@@ -19324,7 +19425,7 @@ msgstr "تقارير طلبات المتجر متاحة للمؤسسات الأ�
 msgid "Shop payouts are available for US organizations only. KSA checkout will be supported separately."
 msgstr "مدفوعات المتجر متاحة للمؤسسات الأمريكية فقط. سيتم دعم الدفع في السعودية بشكل منفصل."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4905
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4977
 msgid "Short"
 msgstr "قصير"
 
@@ -19377,7 +19478,7 @@ msgstr "عرض التعارضات"
 msgid "Show details"
 msgstr "عرض التفاصيل"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4086
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4158
 msgid "Show form title"
 msgstr "إظهار عنوان النموذج"
 
@@ -19450,7 +19551,7 @@ msgstr "يُعرض 3 من {total} بطاقة. تستخدم كل البطاقات
 msgid "Showing the newest {shown} of {total}. Search or filter to narrow the list."
 msgstr "عرض أحدث {shown} من {total}. ابحث أو صفِّ لتضييق القائمة."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2474
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2546
 msgid "Shown in browser tabs and search results. Falls back to the page title when empty."
 msgstr "يظهر في علامات تبويب المتصفح ونتائج البحث. يعود إلى عنوان الصفحة عند تركه فارغاً."
 
@@ -19636,7 +19737,7 @@ msgstr "ستُقسَّم الرسائل النصية التي تتجاوز 160 �
 msgid "Social accounts"
 msgstr "حسابات التواصل الاجتماعي"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4442
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4514
 msgid "Social links"
 msgstr "روابط التواصل الاجتماعي"
 
@@ -19654,7 +19755,7 @@ msgstr "رمادي ناعم"
 msgid "Solid"
 msgstr "ممتلئ"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4164
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4236
 msgid "Solid banner"
 msgstr "شريط صلب"
 
@@ -19682,6 +19783,10 @@ msgstr "تعذّرت إضافة بعض الصور. استخدم صور PNG أو 
 #: app/utils/my-schedule/my-schedule-messages.ts:26
 msgid "Some of what you entered is not right. Check it and try again."
 msgstr "بعض ما أدخلته غير صحيح. راجعه وحاول مرة أخرى."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:241
+msgid "Some pages in your sitemap are not indexed yet."
+msgstr "بعض صفحات خريطة موقعك لم تُفهرس بعد."
 
 #: app/components/staff/schedule/scope-picker.tsx:57
 msgid "Some people"
@@ -19775,7 +19880,7 @@ msgstr "حدث خطأ ما. أعد تحميل الصفحة وحاول مرة أ�
 msgid "Something went wrong. Try again."
 msgstr "حدث خطأ ما. حاول مرة أخرى."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3797
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3869
 msgid "Spacing"
 msgstr "التباعد"
 
@@ -19812,8 +19917,8 @@ msgstr "تفرّع المسار بناءً على قواعد (صحيح / خاط�
 msgid "Split shift"
 msgstr "وردية مقسّمة"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3551
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3791
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3623
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3863
 msgid "Square"
 msgstr "مربع"
 
@@ -19999,7 +20104,7 @@ msgstr "ابدأ المحادثة بإضافة التعليق الأول."
 msgid "Start the new-hire checklist"
 msgstr "بدء قائمة مهام الموظف الجديد"
 
-#: app/components/website/domain/buy-card.tsx:453
+#: app/components/website/domain/buy-card.tsx:456
 msgid "Start transfer"
 msgstr "بدء النقل"
 
@@ -20080,7 +20185,7 @@ msgstr "الإحصائيات"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:514
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:236
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:207
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:628
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:760
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:122
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:222
 msgid "Status"
@@ -20206,12 +20311,12 @@ msgstr "استوديو"
 #: app/components/website/link-inspector.tsx:383
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:575
 #: app/routes/_app+/$orgSlug_+/marketing+/print.new.tsx:176
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3590
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3659
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3964
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4112
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4151
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4265
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3662
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3731
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4036
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4184
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4223
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4337
 msgid "Style"
 msgstr "النمط"
 
@@ -20287,7 +20392,7 @@ msgstr "رسالة النجاح"
 msgid "Suggest improvements"
 msgstr "اقتراح تحسينات"
 
-#: app/components/website/domain/buy-card.tsx:347
+#: app/components/website/domain/buy-card.tsx:350
 msgid "suggestion"
 msgstr "اقتراح"
 
@@ -20462,7 +20567,7 @@ msgstr "خذني إلى الصفحة التي يمكنني منها دعوة أ�
 msgid "Take your data with you first"
 msgstr "خذ بياناتك معك أولًا"
 
-#: app/components/website/domain/buy-card.tsx:110
+#: app/components/website/domain/buy-card.tsx:113
 msgid "Taking the payment"
 msgstr "استلام الدفعة"
 
@@ -20478,7 +20583,7 @@ msgstr "تحدّث مع وكيلك من هذا المتصفح قبل أن يفع
 msgid "Talks to customers"
 msgstr "يتحدث مع العملاء"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4907
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4979
 msgid "Tall"
 msgstr "طويل"
 
@@ -20592,6 +20697,10 @@ msgstr "إبلاغ المديرين عندما لا يسجّل أحدهم حضو
 msgid "Tell me more"
 msgstr "أخبرني المزيد"
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:348
+msgid "Tell search engines about new pages"
+msgstr "إبلاغ محركات البحث بالصفحات الجديدة"
+
 #: app/routes/organizations+/create.tsx:831
 msgid "Tell us about your organization..."
 msgstr "أخبرنا عن منظمتك..."
@@ -20658,11 +20767,11 @@ msgstr "القوالب…"
 msgid "Temporary"
 msgstr "مؤقت"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1462
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1473
 msgid "Temporary (302) keeps original search indexing. Best for short-term promotions, maintenance, or seasonal campaigns."
 msgstr "تحافظ إعادة التوجيه المؤقتة (302) على فهرسة البحث الأصلية. الأفضل للعروض قصيرة المدى أو الصيانة أو الحملات الموسمية."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1410
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1421
 msgid "Temporary forward"
 msgstr "إعادة توجيه مؤقتة"
 
@@ -20762,11 +20871,11 @@ msgstr "حقل نصي"
 msgid "Text message"
 msgstr "رسالة نصية"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3470
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3542
 msgid "Text only"
 msgstr "نص فقط"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3317
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3389
 msgid "Text position"
 msgstr "موضع النص"
 
@@ -20904,6 +21013,10 @@ msgstr "لم ينجح ذلك"
 #: app/utils/my-schedule/my-schedule-messages.ts:45
 msgid "That did not work. Try again."
 msgstr "لم تنجح العملية. حاول مرة أخرى."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:234
+msgid "That does not look like a verification code. Paste the code or the whole meta tag."
+msgstr "لا يبدو هذا رمز تحقق. الصق الرمز أو وسم meta كاملًا."
 
 #: app/components/website/domain/domain-ui.tsx:41
 msgid "That domain is already connected here."
@@ -21394,7 +21507,7 @@ msgstr "ينبغي أن يسمّي الصف الأول الأعمدة، مثل �
 #~ msgid "The fixed lines the phone system says outside of conversation with the AI assistant. Leave a line empty to use the default. {BUSINESS_TOKEN} is replaced with {businessName}."
 #~ msgstr "العبارات الثابتة التي يقولها نظام الهاتف خارج المحادثة مع مساعد الذكاء الاصطناعي. اترك العبارة فارغة لاستخدام النص الافتراضي. يُستبدل {BUSINESS_TOKEN} بـ {businessName}."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4336
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4408
 msgid "The footer is shared across every page. Leave copyright blank to use the organization name and current year."
 msgstr "التذييل مشترك عبر كل صفحة. اترك حقوق النشر فارغة لاستخدام اسم المؤسسة والسنة الحالية."
 
@@ -21406,7 +21519,7 @@ msgstr "يبقى الطلب العام مفتوحًا حتى تغلقه."
 msgid "The greeting is used when the AI assistant answers first. The closing line ends calls when a step has no goodbye of its own."
 msgstr "يُستخدم الترحيب عندما يرد المساعد الذكي أولًا. وتُنهي العبارة الختامية المكالمات عندما لا تتضمن الخطوة عبارة وداع خاصة بها."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3156
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3228
 msgid "The header is shared across every page."
 msgstr "الترويسة مشتركة عبر كل صفحة."
 
@@ -21565,7 +21678,7 @@ msgstr "تم شحن الطرد. التتبع متاح في صفحة الطلب."
 msgid "The passwords must match"
 msgstr "يجب أن تتطابق كلمات المرور"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1248
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1259
 msgid "The path on your old site that visitors or search engines request."
 msgstr "المسار في موقعك القديم الذي يطلبه الزوار أو محركات البحث."
 
@@ -21805,7 +21918,7 @@ msgstr "يبقى توفره الحالي كما هو. يمكنك ترك ملاح
 msgid "Their details are removed on {retentionDate}."
 msgstr "تُحذف بياناتهم في {retentionDate}."
 
-#: app/components/website/domain/connect-card.tsx:778
+#: app/components/website/domain/connect-card.tsx:779
 msgid "Their email address"
 msgstr "عنوان بريدهم الإلكتروني"
 
@@ -21833,7 +21946,7 @@ msgstr "ورديتهم"
 msgid "Their time cards are waiting for a review."
 msgstr "بطاقات الوقت الخاصة بهم بانتظار المراجعة."
 
-#: app/components/website/domain/connect-card.tsx:777
+#: app/components/website/domain/connect-card.tsx:778
 msgid "their@email.com"
 msgstr "their@email.com"
 
@@ -22046,7 +22159,7 @@ msgstr "يمكن لهذا الحساب الاطلاع على الوظائف دو
 msgid "This account is no longer connected. Connect it again, then retry."
 msgstr "لم يعد هذا الحساب مرتبطًا. أعد ربطه ثم حاول مرة أخرى."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:502
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:595
 msgid "This action cannot be undone. Are you sure you want to delete \"{pageTitle}\"?"
 msgstr "لا يمكن التراجع عن هذا الإجراء. هل أنت متأكد من رغبتك في حذف \"{pageTitle}\"؟"
 
@@ -22629,15 +22742,15 @@ msgstr "لم يُنشر هذا الأسبوع بعد."
 msgid "This will be the URL path for this page."
 msgstr "سيكون هذا مسار الرابط لهذه الصفحة."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1580
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1591
 msgid "This will delete the 404 record for <0>{deleteLogPath}</0> from your history."
 msgstr "سيؤدي ذلك إلى حذف سجل 404 للمسار <0>{deleteLogPath}</0> من سجلك."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1621
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1632
 msgid "This will permanently delete all recorded 404 errors for your organization website. This action cannot be undone."
 msgstr "سيؤدي ذلك إلى حذف جميع أخطاء 404 المسجلة لموقع مؤسستك نهائياً. لا يمكن التراجع عن هذا الإجراء."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1530
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1541
 msgid "This will permanently delete the redirect from <0>{deleteRedirectFrom}</0> to <1>{deleteRedirectTo}</1>. Visitors requesting this old URL will no longer be forwarded."
 msgstr "سيؤدي ذلك إلى حذف إعادة التوجيه نهائياً من <0>{deleteRedirectFrom}</0> إلى <1>{deleteRedirectTo}</1>. لن يُعاد توجيه الزوار الذين يطلبون عنوان URL القديم بعد الآن."
 
@@ -22666,7 +22779,7 @@ msgstr "فكّر لمدة {duration} ثانية"
 msgid "Thread"
 msgstr "سلسلة الردود"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3764
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3836
 msgid "Three"
 msgstr "ثلاثة"
 
@@ -22674,7 +22787,7 @@ msgstr "ثلاثة"
 msgid "Thursday"
 msgstr "الخميس"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3808
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3880
 msgid "Tight"
 msgstr "متقارب"
 
@@ -22853,9 +22966,9 @@ msgid "Tips on online orders that count toward sales, by business day. How a poo
 msgstr "البقشيش على الطلبات عبر الإنترنت المحتسبة ضمن المبيعات، حسب يوم العمل. تُحدَّد طريقة توزيع الصندوق بين الأشخاص في صفحة العمالة."
 
 #: app/components/phone-agent/training-rules-section.tsx:516
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3684
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3994
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4363
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3756
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4066
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4435
 msgid "Title"
 msgstr "العنوان"
 
@@ -22931,7 +23044,7 @@ msgstr "تبديل ظهور الإعلان"
 msgid "Toggle notifications"
 msgstr "تبديل الإشعارات"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:945
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:947
 msgid "Toggle redirect active status"
 msgstr "تبديل حالة تفعيل إعادة التوجيه"
 
@@ -22983,6 +23096,14 @@ msgstr "أفضل المساهمين"
 #: app/components/leadership-card.tsx:51
 msgid "Top Contributors"
 msgstr "أفضل المساهمين"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:477
+msgid "Top pages"
+msgstr "أبرز الصفحات"
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:472
+msgid "Top searches"
+msgstr "أبرز عمليات البحث"
 
 #: app/components/hiring/screener-editor.tsx:178
 msgid "Topic"
@@ -23047,7 +23168,7 @@ msgstr "النص المكتوب"
 msgid "Transfer"
 msgstr "تحويل"
 
-#: app/components/website/domain/buy-card.tsx:397
+#: app/components/website/domain/buy-card.tsx:400
 msgid "Transfer a domain in"
 msgstr "نقل نطاق إلى Menuza"
 
@@ -23088,7 +23209,7 @@ msgstr "النقل إلى الخارج: فتح القفل والحصول على 
 msgid "Transfer reversals"
 msgstr "عكس التحويلات"
 
-#: app/components/website/domain/buy-card.tsx:252
+#: app/components/website/domain/buy-card.tsx:255
 msgid "Transfer started"
 msgstr "بدأ النقل"
 
@@ -23126,7 +23247,7 @@ msgstr "التحويلات"
 #~ msgid "Transfers are paused"
 #~ msgstr "التحويلات متوقفة مؤقتًا"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1429
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1440
 msgid "Transfers search rank"
 msgstr "ينقل ترتيب البحث"
 
@@ -23138,7 +23259,7 @@ msgstr "التحويلات غير متاحة"
 msgid "Transform"
 msgstr "تحويل"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2167
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2239
 msgid "Translate"
 msgstr "ترجمة"
 
@@ -23226,9 +23347,9 @@ msgstr "جرّب اسمًا آخر أو امسح البحث."
 msgid "Try a different search or clear the filters."
 msgstr "جرّب بحثًا مختلفًا أو امسح عوامل التصفية."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:612
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:899
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1079
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:744
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:901
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1090
 msgid "Try a different search term or clear the search."
 msgstr "جرّب مصطلح بحث مختلفاً أو امسح البحث."
 
@@ -23357,6 +23478,7 @@ msgid "Turn off to save every shift as an open shift."
 msgstr "أوقف التشغيل لحفظ كل وردية كوردية شاغرة."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:370
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:372
 msgid "Turn on"
 msgstr "تشغيل"
 
@@ -23396,7 +23518,7 @@ msgstr "جارٍ التشغيل…"
 msgid "Twice a month"
 msgstr "مرتان في الشهر"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3759
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3831
 msgid "Two"
 msgstr "اثنان"
 
@@ -23424,8 +23546,8 @@ msgstr "المصادقة الثنائية مفعّلة حالياً. تعطيل�
 #: app/components/website/form-builder-sidebar.tsx:521
 #: app/components/website/link-inspector.tsx:341
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:630
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3890
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:918
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3962
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:920
 #: app/routes/mock-payments+/dashboard.tsx:155
 msgid "Type"
 msgstr "النوع"
@@ -23522,6 +23644,10 @@ msgstr "التراجع عن التغييرات"
 msgid "Undo draft"
 msgstr "التراجع عن المسودة"
 
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5249
+msgid "Undo redirect"
+msgstr "التراجع عن إعادة التوجيه"
+
 #: ../../packages/marketing-workflow/src/validation.ts:21
 msgid "Unedited boilerplate text detected in email body."
 msgstr "تم اكتشاف نص قالب غير معدَّل في نص البريد الإلكتروني."
@@ -23616,8 +23742,8 @@ msgstr "إجازة غير مدفوعة"
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:515
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:550
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:475
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5985
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:568
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6082
 msgid "Unpublish"
 msgstr "إلغاء النشر"
 
@@ -23704,7 +23830,7 @@ msgid "Upcoming"
 msgstr "القادمة"
 
 #: app/components/media-library/photo-studio-dialog.tsx:922
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5932
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6029
 msgid "Update"
 msgstr "تحديث"
 
@@ -23746,7 +23872,7 @@ msgstr "قم بتحديث صورتك وبياناتك الشخصية هنا."
 
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:636
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:210
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:631
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:763
 msgid "Updated"
 msgstr "تم التحديث"
 
@@ -23823,7 +23949,7 @@ msgstr "فشل الرفع."
 msgid "Upload failed. Please try again."
 msgstr "فشل الرفع. يرجى المحاولة مرة أخرى."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5054
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5126
 msgid "Upload file"
 msgstr "رفع ملف"
 
@@ -23863,7 +23989,7 @@ msgstr "جارٍ الرفع…"
 
 #: app/components/website/link-inspector.tsx:364
 #: app/components/website/link-inspector.tsx:406
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2580
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2652
 msgid "URL"
 msgstr "الرابط"
 
@@ -23871,7 +23997,7 @@ msgstr "الرابط"
 msgid "URL copied to clipboard"
 msgstr "تم نسخ الرابط إلى الحافظة"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:836
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:838
 msgid "URL Redirects"
 msgstr "عمليات إعادة توجيه عناوين URL"
 
@@ -23879,7 +24005,7 @@ msgstr "عمليات إعادة توجيه عناوين URL"
 msgid "URL:"
 msgstr "الرابط:"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:921
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:923
 msgid "Usage"
 msgstr "الاستخدام"
 
@@ -23981,7 +24107,7 @@ msgstr "استخدم رقم هاتف من الولايات المتحدة أو �
 msgid "Use Add block to put stats, charts and reports on it."
 msgstr "استخدم «إضافة كتلة» لوضع الإحصائيات والمخططات والتقارير عليها."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2524
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2596
 msgid "Use an image that's at least 1200px by 630px (1.91:1) for the best results."
 msgstr "استخدم صورة بحجم 1200×630 بكسل على الأقل (1.91:1) للحصول على أفضل النتائج."
 
@@ -24169,6 +24295,10 @@ msgstr "النطاق المُتحقق منه"
 msgid "Verified domain must match your current email address domain for security. <0>Learn more</0>"
 msgstr "يجب أن يطابق النطاق المُتحقق منه نطاق عنوان بريدك الإلكتروني الحالي للأمان. <0>اعرف المزيد</0>"
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:414
+msgid "Verified, sitemap submitted"
+msgstr "تم التحقق وإرسال خريطة الموقع"
+
 #: app/components/phone-agent/phone-number-dialogs.tsx:622
 #: app/components/settings/cards/organization/email-sending-card.tsx:217
 #: app/routes/_auth+/verify.tsx:171
@@ -24207,8 +24337,8 @@ msgstr "الإصدار {version}"
 msgid "Version {versionCount}"
 msgstr "الإصدار {versionCount}"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3313
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3895
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3385
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3967
 msgid "Video"
 msgstr "فيديو"
 
@@ -24271,7 +24401,7 @@ msgstr "عرض تكلفة العمالة"
 msgid "View labor policy"
 msgstr "عرض سياسة العمل"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5974
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6071
 msgid "View live site"
 msgstr "عرض الموقع المباشر"
 
@@ -24558,6 +24688,10 @@ msgstr "تحذيرات"
 msgid "Warnings do not stop you from saving or publishing."
 msgstr "التحذيرات لا تمنعك من الحفظ أو النشر."
 
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:632
+msgid "We add a permanent redirect so links and search results keep working."
+msgstr "نضيف إعادة توجيه دائمة لتبقى الروابط ونتائج البحث صالحة."
+
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:288
 msgid "We are checking it with the printer and will update you by email. You can still cancel for a full refund."
 msgstr "نتحقق منه مع المطبعة وسنبلغك بالبريد الإلكتروني. ما زال بإمكانك الإلغاء واسترداد المبلغ كاملًا."
@@ -24758,11 +24892,11 @@ msgstr "تعذّر تسجيل قبولك."
 msgid "We could not record your acceptance. Try again."
 msgstr "تعذّر تسجيل قبولك. حاول مرة أخرى."
 
-#: app/components/website/domain/buy-card.tsx:152
+#: app/components/website/domain/buy-card.tsx:155
 msgid "We could not register it, and the charge was refunded in full."
 msgstr "تعذّر تسجيله، وتم استرداد المبلغ بالكامل."
 
-#: app/components/website/domain/buy-card.tsx:159
+#: app/components/website/domain/buy-card.tsx:162
 msgid "We could not register it. Your refund is on its way."
 msgstr "تعذّر تسجيله. استرداد المبلغ في الطريق إليك."
 
@@ -24903,6 +25037,10 @@ msgstr "سنبلغك بالبريد الإلكتروني بمجرد فتح قا�
 msgid "We'll send a 6-digit code to <0>{line}</0>. The agent starts answering once you enter it."
 msgstr "سنرسل رمزًا مكونًا من 6 أرقام إلى <0>{line}</0>. يبدأ الوكيل بالرد بمجرد إدخاله."
 
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5246
+msgid "We'll send visitors from {fromPath} to {toPath}"
+msgstr "سنرسل الزوار من {fromPath} إلى {toPath}"
+
 #: app/routes/_auth+/waitlist.tsx:457
 msgid "We'll send you an email at <0>{userEmail}</0> when we're ready to welcome you."
 msgstr "سنرسل لك بريداً إلكترونياً إلى <0>{userEmail}</0> عندما نكون مستعدين للترحيب بك."
@@ -24923,7 +25061,7 @@ msgstr "الويب هوك: {webhookMode}"
 #: app/components/command-menu.tsx:141
 #: app/components/workspace-breadcrumb.tsx:13
 #: app/routes/_app+/$orgSlug_+/media.tsx:1475
-#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:92
+#: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:97
 msgid "Website"
 msgstr "الموقع الإلكتروني"
 
@@ -25150,7 +25288,7 @@ msgstr "عند اتصال المكالمة"
 msgid "When a caller asks for a callback, leaves a message, or needs help your agent couldn’t give, the call appears here."
 msgstr "عندما يطلب متصل معاودة الاتصال، أو يترك رسالة، أو يحتاج إلى مساعدة لم يستطع وكيلك تقديمها، تظهر المكالمة هنا."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1481
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1492
 msgid "When active, visitors requesting the old URL will be forwarded right away."
 msgstr "عند التفعيل، سيتم توجيه الزوار الذين يطلبون عنوان URL القديم فوراً."
 
@@ -25210,7 +25348,7 @@ msgstr "متى تُطبَّق، مثل: يذكر المتصل وجود حساس�
 msgid "When to transfer a call or take a message for staff."
 msgstr "متى يتم تحويل المكالمة أو تسجيل رسالة للفريق."
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1071
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1082
 msgid "When visitors or search engines request a URL that doesn't exist, it will appear here so you can set up redirects."
 msgstr "عندما يطلب الزوار أو محركات البحث عنوان URL غير موجود، سيظهر هنا لتتمكن من إعداد عمليات إعادة توجيه."
 
@@ -25221,6 +25359,10 @@ msgstr "عندما تغلقها"
 #: app/components/ui/notification-bell.tsx:342
 msgid "When you get notifications, they'll show up here."
 msgstr "عند وصول الإشعارات، ستظهر هنا."
+
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:351
+msgid "When you publish a page, Bing and other search engines that use IndexNow are told which addresses changed, so they visit sooner."
+msgstr "عند نشر صفحة، نُبلغ Bing ومحركات البحث الأخرى التي تستخدم IndexNow بالعناوين التي تغيرت، فتزورها أسرع."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:838
 msgid "When you're closed"
@@ -25378,7 +25520,7 @@ msgstr "لماذا؟"
 msgid "Width"
 msgstr "العرض"
 
-#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1354
+#: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1365
 msgid "Will redirect to"
 msgstr "ستتم إعادة التوجيه إلى"
 
@@ -25456,7 +25598,7 @@ msgid "Workflow validation"
 msgstr "التحقق من سير العمل"
 
 #: app/components/staff/timeclock-today.tsx:123
-#: app/components/website/domain/buy-card.tsx:139
+#: app/components/website/domain/buy-card.tsx:142
 msgid "Working"
 msgstr "يعمل"
 
@@ -25883,7 +26025,7 @@ msgstr "تم تسجيل انصرافك تلقائيًا."
 msgid "You were not charged, or the charge was refunded in full."
 msgstr "لم يتم خصم أي مبلغ منك، أو تم استرداده بالكامل."
 
-#: app/components/website/domain/buy-card.tsx:212
+#: app/components/website/domain/buy-card.tsx:215
 msgid "You will be charged {firstYear} now on the card on file, then {perYear} a year. Privacy protection is on and auto-renew is on by default."
 msgstr "سيتم خصم {firstYear} الآن من البطاقة المحفوظة، ثم {perYear} سنويًا. حماية الخصوصية مفعّلة والتجديد التلقائي مفعّل افتراضيًا."
 
@@ -25947,7 +26089,7 @@ msgstr "ستُستبدل كتلك وترتيبها بالكتل الافتراض
 msgid "Your browser paused the agent's audio. Tap Speaker to hear it."
 msgstr "أوقف متصفحك صوت الوكيل مؤقتًا. اضغط على مكبر الصوت لسماعه."
 
-#: app/components/website/domain/buy-card.tsx:195
+#: app/components/website/domain/buy-card.tsx:198
 msgid "Your business is the registered owner. The registry emails the owner address; click its link to keep the domain."
 msgstr "نشاطك التجاري هو المالك المسجّل. ترسل جهة التسجيل بريدًا إلى عنوان المالك؛ انقر على رابطه للاحتفاظ بالنطاق."
 
@@ -26059,6 +26201,10 @@ msgstr "ملاحظاتك"
 msgid "Your flow isn't published yet, so test the draft."
 msgstr "لم يتم نشر مسار المكالمة بعد، لذا اختبر المسودة."
 
+#: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:235
+msgid "Your Google account does not own this site in Search Console. Ask the owner to add you as an owner in Search Console, Settings, Users and permissions, then connect again."
+msgstr "حسابك في Google لا يملك هذا الموقع في Search Console. اطلب من المالك إضافتك كمالك في Search Console، الإعدادات، المستخدمون والأذونات، ثم اربط مرة أخرى."
+
 #: app/components/phone-agent/business-details-section.tsx:86
 msgid "Your hours, phone, and address. The agent quotes them and uses the hours to tell when you're open."
 msgstr "ساعات العمل والهاتف والعنوان. يذكرها الوكيل ويستخدم الساعات لمعرفة متى تكون مفتوحًا."
@@ -26115,7 +26261,7 @@ msgstr "مؤسساتك"
 msgid "Your own sending domain"
 msgstr "نطاق الإرسال الخاص بك"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5710
+#: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5807
 msgid "Your page will appear here"
 msgstr "ستظهر صفحتك هنا"
 
@@ -26187,7 +26333,7 @@ msgstr "طلبك لدينا"
 msgid "Your restaurant and the place you were working in"
 msgstr "مطعمك والمكان الذي كنت تعمل فيه"
 
-#: app/components/website/domain/buy-card.tsx:302
+#: app/components/website/domain/buy-card.tsx:305
 msgid "Your restaurant's name"
 msgstr "اسم مطعمك"
 
@@ -26227,7 +26373,7 @@ msgstr "لدى موقعك نطاق أساسي بالفعل. أضف هذا الن
 msgid "Your site goes back to its Menuza address."
 msgstr "يعود موقعك إلى عنوانه على Menuza."
 
-#: app/components/website/domain/buy-card.tsx:144
+#: app/components/website/domain/buy-card.tsx:147
 msgid "Your site is being set up on it. This page updates as it goes live."
 msgstr "يجري إعداد موقعك عليه. تتحدث هذه الصفحة عندما يبدأ بالعمل."
 

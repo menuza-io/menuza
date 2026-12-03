@@ -31,6 +31,8 @@ interface Props {
 	imageUrl?: string | null
 	canonicalUrl?: string
 	noIndex?: boolean
+	/** Home page only: search engine verification meta tags. */
+	siteVerification?: { google: string[]; bing: string | null } | null
 }
 
 const {
@@ -41,6 +43,7 @@ const {
 	imageUrl,
 	canonicalUrl,
 	noIndex = false,
+	siteVerification = null,
 } = Astro.props
 
 const announcements = activeAnnouncements(
@@ -112,6 +115,7 @@ const alternateLinks = [
 	googleTagManagerId={organization.googleTagManagerId ?? null}
 	googleAnalyticsId={organization.googleAnalyticsId ?? null}
 	tiktokPixelId={organization.tiktokPixelId ?? null}
+	siteVerification={siteVerification}
 	consentMode={consentMode}
 >
 	<slot name="head" slot="head" />

@@ -1,6 +1,9 @@
 import { getUserId } from '@repo/auth'
 import { redirectWithToast } from '@repo/common/toast'
-import { handleOAuthCallback } from '@repo/integrations'
+import {
+	handleOAuthCallback,
+	SEARCH_CONSOLE_PROVIDER,
+} from '@repo/integrations'
 import { type LoaderFunctionArgs } from 'react-router'
 import {
 	clearIntegrationOAuthState,
@@ -54,7 +57,9 @@ export async function loader(args: LoaderFunctionArgs) {
 	await requireUserWithOrganizationPermission(
 		request,
 		organization.id,
-		ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
+		saved.provider === SEARCH_CONSOLE_PROVIDER
+			? ORG_PERMISSIONS.UPDATE_WEBSITE_ANY
+			: ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
 	)
 
 	return handleOAuthCallback(args, {
