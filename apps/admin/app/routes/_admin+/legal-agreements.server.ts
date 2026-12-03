@@ -248,7 +248,13 @@ export async function publishAgreementVersion(
 				? localized(input.summaryEn, input.summaryAr)
 				: null,
 		scope,
-		requiredBy: input.requiredBy ? new Date(input.requiredBy) : null,
+		requiredBy: input.requiredBy
+			? new Date(
+					/^\d{4}-\d{2}-\d{2}$/.test(input.requiredBy)
+						? `${input.requiredBy}T23:59:59.999Z`
+						: input.requiredBy,
+				)
+			: null,
 	})
 	try {
 		await auditService.log({

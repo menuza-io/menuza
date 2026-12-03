@@ -126,7 +126,9 @@ describe('Admin legal agreements (#194)', () => {
 			(r) => r.key === 'payments',
 		)!
 		expect(overview.version).toBe(before.version + 1)
-		expect(overview.requiredBy).toBe(new Date(requiredBy).toISOString())
+		expect(overview.requiredBy).toBe(
+			new Date(`${requiredBy}T23:59:59.999Z`).toISOString(),
+		)
 		// A module agreement keeps its scope across versions.
 		expect(overview.scope).toBe('module')
 		// Both languages are stored.

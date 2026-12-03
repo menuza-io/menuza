@@ -23,6 +23,7 @@ import {
 import { type User } from '@repo/database/types'
 import { logger } from '@repo/observability'
 import { data } from 'react-router'
+import { copySignupAcceptances } from '#app/utils/legal/agreements.server.ts'
 import {
 	deprovisionTenantDatabase,
 	provisionTenantDatabase,
@@ -411,6 +412,21 @@ export async function createOrganization({
 			.update(Organization)
 			.set({ hasProvisionedDb: true })
 			.where(eq(Organization.id, organization.id))
+		try {
+			await copySignupAcceptances({
+				userId,
+				organizationId: organization.id,
+			})
+		} catch (copyError) {
+			logger.warn(
+				{
+					err: copyError,
+					organizationId: organization.id,
+					userId,
+				},
+				'Failed to copy signup legal acceptances to new organization',
+			)
+		}
 	} catch (error) {
 		// The newly created organization has not been returned to its creator.
 		// Compensate for partial provisioning and roll back its control-plane rows.
