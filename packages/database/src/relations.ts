@@ -59,6 +59,7 @@ import {
 	WebsitePage,
 	WebsiteVersion,
 	WebsiteScheduledPublish,
+	LegalAcceptance,
 	WebsitePageSection,
 	WebsiteRedirect,
 	WebsiteNotFoundLog,
@@ -928,6 +929,16 @@ export const WebsiteNotFoundLogRelations = relations(
 	({ one }) => ({
 		organization: one(Organization, {
 			fields: [WebsiteNotFoundLog.organizationId],
+			references: [Organization.id],
+		}),
+	}),
+)
+
+export const LegalAcceptanceRelations = relations(
+	LegalAcceptance,
+	({ one }) => ({
+		organization: one(Organization, {
+			fields: [LegalAcceptance.organizationId],
 			references: [Organization.id],
 		}),
 	}),

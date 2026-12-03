@@ -63,6 +63,15 @@ export type PublicOrganization = {
 	googleTagManagerId?: string | null
 	googleAnalyticsId?: string | null
 	tiktokPixelId?: string | null
+	/**
+	 * Published legal pages by kind, as site paths. Absent on payloads cached
+	 * before the field existed: no links are shown then.
+	 */
+	legalPages?: Partial<
+		Record<'privacy' | 'terms' | 'cookies' | 'accessibility', string>
+	>
+	/** The cookie banner mode; absent means `off` (tags load as before). */
+	consent?: { mode: 'required' | 'notice' | 'off' }
 }
 
 function getAppUrl(): string {

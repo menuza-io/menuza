@@ -2247,8 +2247,24 @@ export const WebsitePage = sqliteTable(
 		seoImageUrl: text(),
 		seoNoIndex: integer({ mode: 'boolean' }).default(false).notNull(),
 		publishedData: text(),
+		/**
+		 * Which generated legal page this is: `privacy`, `terms`,
+		 * `cookies` or `accessibility`. Null for every other page.
+		 */
+		legalKind: text(),
+		/** The template version the page was last generated from. */
+		legalTemplateVersion: integer(),
+		/**
+		 * Hash of the sections as generated. A page whose current sections hash
+		 * differently was edited by the operator and is never regenerated
+		 * without a diff and a confirm.
+		 */
+		legalGeneratedHash: text(),
 	},
 	(table) => [
+		uniqueIndex('WebsitePage_organizationId_legalKind_key')
+			.on(table.organizationId, table.legalKind)
+			.where(sql`${table.legalKind} IS NOT NULL`),
 		uniqueIndex('WebsitePage_organizationId_slug_key').on(
 			table.organizationId,
 			table.slug,
@@ -2519,6 +2535,8 @@ export const Organization = sqliteTable(
 		draftHeaderConfig: text(),
 		draftFooterConfig: text(),
 		draftSiteTheme: text(),
+		consentMode: text(),
+		legalContact: text(),
 		stripeConnectAccountId: text(),
 		stripeConnectChargesEnabled: integer({ mode: 'boolean' })
 			.default(false)
@@ -3816,6 +3834,85 @@ export const WebsiteScheduledPublish = sqliteTable(
 		),
 		index('WebsiteScheduledPublish_organizationId_idx').on(
 			table.organizationId,
+		),
+	],
+)
+
+/**
+ * A numbered version of one platform agreement: `terms`, `privacy`,
+ * `payments`, `text_marketing` or `dpa`. `title` and `summary` are
+ * locale-keyed JSON. A version with `requiredBy` blocks the dashboard for
+ * owners after that date; before it the dialog can be postponed. `scope` is
+ * `always` (asked of every owner) or `module` (asked when that module is
+ * turned on). Business data, not customer data.
+ */
+export const LegalAgreement = sqliteTable(
+	'LegalAgreement',
+	{
+		key: text().notNull(),
+		version: integer().notNull(),
+		title: text().notNull(),
+		url: text().notNull(),
+		summary: text(),
+		scope: text().default('always').notNull(),
+		publishedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		requiredBy: integer({ mode: 'timestamp_ms' }),
+	},
+	(table) => [
+		primaryKey({
+			columns: [table.key, table.version],
+			name: 'LegalAgreement_key_version_pk',
+		}),
+	],
+)
+
+/**
+ * Who accepted which agreement version, and when. Append-only: triggers
+ * refuse every update and every delete except the cascade of a deleted
+ * organization. `organizationId` is null for the acceptance a person gives at
+ * sign-up, before any organization exists; creating an organization copies it
+ * as `signup`. `userId` has no foreign key, so deleting a user never rewrites
+ * a row. `ipHash` is an HMAC of the address, never the address.
+ */
+export const LegalAcceptance = sqliteTable(
+	'LegalAcceptance',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		agreementKey: text().notNull(),
+		version: integer().notNull(),
+		organizationId: text().references(() => Organization.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+		userId: text(),
+		acceptedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		ipHash: text(),
+		/** `signup`, `dialog`, `module`, `seed`, or `backfill`. */
+		source: text().default('dialog').notNull(),
+	},
+	(table) => [
+		foreignKey({
+			columns: [table.agreementKey, table.version],
+			foreignColumns: [LegalAgreement.key, LegalAgreement.version],
+			name: 'LegalAcceptance_agreement_fk',
+		}),
+		uniqueIndex('LegalAcceptance_org_agreement_key')
+			.on(table.organizationId, table.agreementKey, table.version)
+			.where(sql`${table.organizationId} IS NOT NULL`),
+		uniqueIndex('LegalAcceptance_user_signup_key')
+			.on(table.userId, table.agreementKey, table.version)
+			.where(sql`${table.organizationId} IS NULL`),
+		index('LegalAcceptance_organizationId_idx').on(table.organizationId),
+		index('LegalAcceptance_agreementKey_version_idx').on(
+			table.agreementKey,
+			table.version,
 		),
 	],
 )

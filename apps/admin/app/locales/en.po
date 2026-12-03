@@ -22,7 +22,7 @@ msgid "(Expired)"
 msgstr ""
 
 #. placeholder {0}: data.messageText?.length || 0
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:404
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:406
 msgid "{0} / 1600 chars"
 msgstr ""
 
@@ -132,11 +132,11 @@ msgstr ""
 #. placeholder {0}: data.field === 'phoneVerified' ? 'Verification Status' : conditionFieldLabel(data.field || 'email')
 #. placeholder {1}: data.field === 'phoneVerified' ? ' is ' : data.operator === 'equals' ? ' equals ' : data.operator === 'not_equals' ? ' does not equal ' : ' contains '
 #. placeholder {2}: data.field === 'phoneVerified' ? data.value === 'true' ? 'Verified' : 'Not Verified' : data.value || '...'
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:543
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:545
 msgid "• If Customer {0}{1}<0>{2}</0> → <1>True branch</1>"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:569
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:571
 msgid "• Otherwise → <0>False branch</0>"
 msgstr ""
 
@@ -243,6 +243,10 @@ msgstr "Accept new price, {orderName}"
 msgid "Accept the new wholesale price?"
 msgstr "Accept the new wholesale price?"
 
+#: app/routes/_admin+/legal-agreements.tsx:67
+msgid "Accepted"
+msgstr "Accepted"
+
 #: app/routes/_admin+/waitlist.tsx:268
 msgid "Access"
 msgstr "Access"
@@ -345,7 +349,7 @@ msgstr ""
 msgid "Add {label}"
 msgstr "Add {label}"
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:138
+#: ../../packages/marketing/src/components/email/email-preview.tsx:154
 msgid "Add a block to see your email come to life."
 msgstr "Add a block to see your email come to life."
 
@@ -416,8 +420,8 @@ msgstr "Add points to {name}'s current total of {points}."
 msgid "Add waitlist points"
 msgstr "Add waitlist points"
 
-#: app/components/admin-sidebar.tsx:151
-#: app/components/admin-sidebar.tsx:159
+#: app/components/admin-sidebar.tsx:157
+#: app/components/admin-sidebar.tsx:165
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -425,7 +429,7 @@ msgstr "Add waitlist points"
 msgid "Admin"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:177
+#: app/components/admin-sidebar.tsx:183
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr ""
@@ -438,6 +442,15 @@ msgstr ""
 #: app/routes/_admin+/cache.tsx:933
 msgid "Admin role required"
 msgstr ""
+
+#: app/routes/_admin+/legal-agreements.tsx:228
+msgid "After this date the dashboard is blocked for owners who have not accepted."
+msgstr "After this date the dashboard is blocked for owners who have not accepted."
+
+#: app/routes/_admin+/legal-agreements.tsx:58
+#: app/routes/_admin+/legal-agreements.tsx:174
+msgid "Agreement"
+msgstr "Agreement"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:180
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:182
@@ -773,7 +786,7 @@ msgstr "Block types"
 msgid "blocked"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:244
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:249
 msgid "Blocks"
 msgstr "Blocks"
 
@@ -839,7 +852,7 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
 #: ../../packages/marketing/src/components/campaign-form.tsx:165
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:162
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:168
 #: app/components/admin-ban-user-dialog.tsx:166
 #: app/components/admin-cache-confirmation-dialog.tsx:111
 #: app/routes/_admin+/gdpr-requests.tsx:663
@@ -933,7 +946,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:127
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
 msgid "Close email design"
 msgstr "Close email design"
 
@@ -984,7 +997,7 @@ msgstr ""
 msgid "Condition comparison field is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:498
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:500
 msgid "Condition Logic"
 msgstr ""
 
@@ -1052,7 +1065,7 @@ msgstr ""
 msgid "contains"
 msgstr "contains"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:517
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:519
 msgid "Contains (Partial Match)"
 msgstr ""
 
@@ -1119,6 +1132,7 @@ msgstr ""
 #: app/components/admin-organizations-table.tsx:278
 #: app/components/admin-users-table.tsx:202
 #: app/routes/_admin+/cache.tsx:613
+#: app/routes/_admin+/legal-agreements.tsx:141
 msgid "Created"
 msgstr ""
 
@@ -1181,7 +1195,7 @@ msgstr ""
 msgid "Customer <0>Phone</0> is {0}<1>Verified</1>"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:437
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:439
 msgid "Customer Attribute"
 msgstr ""
 
@@ -1342,11 +1356,11 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:211
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:218
 msgid "Discard"
 msgstr "Discard"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:191
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:198
 msgid "Discard unsaved changes?"
 msgstr "Discard unsaved changes?"
 
@@ -1362,7 +1376,7 @@ msgstr ""
 msgid "Dispatch text message with merge tags"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:514
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:516
 msgid "Does Not Equal"
 msgstr ""
 
@@ -1379,7 +1393,7 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:120
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:125
 msgid "Drag to reorder"
 msgstr "Drag to reorder"
 
@@ -1395,7 +1409,7 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:529
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:531
 msgid "e.g. @gmail.com"
 msgstr ""
 
@@ -1487,7 +1501,7 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:457
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:459
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:304
 msgid "Email Address"
 msgstr ""
@@ -1499,8 +1513,8 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
 #: ../../packages/marketing/src/components/campaign-form.tsx:112
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:111
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:135
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:117
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:141
 msgid "Email design"
 msgstr "Email design"
 
@@ -1508,7 +1522,7 @@ msgstr "Email design"
 msgid "Email HTML Body"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:107
+#: ../../packages/marketing/src/components/email/email-preview.tsx:123
 msgid "Email preview"
 msgstr "Email preview"
 
@@ -1664,7 +1678,7 @@ msgstr "Event"
 msgid "Event-driven workflows for tenant operator lifecycle."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:511
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:513
 msgid "Exactly Equals"
 msgstr ""
 
@@ -1919,7 +1933,7 @@ msgstr ""
 msgid "Hi {{name}}, your Epic Startup account is ready."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:412
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:414
 msgid "Hi {{name}}, your order has been confirmed!"
 msgstr ""
 
@@ -2100,7 +2114,7 @@ msgstr ""
 msgid "is"
 msgstr "is"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:486
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:488
 msgid "Is Verified (True)"
 msgstr ""
 
@@ -2116,7 +2130,7 @@ msgstr ""
 msgid "Joined"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:202
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:209
 msgid "Keep editing"
 msgstr "Keep editing"
 
@@ -2230,6 +2244,11 @@ msgstr ""
 msgid "Left"
 msgstr "Left"
 
+#: app/components/admin-sidebar.tsx:147
+#: app/routes/_admin+/legal-agreements.tsx:42
+msgid "Legal agreements"
+msgstr "Legal agreements"
+
 #: app/routes/_admin+/roles+/index.tsx:400
 msgid "Level"
 msgstr ""
@@ -2257,6 +2276,10 @@ msgstr "Link"
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:249
 msgid "Link (optional)"
 msgstr "Link (optional)"
+
+#: app/routes/_admin+/legal-agreements.tsx:217
+msgid "Link to the full text"
+msgstr "Link to the full text"
 
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:97
 #: app/routes/_admin+/ip-addresses+/index.tsx:214
@@ -2431,7 +2454,7 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:466
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:468
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:307
 #: app/routes/_admin+/roles+/$roleId.tsx:569
 #: app/routes/_admin+/roles+/$roleId.tsx:802
@@ -2670,11 +2693,15 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+#: app/routes/_admin+/legal-agreements.tsx:115
+msgid "Not accepted: {missingKey} version {missingVersion}"
+msgstr "Not accepted: {missingKey} version {missingVersion}"
+
 #: app/components/admin-user-detail.tsx:678
 msgid "Not Set"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:489
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:491
 msgid "Not Verified (False)"
 msgstr ""
 
@@ -2773,6 +2800,7 @@ msgstr ""
 #: app/components/admin-organizations-table.tsx:139
 #: app/components/admin-users-table.tsx:235
 #: app/components/admin/feature-flags.tsx:784
+#: app/routes/_admin+/legal-agreements.tsx:135
 #: app/routes/_admin+/phone-numbers.tsx:361
 #: app/routes/_admin+/print-shop.tsx:796
 msgid "Organization"
@@ -2858,6 +2886,10 @@ msgstr ""
 #: app/components/sso-user-management.tsx:95
 msgid "Owner"
 msgstr ""
+
+#: app/routes/_admin+/legal-agreements.tsx:138
+msgid "Owners"
+msgstr "Owners"
 
 #: app/components/admin-organizations-table.tsx:599
 #: app/components/admin-users-table.tsx:486
@@ -2973,7 +3005,7 @@ msgstr ""
 msgid "Phone number"
 msgstr "Phone number"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:460
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:462
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:305
 msgid "Phone Number"
 msgstr ""
@@ -2983,7 +3015,7 @@ msgstr ""
 msgid "Phone numbers"
 msgstr "Phone numbers"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:463
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:465
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:306
 msgid "Phone Verification Status"
 msgstr ""
@@ -3000,7 +3032,7 @@ msgstr ""
 msgid "Pick a block to add to your email."
 msgstr "Pick a block to add to your email."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:175
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:180
 msgid "Pick a layout, then customize the blocks."
 msgstr "Pick a layout, then customize the blocks."
 
@@ -3133,9 +3165,21 @@ msgstr ""
 msgid "Publish"
 msgstr ""
 
+#: app/routes/_admin+/legal-agreements.tsx:168
+msgid "Publish a new version"
+msgstr "Publish a new version"
+
+#: app/routes/_admin+/legal-agreements.tsx:44
+msgid "Publish a new version of a Menuza agreement and see which organizations have not accepted it. Owners are asked at their next sign-in; after a \"required by\" date the dashboard is blocked until they accept."
+msgstr "Publish a new version of a Menuza agreement and see which organizations have not accepted it. Owners are asked at their next sign-in; after a \"required by\" date the dashboard is blocked until they accept."
+
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:209
 msgid "Publish and activate automation"
 msgstr ""
+
+#: app/routes/_admin+/legal-agreements.tsx:233
+msgid "Publish version"
+msgstr "Publish version"
 
 #: app/routes/_admin+/marketing+/automations.$journeyId.tsx:213
 msgid "Publishing automation..."
@@ -3313,7 +3357,7 @@ msgstr "Refuse sign-in unless the identity provider marks the email as verified 
 msgid "Reject"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:149
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 msgid "Remove block"
 msgstr "Remove block"
@@ -3330,7 +3374,7 @@ msgstr ""
 msgid "Remove variable"
 msgstr "Remove variable"
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:111
+#: ../../packages/marketing/src/components/email/email-preview.tsx:127
 msgid "Rendering…"
 msgstr "Rendering…"
 
@@ -3359,6 +3403,14 @@ msgstr ""
 #: app/components/sso-configuration-form.tsx:389
 msgid "Require a verified email"
 msgstr "Require a verified email"
+
+#: app/routes/_admin+/legal-agreements.tsx:64
+msgid "Required by"
+msgstr "Required by"
+
+#: app/routes/_admin+/legal-agreements.tsx:223
+msgid "Required by (optional)"
+msgstr "Required by (optional)"
 
 #: app/components/sso-configuration-form.tsx:374
 msgid "Required. The identity provider can only create accounts and sign people in for email addresses on these domains."
@@ -3478,7 +3530,7 @@ msgstr ""
 msgid "Roles that apply within specific organizations"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:540
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:542
 msgid "Routing Logic:"
 msgstr ""
 
@@ -3550,7 +3602,7 @@ msgstr "Sales divided by the hours worked, day by day, on the days that have sal
 msgid "Sales per labor hour"
 msgstr "Sales per labor hour"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:170
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/routes/_admin+/print-shop.tsx:330
 msgid "Save"
@@ -3581,7 +3633,7 @@ msgstr "Save retention"
 msgid "Save the automation first before running test triggers."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:148
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:154
 msgid "Saved"
 msgstr "Saved"
 
@@ -3603,7 +3655,7 @@ msgstr ""
 msgid "Saving..."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:170
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
 msgid "Saving…"
 msgstr "Saving…"
 
@@ -3691,7 +3743,7 @@ msgstr ""
 msgid "Select access level"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:453
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:455
 msgid "Select attribute"
 msgstr ""
 
@@ -3703,7 +3755,7 @@ msgstr ""
 msgid "Select flag type"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:507
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:509
 msgid "Select operator"
 msgstr ""
 
@@ -3712,7 +3764,7 @@ msgstr ""
 msgid "Select role type"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:482
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:484
 msgid "Select status"
 msgstr ""
 
@@ -3864,7 +3916,7 @@ msgstr ""
 msgid "SMS message exceeds 1600 characters maximum."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:392
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:394
 msgid "SMS Message Text"
 msgstr ""
 
@@ -3872,7 +3924,7 @@ msgstr ""
 msgid "SMS message text is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:424
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:426
 msgid "SMS messages over 160 characters will be segmented according to standard GSM telecommunication protocols."
 msgstr ""
 
@@ -3967,7 +4019,7 @@ msgstr "Start date"
 msgid "Start journey on lifecycle event"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:172
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
 msgid "Start with a template"
 msgstr "Start with a template"
 
@@ -4095,7 +4147,7 @@ msgstr ""
 msgid "System Flags"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:180
+#: app/components/admin-sidebar.tsx:186
 msgid "System Management"
 msgstr ""
 
@@ -4146,7 +4198,7 @@ msgstr ""
 #~ msgid "Target Tag Name"
 #~ msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:525
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:527
 msgid "Target Value"
 msgstr ""
 
@@ -4259,6 +4311,10 @@ msgstr "The print file could not be made"
 msgid "The request was not completed"
 msgstr "The request was not completed"
 
+#: app/routes/_admin+/legal-agreements.tsx:124
+msgid "The required-by date has passed: these owners are blocked until they accept."
+msgstr "The required-by date has passed: these owners are blocked until they accept."
+
 #: app/routes/_admin+/print-shop.tsx:98
 msgid "The vendor cancelled or failed the order after it shipped: check before refunding"
 msgstr "The vendor cancelled or failed the order after it shipped: check before refunding"
@@ -4342,6 +4398,14 @@ msgstr "Tip pool: tips by day"
 #: ../../packages/reports/src/ui/report-labels.ts:69
 msgid "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 msgstr "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
+
+#: app/routes/_admin+/legal-agreements.tsx:198
+msgid "Title (Arabic)"
+msgstr "Title (Arabic)"
+
+#: app/routes/_admin+/legal-agreements.tsx:192
+msgid "Title (English)"
+msgstr "Title (English)"
 
 #: app/routes/resources+/theme-switch.tsx:102
 msgid "Toggle theme"
@@ -4483,7 +4547,7 @@ msgstr ""
 msgid "Unpaid"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:146
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 
@@ -4639,9 +4703,13 @@ msgstr "Vendor, {item}"
 msgid "Vendors were cancelled for this order: refund it instead of retrying."
 msgstr "Vendors were cancelled for this order: refund it instead of retrying."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:475
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:477
 msgid "Verification Status"
 msgstr ""
+
+#: app/routes/_admin+/legal-agreements.tsx:61
+msgid "Version"
+msgstr "Version"
 
 #: app/routes/_admin+/marketing+/_index.tsx:186
 msgid "View all"
@@ -4745,6 +4813,14 @@ msgstr ""
 msgid "Welcome to Epic Startup, {{organizationName}}"
 msgstr ""
 
+#: app/routes/_admin+/legal-agreements.tsx:211
+msgid "What changed (Arabic)"
+msgstr "What changed (Arabic)"
+
+#: app/routes/_admin+/legal-agreements.tsx:205
+msgid "What changed (English)"
+msgstr "What changed (English)"
+
 #: ../../packages/marketing-workflow/src/nodes/trigger-node.tsx:39
 #~ msgid "When someone does <0>{0}</0>"
 #~ msgstr ""
@@ -4752,6 +4828,10 @@ msgstr ""
 #: ../../packages/reports/src/ui/report-labels.ts:77
 msgid "Where applicants found the job."
 msgstr "Where applicants found the job."
+
+#: app/routes/_admin+/legal-agreements.tsx:103
+msgid "Who has not accepted"
+msgstr "Who has not accepted"
 
 #: ../../packages/reports/src/ui/report-labels.ts:49
 msgid "Who worked overtime over the last 30 days, and how much."
@@ -4816,7 +4896,7 @@ msgstr ""
 msgid "You don't have permission to access this admin area."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:194
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:201
 msgid "Your email design has changes that haven't been saved. Leaving now will lose them."
 msgstr "Your email design has changes that haven't been saved. Leaving now will lose them."
 

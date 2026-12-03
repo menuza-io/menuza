@@ -22,7 +22,7 @@ msgid "(Expired)"
 msgstr "(منتهي الصلاحية)"
 
 #. placeholder {0}: data.messageText?.length || 0
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:404
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:406
 msgid "{0} / 1600 chars"
 msgstr "{0} / 1600 حرف"
 
@@ -132,11 +132,11 @@ msgstr "{userCount} مستخدم"
 #. placeholder {0}: data.field === 'phoneVerified' ? 'Verification Status' : conditionFieldLabel(data.field || 'email')
 #. placeholder {1}: data.field === 'phoneVerified' ? ' is ' : data.operator === 'equals' ? ' equals ' : data.operator === 'not_equals' ? ' does not equal ' : ' contains '
 #. placeholder {2}: data.field === 'phoneVerified' ? data.value === 'true' ? 'Verified' : 'Not Verified' : data.value || '...'
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:543
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:545
 msgid "• If Customer {0}{1}<0>{2}</0> → <1>True branch</1>"
 msgstr "• إذا كان العميل {0}{1}<0>{2}</0> → <1>فرع صحيح</1>"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:569
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:571
 msgid "• Otherwise → <0>False branch</0>"
 msgstr "• وإلا → <0>فرع خاطئ</0>"
 
@@ -243,6 +243,10 @@ msgstr "قبول السعر الجديد، {orderName}"
 msgid "Accept the new wholesale price?"
 msgstr "قبول سعر الجملة الجديد؟"
 
+#: app/routes/_admin+/legal-agreements.tsx:67
+msgid "Accepted"
+msgstr "المقبولة"
+
 #: app/routes/_admin+/waitlist.tsx:268
 msgid "Access"
 msgstr "الوصول"
@@ -345,7 +349,7 @@ msgstr "معلومات النشاط"
 msgid "Add {label}"
 msgstr "إضافة {label}"
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:138
+#: ../../packages/marketing/src/components/email/email-preview.tsx:154
 msgid "Add a block to see your email come to life."
 msgstr "أضف كتلة لترى بريدك الإلكتروني يتشكّل."
 
@@ -416,8 +420,8 @@ msgstr "أضف نقاطًا إلى إجمالي {name} الحالي البالغ
 msgid "Add waitlist points"
 msgstr "إضافة نقاط قائمة الانتظار"
 
-#: app/components/admin-sidebar.tsx:151
-#: app/components/admin-sidebar.tsx:159
+#: app/components/admin-sidebar.tsx:157
+#: app/components/admin-sidebar.tsx:165
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -425,7 +429,7 @@ msgstr "إضافة نقاط قائمة الانتظار"
 msgid "Admin"
 msgstr "مدير"
 
-#: app/components/admin-sidebar.tsx:177
+#: app/components/admin-sidebar.tsx:183
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr "لوحة تحكم المدير"
@@ -438,6 +442,15 @@ msgstr "انتحال شخصية المدير نشط"
 #: app/routes/_admin+/cache.tsx:933
 msgid "Admin role required"
 msgstr "دور المدير مطلوب"
+
+#: app/routes/_admin+/legal-agreements.tsx:228
+msgid "After this date the dashboard is blocked for owners who have not accepted."
+msgstr "بعد هذا التاريخ تُحجب لوحة التحكم عن المالكين الذين لم يقبلوا."
+
+#: app/routes/_admin+/legal-agreements.tsx:58
+#: app/routes/_admin+/legal-agreements.tsx:174
+msgid "Agreement"
+msgstr "الاتفاقية"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:180
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:182
@@ -773,7 +786,7 @@ msgstr "أنواع الكتل"
 msgid "blocked"
 msgstr "محجوب"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:244
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:249
 msgid "Blocks"
 msgstr "الكتل"
 
@@ -839,7 +852,7 @@ msgstr "اسم الحملة"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
 #: ../../packages/marketing/src/components/campaign-form.tsx:165
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:162
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:168
 #: app/components/admin-ban-user-dialog.tsx:166
 #: app/components/admin-cache-confirmation-dialog.tsx:111
 #: app/routes/_admin+/gdpr-requests.tsx:663
@@ -933,7 +946,7 @@ msgstr "سر العميل"
 msgid "Close"
 msgstr "إغلاق"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:127
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
 msgid "Close email design"
 msgstr "إغلاق تصميم البريد"
 
@@ -984,7 +997,7 @@ msgstr "فرع شرطي"
 msgid "Condition comparison field is required."
 msgstr "حقل مقارنة الشرط مطلوب."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:498
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:500
 msgid "Condition Logic"
 msgstr "منطق الشرط"
 
@@ -1052,7 +1065,7 @@ msgstr "الاتصالات"
 msgid "contains"
 msgstr "يحتوي على"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:517
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:519
 msgid "Contains (Partial Match)"
 msgstr "يحتوي (تطابق جزئي)"
 
@@ -1119,6 +1132,7 @@ msgstr "أنشئ أول حملة بريد إلكتروني للمنصة لمشغ
 #: app/components/admin-organizations-table.tsx:278
 #: app/components/admin-users-table.tsx:202
 #: app/routes/_admin+/cache.tsx:613
+#: app/routes/_admin+/legal-agreements.tsx:141
 msgid "Created"
 msgstr "تم الإنشاء"
 
@@ -1181,7 +1195,7 @@ msgstr "عميل"
 msgid "Customer <0>Phone</0> is {0}<1>Verified</1>"
 msgstr "هاتف <0>العميل</0> {0}<1>موثّق</1>"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:437
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:439
 msgid "Customer Attribute"
 msgstr "سمة العميل"
 
@@ -1342,11 +1356,11 @@ msgstr "تعطيل SSO"
 msgid "Disabled"
 msgstr "معطل"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:211
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:218
 msgid "Discard"
 msgstr "تجاهل"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:191
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:198
 msgid "Discard unsaved changes?"
 msgstr "تجاهل التغييرات غير المحفوظة؟"
 
@@ -1362,7 +1376,7 @@ msgstr "إرسال بريد إلكتروني مخصص مع وسوم الدمج"
 msgid "Dispatch text message with merge tags"
 msgstr "إرسال رسالة نصية مع وسوم الدمج"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:514
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:516
 msgid "Does Not Equal"
 msgstr "لا يساوي"
 
@@ -1379,7 +1393,7 @@ msgstr "مسودة"
 msgid "Draft"
 msgstr "مسودة"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:120
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:125
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
 
@@ -1395,7 +1409,7 @@ msgstr "تكرار"
 msgid "Duration"
 msgstr "المدة"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:529
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:531
 msgid "e.g. @gmail.com"
 msgstr "مثال: @gmail.com"
 
@@ -1487,7 +1501,7 @@ msgstr "القيمة الفعالة"
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:457
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:459
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:304
 msgid "Email Address"
 msgstr "عنوان البريد الإلكتروني"
@@ -1499,8 +1513,8 @@ msgstr "محتوى نص البريد الإلكتروني مطلوب."
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
 #: ../../packages/marketing/src/components/campaign-form.tsx:112
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:111
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:135
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:117
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:141
 msgid "Email design"
 msgstr "تصميم البريد"
 
@@ -1508,7 +1522,7 @@ msgstr "تصميم البريد"
 msgid "Email HTML Body"
 msgstr "نص HTML للبريد الإلكتروني"
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:107
+#: ../../packages/marketing/src/components/email/email-preview.tsx:123
 msgid "Email preview"
 msgstr "معاينة البريد"
 
@@ -1664,7 +1678,7 @@ msgstr "الحدث"
 msgid "Event-driven workflows for tenant operator lifecycle."
 msgstr "سير عمل قائم على الأحداث لدورة حياة مشغّل المستأجر."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:511
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:513
 msgid "Exactly Equals"
 msgstr "يساوي تماماً"
 
@@ -1919,7 +1933,7 @@ msgstr "مرحباً {{name}}، تحديث حسابك جاهز!"
 msgid "Hi {{name}}, your Epic Startup account is ready."
 msgstr "مرحباً {{name}}، حسابك في Epic Startup جاهز."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:412
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:414
 msgid "Hi {{name}}, your order has been confirmed!"
 msgstr "مرحباً {{name}}، تم تأكيد طلبك!"
 
@@ -2100,7 +2114,7 @@ msgstr "معلومات IP"
 msgid "is"
 msgstr "هو"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:486
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:488
 msgid "Is Verified (True)"
 msgstr "موثّق (صحيح)"
 
@@ -2116,7 +2130,7 @@ msgstr "رابط المُصدر:"
 msgid "Joined"
 msgstr "انضم"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:202
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:209
 msgid "Keep editing"
 msgstr "متابعة التعديل"
 
@@ -2230,6 +2244,11 @@ msgstr "اترك معرف المؤسسة فارغاً لعرض/تعيين الت
 msgid "Left"
 msgstr "يسار"
 
+#: app/components/admin-sidebar.tsx:147
+#: app/routes/_admin+/legal-agreements.tsx:42
+msgid "Legal agreements"
+msgstr "الاتفاقيات القانونية"
+
 #: app/routes/_admin+/roles+/index.tsx:400
 msgid "Level"
 msgstr "المستوى"
@@ -2257,6 +2276,10 @@ msgstr "رابط"
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:249
 msgid "Link (optional)"
 msgstr "رابط (اختياري)"
+
+#: app/routes/_admin+/legal-agreements.tsx:217
+msgid "Link to the full text"
+msgstr "رابط النص الكامل"
 
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:97
 #: app/routes/_admin+/ip-addresses+/index.tsx:214
@@ -2431,7 +2454,7 @@ msgstr "المزيد من الإجراءات"
 msgid "N/A"
 msgstr "غير متاح"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:466
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:468
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:307
 #: app/routes/_admin+/roles+/$roleId.tsx:569
 #: app/routes/_admin+/roles+/$roleId.tsx:802
@@ -2670,11 +2693,15 @@ msgstr "العُقد"
 msgid "None"
 msgstr "بلا"
 
+#: app/routes/_admin+/legal-agreements.tsx:115
+msgid "Not accepted: {missingKey} version {missingVersion}"
+msgstr "غير مقبولة: {missingKey} الإصدار {missingVersion}"
+
 #: app/components/admin-user-detail.tsx:678
 msgid "Not Set"
 msgstr "غير محدد"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:489
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:491
 msgid "Not Verified (False)"
 msgstr "غير موثّق (خاطئ)"
 
@@ -2773,6 +2800,7 @@ msgstr "org - موارد المؤسسة"
 #: app/components/admin-organizations-table.tsx:139
 #: app/components/admin-users-table.tsx:235
 #: app/components/admin/feature-flags.tsx:784
+#: app/routes/_admin+/legal-agreements.tsx:135
 #: app/routes/_admin+/phone-numbers.tsx:361
 #: app/routes/_admin+/print-shop.tsx:796
 msgid "Organization"
@@ -2858,6 +2886,10 @@ msgstr "own - موارد المستخدم الخاصة"
 #: app/components/sso-user-management.tsx:95
 msgid "Owner"
 msgstr "المالك"
+
+#: app/routes/_admin+/legal-agreements.tsx:138
+msgid "Owners"
+msgstr "المالكون"
 
 #: app/components/admin-organizations-table.tsx:599
 #: app/components/admin-users-table.tsx:486
@@ -2973,7 +3005,7 @@ msgstr "الملاحظات الشخصية + المؤسسة"
 msgid "Phone number"
 msgstr "رقم الهاتف"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:460
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:462
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:305
 msgid "Phone Number"
 msgstr "رقم الهاتف"
@@ -2983,7 +3015,7 @@ msgstr "رقم الهاتف"
 msgid "Phone numbers"
 msgstr "أرقام الهاتف"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:463
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:465
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:306
 msgid "Phone Verification Status"
 msgstr "حالة توثيق الهاتف"
@@ -3000,7 +3032,7 @@ msgstr "الهاتف موثّق (نجاح OTP)"
 msgid "Pick a block to add to your email."
 msgstr "اختر كتلة لإضافتها إلى بريدك."
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:175
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:180
 msgid "Pick a layout, then customize the blocks."
 msgstr "اختر تخطيطًا ثم خصّص الكتل."
 
@@ -3133,9 +3165,21 @@ msgstr "موفر الخدمة:"
 msgid "Publish"
 msgstr "نشر"
 
+#: app/routes/_admin+/legal-agreements.tsx:168
+msgid "Publish a new version"
+msgstr "نشر إصدار جديد"
+
+#: app/routes/_admin+/legal-agreements.tsx:44
+msgid "Publish a new version of a Menuza agreement and see which organizations have not accepted it. Owners are asked at their next sign-in; after a \"required by\" date the dashboard is blocked until they accept."
+msgstr "انشر إصدارًا جديدًا من اتفاقية Menuza وشاهد المنظمات التي لم تقبله. يُطلب من المالكين القبول عند تسجيل دخولهم التالي؛ وبعد تاريخ \"مطلوبة قبل\" تُحجب لوحة التحكم إلى أن يقبلوا."
+
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:209
 msgid "Publish and activate automation"
 msgstr "نشر وتفعيل الأتمتة"
+
+#: app/routes/_admin+/legal-agreements.tsx:233
+msgid "Publish version"
+msgstr "نشر الإصدار"
 
 #: app/routes/_admin+/marketing+/automations.$journeyId.tsx:213
 msgid "Publishing automation..."
@@ -3313,7 +3357,7 @@ msgstr "رفض تسجيل الدخول ما لم يحدد موفّر الهوي�
 msgid "Reject"
 msgstr "رفض"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:149
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 msgid "Remove block"
 msgstr "إزالة الكتلة"
@@ -3330,7 +3374,7 @@ msgstr "إزالة التجاوز"
 msgid "Remove variable"
 msgstr "إزالة المتغير"
 
-#: ../../packages/marketing/src/components/email/email-preview.tsx:111
+#: ../../packages/marketing/src/components/email/email-preview.tsx:127
 msgid "Rendering…"
 msgstr "جارٍ العرض…"
 
@@ -3359,6 +3403,14 @@ msgstr "الطلبات"
 #: app/components/sso-configuration-form.tsx:389
 msgid "Require a verified email"
 msgstr "اشتراط بريد إلكتروني موثّق"
+
+#: app/routes/_admin+/legal-agreements.tsx:64
+msgid "Required by"
+msgstr "مطلوبة قبل"
+
+#: app/routes/_admin+/legal-agreements.tsx:223
+msgid "Required by (optional)"
+msgstr "مطلوبة قبل (اختياري)"
 
 #: app/components/sso-configuration-form.tsx:374
 msgid "Required. The identity provider can only create accounts and sign people in for email addresses on these domains."
@@ -3478,7 +3530,7 @@ msgstr "الأدوار"
 msgid "Roles that apply within specific organizations"
 msgstr "الأدوار التي تنطبق على مؤسسات محددة"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:540
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:542
 msgid "Routing Logic:"
 msgstr "منطق التوجيه:"
 
@@ -3550,7 +3602,7 @@ msgstr "المبيعات مقسومة على ساعات العمل، يومًا 
 msgid "Sales per labor hour"
 msgstr "المبيعات لكل ساعة عمل"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:170
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/routes/_admin+/print-shop.tsx:330
 msgid "Save"
@@ -3581,7 +3633,7 @@ msgstr "حفظ سياسة الاحتفاظ"
 msgid "Save the automation first before running test triggers."
 msgstr "احفظ الأتمتة أولاً قبل تشغيل محفّزات الاختبار."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:148
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:154
 msgid "Saved"
 msgstr "تم الحفظ"
 
@@ -3603,7 +3655,7 @@ msgstr "جارٍ حفظ مسودة الأتمتة الجديدة..."
 msgid "Saving..."
 msgstr "جاري الحفظ..."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:170
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:176
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
 
@@ -3691,7 +3743,7 @@ msgstr "أحداث الأمان"
 msgid "Select access level"
 msgstr "اختر مستوى الوصول"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:453
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:455
 msgid "Select attribute"
 msgstr "اختر السمة"
 
@@ -3703,7 +3755,7 @@ msgstr "اختر الجمهور"
 msgid "Select flag type"
 msgstr "اختر نوع المؤشر"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:507
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:509
 msgid "Select operator"
 msgstr "اختر العامل"
 
@@ -3712,7 +3764,7 @@ msgstr "اختر العامل"
 msgid "Select role type"
 msgstr "اختر نوع الدور"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:482
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:484
 msgid "Select status"
 msgstr "اختر الحالة"
 
@@ -3864,7 +3916,7 @@ msgstr "رسالة نصية"
 msgid "SMS message exceeds 1600 characters maximum."
 msgstr "تتجاوز الرسالة النصية الحد الأقصى 1600 حرفاً."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:392
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:394
 msgid "SMS Message Text"
 msgstr "نص الرسالة النصية"
 
@@ -3872,7 +3924,7 @@ msgstr "نص الرسالة النصية"
 msgid "SMS message text is required."
 msgstr "نص الرسالة النصية مطلوب."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:424
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:426
 msgid "SMS messages over 160 characters will be segmented according to standard GSM telecommunication protocols."
 msgstr "ستُقسَّم الرسائل النصية التي تتجاوز 160 حرفاً وفق بروتوكولات GSM الاتصالية القياسية."
 
@@ -3967,7 +4019,7 @@ msgstr "تاريخ البداية"
 msgid "Start journey on lifecycle event"
 msgstr "بدء الرحلة عند حدث دورة الحياة"
 
-#: ../../packages/marketing/src/components/email/email-block-editor.tsx:172
+#: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
 msgid "Start with a template"
 msgstr "ابدأ بقالب"
 
@@ -4095,7 +4147,7 @@ msgstr "الافتراضي للنظام"
 msgid "System Flags"
 msgstr "مؤشرات النظام"
 
-#: app/components/admin-sidebar.tsx:180
+#: app/components/admin-sidebar.tsx:186
 msgid "System Management"
 msgstr "إدارة النظام"
 
@@ -4146,7 +4198,7 @@ msgstr "الجمهور المستهدف"
 #~ msgid "Target Tag Name"
 #~ msgstr "اسم الوسم المستهدف"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:525
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:527
 msgid "Target Value"
 msgstr "القيمة المستهدفة"
 
@@ -4259,6 +4311,10 @@ msgstr "تعذّر إنشاء ملف الطباعة"
 msgid "The request was not completed"
 msgstr "لم يكتمل الطلب"
 
+#: app/routes/_admin+/legal-agreements.tsx:124
+msgid "The required-by date has passed: these owners are blocked until they accept."
+msgstr "انقضى تاريخ \"مطلوبة قبل\": هؤلاء المالكون محجوبون إلى أن يقبلوا."
+
 #: app/routes/_admin+/print-shop.tsx:98
 msgid "The vendor cancelled or failed the order after it shipped: check before refunding"
 msgstr "ألغى المورّد الطلب أو تعثّر بعد شحنه: تحقّق قبل الاسترداد"
@@ -4342,6 +4398,14 @@ msgstr "صندوق البقشيش: البقشيش حسب اليوم"
 #: ../../packages/reports/src/ui/report-labels.ts:69
 msgid "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 msgstr "البقشيش على الطلبات عبر الإنترنت المحتسبة ضمن المبيعات، حسب يوم العمل. تُحدَّد طريقة توزيع الصندوق بين الأشخاص في صفحة العمالة."
+
+#: app/routes/_admin+/legal-agreements.tsx:198
+msgid "Title (Arabic)"
+msgstr "العنوان (بالعربية)"
+
+#: app/routes/_admin+/legal-agreements.tsx:192
+msgid "Title (English)"
+msgstr "العنوان (بالإنجليزية)"
 
 #: app/routes/resources+/theme-switch.tsx:102
 msgid "Toggle theme"
@@ -4483,7 +4547,7 @@ msgstr "مستلم بدون اسم"
 msgid "Unpaid"
 msgstr "غير مدفوع"
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:146
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
 msgid "Unsaved changes"
 msgstr "تغييرات غير محفوظة"
 
@@ -4639,9 +4703,13 @@ msgstr "المورد، {item}"
 msgid "Vendors were cancelled for this order: refund it instead of retrying."
 msgstr "أُلغيت طلبات الموردين لهذا الطلب: استرده بدلًا من إعادة المحاولة."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:475
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:477
 msgid "Verification Status"
 msgstr "حالة التوثيق"
+
+#: app/routes/_admin+/legal-agreements.tsx:61
+msgid "Version"
+msgstr "الإصدار"
 
 #: app/routes/_admin+/marketing+/_index.tsx:186
 msgid "View all"
@@ -4745,6 +4813,14 @@ msgstr "أسابيع"
 msgid "Welcome to Epic Startup, {{organizationName}}"
 msgstr "مرحباً بك في Epic Startup، {{organizationName}}"
 
+#: app/routes/_admin+/legal-agreements.tsx:211
+msgid "What changed (Arabic)"
+msgstr "ما الذي تغيّر (بالعربية)"
+
+#: app/routes/_admin+/legal-agreements.tsx:205
+msgid "What changed (English)"
+msgstr "ما الذي تغيّر (بالإنجليزية)"
+
 #: ../../packages/marketing-workflow/src/nodes/trigger-node.tsx:39
 #~ msgid "When someone does <0>{0}</0>"
 #~ msgstr "عندما يقوم شخص بـ <0>{0}</0>"
@@ -4752,6 +4828,10 @@ msgstr "مرحباً بك في Epic Startup، {{organizationName}}"
 #: ../../packages/reports/src/ui/report-labels.ts:77
 msgid "Where applicants found the job."
 msgstr "أين عثر المتقدمون على الوظيفة."
+
+#: app/routes/_admin+/legal-agreements.tsx:103
+msgid "Who has not accepted"
+msgstr "من لم يقبل"
 
 #: ../../packages/reports/src/ui/report-labels.ts:49
 msgid "Who worked overtime over the last 30 days, and how much."
@@ -4816,7 +4896,7 @@ msgstr "أنت تنتحل شخصية <0>{targetName}</0>"
 msgid "You don't have permission to access this admin area."
 msgstr "ليس لديك إذن للوصول إلى منطقة المدير هذه."
 
-#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:194
+#: ../../packages/marketing/src/components/email/email-design-overlay.tsx:201
 msgid "Your email design has changes that haven't been saved. Leaving now will lose them."
 msgstr "تصميم بريدك يحتوي على تغييرات لم تُحفظ. المغادرة الآن ستفقدها."
 

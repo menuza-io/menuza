@@ -21,6 +21,14 @@ msgstr "（选填）"
 msgid "{amount} per {unit}"
 msgstr "每{unit} {amount}"
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Accept all"
+msgstr "全部接受"
+
+#: src/components/LegalLinks.astro.ts:3
+msgid "Accessibility statement"
+msgstr "无障碍声明"
+
 #: src/components/AccountShell.astro.ts:3
 msgid "Account"
 msgstr "账户"
@@ -32,6 +40,10 @@ msgstr "账户设置"
 #: src/pages/careers/[slug].astro.ts:3
 msgid "All jobs"
 msgstr "所有职位"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Analytics: help us count visits and see what works"
+msgstr "分析：帮助我们统计访问量并了解哪些内容有效"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Apply"
@@ -66,6 +78,7 @@ msgstr "卡号"
 msgid "Cards used on past shop purchases on this account."
 msgstr "此账户在商店过往购买中使用的银行卡。"
 
+#: src/lib/seo-data.ts:73
 #: src/pages/careers/[slug].astro.ts:3
 #: src/pages/careers/index.astro.ts:3
 msgid "Careers"
@@ -78,6 +91,10 @@ msgstr "请稍后再来看看。"
 #: src/pages/verify.astro.ts:3
 msgid "Check your phone"
 msgstr "请查看手机"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Choose"
+msgstr "选择"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Complete the verification check before sending."
@@ -94,6 +111,18 @@ msgstr "继续"
 #: src/lib/careers/labels.ts:22
 msgid "Contract"
 msgstr "合同工"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Cookie choices"
+msgstr "Cookie 选项"
+
+#: src/components/LegalLinks.astro.ts:3
+msgid "Cookie policy"
+msgstr "Cookie 政策"
+
+#: src/components/SiteFooter.astro.ts:3
+msgid "Cookie settings"
+msgstr "Cookie 设置"
 
 #: src/components/careers/ShareJob.astro.ts:3
 msgid "Copy link"
@@ -119,6 +148,10 @@ msgstr "请输入有效的电子邮箱地址。"
 #: src/pages/login.astro.ts:3
 msgid "Enter your phone number. We'll send a verification code."
 msgstr "请输入手机号，我们将发送验证码。"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Essential storage (cart, sign-in, language) is always on."
+msgstr "必要存储（购物车、登录、语言）始终开启。"
 
 #: src/pages/profile.astro.ts:3
 msgid "Expires"
@@ -187,6 +220,10 @@ msgstr "链接已复制"
 #: src/components/SiteHeader.astro.ts:3
 msgid "Logout"
 msgstr "退出"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Marketing: measure and improve our advertising"
+msgstr "营销：衡量并改进我们的广告"
 
 #: src/components/SiteHeader.astro.ts:3
 msgid "Menu"
@@ -299,6 +336,10 @@ msgstr "发布于 {date}"
 msgid "Primary"
 msgstr "主导航"
 
+#: src/components/LegalLinks.astro.ts:3
+msgid "Privacy policy"
+msgstr "隐私政策"
+
 #: src/pages/shop.astro.ts:3
 msgid "Processing payment..."
 msgstr "正在处理付款..."
@@ -323,13 +364,25 @@ msgstr "登录后在商店的购买记录。"
 msgid "QR code for {title}"
 msgstr "{title} 的二维码"
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Read the cookie policy"
+msgstr "阅读 Cookie 政策"
+
 #: src/pages/profile/orders.astro.ts:3
 msgid "Receipts for completed purchases appear here with status and amount."
 msgstr "已完成购买的收据将在此显示状态和金额。"
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Reject non-essential"
+msgstr "拒绝非必要项"
+
 #: src/pages/profile.astro.ts:3
 msgid "Save Changes"
 msgstr "保存更改"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Save my choices"
+msgstr "保存我的选择"
 
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/profile.astro.ts:3
@@ -395,6 +448,10 @@ msgstr "请简单介绍一下自己，只需几分钟。"
 #: src/lib/careers/labels.ts:20
 msgid "Temporary"
 msgstr "临时工"
+
+#: src/components/LegalLinks.astro.ts:3
+msgid "Terms of service"
+msgstr "服务条款"
 
 #: src/pages/shop/success.astro.ts:3
 msgid "Thank you for your purchase!"
@@ -480,6 +537,14 @@ msgstr "无法连接服务器。请检查网络后重试。"
 msgid "We could not send your application right now. Please try again in a moment."
 msgstr "暂时无法提交您的申请，请稍后重试。"
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "We use analytics and advertising tags to understand visits and measure our ads. You can opt out at any time."
+msgstr "我们使用分析和广告标签来了解访问情况并衡量广告效果。您可以随时选择退出。"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "We use essential storage to run this site. With your consent we also use analytics and advertising tags."
+msgstr "我们使用必要存储来运行本网站。经您同意，我们还会使用分析和广告标签。"
+
 #: src/pages/complete-name.astro.ts:3
 msgid "We'll use this on your profile. You can change it later."
 msgstr "我们将在您的资料中使用此姓名，之后可以更改。"
@@ -507,6 +572,10 @@ msgstr "年"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Yes"
 msgstr "是"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Your privacy choices"
+msgstr "您的隐私选择"
 
 #: src/pages/profile.astro.ts:3
 msgid "Your Profile"
