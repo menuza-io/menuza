@@ -34,6 +34,7 @@ ALTER TABLE `Organization` ADD `bingSiteVerification` text;--> statement-breakpo
 ALTER TABLE `Organization` ADD `indexNowKey` text;--> statement-breakpoint
 ALTER TABLE `WebsiteRedirect` ADD `source` text DEFAULT 'manual' NOT NULL;--> statement-breakpoint
 ALTER TABLE `WebsiteRedirect` ADD `pageId` text REFERENCES WebsitePage(id) ON UPDATE cascade ON DELETE set null;--> statement-breakpoint
+CREATE INDEX `WebsiteRedirect_pageId_idx` ON `WebsiteRedirect` (`pageId`);--> statement-breakpoint
 INSERT INTO "ConfigFlag" ("id", "key", "value", "level", "organizationId", "userId", "createdAt", "updatedAt")
 SELECT lower(hex(randomblob(12))), 'seo.search_console', 'false', 'system', NULL, NULL, CAST(strftime('%s','now') AS INTEGER) * 1000, CAST(strftime('%s','now') AS INTEGER) * 1000
 WHERE NOT EXISTS (SELECT 1 FROM "ConfigFlag" WHERE "key" = 'seo.search_console' AND "level" = 'system');

@@ -2648,6 +2648,7 @@ export const WebsiteRedirect = sqliteTable(
 			table.organizationId,
 			table.isEnabled,
 		),
+		index('WebsiteRedirect_pageId_idx').on(table.pageId),
 	],
 )
 

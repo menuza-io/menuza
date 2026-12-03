@@ -23,7 +23,7 @@ const readEnv = (key: string) => process.env[key]
 export const SEARCH_CONSOLE_PROVIDER = 'google-search-console'
 export const SEARCH_CONSOLE_SCOPES = [
 	'https://www.googleapis.com/auth/webmasters',
-	'https://www.googleapis.com/auth/siteverification',
+	'https://www.googleapis.com/auth/siteverification.verify_only',
 ]
 const MOCK_CODE = 'mock-google-search-console-code'
 const MOCK_ACCESS = 'mock-google-search-console-access-token'
@@ -133,7 +133,7 @@ export class GoogleSearchConsoleProvider extends BaseIntegrationProvider {
 				scope: SEARCH_CONSOLE_SCOPES.join(' '),
 			}
 		}
-		return exchangeToken(
+		const token = await exchangeToken(
 			new URLSearchParams({
 				code: params.code,
 				client_id: clientId,
@@ -142,6 +142,14 @@ export class GoogleSearchConsoleProvider extends BaseIntegrationProvider {
 				grant_type: 'authorization_code',
 			}),
 		)
+		const granted = new Set((token.scope ?? '').split(/\s+/).filter(Boolean))
+		const missing = SEARCH_CONSOLE_SCOPES.filter((s) => !granted.has(s))
+		if (missing.length > 0) {
+			throw new Error(
+				'Google Search Console requires all requested permissions to connect',
+			)
+		}
+		return token
 	}
 
 	async refreshToken(refreshToken: string): Promise<TokenData> {
@@ -171,10 +179,13 @@ export class GoogleSearchConsoleProvider extends BaseIntegrationProvider {
 		options?: { signal?: AbortSignal },
 	) {
 		if (isSearchConsoleMockMode()) return
-		await fetch(
+		const response = await fetch(
 			`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`,
 			{ method: 'POST', signal: options?.signal },
 		)
+		if (!response.ok) {
+			throw new Error(`Google token revocation failed (${response.status})`)
+		}
 	}
 
 	async getAvailableChannels(_integration: Integration): Promise<Channel[]> {

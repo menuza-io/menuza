@@ -384,6 +384,11 @@ export async function setupSearchConsole(
 		return { ok: true, config }
 	}
 	if (config.siteUrl !== siteUrl) {
+		if (config.siteUrl) {
+			await db
+				.delete(SearchConsoleDaily)
+				.where(eq(SearchConsoleDaily.organizationId, organization.id))
+		}
 		config = { siteUrl, status: 'verifying' }
 	}
 	try {

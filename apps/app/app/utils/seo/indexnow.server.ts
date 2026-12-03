@@ -25,6 +25,7 @@ import {
 	eq,
 	inArray,
 	IndexNowPing,
+	isNull,
 	Organization,
 	WebsitePage,
 } from '@repo/database'
@@ -71,6 +72,21 @@ export async function ensureIndexNowKey(
 		.limit(1)
 	if (row?.key && isIndexNowKey(row.key)) return row.key
 	const key = generateIndexNowKey()
+	await db
+		.update(Organization)
+		.set({ indexNowKey: key })
+		.where(
+			and(
+				eq(Organization.id, organizationId),
+				isNull(Organization.indexNowKey),
+			),
+		)
+	const [after] = await db
+		.select({ key: Organization.indexNowKey })
+		.from(Organization)
+		.where(eq(Organization.id, organizationId))
+		.limit(1)
+	if (after?.key && isIndexNowKey(after.key)) return after.key
 	await db
 		.update(Organization)
 		.set({ indexNowKey: key })

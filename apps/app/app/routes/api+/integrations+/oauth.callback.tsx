@@ -15,6 +15,7 @@ import {
 	ORG_PERMISSIONS,
 	requireUserWithOrganizationPermission,
 } from '#app/utils/organization/permissions.server.ts'
+import { isSearchConsoleEnabled } from '#app/utils/seo/search-console.server.ts'
 
 /**
  * The OAuth redirect for the note integrations (Slack, Jira, ...). It
@@ -61,6 +62,16 @@ export async function loader(args: LoaderFunctionArgs) {
 			? ORG_PERMISSIONS.UPDATE_WEBSITE_ANY
 			: ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
 	)
+
+	if (
+		saved.provider === SEARCH_CONSOLE_PROVIDER &&
+		!(await isSearchConsoleEnabled(organization.id))
+	) {
+		throw new Response('Search Console is not enabled for this organization.', {
+			status: 403,
+			headers: clear,
+		})
+	}
 
 	return handleOAuthCallback(args, {
 		organization,

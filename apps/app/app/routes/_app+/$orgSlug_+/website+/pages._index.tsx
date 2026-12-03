@@ -120,7 +120,7 @@ const PageActionSchema = z.object({
 	intent: z.enum([publishPageIntent, unpublishPageIntent, deletePageIntent]),
 	pageId: z.string().min(1),
 	/** Delete only: where visitors of a published page go. Home by default. */
-	redirectTo: z.string().max(200).optional(),
+	redirectTo: z.string().max(201).optional(),
 })
 
 // --- Loader ---
@@ -168,19 +168,47 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		],
 	})
 
+	const mappedPages = pages.map((page) => ({
+		...page,
+		wasPublished: page.status === 'published' || page.publishedData !== null,
+		publishedData: undefined,
+		title:
+			pickLocalized(page.title, defaultLocale, defaultLocale) || page.title,
+		createdAt: page.createdAt.toISOString(),
+		updatedAt: page.updatedAt.toISOString(),
+		createdByName: page.user?.name || page.user?.username || '',
+	}))
+
+	const publishedDestinations = search
+		? (
+				await db.query.WebsitePage.findMany({
+					columns: { id: true, slug: true, title: true },
+					where: (page, { and, eq }) =>
+						and(
+							eq(page.organizationId, organization.id),
+							eq(page.status, 'published'),
+							eq(page.isHomePage, false),
+						),
+					orderBy: (page, { asc, desc }) => [
+						asc(page.position),
+						desc(page.createdAt),
+					],
+				})
+			).map((page) => ({
+				id: page.id,
+				slug: page.slug,
+				title:
+					pickLocalized(page.title, defaultLocale, defaultLocale) || page.title,
+			}))
+		: mappedPages
+				.filter((p) => p.status === 'published' && !p.isHomePage)
+				.map((p) => ({ id: p.id, slug: p.slug, title: p.title }))
+
 	return {
 		organization,
 		defaultLocale,
-		pages: pages.map((page) => ({
-			...page,
-			wasPublished: page.status === 'published' || page.publishedData !== null,
-			publishedData: undefined,
-			title:
-				pickLocalized(page.title, defaultLocale, defaultLocale) || page.title,
-			createdAt: page.createdAt.toISOString(),
-			updatedAt: page.updatedAt.toISOString(),
-			createdByName: page.user?.name || page.user?.username || '',
-		})),
+		pages: mappedPages,
+		publishedDestinations,
 		search,
 	}
 }
@@ -666,7 +694,8 @@ function PageRow({
 
 // --- Main Page Component ---
 export default function WebsitePagesRoute() {
-	const { pages, search } = useLoaderData<typeof loader>()
+	const { pages, publishedDestinations, search } =
+		useLoaderData<typeof loader>()
 	const [searchParams, setSearchParams] = useSearchParams()
 	const { _ } = useLingui()
 	const [createOpen, setCreateOpen] = useState(false)
@@ -776,13 +805,8 @@ export default function WebsitePagesRoute() {
 											page={page}
 											destinations={[
 												{ path: '/', title: _(t`Home page`) },
-												...pages
-													.filter(
-														(other) =>
-															other.id !== page.id &&
-															other.status === 'published' &&
-															!other.isHomePage,
-													)
+												...publishedDestinations
+													.filter((other) => other.id !== page.id)
 													.map((other) => ({
 														path: `/${other.slug}`,
 														title: other.title,

@@ -27,5 +27,8 @@ export async function action({ request }: ActionFunctionArgs) {
 		if (result.ok) synced++
 		else failed++
 	}
-	return Response.json({ success: true, synced, failed })
+	return Response.json(
+		{ success: failed === 0, synced, failed },
+		{ status: failed > 0 ? 500 : 200 },
+	)
 }
