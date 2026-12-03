@@ -299,13 +299,16 @@ export async function submitCallerVerificationCode(input: {
 		}
 	}
 
-	// Works once: only the request still unverified can be marked.
+	// Works once: only the request still unverified, unexpired, and holding
+	// the same code hash can be marked.
 	const marked = await db
 		.update(SupportVerification)
 		.set({ verifiedAt: now })
 		.where(
 			and(
 				eq(SupportVerification.id, row.id),
+				eq(SupportVerification.codeHash, row.codeHash),
+				gt(SupportVerification.expiresAt, now),
 				isNull(SupportVerification.verifiedAt),
 			),
 		)

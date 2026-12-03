@@ -105,13 +105,13 @@ ALTER TABLE `Feedback` ADD `subject` text;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `context` text;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `errorId` text;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `screenshotKey` text;--> statement-breakpoint
-ALTER TABLE `Feedback` ADD `assigneeId` text REFERENCES User(id);--> statement-breakpoint
+ALTER TABLE `Feedback` ADD `assigneeId` text REFERENCES User(id) ON UPDATE cascade ON DELETE set null;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `lastMessageAt` integer;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `lastMessageSide` text;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `memberReadAt` integer;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `supportReadAt` integer;--> statement-breakpoint
 ALTER TABLE `Feedback` ADD `closedAt` integer;--> statement-breakpoint
-ALTER TABLE `Feedback` ADD `closedById` text REFERENCES User(id);--> statement-breakpoint
+ALTER TABLE `Feedback` ADD `closedById` text REFERENCES User(id) ON UPDATE cascade ON DELETE set null;--> statement-breakpoint
 CREATE INDEX `Feedback_organizationId_kind_status_idx` ON `Feedback` (`organizationId`,`kind`,`status`);--> statement-breakpoint
 CREATE INDEX `Feedback_assigneeId_status_idx` ON `Feedback` (`assigneeId`,`status`);--> statement-breakpoint
 CREATE INDEX `Feedback_kind_status_lastMessageAt_idx` ON `Feedback` (`kind`,`status`,`lastMessageAt`);

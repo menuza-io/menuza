@@ -11,9 +11,8 @@ import {
 	desc,
 	eq,
 } from '@repo/database'
-import { useLoaderData } from 'react-router'
+import { type LoaderFunctionArgs, useLoaderData } from 'react-router'
 import { AdminContactsCard } from '#app/components/admin-contacts-card.tsx'
-import { AdminLaunchCard } from '#app/components/admin-launch-card.tsx'
 import { AdminOrganizationDetail } from '#app/components/admin-organization-detail.tsx'
 import { AdminOwnershipTransferCard } from '#app/components/admin-ownership-transfer-card.tsx'
 import { OrganizationTabs } from '#app/components/organization-tabs.tsx'
@@ -21,10 +20,8 @@ import {
 	listAssignments,
 	listTeamMembers,
 } from '#app/utils/assignments.server.ts'
-import { loadLaunchStatus } from '#app/utils/launch-status.server.ts'
-import { type Route } from './+types/$organizationId.ts'
 
-export async function loader({ request, params }: Route['LoaderArgs']) {
+export async function loader({ request, params }: LoaderFunctionArgs) {
 	await requireUserWithRole(request, 'admin')
 
 	invariant(params.organizationId, 'Organization ID is required')
@@ -58,12 +55,9 @@ export async function loader({ request, params }: Route['LoaderArgs']) {
 		throw new Response('Organization not found', { status: 404 })
 	}
 
-	// The launch checklist, evaluated by the App (state and dates only).
-	const launchPromise = loadLaunchStatus(params.organizationId)
-
-	// Menuza contacts (#272) and the people the ownership transfer can name.
+	// Platform contacts and the people the ownership transfer can name.
 	const [assignments, team] = await Promise.all([
-		listAssignments(params.organizationId),
+		listAssignments(params.organizationId!),
 		listTeamMembers(),
 	])
 	const locations: Array<{ id: string; name: string }> = []
@@ -134,7 +128,6 @@ export async function loader({ request, params }: Route['LoaderArgs']) {
 				roleName: membership.organizationRole.name,
 				isAdmin: membership.organizationRoleId === 'org_role_admin',
 			})),
-		launch: await launchPromise,
 		recentActivity: recentActivity.map((activity) => ({
 			...activity,
 			metadata: activity.metadata ? JSON.parse(activity.metadata) : null,
@@ -169,7 +162,6 @@ export default function AdminOrganizationDetailPage() {
 				organization={data.organization}
 				recentActivity={data.recentActivity}
 			/>
-			<AdminLaunchCard result={data.launch} />
 			<AdminContactsCard
 				organizationId={data.organization.id}
 				open={data.contacts.open}
