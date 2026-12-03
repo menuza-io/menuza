@@ -167,7 +167,7 @@ export function AdminSupportCard({
 									autoComplete="off"
 									minLength={6}
 									maxLength={7}
-									pattern="\s*[0-9]{3}\s*[0-9]{3}\s*"
+									pattern="[0-9]{3} ?[0-9]{3}"
 									placeholder="000000"
 									className="w-36 font-mono"
 									required

@@ -60,14 +60,6 @@ const PAGE_SIZE = 40
 const ORG_AUDIT: Partial<
 	Record<string, { filter: TimelineFilter; title: string }>
 > = {
-	[AuditAction.LOCATION_ORDERING_PAUSED]: {
-		filter: 'ordering',
-		title: 'Ordering paused',
-	},
-	[AuditAction.LOCATION_ORDERING_RESUMED]: {
-		filter: 'ordering',
-		title: 'Ordering resumed',
-	},
 	[AuditAction.PHONE_AGENT_NUMBER_ADDED]: {
 		filter: 'texting',
 		title: 'Phone number added',
@@ -83,10 +75,6 @@ const ORG_AUDIT: Partial<
 	[AuditAction.PHONE_AGENT_LINE_VERIFIED]: {
 		filter: 'texting',
 		title: 'Business line verified',
-	},
-	[AuditAction.MARKETING_TEXT_SENDS_GRANTED]: {
-		filter: 'texting',
-		title: 'Text sends granted',
 	},
 	[AuditAction.ADMIN_OWNERSHIP_TRANSFER_STARTED]: {
 		filter: 'access',
