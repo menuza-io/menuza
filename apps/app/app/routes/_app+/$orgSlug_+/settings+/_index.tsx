@@ -37,6 +37,7 @@ import {
 import { z } from 'zod'
 
 import DangerZoneCard from '#app/components/settings/cards/organization/danger-zone-card.tsx'
+import { EmailSendingCard } from '#app/components/settings/cards/organization/email-sending-card.tsx'
 import { GeneralSettingsCard } from '#app/components/settings/cards/organization/general-settings-card.tsx'
 import {
 	uploadOrgPhotoActionIntent,
@@ -55,6 +56,7 @@ import VerifiedDomainCard, {
 	VerifiedDomainSchema,
 } from '#app/components/settings/cards/organization/verified-domain-card.tsx'
 
+import { senderView } from '#app/utils/email-sender/sender.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	requireOrganizationAdmin,
@@ -164,6 +166,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 
 	return {
 		organization: { ...organizationFields, s3Config, image, domainClaim },
+		emailSending: await senderView(organization.id),
 		activeMigration,
 		latestMigration,
 		mediaFileCount,
@@ -951,6 +954,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 export default function GeneralSettings() {
 	const {
 		organization,
+		emailSending,
 		activeMigration,
 		latestMigration,
 		mediaFileCount,
@@ -966,6 +970,14 @@ export default function GeneralSettings() {
 					<GeneralSettingsCard organization={organization} />
 					<TeamSizeCard organization={organization} actionData={actionData} />
 				</div>
+			</AnnotatedSection>
+
+			{/* Who customer email is from (#103) */}
+			<AnnotatedSection>
+				<EmailSendingCard
+					organizationSlug={organization.slug}
+					view={emailSending}
+				/>
 			</AnnotatedSection>
 
 			{/* Access policy */}
