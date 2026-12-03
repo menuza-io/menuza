@@ -6,12 +6,14 @@ import {
 	getSiteLocaleNativeLabel,
 } from '@repo/common/site-locales'
 import AnnouncementBanners from '~/components/AnnouncementBanners.astro'
+import ConsentBanner from '~/components/ConsentBanner.astro'
 import SiteFooter from '~/components/SiteFooter.astro'
 import SiteHeader from '~/components/SiteHeader.astro'
 import RenderBlocks from '~/components/blocks/RenderBlocks.astro'
 import SiteLayout from '~/layouts/SiteLayout.astro'
 import type { PublicOrganization, PublicWebsitePage } from '~/lib/org'
 import type { SiteLocaleLink } from '~/lib/media'
+import { bannerApplies } from '~/lib/legal-links'
 import { getTenantApiUrl } from '~/lib/tenant-api'
 import { ENV } from 'varlock/env'
 
@@ -53,6 +55,8 @@ const activeLocale =
 	'en'
 const localeDirection = getSiteLocaleDirection(activeLocale)
 const sections = page?.sections ?? []
+const showConsentBanner = bannerApplies(organization)
+const consentMode = organization.consent?.mode ?? 'off'
 const header = sections.find((section) => section.type === 'header')
 const footer = sections.find((section) => section.type === 'footer')
 const isPreview = Astro.url.searchParams.get('preview') === 'true'
@@ -108,9 +112,11 @@ const alternateLinks = [
 	googleTagManagerId={organization.googleTagManagerId ?? null}
 	googleAnalyticsId={organization.googleAnalyticsId ?? null}
 	tiktokPixelId={organization.tiktokPixelId ?? null}
+	consentMode={consentMode}
 >
 	<slot name="head" slot="head" />
 	<div class="bg-background text-foreground flex min-h-dvh flex-col">
+		{showConsentBanner ? <ConsentBanner /> : null}
 		<AnnouncementBanners announcements={announcements} />
 		<SiteHeader
 			config={header?.config}
@@ -122,7 +128,11 @@ const alternateLinks = [
 				{page ? <RenderBlocks sections={sections} /> : null}
 			</slot>
 		</main>
-		<SiteFooter config={footer?.config} organization={organization} />
+		<SiteFooter
+			config={footer?.config}
+			organization={organization}
+			showCookieSettings={showConsentBanner}
+		/>
 		
 		{isPreview ? (
 			<>

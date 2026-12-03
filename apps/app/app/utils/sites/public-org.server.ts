@@ -1,4 +1,9 @@
 import {
+	type ConsentMode,
+	legalRegionFor,
+	type LegalKind,
+} from '@repo/common/legal'
+import {
 	negotiateSiteLocale,
 	parseLocalizedString,
 	parseSiteLocalesConfig,
@@ -17,12 +22,19 @@ import {
 	db,
 	eq,
 	inArray,
+	isNotNull,
 	ne,
 	Organization,
 	OrganizationAnnouncement,
 	WebsitePage,
 	WebsiteRedirect,
 } from '@repo/database'
+import {
+	consentBannerEnabled,
+	effectiveConsentMode,
+	hasTrackingTags,
+} from '#app/utils/legal/consent-settings.server.ts'
+import { parseLegalContact } from '#app/utils/legal/contact.server.ts'
 import { isSafeAnnouncementLink } from '#app/utils/safe-link.ts'
 import {
 	composePageSectionsWithChrome,
@@ -61,6 +73,12 @@ export type PublicSiteOrganization = {
 	googleTagManagerId: string | null
 	googleAnalyticsId: string | null
 	tiktokPixelId: string | null
+	/** Published generated legal pages: kind and address. */
+	legalPages?: Array<{ kind: string; slug: string }>
+	/** The platform's banner switch for this site; absent means on. */
+	consentBanner?: boolean
+	consentMode?: string | null
+	legalContact?: string | null
 	announcements: Array<{
 		id: string
 		content: string
@@ -100,6 +118,8 @@ export type PublicSitePayload = {
 	googleTagManagerId: string | null
 	googleAnalyticsId: string | null
 	tiktokPixelId: string | null
+	legalPages?: Partial<Record<LegalKind, string>>
+	consent?: { mode: ConsentMode }
 }
 
 const ANNOUNCEMENT_TYPES = ['info', 'warning', 'error', 'success'] as const
@@ -208,7 +228,43 @@ export function toPublicSitePayload(
 		googleTagManagerId: organization.googleTagManagerId ?? null,
 		googleAnalyticsId: organization.googleAnalyticsId ?? null,
 		tiktokPixelId: organization.tiktokPixelId ?? null,
+		legalPages: publicLegalPages(organization.legalPages),
+		consent: { mode: publicConsentMode(organization) },
 	}
+}
+
+const LEGAL_PAGE_KINDS = ['privacy', 'terms', 'cookies', 'accessibility']
+
+function publicLegalPages(
+	pages: PublicSiteOrganization['legalPages'],
+): Partial<Record<LegalKind, string>> {
+	const out: Partial<Record<LegalKind, string>> = {}
+	for (const page of pages ?? []) {
+		if (LEGAL_PAGE_KINDS.includes(page.kind)) {
+			out[page.kind as LegalKind] = `/${page.slug}`
+		}
+	}
+	return out
+}
+
+function publicConsentMode(organization: PublicSiteOrganization): ConsentMode {
+	if (organization.consentBanner === false) return 'off'
+	const contact = parseLegalContact(organization.legalContact)
+	return effectiveConsentMode({
+		stored: organization.consentMode ?? null,
+		region: legalRegionFor({
+			country: contact.country,
+			dataRegion: organization.dataRegion,
+			defaultLocale: organization.siteDefaultLocale,
+			address: contact.address,
+		}),
+		hasTrackingTags: hasTrackingTags({
+			facebookPixelId: organization.facebookPixelId ?? null,
+			googleTagManagerId: organization.googleTagManagerId ?? null,
+			googleAnalyticsId: organization.googleAnalyticsId ?? null,
+			tiktokPixelId: organization.tiktokPixelId ?? null,
+		}),
+	})
 }
 
 /**
@@ -288,10 +344,27 @@ export async function findPublishedSiteOrganization(options: {
 	const unpublishedPaths = unpublishedPages.map((p) =>
 		p.slug.startsWith('/') ? p.slug : `/${p.slug}`,
 	)
+	const legalPages = (
+		await db
+			.select({
+				kind: WebsitePage.legalKind,
+				slug: WebsitePage.slug,
+			})
+			.from(WebsitePage)
+			.where(
+				and(
+					eq(WebsitePage.organizationId, organization.id),
+					eq(WebsitePage.status, 'published'),
+					isNotNull(WebsitePage.legalKind),
+				),
+			)
+	).flatMap((row) => (row.kind ? [{ kind: row.kind, slug: row.slug }] : []))
 	return {
 		...organization,
 		announcements,
 		redirects: redirectsWithUnpublishedFallback(redirects, unpublishedPaths),
+		legalPages,
+		consentBanner: await consentBannerEnabled(organization.id),
 	}
 }
 

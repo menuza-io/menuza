@@ -32,6 +32,8 @@ interface Props {
 	googleTagManagerId?: string | null
 	googleAnalyticsId?: string | null
 	tiktokPixelId?: string | null
+	/** The cookie banner mode: tags load only as consent allows. */
+	consentMode?: 'required' | 'notice' | 'off'
 }
 
 const {
@@ -54,6 +56,7 @@ const {
 	googleTagManagerId,
 	googleAnalyticsId,
 	tiktokPixelId,
+	consentMode = 'off',
 } = Astro.props
 const themeMode = theme?.mode ?? 'system'
 const themeCss = theme?.css ?? ''
@@ -151,6 +154,7 @@ const htmlClass =
 			googleTagManagerId={googleTagManagerId}
 			googleAnalyticsId={googleAnalyticsId}
 			tiktokPixelId={tiktokPixelId}
+			consentMode={consentMode}
 		/>
 		{/* Inject after bundled CSS so org theme tokens win over any leftover defaults. */}
 		{themeCss ? (

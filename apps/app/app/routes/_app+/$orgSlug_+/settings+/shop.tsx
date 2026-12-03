@@ -13,6 +13,7 @@ import { z } from 'zod'
 
 import { GeneralErrorBoundary } from '#app/components/error-boundary.tsx'
 import { ShopCard } from '#app/components/settings/cards/organization/shop-card.tsx'
+import { requireModuleAgreement } from '#app/utils/legal/agreements.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	requireUserWithOrganizationPermission,
@@ -200,6 +201,17 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			})
 		}
 
+		// Turning on online payments asks for the Payment terms first.
+		const paymentTerms = await requireModuleAgreement(
+			organization.id,
+			'payments',
+		)
+		if (paymentTerms) {
+			return redirect(
+				`/${organization.slug}/settings/legal?agreement=payments&next=${encodeURIComponent(`/${organization.slug}/settings/shop`)}`,
+			)
+		}
+
 		try {
 			const url = await startConnectOnboarding(request, organization)
 			return redirect(url)
@@ -264,6 +276,16 @@ export async function action({ request, params }: ActionFunctionArgs) {
 					'Add an email to your operator account before inviting a Checkout.com payout contact.',
 				type: 'error',
 			})
+		}
+
+		const paymentTerms = await requireModuleAgreement(
+			organization.id,
+			'payments',
+		)
+		if (paymentTerms) {
+			return redirect(
+				`/${organization.slug}/settings/legal?agreement=payments&next=${encodeURIComponent(`/${organization.slug}/settings/shop`)}`,
+			)
 		}
 
 		try {
@@ -335,6 +357,15 @@ export async function action({ request, params }: ActionFunctionArgs) {
 	}
 
 	if (intent === 'enable-hosted-checkout') {
+		const paymentTerms = await requireModuleAgreement(
+			organization.id,
+			'payments',
+		)
+		if (paymentTerms) {
+			return redirect(
+				`/${organization.slug}/settings/legal?agreement=payments&next=${encodeURIComponent(`/${organization.slug}/settings/shop`)}`,
+			)
+		}
 		if (organization.dataRegion !== 'us') {
 			return redirectWithToast(`/${organization.slug}/settings/shop`, {
 				title: 'US only',

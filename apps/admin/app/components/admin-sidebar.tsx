@@ -143,6 +143,12 @@ export function AdminSidebar({
 			isActive: location.pathname.startsWith('/print-shop'),
 			icon: FileTextIcon,
 		},
+		{
+			title: _(msg`Legal agreements`),
+			url: '/legal-agreements',
+			isActive: location.pathname.startsWith('/legal-agreements'),
+			icon: FileTextIcon,
+		},
 	]
 
 	// User data for NavUser component

@@ -21,6 +21,14 @@ msgstr "(opcional)"
 msgid "{amount} per {unit}"
 msgstr "{amount} por {unit}"
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Accept all"
+msgstr "Aceptar todo"
+
+#: src/components/LegalLinks.astro.ts:3
+msgid "Accessibility statement"
+msgstr "Declaración de accesibilidad"
+
 #: src/components/AccountShell.astro.ts:3
 msgid "Account"
 msgstr "Cuenta"
@@ -32,6 +40,10 @@ msgstr "Configuración de la cuenta"
 #: src/pages/careers/[slug].astro.ts:3
 msgid "All jobs"
 msgstr "Todos los empleos"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Analytics: help us count visits and see what works"
+msgstr "Analítica: nos ayuda a contar visitas y ver qué funciona"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Apply"
@@ -66,6 +78,7 @@ msgstr "Número de tarjeta"
 msgid "Cards used on past shop purchases on this account."
 msgstr "Tarjetas usadas en compras anteriores de la tienda en esta cuenta."
 
+#: src/lib/seo-data.ts:73
 #: src/pages/careers/[slug].astro.ts:3
 #: src/pages/careers/index.astro.ts:3
 msgid "Careers"
@@ -78,6 +91,10 @@ msgstr "Vuelve pronto."
 #: src/pages/verify.astro.ts:3
 msgid "Check your phone"
 msgstr "Revisa tu teléfono"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Choose"
+msgstr "Elegir"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Complete the verification check before sending."
@@ -94,6 +111,18 @@ msgstr "Continuar"
 #: src/lib/careers/labels.ts:22
 msgid "Contract"
 msgstr "Por contrato"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Cookie choices"
+msgstr "Opciones de cookies"
+
+#: src/components/LegalLinks.astro.ts:3
+msgid "Cookie policy"
+msgstr "Política de cookies"
+
+#: src/components/SiteFooter.astro.ts:3
+msgid "Cookie settings"
+msgstr "Configuración de cookies"
 
 #: src/components/careers/ShareJob.astro.ts:3
 msgid "Copy link"
@@ -119,6 +148,10 @@ msgstr "Introduce un correo electrónico válido."
 #: src/pages/login.astro.ts:3
 msgid "Enter your phone number. We'll send a verification code."
 msgstr "Introduce tu número de teléfono. Te enviaremos un código."
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Essential storage (cart, sign-in, language) is always on."
+msgstr "El almacenamiento esencial (carrito, inicio de sesión, idioma) siempre está activo."
 
 #: src/pages/profile.astro.ts:3
 msgid "Expires"
@@ -187,6 +220,10 @@ msgstr "Enlace copiado"
 #: src/components/SiteHeader.astro.ts:3
 msgid "Logout"
 msgstr "Cerrar sesión"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Marketing: measure and improve our advertising"
+msgstr "Marketing: medir y mejorar nuestra publicidad"
 
 #: src/components/SiteHeader.astro.ts:3
 msgid "Menu"
@@ -299,6 +336,10 @@ msgstr "Publicado el {date}"
 msgid "Primary"
 msgstr "Principal"
 
+#: src/components/LegalLinks.astro.ts:3
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
 #: src/pages/shop.astro.ts:3
 msgid "Processing payment..."
 msgstr "Procesando el pago..."
@@ -323,13 +364,25 @@ msgstr "Compras de la tienda mientras iniciaste sesión."
 msgid "QR code for {title}"
 msgstr "Código QR para {title}"
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Read the cookie policy"
+msgstr "Leer la política de cookies"
+
 #: src/pages/profile/orders.astro.ts:3
 msgid "Receipts for completed purchases appear here with status and amount."
 msgstr "Los recibos de las compras completadas aparecen aquí con el estado y el importe."
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Reject non-essential"
+msgstr "Rechazar las no esenciales"
+
 #: src/pages/profile.astro.ts:3
 msgid "Save Changes"
 msgstr "Guardar cambios"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Save my choices"
+msgstr "Guardar mis opciones"
 
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/profile.astro.ts:3
@@ -395,6 +448,10 @@ msgstr "Cuéntanos un poco sobre ti. Solo lleva un par de minutos."
 #: src/lib/careers/labels.ts:20
 msgid "Temporary"
 msgstr "Temporal"
+
+#: src/components/LegalLinks.astro.ts:3
+msgid "Terms of service"
+msgstr "Términos del servicio"
 
 #: src/pages/shop/success.astro.ts:3
 msgid "Thank you for your purchase!"
@@ -480,6 +537,14 @@ msgstr "No pudimos conectar con el servidor. Comprueba tu conexión e inténtalo
 msgid "We could not send your application right now. Please try again in a moment."
 msgstr "No pudimos enviar tu solicitud ahora. Inténtalo de nuevo en un momento."
 
+#: src/components/ConsentBanner.astro.ts:3
+msgid "We use analytics and advertising tags to understand visits and measure our ads. You can opt out at any time."
+msgstr "Usamos etiquetas de analítica y publicidad para entender las visitas y medir nuestros anuncios. Puede darse de baja en cualquier momento."
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "We use essential storage to run this site. With your consent we also use analytics and advertising tags."
+msgstr "Usamos almacenamiento esencial para que este sitio funcione. Con su consentimiento también usamos etiquetas de analítica y publicidad."
+
 #: src/pages/complete-name.astro.ts:3
 msgid "We'll use this on your profile. You can change it later."
 msgstr "Lo usaremos en tu perfil. Puedes cambiarlo más tarde."
@@ -507,6 +572,10 @@ msgstr "año"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Yes"
 msgstr "Sí"
+
+#: src/components/ConsentBanner.astro.ts:3
+msgid "Your privacy choices"
+msgstr "Sus opciones de privacidad"
 
 #: src/pages/profile.astro.ts:3
 msgid "Your Profile"
