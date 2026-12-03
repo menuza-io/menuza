@@ -1,3 +1,4 @@
+import { embedFrameOrigins } from '@repo/common/site-embeds'
 import { resolveSiteLocaleRequest } from '@repo/common/site-locales'
 import {
 	cacheControlBeforeBoundary,
@@ -66,7 +67,10 @@ const shopCheckoutCsp = {
 
 const isProduction = isSitesProduction()
 
-function securityHeadersFor(env: SiteHostEnv) {
+function securityHeadersFor(
+	env: SiteHostEnv,
+	embedOrigins: readonly string[] = [],
+) {
 	const { appUrl, tenantApiUrl, tenantApiUrlKsa } = runtimeUrls()
 	const connectSrc = [
 		sitesConnectSrc([appUrl, tenantApiUrl, tenantApiUrlKsa]),
@@ -95,7 +99,7 @@ function securityHeadersFor(env: SiteHostEnv) {
 			"object-src 'none'",
 			"base-uri 'self'",
 			"form-action 'self'",
-			sitesFrameSrc(shopCheckoutCsp),
+			sitesFrameSrc(shopCheckoutCsp, embedOrigins),
 			`frame-ancestors 'self' ${frameAncestors}${isProduction ? '' : ' localhost:*'}`,
 		]
 			.filter(Boolean)
@@ -106,6 +110,23 @@ function securityHeadersFor(env: SiteHostEnv) {
 						'max-age=63072000; includeSubDomains; preload',
 				}
 			: {}),
+	}
+}
+
+/** The embed providers' origins for a page's `frame-src`; none on any failure. */
+async function pageEmbedFrameOrigins(
+	promise:
+		| Promise<{
+				sections: ReadonlyArray<{ id?: string; type: string; config: unknown }>
+		  } | null>
+		| undefined,
+) {
+	if (!promise) return []
+	try {
+		const page = await promise
+		return page ? embedFrameOrigins(page.sections) : []
+	} catch {
+		return []
 	}
 }
 
@@ -125,8 +146,11 @@ function withSecurityHeaders(
 	pathname: string,
 	env: SiteHostEnv,
 	cacheControl?: string,
+	embedOrigins: readonly string[] = [],
 ) {
-	for (const [key, value] of Object.entries(securityHeadersFor(env))) {
+	for (const [key, value] of Object.entries(
+		securityHeadersFor(env, embedOrigins),
+	)) {
 		response.headers.set(key, value)
 	}
 
@@ -372,11 +396,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		: isCareersPage(url.pathname) || isShopOrderStatusPage(url.pathname)
 			? 'no-store'
 			: undefined
+	// Embed sections: this page's frame-src names only the providers its
+	// own sections use. The page has already rendered, so its promise is settled.
+	const embedOrigins = await pageEmbedFrameOrigins(
+		context.locals.publishedPagePromise,
+	)
 	const secured = withSecurityHeaders(
 		response,
 		url.pathname,
 		hostEnv,
 		response.status === 200 ? htmlCacheControl : undefined,
+		embedOrigins,
 	)
 
 	if (

@@ -120,6 +120,7 @@ msgstr "خيارات ملفات تعريف الارتباط"
 msgid "Cookie policy"
 msgstr "سياسة ملفات تعريف الارتباط"
 
+#: src/components/blocks/EmbedBlock.astro.ts:3
 #: src/components/SiteFooter.astro.ts:3
 msgid "Cookie settings"
 msgstr "إعدادات ملفات تعريف الارتباط"
@@ -217,6 +218,10 @@ msgstr "اسم العائلة"
 msgid "Link copied"
 msgstr "تم نسخ الرابط"
 
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "Load content"
+msgstr "تحميل المحتوى"
+
 #: src/components/SiteHeader.astro.ts:3
 msgid "Logout"
 msgstr "تسجيل الخروج"
@@ -268,6 +273,10 @@ msgstr "لا توجد بطاقات محفوظة بعد."
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Online applications are not available right now. Ask a team member."
 msgstr "التقديم عبر الإنترنت غير متاح حاليًا. اسأل أحد أفراد الفريق."
+
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "Open in a new tab"
+msgstr "فتح في علامة تبويب جديدة"
 
 #: src/pages/careers/index.astro.ts:3
 msgid "Open positions at {name}"
@@ -472,6 +481,10 @@ msgstr "لم تنجح خطوة التحقق. يرجى المحاولة مرة أ
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "this business"
 msgstr "هذا النشاط"
+
+#: src/components/blocks/EmbedBlock.astro.ts:3
+msgid "This content is provided by another service and may set cookies."
+msgstr "يقدّم هذا المحتوى خدمة أخرى وقد يضع ملفات تعريف ارتباط."
 
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "This form is currently unavailable."

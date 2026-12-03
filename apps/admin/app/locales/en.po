@@ -88,6 +88,10 @@ msgstr "{excluded, plural, one {# record is left out of this ratio because it ha
 msgid "{field}"
 msgstr ""
 
+#: app/routes/_admin+/font-licences.tsx:72
+msgid "{fileName} is taken off the site of {organizationName} at once, and the site falls back to the theme font. The licence record is kept."
+msgstr "{fileName} is taken off the site of {organizationName} at once, and the site falls back to the theme font. The licence record is kept."
+
 #: app/routes/_admin+/phone-numbers.tsx:408
 msgid "{numberCount} numbers"
 msgstr "{numberCount} numbers"
@@ -440,8 +444,8 @@ msgstr "Add points to {name}'s current total of {points}."
 msgid "Add waitlist points"
 msgstr "Add waitlist points"
 
-#: app/components/admin-sidebar.tsx:181
-#: app/components/admin-sidebar.tsx:189
+#: app/components/admin-sidebar.tsx:187
+#: app/components/admin-sidebar.tsx:195
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -449,7 +453,7 @@ msgstr "Add waitlist points"
 msgid "Admin"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:207
+#: app/components/admin-sidebar.tsx:213
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr ""
@@ -920,6 +924,7 @@ msgstr ""
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:168
 #: app/components/admin-ban-user-dialog.tsx:166
 #: app/components/admin-cache-confirmation-dialog.tsx:111
+#: app/routes/_admin+/font-licences.tsx:88
 #: app/routes/_admin+/gdpr-requests.tsx:663
 #: app/routes/_admin+/print-shop.tsx:193
 #: app/routes/_admin+/roles+/index.tsx:352
@@ -932,7 +937,7 @@ msgstr ""
 msgid "Cancel and downgrade requests"
 msgstr "Cancel and downgrade requests"
 
-#: app/components/admin-sidebar.tsx:171
+#: app/components/admin-sidebar.tsx:177
 msgid "Cancel requests"
 msgstr "Cancel requests"
 
@@ -1152,6 +1157,10 @@ msgstr ""
 #: app/components/admin-cache-confirmation-dialog.tsx:127
 msgid "Confirm"
 msgstr ""
+
+#: app/routes/_admin+/font-licences.tsx:135
+msgid "Confirmed by"
+msgstr "Confirmed by"
 
 #: app/components/admin-user-detail.tsx:712
 msgid "Connected Accounts"
@@ -1808,6 +1817,10 @@ msgstr "Event"
 msgid "Event-driven workflows for tenant operator lifecycle."
 msgstr ""
 
+#: app/routes/_admin+/font-licences.tsx:108
+msgid "Every custom font a member uploaded, who confirmed they hold a web licence, and when. Remove a font after a complaint: the site falls back to the theme font at once."
+msgstr "Every custom font a member uploaded, who confirmed they hold a web licence, and when. Remove a font after a complaint: the site falls back to the theme font at once."
+
 #: app/routes/_admin+/subscription-requests.tsx:43
 msgid "Every request an owner sent from the billing page, with the reason they gave. A request cancels nothing by itself: it takes effect at the end of the billing period, and you act on it here by hand."
 msgstr "Every request an owner sent from the billing page, with the reason they gave. A request cancels nothing by itself: it takes effect at the end of the billing period, and you act on it here by hand."
@@ -1973,6 +1986,15 @@ msgstr ""
 #: app/routes/_admin+/print-shop.tsx:56
 msgid "Flyer"
 msgstr "Flyer"
+
+#: app/routes/_admin+/font-licences.tsx:132
+msgid "Font file"
+msgstr "Font file"
+
+#: app/components/admin-sidebar.tsx:171
+#: app/routes/_admin+/font-licences.tsx:106
+msgid "Font licences"
+msgstr "Font licences"
 
 #: app/routes/_admin+/sign-in-help.tsx:295
 msgid "For"
@@ -2200,6 +2222,10 @@ msgstr ""
 #: app/routes/_admin+/audit-logs.tsx:242
 msgid "In last 100 events"
 msgstr ""
+
+#: app/routes/_admin+/font-licences.tsx:178
+msgid "In use"
+msgstr "In use"
 
 #: app/routes/_admin+/cache.tsx:585
 msgid "In-memory LRU cache"
@@ -2768,6 +2794,10 @@ msgstr ""
 msgid "No contact on file"
 msgstr ""
 
+#: app/routes/_admin+/font-licences.tsx:147
+msgid "No custom fonts have been uploaded."
+msgstr "No custom fonts have been uploaded."
+
 #: ../../packages/marketing/src/components/campaign-detail.tsx:129
 msgid "No delivery records yet."
 msgstr ""
@@ -3047,6 +3077,7 @@ msgstr ""
 #: app/components/admin-organizations-table.tsx:139
 #: app/components/admin-users-table.tsx:235
 #: app/components/admin/feature-flags.tsx:784
+#: app/routes/_admin+/font-licences.tsx:129
 #: app/routes/_admin+/legal-agreements.tsx:137
 #: app/routes/_admin+/phone-numbers.tsx:361
 #: app/routes/_admin+/print-shop.tsx:796
@@ -3483,6 +3514,10 @@ msgstr ""
 msgid "Reason"
 msgstr "Reason"
 
+#: app/routes/_admin+/font-licences.tsx:84
+msgid "Reason (optional)"
+msgstr "Reason (optional)"
+
 #: app/components/admin-ban-user-dialog.tsx:100
 msgid "Reason for ban"
 msgstr ""
@@ -3490,6 +3525,10 @@ msgstr ""
 #: app/routes/_admin+/ip-addresses+/index.tsx:380
 msgid "Reason for blacklisting"
 msgstr ""
+
+#: app/routes/_admin+/font-licences.tsx:85
+msgid "Reason for removing the font"
+msgstr "Reason for removing the font"
 
 #: app/components/admin-user-detail.tsx:380
 msgid "Reason:"
@@ -3651,13 +3690,30 @@ msgstr "Remove block"
 msgid "Remove design"
 msgstr "Remove design"
 
+#: app/routes/_admin+/font-licences.tsx:63
+#: app/routes/_admin+/font-licences.tsx:90
+msgid "Remove font"
+msgstr "Remove font"
+
+#: app/routes/_admin+/font-licences.tsx:58
+msgid "Remove font {fileName} from {organizationName}"
+msgstr "Remove font {fileName} from {organizationName}"
+
 #: app/components/admin/feature-flags.tsx:371
 msgid "Remove Override"
 msgstr ""
 
+#: app/routes/_admin+/font-licences.tsx:69
+msgid "Remove this font?"
+msgstr "Remove this font?"
+
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:405
 msgid "Remove variable"
 msgstr "Remove variable"
+
+#: app/routes/_admin+/font-licences.tsx:174
+msgid "Removed"
+msgstr "Removed"
 
 #: ../../packages/marketing/src/components/email/email-preview.tsx:127
 msgid "Rendering…"
@@ -3666,6 +3722,10 @@ msgstr "Rendering…"
 #: app/routes/_admin+/feedback_.$requestId.tsx:120
 msgid "Reopen"
 msgstr "Reopen"
+
+#: app/routes/_admin+/font-licences.tsx:182
+msgid "Replaced"
+msgstr "Replaced"
 
 #: app/components/admin-sidebar.tsx:44
 msgid "Reports"
@@ -4029,6 +4089,10 @@ msgstr ""
 #~ msgid "Search by name, email, or username..."
 #~ msgstr ""
 
+#: app/routes/_admin+/font-licences.tsx:120
+msgid "Search by organization or file"
+msgstr "Search by organization or file"
+
 #: app/routes/_admin+/cache.tsx:356
 msgid "Search cache keys..."
 msgstr ""
@@ -4040,6 +4104,10 @@ msgstr ""
 #: app/routes/_admin+/audit-logs.tsx:257
 #~ msgid "Search details or action..."
 #~ msgstr ""
+
+#: app/routes/_admin+/font-licences.tsx:121
+msgid "Search font licences"
+msgstr "Search font licences"
 
 #: app/components/admin/feature-flags.tsx:477
 msgid "Search Organization"
@@ -4401,6 +4469,7 @@ msgstr "Start with a template"
 #: app/components/admin-users-table.tsx:161
 #: app/components/sso-configuration-overview.tsx:232
 #: app/components/sso-user-management.tsx:178
+#: app/routes/_admin+/font-licences.tsx:138
 #: app/routes/_admin+/gdpr-requests.tsx:419
 #: app/routes/_admin+/gdpr-requests.tsx:575
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:114
@@ -4531,7 +4600,7 @@ msgstr ""
 msgid "System Flags"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:210
+#: app/components/admin-sidebar.tsx:216
 msgid "System Management"
 msgstr ""
 

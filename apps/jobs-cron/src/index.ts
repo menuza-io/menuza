@@ -1,3 +1,8 @@
+import {
+	HERO_VIDEO_JOB_PATH,
+	HeroVideoWorkflow,
+	type HeroVideoWorkflowParams,
+} from './hero-video-workflow'
 import { MarketingJourneyWorkflow } from './marketing-journey-workflow'
 import {
 	SOCIAL_PUBLISH_PATH,
@@ -21,6 +26,7 @@ export interface Env {
 	MARKETING_JOURNEY_WORKFLOW: Workflow<MarketingJourneyWorkflowParams>
 	SOCIAL_POST_WORKFLOW: Workflow<SocialPostWorkflowParams>
 	WEBSITE_PUBLISH_WORKFLOW?: Workflow<WebsitePublishWorkflowParams>
+	HERO_VIDEO_WORKFLOW?: Workflow<HeroVideoWorkflowParams>
 }
 
 // The Workers free plan allows five cron triggers per Worker, so daily jobs
@@ -425,6 +431,56 @@ export default {
 		}
 
 		// =========================================================================
+		// Hero video: render one clip on request —
+		// POST /workflows/hero-video/start { generationId }
+		// =========================================================================
+		if (
+			(pathname === '/workflows/hero-video/start' ||
+				pathname === '/api/workflows/hero-video/start') &&
+			request.method === 'POST'
+		) {
+			const unauthorized = await requireInternalAuth(request, env)
+			if (unauthorized) return unauthorized
+
+			if (!env.HERO_VIDEO_WORKFLOW) {
+				return Response.json(
+					{ error: 'Hero video workflow is not configured' },
+					{ status: 503 },
+				)
+			}
+
+			const body = ((await request.json().catch(() => ({}))) || {}) as {
+				generationId?: unknown
+			}
+			const generationId =
+				typeof body.generationId === 'string' ? body.generationId : ''
+			if (!/^[a-z0-9]{8,64}$/i.test(generationId)) {
+				return Response.json(
+					{ error: 'generationId is required' },
+					{ status: 400 },
+				)
+			}
+
+			const instanceId = `hero-video-${generationId}`
+			try {
+				const instance = await env.HERO_VIDEO_WORKFLOW.create({
+					id: instanceId,
+					params: { generationId },
+				})
+				return Response.json({ success: true, instanceId: instance.id })
+			} catch (err) {
+				const message = err instanceof Error ? err.message : String(err)
+				if (/already[ _]exists/i.test(message)) {
+					return Response.json({ success: true, instanceId })
+				}
+				return Response.json(
+					{ error: 'Failed to start hero video workflow', message },
+					{ status: 500 },
+				)
+			}
+		}
+
+		// =========================================================================
 		// Website Publish Workflow: wake the App when a scheduled publish is due
 		// POST /workflows/website-publish/start  { scheduleId, runAt }
 		// =========================================================================
@@ -586,6 +642,12 @@ export default {
 					'Website publish sweep',
 					(jobEnv: Env) => invokeJob(jobEnv, WEBSITE_PUBLISH_PATH),
 				],
+				// Hero videos are rendered on request by HeroVideoWorkflow; this hourly
+				// sweep re-drives one that was never woken or went quiet.
+				[
+					'Hero video sweep',
+					(jobEnv: Env) => invokeJob(jobEnv, HERO_VIDEO_JOB_PATH),
+				],
 			] as const) {
 				ctx.waitUntil(
 					run(env).catch((error) => {
@@ -626,4 +688,5 @@ export {
 	MarketingJourneyWorkflow,
 	SocialPostWorkflow,
 	WebsitePublishWorkflow,
+	HeroVideoWorkflow,
 }

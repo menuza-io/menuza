@@ -1,5 +1,6 @@
 ---
 import { activeAnnouncements } from '@repo/common/announcement-window'
+import { embedProvidersOf } from '@repo/common/site-embeds'
 import {
 	getLocaleHref,
 	getSiteLocaleDirection,
@@ -58,7 +59,9 @@ const activeLocale =
 	'en'
 const localeDirection = getSiteLocaleDirection(activeLocale)
 const sections = page?.sections ?? []
-const showConsentBanner = bannerApplies(organization)
+const showConsentBanner = bannerApplies(organization, {
+	hasEmbeds: embedProvidersOf(sections).length > 0,
+})
 const consentMode = organization.consent?.mode ?? 'off'
 const header = sections.find((section) => section.type === 'header')
 const footer = sections.find((section) => section.type === 'footer')

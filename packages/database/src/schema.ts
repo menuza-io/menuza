@@ -2472,6 +2472,21 @@ export const OrganizationMediaAsset = sqliteTable(
 		altText: text(),
 		caption: text(),
 		source: text().default('library').notNull(),
+		/**
+		 * Archived assets are hidden from the library and pickers until restored.
+		 * The file stays in storage and still counts toward limits.
+		 */
+		archivedAt: integer({ mode: 'timestamp_ms' }),
+		/** `ready`, `processing` or `draft`. Only `ready` can be attached. */
+		status: text().default('ready').notNull(),
+		/**
+		 * The original this asset is an edit of: a studio edit or a
+		 * generated clip. Cleared when the original is deleted; never loops.
+		 */
+		parentAssetId: text().references((): any => OrganizationMediaAsset.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
 		createdById: text().references(() => User.id, {
 			onDelete: 'set null',
 			onUpdate: 'cascade',
@@ -2498,6 +2513,95 @@ export const OrganizationMediaAsset = sqliteTable(
 			table.mimeType,
 		),
 		index('OrganizationMediaAsset_createdById_idx').on(table.createdById),
+		index('OrganizationMediaAsset_parentAssetId_idx').on(table.parentAssetId),
+	],
+)
+
+/**
+ * A tag on a media asset: lowercase, 1 to 32 characters, up to 20 per
+ * asset. `featured` is reserved: the website and the hero video prefer
+ * those photos.
+ */
+export const OrganizationMediaTag = sqliteTable(
+	'OrganizationMediaTag',
+	{
+		assetId: text()
+			.notNull()
+			.references(() => OrganizationMediaAsset.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		tag: text().notNull(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('OrganizationMediaTag_assetId_tag_key').on(
+			table.assetId,
+			table.tag,
+		),
+		index('OrganizationMediaTag_organizationId_tag_idx').on(
+			table.organizationId,
+			table.tag,
+		),
+	],
+)
+
+/**
+ * Who confirmed they hold a web licence before uploading a custom font, which
+ * file it was for, and when. One row per upload. `agreementVersion` is
+ * the version of the agreement text in `@repo/common/font-licence`; a changed
+ * text asks every member again. `userId` has no foreign key, so deleting a
+ * user never rewrites a row. `removedAt` marks a font taken down (by the
+ * owner or by Admin after a complaint); the row itself is kept.
+ */
+export const FontLicenceAcceptance = sqliteTable(
+	'FontLicenceAcceptance',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		userId: text().notNull(),
+		agreementVersion: integer().notNull(),
+		/** `heading` or `body`. */
+		role: text().notNull(),
+		fileName: text().notNull(),
+		/** SHA-256 of the uploaded file, hex. */
+		fileHash: text().notNull(),
+		objectKey: text().notNull(),
+		acceptedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		removedAt: integer({ mode: 'timestamp_ms' }),
+		/** `owner` or `admin`. */
+		removedBy: text(),
+		removedByUserId: text(),
+		removedReason: text(),
+	},
+	(table) => [
+		index('FontLicenceAcceptance_organizationId_acceptedAt_idx').on(
+			table.organizationId,
+			table.acceptedAt,
+		),
+		index('FontLicenceAcceptance_org_user_version_idx').on(
+			table.organizationId,
+			table.userId,
+			table.agreementVersion,
+		),
 	],
 )
 
@@ -4676,6 +4780,72 @@ export const OrganizationEmailSender = sqliteTable(
 			.on(table.domain)
 			.where(sql`${table.domain} IS NOT NULL`),
 		index('OrganizationEmailSender_domainStatus_idx').on(table.domainStatus),
+	],
+)
+
+/**
+ * One request to turn 3 to 6 of the organization's own photos into a looping
+ * hero clip. The live hero never changes until `accepted`: the clip is
+ * a media asset (`status` of the asset is `draft` until accepted) previewed in
+ * the editor first. `status`: `queued`, `rendering`, `ready`, `failed`,
+ * `accepted` or `discarded`.
+ */
+export const HeroVideoGeneration = sqliteTable(
+	'HeroVideoGeneration',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		requestedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		/** `slow_pans`, `quick_cuts` or `warm_fade`. */
+		style: text().notNull(),
+		/** JSON array of the media asset ids used as stills, in order. */
+		photoAssetIds: text().notNull(),
+		/** `picked` or `auto`. */
+		selection: text().default('picked').notNull(),
+		/** The page whose hero this is for: the "it is ready" notice opens it. */
+		pageId: text(),
+		durationSeconds: integer().notNull(),
+		status: text().default('queued').notNull(),
+		attempts: integer().default(0).notNull(),
+		videoAssetId: text().references(() => OrganizationMediaAsset.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		posterAssetId: text().references(() => OrganizationMediaAsset.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		/** A short machine reason when `failed` (`renderer_failed`, ...). */
+		error: text(),
+		startedAt: integer({ mode: 'timestamp_ms' }),
+		completedAt: integer({ mode: 'timestamp_ms' }),
+		acceptedAt: integer({ mode: 'timestamp_ms' }),
+		acceptedById: text(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('HeroVideoGeneration_organizationId_createdAt_idx').on(
+			table.organizationId,
+			table.createdAt,
+		),
+		index('HeroVideoGeneration_status_idx').on(table.status),
 	],
 )
 
