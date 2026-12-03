@@ -167,6 +167,12 @@ export function AdminSidebar({
 			isActive: location.pathname.startsWith('/legal-agreements'),
 			icon: FileTextIcon,
 		},
+		{
+			title: _(msg`Cancel requests`),
+			url: '/subscription-requests',
+			isActive: location.pathname.startsWith('/subscription-requests'),
+			icon: FileTextIcon,
+		},
 	]
 
 	// User data for NavUser component

@@ -10,12 +10,14 @@ import { Outlet, useLoaderData } from 'react-router'
 import { ENV } from 'varlock/env'
 import { AIPanelProvider } from '#app/components/ai/ai-panel-context.tsx'
 import { GlobalAIChat } from '#app/components/ai/global-ai-panel.tsx'
+import { PastDueBanner } from '#app/components/billing/past-due-banner.tsx'
 import { AppShellErrorScope } from '#app/components/error-boundary.tsx'
 import {
 	AgreementDialog,
 	type PendingAgreementView,
 } from '#app/components/legal/agreement-dialog.tsx'
 import { MarketingLayout } from '#app/components/marketing-layout.tsx'
+import { billingPastDueFor } from '#app/utils/billing/past-due.server.ts'
 import { agreementPromptFor } from '#app/utils/legal/agreements.server.ts'
 import { getUserDefaultOrganization } from '#app/utils/organization/organizations.server.ts'
 import { getTrialStatus } from '#app/utils/payments.server.ts'
@@ -38,6 +40,7 @@ export async function loader({
 		canAccept: boolean
 		orgSlug: string | null
 	} = { pending: [], blocking: false, canAccept: false, orgSlug: null }
+	let pastDueOrgSlug: string | null = null
 	try {
 		const slug = params.orgSlug
 		const target = slug
@@ -64,6 +67,13 @@ export async function loader({
 					organizationId: target.id,
 				})),
 				orgSlug: target.slug,
+			}
+			const pastDue = await billingPastDueFor({
+				userId,
+				organization: target,
+			})
+			if (pastDue) {
+				pastDueOrgSlug = pastDue.orgSlug
 			}
 		}
 	} catch {
@@ -112,6 +122,7 @@ export async function loader({
 		trialStatus,
 		extensionId: ENV.EXTENSION_ID,
 		agreementPrompt,
+		pastDueOrgSlug,
 	}
 }
 
@@ -122,6 +133,7 @@ export default function MarketingLayoutRoute() {
 		trialStatus,
 		extensionId,
 		agreementPrompt,
+		pastDueOrgSlug,
 	} = useLoaderData<{
 		isCollapsed: boolean
 		onboardingProgress: OnboardingProgressData | null
@@ -133,6 +145,7 @@ export default function MarketingLayoutRoute() {
 			canAccept: boolean
 			orgSlug: string | null
 		}
+		pastDueOrgSlug: string | null
 	}>()
 
 	return (
@@ -144,6 +157,7 @@ export default function MarketingLayoutRoute() {
 				trialStatus={trialStatus}
 				extensionId={extensionId}
 			>
+				{pastDueOrgSlug ? <PastDueBanner orgSlug={pastDueOrgSlug} /> : null}
 				<AppShellErrorScope>
 					<Outlet />
 				</AppShellErrorScope>

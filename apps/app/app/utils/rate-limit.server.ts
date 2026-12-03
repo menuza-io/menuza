@@ -109,6 +109,16 @@ export const ORGANIZATION_INVITE_RATE_LIMIT: RateLimitConfig = {
 	windowMs: 60 * 60 * 1000, // 1 hour
 }
 
+/**
+ * Retry payment on a past-due subscription (#237): one try a minute per
+ * organization, so a double click or a stream of clicks cannot hammer the card.
+ */
+export const BILLING_RETRY_RATE_LIMIT: RateLimitConfig = {
+	scope: 'billing-retry-payment',
+	maxRequests: 1,
+	windowMs: 60 * 1000,
+}
+
 // Each browser test call bills speech and LLM minutes.
 export const PHONE_AGENT_TEST_CALL_RATE_LIMIT: RateLimitConfig = {
 	scope: 'phone-agent-test-call',

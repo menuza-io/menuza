@@ -440,8 +440,8 @@ msgstr "أضف نقاطًا إلى إجمالي {name} الحالي البالغ
 msgid "Add waitlist points"
 msgstr "إضافة نقاط قائمة الانتظار"
 
-#: app/components/admin-sidebar.tsx:175
-#: app/components/admin-sidebar.tsx:183
+#: app/components/admin-sidebar.tsx:181
+#: app/components/admin-sidebar.tsx:189
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -449,7 +449,7 @@ msgstr "إضافة نقاط قائمة الانتظار"
 msgid "Admin"
 msgstr "مدير"
 
-#: app/components/admin-sidebar.tsx:201
+#: app/components/admin-sidebar.tsx:207
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr "لوحة تحكم المدير"
@@ -481,6 +481,7 @@ msgid "Alignment"
 msgstr "المحاذاة"
 
 #: app/routes/_admin+/marketing+/campaigns._index.tsx:30
+#: app/routes/_admin+/subscription-requests.tsx:36
 msgid "All"
 msgstr "الكل"
 
@@ -510,6 +511,10 @@ msgstr "جميع المؤسسات"
 #: ../../packages/marketing/src/components/campaign-detail.tsx:34
 msgid "All recipients"
 msgstr "جميع المستلمين"
+
+#: app/components/admin-change-requests-card.tsx:44
+msgid "All requests"
+msgstr "كل الطلبات"
 
 #: app/routes/_admin+/audit-logs.tsx:296
 #~ msgid "All severities"
@@ -551,6 +556,10 @@ msgstr "النص البديل"
 #: app/routes/_admin+/print-shop.tsx:747
 msgid "Amount in US dollars, up to {left}"
 msgstr "المبلغ بالدولار الأمريكي، حتى {left}"
+
+#: app/routes/_admin+/subscription-requests.tsx:140
+msgid "An offer was shown."
+msgstr "تم عرض عرض تفضيلي."
 
 #: app/components/admin-support-card.tsx:87
 msgid "Another account already uses that address."
@@ -918,6 +927,15 @@ msgstr "اسم الحملة"
 msgid "Cancel"
 msgstr "إلغاء"
 
+#: app/components/admin-change-requests-card.tsx:39
+#: app/routes/_admin+/subscription-requests.tsx:41
+msgid "Cancel and downgrade requests"
+msgstr "طلبات الإلغاء والتخفيض"
+
+#: app/components/admin-sidebar.tsx:171
+msgid "Cancel requests"
+msgstr "طلبات الإلغاء"
+
 #: app/components/admin-organizations-table.tsx:102
 msgid "Canceled"
 msgstr "ملغي"
@@ -939,7 +957,7 @@ msgstr "جارٍ الإلغاء"
 msgid "Center"
 msgstr "وسط"
 
-#: app/components/admin-support-card.tsx:251
+#: app/components/admin-support-card.tsx:258
 msgid "Change email"
 msgstr "تغيير البريد الإلكتروني"
 
@@ -948,7 +966,7 @@ msgstr "تغيير البريد الإلكتروني"
 msgid "Channel"
 msgstr "القناة"
 
-#: app/components/admin-support-card.tsx:175
+#: app/components/admin-support-card.tsx:177
 msgid "Check code"
 msgstr "التحقق من الرمز"
 
@@ -1032,6 +1050,7 @@ msgid "Close request"
 msgstr "إغلاق الطلب"
 
 #: app/components/admin-support-card.tsx:161
+#: app/components/admin-support-card.tsx:186
 msgid "Code the caller reads out"
 msgstr "الرمز الذي يقرؤه المتصل"
 
@@ -1789,6 +1808,10 @@ msgstr "الحدث"
 msgid "Event-driven workflows for tenant operator lifecycle."
 msgstr "سير عمل قائم على الأحداث لدورة حياة مشغّل المستأجر."
 
+#: app/routes/_admin+/subscription-requests.tsx:43
+msgid "Every request an owner sent from the billing page, with the reason they gave. A request cancels nothing by itself: it takes effect at the end of the billing period, and you act on it here by hand."
+msgstr "كل طلب أرسله مالك من صفحة الفوترة مع السبب الذي ذكره. لا يلغي الطلب شيئًا بذاته: يسري عند نهاية فترة الفوترة، وتتصرف بناءً عليه هنا يدويًا."
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:513
 msgid "Exactly Equals"
 msgstr "يساوي تماماً"
@@ -1893,6 +1916,10 @@ msgstr "تصفية حسب نوع ذاكرة التخزين المؤقت"
 #: app/components/admin-users-table.tsx:331
 #~ msgid "Filter by organization"
 #~ msgstr "تصفية حسب المؤسسة"
+
+#: app/routes/_admin+/subscription-requests.tsx:52
+msgid "Filter by status"
+msgstr "التصفية حسب الحالة"
 
 #: app/routes/_admin+/audit-logs.tsx:246
 #: app/routes/_admin+/gdpr-requests.tsx:474
@@ -2032,6 +2059,11 @@ msgstr "بيانات الرسم البياني مفقودة"
 #: app/components/sso-configuration-form.tsx:447
 msgid "Guest"
 msgstr "ضيف"
+
+#: app/routes/_admin+/subscription-requests.tsx:34
+#: app/routes/_admin+/subscription-requests.tsx:156
+msgid "Handled"
+msgstr "تمت معالجته"
 
 #: ../../packages/marketing/src/components/email/block-meta.ts:18
 msgid "Heading"
@@ -2527,6 +2559,10 @@ msgstr "الهامش"
 msgid "Margin on the orders below: {total}"
 msgstr "الهامش على الطلبات أدناه: {total}"
 
+#: app/routes/_admin+/subscription-requests.tsx:179
+msgid "Mark handled"
+msgstr "وضع علامة تمت المعالجة"
+
 #: app/components/admin-sidebar.tsx:68
 msgid "Marketing"
 msgstr "التسويق"
@@ -2659,7 +2695,7 @@ msgstr "بث جديد"
 msgid "New Broadcast"
 msgstr "بث جديد"
 
-#: app/components/admin-support-card.tsx:236
+#: app/components/admin-support-card.tsx:243
 msgid "New email"
 msgstr "بريد إلكتروني جديد"
 
@@ -2805,6 +2841,10 @@ msgstr "لا يوجد نشاط حديث"
 #: app/components/admin-user-detail.tsx:611
 msgid "No recent comments"
 msgstr "لا توجد تعليقات حديثة"
+
+#: app/routes/_admin+/subscription-requests.tsx:67
+msgid "No requests."
+msgstr "لا توجد طلبات."
 
 #: app/components/sso-user-management.tsx:401
 msgid "No SSO activities have been recorded yet."
@@ -2960,6 +3000,11 @@ msgstr "لا يُسترد جزئيًا إلا الطلب الموقوف بعد �
 msgid "Only the customer ID is sent. Regional tenant-api resolves PII locally."
 msgstr "يُرسَل معرّف العميل فقط. يحلّ tenant-api الإقليمي بيانات التعريف الشخصية محلياً."
 
+#: app/routes/_admin+/subscription-requests.tsx:33
+#: app/routes/_admin+/subscription-requests.tsx:154
+msgid "Open"
+msgstr "فتح"
+
 #: app/routes/_admin+/marketing+/_index.tsx:55
 msgid "Open rate"
 msgstr "معدل الفتح"
@@ -3005,6 +3050,7 @@ msgstr "org - موارد المؤسسة"
 #: app/routes/_admin+/legal-agreements.tsx:137
 #: app/routes/_admin+/phone-numbers.tsx:361
 #: app/routes/_admin+/print-shop.tsx:796
+#: app/routes/_admin+/subscription-requests.tsx:75
 msgid "Organization"
 msgstr "المؤسسة"
 
@@ -3433,6 +3479,10 @@ msgstr "الترتيب"
 msgid "Read our Cookie Policy"
 msgstr "اقرأ سياسة ملفات تعريف الارتباط الخاصة بنا"
 
+#: app/routes/_admin+/subscription-requests.tsx:81
+msgid "Reason"
+msgstr "السبب"
+
 #: app/components/admin-ban-user-dialog.tsx:100
 msgid "Reason for ban"
 msgstr "سبب الحظر"
@@ -3622,6 +3672,7 @@ msgid "Reports"
 msgstr "التقارير"
 
 #: app/routes/_admin+/request-lookup.tsx:131
+#: app/routes/_admin+/subscription-requests.tsx:78
 msgid "Request"
 msgstr "الطلب"
 
@@ -3688,7 +3739,7 @@ msgstr "إعادة تعيين"
 msgid "Reset SSO link"
 msgstr "إعادة تعيين ربط SSO"
 
-#: app/components/admin-support-card.tsx:269
+#: app/components/admin-support-card.tsx:276
 msgid "Reset two-factor sign-in"
 msgstr "إعادة ضبط تسجيل الدخول بخطوتين"
 
@@ -4112,6 +4163,10 @@ msgstr "الإجراءات الحساسة مسموحة حتى {validUntilTime}"
 msgid "Sent {0}"
 msgstr "أُرسل {0}"
 
+#: app/routes/_admin+/subscription-requests.tsx:105
+msgid "Sent by {sender}"
+msgstr "أرسله {sender}"
+
 #: app/routes/_admin+/print-shop.tsx:70
 msgid "Sent to the printer"
 msgstr "أُرسل إلى المطبعة"
@@ -4354,6 +4409,7 @@ msgstr "ابدأ بقالب"
 #: app/routes/_admin+/phone-numbers.tsx:358
 #: app/routes/_admin+/print-shop.tsx:797
 #: app/routes/_admin+/sign-in-help.tsx:298
+#: app/routes/_admin+/subscription-requests.tsx:87
 #: app/routes/_admin+/waitlist.tsx:365
 msgid "Status"
 msgstr "الحالة"
@@ -4475,7 +4531,7 @@ msgstr "الافتراضي للنظام"
 msgid "System Flags"
 msgstr "مؤشرات النظام"
 
-#: app/components/admin-sidebar.tsx:204
+#: app/components/admin-sidebar.tsx:210
 msgid "System Management"
 msgstr "إدارة النظام"
 
@@ -4517,6 +4573,14 @@ msgstr "صلاحيات على مستوى النظام لهذا الدور"
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:308
 msgid "Tags"
 msgstr "الوسوم"
+
+#: app/routes/_admin+/subscription-requests.tsx:84
+msgid "Takes effect"
+msgstr "يسري في"
+
+#: app/components/admin-change-requests-card.tsx:77
+msgid "Takes effect {effective}"
+msgstr "يسري في {effective}"
 
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:193
 msgid "Target Audience"
@@ -4622,7 +4686,7 @@ msgstr "يجب أن يكون المتصل مسؤولًا في هذا المطع�
 msgid "The code could not be sent."
 msgstr "تعذّر إرسال الرمز."
 
-#: app/components/admin-support-card.tsx:208
+#: app/components/admin-support-card.tsx:215
 msgid "The code is shown under Profile, Security in the App and works for 10 minutes."
 msgstr "يظهر الرمز ضمن الملف الشخصي ثم الأمان في التطبيق ويعمل لمدة 10 دقائق."
 
@@ -4656,7 +4720,7 @@ msgstr "الفقرة الرئيسية في بريدك الإلكتروني."
 msgid "The number could not be checked."
 msgstr "تعذّر التحقق من الرقم."
 
-#: app/components/admin-support-card.tsx:190
+#: app/components/admin-support-card.tsx:197
 msgid "The operator has not opened the code yet. Ask them to open Profile, then Security."
 msgstr "لم يفتح المشغّل الرمز بعد. اطلب منه فتح الملف الشخصي ثم الأمان."
 
@@ -4736,7 +4800,7 @@ msgstr "رفض المورّد الطلب"
 msgid "Theme"
 msgstr "المظهر"
 
-#: app/components/admin-support-card.tsx:224
+#: app/components/admin-support-card.tsx:231
 msgid "These need a verification from the last 15 minutes. The server checks it."
 msgstr "تتطلب هذه الإجراءات تحققًا خلال آخر 15 دقيقة. يتحقق الخادم من ذلك."
 
@@ -4768,7 +4832,7 @@ msgstr "يجري تغيير هذا الطلب الآن. حدّث الصفحة و
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "تنطبق هذه السياسة على جميع القنوات والرسائل المباشرة والمحادثات الجماعية في هذه المؤسسة. يمكن لمسؤولي المنصة فقط تغييرها."
 
-#: app/components/admin-support-card.tsx:185
+#: app/components/admin-support-card.tsx:192
 msgid "This request has ended. Ask for a new code."
 msgstr "انتهى هذا الطلب. اطلب رمزًا جديدًا."
 
@@ -4822,7 +4886,7 @@ msgstr "رابط الرمز"
 msgid "Too many codes were sent. Try again later."
 msgstr "أُرسل عدد كبير من الرموز. حاول مرة أخرى لاحقًا."
 
-#: app/components/admin-support-card.tsx:215
+#: app/components/admin-support-card.tsx:222
 msgid "Too many requests. Try again later."
 msgstr "طلبات كثيرة جدًا. حاول مرة أخرى لاحقًا."
 
@@ -5131,7 +5195,7 @@ msgid "Verified"
 msgstr "تم التحقق"
 
 #: app/components/admin-support-card.tsx:104
-#: app/components/admin-support-card.tsx:205
+#: app/components/admin-support-card.tsx:212
 msgid "Verify caller"
 msgstr "التحقق من المتصل"
 
@@ -5301,6 +5365,11 @@ msgstr "العرض"
 msgid "Window sticker"
 msgstr "ملصق نافذة"
 
+#: app/routes/_admin+/subscription-requests.tsx:35
+#: app/routes/_admin+/subscription-requests.tsx:157
+msgid "Withdrawn"
+msgstr "تم سحبه"
+
 #: ../../packages/marketing-workflow/src/validation.ts:14
 msgid "Workflow must contain at least one Trigger node."
 msgstr "يجب أن يحتوي سير العمل على عقدة محفّز واحدة على الأقل."
@@ -5329,7 +5398,7 @@ msgstr "اكتب رسالتك النصية"
 #~ msgid "Write your text message. Max 160 characters."
 #~ msgstr "اكتب رسالتك النصية. بحد أقصى 160 حرفاً."
 
-#: app/components/admin-support-card.tsx:179
+#: app/components/admin-support-card.tsx:181
 msgid "Wrong code. {attemptsLeft} tries left."
 msgstr "الرمز خاطئ. بقيت {attemptsLeft} محاولات."
 

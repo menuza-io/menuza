@@ -619,6 +619,10 @@ msgstr "{dayLabel} opens"
 msgid "{dayName}: {people} people scheduled, {open} open shifts. Open this day."
 msgstr "{dayName}: {people} people scheduled, {open} open shifts. Open this day."
 
+#: app/components/billing/past-due-card.tsx:115
+msgid "{days, plural, one {It has been # day.} other {It has been # days.}}"
+msgstr "{days, plural, one {It has been # day.} other {It has been # days.}}"
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:814
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:826
 msgid "{days} days"
@@ -2804,6 +2808,10 @@ msgstr "Any voice type"
 msgid "Anyone with this link can see the job and apply."
 msgstr "Anyone with this link can see the job and apply."
 
+#: app/components/billing/cancel-request-form.tsx:221
+msgid "Anything else we should know? (optional)"
+msgstr "Anything else we should know? (optional)"
+
 #: app/components/staff/onboarding/onboarding-labels.ts:29
 msgid "Anything else you need done, like handing over a uniform."
 msgstr "Anything else you need done, like handing over a uniform."
@@ -3286,6 +3294,7 @@ msgstr ""
 msgid "B&W"
 msgstr "B&W"
 
+#: app/components/billing/cancel-request-form.tsx:300
 #: app/components/hiring/job-editor.tsx:398
 #: app/components/kiosk/kiosk-screens.tsx:264
 #: app/components/kiosk/kiosk-screens.tsx:495
@@ -3312,6 +3321,10 @@ msgstr "Back to applicants"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:102
 msgid "Back to automations"
 msgstr ""
+
+#: app/components/billing/cancel-request-form.tsx:86
+msgid "Back to billing"
+msgstr "Back to billing"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:137
 msgid "Back to blocks"
@@ -3401,6 +3414,10 @@ msgstr "Before transferring, the agent asks if it may text the caller a link the
 #: app/components/hiring/job-editor.tsx:803
 msgid "Before you can publish"
 msgstr "Before you can publish"
+
+#: app/components/billing/cancel-request-form.tsx:235
+msgid "Before you go"
+msgstr "Before you go"
 
 #: app/components/phone-agent/agent-details.tsx:131
 msgid "Behind the scenes"
@@ -3908,6 +3925,10 @@ msgstr "Can edit teammate notes"
 msgid "Can ship"
 msgstr "Can ship"
 
+#: app/components/billing/cancel-request-form.tsx:200
+msgid "Can you tell us more?"
+msgstr "Can you tell us more?"
+
 #: app/components/phone-agent/phrase-fields.tsx:99
 msgid "Can't text that number"
 msgstr "Can't text that number"
@@ -3924,7 +3945,7 @@ msgstr "Can't text that number"
 #: app/components/dashboard/dashboard-name-dialog.tsx:149
 #: app/components/dashboard/dashboard-options-menu.tsx:78
 #: app/components/form-actions.tsx:27
-#: app/components/help/help-dialog.tsx:244
+#: app/components/help/help-dialog.tsx:243
 #: app/components/hiring/decline-dialog.tsx:164
 #: app/components/hiring/hire-dialog.tsx:311
 #: app/components/hiring/interview-dialog.tsx:279
@@ -4026,9 +4047,22 @@ msgstr ""
 msgid "Cancel editing"
 msgstr ""
 
+#: app/utils/billing/cancel-request-labels.ts:18
+msgid "Cancel everything"
+msgstr "Cancel everything"
+
 #: app/components/hiring/candidate-parts.tsx:278
 msgid "Cancel interview"
 msgstr "Cancel interview"
+
+#: app/components/billing/change-request-card.tsx:38
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:154
+msgid "Cancel or downgrade"
+msgstr "Cancel or downgrade"
+
+#: app/components/billing/cancel-request-form.tsx:304
+msgid "Cancel or downgrade request"
+msgstr "Cancel or downgrade request"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:399
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:429
@@ -4043,6 +4077,10 @@ msgstr "Cancel reply"
 #: app/components/my-schedule/requests-view.tsx:312
 msgid "Cancel request"
 msgstr "Cancel request"
+
+#: app/utils/billing/cancel-request-labels.ts:14
+msgid "Cancel some locations"
+msgstr "Cancel some locations"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:406
 msgid "Cancel this order?"
@@ -4368,6 +4406,10 @@ msgstr "Check it over"
 msgid "Check out our new summer menu"
 msgstr ""
 
+#: app/utils/billing/cancel-request-labels.ts:55
+msgid "Check the form: choose what you want to do, a reason, and confirm."
+msgstr "Check the form: choose what you want to do, a reason, and confirm."
+
 #: app/components/phone-agent/settings-page.tsx:139
 msgid "Check the format of this value."
 msgstr "Check the format of this value."
@@ -4550,7 +4592,7 @@ msgstr "Choose a position."
 msgid "Choose a request to read the thread."
 msgstr "Choose a request to read the thread."
 
-#: app/components/help/help-dialog.tsx:95
+#: app/components/help/help-dialog.tsx:94
 msgid "Choose a restaurant first, then contact support."
 msgstr "Choose a restaurant first, then contact support."
 
@@ -4655,6 +4697,10 @@ msgstr "Choose how overtime is counted before saving."
 #: app/utils/staffing/staff-errors.ts:33
 msgid "Choose how overtime is counted for people who work at more than one workplace."
 msgstr "Choose how overtime is counted for people who work at more than one workplace."
+
+#: app/utils/billing/cancel-request-labels.ts:59
+msgid "Choose locations that belong to this organization."
+msgstr "Choose locations that belong to this organization."
 
 #: app/components/phone-agent/test-call-panel.tsx:519
 msgid "Choose one"
@@ -5020,6 +5066,10 @@ msgstr "Closes on"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:744
 msgid "Closing"
 msgstr "Closing"
+
+#: app/utils/billing/cancel-request-labels.ts:44
+msgid "Closing for good"
+msgstr "Closing for good"
 
 #: app/components/phone-agent/business-details-section.tsx:236
 #: app/components/phone-agent/settings-page.tsx:155
@@ -5412,7 +5462,7 @@ msgstr "Contact phone"
 msgid "Contact sales"
 msgstr ""
 
-#: app/components/help/help-dialog.tsx:83
+#: app/components/help/help-dialog.tsx:82
 #: app/routes/_app+/$orgSlug_+/support.tsx:200
 #: app/routes/organizations+/create.tsx:1405
 msgid "Contact support"
@@ -7021,6 +7071,10 @@ msgstr "Does not expire"
 msgid "Does not work at this workplace"
 msgstr "Does not work at this workplace"
 
+#: app/utils/billing/cancel-request-labels.ts:48
+msgid "Doing it in house"
+msgstr "Doing it in house"
+
 #: app/components/settings/cards/organization/site-card.tsx:496
 msgid "Domain"
 msgstr ""
@@ -7113,9 +7167,17 @@ msgstr "Download staff backup"
 msgid "Download the PDF"
 msgstr "Download the PDF"
 
+#: app/components/billing/cancel-request-form.tsx:246
+msgid "Download what you may want to keep. Nothing is deleted when you send this request."
+msgstr "Download what you may want to keep. Nothing is deleted when you send this request."
+
 #: app/components/settings/cards/privacy-card.tsx:46
 msgid "Download your data"
 msgstr ""
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:143
+msgid "Download your menu"
+msgstr "Download your menu"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:297
 msgid "draft"
@@ -7708,6 +7770,10 @@ msgstr "End of day"
 #~ msgid "End of the call"
 #~ msgstr "End of the call"
 
+#: app/utils/billing/cancel-request-labels.ts:19
+msgid "End the subscription for the whole organization."
+msgstr "End the subscription for the whole organization."
+
 #: app/components/hiring/job-labels.ts:52
 msgid "Ended"
 msgstr "Ended"
@@ -8254,6 +8320,18 @@ msgstr "Export CSV"
 msgid "Export data"
 msgstr ""
 
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:144
+msgid "Export your customer list"
+msgstr "Export your customer list"
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:145
+msgid "Export your reports"
+msgstr "Export your reports"
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:146
+msgid "Export your website"
+msgstr "Export your website"
+
 #: app/components/staff/labor/labor-page.tsx:187
 #: app/components/staff/timesheets/timesheets-page.tsx:504
 msgid "Exported {count} rows."
@@ -8313,6 +8391,10 @@ msgstr ""
 #: app/routes/mock-payments+/dashboard.tsx:186
 msgid "Failed ({lastStatus})"
 msgstr "Failed ({lastStatus})"
+
+#: app/components/billing/past-due-card.tsx:183
+msgid "Failed on {when}."
+msgstr "Failed on {when}."
 
 #: app/routes/_auth+/login.tsx:491
 msgid "Failed to authenticate with passkey: {errorMessage}"
@@ -8421,6 +8503,10 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.tsx:275
 msgid "Failed to trigger test automation"
 msgstr ""
+
+#: app/components/billing/past-due-card.tsx:179
+msgid "Failed with {brand} ending {last4} on {when}."
+msgstr "Failed with {brand} ending {last4} on {when}."
 
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:324
 msgid "Fallback"
@@ -8977,6 +9063,10 @@ msgstr "Go there"
 msgid "Go to"
 msgstr ""
 
+#: app/components/billing/past-due-banner.tsx:26
+msgid "Go to billing"
+msgstr "Go to billing"
+
 #: app/routes/_app+/$orgSlug_+/dashboards+/$dashboardId.tsx:234
 msgid "Go to Home"
 msgstr "Go to Home"
@@ -9120,6 +9210,10 @@ msgstr "Handed to the business line"
 #: app/components/phone-agent/flow-editor/flow-meta.ts:76
 msgid "Hang up"
 msgstr "Hang up"
+
+#: app/utils/billing/cancel-request-labels.ts:51
+msgid "Hard to use"
+msgstr "Hard to use"
 
 #: app/components/dashboard/share-dashboard-dialog.tsx:196
 msgid "Has access"
@@ -9327,6 +9421,7 @@ msgstr "Hiring: someone applied for a job"
 msgid "Hiring…"
 msgstr "Hiring…"
 
+#: app/components/billing/past-due-card.tsx:166
 #: app/components/hiring/candidate-sheet.tsx:361
 #: app/components/staff/timesheets/card-history.tsx:133
 msgid "History"
@@ -9470,7 +9565,7 @@ msgstr "How can I help?"
 msgid "How can I implement this?"
 msgstr ""
 
-#: app/components/help/help-dialog.tsx:150
+#: app/components/help/help-dialog.tsx:149
 msgid "How can we help?"
 msgstr "How can we help?"
 
@@ -9529,13 +9624,29 @@ msgstr "I agree"
 msgid "I agree to the Terms of Service and Privacy Policy"
 msgstr ""
 
+#: app/utils/billing/cancel-request-labels.ts:30
+msgid "I am closing or it is seasonal"
+msgstr "I am closing or it is seasonal"
+
+#: app/utils/billing/cancel-request-labels.ts:31
+msgid "I am switching to something else"
+msgstr "I am switching to something else"
+
 #: app/components/my-schedule/shift-change-sheet.tsx:162
 msgid "I cannot work it"
 msgstr "I cannot work it"
 
-#: app/components/help/help-dialog.tsx:126
+#: app/utils/billing/cancel-request-labels.ts:39
+msgid "I found something cheaper"
+msgstr "I found something cheaper"
+
+#: app/components/help/help-dialog.tsx:125
 msgid "I have a question"
 msgstr "I have a question"
+
+#: app/components/billing/cancel-request-form.tsx:292
+msgid "I understand, send the request"
+msgstr "I understand, send the request"
 
 #: app/components/settings/cards/organization/danger-zone-card.tsx:121
 msgid "I'll not be able to access the organization and its data anymore"
@@ -9815,6 +9926,7 @@ msgstr "Instantly enable Stripe (mock)"
 #: app/components/settings/cards/organization/integrations-card.tsx:101
 #: app/components/workspace-breadcrumb.tsx:65
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1035
+#: app/utils/billing/cancel-request-labels.ts:42
 msgid "Integrations"
 msgstr ""
 
@@ -9982,6 +10094,10 @@ msgstr ""
 #: app/components/staff/onboarding/certificate-form.tsx:112
 msgid "Issued"
 msgstr "Issued"
+
+#: app/utils/billing/cancel-request-labels.ts:28
+msgid "It costs too much"
+msgstr "It costs too much"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:257
 msgid "It could not be completed or was cancelled, so the full amount went back to the card you paid with. It can take a few days to show."
@@ -10204,6 +10320,10 @@ msgstr "Keep waiting"
 #: app/components/staff/schedule/templates-dialog.tsx:293
 msgid "Keep who works each shift"
 msgstr "Keep who works each shift"
+
+#: app/utils/billing/cancel-request-labels.ts:23
+msgid "Keep your restaurant and switch to a plan that costs less."
+msgstr "Keep your restaurant and switch to a plan that costs less."
 
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1444
 msgid "Keeps original indexing"
@@ -11696,6 +11816,10 @@ msgstr "Move task {position} up"
 msgid "Move to"
 msgstr "Move to"
 
+#: app/utils/billing/cancel-request-labels.ts:22
+msgid "Move to a smaller plan"
+msgstr "Move to a smaller plan"
+
 #: app/components/hiring/applicant-labels.ts:93
 msgid "Moved"
 msgstr "Moved"
@@ -11712,6 +11836,10 @@ msgstr "Moved back into the pipeline, to {to}"
 #: app/components/hiring/candidate-parts.tsx:417
 msgid "Moved from {from} to {to}"
 msgstr "Moved from {from} to {to}"
+
+#: app/utils/billing/cancel-request-labels.ts:47
+msgid "Moving to another platform"
+msgstr "Moving to another platform"
 
 #: app/components/settings/cards/security-card.tsx:160
 msgid "Multi-factor authentication"
@@ -11747,7 +11875,7 @@ msgstr "My schedule"
 msgid "My schedule link"
 msgstr "My schedule link"
 
-#: app/components/help/help-dialog.tsx:240
+#: app/components/help/help-dialog.tsx:239
 msgid "My support requests"
 msgstr "My support requests"
 
@@ -11825,6 +11953,10 @@ msgstr ""
 #: app/components/settings/cards/organization/integrations-card.tsx:139
 msgid "Need an integration but don't see it here?"
 msgstr ""
+
+#: app/components/billing/change-request-card.tsx:41
+msgid "Need to stop a location, end your subscription or move to a smaller plan? Send a request here. It takes effect at the end of your billing period."
+msgstr "Need to stop a location, end your subscription or move to a smaller plan? Send a request here. It takes effect at the end of your billing period."
 
 #: app/utils/staffing/schedule-errors.ts:73
 msgid "Needs a look"
@@ -12079,6 +12211,10 @@ msgstr "Next period"
 #: app/components/my-schedule/my-schedule-page.tsx:167
 msgid "Next shift: {upcomingDay}, <0>{upcomingRange}</0>"
 msgstr "Next shift: {upcomingDay}, <0>{upcomingRange}</0>"
+
+#: app/components/billing/past-due-card.tsx:190
+msgid "Next try {nextTry}."
+msgstr "Next try {nextTry}."
 
 #: app/components/staff/schedule/schedule-toolbar.tsx:111
 msgid "Next week"
@@ -12369,6 +12505,10 @@ msgstr "No invitation sent: email is turned off"
 #: app/components/hiring/candidate-parts.tsx:444
 msgid "No invitation sent: no email on file"
 msgstr "No invitation sent: no email on file"
+
+#: app/components/billing/past-due-card.tsx:154
+msgid "No invoice is open any more. Refresh in a moment, the banner goes once the payment is recorded."
+msgstr "No invoice is open any more. Refresh in a moment, the banner goes once the payment is recorded."
 
 #: app/components/settings/cards/organization/invoices-card.tsx:97
 msgid "No invoices found"
@@ -12955,6 +13095,10 @@ msgstr "Not eligible"
 msgid "Not eligible for rehire."
 msgstr "Not eligible for rehire."
 
+#: app/utils/billing/cancel-request-labels.ts:38
+msgid "Not enough sales to justify it"
+msgstr "Not enough sales to justify it"
+
 #: app/components/staff/labor/labor-overview.tsx:486
 msgid "Not entered"
 msgstr "Not entered"
@@ -13173,6 +13317,14 @@ msgstr "Nothing has been charged yet."
 #: app/components/staff/onboarding/onboarding-tab.tsx:212
 msgid "Nothing has been set up for this person."
 msgstr "Nothing has been set up for this person."
+
+#: app/components/billing/change-request-card.tsx:90
+msgid "Nothing has changed. It takes effect at the end of your billing period."
+msgstr "Nothing has changed. It takes effect at the end of your billing period."
+
+#: app/components/billing/change-request-card.tsx:85
+msgid "Nothing has changed. It takes effect on {date}, the end of your billing period."
+msgstr "Nothing has changed. It takes effect on {date}, the end of your billing period."
 
 #: app/components/ui/notification-bell.tsx:319
 msgid "Nothing here yet!"
@@ -13893,6 +14045,10 @@ msgstr "Order of {date}"
 msgid "Order prints"
 msgstr "Order prints"
 
+#: app/utils/billing/cancel-request-labels.ts:40
+msgid "Ordering features"
+msgstr "Ordering features"
+
 #: app/components/print/print-order-labels.ts:51
 msgid "Ordering this print also needs permission to see its QR codes."
 msgstr "Ordering this print also needs permission to see its QR codes."
@@ -14279,6 +14435,10 @@ msgstr ""
 msgid "Password login is disabled because your organization \"{orgName}\" requires SSO."
 msgstr ""
 
+#: app/components/billing/past-due-card.tsx:104
+msgid "Past due"
+msgstr "Past due"
+
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:245
 msgid "Paste a list or choose a CSV file. You review it next."
 msgstr "Paste a list or choose a CSV file. You review it next."
@@ -14385,6 +14545,14 @@ msgstr "Pay week"
 msgid "Payment"
 msgstr "Payment"
 
+#: app/components/billing/past-due-card.tsx:102
+msgid "Payment failed"
+msgstr "Payment failed"
+
+#: app/components/billing/past-due-banner.tsx:20
+msgid "Payment failed. Update your payment method."
+msgstr "Payment failed. Update your payment method."
+
 #: app/utils/print/print-notifications.ts:24
 #: app/utils/print/print-notifications.ts:47
 msgid "Payment is confirmed. Submission to the printer is pending. You can cancel until production starts."
@@ -14402,6 +14570,7 @@ msgstr "Payment mock"
 msgid "Payment not finished"
 msgstr "Payment not finished"
 
+#: app/components/billing/past-due-card.tsx:229
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:230
 msgid "Payment received"
 msgstr "Payment received"
@@ -15989,6 +16158,10 @@ msgstr "Relationship"
 msgid "Relaxed"
 msgstr "Relaxed"
 
+#: app/utils/billing/cancel-request-labels.ts:50
+msgid "Reliability"
+msgstr "Reliability"
+
 #: app/components/phone-agent/settings-page.tsx:411
 #: app/components/staff/labor-policy-editor.tsx:1087
 msgid "Reload"
@@ -16382,7 +16555,7 @@ msgstr "Reply…"
 msgid "Report"
 msgstr "Report"
 
-#: app/components/help/help-dialog.tsx:81
+#: app/components/help/help-dialog.tsx:80
 msgid "Report a problem"
 msgstr "Report a problem"
 
@@ -16398,12 +16571,17 @@ msgstr "Report templates"
 #: app/components/command-menu.tsx:89
 #: app/components/roles/tenant-role-access-manager.tsx:171
 #: app/components/workspace-breadcrumb.tsx:17
+#: app/utils/billing/cancel-request-labels.ts:41
 msgid "Reports"
 msgstr ""
 
 #: app/components/dashboard/report-block-options.tsx:70
 msgid "Reports you save on the Reports page appear here."
 msgstr "Reports you save on the Reports page appear here."
+
+#: app/components/billing/change-request-card.tsx:53
+msgid "Request a change"
+msgstr "Request a change"
 
 #: app/components/staff/schedule/time-off-page.tsx:162
 msgid "Request approved."
@@ -16612,6 +16790,10 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:399
 msgid "Retry failed accounts"
 msgstr "Retry failed accounts"
+
+#: app/components/billing/past-due-card.tsx:141
+msgid "Retry payment"
+msgstr "Retry payment"
 
 #: app/components/staff/schedule/templates-dialog.tsx:83
 msgid "Reuse a pattern of shifts week after week."
@@ -17336,7 +17518,7 @@ msgstr "Scheduled vs actual hours and clock-ins"
 msgid "Screening"
 msgstr "Screening"
 
-#: app/components/help/help-dialog.tsx:163
+#: app/components/help/help-dialog.tsx:162
 msgid "Screenshot (optional)"
 msgstr "Screenshot (optional)"
 
@@ -17496,6 +17678,10 @@ msgstr ""
 #: app/components/hiring/job-labels.ts:21
 msgid "Seasonal"
 msgstr "Seasonal"
+
+#: app/utils/billing/cancel-request-labels.ts:45
+msgid "Seasonal: I will be back"
+msgstr "Seasonal: I will be back"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:625
 msgid "Second language"
@@ -17749,8 +17935,12 @@ msgstr "Selected members have direct access."
 msgid "Sell one product on your public site. The platform keeps {SHOP_PLATFORM_FEE_PERCENT}% and the rest is paid out to you."
 msgstr "Sell one product on your public site. The platform keeps {SHOP_PLATFORM_FEE_PERCENT}% and the rest is paid out to you."
 
+#: app/utils/billing/cancel-request-labels.ts:46
+msgid "Selling the business"
+msgstr "Selling the business"
+
 #: ../../packages/ai/src/components/ai-chat.tsx:1133
-#: app/components/help/help-dialog.tsx:247
+#: app/components/help/help-dialog.tsx:246
 #: app/components/home-prompt.tsx:373
 #: app/components/my-schedule/availability-sheet.tsx:203
 msgid "Send"
@@ -17811,6 +18001,7 @@ msgstr ""
 msgid "Send reply"
 msgstr "Send reply"
 
+#: app/components/billing/cancel-request-form.tsx:297
 #: app/components/my-schedule/shift-change-sheet.tsx:264
 #: app/components/my-schedule/time-off-sheet.tsx:230
 msgid "Send request"
@@ -17835,6 +18026,10 @@ msgstr "Send to Canva"
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:165
 msgid "Sending message"
 msgstr ""
+
+#: app/components/billing/cancel-request-form.tsx:278
+msgid "Sending this request cancels nothing today. Menuza support will follow up, and you can withdraw the request any time before then."
+msgstr "Sending this request cancels nothing today. Menuza support will follow up, and you can withdraw the request any time before then."
 
 #: app/components/print/artwork-labels.ts:16
 msgid "Sending to Canva needs PDF rendering, which is not set up here."
@@ -17902,7 +18097,7 @@ msgstr "sent later"
 msgid "Sent to {formatted}"
 msgstr "Sent to {formatted}"
 
-#: app/components/help/help-dialog.tsx:64
+#: app/components/help/help-dialog.tsx:63
 msgid "Sent to Menuza support"
 msgstr "Sent to Menuza support"
 
@@ -17925,6 +18120,10 @@ msgstr ""
 #: app/components/note/integration-controls.tsx:306
 msgid "Service"
 msgstr ""
+
+#: app/utils/billing/cancel-request-labels.ts:32
+msgid "Service or reliability"
+msgstr "Service or reliability"
 
 #: app/components/settings/cards/sessions-card.tsx:229
 msgid "Session Details"
@@ -18593,7 +18792,19 @@ msgstr "Someone else changed this time card. Reload it to see their changes, the
 msgid "Someone on your team already has this email or phone number. Check the team list before hiring."
 msgstr "Someone on your team already has this email or phone number. Check the team list before hiring."
 
-#: app/components/help/help-dialog.tsx:135
+#: app/utils/billing/cancel-request-labels.ts:33
+msgid "Something else"
+msgstr "Something else"
+
+#: app/utils/billing/cancel-request-labels.ts:43
+msgid "Something else is missing"
+msgstr "Something else is missing"
+
+#: app/utils/billing/cancel-request-labels.ts:29
+msgid "Something I need is missing"
+msgstr "Something I need is missing"
+
+#: app/components/help/help-dialog.tsx:134
 msgid "Something is broken"
 msgstr "Something is broken"
 
@@ -18968,6 +19179,10 @@ msgstr "Still clocked in"
 msgid "Stop"
 msgstr "Stop"
 
+#: app/utils/billing/cancel-request-labels.ts:15
+msgid "Stop billing for the locations you choose. The rest stays as it is."
+msgstr "Stop billing for the locations you choose. The rest stays as it is."
+
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:168
 msgid "Stop generation"
 msgstr ""
@@ -19054,7 +19269,7 @@ msgstr ""
 msgid "Subject"
 msgstr ""
 
-#: app/components/help/help-dialog.tsx:141
+#: app/components/help/help-dialog.tsx:140
 msgid "Subject (optional)"
 msgstr "Subject (optional)"
 
@@ -19147,6 +19362,7 @@ msgid "Super Admin"
 msgstr ""
 
 #: app/routes/_app+/$orgSlug_+/support.tsx:187
+#: app/utils/billing/cancel-request-labels.ts:49
 msgid "Support"
 msgstr "Support"
 
@@ -19277,6 +19493,10 @@ msgstr "Take me to settings"
 #: app/components/home-prompt.tsx:57
 msgid "Take me to the page where I can invite team members to my organization."
 msgstr "Take me to the page where I can invite team members to my organization."
+
+#: app/components/billing/cancel-request-form.tsx:243
+msgid "Take your data with you first"
+msgstr "Take your data with you first"
 
 #: app/components/phone-agent/test-call-sheet.tsx:105
 msgid "Talk to your agent from this browser and use the dial pad to press keys. Test calls use the same call flow, rules, and business details as real calls and appear in Calls marked as tests."
@@ -19412,9 +19632,13 @@ msgstr ""
 msgid "Tell us more about your organization"
 msgstr ""
 
-#: app/components/help/help-dialog.tsx:87
+#: app/components/help/help-dialog.tsx:86
 msgid "Tell us what you need. We already have the page you are on, so you do not have to explain where you were."
 msgstr "Tell us what you need. We already have the page you are on, so you do not have to explain where you were."
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:157
+msgid "Tell us what you want to change and why. This is a request: it takes effect at the end of your billing period."
+msgstr "Tell us what you want to change and why. This is a request: it takes effect at the end of your billing period."
 
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.terminate.tsx:110
 msgid "Tell us why and when. You confirm on the next step."
@@ -19597,6 +19821,10 @@ msgstr "Text these numbers"
 #: app/components/hiring/applicant-labels.ts:69
 msgid "Thank them"
 msgstr "Thank them"
+
+#: app/components/billing/past-due-card.tsx:232
+msgid "Thank you. Your subscription is paid up."
+msgstr "Thank you. Your subscription is paid up."
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:149
 msgid "Thanks for calling {BUSINESS_TOKEN}."
@@ -19904,7 +20132,7 @@ msgstr "The amount could not be read."
 msgid "The API key will expire on this date. Leave unchecked for no expiration."
 msgstr ""
 
-#: app/components/help/help-dialog.tsx:203
+#: app/components/help/help-dialog.tsx:202
 msgid "The app version"
 msgstr "The app version"
 
@@ -19955,6 +20183,10 @@ msgstr "The Canva page must be this size. Bleed around it is fine (Canva: File, 
 #: app/components/staff/timesheets/card-sheet.tsx:431
 msgid "The card is removed from the hours. It stays in the history with your reason, and {name} is not paid for it."
 msgstr "The card is removed from the hours. It stays in the history with your reason, and {name} is not paid for it."
+
+#: app/components/billing/past-due-card.tsx:239
+msgid "The card was declined. Update your payment method, then try again."
+msgstr "The card was declined. Update your payment method, then try again."
 
 #: app/components/hiring/job-editor.tsx:794
 msgid "The closing date has passed. Choose a new one."
@@ -20083,7 +20315,7 @@ msgstr "The end has to come after the start."
 msgid "The end time cannot be the same as the start time, and a shift cannot be longer than 25 hours."
 msgstr "The end time cannot be the same as the start time, and a shift cannot be longer than 25 hours."
 
-#: app/components/help/help-dialog.tsx:207
+#: app/components/help/help-dialog.tsx:206
 msgid "The error reference: {errorId}"
 msgstr "The error reference: {errorId}"
 
@@ -20260,7 +20492,7 @@ msgstr "The order could not be completed, so we refunded it in full."
 msgid "The page will not mention pay. Showing a range tends to bring more applications."
 msgstr "The page will not mention pay. Showing a range tends to bring more applications."
 
-#: app/components/help/help-dialog.tsx:200
+#: app/components/help/help-dialog.tsx:199
 msgid "The page you are on: {path}"
 msgstr "The page you are on: {path}"
 
@@ -20281,6 +20513,10 @@ msgstr ""
 msgid "The path on your old site that visitors or search engines request."
 msgstr "The path on your old site that visitors or search engines request."
 
+#: app/components/billing/past-due-card.tsx:253
+msgid "The payment did not go through"
+msgstr "The payment did not go through"
+
 #: app/routes/_app+/$orgSlug_+/staff+/_index.tsx:22
 msgid "The people who work at your organization: roster, time clock, schedule, and hiring."
 msgstr "The people who work at your organization: roster, time clock, schedule, and hiring."
@@ -20300,6 +20536,10 @@ msgstr "The percentages need to add up to 100."
 #: app/components/media-library/photo-studio-dialog.tsx:201
 msgid "The photo could not be generated. Try again."
 msgstr "The photo could not be generated. Try again."
+
+#: app/utils/billing/cancel-request-labels.ts:37
+msgid "The price is too high for us"
+msgstr "The price is too high for us"
 
 #: app/components/print/artwork-labels.ts:18
 msgid "The print file could not be made. Try again shortly."
@@ -20337,11 +20577,11 @@ msgstr "The schedule compares the orders you usually get each hour with the peop
 msgid "The schedule is not available right now"
 msgstr "The schedule is not available right now"
 
-#: app/components/help/help-dialog.tsx:222
+#: app/components/help/help-dialog.tsx:221
 msgid "The screenshot could not be used. Use a PNG, JPEG or WebP of 4 MB or less."
 msgstr "The screenshot could not be used. Use a PNG, JPEG or WebP of 4 MB or less."
 
-#: app/components/help/help-dialog.tsx:174
+#: app/components/help/help-dialog.tsx:173
 msgid "The screenshot must be 4 MB or smaller."
 msgstr "The screenshot must be 4 MB or smaller."
 
@@ -20522,6 +20762,10 @@ msgstr "There are no shifts to save. Add some shifts to this week first."
 msgid "There is already a request waiting on this shift."
 msgstr "There is already a request waiting on this shift."
 
+#: app/utils/billing/cancel-request-labels.ts:56
+msgid "There is no active subscription to change."
+msgstr "There is no active subscription to change."
+
 #: app/utils/staffing/labor-errors.ts:36
 msgid "There is no Date column."
 msgstr "There is no Date column."
@@ -20541,6 +20785,10 @@ msgstr "There is no Net sales column."
 #: app/components/dashboard/share-dashboard-dialog.tsx:158
 msgid "There is no one else in this organization to share with."
 msgstr "There is no one else in this organization to share with."
+
+#: app/utils/billing/cancel-request-labels.ts:60
+msgid "There is no smaller plan to move to."
+msgstr "There is no smaller plan to move to."
 
 #: app/utils/staffing/schedule-errors.ts:18
 msgid "There is nothing new to publish this week."
@@ -21153,6 +21401,10 @@ msgstr "This shift would be flagged for review as too long."
 msgid "This submission doesn’t include an email address. You can review its details, but an email reply isn’t available."
 msgstr "This submission doesn’t include an email address. You can review its details, but an email reply isn’t available."
 
+#: app/components/billing/past-due-card.tsx:245
+msgid "This subscription is not past due."
+msgstr "This subscription is not past due."
+
 #: app/components/website/link-inspector.tsx:600
 msgid "This tab"
 msgstr ""
@@ -21172,6 +21424,10 @@ msgstr "This tablet is not ready yet. Ask a manager."
 #: app/components/kiosk/kiosk-pair.tsx:28
 msgid "This tablet was disconnected"
 msgstr "This tablet was disconnected"
+
+#: app/components/billing/cancel-request-form.tsx:265
+msgid "This takes effect on {cutoff}, the end of your billing period. Until then everything keeps working and you are not charged anything extra."
+msgstr "This takes effect on {cutoff}, the end of your billing period. Until then everything keeps working and you are not charged anything extra."
 
 #: app/components/media-library/photo-studio-dialog.tsx:766
 msgid "This usually takes 10 to 30 seconds per photo."
@@ -21847,6 +22103,14 @@ msgstr "Try another style"
 msgid "Try different filters."
 msgstr "Try different filters."
 
+#: app/components/billing/past-due-card.tsx:216
+msgid "Trying your payment method"
+msgstr "Trying your payment method"
+
+#: app/components/billing/past-due-card.tsx:141
+msgid "Trying…"
+msgstr "Trying…"
+
 #: app/components/phone-agent/business-details-section.tsx:25
 msgid "Tuesday"
 msgstr "Tuesday"
@@ -22107,6 +22371,10 @@ msgstr "Unpaid break (minutes)"
 msgid "Unpaid break taken off"
 msgstr "Unpaid break taken off"
 
+#: app/components/billing/past-due-card.tsx:132
+msgid "Unpaid invoice"
+msgstr "Unpaid invoice"
+
 #: app/components/my-schedule/requests-view.tsx:82
 #: app/components/my-schedule/time-off-sheet.tsx:155
 #: app/components/staff/schedule/time-off-sheet.tsx:31
@@ -22222,6 +22490,10 @@ msgstr ""
 #: app/components/roles/tenant-role-access-manager.tsx:148
 msgid "Update organization name, slug, and general preferences."
 msgstr "Update organization name, slug, and general preferences."
+
+#: app/components/billing/past-due-card.tsx:201
+msgid "Update payment method"
+msgstr "Update payment method"
 
 #: app/components/settings/cards/profile-photo.tsx:25
 msgid "Update Profile Photo"
@@ -22805,6 +23077,10 @@ msgstr "View team notes"
 msgid "View team schedule"
 msgstr "View team schedule"
 
+#: app/components/billing/past-due-card.tsx:211
+msgid "View the invoice"
+msgstr "View the invoice"
+
 #: app/components/roles/tenant-role-access-manager.tsx:358
 msgid "View time cards"
 msgstr "View time cards"
@@ -23020,6 +23296,10 @@ msgstr "We are unable to authenticate your payment method. Please choose a diffe
 msgid "We could not approve this print"
 msgstr "We could not approve this print"
 
+#: app/components/billing/past-due-card.tsx:108
+msgid "We could not charge your payment method for your subscription. Your plan stays on while you fix it."
+msgstr "We could not charge your payment method for your subscription. Your plan stays on while you fix it."
+
 #: app/components/staff/region-staff-guard.tsx:130
 msgid "We could not check how many staff records there are, so assume there are some."
 msgstr "We could not check how many staff records there are, so assume there are some."
@@ -23127,6 +23407,10 @@ msgstr "We could not load availability. Try again."
 msgid "We could not load plan pricing right now. You can still manage an existing subscription from the customer portal."
 msgstr "We could not load plan pricing right now. You can still manage an existing subscription from the customer portal."
 
+#: app/components/billing/past-due-card.tsx:147
+msgid "We could not load the invoice right now. You can still update your payment method."
+msgstr "We could not load the invoice right now. You can still update your payment method."
+
 #: app/components/staff/schedule/month-view.tsx:113
 msgid "We could not load the month. Try again."
 msgstr "We could not load the month. Try again."
@@ -23155,6 +23439,10 @@ msgstr "We could not load your templates. Try again."
 msgid "We could not price this order"
 msgstr "We could not price this order"
 
+#: app/components/billing/past-due-card.tsx:247
+msgid "We could not reach the payment provider. Try again shortly."
+msgstr "We could not reach the payment provider. Try again shortly."
+
 #: app/utils/staffing/staff-errors.ts:52
 msgid "We could not reach the staff service. Check your connection."
 msgstr "We could not reach the staff service. Check your connection."
@@ -23162,6 +23450,14 @@ msgstr "We could not reach the staff service. Check your connection."
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:78
 msgid "We could not read that file."
 msgstr "We could not read that file."
+
+#: app/components/billing/cancel-request-form.tsx:271
+msgid "We could not read your billing date right now, so we cannot send the request. Try again in a moment."
+msgstr "We could not read your billing date right now, so we cannot send the request. Try again in a moment."
+
+#: app/utils/billing/cancel-request-labels.ts:57
+msgid "We could not read your billing date right now. Try again in a moment."
+msgstr "We could not read your billing date right now. Try again in a moment."
 
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:235
 msgid "We could not record your acceptance."
@@ -23179,9 +23475,13 @@ msgstr "We could not save the time zone. Try again."
 msgid "We could not save this print"
 msgstr "We could not save this print"
 
-#: app/components/help/help-dialog.tsx:227
+#: app/components/help/help-dialog.tsx:226
 msgid "We could not send that. Check the message and try again."
 msgstr "We could not send that. Check the message and try again."
+
+#: app/components/billing/cancel-request-form.tsx:116
+msgid "We could not send the request"
+msgstr "We could not send the request"
 
 #: app/components/staff/pin-panel.tsx:55
 msgid "We do not keep a copy, so it cannot be looked up later. Give it to them now, then press Done."
@@ -23200,7 +23500,7 @@ msgstr ""
 msgid "We just sent you a text with a link to our website."
 msgstr "We just sent you a text with a link to our website."
 
-#: app/components/help/help-dialog.tsx:212
+#: app/components/help/help-dialog.tsx:211
 msgid "We never attach a guest's name, phone, email or order."
 msgstr "We never attach a guest's name, phone, email or order."
 
@@ -23228,11 +23528,11 @@ msgstr "We will email {email} a link to create a login. They join as a member, w
 msgid "We will email {email} a link to create a login. They join as a member, without access to staff or pay data. This is optional; they can clock in with a PIN either way."
 msgstr "We will email {email} a link to create a login. They join as a member, without access to staff or pay data. This is optional; they can clock in with a PIN either way."
 
-#: app/components/help/help-dialog.tsx:65
+#: app/components/help/help-dialog.tsx:64
 msgid "We will reply under Support and by email."
 msgstr "We will reply under Support and by email."
 
-#: app/components/help/help-dialog.tsx:191
+#: app/components/help/help-dialog.tsx:190
 msgid "We will send with your message"
 msgstr "We will send with your message"
 
@@ -23385,7 +23685,7 @@ msgstr "What does it pay?"
 msgid "What else should I know?"
 msgstr ""
 
-#: app/components/help/help-dialog.tsx:148
+#: app/components/help/help-dialog.tsx:147
 msgid "What happened, and what did you expect?"
 msgstr "What happened, and what did you expect?"
 
@@ -23397,7 +23697,7 @@ msgstr "What is it called"
 msgid "What is the job?"
 msgstr "What is the job?"
 
-#: app/components/help/help-dialog.tsx:117
+#: app/components/help/help-dialog.tsx:116
 msgid "What is this about"
 msgstr "What is this about"
 
@@ -23457,6 +23757,10 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/website+/forms.new.tsx:119
 msgid "What would you like to collect?"
 msgstr "What would you like to collect?"
+
+#: app/components/billing/cancel-request-form.tsx:126
+msgid "What would you like to do?"
+msgstr "What would you like to do?"
 
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:52
 msgid "What would you like to know?"
@@ -23604,6 +23908,10 @@ msgstr "Whether online tips may be shared depends on where you operate. Delivery
 msgid "Which breaks people take, and whether a missing one is flagged."
 msgstr "Which breaks people take, and whether a missing one is flagged."
 
+#: app/components/billing/cancel-request-form.tsx:151
+msgid "Which locations?"
+msgstr "Which locations?"
+
 #: app/components/staff/schedule/scope-picker.tsx:44
 #: app/components/staff/schedule/scope-picker.tsx:51
 msgid "Which shifts"
@@ -23697,6 +24005,10 @@ msgstr "Why are you adding this?"
 msgid "Why are you changing this?"
 msgstr "Why are you changing this?"
 
+#: app/components/billing/cancel-request-form.tsx:175
+msgid "Why?"
+msgstr "Why?"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:262
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:322
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:324
@@ -23710,6 +24022,14 @@ msgstr "Will redirect to"
 #: app/components/print/print-labels.ts:19
 msgid "Window sticker"
 msgstr "Window sticker"
+
+#: app/components/billing/cancel-request-form.tsx:82
+msgid "Withdraw it on the billing page if you want to send a new one."
+msgstr "Withdraw it on the billing page if you want to send a new one."
+
+#: app/components/billing/change-request-card.tsx:100
+msgid "Withdraw request"
+msgstr "Withdraw request"
 
 #: app/components/hiring/applicant-labels.ts:57
 msgid "Withdrew their application"
@@ -23946,6 +24266,14 @@ msgstr "You already have {MAX_TRAINING_RULES} rules, the most allowed. Delete on
 msgid "You already have a lot of requests waiting. Wait for a manager to answer, or cancel one."
 msgstr "You already have a lot of requests waiting. Wait for a manager to answer, or cancel one."
 
+#: app/components/billing/cancel-request-form.tsx:79
+msgid "You already have a request open"
+msgstr "You already have a request open"
+
+#: app/utils/billing/cancel-request-labels.ts:58
+msgid "You already have a request open. Withdraw it first to send a new one."
+msgstr "You already have a request open. Withdraw it first to send a new one."
+
 #: app/utils/kiosk/kiosk-messages.ts:62
 msgid "You are already clocked in."
 msgstr "You are already clocked in."
@@ -24025,6 +24353,10 @@ msgstr ""
 #: app/routes/mcp+/authorize.tsx:464
 msgid "You can revoke this access at any time from your MCP settings page. The access token will expire in 1 hour."
 msgstr ""
+
+#: app/components/billing/past-due-card.tsx:243
+msgid "You can try again in about a minute."
+msgstr "You can try again in about a minute."
 
 #: app/components/staff/labor-policy-editor.tsx:1063
 msgid "You can view these rules but not change them."
@@ -24391,7 +24723,11 @@ msgstr "Your remaining setup steps."
 msgid "Your reply"
 msgstr "Your reply"
 
-#: app/components/help/help-dialog.tsx:195
+#: app/components/billing/change-request-card.tsx:70
+msgid "Your request is with us"
+msgstr "Your request is with us"
+
+#: app/components/help/help-dialog.tsx:194
 msgid "Your restaurant and the place you were working in"
 msgstr "Your restaurant and the place you were working in"
 
