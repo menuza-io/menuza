@@ -573,7 +573,7 @@ msgstr "{count, plural, one {You've sent several codes recently. Try again in # 
 msgid "{count} need follow-up"
 msgstr "{count} need follow-up"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:348
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:370
 msgid "{count} of {limit} templates"
 msgstr "{count} of {limit} templates"
 
@@ -2236,7 +2236,7 @@ msgstr ""
 msgid "Add meal break"
 msgstr "Add meal break"
 
-#: app/components/app-sidebar.tsx:655
+#: app/components/app-sidebar.tsx:658
 msgid "Add members"
 msgstr ""
 
@@ -3120,7 +3120,7 @@ msgstr ""
 msgid "API Keys"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:682
+#: app/components/app-sidebar.tsx:685
 msgid "App header"
 msgstr "App header"
 
@@ -3615,7 +3615,7 @@ msgstr ""
 msgid "B&W"
 msgstr "B&W"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:217
+#: ../../packages/marketing/src/components/email/email-templates.tsx:239
 #: app/components/billing/cancel-request-form.tsx:300
 #: app/components/hiring/job-editor.tsx:398
 #: app/components/kiosk/kiosk-screens.tsx:264
@@ -3941,7 +3941,7 @@ msgstr ""
 msgid "Broadcasts & automations"
 msgstr "Broadcasts & automations"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:296
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:317
 msgid "Broadcasts and automations already made from it keep their design."
 msgstr "Broadcasts and automations already made from it keep their design."
 
@@ -4376,7 +4376,7 @@ msgstr "Can't text that number"
 #: app/components/website/translate-provider.tsx:258
 #: app/routes/_app+/$orgSlug_+/customers.tsx:830
 #: app/routes/_app+/$orgSlug_+/marketing+/print.new.tsx:213
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:276
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:297
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:478
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1103
 #: app/routes/_app+/$orgSlug_+/media.tsx:2634
@@ -5467,7 +5467,7 @@ msgid "Clocked out, {firstName}"
 msgstr "Clocked out, {firstName}"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
-#: ../../packages/marketing/src/components/email/email-templates.tsx:329
+#: ../../packages/marketing/src/components/email/email-templates.tsx:350
 #: app/components/chat/chat-group-settings-dialog.tsx:181
 #: app/components/hiring/job-editor.tsx:923
 #: app/components/kiosk/kiosk-chrome.tsx:255
@@ -5476,7 +5476,7 @@ msgstr "Clocked out, {firstName}"
 #: app/components/staff/kiosk-manager.tsx:792
 #: app/components/staff/timesheets/card-sheet.tsx:275
 #: app/components/website/hero-video-maker.tsx:464
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:244
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:262
 #: app/routes/_app+/$orgSlug_+/media.tsx:2582
 msgid "Close"
 msgstr ""
@@ -7150,8 +7150,8 @@ msgstr ""
 #: app/components/staff/schedule/templates-dialog.tsx:250
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:473
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:194
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:218
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:310
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:236
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:332
 #: app/routes/_app+/$orgSlug_+/media.tsx:2597
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1053
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1128
@@ -7365,7 +7365,7 @@ msgstr "Delete this popup?"
 msgid "Delete this post?"
 msgstr "Delete this post?"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:293
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:314
 msgid "Delete this template?"
 msgstr "Delete this template?"
 
@@ -7458,7 +7458,7 @@ msgstr "Deselect all"
 msgid "Design"
 msgstr "Design"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:341
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:363
 msgid "Design an email, then choose Templates, Save this design as a template."
 msgstr "Design an email, then choose Templates, Save this design as a template."
 
@@ -7973,7 +7973,7 @@ msgid "Due today"
 msgstr "Due today"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:453
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:209
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:226
 msgid "Duplicate"
 msgstr ""
 
@@ -9810,12 +9810,12 @@ msgstr "Get a domain"
 msgid "Get a new price"
 msgstr "Get a new price"
 
-#: app/components/app-sidebar.tsx:647
+#: app/components/app-sidebar.tsx:650
 msgid "Get chrome extension"
 msgstr ""
 
 #: app/components/app-sidebar.tsx:167
-#: app/components/app-sidebar.tsx:662
+#: app/components/app-sidebar.tsx:665
 #: app/components/help/help-context.tsx:52
 msgid "Get help"
 msgstr ""
@@ -9852,7 +9852,7 @@ msgid "Give away {when}"
 msgstr "Give away {when}"
 
 #: app/components/app-sidebar.tsx:175
-#: app/components/app-sidebar.tsx:670
+#: app/components/app-sidebar.tsx:673
 #: app/components/core/feedback-modal.tsx:69
 msgid "Give feedback"
 msgstr ""
@@ -11251,7 +11251,7 @@ msgstr "Keep editing"
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:1023
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:186
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:363
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:304
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:325
 msgid "Keep it"
 msgstr "Keep it"
 
@@ -14031,7 +14031,7 @@ msgstr "No sales guide"
 msgid "No sales to compare"
 msgstr "No sales to compare"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:259
+#: ../../packages/marketing/src/components/email/email-templates.tsx:281
 msgid "No saved templates yet. Design an email, then choose Save as template."
 msgstr "No saved templates yet. Design an email, then choose Save as template."
 
@@ -14096,7 +14096,7 @@ msgstr "No tags yet"
 msgid "No teammates available"
 msgstr "No teammates available"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:339
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:361
 msgid "No templates yet"
 msgstr "No templates yet"
 
@@ -16322,7 +16322,7 @@ msgid "Pick a field to add to your form."
 msgstr "Pick a field to add to your form."
 
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:188
-#: ../../packages/marketing/src/components/email/email-templates.tsx:243
+#: ../../packages/marketing/src/components/email/email-templates.tsx:265
 msgid "Pick a layout, then customize the blocks."
 msgstr "Pick a layout, then customize the blocks."
 
@@ -16829,7 +16829,7 @@ msgstr "Pressing 0 won't reach anyone until you set a staff phone number above."
 
 #: app/components/social/post-composer.tsx:361
 #: app/components/staff/schedule/recommend-dialog.tsx:241
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:187
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:202
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:686
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6335
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:857
@@ -17999,8 +17999,8 @@ msgid "Removing…"
 msgstr "Removing…"
 
 #: app/components/dashboard/dashboard-options-menu.tsx:132
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:200
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:283
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:217
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:304
 msgid "Rename"
 msgstr "Rename"
 
@@ -18008,7 +18008,7 @@ msgstr "Rename"
 msgid "Rename dashboard"
 msgstr "Rename dashboard"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:254
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:272
 msgid "Rename template"
 msgstr "Rename template"
 
@@ -18789,7 +18789,7 @@ msgstr "Save and update proof"
 msgid "Save as copy"
 msgstr "Save as copy"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:184
+#: ../../packages/marketing/src/components/email/email-templates.tsx:203
 msgid "Save as template"
 msgstr "Save as template"
 
@@ -18884,7 +18884,7 @@ msgstr "Save record"
 #~ msgid "Save settings"
 #~ msgstr "Save settings"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:226
+#: ../../packages/marketing/src/components/email/email-templates.tsx:248
 #: app/components/staff/onboarding/template-editor.tsx:94
 #: app/components/staff/schedule/templates-dialog.tsx:305
 msgid "Save template"
@@ -18906,7 +18906,7 @@ msgstr ""
 msgid "Save these codes now!"
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:326
+#: ../../packages/marketing/src/components/email/email-templates.tsx:347
 msgid "Save this design as a template"
 msgstr "Save this design as a template"
 
@@ -18970,7 +18970,7 @@ msgstr "Saved."
 msgid "Saved. It is on your home page now."
 msgstr "Saved. It is on your home page now."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:187
+#: ../../packages/marketing/src/components/email/email-templates.tsx:206
 msgid "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
 msgstr "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
 
@@ -19336,7 +19336,7 @@ msgstr "Search your Canva designs"
 msgid "Search..."
 msgstr ""
 
-#: app/components/app-sidebar.tsx:721
+#: app/components/app-sidebar.tsx:724
 msgid "Search…"
 msgstr "Search…"
 
@@ -20847,7 +20847,7 @@ msgstr "Start from a few words"
 msgid "Start from a past week. Shifts keep their people when they can work them, and open up when they cannot."
 msgstr "Start from a past week. Shifts keep their people when they can work them, and open up when they cannot."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:234
+#: ../../packages/marketing/src/components/email/email-templates.tsx:256
 #: app/components/roles/tenant-role-access-manager.tsx:701
 msgid "Start from a template"
 msgstr "Start from a template"
@@ -20920,7 +20920,7 @@ msgstr "Started checkout"
 msgid "Starter checklist"
 msgstr "Starter checklist"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:288
+#: ../../packages/marketing/src/components/email/email-templates.tsx:310
 msgid "Starters"
 msgstr "Starters"
 
@@ -21554,10 +21554,10 @@ msgstr "Tell your team"
 msgid "Tells them the position has been filled."
 msgstr "Tells them the position has been filled."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:195
+#: ../../packages/marketing/src/components/email/email-templates.tsx:214
 #: app/components/staff/onboarding/template-editor.tsx:101
 #: app/components/staff/schedule/templates-dialog.tsx:280
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:259
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:277
 msgid "Template name"
 msgstr "Template name"
 
@@ -21573,7 +21573,7 @@ msgstr "Template saved."
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:280
 #: app/components/app-sidebar.tsx:350
 #: app/components/staff/schedule/templates-dialog.tsx:80
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:332
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:354
 msgid "Templates"
 msgstr "Templates"
 
@@ -23247,7 +23247,7 @@ msgstr "This is not available for your account yet."
 msgid "This is not available on this tablet."
 msgstr "This is not available on this tablet."
 
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:229
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:247
 msgid "This is the layout only. Names and other details fill in when you use it."
 msgstr "This is the layout only. Names and other details fill in when you use it."
 
@@ -23529,7 +23529,7 @@ msgstr "This recording is no longer available."
 msgid "This removes the message for everyone in the channel. This can't be undone."
 msgstr "This removes the message for everyone in the channel. This can't be undone."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:238
+#: ../../packages/marketing/src/components/email/email-templates.tsx:260
 msgid "This replaces the blocks you have now with a copy of the template."
 msgstr "This replaces the blocks you have now with a copy of the template."
 
@@ -26120,8 +26120,8 @@ msgstr "Week"
 msgid "Week starts on"
 msgstr "Week starts on"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:202
-#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:266
+#: ../../packages/marketing/src/components/email/email-templates.tsx:224
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:287
 msgid "Weekly newsletter"
 msgstr "Weekly newsletter"
 
@@ -27441,9 +27441,13 @@ msgstr "Your restaurant's name"
 msgid "Your S3 credentials will be encrypted and stored securely. However, we recommend using IAM credentials with minimal required permissions (read/write access to the specific bucket only)."
 msgstr ""
 
+#: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:356
+msgid "Your saved email layouts. Start a broadcast from one in the email designer."
+msgstr "Your saved email layouts. Start a broadcast from one in the email designer."
+
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:334
-msgid "Your saved email layouts. Start a broadcast or an automation email from one in the email designer."
-msgstr "Your saved email layouts. Start a broadcast or an automation email from one in the email designer."
+#~ msgid "Your saved email layouts. Start a broadcast or an automation email from one in the email designer."
+#~ msgstr "Your saved email layouts. Start a broadcast or an automation email from one in the email designer."
 
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:211
 msgid "Your saved templates"
@@ -27513,7 +27517,7 @@ msgstr "Your team will see channels here once you create one. Members open chat 
 msgid "Your team, time clock, schedule, and hiring tools will appear here as they become available."
 msgstr "Your team, time clock, schedule, and hiring tools will appear here as they become available."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:255
+#: ../../packages/marketing/src/components/email/email-templates.tsx:277
 msgid "Your templates"
 msgstr "Your templates"
 

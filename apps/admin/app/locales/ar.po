@@ -726,7 +726,7 @@ msgstr "الحجم المتوسط"
 msgid "Awaiting line verification"
 msgstr "بانتظار التحقق من الخط"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:217
+#: ../../packages/marketing/src/components/email/email-templates.tsx:239
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:167
 msgid "Back"
 msgstr "رجوع"
@@ -1044,7 +1044,7 @@ msgid "Client Secret"
 msgstr "سر العميل"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
-#: ../../packages/marketing/src/components/email/email-templates.tsx:329
+#: ../../packages/marketing/src/components/email/email-templates.tsx:350
 msgid "Close"
 msgstr "إغلاق"
 
@@ -2882,7 +2882,7 @@ msgstr "لا توجد تعليقات حديثة"
 msgid "No requests."
 msgstr "لا توجد طلبات."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:259
+#: ../../packages/marketing/src/components/email/email-templates.tsx:281
 msgid "No saved templates yet. Design an email, then choose Save as template."
 msgstr "لا توجد قوالب محفوظة بعد. صمّم رسالة بريد إلكتروني، ثم اختر «حفظ كقالب»."
 
@@ -3331,7 +3331,7 @@ msgid "Pick a block to add to your email."
 msgstr "اختر كتلة لإضافتها إلى بريدك."
 
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:188
-#: ../../packages/marketing/src/components/email/email-templates.tsx:243
+#: ../../packages/marketing/src/components/email/email-templates.tsx:265
 msgid "Pick a layout, then customize the blocks."
 msgstr "اختر تخطيطًا ثم خصّص الكتل."
 
@@ -4011,7 +4011,7 @@ msgstr "المبيعات لكل ساعة عمل"
 msgid "Save"
 msgstr "حفظ"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:184
+#: ../../packages/marketing/src/components/email/email-templates.tsx:203
 msgid "Save as template"
 msgstr "حفظ كقالب"
 
@@ -4036,7 +4036,7 @@ msgstr "حفظ السياسة"
 msgid "Save retention"
 msgstr "حفظ سياسة الاحتفاظ"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:226
+#: ../../packages/marketing/src/components/email/email-templates.tsx:248
 msgid "Save template"
 msgstr "حفظ القالب"
 
@@ -4044,7 +4044,7 @@ msgstr "حفظ القالب"
 msgid "Save the automation first before running test triggers."
 msgstr "احفظ الأتمتة أولاً قبل تشغيل محفّزات الاختبار."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:326
+#: ../../packages/marketing/src/components/email/email-templates.tsx:347
 msgid "Save this design as a template"
 msgstr "حفظ هذا التصميم كقالب"
 
@@ -4060,7 +4060,7 @@ msgstr "تم الحفظ: {item}"
 msgid "Saved."
 msgstr "تم الحفظ."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:187
+#: ../../packages/marketing/src/components/email/email-templates.tsx:206
 msgid "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
 msgstr "يحفظ هذا التخطيط للمرة القادمة. يحتفظ القالب بالكتل فقط: دون جمهور أو قسيمة أو جدولة."
 
@@ -4484,7 +4484,7 @@ msgstr "تاريخ البداية"
 #~ msgid "Start Date"
 #~ msgstr "تاريخ البداية"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:234
+#: ../../packages/marketing/src/components/email/email-templates.tsx:256
 msgid "Start from a template"
 msgstr "البدء من قالب"
 
@@ -4500,7 +4500,7 @@ msgstr "بدء النقل"
 msgid "Start with a template"
 msgstr "ابدأ بقالب"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:288
+#: ../../packages/marketing/src/components/email/email-templates.tsx:310
 msgid "Starters"
 msgstr "قوالب جاهزة"
 
@@ -4710,7 +4710,7 @@ msgstr "الفريق"
 msgid "Team member"
 msgstr "عضو الفريق"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:195
+#: ../../packages/marketing/src/components/email/email-templates.tsx:214
 msgid "Template name"
 msgstr "اسم القالب"
 
@@ -4956,7 +4956,7 @@ msgstr "يجري تغيير هذا الطلب الآن. حدّث الصفحة و
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "تنطبق هذه السياسة على جميع القنوات والرسائل المباشرة والمحادثات الجماعية في هذه المؤسسة. يمكن لمسؤولي المنصة فقط تغييرها."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:238
+#: ../../packages/marketing/src/components/email/email-templates.tsx:260
 msgid "This replaces the blocks you have now with a copy of the template."
 msgstr "سيؤدي هذا إلى استبدال الكتل الحالية بنسخة من القالب."
 
@@ -5431,7 +5431,7 @@ msgstr "تحذيرات"
 msgid "We use cookies to enhance your experience, analyze site traffic and deliver personalized content."
 msgstr "نستخدم ملفات تعريف الارتباط لتحسين تجربتك وتحليل حركة المرور على الموقع وتقديم محتوى مخصص."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:202
+#: ../../packages/marketing/src/components/email/email-templates.tsx:224
 msgid "Weekly newsletter"
 msgstr "النشرة الأسبوعية"
 
@@ -5575,6 +5575,6 @@ msgstr "ردك"
 msgid "Your saved templates"
 msgstr "قوالبك المحفوظة"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:255
+#: ../../packages/marketing/src/components/email/email-templates.tsx:277
 msgid "Your templates"
 msgstr "قوالبك"

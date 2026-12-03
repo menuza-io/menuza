@@ -585,6 +585,9 @@ function OrganizationSidebar({
 						if (subItem.url.includes('/marketing/automations')) {
 							return canReadAutomations
 						}
+						if (subItem.url.includes('/marketing/templates')) {
+							return canReadCampaigns || canReadAutomations
+						}
 						if (subItem.url.includes('/marketing/social')) {
 							return canReadCampaigns
 						}

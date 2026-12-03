@@ -214,4 +214,45 @@ describe('saved email templates', () => {
 			}),
 		).toEqual({ ok: false, error: 'template_not_found' })
 	})
+
+	it('treats names that differ only by non-ASCII case as the same', async () => {
+		const { organizationId, userId } = await setup()
+		const base = { organizationId, userId, blocks: JSON.stringify(blocks()) }
+		expect((await createEmailTemplate({ ...base, name: 'Été' })).ok).toBe(true)
+		expect(await createEmailTemplate({ ...base, name: 'été' })).toEqual({
+			ok: false,
+			error: 'template_name_taken',
+		})
+	})
+
+	it('answers not found for another organization even when the name is taken', async () => {
+		const a = await setup()
+		const b = await setup()
+		const base = { blocks: JSON.stringify(blocks()) }
+		const saved = await createEmailTemplate({ ...a, ...base, name: 'Mine' })
+		await createEmailTemplate({ ...b, ...base, name: 'Newsletter' })
+		if (!saved.ok) throw new Error('setup')
+		expect(
+			await renameEmailTemplate({
+				organizationId: b.organizationId,
+				id: saved.value.id,
+				name: 'Newsletter',
+			}),
+		).toEqual({ ok: false, error: 'template_not_found' })
+	})
+
+	it('keeps finding a free copy name past the twentieth copy', async () => {
+		const { organizationId, userId } = await setup()
+		const base = { organizationId, userId, blocks: JSON.stringify(blocks()) }
+		const first = await createEmailTemplate({ ...base, name: 'Newsletter' })
+		if (!first.ok) throw new Error('setup')
+		for (let i = 0; i < 22; i++) {
+			const copy = await duplicateEmailTemplate({
+				organizationId,
+				userId,
+				id: first.value.id,
+			})
+			expect(copy.ok).toBe(true)
+		}
+	})
 })

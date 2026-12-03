@@ -726,7 +726,7 @@ msgstr ""
 msgid "Awaiting line verification"
 msgstr "Awaiting line verification"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:217
+#: ../../packages/marketing/src/components/email/email-templates.tsx:239
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:167
 msgid "Back"
 msgstr ""
@@ -1044,7 +1044,7 @@ msgid "Client Secret"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
-#: ../../packages/marketing/src/components/email/email-templates.tsx:329
+#: ../../packages/marketing/src/components/email/email-templates.tsx:350
 msgid "Close"
 msgstr ""
 
@@ -2882,7 +2882,7 @@ msgstr ""
 msgid "No requests."
 msgstr "No requests."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:259
+#: ../../packages/marketing/src/components/email/email-templates.tsx:281
 msgid "No saved templates yet. Design an email, then choose Save as template."
 msgstr "No saved templates yet. Design an email, then choose Save as template."
 
@@ -3331,7 +3331,7 @@ msgid "Pick a block to add to your email."
 msgstr "Pick a block to add to your email."
 
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:188
-#: ../../packages/marketing/src/components/email/email-templates.tsx:243
+#: ../../packages/marketing/src/components/email/email-templates.tsx:265
 msgid "Pick a layout, then customize the blocks."
 msgstr "Pick a layout, then customize the blocks."
 
@@ -4011,7 +4011,7 @@ msgstr "Sales per labor hour"
 msgid "Save"
 msgstr "Save"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:184
+#: ../../packages/marketing/src/components/email/email-templates.tsx:203
 msgid "Save as template"
 msgstr "Save as template"
 
@@ -4036,7 +4036,7 @@ msgstr ""
 msgid "Save retention"
 msgstr "Save retention"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:226
+#: ../../packages/marketing/src/components/email/email-templates.tsx:248
 msgid "Save template"
 msgstr "Save template"
 
@@ -4044,7 +4044,7 @@ msgstr "Save template"
 msgid "Save the automation first before running test triggers."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:326
+#: ../../packages/marketing/src/components/email/email-templates.tsx:347
 msgid "Save this design as a template"
 msgstr "Save this design as a template"
 
@@ -4060,7 +4060,7 @@ msgstr "Saved: {item}"
 msgid "Saved."
 msgstr "Saved."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:187
+#: ../../packages/marketing/src/components/email/email-templates.tsx:206
 msgid "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
 msgstr "Saves this layout for next time. A template keeps the blocks only: no audience, coupon or schedule."
 
@@ -4484,7 +4484,7 @@ msgstr "Start date"
 #~ msgid "Start Date"
 #~ msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:234
+#: ../../packages/marketing/src/components/email/email-templates.tsx:256
 msgid "Start from a template"
 msgstr "Start from a template"
 
@@ -4500,7 +4500,7 @@ msgstr "Start transfer"
 msgid "Start with a template"
 msgstr "Start with a template"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:288
+#: ../../packages/marketing/src/components/email/email-templates.tsx:310
 msgid "Starters"
 msgstr "Starters"
 
@@ -4710,7 +4710,7 @@ msgstr ""
 msgid "Team member"
 msgstr "Team member"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:195
+#: ../../packages/marketing/src/components/email/email-templates.tsx:214
 msgid "Template name"
 msgstr "Template name"
 
@@ -4956,7 +4956,7 @@ msgstr "This order is changing right now. Refresh and try again."
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:238
+#: ../../packages/marketing/src/components/email/email-templates.tsx:260
 msgid "This replaces the blocks you have now with a copy of the template."
 msgstr "This replaces the blocks you have now with a copy of the template."
 
@@ -5431,7 +5431,7 @@ msgstr ""
 msgid "We use cookies to enhance your experience, analyze site traffic and deliver personalized content."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:202
+#: ../../packages/marketing/src/components/email/email-templates.tsx:224
 msgid "Weekly newsletter"
 msgstr "Weekly newsletter"
 
@@ -5575,6 +5575,6 @@ msgstr "Your reply"
 msgid "Your saved templates"
 msgstr "Your saved templates"
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:255
+#: ../../packages/marketing/src/components/email/email-templates.tsx:277
 msgid "Your templates"
 msgstr "Your templates"

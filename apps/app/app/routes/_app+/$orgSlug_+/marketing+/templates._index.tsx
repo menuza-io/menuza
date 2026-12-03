@@ -30,7 +30,7 @@ import {
 import { Input } from '@repo/ui/input'
 import { Label } from '@repo/ui/label'
 import { PageHeader } from '@repo/ui/page-header'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
 	data,
 	useFetcher,
@@ -149,29 +149,38 @@ function TemplateCard({
 	const [name, setName] = useState(template.name)
 	const previewFetcher = useFetcher<{ html?: string }>()
 
+	// The intent of the request in flight, so a finished duplicate never closes
+	// a rename dialog opened meanwhile.
+	const intentRef = useRef('')
+	// A response whose error the operator already dismissed (by editing the name).
+	const [dismissed, setDismissed] = useState<unknown>(null)
+
 	useEffect(() => {
-		if (fetcher.data?.ok) {
-			setRenameOpen(false)
-			setDeleteOpen(false)
-		}
+		if (!fetcher.data?.ok) return
+		if (intentRef.current === 'rename') setRenameOpen(false)
+		if (intentRef.current === 'delete') setDeleteOpen(false)
 	}, [fetcher.data])
 
 	const busy = fetcher.state !== 'idle'
-	const submit = (values: Record<string, string>) =>
+	const submit = (values: Record<string, string>) => {
+		intentRef.current = values.intent ?? ''
+		setDismissed(null)
 		fetcher.submit({ id: template.id, ...values }, { method: 'post' })
+	}
+	const error = dismissed === fetcher.data ? undefined : fetcher.data?.error
 
 	return (
 		<div className="border-border space-y-3 rounded-xl border p-3">
 			<EmailTemplateThumbnail blocks={template.blocks} />
 			<div className="min-w-0">
-				<p className="truncate text-sm font-medium">{template.name}</p>
+				<p className="text-sm font-medium wrap-anywhere">{template.name}</p>
 				<p className="text-muted-foreground text-xs">
 					{new Date(template.updatedAt).toLocaleDateString()}
 				</p>
 			</div>
-			{fetcher.data?.error && !renameOpen ? (
+			{error && !renameOpen ? (
 				<p role="alert" className="text-destructive text-xs">
-					{errorText(fetcher.data.error)}
+					{errorText(error)}
 				</p>
 			) : null}
 			<div className="flex flex-wrap gap-1.5">
@@ -198,8 +207,10 @@ function TemplateCard({
 							type="button"
 							size="sm"
 							variant="outline"
+							disabled={busy}
 							onClick={() => {
 								setName(template.name)
+								setDismissed(fetcher.data)
 								setRenameOpen(true)
 							}}
 						>
@@ -219,6 +230,7 @@ function TemplateCard({
 							size="sm"
 							variant="outline"
 							className="text-destructive"
+							disabled={busy}
 							onClick={() => setDeleteOpen(true)}
 						>
 							<Trans>Delete</Trans>
@@ -230,7 +242,7 @@ function TemplateCard({
 			<Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
 				<DialogContent className="gap-3 sm:max-w-2xl">
 					<DialogHeader>
-						<DialogTitle>{template.name}</DialogTitle>
+						<DialogTitle className="wrap-anywhere">{template.name}</DialogTitle>
 						<DialogDescription>
 							<Trans>
 								This is the layout only. Names and other details fill in when
@@ -268,12 +280,15 @@ function TemplateCard({
 							id={`rename-${template.id}`}
 							value={name}
 							maxLength={80}
-							onChange={(event) => setName(event.target.value)}
+							onChange={(event) => {
+								setName(event.target.value)
+								setDismissed(fetcher.data)
+							}}
 							placeholder={_(msg`Weekly newsletter`)}
 						/>
-						{fetcher.data?.error ? (
+						{error ? (
 							<p role="alert" className="text-destructive text-sm">
-								{errorText(fetcher.data.error)}
+								{errorText(error)}
 							</p>
 						) : null}
 					</div>
@@ -311,6 +326,7 @@ function TemplateCard({
 						</AlertDialogCancel>
 						<AlertDialogAction
 							variant="destructive"
+							disabled={busy}
 							onClick={() => submit({ intent: 'delete' })}
 						>
 							<Trans>Delete</Trans>
@@ -337,7 +353,7 @@ export default function TemplatesIndexRoute() {
 			<PageHeader
 				title={_(msg`Templates`)}
 				description={_(
-					msg`Your saved email layouts. Start a broadcast or an automation email from one in the email designer.`,
+					msg`Your saved email layouts. Start a broadcast from one in the email designer.`,
 				)}
 			/>
 			{templates.length === 0 ? (

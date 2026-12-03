@@ -18,7 +18,7 @@ import {
 import { Icon } from '@repo/ui/icon'
 import { Input } from '@repo/ui/input'
 import { Label } from '@repo/ui/label'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFetcher } from 'react-router'
 
 import { EmailPreview } from './email-preview.tsx'
@@ -136,11 +136,27 @@ export function EmailTemplatesDialog({
 	const [mode, setMode] = useState<Mode>('pick')
 	const [name, setName] = useState('')
 	const handledRef = useRef<unknown>(null)
+	// Built once per mount: new block ids on every render would re-request every
+	// starter thumbnail's preview in a loop.
+	const starters = useMemo(
+		() =>
+			EMAIL_BLOCK_TEMPLATES.filter((starter) => starter.blocks.length > 0).map(
+				(starter) => ({
+					id: starter.id,
+					label: starter.label,
+					blocks: buildEmailTemplateBlocks(starter.id),
+				}),
+			),
+		[],
+	)
+	// A response whose error the operator already dismissed (by editing the name).
+	const [dismissedResult, setDismissedResult] = useState<unknown>(null)
 
 	useEffect(() => {
 		if (!open) return
 		setMode('pick')
 		setName('')
+		setDismissedResult(actionFetcher.data)
 		listFetcher.load(endpoint)
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- load once per open
 	}, [open, endpoint])
@@ -160,7 +176,10 @@ export function EmailTemplatesDialog({
 
 	const saved = listFetcher.data?.templates ?? []
 	const busy = actionFetcher.state !== 'idle'
-	const error = actionFetcher.data?.error
+	const error =
+		dismissedResult === actionFetcher.data
+			? undefined
+			: actionFetcher.data?.error
 
 	const startSaved = (id: string) =>
 		actionFetcher.submit(
@@ -198,7 +217,10 @@ export function EmailTemplatesDialog({
 								id="email-template-name"
 								value={name}
 								maxLength={80}
-								onChange={(event) => setName(event.target.value)}
+								onChange={(event) => {
+									setName(event.target.value)
+									setDismissedResult(actionFetcher.data)
+								}}
 								placeholder={_(msg`Weekly newsletter`)}
 							/>
 							{error ? (
@@ -288,20 +310,20 @@ export function EmailTemplatesDialog({
 									<Trans>Starters</Trans>
 								</h3>
 								<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-									{EMAIL_BLOCK_TEMPLATES.filter(
-										(starter) => starter.blocks.length > 0,
-									).map((starter) => (
+									{starters.map((starter) => (
 										<button
 											key={starter.id}
 											type="button"
+											disabled={busy}
 											onClick={() => {
+												// Fresh block ids on every use, never the thumbnail's own blocks.
 												onApply(buildEmailTemplateBlocks(starter.id))
 												onOpenChange(false)
 											}}
 											className="border-border hover:bg-muted/50 focus-visible:ring-ring space-y-2 rounded-xl border p-2 text-start outline-none focus-visible:ring-2"
 										>
 											<EmailTemplateThumbnail
-												blocks={buildEmailTemplateBlocks(starter.id)}
+												blocks={starter.blocks}
 												previewEndpoint={previewEndpoint}
 											/>
 											<span className="block truncate text-sm font-medium">

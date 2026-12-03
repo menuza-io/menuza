@@ -14,8 +14,7 @@ export function resolveBlockImageUrls(
 		if (
 			block.type === 'image' &&
 			typeof block.config?.url === 'string' &&
-			!block.config.url.startsWith('http://') &&
-			!block.config.url.startsWith('https://')
+			!/^https?:\/\//i.test(block.config.url)
 		) {
 			return {
 				...block,

@@ -10,7 +10,6 @@ import {
 	desc,
 	eq,
 	MarketingEmailTemplate,
-	sql,
 } from '@repo/database'
 import {
 	EMAIL_TEMPLATE_LIMIT,
@@ -88,21 +87,30 @@ function isUniqueNameError(error: unknown) {
 	return /UNIQUE constraint failed/i.test(text)
 }
 
+/** Case-folded, Unicode-normalized key: "Été" and "été" are the same name. */
+function nameKey(name: string) {
+	return name.normalize('NFC').toLowerCase()
+}
+
+async function takenNameKeys(organizationId: string, exceptId?: string) {
+	const rows = await db
+		.select({
+			id: MarketingEmailTemplate.id,
+			name: MarketingEmailTemplate.name,
+		})
+		.from(MarketingEmailTemplate)
+		.where(eq(MarketingEmailTemplate.organizationId, organizationId))
+	return new Set(
+		rows.filter((row) => row.id !== exceptId).map((row) => nameKey(row.name)),
+	)
+}
+
 async function nameTaken(
 	organizationId: string,
 	name: string,
 	exceptId?: string,
 ) {
-	const rows = await db
-		.select({ id: MarketingEmailTemplate.id })
-		.from(MarketingEmailTemplate)
-		.where(
-			and(
-				eq(MarketingEmailTemplate.organizationId, organizationId),
-				sql`lower(${MarketingEmailTemplate.name}) = lower(${name})`,
-			),
-		)
-	return rows.some((row) => row.id !== exceptId)
+	return (await takenNameKeys(organizationId, exceptId)).has(nameKey(name))
 }
 
 export async function listEmailTemplates(
@@ -150,6 +158,20 @@ export async function createEmailTemplate(input: {
 				createdById: input.userId,
 			})
 			.returning()
+		// Two concurrent saves can both pass the count above: re-check after the
+		// insert and take this one back when it went over the cap.
+		if (row) {
+			const [{ total: after } = { total: 0 }] = await db
+				.select({ total: count() })
+				.from(MarketingEmailTemplate)
+				.where(eq(MarketingEmailTemplate.organizationId, input.organizationId))
+			if (after > EMAIL_TEMPLATE_LIMIT) {
+				await db
+					.delete(MarketingEmailTemplate)
+					.where(eq(MarketingEmailTemplate.id, row.id))
+				return fail('template_limit_reached')
+			}
+		}
 		const template = row ? toTemplate(row) : null
 		return template ? { ok: true, value: template } : fail('invalid_blocks')
 	} catch (error) {
@@ -165,6 +187,17 @@ export async function renameEmailTemplate(input: {
 }): Promise<EmailTemplateResult<EmailTemplate>> {
 	const name = cleanName(input.name)
 	if (!name) return fail('invalid_name')
+	const [existing] = await db
+		.select({ id: MarketingEmailTemplate.id })
+		.from(MarketingEmailTemplate)
+		.where(
+			and(
+				eq(MarketingEmailTemplate.id, input.id),
+				eq(MarketingEmailTemplate.organizationId, input.organizationId),
+			),
+		)
+		.limit(1)
+	if (!existing) return fail('template_not_found')
 	if (await nameTaken(input.organizationId, name, input.id)) {
 		return fail('template_name_taken')
 	}
@@ -206,10 +239,13 @@ export async function duplicateEmailTemplate(input: {
 	const blocks = parseTemplateBlocks(source.blocks)
 	if (!blocks) return fail('invalid_blocks')
 
-	// "Name (copy)", then "Name (copy 2)", … within the name limit.
-	for (let attempt = 1; attempt <= 20; attempt++) {
+	// "Name (copy)", then "Name (copy 2)", … the first free one within the
+	// name limit. A concurrent duplicate can still take it: retry on that.
+	const taken = await takenNameKeys(input.organizationId)
+	for (let attempt = 1; attempt <= EMAIL_TEMPLATE_LIMIT + 1; attempt++) {
 		const suffix = attempt === 1 ? ' (copy)' : ` (copy ${attempt})`
 		const name = `${source.name.slice(0, EMAIL_TEMPLATE_NAME_MAX - suffix.length)}${suffix}`
+		if (taken.has(nameKey(name))) continue
 		const created = await createEmailTemplate({
 			organizationId: input.organizationId,
 			userId: input.userId,
