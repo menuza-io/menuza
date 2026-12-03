@@ -469,7 +469,8 @@ describe('a season pause closes public booking for the dates in it (#128)', () =
 			storeHours: hours,
 			seasonClosure: { from: dateAhead(5), until: null },
 		})
-		expect((await availability(2, dateAhead(60))).body.status).toBe('closed')
+		// Inside the booking horizon (60 days; the last day opens at a release time).
+		expect((await availability(2, dateAhead(50))).body.status).toBe('closed')
 	})
 
 	it('no hold can be taken inside the pause', async () => {
