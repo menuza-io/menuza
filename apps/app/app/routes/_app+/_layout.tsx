@@ -68,8 +68,12 @@ export async function loader({
 				})),
 				orgSlug: target.slug,
 			}
-			if (await billingPastDueFor(target.id, userId)) {
-				pastDueOrgSlug = target.slug
+			const pastDue = await billingPastDueFor({
+				userId,
+				organization: target,
+			})
+			if (pastDue) {
+				pastDueOrgSlug = pastDue.orgSlug
 			}
 		}
 	} catch {
