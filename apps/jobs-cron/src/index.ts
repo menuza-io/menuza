@@ -34,6 +34,8 @@ export const JOB_ROUTES: Record<string, readonly string[]> = {
 		'/resources/jobs/mcp-token-cleanup',
 		'/resources/jobs/job-postings-expiry',
 		'/resources/jobs/seat-reconcile',
+		// Daily Search Console fetch.
+		'/resources/jobs/search-console-sync',
 	],
 	'0 4 * * *': [
 		'/resources/jobs/gdpr-erasure',

@@ -138,6 +138,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 			statusCode: r.statusCode,
 			isEnabled: r.isEnabled,
 			hitCount: r.hitCount,
+			source: r.source,
 			lastTriggeredAt: r.lastTriggeredAt
 				? new Date(r.lastTriggeredAt).toISOString()
 				: null,
@@ -629,6 +630,7 @@ type RedirectRecord = {
 	id: string
 	fromPath: string
 	toPath: string
+	source: string
 	statusCode: number
 	isEnabled: boolean
 	hitCount: number
@@ -963,6 +965,15 @@ export default function WebsiteRedirectsRoute() {
 													>
 														{redirect.fromPath}
 													</button>
+													{redirect.source !== 'manual' ? (
+														<Badge
+															variant="secondary"
+															className="ms-2 text-xs"
+															data-testid="redirect-auto-badge"
+														>
+															<Trans>Added automatically</Trans>
+														</Badge>
+													) : null}
 												</TableCell>
 												<TableCell className="font-mono text-sm">
 													<div className="text-muted-foreground flex items-center gap-1.5">

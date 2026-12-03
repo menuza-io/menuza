@@ -46,6 +46,11 @@ export default function WebsiteLayout() {
 							`/${orgSlug}/website/analytics`,
 						),
 					},
+					{
+						label: _(t`SEO`),
+						href: `/${orgSlug}/website/seo`,
+						isActive: location.pathname.includes(`/${orgSlug}/website/seo`),
+					},
 				]
 			: []),
 		...(canReadAnnouncements

@@ -12,6 +12,7 @@ import { NotionProvider } from './notion/provider'
 import { AsanaProvider } from './asana/provider'
 import { TrelloProvider } from './trello/provider'
 import { GitHubProvider } from './github/provider'
+import { GoogleSearchConsoleProvider } from './google-search-console/provider'
 
 /**
  * Initialize and register all available integration providers
@@ -43,6 +44,7 @@ export function initializeProviders(): void {
 
 	// Register GitHub provider
 	providerRegistry.register(new GitHubProvider())
+	providerRegistry.register(new GoogleSearchConsoleProvider())
 
 	// Future providers can be registered here
 	// providerRegistry.register(new TeamsProvider())
@@ -140,4 +142,5 @@ export { NotionProvider }
 export { AsanaProvider }
 export { TrelloProvider }
 export { GitHubProvider }
+export { GoogleSearchConsoleProvider }
 export { providerRegistry } from '../provider'

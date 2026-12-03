@@ -274,6 +274,8 @@ export interface OAuthCallbackParams {
 	 * kept by the app in its signed hand-off record.
 	 */
 	requestTokenSecret?: string
+	/** The callback URL that started the OAuth flow, when the provider requires it on token exchange. */
+	redirectUri?: string
 }
 
 // OAuth state data
@@ -290,7 +292,8 @@ export interface OAuthState {
 export type IntegrationStatus = 'active' | 'inactive' | 'error' | 'expired'
 
 // Integration provider types
-export type ProviderType = 'productivity' | 'ticketing' | 'communication'
+export type ProviderType =
+	'productivity' | 'ticketing' | 'communication' | 'business-profile'
 
 // Integration log entry
 export interface IntegrationLogEntry {

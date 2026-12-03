@@ -2617,6 +2617,16 @@ export const WebsiteRedirect = sqliteTable(
 		fromPath: text().notNull(),
 		toPath: text().notNull(),
 		statusCode: integer().default(301).notNull(),
+		/**
+		 * Who made it: `manual` (Website, Redirects), `page_rename` or
+		 * `page_delete` (added automatically, shown with a badge).
+		 */
+		source: text().default('manual').notNull(),
+		/** The page an automatic redirect was made for; null once it is gone. */
+		pageId: text().references(() => WebsitePage.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
 		isEnabled: integer({ mode: 'boolean' }).default(true).notNull(),
 		hitCount: integer().default(0).notNull(),
 		lastTriggeredAt: integer({ mode: 'timestamp_ms' }),
@@ -2638,6 +2648,7 @@ export const WebsiteRedirect = sqliteTable(
 			table.organizationId,
 			table.isEnabled,
 		),
+		index('WebsiteRedirect_pageId_idx').on(table.pageId),
 	],
 )
 
@@ -2860,6 +2871,11 @@ export const Organization = sqliteTable(
 		 * settings.
 		 */
 		staffingTimeZone: text().default('UTC').notNull(),
+		/** Search engine site verification codes, rendered escaped. */
+		googleSiteVerification: text(),
+		bingSiteVerification: text(),
+		/** IndexNow key, served by Sites at `/<key>.txt`. Generated. */
+		indexNowKey: text(),
 	},
 	(table) => [
 		uniqueIndex('Organization_customDomain_key').on(table.customDomain),
@@ -4660,5 +4676,81 @@ export const OrganizationEmailSender = sqliteTable(
 			.on(table.domain)
 			.where(sql`${table.domain} IS NOT NULL`),
 		index('OrganizationEmailSender_domainStatus_idx').on(table.domainStatus),
+	],
+)
+
+/** Search Console totals per day, aggregate only. */
+export const SearchConsoleDaily = sqliteTable(
+	'SearchConsoleDaily',
+	{
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		date: text().notNull(),
+		clicks: integer().default(0).notNull(),
+		impressions: integer().default(0).notNull(),
+		position: real(),
+	},
+	(table) => [
+		primaryKey({
+			columns: [table.organizationId, table.date],
+			name: 'SearchConsoleDaily_organizationId_date_pk',
+		}),
+	],
+)
+
+/**
+ * Top search queries and pages for the last 28 days, replaced on every
+ * daily fetch. `kind` is `query` or `page`.
+ */
+export const SearchConsoleTop = sqliteTable(
+	'SearchConsoleTop',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		kind: text().notNull(),
+		value: text().notNull(),
+		clicks: integer().default(0).notNull(),
+		impressions: integer().default(0).notNull(),
+		position: real(),
+		fetchedAt: integer({ mode: 'timestamp_ms' }).notNull(),
+	},
+	(table) => [
+		index('SearchConsoleTop_organizationId_kind_idx').on(
+			table.organizationId,
+			table.kind,
+		),
+	],
+)
+
+/** When each URL was last sent to IndexNow: once per URL per hour. */
+export const IndexNowPing = sqliteTable(
+	'IndexNowPing',
+	{
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		url: text().notNull(),
+		lastPingedAt: integer({ mode: 'timestamp_ms' }).notNull(),
+	},
+	(table) => [
+		primaryKey({
+			columns: [table.organizationId, table.url],
+			name: 'IndexNowPing_organizationId_url_pk',
+		}),
 	],
 )

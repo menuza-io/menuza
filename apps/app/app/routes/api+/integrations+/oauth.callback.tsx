@@ -1,6 +1,9 @@
 import { getUserId } from '@repo/auth'
 import { redirectWithToast } from '@repo/common/toast'
-import { handleOAuthCallback } from '@repo/integrations'
+import {
+	handleOAuthCallback,
+	SEARCH_CONSOLE_PROVIDER,
+} from '@repo/integrations'
 import { type LoaderFunctionArgs } from 'react-router'
 import {
 	clearIntegrationOAuthState,
@@ -12,6 +15,7 @@ import {
 	ORG_PERMISSIONS,
 	requireUserWithOrganizationPermission,
 } from '#app/utils/organization/permissions.server.ts'
+import { isSearchConsoleEnabled } from '#app/utils/seo/search-console.server.ts'
 
 /**
  * The OAuth redirect for the note integrations (Slack, Jira, ...). It
@@ -54,17 +58,34 @@ export async function loader(args: LoaderFunctionArgs) {
 	await requireUserWithOrganizationPermission(
 		request,
 		organization.id,
-		ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
+		saved.provider === SEARCH_CONSOLE_PROVIDER
+			? ORG_PERMISSIONS.UPDATE_WEBSITE_ANY
+			: ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
 	)
+
+	if (
+		saved.provider === SEARCH_CONSOLE_PROVIDER &&
+		!(await isSearchConsoleEnabled(organization.id))
+	) {
+		throw new Response('Search Console is not enabled for this organization.', {
+			status: 403,
+			headers: clear,
+		})
+	}
 
 	return handleOAuthCallback(args, {
 		organization,
 		requestTokenSecret: saved.requestTokenSecret,
-		redirectWithToast: (to, toast) =>
-			redirectWithToast(
-				to,
+		redirectWithToast: (to, toast) => {
+			const destination =
+				saved.provider === SEARCH_CONSOLE_PROVIDER && toast.type === 'success'
+					? `/${organization.slug}/website/seo?connected=1`
+					: to
+			return redirectWithToast(
+				destination,
 				{ ...toast, type: toast.type as 'message' | 'success' | 'error' },
 				{ headers: clear },
-			),
+			)
+		},
 	})
 }
