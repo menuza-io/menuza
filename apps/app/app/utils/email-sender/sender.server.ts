@@ -427,6 +427,7 @@ export async function startSenderDomain(input: {
 	const previousToRemove =
 		current.domain && current.providerRef && current.domain !== domain
 			? {
+					domain: current.domain,
 					providerRef: current.providerRef,
 					dataRegion: (current.dataRegion ?? dataRegion) as 'us' | 'ksa',
 				}
@@ -469,6 +470,10 @@ export async function startSenderDomain(input: {
 	}
 	if (previousToRemove) {
 		await client.remove(previousToRemove).catch(() => undefined)
+		await removeRecordsFromZone(
+			input.organization.id,
+			previousToRemove.domain,
+		).catch(() => undefined)
 	}
 	const wroteToZone = await writeRecordsToZone(
 		input.organization.id,
