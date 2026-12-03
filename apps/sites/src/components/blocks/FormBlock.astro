@@ -62,22 +62,10 @@ const activeLocale =
 	'en'
 const defaultLocale =
 	organization?.defaultLocale || Astro.locals.defaultLocale || 'en'
-// Location fields (#239) offer the restaurant's active locations only: they are
-// read from the public menu payload (which lists active locations), so a
-// deactivated location never appears and a form with none left hides the field.
+// Location fields offer an organization's active locations. This template has
+// no locations, so a form with a location field simply hides it.
 const locationFields = form?.fields.filter((field) => field.type === 'location') ?? []
-let activeLocations: FormLocation[] = []
-if (locationFields.length > 0) {
-	const menu = await fetchPublishedSiteMenu({
-		slug: Astro.locals.orgSlug,
-		host: Astro.locals.customHost,
-		lng: Astro.locals.requestedLocale,
-	})
-	activeLocations = (menu?.locations ?? []).map((location) => ({
-		id: location.id,
-		name: pickLocalized(location.name, activeLocale, defaultLocale) || location.name,
-	}))
-}
+const activeLocations: FormLocation[] = []
 const offeredByField = Object.fromEntries(
 	locationFields.map((field) => [field.id, offeredLocations(field, activeLocations)]),
 )
