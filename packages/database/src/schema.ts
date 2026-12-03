@@ -808,10 +808,301 @@ export const Feedback = sqliteTable(
 				onDelete: 'cascade',
 				onUpdate: 'cascade',
 			}),
+		/** `feedback`, `support` or `problem`. */
+		kind: text().default('feedback').notNull(),
+		/** `open`, `waiting_on_you` or `closed` (requests only). */
+		status: text().default('open').notNull(),
+		subject: text(),
+		/** JSON, allowlisted keys only. */
+		context: text(),
+		/** The reference id (trace id) of the error the member came from. */
+		errorId: text(),
+		/** Object key of the one optional screenshot. */
+		screenshotKey: text(),
+		/** The platform contact the request was routed to. */
+		assigneeId: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		lastMessageAt: integer({ mode: 'timestamp_ms' }),
+		/** `member` or `support`: who wrote last. */
+		lastMessageSide: text(),
+		/** When the member last read the thread; null: never. */
+		memberReadAt: integer({ mode: 'timestamp_ms' }),
+		/** When support last read the thread; null: never. */
+		supportReadAt: integer({ mode: 'timestamp_ms' }),
+		closedAt: integer({ mode: 'timestamp_ms' }),
+		closedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
 	},
 	(table) => [
 		index('Feedback_organizationId_idx').on(table.organizationId),
 		index('Feedback_userId_idx').on(table.userId),
+		index('Feedback_organizationId_kind_status_idx').on(
+			table.organizationId,
+			table.kind,
+			table.status,
+		),
+		index('Feedback_assigneeId_status_idx').on(table.assigneeId, table.status),
+		index('Feedback_kind_status_lastMessageAt_idx').on(
+			table.kind,
+			table.status,
+			table.lastMessageAt,
+		),
+	],
+)
+
+/** A reply in a support request's thread. */
+export const FeedbackMessage = sqliteTable(
+	'FeedbackMessage',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		feedbackId: text()
+			.notNull()
+			.references(() => Feedback.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		/** `member` or `support`. */
+		side: text().notNull(),
+		authorId: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		body: text().notNull(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('FeedbackMessage_feedbackId_createdAt_idx').on(
+			table.feedbackId,
+			table.createdAt,
+		),
+	],
+)
+
+/**
+ * Which team member looks after an organization, by role and scope.
+ */
+export const OrganizationAssignment = sqliteTable(
+	'OrganizationAssignment',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		adminUserId: text()
+			.notNull()
+			.references(() => User.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+		/** `launch_specialist`, `account_manager` or `support`. */
+		role: text().notNull(),
+		/** Optional scope location, or null for all. */
+		locationId: text(),
+		scopeKey: text().default('all').notNull(),
+		startedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		endedAt: integer({ mode: 'timestamp_ms' }),
+		assignedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		endedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+	},
+	(table) => [
+		uniqueIndex('OrganizationAssignment_open_key')
+			.on(table.organizationId, table.role, table.scopeKey)
+			.where(sql`${table.endedAt} IS NULL`),
+		index('OrganizationAssignment_adminUserId_endedAt_idx').on(
+			table.adminUserId,
+			table.endedAt,
+		),
+		index('OrganizationAssignment_organizationId_startedAt_idx').on(
+			table.organizationId,
+			table.startedAt,
+		),
+	],
+)
+
+/**
+ * One account event of an organization for the Admin Timeline.
+ */
+export const OrganizationEvent = sqliteTable(
+	'OrganizationEvent',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		locationId: text(),
+		kind: text().notNull(),
+		payload: text().default('{}').notNull(),
+		/** Makes a retried webhook write once. */
+		dedupeKey: text(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('OrganizationEvent_organizationId_createdAt_idx').on(
+			table.organizationId,
+			table.createdAt,
+		),
+		index('OrganizationEvent_organizationId_kind_createdAt_idx').on(
+			table.organizationId,
+			table.kind,
+			table.createdAt,
+		),
+		uniqueIndex('OrganizationEvent_organizationId_dedupeKey_key')
+			.on(table.organizationId, table.dedupeKey)
+			.where(sql`${table.dedupeKey} IS NOT NULL`),
+	],
+)
+
+/** Support's own note on an organization, which can be pinned to the Timeline. Admin only. */
+export const SupportNote = sqliteTable(
+	'SupportNote',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		authorId: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		body: text().notNull(),
+		pinned: integer({ mode: 'boolean' }).default(false).notNull(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('SupportNote_organizationId_pinned_createdAt_idx').on(
+			table.organizationId,
+			table.pinned,
+			table.createdAt,
+		),
+	],
+)
+
+/**
+ * One sign-in code that was sent to an operator or to a contact of theirs.
+ */
+export const SignInCodeDelivery = sqliteTable(
+	'SignInCodeDelivery',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		userId: text().references(() => User.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+		organizationId: text().references(() => Organization.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+		purpose: text().notNull(),
+		channel: text().notNull(),
+		destinationHash: text().notNull(),
+		destinationHint: text().notNull(),
+		provider: text().notNull(),
+		providerMessageId: text(),
+		status: text().default('sent').notNull(),
+		failureReason: text(),
+		lineType: text(),
+		carrier: text(),
+		numberValid: integer({ mode: 'boolean' }),
+		lookedUpAt: integer({ mode: 'timestamp_ms' }),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		statusAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		expiresAt: integer({ mode: 'timestamp_ms' }).notNull(),
+	},
+	(table) => [
+		index('SignInCodeDelivery_userId_createdAt_idx').on(
+			table.userId,
+			table.createdAt,
+		),
+		index('SignInCodeDelivery_destinationHash_createdAt_idx').on(
+			table.destinationHash,
+			table.createdAt,
+		),
+		index('SignInCodeDelivery_expiresAt_idx').on(table.expiresAt),
+		uniqueIndex('SignInCodeDelivery_provider_message_key')
+			.on(table.provider, table.providerMessageId)
+			.where(sql`${table.providerMessageId} IS NOT NULL`),
+	],
+)
+
+/**
+ * Caller verification: support asks, the signed-in operator reads a 6-digit
+ * code out of the App, the agent types it.
+ */
+export const SupportVerification = sqliteTable(
+	'SupportVerification',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		userId: text()
+			.notNull()
+			.references(() => User.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+		agentId: text()
+			.notNull()
+			.references(() => User.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+		codeHash: text(),
+		expiresAt: integer({ mode: 'timestamp_ms' }).notNull(),
+		attempts: integer().default(0).notNull(),
+		lockedUntil: integer({ mode: 'timestamp_ms' }),
+		verifiedAt: integer({ mode: 'timestamp_ms' }),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('SupportVerification_userId_createdAt_idx').on(
+			table.userId,
+			table.createdAt,
+		),
+		index('SupportVerification_agentId_userId_verifiedAt_idx').on(
+			table.agentId,
+			table.userId,
+			table.verifiedAt,
+		),
 	],
 )
 

@@ -17,7 +17,7 @@ msgstr ""
 msgid "... and {remaining} more"
 msgstr "... و {remaining} أخرى"
 
-#: app/components/admin-user-detail.tsx:390
+#: app/components/admin-user-detail.tsx:407
 msgid "(Expired)"
 msgstr "(منتهي الصلاحية)"
 
@@ -45,11 +45,15 @@ msgstr "{0} من {1} مستهدف"
 msgid "{active} active • +{recent} new this week"
 msgstr "{active} نشط • +{recent} جديد هذا الأسبوع"
 
-#: app/components/admin-user-detail.tsx:264
+#: app/components/admin-user-detail.tsx:270
 #: app/components/sso-user-management.tsx:420
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:265
 msgid "{activeCount} active"
 msgstr "{activeCount} نشط"
+
+#: app/routes/_admin+/sign-in-help.tsx:173
+msgid "{activeSessions} active sessions"
+msgstr "{activeSessions} جلسات نشطة"
 
 #: app/routes/_admin+/audit-logs.tsx:262
 msgid "{count} occurrences"
@@ -67,6 +71,10 @@ msgstr "{currentSize} / {maxSize} كحد أقصى"
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:106
 msgid "{days} days"
 msgstr "{days} يومًا"
+
+#: app/routes/_admin+/sign-in-help.tsx:277
+msgid "{endedSessions} sessions ended."
+msgstr "تم إنهاء {endedSessions} جلسات."
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:241
 msgid "{errorCount, plural, one {# validation error} other {# validation errors}}"
@@ -112,7 +120,7 @@ msgstr "{totalCount} مؤسسات"
 msgid "{totalCount} users"
 msgstr "{totalCount} مستخدمين"
 
-#: app/components/admin-user-detail.tsx:278
+#: app/components/admin-user-detail.tsx:284
 msgid "{totalSessions} total sessions"
 msgstr "{totalSessions} جلسة إجمالية"
 
@@ -175,11 +183,11 @@ msgstr "<p>مرحباً {{name}}،</p><p>مرحباً بك في خدمتنا!</p
 msgid "<p>Hi {{name}},</p><p>Your organization {{organizationName}} is ready.</p>"
 msgstr "<p>مرحباً {{name}}،</p><p>منظمتك {{organizationName}} جاهزة.</p>"
 
-#: app/components/admin-user-detail.tsx:686
+#: app/components/admin-user-detail.tsx:703
 msgid "0 configured"
 msgstr "0 مكوّن"
 
-#: app/components/admin-user-detail.tsx:311
+#: app/components/admin-user-detail.tsx:317
 msgid "0 passkeys"
 msgstr "0 مفاتيح مرور"
 
@@ -211,9 +219,17 @@ msgstr "عنوان كبير يفتح قسمًا."
 msgid "A link styled as a call to action."
 msgstr "رابط مُنسَّق كدعوة لاتخاذ إجراء."
 
+#: app/routes/_admin+/sign-in-help.tsx:263
+msgid "A new code was sent."
+msgstr "تم إرسال رمز جديد."
+
 #: ../../packages/marketing/src/components/email/block-meta.ts:34
 msgid "A picture, logo, or product shot."
 msgstr "صورة أو شعار أو لقطة منتج."
+
+#: app/routes/_admin+/request-lookup.tsx:77
+msgid "A reference is 16 letters and digits, for example a1b2c3d4e5f6a7b8."
+msgstr "المرجع مكوّن من 16 حرفًا ورقمًا، مثل a1b2c3d4e5f6a7b8."
 
 #: app/routes/_admin+/print-shop.tsx:95
 msgid "A submission or cancellation stopped halfway: check the vendor before retrying"
@@ -319,8 +335,8 @@ msgstr "نشط"
 msgid "Active campaigns"
 msgstr "الحملات النشطة"
 
-#: app/components/admin-user-detail.tsx:271
-#: app/components/admin-user-detail.tsx:733
+#: app/components/admin-user-detail.tsx:277
+#: app/components/admin-user-detail.tsx:750
 msgid "Active Sessions"
 msgstr "الجلسات النشطة"
 
@@ -332,7 +348,7 @@ msgstr "المستخدمون النشطون"
 msgid "Active Users:"
 msgstr "المستخدمون النشطون:"
 
-#: app/components/admin-user-detail.tsx:327
+#: app/components/admin-user-detail.tsx:344
 msgid "Activity"
 msgstr "النشاط"
 
@@ -384,6 +400,10 @@ msgstr "إضافة ميزة"
 msgid "Add Flag"
 msgstr "إضافة مؤشر"
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:235
+msgid "Add note"
+msgstr "إضافة ملاحظة"
+
 #: app/routes/_admin+/phone-numbers.tsx:109
 msgid "Add number"
 msgstr "إضافة الرقم"
@@ -420,8 +440,8 @@ msgstr "أضف نقاطًا إلى إجمالي {name} الحالي البالغ
 msgid "Add waitlist points"
 msgstr "إضافة نقاط قائمة الانتظار"
 
-#: app/components/admin-sidebar.tsx:157
-#: app/components/admin-sidebar.tsx:165
+#: app/components/admin-sidebar.tsx:175
+#: app/components/admin-sidebar.tsx:183
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -429,7 +449,7 @@ msgstr "إضافة نقاط قائمة الانتظار"
 msgid "Admin"
 msgstr "مدير"
 
-#: app/components/admin-sidebar.tsx:183
+#: app/components/admin-sidebar.tsx:201
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr "لوحة تحكم المدير"
@@ -443,12 +463,12 @@ msgstr "انتحال شخصية المدير نشط"
 msgid "Admin role required"
 msgstr "دور المدير مطلوب"
 
-#: app/routes/_admin+/legal-agreements.tsx:228
+#: app/routes/_admin+/legal-agreements.tsx:230
 msgid "After this date the dashboard is blocked for owners who have not accepted."
 msgstr "بعد هذا التاريخ تُحجب لوحة التحكم عن المالكين الذين لم يقبلوا."
 
 #: app/routes/_admin+/legal-agreements.tsx:58
-#: app/routes/_admin+/legal-agreements.tsx:174
+#: app/routes/_admin+/legal-agreements.tsx:176
 msgid "Agreement"
 msgstr "الاتفاقية"
 
@@ -471,6 +491,13 @@ msgstr "جميع ذاكرات التخزين المؤقت"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:348
 msgid "All checks passed. This workflow is ready to publish."
 msgstr "اجتازت جميع الفحوصات. سير العمل هذا جاهز للنشر."
+
+#: app/components/admin-contacts-card.tsx:78
+#: app/components/admin-contacts-card.tsx:139
+#: app/components/admin-contacts-card.tsx:161
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:206
+msgid "All locations"
+msgstr "كل المواقع"
 
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:215
 msgid "All organizations"
@@ -524,6 +551,10 @@ msgstr "النص البديل"
 #: app/routes/_admin+/print-shop.tsx:747
 msgid "Amount in US dollars, up to {left}"
 msgstr "المبلغ بالدولار الأمريكي، حتى {left}"
+
+#: app/components/admin-support-card.tsx:87
+msgid "Another account already uses that address."
+msgstr "حساب آخر يستخدم هذا العنوان بالفعل."
 
 #: app/routes/_admin+/phone-numbers.tsx:167
 msgid "Answering"
@@ -589,9 +620,18 @@ msgstr "طلبات المادة 20"
 msgid "Assign"
 msgstr "تعيين"
 
+#: app/components/admin-contacts-card.tsx:148
+msgid "Assign or reassign"
+msgstr "تعيين أو إعادة تعيين"
+
 #: app/routes/_admin+/phone-numbers.tsx:161
 msgid "Assigned, not connected"
 msgstr "معيَّن، غير متصل"
+
+#: app/components/admin-sidebar.tsx:147
+#: app/routes/_admin+/assignments.tsx:78
+msgid "Assignments"
+msgstr "التعيينات"
 
 #: app/components/sso-configuration-form.tsx:455
 msgid "Attribute Mapping (JSON)"
@@ -610,7 +650,7 @@ msgstr "سجلات المراجعة"
 #~ msgid "Audit Trail"
 #~ msgstr "مسار المراجعة"
 
-#: app/components/admin-user-detail.tsx:669
+#: app/components/admin-user-detail.tsx:686
 msgid "Authentication Methods"
 msgstr "طرق المصادقة"
 
@@ -689,6 +729,10 @@ msgstr "العودة إلى الكتل"
 msgid "Back to broadcasts"
 msgstr "العودة إلى البثّات"
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:98
+msgid "Back to feedback and support"
+msgstr "العودة إلى الملاحظات والدعم"
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:104
 msgid "Back to nodes"
 msgstr "العودة إلى العُقد"
@@ -697,34 +741,34 @@ msgstr "العودة إلى العُقد"
 msgid "Back to organization"
 msgstr "العودة إلى المؤسسة"
 
-#: app/components/admin-user-detail.tsx:195
-#: app/components/admin-user-detail.tsx:354
+#: app/components/admin-user-detail.tsx:201
+#: app/components/admin-user-detail.tsx:371
 #: app/components/admin-users-table.tsx:170
 msgid "Ban Expired"
 msgstr "انتهت صلاحية الحظر"
 
-#: app/components/admin-user-detail.tsx:343
+#: app/components/admin-user-detail.tsx:360
 msgid "Ban Information"
 msgstr "معلومات الحظر"
 
 #: app/components/admin-ban-user-dialog.tsx:87
 #: app/components/admin-ban-user-dialog.tsx:182
-#: app/components/admin-user-detail.tsx:244
+#: app/components/admin-user-detail.tsx:250
 msgid "Ban User"
 msgstr "حظر المستخدم"
 
-#: app/components/admin-user-detail.tsx:197
-#: app/components/admin-user-detail.tsx:356
+#: app/components/admin-user-detail.tsx:203
+#: app/components/admin-user-detail.tsx:373
 #: app/components/admin-users-table.tsx:170
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:274
 msgid "Banned"
 msgstr "محظور"
 
-#: app/components/admin-user-detail.tsx:399
+#: app/components/admin-user-detail.tsx:416
 msgid "Banned by:"
 msgstr "محظور بواسطة:"
 
-#: app/components/admin-user-detail.tsx:371
+#: app/components/admin-user-detail.tsx:388
 msgid "Banned:"
 msgstr "محظور:"
 
@@ -736,6 +780,10 @@ msgstr "جاري الحظر..."
 #: app/routes/_admin+/roles+/system.$roleId.tsx:323
 msgid "Basic information"
 msgstr "المعلومات الأساسية"
+
+#: app/components/admin-support-card.tsx:107
+msgid "Before you change email, reset two-factor sign-in or start an ownership transfer, confirm the caller. The person signed in to the App reads out a 6-digit code. You never see it on this page."
+msgstr "قبل تغيير البريد الإلكتروني أو إعادة ضبط تسجيل الدخول بخطوتين أو بدء نقل الملكية، تأكد من هوية المتصل. يقرأ الشخص المسجّل في التطبيق رمزًا من 6 أرقام. لن تراه أبدًا في هذه الصفحة."
 
 #: app/routes/_admin+/ip-addresses+/index.tsx:359
 msgid "Blacklist"
@@ -845,6 +893,14 @@ msgstr "إدارة ذاكرة التخزين المؤقت"
 msgid "Cache Type:"
 msgstr "نوع ذاكرة التخزين المؤقت:"
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:227
+msgid "Called the owner, will fix bank details Monday"
+msgstr "تم الاتصال بالمالك، سيتم إصلاح بيانات البنك يوم الاثنين"
+
+#: app/components/admin-ownership-transfer-card.tsx:71
+msgid "Caller (current admin)"
+msgstr "المتصل (المسؤول الحالي)"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:89
 msgid "Campaign name"
 msgstr "اسم الحملة"
@@ -883,9 +939,18 @@ msgstr "جارٍ الإلغاء"
 msgid "Center"
 msgstr "وسط"
 
+#: app/components/admin-support-card.tsx:251
+msgid "Change email"
+msgstr "تغيير البريد الإلكتروني"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:58
+#: app/routes/_admin+/sign-in-help.tsx:292
 msgid "Channel"
 msgstr "القناة"
+
+#: app/components/admin-support-card.tsx:175
+msgid "Check code"
+msgstr "التحقق من الرمز"
 
 #: ../../packages/marketing/src/components/campaign-form.tsx:104
 msgid "Check out our new summer menu"
@@ -895,6 +960,18 @@ msgstr "اطّلع على قائمة الصيف الجديدة"
 #: app/routes/_admin+/print-shop.tsx:214
 msgid "Check the form values."
 msgstr "تحقق من قيم النموذج."
+
+#: app/routes/_admin+/sign-in-help.tsx:209
+msgid "Check this number"
+msgstr "التحقق من هذا الرقم"
+
+#: app/components/admin-contacts-card.tsx:123
+#: app/components/admin-ownership-transfer-card.tsx:78
+#: app/components/admin-ownership-transfer-card.tsx:95
+#: app/routes/_admin+/assignments.tsx:108
+#: app/routes/_admin+/assignments.tsx:125
+msgid "Choose a person"
+msgstr "اختر شخصًا"
 
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:123
 msgid "Choose a valid retention period."
@@ -949,6 +1026,14 @@ msgstr "إغلاق"
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
 msgid "Close email design"
 msgstr "إغلاق تصميم البريد"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:122
+msgid "Close request"
+msgstr "إغلاق الطلب"
+
+#: app/components/admin-support-card.tsx:161
+msgid "Code the caller reads out"
+msgstr "الرمز الذي يقرؤه المتصل"
 
 #: app/components/admin-organizations-table.tsx:359
 #: app/components/admin-users-table.tsx:271
@@ -1049,7 +1134,7 @@ msgstr "تكوين إعدادات موفر الهوية لمؤسستك"
 msgid "Confirm"
 msgstr "تأكيد"
 
-#: app/components/admin-user-detail.tsx:695
+#: app/components/admin-user-detail.tsx:712
 msgid "Connected Accounts"
 msgstr "الحسابات المتصلة"
 
@@ -1068,6 +1153,10 @@ msgstr "يحتوي على"
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:519
 msgid "Contains (Partial Match)"
 msgstr "يحتوي (تطابق جزئي)"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:133
+msgid "Context"
+msgstr "السياق"
 
 #: app/routes/_admin+/roles+/system.$roleId.tsx:283
 msgid "Core System Role"
@@ -1132,7 +1221,7 @@ msgstr "أنشئ أول حملة بريد إلكتروني للمنصة لمشغ
 #: app/components/admin-organizations-table.tsx:278
 #: app/components/admin-users-table.tsx:202
 #: app/routes/_admin+/cache.tsx:613
-#: app/routes/_admin+/legal-agreements.tsx:141
+#: app/routes/_admin+/legal-agreements.tsx:143
 msgid "Created"
 msgstr "تم الإنشاء"
 
@@ -1149,7 +1238,7 @@ msgstr "تم الإنشاء بواسطة:"
 msgid "Created:"
 msgstr "تم الإنشاء:"
 
-#: app/components/admin-user-detail.tsx:757
+#: app/components/admin-user-detail.tsx:774
 msgid "Created: {createdAt}"
 msgstr "تم الإنشاء: {createdAt}"
 
@@ -1161,7 +1250,7 @@ msgstr "جاري الإنشاء..."
 msgid "Critical"
 msgstr "حرج"
 
-#: app/components/admin-user-detail.tsx:736
+#: app/components/admin-user-detail.tsx:753
 msgid "Current active login sessions"
 msgstr "جلسات تسجيل الدخول النشطة الحالية"
 
@@ -1327,6 +1416,7 @@ msgid "Detailed information for IP {ip}"
 msgstr "معلومات تفصيلية لعنوان IP {ip}"
 
 #: app/routes/_admin+/gdpr-requests.tsx:581
+#: app/routes/_admin+/sign-in-help.tsx:301
 msgid "Details"
 msgstr "التفاصيل"
 
@@ -1494,9 +1584,14 @@ msgstr "تحرير تفاصيل مؤشر الميزة."
 msgid "Effective Value"
 msgstr "القيمة الفعالة"
 
+#: app/routes/_admin+/sign-in-help.tsx:187
+msgid "email"
+msgstr "بريد إلكتروني"
+
 #: ../../packages/marketing-workflow/src/nodes/action-email-node.tsx:21
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:14
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:236
+#: app/routes/_admin+/sign-in-help.tsx:312
 #: app/routes/_admin+/waitlist.tsx:350
 msgid "Email"
 msgstr "البريد الإلكتروني"
@@ -1521,6 +1616,10 @@ msgstr "تصميم البريد"
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:343
 msgid "Email HTML Body"
 msgstr "نص HTML للبريد الإلكتروني"
+
+#: app/routes/_admin+/sign-in-help.tsx:146
+msgid "Email or phone"
+msgstr "البريد الإلكتروني أو الهاتف"
 
 #: ../../packages/marketing/src/components/email/email-preview.tsx:123
 msgid "Email preview"
@@ -1578,6 +1677,10 @@ msgstr "تفعيل SSO"
 msgid "Enabled"
 msgstr "مفعل"
 
+#: app/routes/_admin+/sign-in-help.tsx:257
+msgid "End all sessions"
+msgstr "إنهاء كل الجلسات"
+
 #: app/routes/_admin+/audit-logs.tsx:140
 msgid "End date"
 msgstr "تاريخ النهاية"
@@ -1593,6 +1696,10 @@ msgstr "أدخل عدداً صحيحاً من 1 إلى {MAX_ADMIN_POINTS_ADJUSTM
 #: app/routes/_admin+/print-shop.tsx:219
 msgid "Enter an amount above zero and no more than what is left to refund."
 msgstr "أدخل مبلغًا أكبر من صفر ولا يتجاوز المتبقي للاسترداد."
+
+#: app/routes/_admin+/sign-in-help.tsx:157
+msgid "Enter an email address or a phone number."
+msgstr "أدخل عنوان بريد إلكتروني أو رقم هاتف."
 
 #: app/routes/_admin+/roles+/$roleId.tsx:839
 msgid "Enter feature description"
@@ -1662,6 +1769,10 @@ msgstr "المحو (المادة 17)"
 msgid "Error"
 msgstr "خطأ"
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:187
+msgid "Error reference"
+msgstr "مرجع الخطأ"
+
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:323
 msgid "Errors"
 msgstr "أخطاء"
@@ -1690,11 +1801,11 @@ msgstr "تسريع الآن"
 msgid "Expiration Date"
 msgstr "تاريخ انتهاء الصلاحية"
 
-#: app/components/admin-user-detail.tsx:379
+#: app/components/admin-user-detail.tsx:396
 msgid "Expires:"
 msgstr "ينتهي:"
 
-#: app/components/admin-user-detail.tsx:762
+#: app/components/admin-user-detail.tsx:779
 msgid "Expires: {expiresAt}"
 msgstr "تنتهي الصلاحية: {expiresAt}"
 
@@ -1754,7 +1865,7 @@ msgstr "خطأ"
 msgid "Feature flags"
 msgstr "مؤشرات الميزات"
 
-#: app/components/admin-sidebar.tsx:135
+#: app/components/admin-sidebar.tsx:153
 msgid "Feature Flags"
 msgstr "مؤشرات الميزات"
 
@@ -1771,6 +1882,10 @@ msgstr "الميزة: {selectedEntity}"
 msgid "Feedback"
 msgstr "التعليقات"
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:216
+msgid "Filter"
+msgstr "تصفية"
+
 #: app/routes/_admin+/cache.tsx:367
 msgid "Filter by cache type"
 msgstr "تصفية حسب نوع ذاكرة التخزين المؤقت"
@@ -1784,6 +1899,10 @@ msgstr "تصفية حسب نوع ذاكرة التخزين المؤقت"
 #: app/routes/_admin+/waitlist.tsx:313
 #~ msgid "Filters"
 #~ msgstr "المرشحات"
+
+#: app/routes/_admin+/request-lookup.tsx:51
+msgid "Find a request from the reference an owner reads off the error page."
+msgstr "اعثر على طلب من المرجع الذي يقرؤه المالك من صفحة الخطأ."
 
 #: app/routes/_admin+/index.tsx:440
 msgid "Find and manage user accounts"
@@ -1828,6 +1947,10 @@ msgstr "المؤشرات للمستخدم: {searchedUserId} (المؤسسة: {se
 msgid "Flyer"
 msgstr "منشور"
 
+#: app/routes/_admin+/sign-in-help.tsx:295
+msgid "For"
+msgstr "لأجل"
+
 #: app/routes/_admin+/print-shop.tsx:723
 msgid "For a defect claim or a lost parcel: the full amount goes back to the card, and the vendor keeps printing and shipping at {platform}'s cost. This cannot be undone."
 msgstr "لمطالبة بعيب أو طرد مفقود: يُعاد المبلغ كاملًا إلى البطاقة، ويواصل المورّد الطباعة والشحن على نفقة {platform}. لا يمكن التراجع عن ذلك."
@@ -1851,6 +1974,11 @@ msgstr "وجدته لدى المورد، {orderName}"
 
 #: app/routes/_admin+/audit-logs.tsx:134
 msgid "from"
+msgstr "من"
+
+#: app/routes/_admin+/assignments.tsx:101
+#: app/routes/_admin+/feedback_.$requestId.tsx:151
+msgid "From"
 msgstr "من"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:280
@@ -1949,6 +2077,14 @@ msgstr "الأدوار ذات المستوى الأعلى يمكنها إدار�
 msgid "Hiring"
 msgstr "التوظيف"
 
+#: app/components/admin-contacts-card.tsx:155
+msgid "History"
+msgstr "السجل"
+
+#: app/routes/_admin+/assignments.tsx:91
+msgid "History is kept: each restaurant shows who held the role and until when. This gives nobody extra access."
+msgstr "يُحفظ السجل: يعرض كل مطعم من شغل الدور وإلى متى. لا يمنح هذا أي أحد صلاحيات إضافية."
+
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:386
 msgid "Hot Storage Period (days)"
 msgstr "فترة التخزين الساخن (أيام)"
@@ -2021,7 +2157,7 @@ msgstr "صورة"
 msgid "Image URL"
 msgstr "رابط الصورة"
 
-#: app/components/admin-user-detail.tsx:224
+#: app/components/admin-user-detail.tsx:230
 msgid "Impersonate"
 msgstr "انتحال الشخصية"
 
@@ -2089,13 +2225,13 @@ msgid "IP Address Details"
 msgstr "تفاصيل عنوان IP"
 
 #: app/components/admin-sidebar.tsx:105
-#: app/components/admin-user-detail.tsx:333
-#: app/components/admin-user-detail.tsx:782
+#: app/components/admin-user-detail.tsx:350
+#: app/components/admin-user-detail.tsx:799
 #: app/routes/_admin+/ip-addresses+/index.tsx:154
 msgid "IP Addresses"
 msgstr "عناوين IP"
 
-#: app/components/admin-user-detail.tsx:785
+#: app/components/admin-user-detail.tsx:802
 msgid "IP addresses used by this user"
 msgstr "عناوين IP المستخدمة من قبل هذا المستخدم"
 
@@ -2191,6 +2327,10 @@ msgstr "آخر 30 يوم"
 msgid "Last 7 days"
 msgstr "آخر 7 أيام"
 
+#: app/routes/_admin+/sign-in-help.tsx:182
+msgid "Last code"
+msgstr "آخر رمز"
+
 #: app/components/admin-users-table.tsx:183
 msgid "Last Login"
 msgstr "آخر تسجيل دخول"
@@ -2208,7 +2348,7 @@ msgstr "آخر طلب"
 msgid "Last Seen"
 msgstr "آخر ظهور"
 
-#: app/components/admin-user-detail.tsx:808
+#: app/components/admin-user-detail.tsx:825
 msgid "Last Seen: {lastSeenAt}"
 msgstr "آخر ظهور: {lastSeenAt}"
 
@@ -2244,11 +2384,12 @@ msgstr "اترك معرف المؤسسة فارغاً لعرض/تعيين الت
 msgid "Left"
 msgstr "يسار"
 
-#: app/components/admin-sidebar.tsx:147
+#: app/components/admin-sidebar.tsx:165
 #: app/routes/_admin+/legal-agreements.tsx:42
 msgid "Legal agreements"
 msgstr "الاتفاقيات القانونية"
 
+#: app/routes/_admin+/request-lookup.tsx:128
 #: app/routes/_admin+/roles+/index.tsx:400
 msgid "Level"
 msgstr "المستوى"
@@ -2257,7 +2398,7 @@ msgstr "المستوى"
 msgid "Level (Organization roles only)"
 msgstr "المستوى (أدوار المؤسسة فقط)"
 
-#: app/components/admin-user-detail.tsx:234
+#: app/components/admin-user-detail.tsx:240
 msgid "Lift Ban"
 msgstr "رفع الحظر"
 
@@ -2277,14 +2418,22 @@ msgstr "رابط"
 msgid "Link (optional)"
 msgstr "رابط (اختياري)"
 
-#: app/routes/_admin+/legal-agreements.tsx:217
+#: app/routes/_admin+/legal-agreements.tsx:219
 msgid "Link to the full text"
 msgstr "رابط النص الكامل"
 
+#: app/components/admin-contacts-card.tsx:133
+#: app/routes/_admin+/feedback_.$requestId.tsx:171
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:97
 #: app/routes/_admin+/ip-addresses+/index.tsx:214
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:199
 msgid "Location"
 msgstr "الموقع"
+
+#: app/routes/_admin+/request-lookup.tsx:71
+#: app/routes/_admin+/sign-in-help.tsx:151
+msgid "Look up"
+msgstr "بحث"
 
 #: app/routes/_admin+/cache.tsx:300
 #: app/routes/_admin+/cache.tsx:497
@@ -2395,12 +2544,17 @@ msgstr "عضو"
 msgid "Members"
 msgstr "الأعضاء"
 
+#: app/components/admin-contacts-card.tsx:52
+msgid "Menuza contacts"
+msgstr "جهات اتصال Menuza"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:103
 #~ msgid "Merge tags are replaced per recipient when the email is sent."
 #~ msgstr "تُستبدل وسوم الدمج بقيم خاصة بكل مستلم عند إرسال البريد الإلكتروني."
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:90
 #: ../../packages/marketing/src/components/campaign-form.tsx:118
+#: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
 msgstr "الرسالة"
 
@@ -2449,6 +2603,10 @@ msgstr "مراقبة نشاط المؤسسة"
 msgid "More actions"
 msgstr "المزيد من الإجراءات"
 
+#: app/routes/_admin+/assignments.tsx:80
+msgid "Move every restaurant one team member looks after to someone else."
+msgstr "انقل كل المطاعم التي يتولاها أحد أعضاء الفريق إلى شخص آخر."
+
 #: app/routes/_admin+/audit-logs.tsx:259
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:281
 msgid "N/A"
@@ -2485,6 +2643,10 @@ msgstr "الاسم أو المعرّف أو الوصف"
 msgid "Never"
 msgstr "أبداً"
 
+#: app/components/admin-ownership-transfer-card.tsx:88
+msgid "New admin"
+msgstr "مسؤول جديد"
+
 #: app/routes/_admin+/marketing+/automations._index.tsx:141
 msgid "New Automation"
 msgstr "أتمتة جديدة"
@@ -2496,6 +2658,10 @@ msgstr "بث جديد"
 #: app/routes/_admin+/marketing+/campaigns._index.tsx:87
 msgid "New Broadcast"
 msgstr "بث جديد"
+
+#: app/components/admin-support-card.tsx:236
+msgid "New email"
+msgstr "بريد إلكتروني جديد"
 
 #: app/routes/_admin+/roles+/$roleId.tsx:786
 #: app/routes/_admin+/roles+/$roleId.tsx:793
@@ -2521,7 +2687,7 @@ msgstr "أتمتة منصة جديدة"
 msgid "No"
 msgstr "لا"
 
-#: app/components/admin-user-detail.tsx:771
+#: app/components/admin-user-detail.tsx:788
 msgid "No active sessions"
 msgstr "لا توجد جلسات نشطة"
 
@@ -2554,7 +2720,11 @@ msgstr "لا توجد مفاتيح ذاكرة تخزين مؤقت تطابق \"{
 msgid "No campaigns yet."
 msgstr "لا توجد حملات بعد."
 
-#: app/components/admin-user-detail.tsx:723
+#: app/routes/_admin+/sign-in-help.tsx:199
+msgid "No code was sent in the last 7 days."
+msgstr "لم يُرسل أي رمز خلال آخر 7 أيام."
+
+#: app/components/admin-user-detail.tsx:740
 msgid "No connected accounts"
 msgstr "لا توجد حسابات متصلة"
 
@@ -2584,11 +2754,15 @@ msgstr "لم يتم العثور على طلبات GDPR"
 msgid "No IP addresses found"
 msgstr "لم يتم العثور على عناوين IP"
 
-#: app/components/admin-user-detail.tsx:817
+#: app/components/admin-user-detail.tsx:834
 msgid "No IP addresses recorded for this user"
 msgstr "لم يتم تسجيل عناوين IP لهذا المستخدم"
 
-#: app/components/admin-user-detail.tsx:657
+#: app/routes/_admin+/request-lookup.tsx:117
+msgid "No log lines were found for this reference."
+msgstr "لم يُعثر على أسطر سجل لهذا المرجع."
+
+#: app/components/admin-user-detail.tsx:674
 msgid "No notes created"
 msgstr "لم يتم إنشاء ملاحظات"
 
@@ -2599,6 +2773,10 @@ msgstr "لم يتم إنشاء ملاحظات"
 #: app/routes/_admin+/phone-numbers.tsx:345
 msgid "No numbers yet"
 msgstr "لا توجد أرقام بعد"
+
+#: app/routes/_admin+/sign-in-help.tsx:177
+msgid "No operator account matches this lookup."
+msgstr "لا يوجد حساب مشغّل يطابق هذا البحث."
 
 #: app/routes/_admin+/print-shop.tsx:489
 msgid "No organization can order it shipped until it is enabled again. Downloads keep working."
@@ -2620,11 +2798,11 @@ msgstr "لا توجد مؤسسات مطابقة"
 msgid "No organizations yet"
 msgstr "لا توجد مؤسسات بعد"
 
-#: app/components/admin-user-detail.tsx:624
+#: app/components/admin-user-detail.tsx:641
 msgid "No recent activity"
 msgstr "لا يوجد نشاط حديث"
 
-#: app/components/admin-user-detail.tsx:594
+#: app/components/admin-user-detail.tsx:611
 msgid "No recent comments"
 msgstr "لا توجد تعليقات حديثة"
 
@@ -2681,6 +2859,10 @@ msgstr "لا يوجد مستخدمون بعد"
 msgid "No waitlist entries found"
 msgstr "لم يتم العثور على إدخالات قائمة الانتظار"
 
+#: app/components/admin-contacts-card.tsx:65
+msgid "Nobody is assigned yet."
+msgstr "لم يُعيَّن أحد بعد."
+
 #: ../../packages/marketing-workflow/src/node-palette.tsx:50
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:289
 msgid "Nodes"
@@ -2693,11 +2875,11 @@ msgstr "العُقد"
 msgid "None"
 msgstr "بلا"
 
-#: app/routes/_admin+/legal-agreements.tsx:115
+#: app/routes/_admin+/legal-agreements.tsx:117
 msgid "Not accepted: {missingKey} version {missingVersion}"
 msgstr "غير مقبولة: {missingKey} الإصدار {missingVersion}"
 
-#: app/components/admin-user-detail.tsx:678
+#: app/components/admin-user-detail.tsx:695
 msgid "Not Set"
 msgstr "غير محدد"
 
@@ -2705,13 +2887,21 @@ msgstr "غير محدد"
 msgid "Not Verified (False)"
 msgstr "غير موثّق (خاطئ)"
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:226
+msgid "Note"
+msgstr "ملاحظة"
+
 #: app/components/admin-organizations-table.tsx:205
 msgid "Notes"
 msgstr "الملاحظات"
 
-#: app/components/admin-user-detail.tsx:285
+#: app/components/admin-user-detail.tsx:291
 msgid "Notes Created"
 msgstr "الملاحظات المنشأة"
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:242
+msgid "Nothing to show for these filters."
+msgstr "لا شيء لعرضه بهذه المرشحات."
 
 #: app/components/admin/feature-flags.tsx:172
 #: app/routes/_admin+/phone-numbers.tsx:355
@@ -2729,6 +2919,10 @@ msgstr "سر عميل OAuth2"
 #: app/components/sso-configuration-form.tsx:231
 msgid "OAuth2 Configuration"
 msgstr "إعداد OAuth2"
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:302
+msgid "Older events"
+msgstr "أحداث أقدم"
 
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:273
 msgid "Oldest Log"
@@ -2754,6 +2948,10 @@ msgstr "لا يمكن إعادة محاولة أو تحديث إلا الطلب 
 msgid "Only a paid order can be refunded."
 msgstr "لا يمكن استرداد إلا الطلب المدفوع."
 
+#: app/components/admin-ownership-transfer-card.tsx:44
+msgid "Only after you have verified the caller on their user page. The server refuses without a verification from the last 15 minutes."
+msgstr "فقط بعد التحقق من المتصل في صفحة المستخدم. يرفض الخادم الطلب دون تحقق خلال آخر 15 دقيقة."
+
 #: app/routes/_admin+/print-shop.tsx:220
 msgid "Only an order held after a partial cancel can be refunded in part."
 msgstr "لا يُسترد جزئيًا إلا الطلب الموقوف بعد إلغاء جزئي."
@@ -2765,6 +2963,10 @@ msgstr "يُرسَل معرّف العميل فقط. يحلّ tenant-api الإ�
 #: app/routes/_admin+/marketing+/_index.tsx:55
 msgid "Open rate"
 msgstr "معدل الفتح"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:213
+msgid "Open the screenshot"
+msgstr "فتح لقطة الشاشة"
 
 #. placeholder {0}: new Date(recipient.openedAt).toLocaleString()
 #: ../../packages/marketing/src/components/campaign-detail.tsx:53
@@ -2800,7 +3002,7 @@ msgstr "org - موارد المؤسسة"
 #: app/components/admin-organizations-table.tsx:139
 #: app/components/admin-users-table.tsx:235
 #: app/components/admin/feature-flags.tsx:784
-#: app/routes/_admin+/legal-agreements.tsx:135
+#: app/routes/_admin+/legal-agreements.tsx:137
 #: app/routes/_admin+/phone-numbers.tsx:361
 #: app/routes/_admin+/print-shop.tsx:796
 msgid "Organization"
@@ -2840,8 +3042,8 @@ msgid "Organization slug or ID for {e164}"
 msgstr "المعرّف المختصر للمؤسسة أو معرّفها للرقم {e164}"
 
 #: app/components/admin-sidebar.tsx:62
-#: app/components/admin-user-detail.tsx:255
-#: app/components/admin-user-detail.tsx:324
+#: app/components/admin-user-detail.tsx:261
+#: app/components/admin-user-detail.tsx:341
 #: app/components/admin-users-table.tsx:124
 #: app/routes/_admin+/index.tsx:172
 #: app/routes/_admin+/index.tsx:339
@@ -2875,7 +3077,8 @@ msgid "Overtime hours by week"
 msgstr "ساعات العمل الإضافي حسب الأسبوع"
 
 #: app/components/admin-sidebar.tsx:74
-#: app/components/admin-user-detail.tsx:321
+#: app/components/admin-user-detail.tsx:338
+#: app/components/organization-tabs.tsx:26
 msgid "Overview"
 msgstr "نظرة عامة"
 
@@ -2887,9 +3090,17 @@ msgstr "own - موارد المستخدم الخاصة"
 msgid "Owner"
 msgstr "المالك"
 
-#: app/routes/_admin+/legal-agreements.tsx:138
+#: app/routes/_admin+/legal-agreements.tsx:140
 msgid "Owners"
 msgstr "المالكون"
+
+#: app/components/admin-ownership-transfer-card.tsx:41
+msgid "Ownership transfer"
+msgstr "نقل الملكية"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:163
+msgid "Page"
+msgstr "الصفحة"
 
 #: app/components/admin-organizations-table.tsx:599
 #: app/components/admin-users-table.tsx:486
@@ -2937,11 +3148,11 @@ msgstr "نص فقرة"
 msgid "Part of this order was already printing. Refund what was cancelled."
 msgstr "كان جزء من هذا الطلب قيد الطباعة بالفعل. استرد قيمة ما أُلغي."
 
-#: app/components/admin-user-detail.tsx:683
+#: app/components/admin-user-detail.tsx:700
 msgid "Passkeys"
 msgstr "مفاتيح المرور"
 
-#: app/components/admin-user-detail.tsx:675
+#: app/components/admin-user-detail.tsx:692
 msgid "Password"
 msgstr "كلمة المرور"
 
@@ -3036,6 +3247,14 @@ msgstr "اختر كتلة لإضافتها إلى بريدك."
 msgid "Pick a layout, then customize the blocks."
 msgstr "اختر تخطيطًا ثم خصّص الكتل."
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:232
+msgid "Pin"
+msgstr "تثبيت"
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:148
+msgid "Pinned notes"
+msgstr "الملاحظات المثبتة"
+
 #: app/components/sso-configuration-form.tsx:336
 #: app/components/sso-configuration-overview.tsx:208
 msgid "PKCE Enabled"
@@ -3112,7 +3331,7 @@ msgstr "السعر جاهز"
 msgid "Pricing rules"
 msgstr "قواعد التسعير"
 
-#: app/components/admin-sidebar.tsx:141
+#: app/components/admin-sidebar.tsx:159
 #: app/routes/_admin+/print-shop.tsx:773
 msgid "Print shop"
 msgstr "المطبعة"
@@ -3165,7 +3384,7 @@ msgstr "موفر الخدمة:"
 msgid "Publish"
 msgstr "نشر"
 
-#: app/routes/_admin+/legal-agreements.tsx:168
+#: app/routes/_admin+/legal-agreements.tsx:170
 msgid "Publish a new version"
 msgstr "نشر إصدار جديد"
 
@@ -3177,7 +3396,7 @@ msgstr "انشر إصدارًا جديدًا من اتفاقية Menuza وشاه
 msgid "Publish and activate automation"
 msgstr "نشر وتفعيل الأتمتة"
 
-#: app/routes/_admin+/legal-agreements.tsx:233
+#: app/routes/_admin+/legal-agreements.tsx:235
 msgid "Publish version"
 msgstr "نشر الإصدار"
 
@@ -3222,15 +3441,23 @@ msgstr "سبب الحظر"
 msgid "Reason for blacklisting"
 msgstr "سبب الإدراج في القائمة السوداء"
 
-#: app/components/admin-user-detail.tsx:363
+#: app/components/admin-user-detail.tsx:380
 msgid "Reason:"
 msgstr "السبب:"
+
+#: app/routes/_admin+/assignments.tsx:145
+msgid "Reassign"
+msgstr "إعادة التعيين"
 
 #: app/routes/_admin+/phone-numbers.tsx:225
 msgid "Reassign anyway"
 msgstr "إعادة التعيين على أي حال"
 
-#: app/components/admin-user-detail.tsx:604
+#: app/routes/_admin+/assignments.tsx:88
+msgid "Reassign in bulk"
+msgstr "إعادة التعيين بالجملة"
+
+#: app/components/admin-user-detail.tsx:621
 msgid "Recent Activity"
 msgstr "النشاط الأخير"
 
@@ -3238,7 +3465,7 @@ msgstr "النشاط الأخير"
 msgid "Recent campaigns"
 msgstr "الحملات الأخيرة"
 
-#: app/components/admin-user-detail.tsx:574
+#: app/components/admin-user-detail.tsx:591
 msgid "Recent Comments"
 msgstr "التعليقات الأخيرة"
 
@@ -3250,11 +3477,11 @@ msgstr "تسجيلات الدخول الأخيرة"
 msgid "Recent Logins:"
 msgstr "تسجيلات الدخول الأخيرة:"
 
-#: app/components/admin-user-detail.tsx:635
+#: app/components/admin-user-detail.tsx:652
 msgid "Recent Notes"
 msgstr "الملاحظات الأخيرة"
 
-#: app/components/admin-user-detail.tsx:295
+#: app/components/admin-user-detail.tsx:301
 msgid "Recent notes shown"
 msgstr "الملاحظات الأخيرة المعروضة"
 
@@ -3286,6 +3513,10 @@ msgstr "تسجيل ومتابعة"
 #: app/routes/_admin+/print-shop.tsx:637
 msgid "Record the vendor's order"
 msgstr "تسجيل طلب المورد"
+
+#: app/routes/_admin+/request-lookup.tsx:59
+msgid "Reference"
+msgstr "المرجع"
 
 #: app/routes/_admin+/waitlist.tsx:356
 msgid "Referrals"
@@ -3357,6 +3588,10 @@ msgstr "رفض تسجيل الدخول ما لم يحدد موفّر الهوي�
 msgid "Reject"
 msgstr "رفض"
 
+#: app/components/admin-contacts-card.tsx:85
+msgid "Remove"
+msgstr "إزالة"
+
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 msgid "Remove block"
@@ -3378,9 +3613,26 @@ msgstr "إزالة المتغير"
 msgid "Rendering…"
 msgstr "جارٍ العرض…"
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:120
+msgid "Reopen"
+msgstr "إعادة الفتح"
+
 #: app/components/admin-sidebar.tsx:44
 msgid "Reports"
 msgstr "التقارير"
+
+#: app/routes/_admin+/request-lookup.tsx:131
+msgid "Request"
+msgstr "الطلب"
+
+#: app/components/admin-sidebar.tsx:141
+#: app/routes/_admin+/request-lookup.tsx:49
+msgid "Request lookup"
+msgstr "البحث عن طلب"
+
+#: app/routes/_admin+/request-lookup.tsx:174
+msgid "Request lookup results"
+msgstr "نتائج البحث عن الطلب"
 
 #: app/routes/_admin+/gdpr-requests.tsx:406
 msgid "Request type"
@@ -3408,7 +3660,7 @@ msgstr "اشتراط بريد إلكتروني موثّق"
 msgid "Required by"
 msgstr "مطلوبة قبل"
 
-#: app/routes/_admin+/legal-agreements.tsx:223
+#: app/routes/_admin+/legal-agreements.tsx:225
 msgid "Required by (optional)"
 msgstr "مطلوبة قبل (اختياري)"
 
@@ -3420,6 +3672,14 @@ msgstr "مطلوب. لا يمكن لموفّر الهوية إنشاء حساب�
 msgid "Requires attention"
 msgstr "يتطلب الانتباه"
 
+#: app/routes/_admin+/sign-in-help.tsx:249
+msgid "Resend a code by email"
+msgstr "إعادة إرسال رمز بالبريد الإلكتروني"
+
+#: app/routes/_admin+/sign-in-help.tsx:247
+msgid "Resend a code by text"
+msgstr "إعادة إرسال رمز برسالة نصية"
+
 #: app/routes/_admin+/cache.tsx:406
 msgid "Reset"
 msgstr "إعادة تعيين"
@@ -3428,9 +3688,21 @@ msgstr "إعادة تعيين"
 msgid "Reset SSO link"
 msgstr "إعادة تعيين ربط SSO"
 
+#: app/components/admin-support-card.tsx:269
+msgid "Reset two-factor sign-in"
+msgstr "إعادة ضبط تسجيل الدخول بخطوتين"
+
 #: app/routes/_admin+/audit-logs.tsx:286
 msgid "Resource"
 msgstr "المصدر"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:140
+msgid "Restaurant"
+msgstr "المطعم"
+
+#: app/routes/_admin+/request-lookup.tsx:134
+msgid "Result"
+msgstr "النتيجة"
 
 #: app/routes/_admin+/print-shop.tsx:283
 msgid "Retail is the vendor's wholesale price plus the markup; shipping is passed through. A paid order whose wholesale price rose by more than the drift limit is held here."
@@ -3499,6 +3771,7 @@ msgstr "إلغاء"
 msgid "Right"
 msgstr "يمين"
 
+#: app/components/admin-contacts-card.tsx:101
 #: app/components/sso-user-management.tsx:169
 #: app/routes/_admin+/roles+/index.tsx:397
 #: app/routes/_admin+/roles+/index.tsx:442
@@ -3529,6 +3802,14 @@ msgstr "الأدوار"
 #: app/routes/_admin+/roles+/index.tsx:390
 msgid "Roles that apply within specific organizations"
 msgstr "الأدوار التي تنطبق على مؤسسات محددة"
+
+#: app/routes/_admin+/assignments.tsx:135
+msgid "Roles to move (none selected moves all)"
+msgstr "الأدوار المراد نقلها (دون تحديد يُنقل الكل)"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:200
+msgid "Routed to"
+msgstr "موجّه إلى"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:542
 msgid "Routing Logic:"
@@ -3729,14 +4010,18 @@ msgstr "البحث عن المستخدمين"
 #~ msgid "Search users..."
 #~ msgstr "البحث عن المستخدمين..."
 
-#: app/components/admin-user-detail.tsx:302
-#: app/components/admin-user-detail.tsx:330
+#: app/components/admin-user-detail.tsx:308
+#: app/components/admin-user-detail.tsx:347
 msgid "Security"
 msgstr "الأمان"
 
 #: app/routes/_admin+/audit-logs.tsx:233
 msgid "Security Events"
 msgstr "أحداث الأمان"
+
+#: app/routes/_admin+/sign-in-help.tsx:137
+msgid "See whether a sign-in code was sent and delivered. Codes are never shown here. Every lookup is logged with your name."
+msgstr "اعرف ما إذا كان رمز تسجيل الدخول قد أُرسل وسُلّم. لا تُعرض الرموز هنا أبدًا. يُسجَّل كل بحث باسمك."
 
 #: app/routes/_admin+/roles+/$roleId.tsx:923
 #: app/routes/_admin+/roles+/$roleId.tsx:926
@@ -3792,6 +4077,10 @@ msgstr "إرسال الآن"
 msgid "Send one-time emails to tenant operators."
 msgstr "أرسل رسائل بريد إلكتروني لمرة واحدة إلى مشغّلي المستأجرين."
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:253
+msgid "Send reply"
+msgstr "إرسال الرد"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:80
 msgid "Send SMS"
 msgstr "إرسال رسالة نصية"
@@ -3808,6 +4097,14 @@ msgstr "فشل الإرسال إلى المورّد بشكل غير متوقع"
 msgid "Sending..."
 msgstr "جارٍ الإرسال..."
 
+#: app/components/admin-support-card.tsx:130
+msgid "Sensitive actions allowed for 15 minutes."
+msgstr "الإجراءات الحساسة مسموحة لمدة 15 دقيقة."
+
+#: app/components/admin-support-card.tsx:124
+msgid "Sensitive actions allowed until {validUntilTime}"
+msgstr "الإجراءات الحساسة مسموحة حتى {validUntilTime}"
+
 #. placeholder {0}: new Date(campaign.createdAt).toLocaleString()
 #. placeholder {0}: new Date(recipient.sentAt).toLocaleString()
 #: ../../packages/marketing/src/components/campaign-detail.tsx:81
@@ -3823,11 +4120,15 @@ msgstr "أُرسل إلى المطبعة"
 msgid "Sent to the vendor again."
 msgstr "أُرسل إلى المورد مرة أخرى."
 
-#: app/components/admin-user-detail.tsx:754
+#: app/routes/_admin+/feedback_.$requestId.tsx:249
+msgid "Sent. The restaurant has been told."
+msgstr "تم الإرسال. تم إبلاغ المطعم."
+
+#: app/components/admin-user-detail.tsx:771
 msgid "Session {sessionId}..."
 msgstr "الجلسة {sessionId}..."
 
-#: app/components/admin-user-detail.tsx:678
+#: app/components/admin-user-detail.tsx:695
 msgid "Set"
 msgstr "محدد"
 
@@ -3855,6 +4156,10 @@ msgstr "المطبوعات المشحونة لكل المؤسسات: التسع�
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:116
 msgid "Shorter retention periods permanently remove older messages on the next daily cleanup. Deleted messages cannot be recovered."
 msgstr "تؤدي فترات الاحتفاظ الأقصر إلى حذف الرسائل الأقدم نهائيًا في عملية التنظيف اليومية التالية. لا يمكن استعادة الرسائل المحذوفة."
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:182
+msgid "Show"
+msgstr "عرض"
 
 #: app/routes/_admin+/audit-logs.tsx:336
 msgid "Showing {showing} of {totalEvents} events"
@@ -3895,6 +4200,11 @@ msgstr "عرض {totalKeys} إدخال في ذاكرة التخزين المؤق�
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:351
 msgid "Shown to recipients who have no value for this field."
 msgstr "يُعرض للمستلمين الذين لا يملكون قيمة لهذا الحقل."
+
+#: app/components/admin-sidebar.tsx:135
+#: app/routes/_admin+/sign-in-help.tsx:135
+msgid "Sign-in help"
+msgstr "مساعدة تسجيل الدخول"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:169
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:171
@@ -3939,6 +4249,11 @@ msgstr "لم يُؤكَّد بعض الإرسال"
 #: app/routes/_admin+/print-shop.tsx:94
 msgid "Some vendor orders were cancelled and others are printing: refund what was cancelled"
 msgstr "أُلغيت بعض طلبات الموردين وبعضها قيد الطباعة: استرد قيمة ما أُلغي"
+
+#: app/components/admin-ownership-transfer-card.tsx:119
+#: app/components/admin-support-card.tsx:93
+msgid "Something went wrong."
+msgstr "حدث خطأ ما."
 
 #: app/routes/_admin+/waitlist.tsx:281
 msgid "Sort by"
@@ -4019,6 +4334,10 @@ msgstr "تاريخ البداية"
 msgid "Start journey on lifecycle event"
 msgstr "بدء الرحلة عند حدث دورة الحياة"
 
+#: app/components/admin-ownership-transfer-card.tsx:108
+msgid "Start transfer"
+msgstr "بدء النقل"
+
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
 msgid "Start with a template"
 msgstr "ابدأ بقالب"
@@ -4034,11 +4353,12 @@ msgstr "ابدأ بقالب"
 #: app/routes/_admin+/ip-addresses+/index.tsx:217
 #: app/routes/_admin+/phone-numbers.tsx:358
 #: app/routes/_admin+/print-shop.tsx:797
+#: app/routes/_admin+/sign-in-help.tsx:298
 #: app/routes/_admin+/waitlist.tsx:365
 msgid "Status"
 msgstr "الحالة"
 
-#: app/components/admin-user-detail.tsx:350
+#: app/components/admin-user-detail.tsx:367
 msgid "Status:"
 msgstr "الحالة:"
 
@@ -4107,6 +4427,14 @@ msgstr "حالة الاشتراك"
 msgid "Summer promo"
 msgstr "عرض الصيف"
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:102
+msgid "Support request"
+msgstr "طلب دعم"
+
+#: app/routes/_admin+/request-lookup.tsx:99
+msgid "Support requests with this reference"
+msgstr "طلبات الدعم بهذا المرجع"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:125
 msgid "supported"
 msgstr "مدعوم"
@@ -4147,7 +4475,7 @@ msgstr "الافتراضي للنظام"
 msgid "System Flags"
 msgstr "مؤشرات النظام"
 
-#: app/components/admin-sidebar.tsx:186
+#: app/components/admin-sidebar.tsx:204
 msgid "System Management"
 msgstr "إدارة النظام"
 
@@ -4206,6 +4534,10 @@ msgstr "القيمة المستهدفة"
 msgid "Team"
 msgstr "الفريق"
 
+#: app/components/admin-contacts-card.tsx:116
+msgid "Team member"
+msgstr "عضو الفريق"
+
 #: app/components/sso-configuration-form.tsx:522
 #: app/components/sso-configuration-overview.tsx:114
 msgid "Test Connection"
@@ -4220,10 +4552,27 @@ msgstr "تشغيل اختباري"
 msgid "Testing..."
 msgstr "جاري الاختبار..."
 
+#: app/routes/_admin+/sign-in-help.tsx:187
+msgid "text"
+msgstr "رسالة نصية"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:161
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:193
+#: app/routes/_admin+/sign-in-help.tsx:312
 msgid "Text"
 msgstr "نص"
+
+#: app/components/admin-support-card.tsx:89
+msgid "That is already their email address."
+msgstr "هذا هو بريدهم الإلكتروني بالفعل."
+
+#: app/components/admin-support-card.tsx:85
+msgid "That is not a valid email address."
+msgstr "هذا ليس عنوان بريد إلكتروني صالحًا."
+
+#: app/components/admin-ownership-transfer-card.tsx:117
+msgid "That member is already an admin."
+msgstr "هذا العضو مسؤول بالفعل."
 
 #: app/routes/_admin+/phone-numbers.tsx:210
 msgid "That organization had verified call forwarding to this number. Its callers will very likely reach the new organization's agent until it turns forwarding off at its carrier."
@@ -4265,6 +4614,18 @@ msgstr "سيتم رفع الحظر تلقائياً في هذا التاريخ. 
 msgid "The cache is empty"
 msgstr "ذاكرة التخزين المؤقت فارغة"
 
+#: app/components/admin-ownership-transfer-card.tsx:115
+msgid "The caller must be an admin of this restaurant."
+msgstr "يجب أن يكون المتصل مسؤولًا في هذا المطعم."
+
+#: app/routes/_admin+/sign-in-help.tsx:271
+msgid "The code could not be sent."
+msgstr "تعذّر إرسال الرمز."
+
+#: app/components/admin-support-card.tsx:208
+msgid "The code is shown under Profile, Security in the App and works for 10 minutes."
+msgstr "يظهر الرمز ضمن الملف الشخصي ثم الأمان في التطبيق ويعمل لمدة 10 دقائق."
+
 #. placeholder {0}: data.duration || 1
 #. placeholder {1}: delayUnitLabel(data.unit || 'hours')
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:255
@@ -4279,9 +4640,25 @@ msgstr "توقفت المحاولة الأخيرة بعد إرسال الطلب�
 msgid "The last attempt stopped after the order was sent, so the vendor may already have it. Search the vendor dashboard for: {list}. If the vendor has it, do not retry (it would print twice): refund or wait for its status. Retry only if you find nothing."
 msgstr "توقفت المحاولة الأخيرة بعد إرسال الطلب، لذا قد يكون لدى المورد بالفعل. ابحث في لوحة المورد عن: {list}. إذا كان لدى المورد، فلا تُعد المحاولة (سيُطبع مرتين): استرد المبلغ أو انتظر حالته. أعد المحاولة فقط إن لم تجد شيئًا."
 
+#: app/routes/_admin+/request-lookup.tsx:92
+msgid "The log provider did not answer. Try again in a moment."
+msgstr "لم يستجب مزوّد السجلات. حاول مرة أخرى بعد قليل."
+
+#: app/routes/_admin+/request-lookup.tsx:84
+msgid "The log provider is not set up here. Add the Better Stack Telemetry token and source id, then look up again."
+msgstr "مزوّد السجلات غير مُعدّ هنا. أضف رمز Better Stack Telemetry ومعرّف المصدر ثم ابحث مرة أخرى."
+
 #: ../../packages/marketing/src/components/email/block-meta.ts:24
 msgid "The main paragraph copy of your email."
 msgstr "الفقرة الرئيسية في بريدك الإلكتروني."
+
+#: app/routes/_admin+/sign-in-help.tsx:232
+msgid "The number could not be checked."
+msgstr "تعذّر التحقق من الرقم."
+
+#: app/components/admin-support-card.tsx:190
+msgid "The operator has not opened the code yet. Ask them to open Profile, then Security."
+msgstr "لم يفتح المشغّل الرمز بعد. اطلب منه فتح الملف الشخصي ثم الأمان."
 
 #: app/routes/_admin+/print-shop.tsx:689
 msgid "The order goes to the vendor at today's price. The organization already paid {amount}; {platform} absorbs the difference."
@@ -4311,7 +4688,7 @@ msgstr "تعذّر إنشاء ملف الطباعة"
 msgid "The request was not completed"
 msgstr "لم يكتمل الطلب"
 
-#: app/routes/_admin+/legal-agreements.tsx:124
+#: app/routes/_admin+/legal-agreements.tsx:126
 msgid "The required-by date has passed: these owners are blocked until they accept."
 msgstr "انقضى تاريخ \"مطلوبة قبل\": هؤلاء المالكون محجوبون إلى أن يقبلوا."
 
@@ -4359,6 +4736,14 @@ msgstr "رفض المورّد الطلب"
 msgid "Theme"
 msgstr "المظهر"
 
+#: app/components/admin-support-card.tsx:224
+msgid "These need a verification from the last 15 minutes. The server checks it."
+msgstr "تتطلب هذه الإجراءات تحققًا خلال آخر 15 دقيقة. يتحقق الخادم من ذلك."
+
+#: app/routes/_admin+/sign-in-help.tsx:219
+msgid "This is a mobile number that can receive texts."
+msgstr "هذا رقم جوال يمكنه استلام الرسائل النصية."
+
 #: app/routes/_admin+/phone-numbers.tsx:205
 msgid "This number belonged to an organization that was deleted."
 msgstr "كان هذا الرقم تابعًا لمؤسسة حُذفت."
@@ -4371,6 +4756,10 @@ msgstr "أُعيد هذا الرقم من {previousName} في {releasedOn}."
 msgid "This number was released on {releasedOn} by an organization that no longer exists."
 msgstr "أُعيد هذا الرقم في {releasedOn} من مؤسسة لم تعد موجودة."
 
+#: app/routes/_admin+/sign-in-help.tsx:265
+msgid "This operator has no verified phone number on file."
+msgstr "لا يوجد رقم هاتف موثّق لهذا المشغّل."
+
 #: app/routes/_admin+/print-shop.tsx:222
 msgid "This order is changing right now. Refresh and try again."
 msgstr "يجري تغيير هذا الطلب الآن. حدّث الصفحة وحاول مرة أخرى."
@@ -4379,7 +4768,12 @@ msgstr "يجري تغيير هذا الطلب الآن. حدّث الصفحة و
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "تنطبق هذه السياسة على جميع القنوات والرسائل المباشرة والمحادثات الجماعية في هذه المؤسسة. يمكن لمسؤولي المنصة فقط تغييرها."
 
+#: app/components/admin-support-card.tsx:185
+msgid "This request has ended. Ask for a new code."
+msgstr "انتهى هذا الطلب. اطلب رمزًا جديدًا."
+
 #: app/routes/_admin+/audit-logs.tsx:289
+#: app/routes/_admin+/request-lookup.tsx:125
 msgid "Time"
 msgstr "الوقت"
 
@@ -4391,6 +4785,11 @@ msgstr "تأخير زمني"
 msgid "Time Delay"
 msgstr "تأخير زمني"
 
+#: app/components/organization-tabs.tsx:33
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:139
+msgid "Timeline"
+msgstr "الجدول الزمني"
+
 #: ../../packages/reports/src/ui/report-labels.ts:68
 msgid "Tip pool: tips by day"
 msgstr "صندوق البقشيش: البقشيش حسب اليوم"
@@ -4399,13 +4798,17 @@ msgstr "صندوق البقشيش: البقشيش حسب اليوم"
 msgid "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 msgstr "البقشيش على الطلبات عبر الإنترنت المحتسبة ضمن المبيعات، حسب يوم العمل. تُحدَّد طريقة توزيع الصندوق بين الأشخاص في صفحة العمالة."
 
-#: app/routes/_admin+/legal-agreements.tsx:198
+#: app/routes/_admin+/legal-agreements.tsx:200
 msgid "Title (Arabic)"
 msgstr "العنوان (بالعربية)"
 
-#: app/routes/_admin+/legal-agreements.tsx:192
+#: app/routes/_admin+/legal-agreements.tsx:194
 msgid "Title (English)"
 msgstr "العنوان (بالإنجليزية)"
+
+#: app/routes/_admin+/assignments.tsx:118
+msgid "To"
+msgstr "إلى"
 
 #: app/routes/resources+/theme-switch.tsx:102
 msgid "Toggle theme"
@@ -4414,6 +4817,18 @@ msgstr "تبديل المظهر"
 #: app/components/sso-configuration-form.tsx:282
 msgid "Token URL"
 msgstr "رابط الرمز"
+
+#: app/routes/_admin+/sign-in-help.tsx:269
+msgid "Too many codes were sent. Try again later."
+msgstr "أُرسل عدد كبير من الرموز. حاول مرة أخرى لاحقًا."
+
+#: app/components/admin-support-card.tsx:215
+msgid "Too many requests. Try again later."
+msgstr "طلبات كثيرة جدًا. حاول مرة أخرى لاحقًا."
+
+#: app/components/admin-support-card.tsx:146
+msgid "Too many wrong codes. Verification for this user is locked for an hour. Use the documented recovery steps; do not accept details given over the phone."
+msgstr "رموز خاطئة كثيرة. تم قفل التحقق لهذا المستخدم لمدة ساعة. استخدم خطوات الاسترداد الموثّقة ولا تقبل تفاصيل تُعطى عبر الهاتف."
 
 #: app/routes/_admin+/audit-logs.tsx:250
 msgid "Top Action"
@@ -4547,6 +4962,10 @@ msgstr "مستلم بدون اسم"
 msgid "Unpaid"
 msgstr "غير مدفوع"
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:169
+msgid "Unpin"
+msgstr "إلغاء التثبيت"
+
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
 msgid "Unsaved changes"
 msgstr "تغييرات غير محفوظة"
@@ -4610,7 +5029,7 @@ msgstr "يُستخدم عندما تكون القيمة فارغة"
 msgid "User"
 msgstr "المستخدم"
 
-#: app/components/admin-user-detail.tsx:561
+#: app/components/admin-user-detail.tsx:578
 msgid "User is not a member of any organizations"
 msgstr "المستخدم ليس عضواً في أي منظمات"
 
@@ -4707,6 +5126,25 @@ msgstr "أُلغيت طلبات الموردين لهذا الطلب: استرد
 msgid "Verification Status"
 msgstr "حالة التوثيق"
 
+#: app/components/admin-support-card.tsx:120
+msgid "Verified"
+msgstr "تم التحقق"
+
+#: app/components/admin-support-card.tsx:104
+#: app/components/admin-support-card.tsx:205
+msgid "Verify caller"
+msgstr "التحقق من المتصل"
+
+#: app/components/admin-ownership-transfer-card.tsx:53
+msgid "Verify the caller first:"
+msgstr "تحقق من المتصل أولًا:"
+
+#: app/components/admin-ownership-transfer-card.tsx:113
+#: app/components/admin-support-card.tsx:91
+msgid "Verify the caller first."
+msgstr "تحقق من المتصل أولًا."
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:179
 #: app/routes/_admin+/legal-agreements.tsx:61
 msgid "Version"
 msgstr "الإصدار"
@@ -4813,13 +5251,17 @@ msgstr "أسابيع"
 msgid "Welcome to Epic Startup, {{organizationName}}"
 msgstr "مرحباً بك في Epic Startup، {{organizationName}}"
 
-#: app/routes/_admin+/legal-agreements.tsx:211
+#: app/routes/_admin+/legal-agreements.tsx:213
 msgid "What changed (Arabic)"
 msgstr "ما الذي تغيّر (بالعربية)"
 
-#: app/routes/_admin+/legal-agreements.tsx:205
+#: app/routes/_admin+/legal-agreements.tsx:207
 msgid "What changed (English)"
 msgstr "ما الذي تغيّر (بالإنجليزية)"
+
+#: app/routes/_admin+/sign-in-help.tsx:289
+msgid "When"
+msgstr "الموعد"
 
 #: ../../packages/marketing-workflow/src/nodes/trigger-node.tsx:39
 #~ msgid "When someone does <0>{0}</0>"
@@ -4829,9 +5271,13 @@ msgstr "ما الذي تغيّر (بالإنجليزية)"
 msgid "Where applicants found the job."
 msgstr "أين عثر المتقدمون على الوظيفة."
 
-#: app/routes/_admin+/legal-agreements.tsx:103
+#: app/routes/_admin+/legal-agreements.tsx:105
 msgid "Who has not accepted"
 msgstr "من لم يقبل"
+
+#: app/components/admin-contacts-card.tsx:55
+msgid "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
+msgstr "من يتولى هذا المطعم. يرى المطعم الاسم الأول فقط، وتذهب الطلبات الجديدة إلى جهة الدعم أولًا. التعيين لا يمنح صلاحيات إضافية."
 
 #: ../../packages/reports/src/ui/report-labels.ts:49
 msgid "Who worked overtime over the last 30 days, and how much."
@@ -4863,6 +5309,10 @@ msgstr "يجب أن يحتوي سير العمل على عقدة محفّز وا
 msgid "Workflow validation"
 msgstr "التحقق من سير العمل"
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:245
+msgid "Write a reply"
+msgstr "اكتب ردًا"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:147
 msgid "Write your email. Use {{name}} to personalize."
 msgstr "اكتب بريدك الإلكتروني. استخدم {{name}} للتخصيص."
@@ -4878,6 +5328,10 @@ msgstr "اكتب رسالتك النصية"
 #: ../../packages/marketing/src/components/campaign-form.tsx:127
 #~ msgid "Write your text message. Max 160 characters."
 #~ msgstr "اكتب رسالتك النصية. بحد أقصى 160 حرفاً."
+
+#: app/components/admin-support-card.tsx:179
+msgid "Wrong code. {attemptsLeft} tries left."
+msgstr "الرمز خاطئ. بقيت {attemptsLeft} محاولات."
 
 #: ../../packages/marketing-workflow/src/nodes/condition-node.tsx:60
 msgid "Yes"
@@ -4903,3 +5357,7 @@ msgstr "تصميم بريدك يحتوي على تغييرات لم تُحفظ. 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:90
 msgid "Your Exclusive Update"
 msgstr "تحديثك الحصري"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:244
+msgid "Your reply"
+msgstr "ردك"

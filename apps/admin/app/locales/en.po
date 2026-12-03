@@ -17,7 +17,7 @@ msgstr ""
 msgid "... and {remaining} more"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:390
+#: app/components/admin-user-detail.tsx:407
 msgid "(Expired)"
 msgstr ""
 
@@ -45,11 +45,15 @@ msgstr ""
 msgid "{active} active • +{recent} new this week"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:264
+#: app/components/admin-user-detail.tsx:270
 #: app/components/sso-user-management.tsx:420
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:265
 msgid "{activeCount} active"
 msgstr ""
+
+#: app/routes/_admin+/sign-in-help.tsx:173
+msgid "{activeSessions} active sessions"
+msgstr "{activeSessions} active sessions"
 
 #: app/routes/_admin+/audit-logs.tsx:262
 msgid "{count} occurrences"
@@ -67,6 +71,10 @@ msgstr ""
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:106
 msgid "{days} days"
 msgstr "{days} days"
+
+#: app/routes/_admin+/sign-in-help.tsx:277
+msgid "{endedSessions} sessions ended."
+msgstr "{endedSessions} sessions ended."
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:241
 msgid "{errorCount, plural, one {# validation error} other {# validation errors}}"
@@ -112,7 +120,7 @@ msgstr "{totalCount} organizations"
 msgid "{totalCount} users"
 msgstr "{totalCount} users"
 
-#: app/components/admin-user-detail.tsx:278
+#: app/components/admin-user-detail.tsx:284
 msgid "{totalSessions} total sessions"
 msgstr ""
 
@@ -175,11 +183,11 @@ msgstr ""
 msgid "<p>Hi {{name}},</p><p>Your organization {{organizationName}} is ready.</p>"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:686
+#: app/components/admin-user-detail.tsx:703
 msgid "0 configured"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:311
+#: app/components/admin-user-detail.tsx:317
 msgid "0 passkeys"
 msgstr ""
 
@@ -211,9 +219,17 @@ msgstr "A large title that opens a section."
 msgid "A link styled as a call to action."
 msgstr "A link styled as a call to action."
 
+#: app/routes/_admin+/sign-in-help.tsx:263
+msgid "A new code was sent."
+msgstr "A new code was sent."
+
 #: ../../packages/marketing/src/components/email/block-meta.ts:34
 msgid "A picture, logo, or product shot."
 msgstr "A picture, logo, or product shot."
+
+#: app/routes/_admin+/request-lookup.tsx:77
+msgid "A reference is 16 letters and digits, for example a1b2c3d4e5f6a7b8."
+msgstr "A reference is 16 letters and digits, for example a1b2c3d4e5f6a7b8."
 
 #: app/routes/_admin+/print-shop.tsx:95
 msgid "A submission or cancellation stopped halfway: check the vendor before retrying"
@@ -319,8 +335,8 @@ msgstr ""
 msgid "Active campaigns"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:271
-#: app/components/admin-user-detail.tsx:733
+#: app/components/admin-user-detail.tsx:277
+#: app/components/admin-user-detail.tsx:750
 msgid "Active Sessions"
 msgstr ""
 
@@ -332,7 +348,7 @@ msgstr ""
 msgid "Active Users:"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:327
+#: app/components/admin-user-detail.tsx:344
 msgid "Activity"
 msgstr ""
 
@@ -384,6 +400,10 @@ msgstr ""
 msgid "Add Flag"
 msgstr ""
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:235
+msgid "Add note"
+msgstr "Add note"
+
 #: app/routes/_admin+/phone-numbers.tsx:109
 msgid "Add number"
 msgstr "Add number"
@@ -420,8 +440,8 @@ msgstr "Add points to {name}'s current total of {points}."
 msgid "Add waitlist points"
 msgstr "Add waitlist points"
 
-#: app/components/admin-sidebar.tsx:157
-#: app/components/admin-sidebar.tsx:165
+#: app/components/admin-sidebar.tsx:175
+#: app/components/admin-sidebar.tsx:183
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -429,7 +449,7 @@ msgstr "Add waitlist points"
 msgid "Admin"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:183
+#: app/components/admin-sidebar.tsx:201
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr ""
@@ -443,12 +463,12 @@ msgstr ""
 msgid "Admin role required"
 msgstr ""
 
-#: app/routes/_admin+/legal-agreements.tsx:228
+#: app/routes/_admin+/legal-agreements.tsx:230
 msgid "After this date the dashboard is blocked for owners who have not accepted."
 msgstr "After this date the dashboard is blocked for owners who have not accepted."
 
 #: app/routes/_admin+/legal-agreements.tsx:58
-#: app/routes/_admin+/legal-agreements.tsx:174
+#: app/routes/_admin+/legal-agreements.tsx:176
 msgid "Agreement"
 msgstr "Agreement"
 
@@ -471,6 +491,13 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:348
 msgid "All checks passed. This workflow is ready to publish."
 msgstr ""
+
+#: app/components/admin-contacts-card.tsx:78
+#: app/components/admin-contacts-card.tsx:139
+#: app/components/admin-contacts-card.tsx:161
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:206
+msgid "All locations"
+msgstr "All locations"
 
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:215
 msgid "All organizations"
@@ -524,6 +551,10 @@ msgstr "Alt text"
 #: app/routes/_admin+/print-shop.tsx:747
 msgid "Amount in US dollars, up to {left}"
 msgstr "Amount in US dollars, up to {left}"
+
+#: app/components/admin-support-card.tsx:87
+msgid "Another account already uses that address."
+msgstr "Another account already uses that address."
 
 #: app/routes/_admin+/phone-numbers.tsx:167
 msgid "Answering"
@@ -589,9 +620,18 @@ msgstr ""
 msgid "Assign"
 msgstr "Assign"
 
+#: app/components/admin-contacts-card.tsx:148
+msgid "Assign or reassign"
+msgstr "Assign or reassign"
+
 #: app/routes/_admin+/phone-numbers.tsx:161
 msgid "Assigned, not connected"
 msgstr "Assigned, not connected"
+
+#: app/components/admin-sidebar.tsx:147
+#: app/routes/_admin+/assignments.tsx:78
+msgid "Assignments"
+msgstr "Assignments"
 
 #: app/components/sso-configuration-form.tsx:455
 msgid "Attribute Mapping (JSON)"
@@ -610,7 +650,7 @@ msgstr ""
 #~ msgid "Audit Trail"
 #~ msgstr ""
 
-#: app/components/admin-user-detail.tsx:669
+#: app/components/admin-user-detail.tsx:686
 msgid "Authentication Methods"
 msgstr ""
 
@@ -689,6 +729,10 @@ msgstr "Back to blocks"
 msgid "Back to broadcasts"
 msgstr ""
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:98
+msgid "Back to feedback and support"
+msgstr "Back to feedback and support"
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:104
 msgid "Back to nodes"
 msgstr ""
@@ -697,34 +741,34 @@ msgstr ""
 msgid "Back to organization"
 msgstr "Back to organization"
 
-#: app/components/admin-user-detail.tsx:195
-#: app/components/admin-user-detail.tsx:354
+#: app/components/admin-user-detail.tsx:201
+#: app/components/admin-user-detail.tsx:371
 #: app/components/admin-users-table.tsx:170
 msgid "Ban Expired"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:343
+#: app/components/admin-user-detail.tsx:360
 msgid "Ban Information"
 msgstr ""
 
 #: app/components/admin-ban-user-dialog.tsx:87
 #: app/components/admin-ban-user-dialog.tsx:182
-#: app/components/admin-user-detail.tsx:244
+#: app/components/admin-user-detail.tsx:250
 msgid "Ban User"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:197
-#: app/components/admin-user-detail.tsx:356
+#: app/components/admin-user-detail.tsx:203
+#: app/components/admin-user-detail.tsx:373
 #: app/components/admin-users-table.tsx:170
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:274
 msgid "Banned"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:399
+#: app/components/admin-user-detail.tsx:416
 msgid "Banned by:"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:371
+#: app/components/admin-user-detail.tsx:388
 msgid "Banned:"
 msgstr ""
 
@@ -736,6 +780,10 @@ msgstr ""
 #: app/routes/_admin+/roles+/system.$roleId.tsx:323
 msgid "Basic information"
 msgstr ""
+
+#: app/components/admin-support-card.tsx:107
+msgid "Before you change email, reset two-factor sign-in or start an ownership transfer, confirm the caller. The person signed in to the App reads out a 6-digit code. You never see it on this page."
+msgstr "Before you change email, reset two-factor sign-in or start an ownership transfer, confirm the caller. The person signed in to the App reads out a 6-digit code. You never see it on this page."
 
 #: app/routes/_admin+/ip-addresses+/index.tsx:359
 msgid "Blacklist"
@@ -845,6 +893,14 @@ msgstr ""
 msgid "Cache Type:"
 msgstr ""
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:227
+msgid "Called the owner, will fix bank details Monday"
+msgstr "Called the owner, will fix bank details Monday"
+
+#: app/components/admin-ownership-transfer-card.tsx:71
+msgid "Caller (current admin)"
+msgstr "Caller (current admin)"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:89
 msgid "Campaign name"
 msgstr ""
@@ -883,9 +939,18 @@ msgstr "Cancelling"
 msgid "Center"
 msgstr "Center"
 
+#: app/components/admin-support-card.tsx:251
+msgid "Change email"
+msgstr "Change email"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:58
+#: app/routes/_admin+/sign-in-help.tsx:292
 msgid "Channel"
 msgstr ""
+
+#: app/components/admin-support-card.tsx:175
+msgid "Check code"
+msgstr "Check code"
 
 #: ../../packages/marketing/src/components/campaign-form.tsx:104
 msgid "Check out our new summer menu"
@@ -895,6 +960,18 @@ msgstr ""
 #: app/routes/_admin+/print-shop.tsx:214
 msgid "Check the form values."
 msgstr "Check the form values."
+
+#: app/routes/_admin+/sign-in-help.tsx:209
+msgid "Check this number"
+msgstr "Check this number"
+
+#: app/components/admin-contacts-card.tsx:123
+#: app/components/admin-ownership-transfer-card.tsx:78
+#: app/components/admin-ownership-transfer-card.tsx:95
+#: app/routes/_admin+/assignments.tsx:108
+#: app/routes/_admin+/assignments.tsx:125
+msgid "Choose a person"
+msgstr "Choose a person"
 
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:123
 msgid "Choose a valid retention period."
@@ -949,6 +1026,14 @@ msgstr ""
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:133
 msgid "Close email design"
 msgstr "Close email design"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:122
+msgid "Close request"
+msgstr "Close request"
+
+#: app/components/admin-support-card.tsx:161
+msgid "Code the caller reads out"
+msgstr "Code the caller reads out"
 
 #: app/components/admin-organizations-table.tsx:359
 #: app/components/admin-users-table.tsx:271
@@ -1049,7 +1134,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:695
+#: app/components/admin-user-detail.tsx:712
 msgid "Connected Accounts"
 msgstr ""
 
@@ -1068,6 +1153,10 @@ msgstr "contains"
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:519
 msgid "Contains (Partial Match)"
 msgstr ""
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:133
+msgid "Context"
+msgstr "Context"
 
 #: app/routes/_admin+/roles+/system.$roleId.tsx:283
 msgid "Core System Role"
@@ -1132,7 +1221,7 @@ msgstr ""
 #: app/components/admin-organizations-table.tsx:278
 #: app/components/admin-users-table.tsx:202
 #: app/routes/_admin+/cache.tsx:613
-#: app/routes/_admin+/legal-agreements.tsx:141
+#: app/routes/_admin+/legal-agreements.tsx:143
 msgid "Created"
 msgstr ""
 
@@ -1149,7 +1238,7 @@ msgstr ""
 msgid "Created:"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:757
+#: app/components/admin-user-detail.tsx:774
 msgid "Created: {createdAt}"
 msgstr ""
 
@@ -1161,7 +1250,7 @@ msgstr ""
 msgid "Critical"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:736
+#: app/components/admin-user-detail.tsx:753
 msgid "Current active login sessions"
 msgstr ""
 
@@ -1327,6 +1416,7 @@ msgid "Detailed information for IP {ip}"
 msgstr ""
 
 #: app/routes/_admin+/gdpr-requests.tsx:581
+#: app/routes/_admin+/sign-in-help.tsx:301
 msgid "Details"
 msgstr "Details"
 
@@ -1494,9 +1584,14 @@ msgstr ""
 msgid "Effective Value"
 msgstr ""
 
+#: app/routes/_admin+/sign-in-help.tsx:187
+msgid "email"
+msgstr "email"
+
 #: ../../packages/marketing-workflow/src/nodes/action-email-node.tsx:21
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:14
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:236
+#: app/routes/_admin+/sign-in-help.tsx:312
 #: app/routes/_admin+/waitlist.tsx:350
 msgid "Email"
 msgstr ""
@@ -1521,6 +1616,10 @@ msgstr "Email design"
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:343
 msgid "Email HTML Body"
 msgstr ""
+
+#: app/routes/_admin+/sign-in-help.tsx:146
+msgid "Email or phone"
+msgstr "Email or phone"
 
 #: ../../packages/marketing/src/components/email/email-preview.tsx:123
 msgid "Email preview"
@@ -1578,6 +1677,10 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
+#: app/routes/_admin+/sign-in-help.tsx:257
+msgid "End all sessions"
+msgstr "End all sessions"
+
 #: app/routes/_admin+/audit-logs.tsx:140
 msgid "End date"
 msgstr "End date"
@@ -1593,6 +1696,10 @@ msgstr "Enter a whole number from 1 to {MAX_ADMIN_POINTS_ADJUSTMENT}."
 #: app/routes/_admin+/print-shop.tsx:219
 msgid "Enter an amount above zero and no more than what is left to refund."
 msgstr "Enter an amount above zero and no more than what is left to refund."
+
+#: app/routes/_admin+/sign-in-help.tsx:157
+msgid "Enter an email address or a phone number."
+msgstr "Enter an email address or a phone number."
 
 #: app/routes/_admin+/roles+/$roleId.tsx:839
 msgid "Enter feature description"
@@ -1662,6 +1769,10 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:187
+msgid "Error reference"
+msgstr "Error reference"
+
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:323
 msgid "Errors"
 msgstr ""
@@ -1690,11 +1801,11 @@ msgstr ""
 msgid "Expiration Date"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:379
+#: app/components/admin-user-detail.tsx:396
 msgid "Expires:"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:762
+#: app/components/admin-user-detail.tsx:779
 msgid "Expires: {expiresAt}"
 msgstr ""
 
@@ -1754,7 +1865,7 @@ msgstr "False"
 msgid "Feature flags"
 msgstr "Feature flags"
 
-#: app/components/admin-sidebar.tsx:135
+#: app/components/admin-sidebar.tsx:153
 msgid "Feature Flags"
 msgstr ""
 
@@ -1771,6 +1882,10 @@ msgstr ""
 msgid "Feedback"
 msgstr ""
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:216
+msgid "Filter"
+msgstr "Filter"
+
 #: app/routes/_admin+/cache.tsx:367
 msgid "Filter by cache type"
 msgstr ""
@@ -1784,6 +1899,10 @@ msgstr ""
 #: app/routes/_admin+/waitlist.tsx:313
 #~ msgid "Filters"
 #~ msgstr ""
+
+#: app/routes/_admin+/request-lookup.tsx:51
+msgid "Find a request from the reference an owner reads off the error page."
+msgstr "Find a request from the reference an owner reads off the error page."
 
 #: app/routes/_admin+/index.tsx:440
 msgid "Find and manage user accounts"
@@ -1828,6 +1947,10 @@ msgstr ""
 msgid "Flyer"
 msgstr "Flyer"
 
+#: app/routes/_admin+/sign-in-help.tsx:295
+msgid "For"
+msgstr "For"
+
 #: app/routes/_admin+/print-shop.tsx:723
 msgid "For a defect claim or a lost parcel: the full amount goes back to the card, and the vendor keeps printing and shipping at {platform}'s cost. This cannot be undone."
 msgstr "For a defect claim or a lost parcel: the full amount goes back to the card, and the vendor keeps printing and shipping at {platform}'s cost. This cannot be undone."
@@ -1852,6 +1975,11 @@ msgstr "Found it at the vendor, {orderName}"
 #: app/routes/_admin+/audit-logs.tsx:134
 msgid "from"
 msgstr "from"
+
+#: app/routes/_admin+/assignments.tsx:101
+#: app/routes/_admin+/feedback_.$requestId.tsx:151
+msgid "From"
+msgstr "From"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:280
 msgid "From Name (Optional)"
@@ -1949,6 +2077,14 @@ msgstr ""
 msgid "Hiring"
 msgstr "Hiring"
 
+#: app/components/admin-contacts-card.tsx:155
+msgid "History"
+msgstr "History"
+
+#: app/routes/_admin+/assignments.tsx:91
+msgid "History is kept: each restaurant shows who held the role and until when. This gives nobody extra access."
+msgstr "History is kept: each restaurant shows who held the role and until when. This gives nobody extra access."
+
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:386
 msgid "Hot Storage Period (days)"
 msgstr ""
@@ -2021,7 +2157,7 @@ msgstr "Image"
 msgid "Image URL"
 msgstr "Image URL"
 
-#: app/components/admin-user-detail.tsx:224
+#: app/components/admin-user-detail.tsx:230
 msgid "Impersonate"
 msgstr ""
 
@@ -2089,13 +2225,13 @@ msgid "IP Address Details"
 msgstr ""
 
 #: app/components/admin-sidebar.tsx:105
-#: app/components/admin-user-detail.tsx:333
-#: app/components/admin-user-detail.tsx:782
+#: app/components/admin-user-detail.tsx:350
+#: app/components/admin-user-detail.tsx:799
 #: app/routes/_admin+/ip-addresses+/index.tsx:154
 msgid "IP Addresses"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:785
+#: app/components/admin-user-detail.tsx:802
 msgid "IP addresses used by this user"
 msgstr ""
 
@@ -2191,6 +2327,10 @@ msgstr ""
 msgid "Last 7 days"
 msgstr ""
 
+#: app/routes/_admin+/sign-in-help.tsx:182
+msgid "Last code"
+msgstr "Last code"
+
 #: app/components/admin-users-table.tsx:183
 msgid "Last Login"
 msgstr ""
@@ -2208,7 +2348,7 @@ msgstr ""
 msgid "Last Seen"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:808
+#: app/components/admin-user-detail.tsx:825
 msgid "Last Seen: {lastSeenAt}"
 msgstr ""
 
@@ -2244,11 +2384,12 @@ msgstr ""
 msgid "Left"
 msgstr "Left"
 
-#: app/components/admin-sidebar.tsx:147
+#: app/components/admin-sidebar.tsx:165
 #: app/routes/_admin+/legal-agreements.tsx:42
 msgid "Legal agreements"
 msgstr "Legal agreements"
 
+#: app/routes/_admin+/request-lookup.tsx:128
 #: app/routes/_admin+/roles+/index.tsx:400
 msgid "Level"
 msgstr ""
@@ -2257,7 +2398,7 @@ msgstr ""
 msgid "Level (Organization roles only)"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:234
+#: app/components/admin-user-detail.tsx:240
 msgid "Lift Ban"
 msgstr ""
 
@@ -2277,14 +2418,22 @@ msgstr "Link"
 msgid "Link (optional)"
 msgstr "Link (optional)"
 
-#: app/routes/_admin+/legal-agreements.tsx:217
+#: app/routes/_admin+/legal-agreements.tsx:219
 msgid "Link to the full text"
 msgstr "Link to the full text"
 
+#: app/components/admin-contacts-card.tsx:133
+#: app/routes/_admin+/feedback_.$requestId.tsx:171
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:97
 #: app/routes/_admin+/ip-addresses+/index.tsx:214
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:199
 msgid "Location"
 msgstr ""
+
+#: app/routes/_admin+/request-lookup.tsx:71
+#: app/routes/_admin+/sign-in-help.tsx:151
+msgid "Look up"
+msgstr "Look up"
 
 #: app/routes/_admin+/cache.tsx:300
 #: app/routes/_admin+/cache.tsx:497
@@ -2395,12 +2544,17 @@ msgstr ""
 msgid "Members"
 msgstr ""
 
+#: app/components/admin-contacts-card.tsx:52
+msgid "Menuza contacts"
+msgstr "Menuza contacts"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:103
 #~ msgid "Merge tags are replaced per recipient when the email is sent."
 #~ msgstr "Merge tags are replaced per recipient when the email is sent."
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:90
 #: ../../packages/marketing/src/components/campaign-form.tsx:118
+#: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
 msgstr ""
 
@@ -2449,6 +2603,10 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
+#: app/routes/_admin+/assignments.tsx:80
+msgid "Move every restaurant one team member looks after to someone else."
+msgstr "Move every restaurant one team member looks after to someone else."
+
 #: app/routes/_admin+/audit-logs.tsx:259
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:281
 msgid "N/A"
@@ -2485,6 +2643,10 @@ msgstr "Name, slug or description"
 msgid "Never"
 msgstr ""
 
+#: app/components/admin-ownership-transfer-card.tsx:88
+msgid "New admin"
+msgstr "New admin"
+
 #: app/routes/_admin+/marketing+/automations._index.tsx:141
 msgid "New Automation"
 msgstr ""
@@ -2496,6 +2658,10 @@ msgstr ""
 #: app/routes/_admin+/marketing+/campaigns._index.tsx:87
 msgid "New Broadcast"
 msgstr ""
+
+#: app/components/admin-support-card.tsx:236
+msgid "New email"
+msgstr "New email"
 
 #: app/routes/_admin+/roles+/$roleId.tsx:786
 #: app/routes/_admin+/roles+/$roleId.tsx:793
@@ -2521,7 +2687,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:771
+#: app/components/admin-user-detail.tsx:788
 msgid "No active sessions"
 msgstr ""
 
@@ -2554,7 +2720,11 @@ msgstr ""
 msgid "No campaigns yet."
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:723
+#: app/routes/_admin+/sign-in-help.tsx:199
+msgid "No code was sent in the last 7 days."
+msgstr "No code was sent in the last 7 days."
+
+#: app/components/admin-user-detail.tsx:740
 msgid "No connected accounts"
 msgstr ""
 
@@ -2584,11 +2754,15 @@ msgstr ""
 msgid "No IP addresses found"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:817
+#: app/components/admin-user-detail.tsx:834
 msgid "No IP addresses recorded for this user"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:657
+#: app/routes/_admin+/request-lookup.tsx:117
+msgid "No log lines were found for this reference."
+msgstr "No log lines were found for this reference."
+
+#: app/components/admin-user-detail.tsx:674
 msgid "No notes created"
 msgstr ""
 
@@ -2599,6 +2773,10 @@ msgstr ""
 #: app/routes/_admin+/phone-numbers.tsx:345
 msgid "No numbers yet"
 msgstr "No numbers yet"
+
+#: app/routes/_admin+/sign-in-help.tsx:177
+msgid "No operator account matches this lookup."
+msgstr "No operator account matches this lookup."
 
 #: app/routes/_admin+/print-shop.tsx:489
 msgid "No organization can order it shipped until it is enabled again. Downloads keep working."
@@ -2620,11 +2798,11 @@ msgstr "No organizations match"
 msgid "No organizations yet"
 msgstr "No organizations yet"
 
-#: app/components/admin-user-detail.tsx:624
+#: app/components/admin-user-detail.tsx:641
 msgid "No recent activity"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:594
+#: app/components/admin-user-detail.tsx:611
 msgid "No recent comments"
 msgstr ""
 
@@ -2681,6 +2859,10 @@ msgstr "No users yet"
 msgid "No waitlist entries found"
 msgstr ""
 
+#: app/components/admin-contacts-card.tsx:65
+msgid "Nobody is assigned yet."
+msgstr "Nobody is assigned yet."
+
 #: ../../packages/marketing-workflow/src/node-palette.tsx:50
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:289
 msgid "Nodes"
@@ -2693,11 +2875,11 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: app/routes/_admin+/legal-agreements.tsx:115
+#: app/routes/_admin+/legal-agreements.tsx:117
 msgid "Not accepted: {missingKey} version {missingVersion}"
 msgstr "Not accepted: {missingKey} version {missingVersion}"
 
-#: app/components/admin-user-detail.tsx:678
+#: app/components/admin-user-detail.tsx:695
 msgid "Not Set"
 msgstr ""
 
@@ -2705,13 +2887,21 @@ msgstr ""
 msgid "Not Verified (False)"
 msgstr ""
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:226
+msgid "Note"
+msgstr "Note"
+
 #: app/components/admin-organizations-table.tsx:205
 msgid "Notes"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:285
+#: app/components/admin-user-detail.tsx:291
 msgid "Notes Created"
 msgstr ""
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:242
+msgid "Nothing to show for these filters."
+msgstr "Nothing to show for these filters."
 
 #: app/components/admin/feature-flags.tsx:172
 #: app/routes/_admin+/phone-numbers.tsx:355
@@ -2729,6 +2919,10 @@ msgstr ""
 #: app/components/sso-configuration-form.tsx:231
 msgid "OAuth2 Configuration"
 msgstr ""
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:302
+msgid "Older events"
+msgstr "Older events"
 
 #: app/routes/_admin+/organizations+/$organizationId_+/audit-retention.tsx:273
 msgid "Oldest Log"
@@ -2754,6 +2948,10 @@ msgstr "Only a held order can be retried or updated."
 msgid "Only a paid order can be refunded."
 msgstr "Only a paid order can be refunded."
 
+#: app/components/admin-ownership-transfer-card.tsx:44
+msgid "Only after you have verified the caller on their user page. The server refuses without a verification from the last 15 minutes."
+msgstr "Only after you have verified the caller on their user page. The server refuses without a verification from the last 15 minutes."
+
 #: app/routes/_admin+/print-shop.tsx:220
 msgid "Only an order held after a partial cancel can be refunded in part."
 msgstr "Only an order held after a partial cancel can be refunded in part."
@@ -2765,6 +2963,10 @@ msgstr ""
 #: app/routes/_admin+/marketing+/_index.tsx:55
 msgid "Open rate"
 msgstr ""
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:213
+msgid "Open the screenshot"
+msgstr "Open the screenshot"
 
 #. placeholder {0}: new Date(recipient.openedAt).toLocaleString()
 #: ../../packages/marketing/src/components/campaign-detail.tsx:53
@@ -2800,7 +3002,7 @@ msgstr ""
 #: app/components/admin-organizations-table.tsx:139
 #: app/components/admin-users-table.tsx:235
 #: app/components/admin/feature-flags.tsx:784
-#: app/routes/_admin+/legal-agreements.tsx:135
+#: app/routes/_admin+/legal-agreements.tsx:137
 #: app/routes/_admin+/phone-numbers.tsx:361
 #: app/routes/_admin+/print-shop.tsx:796
 msgid "Organization"
@@ -2840,8 +3042,8 @@ msgid "Organization slug or ID for {e164}"
 msgstr "Organization slug or ID for {e164}"
 
 #: app/components/admin-sidebar.tsx:62
-#: app/components/admin-user-detail.tsx:255
-#: app/components/admin-user-detail.tsx:324
+#: app/components/admin-user-detail.tsx:261
+#: app/components/admin-user-detail.tsx:341
 #: app/components/admin-users-table.tsx:124
 #: app/routes/_admin+/index.tsx:172
 #: app/routes/_admin+/index.tsx:339
@@ -2875,7 +3077,8 @@ msgid "Overtime hours by week"
 msgstr "Overtime hours by week"
 
 #: app/components/admin-sidebar.tsx:74
-#: app/components/admin-user-detail.tsx:321
+#: app/components/admin-user-detail.tsx:338
+#: app/components/organization-tabs.tsx:26
 msgid "Overview"
 msgstr ""
 
@@ -2887,9 +3090,17 @@ msgstr ""
 msgid "Owner"
 msgstr ""
 
-#: app/routes/_admin+/legal-agreements.tsx:138
+#: app/routes/_admin+/legal-agreements.tsx:140
 msgid "Owners"
 msgstr "Owners"
+
+#: app/components/admin-ownership-transfer-card.tsx:41
+msgid "Ownership transfer"
+msgstr "Ownership transfer"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:163
+msgid "Page"
+msgstr "Page"
 
 #: app/components/admin-organizations-table.tsx:599
 #: app/components/admin-users-table.tsx:486
@@ -2937,11 +3148,11 @@ msgstr "Paragraph text"
 msgid "Part of this order was already printing. Refund what was cancelled."
 msgstr "Part of this order was already printing. Refund what was cancelled."
 
-#: app/components/admin-user-detail.tsx:683
+#: app/components/admin-user-detail.tsx:700
 msgid "Passkeys"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:675
+#: app/components/admin-user-detail.tsx:692
 msgid "Password"
 msgstr ""
 
@@ -3036,6 +3247,14 @@ msgstr "Pick a block to add to your email."
 msgid "Pick a layout, then customize the blocks."
 msgstr "Pick a layout, then customize the blocks."
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:232
+msgid "Pin"
+msgstr "Pin"
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:148
+msgid "Pinned notes"
+msgstr "Pinned notes"
+
 #: app/components/sso-configuration-form.tsx:336
 #: app/components/sso-configuration-overview.tsx:208
 msgid "PKCE Enabled"
@@ -3112,7 +3331,7 @@ msgstr "Price ready"
 msgid "Pricing rules"
 msgstr "Pricing rules"
 
-#: app/components/admin-sidebar.tsx:141
+#: app/components/admin-sidebar.tsx:159
 #: app/routes/_admin+/print-shop.tsx:773
 msgid "Print shop"
 msgstr "Print shop"
@@ -3165,7 +3384,7 @@ msgstr ""
 msgid "Publish"
 msgstr ""
 
-#: app/routes/_admin+/legal-agreements.tsx:168
+#: app/routes/_admin+/legal-agreements.tsx:170
 msgid "Publish a new version"
 msgstr "Publish a new version"
 
@@ -3177,7 +3396,7 @@ msgstr "Publish a new version of a Menuza agreement and see which organizations 
 msgid "Publish and activate automation"
 msgstr ""
 
-#: app/routes/_admin+/legal-agreements.tsx:233
+#: app/routes/_admin+/legal-agreements.tsx:235
 msgid "Publish version"
 msgstr "Publish version"
 
@@ -3222,15 +3441,23 @@ msgstr ""
 msgid "Reason for blacklisting"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:363
+#: app/components/admin-user-detail.tsx:380
 msgid "Reason:"
 msgstr ""
+
+#: app/routes/_admin+/assignments.tsx:145
+msgid "Reassign"
+msgstr "Reassign"
 
 #: app/routes/_admin+/phone-numbers.tsx:225
 msgid "Reassign anyway"
 msgstr "Reassign anyway"
 
-#: app/components/admin-user-detail.tsx:604
+#: app/routes/_admin+/assignments.tsx:88
+msgid "Reassign in bulk"
+msgstr "Reassign in bulk"
+
+#: app/components/admin-user-detail.tsx:621
 msgid "Recent Activity"
 msgstr ""
 
@@ -3238,7 +3465,7 @@ msgstr ""
 msgid "Recent campaigns"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:574
+#: app/components/admin-user-detail.tsx:591
 msgid "Recent Comments"
 msgstr ""
 
@@ -3250,11 +3477,11 @@ msgstr ""
 msgid "Recent Logins:"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:635
+#: app/components/admin-user-detail.tsx:652
 msgid "Recent Notes"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:295
+#: app/components/admin-user-detail.tsx:301
 msgid "Recent notes shown"
 msgstr ""
 
@@ -3286,6 +3513,10 @@ msgstr "Record and track"
 #: app/routes/_admin+/print-shop.tsx:637
 msgid "Record the vendor's order"
 msgstr "Record the vendor's order"
+
+#: app/routes/_admin+/request-lookup.tsx:59
+msgid "Reference"
+msgstr "Reference"
 
 #: app/routes/_admin+/waitlist.tsx:356
 msgid "Referrals"
@@ -3357,6 +3588,10 @@ msgstr "Refuse sign-in unless the identity provider marks the email as verified 
 msgid "Reject"
 msgstr ""
 
+#: app/components/admin-contacts-card.tsx:85
+msgid "Remove"
+msgstr "Remove"
+
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:154
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:152
 msgid "Remove block"
@@ -3378,9 +3613,26 @@ msgstr "Remove variable"
 msgid "Rendering…"
 msgstr "Rendering…"
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:120
+msgid "Reopen"
+msgstr "Reopen"
+
 #: app/components/admin-sidebar.tsx:44
 msgid "Reports"
 msgstr ""
+
+#: app/routes/_admin+/request-lookup.tsx:131
+msgid "Request"
+msgstr "Request"
+
+#: app/components/admin-sidebar.tsx:141
+#: app/routes/_admin+/request-lookup.tsx:49
+msgid "Request lookup"
+msgstr "Request lookup"
+
+#: app/routes/_admin+/request-lookup.tsx:174
+msgid "Request lookup results"
+msgstr "Request lookup results"
 
 #: app/routes/_admin+/gdpr-requests.tsx:406
 msgid "Request type"
@@ -3408,7 +3660,7 @@ msgstr "Require a verified email"
 msgid "Required by"
 msgstr "Required by"
 
-#: app/routes/_admin+/legal-agreements.tsx:223
+#: app/routes/_admin+/legal-agreements.tsx:225
 msgid "Required by (optional)"
 msgstr "Required by (optional)"
 
@@ -3420,6 +3672,14 @@ msgstr "Required. The identity provider can only create accounts and sign people
 msgid "Requires attention"
 msgstr ""
 
+#: app/routes/_admin+/sign-in-help.tsx:249
+msgid "Resend a code by email"
+msgstr "Resend a code by email"
+
+#: app/routes/_admin+/sign-in-help.tsx:247
+msgid "Resend a code by text"
+msgstr "Resend a code by text"
+
 #: app/routes/_admin+/cache.tsx:406
 msgid "Reset"
 msgstr ""
@@ -3428,9 +3688,21 @@ msgstr ""
 msgid "Reset SSO link"
 msgstr "Reset SSO link"
 
+#: app/components/admin-support-card.tsx:269
+msgid "Reset two-factor sign-in"
+msgstr "Reset two-factor sign-in"
+
 #: app/routes/_admin+/audit-logs.tsx:286
 msgid "Resource"
 msgstr "Resource"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:140
+msgid "Restaurant"
+msgstr "Restaurant"
+
+#: app/routes/_admin+/request-lookup.tsx:134
+msgid "Result"
+msgstr "Result"
 
 #: app/routes/_admin+/print-shop.tsx:283
 msgid "Retail is the vendor's wholesale price plus the markup; shipping is passed through. A paid order whose wholesale price rose by more than the drift limit is held here."
@@ -3499,6 +3771,7 @@ msgstr ""
 msgid "Right"
 msgstr "Right"
 
+#: app/components/admin-contacts-card.tsx:101
 #: app/components/sso-user-management.tsx:169
 #: app/routes/_admin+/roles+/index.tsx:397
 #: app/routes/_admin+/roles+/index.tsx:442
@@ -3529,6 +3802,14 @@ msgstr ""
 #: app/routes/_admin+/roles+/index.tsx:390
 msgid "Roles that apply within specific organizations"
 msgstr ""
+
+#: app/routes/_admin+/assignments.tsx:135
+msgid "Roles to move (none selected moves all)"
+msgstr "Roles to move (none selected moves all)"
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:200
+msgid "Routed to"
+msgstr "Routed to"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:542
 msgid "Routing Logic:"
@@ -3729,14 +4010,18 @@ msgstr ""
 #~ msgid "Search users..."
 #~ msgstr ""
 
-#: app/components/admin-user-detail.tsx:302
-#: app/components/admin-user-detail.tsx:330
+#: app/components/admin-user-detail.tsx:308
+#: app/components/admin-user-detail.tsx:347
 msgid "Security"
 msgstr ""
 
 #: app/routes/_admin+/audit-logs.tsx:233
 msgid "Security Events"
 msgstr ""
+
+#: app/routes/_admin+/sign-in-help.tsx:137
+msgid "See whether a sign-in code was sent and delivered. Codes are never shown here. Every lookup is logged with your name."
+msgstr "See whether a sign-in code was sent and delivered. Codes are never shown here. Every lookup is logged with your name."
 
 #: app/routes/_admin+/roles+/$roleId.tsx:923
 #: app/routes/_admin+/roles+/$roleId.tsx:926
@@ -3792,6 +4077,10 @@ msgstr ""
 msgid "Send one-time emails to tenant operators."
 msgstr ""
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:253
+msgid "Send reply"
+msgstr "Send reply"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:80
 msgid "Send SMS"
 msgstr ""
@@ -3808,6 +4097,14 @@ msgstr "Sending to the vendor failed unexpectedly"
 msgid "Sending..."
 msgstr ""
 
+#: app/components/admin-support-card.tsx:130
+msgid "Sensitive actions allowed for 15 minutes."
+msgstr "Sensitive actions allowed for 15 minutes."
+
+#: app/components/admin-support-card.tsx:124
+msgid "Sensitive actions allowed until {validUntilTime}"
+msgstr "Sensitive actions allowed until {validUntilTime}"
+
 #. placeholder {0}: new Date(campaign.createdAt).toLocaleString()
 #. placeholder {0}: new Date(recipient.sentAt).toLocaleString()
 #: ../../packages/marketing/src/components/campaign-detail.tsx:81
@@ -3823,11 +4120,15 @@ msgstr "Sent to the printer"
 msgid "Sent to the vendor again."
 msgstr "Sent to the vendor again."
 
-#: app/components/admin-user-detail.tsx:754
+#: app/routes/_admin+/feedback_.$requestId.tsx:249
+msgid "Sent. The restaurant has been told."
+msgstr "Sent. The restaurant has been told."
+
+#: app/components/admin-user-detail.tsx:771
 msgid "Session {sessionId}..."
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:678
+#: app/components/admin-user-detail.tsx:695
 msgid "Set"
 msgstr ""
 
@@ -3855,6 +4156,10 @@ msgstr "Shipped prints across all organizations: pricing, vendors and orders."
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:116
 msgid "Shorter retention periods permanently remove older messages on the next daily cleanup. Deleted messages cannot be recovered."
 msgstr "Shorter retention periods permanently remove older messages on the next daily cleanup. Deleted messages cannot be recovered."
+
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:182
+msgid "Show"
+msgstr "Show"
 
 #: app/routes/_admin+/audit-logs.tsx:336
 msgid "Showing {showing} of {totalEvents} events"
@@ -3895,6 +4200,11 @@ msgstr ""
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:351
 msgid "Shown to recipients who have no value for this field."
 msgstr "Shown to recipients who have no value for this field."
+
+#: app/components/admin-sidebar.tsx:135
+#: app/routes/_admin+/sign-in-help.tsx:135
+msgid "Sign-in help"
+msgstr "Sign-in help"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:169
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:171
@@ -3939,6 +4249,11 @@ msgstr "Some sends were not confirmed"
 #: app/routes/_admin+/print-shop.tsx:94
 msgid "Some vendor orders were cancelled and others are printing: refund what was cancelled"
 msgstr "Some vendor orders were cancelled and others are printing: refund what was cancelled"
+
+#: app/components/admin-ownership-transfer-card.tsx:119
+#: app/components/admin-support-card.tsx:93
+msgid "Something went wrong."
+msgstr "Something went wrong."
 
 #: app/routes/_admin+/waitlist.tsx:281
 msgid "Sort by"
@@ -4019,6 +4334,10 @@ msgstr "Start date"
 msgid "Start journey on lifecycle event"
 msgstr ""
 
+#: app/components/admin-ownership-transfer-card.tsx:108
+msgid "Start transfer"
+msgstr "Start transfer"
+
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:177
 msgid "Start with a template"
 msgstr "Start with a template"
@@ -4034,11 +4353,12 @@ msgstr "Start with a template"
 #: app/routes/_admin+/ip-addresses+/index.tsx:217
 #: app/routes/_admin+/phone-numbers.tsx:358
 #: app/routes/_admin+/print-shop.tsx:797
+#: app/routes/_admin+/sign-in-help.tsx:298
 #: app/routes/_admin+/waitlist.tsx:365
 msgid "Status"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:350
+#: app/components/admin-user-detail.tsx:367
 msgid "Status:"
 msgstr ""
 
@@ -4107,6 +4427,14 @@ msgstr ""
 msgid "Summer promo"
 msgstr ""
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:102
+msgid "Support request"
+msgstr "Support request"
+
+#: app/routes/_admin+/request-lookup.tsx:99
+msgid "Support requests with this reference"
+msgstr "Support requests with this reference"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:125
 msgid "supported"
 msgstr ""
@@ -4147,7 +4475,7 @@ msgstr ""
 msgid "System Flags"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:186
+#: app/components/admin-sidebar.tsx:204
 msgid "System Management"
 msgstr ""
 
@@ -4206,6 +4534,10 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
+#: app/components/admin-contacts-card.tsx:116
+msgid "Team member"
+msgstr "Team member"
+
 #: app/components/sso-configuration-form.tsx:522
 #: app/components/sso-configuration-overview.tsx:114
 msgid "Test Connection"
@@ -4220,10 +4552,27 @@ msgstr ""
 msgid "Testing..."
 msgstr ""
 
+#: app/routes/_admin+/sign-in-help.tsx:187
+msgid "text"
+msgstr "text"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:161
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:193
+#: app/routes/_admin+/sign-in-help.tsx:312
 msgid "Text"
 msgstr "Text"
+
+#: app/components/admin-support-card.tsx:89
+msgid "That is already their email address."
+msgstr "That is already their email address."
+
+#: app/components/admin-support-card.tsx:85
+msgid "That is not a valid email address."
+msgstr "That is not a valid email address."
+
+#: app/components/admin-ownership-transfer-card.tsx:117
+msgid "That member is already an admin."
+msgstr "That member is already an admin."
 
 #: app/routes/_admin+/phone-numbers.tsx:210
 msgid "That organization had verified call forwarding to this number. Its callers will very likely reach the new organization's agent until it turns forwarding off at its carrier."
@@ -4265,6 +4614,18 @@ msgstr ""
 msgid "The cache is empty"
 msgstr ""
 
+#: app/components/admin-ownership-transfer-card.tsx:115
+msgid "The caller must be an admin of this restaurant."
+msgstr "The caller must be an admin of this restaurant."
+
+#: app/routes/_admin+/sign-in-help.tsx:271
+msgid "The code could not be sent."
+msgstr "The code could not be sent."
+
+#: app/components/admin-support-card.tsx:208
+msgid "The code is shown under Profile, Security in the App and works for 10 minutes."
+msgstr "The code is shown under Profile, Security in the App and works for 10 minutes."
+
 #. placeholder {0}: data.duration || 1
 #. placeholder {1}: delayUnitLabel(data.unit || 'hours')
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:255
@@ -4279,9 +4640,25 @@ msgstr "The last attempt stopped after the order was sent, so the vendor may alr
 msgid "The last attempt stopped after the order was sent, so the vendor may already have it. Search the vendor dashboard for: {list}. If the vendor has it, do not retry (it would print twice): refund or wait for its status. Retry only if you find nothing."
 msgstr "The last attempt stopped after the order was sent, so the vendor may already have it. Search the vendor dashboard for: {list}. If the vendor has it, do not retry (it would print twice): refund or wait for its status. Retry only if you find nothing."
 
+#: app/routes/_admin+/request-lookup.tsx:92
+msgid "The log provider did not answer. Try again in a moment."
+msgstr "The log provider did not answer. Try again in a moment."
+
+#: app/routes/_admin+/request-lookup.tsx:84
+msgid "The log provider is not set up here. Add the Better Stack Telemetry token and source id, then look up again."
+msgstr "The log provider is not set up here. Add the Better Stack Telemetry token and source id, then look up again."
+
 #: ../../packages/marketing/src/components/email/block-meta.ts:24
 msgid "The main paragraph copy of your email."
 msgstr "The main paragraph copy of your email."
+
+#: app/routes/_admin+/sign-in-help.tsx:232
+msgid "The number could not be checked."
+msgstr "The number could not be checked."
+
+#: app/components/admin-support-card.tsx:190
+msgid "The operator has not opened the code yet. Ask them to open Profile, then Security."
+msgstr "The operator has not opened the code yet. Ask them to open Profile, then Security."
 
 #: app/routes/_admin+/print-shop.tsx:689
 msgid "The order goes to the vendor at today's price. The organization already paid {amount}; {platform} absorbs the difference."
@@ -4311,7 +4688,7 @@ msgstr "The print file could not be made"
 msgid "The request was not completed"
 msgstr "The request was not completed"
 
-#: app/routes/_admin+/legal-agreements.tsx:124
+#: app/routes/_admin+/legal-agreements.tsx:126
 msgid "The required-by date has passed: these owners are blocked until they accept."
 msgstr "The required-by date has passed: these owners are blocked until they accept."
 
@@ -4359,6 +4736,14 @@ msgstr "The vendor refused the order"
 msgid "Theme"
 msgstr ""
 
+#: app/components/admin-support-card.tsx:224
+msgid "These need a verification from the last 15 minutes. The server checks it."
+msgstr "These need a verification from the last 15 minutes. The server checks it."
+
+#: app/routes/_admin+/sign-in-help.tsx:219
+msgid "This is a mobile number that can receive texts."
+msgstr "This is a mobile number that can receive texts."
+
 #: app/routes/_admin+/phone-numbers.tsx:205
 msgid "This number belonged to an organization that was deleted."
 msgstr "This number belonged to an organization that was deleted."
@@ -4371,6 +4756,10 @@ msgstr "This number was released by {previousName} on {releasedOn}."
 msgid "This number was released on {releasedOn} by an organization that no longer exists."
 msgstr "This number was released on {releasedOn} by an organization that no longer exists."
 
+#: app/routes/_admin+/sign-in-help.tsx:265
+msgid "This operator has no verified phone number on file."
+msgstr "This operator has no verified phone number on file."
+
 #: app/routes/_admin+/print-shop.tsx:222
 msgid "This order is changing right now. Refresh and try again."
 msgstr "This order is changing right now. Refresh and try again."
@@ -4379,7 +4768,12 @@ msgstr "This order is changing right now. Refresh and try again."
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 
+#: app/components/admin-support-card.tsx:185
+msgid "This request has ended. Ask for a new code."
+msgstr "This request has ended. Ask for a new code."
+
 #: app/routes/_admin+/audit-logs.tsx:289
+#: app/routes/_admin+/request-lookup.tsx:125
 msgid "Time"
 msgstr "Time"
 
@@ -4391,6 +4785,11 @@ msgstr ""
 msgid "Time Delay"
 msgstr ""
 
+#: app/components/organization-tabs.tsx:33
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:139
+msgid "Timeline"
+msgstr "Timeline"
+
 #: ../../packages/reports/src/ui/report-labels.ts:68
 msgid "Tip pool: tips by day"
 msgstr "Tip pool: tips by day"
@@ -4399,13 +4798,17 @@ msgstr "Tip pool: tips by day"
 msgid "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 msgstr "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 
-#: app/routes/_admin+/legal-agreements.tsx:198
+#: app/routes/_admin+/legal-agreements.tsx:200
 msgid "Title (Arabic)"
 msgstr "Title (Arabic)"
 
-#: app/routes/_admin+/legal-agreements.tsx:192
+#: app/routes/_admin+/legal-agreements.tsx:194
 msgid "Title (English)"
 msgstr "Title (English)"
+
+#: app/routes/_admin+/assignments.tsx:118
+msgid "To"
+msgstr "To"
 
 #: app/routes/resources+/theme-switch.tsx:102
 msgid "Toggle theme"
@@ -4414,6 +4817,18 @@ msgstr ""
 #: app/components/sso-configuration-form.tsx:282
 msgid "Token URL"
 msgstr ""
+
+#: app/routes/_admin+/sign-in-help.tsx:269
+msgid "Too many codes were sent. Try again later."
+msgstr "Too many codes were sent. Try again later."
+
+#: app/components/admin-support-card.tsx:215
+msgid "Too many requests. Try again later."
+msgstr "Too many requests. Try again later."
+
+#: app/components/admin-support-card.tsx:146
+msgid "Too many wrong codes. Verification for this user is locked for an hour. Use the documented recovery steps; do not accept details given over the phone."
+msgstr "Too many wrong codes. Verification for this user is locked for an hour. Use the documented recovery steps; do not accept details given over the phone."
 
 #: app/routes/_admin+/audit-logs.tsx:250
 msgid "Top Action"
@@ -4547,6 +4962,10 @@ msgstr ""
 msgid "Unpaid"
 msgstr ""
 
+#: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:169
+msgid "Unpin"
+msgstr "Unpin"
+
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:152
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
@@ -4610,7 +5029,7 @@ msgstr "Used when the value is empty"
 msgid "User"
 msgstr ""
 
-#: app/components/admin-user-detail.tsx:561
+#: app/components/admin-user-detail.tsx:578
 msgid "User is not a member of any organizations"
 msgstr ""
 
@@ -4707,6 +5126,25 @@ msgstr "Vendors were cancelled for this order: refund it instead of retrying."
 msgid "Verification Status"
 msgstr ""
 
+#: app/components/admin-support-card.tsx:120
+msgid "Verified"
+msgstr "Verified"
+
+#: app/components/admin-support-card.tsx:104
+#: app/components/admin-support-card.tsx:205
+msgid "Verify caller"
+msgstr "Verify caller"
+
+#: app/components/admin-ownership-transfer-card.tsx:53
+msgid "Verify the caller first:"
+msgstr "Verify the caller first:"
+
+#: app/components/admin-ownership-transfer-card.tsx:113
+#: app/components/admin-support-card.tsx:91
+msgid "Verify the caller first."
+msgstr "Verify the caller first."
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:179
 #: app/routes/_admin+/legal-agreements.tsx:61
 msgid "Version"
 msgstr "Version"
@@ -4813,13 +5251,17 @@ msgstr ""
 msgid "Welcome to Epic Startup, {{organizationName}}"
 msgstr ""
 
-#: app/routes/_admin+/legal-agreements.tsx:211
+#: app/routes/_admin+/legal-agreements.tsx:213
 msgid "What changed (Arabic)"
 msgstr "What changed (Arabic)"
 
-#: app/routes/_admin+/legal-agreements.tsx:205
+#: app/routes/_admin+/legal-agreements.tsx:207
 msgid "What changed (English)"
 msgstr "What changed (English)"
+
+#: app/routes/_admin+/sign-in-help.tsx:289
+msgid "When"
+msgstr "When"
 
 #: ../../packages/marketing-workflow/src/nodes/trigger-node.tsx:39
 #~ msgid "When someone does <0>{0}</0>"
@@ -4829,9 +5271,13 @@ msgstr "What changed (English)"
 msgid "Where applicants found the job."
 msgstr "Where applicants found the job."
 
-#: app/routes/_admin+/legal-agreements.tsx:103
+#: app/routes/_admin+/legal-agreements.tsx:105
 msgid "Who has not accepted"
 msgstr "Who has not accepted"
+
+#: app/components/admin-contacts-card.tsx:55
+msgid "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
+msgstr "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
 
 #: ../../packages/reports/src/ui/report-labels.ts:49
 msgid "Who worked overtime over the last 30 days, and how much."
@@ -4863,6 +5309,10 @@ msgstr ""
 msgid "Workflow validation"
 msgstr ""
 
+#: app/routes/_admin+/feedback_.$requestId.tsx:245
+msgid "Write a reply"
+msgstr "Write a reply"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:147
 msgid "Write your email. Use {{name}} to personalize."
 msgstr ""
@@ -4878,6 +5328,10 @@ msgstr "Write your text message"
 #: ../../packages/marketing/src/components/campaign-form.tsx:127
 #~ msgid "Write your text message. Max 160 characters."
 #~ msgstr ""
+
+#: app/components/admin-support-card.tsx:179
+msgid "Wrong code. {attemptsLeft} tries left."
+msgstr "Wrong code. {attemptsLeft} tries left."
 
 #: ../../packages/marketing-workflow/src/nodes/condition-node.tsx:60
 msgid "Yes"
@@ -4903,3 +5357,7 @@ msgstr "Your email design has changes that haven't been saved. Leaving now will 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:90
 msgid "Your Exclusive Update"
 msgstr ""
+
+#: app/routes/_admin+/feedback_.$requestId.tsx:244
+msgid "Your reply"
+msgstr "Your reply"

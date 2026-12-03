@@ -11,11 +11,17 @@ import {
 	desc,
 	eq,
 } from '@repo/database'
-import { useLoaderData } from 'react-router'
+import { type LoaderFunctionArgs, useLoaderData } from 'react-router'
+import { AdminContactsCard } from '#app/components/admin-contacts-card.tsx'
 import { AdminOrganizationDetail } from '#app/components/admin-organization-detail.tsx'
-import { type Route } from './+types/$organizationId.ts'
+import { AdminOwnershipTransferCard } from '#app/components/admin-ownership-transfer-card.tsx'
+import { OrganizationTabs } from '#app/components/organization-tabs.tsx'
+import {
+	listAssignments,
+	listTeamMembers,
+} from '#app/utils/assignments.server.ts'
 
-export async function loader({ request, params }: Route['LoaderArgs']) {
+export async function loader({ request, params }: LoaderFunctionArgs) {
 	await requireUserWithRole(request, 'admin')
 
 	invariant(params.organizationId, 'Organization ID is required')
@@ -48,6 +54,13 @@ export async function loader({ request, params }: Route['LoaderArgs']) {
 	if (!organization) {
 		throw new Response('Organization not found', { status: 404 })
 	}
+
+	// Platform contacts and the people the ownership transfer can name.
+	const [assignments, team] = await Promise.all([
+		listAssignments(params.organizationId!),
+		listTeamMembers(),
+	])
+	const locations: Array<{ id: string; name: string }> = []
 
 	// Get recent activity (last 20 activities)
 	const recentActivity = await db
@@ -100,10 +113,40 @@ export async function loader({ request, params }: Route['LoaderArgs']) {
 				invitations: organization.sentInvitations.length,
 			},
 		},
+		contacts: {
+			open: assignments.open.map(serializeAssignment),
+			history: assignments.history.map(serializeAssignment),
+			team,
+			locations,
+		},
+		members: organization.organizations
+			.filter((membership) => membership.active)
+			.map((membership) => ({
+				userId: membership.userId,
+				name:
+					membership.user.name || membership.user.username || membership.userId,
+				roleName: membership.organizationRole.name,
+				isAdmin: membership.organizationRoleId === 'org_role_admin',
+			})),
 		recentActivity: recentActivity.map((activity) => ({
 			...activity,
 			metadata: activity.metadata ? JSON.parse(activity.metadata) : null,
 		})),
+	}
+}
+
+function serializeAssignment(
+	row: Awaited<ReturnType<typeof listAssignments>>['open'][number],
+) {
+	return {
+		id: row.id,
+		roleLabel: row.roleLabel,
+		adminName: row.adminName,
+		locationName: row.locationName,
+		startedAt: row.startedAt.toISOString(),
+		endedAt: row.endedAt?.toISOString() ?? null,
+		assignedByName: row.assignedByName,
+		endedByName: row.endedByName,
 	}
 }
 
@@ -112,9 +155,23 @@ export default function AdminOrganizationDetailPage() {
 
 	return (
 		<div className="space-y-6">
+			<div className="flex justify-end">
+				<OrganizationTabs organizationId={data.organization.id} />
+			</div>
 			<AdminOrganizationDetail
 				organization={data.organization}
 				recentActivity={data.recentActivity}
+			/>
+			<AdminContactsCard
+				organizationId={data.organization.id}
+				open={data.contacts.open}
+				history={data.contacts.history}
+				team={data.contacts.team}
+				locations={data.contacts.locations}
+			/>
+			<AdminOwnershipTransferCard
+				organizationId={data.organization.id}
+				members={data.members}
 			/>
 		</div>
 	)
