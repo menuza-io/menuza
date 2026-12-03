@@ -278,6 +278,16 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			})
 		}
 
+		const paymentTerms = await requireModuleAgreement(
+			organization.id,
+			'payments',
+		)
+		if (paymentTerms) {
+			return redirect(
+				`/${organization.slug}/settings/legal?agreement=payments&next=${encodeURIComponent(`/${organization.slug}/settings/shop`)}`,
+			)
+		}
+
 		try {
 			await inviteCheckoutSubEntityOnboarding(organization, user.email)
 			return redirectWithToast(`/${organization.slug}/settings/shop`, {
@@ -347,6 +357,15 @@ export async function action({ request, params }: ActionFunctionArgs) {
 	}
 
 	if (intent === 'enable-hosted-checkout') {
+		const paymentTerms = await requireModuleAgreement(
+			organization.id,
+			'payments',
+		)
+		if (paymentTerms) {
+			return redirect(
+				`/${organization.slug}/settings/legal?agreement=payments&next=${encodeURIComponent(`/${organization.slug}/settings/shop`)}`,
+			)
+		}
 		if (organization.dataRegion !== 'us') {
 			return redirectWithToast(`/${organization.slug}/settings/shop`, {
 				title: 'US only',

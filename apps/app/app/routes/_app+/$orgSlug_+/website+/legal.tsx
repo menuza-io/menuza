@@ -61,6 +61,7 @@ import {
 	ORG_PERMISSIONS,
 	requireUserWithOrganizationPermission,
 } from '#app/utils/organization/permissions.server.ts'
+import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 
 function isKind(value: unknown): value is LegalKind {
 	return (
@@ -132,6 +133,11 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			.update(Organization)
 			.set({ legalContact: serializeLegalContact(parsed.data) })
 			.where(eq(Organization.id, orgId))
+		await purgeOrganizationSiteCache(
+			orgId,
+			organization.slug,
+			organization.customDomain ?? null,
+		)
 		return Response.json({ status: 'success' })
 	}
 

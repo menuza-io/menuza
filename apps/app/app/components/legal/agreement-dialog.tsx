@@ -107,7 +107,7 @@ export function AgreementDialog({
 			disablePointerDismissal={blocking}
 		>
 			<DialogContent
-				className="sm:max-w-lg"
+				className="max-h-[85vh] overflow-y-auto sm:max-w-lg"
 				showCloseButton={!blocking}
 				data-testid="agreement-dialog"
 			>
