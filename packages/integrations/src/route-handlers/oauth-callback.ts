@@ -82,6 +82,7 @@ export async function handleOAuthCallback(
 			oauthToken: oauthToken || undefined,
 			oauthVerifier: oauthVerifier || undefined,
 			requestTokenSecret: deps.requestTokenSecret,
+			redirectUri: `${url.origin}${url.pathname}?provider=${encodeURIComponent(providerName)}`,
 		})
 
 		return deps.redirectWithToast(back, {

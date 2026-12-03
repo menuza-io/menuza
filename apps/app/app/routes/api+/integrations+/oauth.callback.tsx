@@ -65,11 +65,16 @@ export async function loader(args: LoaderFunctionArgs) {
 	return handleOAuthCallback(args, {
 		organization,
 		requestTokenSecret: saved.requestTokenSecret,
-		redirectWithToast: (to, toast) =>
-			redirectWithToast(
-				to,
+		redirectWithToast: (to, toast) => {
+			const destination =
+				saved.provider === SEARCH_CONSOLE_PROVIDER && toast.type === 'success'
+					? `/${organization.slug}/website/seo?connected=1`
+					: to
+			return redirectWithToast(
+				destination,
 				{ ...toast, type: toast.type as 'message' | 'success' | 'error' },
 				{ headers: clear },
-			),
+			)
+		},
 	})
 }

@@ -182,7 +182,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			/\/$/,
 			'',
 		)
-		const redirectUri = `${origin}/api/integrations/oauth/callback`
+		const redirectUri = `${origin}/api/integrations/oauth/callback?provider=${encodeURIComponent(SEARCH_CONSOLE_PROVIDER)}`
 		const { authUrl, state } = await integrationManager.initiateOAuth(
 			organization.id,
 			SEARCH_CONSOLE_PROVIDER,
