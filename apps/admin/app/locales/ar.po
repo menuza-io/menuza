@@ -37,7 +37,7 @@ msgstr "{0} كتل · مُعرَّضة بعلامة موقعك التجارية"
 
 #. placeholder {0}: campaign.recipients.length
 #. placeholder {1}: campaign.targetAudienceCount
-#: ../../packages/marketing/src/components/campaign-detail.tsx:121
+#: ../../packages/marketing/src/components/campaign-detail.tsx:134
 msgid "{0} of {1} targeted"
 msgstr "{0} من {1} مستهدف"
 
@@ -512,7 +512,7 @@ msgstr "جميع المؤسسات"
 #~ msgid "All plans"
 #~ msgstr "جميع الخطط"
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:34
+#: ../../packages/marketing/src/components/campaign-detail.tsx:38
 msgid "All recipients"
 msgstr "جميع المستلمين"
 
@@ -739,7 +739,7 @@ msgstr "العودة إلى الأتمتة"
 msgid "Back to blocks"
 msgstr "العودة إلى الكتل"
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:31
+#: ../../packages/marketing/src/components/campaign-detail.tsx:35
 msgid "Back to broadcasts"
 msgstr "العودة إلى البثّات"
 
@@ -864,7 +864,7 @@ msgstr "منطقي"
 msgid "Broadcast not found"
 msgstr "لم يتم العثور على البث"
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:98
+#: ../../packages/marketing/src/components/campaign-detail.tsx:111
 msgid "Broadcast preview"
 msgstr "معاينة البث"
 
@@ -915,12 +915,12 @@ msgstr "تم الاتصال بالمالك، سيتم إصلاح بيانات ا
 msgid "Caller (current admin)"
 msgstr "المتصل (المسؤول الحالي)"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:89
+#: ../../packages/marketing/src/components/campaign-form.tsx:110
 msgid "Campaign name"
 msgstr "اسم الحملة"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
-#: ../../packages/marketing/src/components/campaign-form.tsx:165
+#: ../../packages/marketing/src/components/campaign-form.tsx:188
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/admin-ban-user-dialog.tsx:166
@@ -946,6 +946,7 @@ msgstr "طلبات الإلغاء"
 msgid "Canceled"
 msgstr "ملغي"
 
+#: ../../packages/marketing/src/i18n/campaign-labels.ts:11
 #: app/routes/_admin+/gdpr-requests.tsx:430
 #: app/routes/_admin+/print-shop.tsx:76
 msgid "Cancelled"
@@ -967,7 +968,7 @@ msgstr "وسط"
 msgid "Change email"
 msgstr "تغيير البريد الإلكتروني"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:58
+#: ../../packages/marketing/src/components/campaign-form.tsx:78
 #: app/routes/_admin+/sign-in-help.tsx:292
 msgid "Channel"
 msgstr "القناة"
@@ -976,7 +977,7 @@ msgstr "القناة"
 msgid "Check code"
 msgstr "التحقق من الرمز"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:104
+#: ../../packages/marketing/src/components/campaign-form.tsx:127
 msgid "Check out our new summer menu"
 msgstr "اطّلع على قائمة الصيف الجديدة"
 
@@ -1027,7 +1028,7 @@ msgid "Click rate"
 msgstr "معدل النقر"
 
 #. placeholder {0}: new Date(recipient.clickedAt).toLocaleString()
-#: ../../packages/marketing/src/components/campaign-detail.tsx:50
+#: ../../packages/marketing/src/components/campaign-detail.tsx:54
 msgid "Clicked {0}"
 msgstr "نُقِر {0}"
 
@@ -1044,7 +1045,7 @@ msgid "Client Secret"
 msgstr "سر العميل"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
-#: ../../packages/marketing/src/components/email/email-templates.tsx:350
+#: ../../packages/marketing/src/components/email/email-templates.tsx:351
 msgid "Close"
 msgstr "إغلاق"
 
@@ -1254,6 +1255,11 @@ msgstr "أنشئ أول حملة بريد إلكتروني للمنصة لمشغ
 #: app/routes/_admin+/legal-agreements.tsx:143
 msgid "Created"
 msgstr "تم الإنشاء"
+
+#. placeholder {0}: new Date(campaign.createdAt).toLocaleString()
+#: ../../packages/marketing/src/components/campaign-detail.tsx:87
+msgid "Created {0}"
+msgstr "أُنشئت {0}"
 
 #: app/routes/_admin+/roles+/$roleId.tsx:613
 #: app/routes/_admin+/roles+/system.$roleId.tsx:378
@@ -1619,7 +1625,7 @@ msgid "email"
 msgstr "بريد إلكتروني"
 
 #: ../../packages/marketing-workflow/src/nodes/action-email-node.tsx:21
-#: ../../packages/marketing/src/i18n/campaign-labels.ts:14
+#: ../../packages/marketing/src/i18n/campaign-labels.ts:15
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:236
 #: app/routes/_admin+/sign-in-help.tsx:312
 #: app/routes/_admin+/waitlist.tsx:350
@@ -1637,7 +1643,7 @@ msgstr "محتوى نص البريد الإلكتروني مطلوب."
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
-#: ../../packages/marketing/src/components/campaign-form.tsx:112
+#: ../../packages/marketing/src/components/campaign-form.tsx:135
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
@@ -2620,8 +2626,8 @@ msgstr "جهات اتصال Menuza"
 #~ msgid "Merge tags are replaced per recipient when the email is sent."
 #~ msgstr "تُستبدل وسوم الدمج بقيم خاصة بكل مستلم عند إرسال البريد الإلكتروني."
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:90
-#: ../../packages/marketing/src/components/campaign-form.tsx:118
+#: ../../packages/marketing/src/components/campaign-detail.tsx:103
+#: ../../packages/marketing/src/components/campaign-form.tsx:141
 #: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
 msgstr "الرسالة"
@@ -2796,7 +2802,7 @@ msgstr "لم يُرسل أي رمز خلال آخر 7 أيام."
 msgid "No connected accounts"
 msgstr "لا توجد حسابات متصلة"
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:43
+#: ../../packages/marketing/src/components/campaign-detail.tsx:47
 msgid "No contact on file"
 msgstr "لا يوجد جهة اتصال مسجّلة"
 
@@ -2804,7 +2810,7 @@ msgstr "لا يوجد جهة اتصال مسجّلة"
 msgid "No custom fonts have been uploaded."
 msgstr "لم يتم رفع أي خطوط مخصصة."
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:129
+#: ../../packages/marketing/src/components/campaign-detail.tsx:142
 msgid "No delivery records yet."
 msgstr "لا توجد سجلات تسليم بعد."
 
@@ -3054,7 +3060,7 @@ msgid "Open the screenshot"
 msgstr "فتح لقطة الشاشة"
 
 #. placeholder {0}: new Date(recipient.openedAt).toLocaleString()
-#: ../../packages/marketing/src/components/campaign-detail.tsx:53
+#: ../../packages/marketing/src/components/campaign-detail.tsx:57
 msgid "Opened {0}"
 msgstr "فُتِح {0}"
 
@@ -3429,7 +3435,7 @@ msgid "Printing"
 msgstr "قيد الطباعة"
 
 #: ../../packages/marketing-workflow/src/node-palette.tsx:40
-#: ../../packages/marketing/src/components/campaign-form.tsx:77
+#: ../../packages/marketing/src/components/campaign-form.tsx:98
 msgid "Pro"
 msgstr "احترافي"
 
@@ -3598,7 +3604,7 @@ msgstr "أُعيد مؤخرًا"
 msgid "recipients"
 msgstr "مستلمين"
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:117
+#: ../../packages/marketing/src/components/campaign-detail.tsx:130
 msgid "Recipients"
 msgstr "المستلمون"
 
@@ -4044,7 +4050,7 @@ msgstr "حفظ القالب"
 msgid "Save the automation first before running test triggers."
 msgstr "احفظ الأتمتة أولاً قبل تشغيل محفّزات الاختبار."
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:347
+#: ../../packages/marketing/src/components/email/email-templates.tsx:348
 msgid "Save this design as a template"
 msgstr "حفظ هذا التصميم كقالب"
 
@@ -4215,7 +4221,7 @@ msgstr "أرسل رسالة لمرة واحدة إلى مشغّلي المستأ
 msgid "Send Email"
 msgstr "إرسال بريد إلكتروني"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:50
+#: ../../packages/marketing/src/components/campaign-form.tsx:70
 msgid "Send now"
 msgstr "إرسال الآن"
 
@@ -4239,7 +4245,7 @@ msgstr "جارٍ الإرسال إلى المطبعة"
 msgid "Sending to the vendor failed unexpectedly"
 msgstr "فشل الإرسال إلى المورّد بشكل غير متوقع"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:51
+#: ../../packages/marketing/src/components/campaign-form.tsx:71
 msgid "Sending..."
 msgstr "جارٍ الإرسال..."
 
@@ -4253,8 +4259,8 @@ msgstr "الإجراءات الحساسة مسموحة حتى {validUntilTime}"
 
 #. placeholder {0}: new Date(campaign.createdAt).toLocaleString()
 #. placeholder {0}: new Date(recipient.sentAt).toLocaleString()
-#: ../../packages/marketing/src/components/campaign-detail.tsx:81
-#: ../../packages/marketing/src/components/campaign-detail.tsx:145
+#: ../../packages/marketing/src/components/campaign-detail.tsx:89
+#: ../../packages/marketing/src/components/campaign-detail.tsx:158
 msgid "Sent {0}"
 msgstr "أُرسل {0}"
 
@@ -4368,7 +4374,7 @@ msgid "Smaller, muted supporting copy."
 msgstr "نص داعم أصغر وأهدأ."
 
 #: ../../packages/marketing-workflow/src/nodes/action-sms-node.tsx:19
-#: ../../packages/marketing/src/i18n/campaign-labels.ts:15
+#: ../../packages/marketing/src/i18n/campaign-labels.ts:16
 msgid "SMS"
 msgstr "رسالة نصية"
 
@@ -4560,7 +4566,7 @@ msgstr "فحوصات هيكلية للمحفّزات والاتصالات وإع
 msgid "Style"
 msgstr "النمط"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:100
+#: ../../packages/marketing/src/components/campaign-form.tsx:122
 msgid "Subject"
 msgstr "الموضوع"
 
@@ -4587,7 +4593,7 @@ msgstr "بدأ الاشتراك"
 msgid "Subscription Status"
 msgstr "حالة الاشتراك"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:93
+#: ../../packages/marketing/src/components/campaign-form.tsx:115
 msgid "Summer promo"
 msgstr "عرض الصيف"
 
@@ -4599,7 +4605,7 @@ msgstr "طلب دعم"
 msgid "Support requests with this reference"
 msgstr "طلبات الدعم بهذا المرجع"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:125
+#: ../../packages/marketing/src/components/campaign-form.tsx:148
 msgid "supported"
 msgstr "مدعوم"
 
@@ -5146,7 +5152,7 @@ msgstr "الوحدة"
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:140
+#: ../../packages/marketing/src/components/campaign-detail.tsx:153
 msgid "Unnamed recipient"
 msgstr "مستلم بدون اسم"
 
@@ -5514,7 +5520,7 @@ msgstr "التحقق من سير العمل"
 msgid "Write a reply"
 msgstr "اكتب ردًا"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:147
+#: ../../packages/marketing/src/components/campaign-form.tsx:170
 msgid "Write your email. Use {{name}} to personalize."
 msgstr "اكتب بريدك الإلكتروني. استخدم {{name}} للتخصيص."
 
@@ -5522,7 +5528,7 @@ msgstr "اكتب بريدك الإلكتروني. استخدم {{name}} للتخ
 msgid "Write your message"
 msgstr "اكتب رسالتك"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:136
+#: ../../packages/marketing/src/components/campaign-form.tsx:159
 msgid "Write your text message"
 msgstr "اكتب رسالتك النصية"
 

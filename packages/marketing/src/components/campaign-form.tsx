@@ -21,6 +21,17 @@ export interface CampaignFormProps {
 	emailDesigner?: ReactNode
 	submitLabel?: string
 	submittingLabel?: string
+	/** Prefills the form, for editing a saved broadcast. */
+	defaults?: {
+		name?: string
+		channel?: CampaignChannel
+		subject?: string | null
+		content?: string
+	}
+	/** The channel cannot change (editing a saved broadcast). */
+	lockChannel?: boolean
+	/** Rendered before the main submit button, e.g. a second submit. */
+	secondaryAction?: ReactNode
 }
 
 export function CampaignForm({
@@ -32,12 +43,21 @@ export function CampaignForm({
 	emailDesigner,
 	submitLabel,
 	submittingLabel,
+	defaults,
+	lockChannel = false,
+	secondaryAction,
 }: CampaignFormProps) {
 	const { _ } = useLingui()
 	const { channelLabel } = useCampaignLabels()
-	const [channel, setChannel] = useState<CampaignChannel>('email')
-	const [smsContent, setSmsContent] = useState('')
-	const [emailContent, setEmailContent] = useState('')
+	const [channel, setChannel] = useState<CampaignChannel>(
+		defaults?.channel ?? 'email',
+	)
+	const [smsContent, setSmsContent] = useState(
+		defaults?.channel === 'sms' ? (defaults.content ?? '') : '',
+	)
+	const [emailContent, setEmailContent] = useState(
+		defaults?.channel === 'email' ? (defaults.content ?? '') : '',
+	)
 
 	const channels: Array<{
 		value: CampaignChannel
@@ -62,6 +82,7 @@ export function CampaignForm({
 						<button
 							key={option.value}
 							type="button"
+							disabled={lockChannel && option.value !== channel}
 							onClick={() => setChannel(option.value)}
 							className={cn(
 								'flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
@@ -90,6 +111,7 @@ export function CampaignForm({
 					<Input
 						id="name"
 						name="name"
+						defaultValue={defaults?.name}
 						placeholder={_(msg`Summer promo`)}
 						required
 					/>
@@ -101,6 +123,7 @@ export function CampaignForm({
 						<Input
 							id="subject"
 							name="subject"
+							defaultValue={defaults?.subject ?? undefined}
 							placeholder={_(msg`Check out our new summer menu`)}
 							required
 						/>
@@ -167,19 +190,22 @@ export function CampaignForm({
 				) : (
 					<span />
 				)}
-				<Button type="submit" disabled={isSubmitting} className="gap-2">
-					{isSubmitting ? (
-						<>
-							<Icon name="loader" className="size-4 animate-spin" />
-							{resolvedSubmittingLabel}
-						</>
-					) : (
-						<>
-							<Icon name="send" className="size-4" />
-							{resolvedSubmitLabel}
-						</>
-					)}
-				</Button>
+				<div className="flex items-center gap-2">
+					{secondaryAction}
+					<Button type="submit" disabled={isSubmitting} className="gap-2">
+						{isSubmitting ? (
+							<>
+								<Icon name="loader" className="size-4 animate-spin" />
+								{resolvedSubmittingLabel}
+							</>
+						) : (
+							<>
+								<Icon name="send" className="size-4" />
+								{resolvedSubmitLabel}
+							</>
+						)}
+					</Button>
+				</div>
 			</div>
 		</div>
 	)

@@ -20,6 +20,13 @@ import {
 	broadcastLease,
 	dispatchBroadcast,
 } from '../services/broadcast-dispatch.ts'
+import {
+	cancelCampaign,
+	deleteCampaign,
+	duplicateCampaign,
+	updateCampaign,
+	type CampaignActionError,
+} from '../services/campaign-actions.ts'
 import { ensureEmailEngagementSynced } from '../services/email-engagement-sync.ts'
 import {
 	erasePerson,
@@ -413,6 +420,50 @@ operatorRoutes.get('/marketing/campaigns/:campaignId/summary', async (c) => {
 	}
 })
 
+/**
+ * The message and its settings, never a recipient: what the App reads to
+ * prefill the edit page, so no customer data crosses to the control plane.
+ */
+operatorRoutes.get('/marketing/campaigns/:campaignId/message', async (c) => {
+	let auth
+	try {
+		auth = await authenticateOperator(c, undefined, 'marketing')
+	} catch (response) {
+		return response as Response
+	}
+
+	try {
+		const db = await getTenantDb(auth.orgId)
+		const [campaign] = await db
+			.select()
+			.from(marketingCampaigns)
+			.where(eq(marketingCampaigns.id, c.req.param('campaignId')))
+		if (!campaign) {
+			return c.json({ error: 'Campaign not found' }, 404)
+		}
+		const rules =
+			typeof campaign.segmentationRules === 'string'
+				? safeJson(campaign.segmentationRules)
+				: campaign.segmentationRules
+		return c.json({
+			campaign: {
+				id: campaign.id,
+				name: campaign.name,
+				status: campaign.status,
+				channel: campaign.channel,
+				subject: campaign.subject,
+				content: campaign.content,
+				contentBlocks: campaign.contentBlocks,
+				audience: (rules as { audience?: string } | null)?.audience ?? 'all',
+				scheduledAt: campaign.scheduledAt,
+			},
+		})
+	} catch (error) {
+		console.error('Error fetching marketing campaign message:', error)
+		return c.json({ error: 'Tenant Database unavailable' }, 500)
+	}
+})
+
 operatorRoutes.get('/marketing/campaigns/:campaignId', async (c) => {
 	let auth
 	try {
@@ -581,6 +632,209 @@ operatorRoutes.post('/marketing/campaigns', async (c) => {
 		return c.json({ success: true, campaignId, status })
 	} catch (error) {
 		console.error('Error creating campaign:', error)
+		return c.json({ error: 'Internal Server Error' }, 500)
+	}
+})
+
+const ACTION_STATUS: Record<CampaignActionError, 400 | 404 | 409> = {
+	not_found: 404,
+	campaign_already_sending: 409,
+	campaign_not_editable: 409,
+	campaign_not_cancellable: 409,
+	campaign_not_deletable: 409,
+	scheduled_in_past: 400,
+}
+
+const updateCampaignSchema = z
+	.object({
+		name: z.string().trim().min(1).max(200).optional(),
+		audience: z.enum(['all', 'verified', 'unverified']).optional(),
+		subject: z.string().max(300).nullable().optional(),
+		content: z.string().min(1).max(20_000).optional(),
+		contentBlocks: createCampaignSchema.shape.contentBlocks,
+		contentHtml: z.string().max(500_000).nullable().optional(),
+		/** A future time schedules it; null makes it a Draft again. */
+		scheduledAt: z.string().datetime().nullable().optional(),
+		/** Start the send now (Draft or Scheduled becomes Processing). */
+		sendNow: z.boolean().optional(),
+	})
+	.strict()
+
+/**
+ * Edit a Draft or Scheduled broadcast. A campaign the tick has claimed is
+ * refused `campaign_already_sending`; the write is one compare-and-set on the
+ * status that was read, so it cannot race the tick.
+ */
+operatorRoutes.patch('/marketing/campaigns/:campaignId', async (c) => {
+	let auth
+	try {
+		auth = await authenticateOperator(c, undefined, 'marketing')
+	} catch (response) {
+		return response as Response
+	}
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+
+	const { orgId } = auth
+	const campaignId = c.req.param('campaignId')
+	let body: z.infer<typeof updateCampaignSchema>
+	try {
+		body = updateCampaignSchema.parse(await c.req.json())
+	} catch (error) {
+		if (error instanceof z.ZodError) {
+			return c.json(
+				{ error: error.issues[0]?.message ?? 'Invalid request body' },
+				400,
+			)
+		}
+		return c.json({ error: 'Invalid request body' }, 400)
+	}
+
+	try {
+		const db = await getTenantDb(orgId)
+		const current = await db
+			.select({
+				channel: marketingCampaigns.channel,
+				segmentationRules: marketingCampaigns.segmentationRules,
+			})
+			.from(marketingCampaigns)
+			.where(eq(marketingCampaigns.id, campaignId))
+			.get()
+		if (!current) return c.json({ error: 'not_found' }, 404)
+
+		// An email's text, HTML and blocks are one message: changing one without
+		// the others would send mismatched parts. Send all three (or null the
+		// design to make it plain text), or none.
+		if (current.channel === 'email') {
+			const parts = [body.content, body.contentHtml, body.contentBlocks]
+			const given = parts.filter((part) => part !== undefined).length
+			if (given !== 0 && given !== 3) {
+				return c.json({ error: 'message_parts_incomplete' }, 400)
+			}
+		}
+
+		// Judge the audience as it will be after the edit.
+		const stored =
+			typeof current.segmentationRules === 'string'
+				? safeJson(current.segmentationRules)
+				: current.segmentationRules
+		const storedAudience = (stored as { audience?: string } | null)?.audience
+		const audience = body.audience ?? storedAudience ?? 'all'
+		if (current.channel === 'sms' && audience === 'unverified') {
+			return c.json(
+				{ error: 'SMS campaigns can only target verified customers' },
+				400,
+			)
+		}
+
+		const result = await updateCampaign(db, campaignId, {
+			name: body.name,
+			audience: body.audience,
+			subject: body.subject,
+			content: body.content,
+			contentBlocks:
+				body.contentBlocks === undefined
+					? undefined
+					: body.contentBlocks
+						? JSON.stringify(body.contentBlocks)
+						: null,
+			contentHtml: body.contentHtml,
+			scheduledAt:
+				body.scheduledAt === undefined
+					? undefined
+					: body.scheduledAt
+						? new Date(body.scheduledAt)
+						: null,
+			sendNow: body.sendNow,
+		})
+		if (!result.ok) {
+			return c.json({ error: result.error }, ACTION_STATUS[result.error])
+		}
+		if (result.value.status === 'Processing' && result.value.lease) {
+			// The tick resumes it if this isolate stops mid-send.
+			void dispatchBroadcast(orgId, campaignId, result.value.lease)
+		}
+		return c.json({
+			success: true,
+			campaignId,
+			status: result.value.status,
+		})
+	} catch (error) {
+		console.error('Error updating campaign:', error)
+		return c.json({ error: 'Internal Server Error' }, 500)
+	}
+})
+
+function safeJson(value: string): unknown {
+	try {
+		return JSON.parse(value)
+	} catch {
+		return null
+	}
+}
+
+/** Stop a Draft or Scheduled broadcast before the tick claims it. */
+operatorRoutes.post('/marketing/campaigns/:campaignId/cancel', async (c) => {
+	let auth
+	try {
+		auth = await authenticateOperator(c, undefined, 'marketing')
+	} catch (response) {
+		return response as Response
+	}
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	try {
+		const db = await getTenantDb(auth.orgId)
+		const result = await cancelCampaign(db, c.req.param('campaignId'))
+		return result.ok
+			? c.json({ success: true, status: result.value.status })
+			: c.json({ error: result.error }, ACTION_STATUS[result.error])
+	} catch (error) {
+		console.error('Error cancelling campaign:', error)
+		return c.json({ error: 'Internal Server Error' }, 500)
+	}
+})
+
+/** Delete a Draft or Cancelled broadcast. Needs the delete claim. */
+operatorRoutes.delete('/marketing/campaigns/:campaignId', async (c) => {
+	let auth
+	try {
+		auth = await authenticateOperator(c, undefined, 'marketing')
+	} catch (response) {
+		return response as Response
+	}
+	const denied = requireOperatorClaim(c, auth, 'canDelete')
+	if (denied) return denied
+	try {
+		const db = await getTenantDb(auth.orgId)
+		const result = await deleteCampaign(db, c.req.param('campaignId'))
+		return result.ok
+			? c.json({ success: true })
+			: c.json({ error: result.error }, ACTION_STATUS[result.error])
+	} catch (error) {
+		console.error('Error deleting campaign:', error)
+		return c.json({ error: 'Internal Server Error' }, 500)
+	}
+})
+
+/** A new Draft with the same message and audience. */
+operatorRoutes.post('/marketing/campaigns/:campaignId/duplicate', async (c) => {
+	let auth
+	try {
+		auth = await authenticateOperator(c, undefined, 'marketing')
+	} catch (response) {
+		return response as Response
+	}
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	try {
+		const db = await getTenantDb(auth.orgId)
+		const result = await duplicateCampaign(db, c.req.param('campaignId'))
+		return result.ok
+			? c.json({ success: true, campaignId: result.value.campaignId })
+			: c.json({ error: result.error }, ACTION_STATUS[result.error])
+	} catch (error) {
+		console.error('Error duplicating campaign:', error)
 		return c.json({ error: 'Internal Server Error' }, 500)
 	}
 })

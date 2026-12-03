@@ -1,9 +1,17 @@
+import { i18n, type MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { CampaignDetailView, type CampaignDetail } from '@repo/marketing'
 import { Skeleton } from '@repo/ui/skeleton'
-import { useEffect, useState } from 'react'
-import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
+import { useCallback, useEffect, useState } from 'react'
+import {
+	data,
+	redirect,
+	type ActionFunctionArgs,
+	useLoaderData,
+	type LoaderFunctionArgs,
+} from 'react-router'
+import { CampaignActions } from '#app/components/marketing/campaign-actions.tsx'
 import { useLoaderToken } from '#app/hooks/use-loader-token.ts'
 import { type BreadcrumbHandle } from '#app/utils/breadcrumb.ts'
 import {
@@ -46,7 +54,85 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		name = data.campaign?.name ?? null
 	}
 
-	return { jwt, tenantApiUrl, campaignId, name }
+	return { orgSlug, jwt, tenantApiUrl, campaignId, name }
+}
+
+const ACTION_ERRORS: Record<string, MessageDescriptor> = {
+	campaign_already_sending: msg`It is already sending, so it can no longer be changed.`,
+	campaign_not_editable: msg`This broadcast can no longer be edited.`,
+	campaign_not_cancellable: msg`Only a draft or scheduled broadcast can be cancelled.`,
+	campaign_not_deletable: msg`Only a draft or cancelled broadcast can be deleted.`,
+	not_found: msg`That broadcast no longer exists.`,
+}
+
+/**
+ * Cancel, delete and duplicate carry only the broadcast's id and status, never
+ * a recipient, so the App server may make these calls on the operator's behalf.
+ */
+export async function action({ request, params }: ActionFunctionArgs) {
+	const orgSlug = params.orgSlug || ''
+	const campaignId = params.campaignId || ''
+	const { orgId, fetchTenant } = await getOperatorTenantClient(
+		request,
+		orgSlug,
+		{ canUpdate: true, canDelete: true },
+	)
+	await requireUserWithOrganizationPermission(
+		request,
+		orgId,
+		ORG_PERMISSIONS.UPDATE_CAMPAIGN_ANY,
+	)
+
+	const intent = String((await request.formData()).get('intent') ?? '')
+	const refused = async (res: Response) => {
+		const body = (await res.json().catch(() => ({}))) as { error?: string }
+		const known = body.error ? ACTION_ERRORS[body.error] : undefined
+		return data(
+			{
+				ok: false as const,
+				error: i18n._(known ?? msg`Something went wrong. Try again.`),
+			},
+			{ status: res.status >= 400 ? res.status : 400 },
+		)
+	}
+
+	switch (intent) {
+		case 'cancel': {
+			const res = await fetchTenant(
+				`/operator/marketing/campaigns/${encodeURIComponent(campaignId)}/cancel`,
+				{ method: 'POST' },
+			)
+			return res.ok
+				? { ok: true as const, message: i18n._(msg`Broadcast cancelled`) }
+				: refused(res)
+		}
+		case 'delete': {
+			const res = await fetchTenant(
+				`/operator/marketing/campaigns/${encodeURIComponent(campaignId)}`,
+				{ method: 'DELETE' },
+			)
+			return res.ok ? redirect(`/${orgSlug}/marketing/campaigns`) : refused(res)
+		}
+		case 'duplicate': {
+			const res = await fetchTenant(
+				`/operator/marketing/campaigns/${encodeURIComponent(campaignId)}/duplicate`,
+				{ method: 'POST' },
+			)
+			if (!res.ok) return refused(res)
+			const { campaignId: draftId } = (await res.json()) as {
+				campaignId: string
+			}
+			return redirect(`/${orgSlug}/marketing/campaigns/${draftId}/edit`)
+		}
+		default:
+			return data(
+				{
+					ok: false as const,
+					error: i18n._(msg`Something went wrong. Try again.`),
+				},
+				{ status: 400 },
+			)
+	}
 }
 
 type CampaignState =
@@ -57,9 +143,14 @@ type CampaignState =
 
 export default function CampaignDetailRoute() {
 	const { _ } = useLingui()
-	const { jwt, tenantApiUrl, campaignId } = useLoaderData<typeof loader>()
+	const { orgSlug, jwt, tenantApiUrl, campaignId } =
+		useLoaderData<typeof loader>()
 	const { token, refreshIfExpired, reloadKey } = useLoaderToken(jwt)
 	const [state, setState] = useState<CampaignState>({ status: 'loading' })
+	// An action (cancel) changed the broadcast: read it again, keeping what is
+	// on screen until the new one arrives.
+	const [changed, setChanged] = useState(0)
+	const onChanged = useCallback(() => setChanged((value) => value + 1), [])
 
 	// Keyed on the campaign, not on the token: a loader revalidation signs a
 	// new token and must not blank the page or download the recipients again.
@@ -96,7 +187,7 @@ export default function CampaignDetailRoute() {
 		}
 		void load()
 		return () => controller.abort()
-	}, [tenantApiUrl, campaignId, reloadKey, token, refreshIfExpired])
+	}, [tenantApiUrl, campaignId, reloadKey, changed, token, refreshIfExpired])
 
 	// Another campaign: show the skeleton, not the previous one's recipients.
 	const [shownCampaignId, setShownCampaignId] = useState(campaignId)
@@ -126,5 +217,16 @@ export default function CampaignDetailRoute() {
 		)
 	}
 
-	return <CampaignDetailView campaign={state.campaign} />
+	return (
+		<CampaignDetailView
+			campaign={state.campaign}
+			actions={
+				<CampaignActions
+					orgSlug={orgSlug}
+					campaign={{ id: state.campaign.id, status: state.campaign.status }}
+					onChanged={onChanged}
+				/>
+			}
+		/>
+	)
 }

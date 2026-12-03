@@ -367,7 +367,14 @@ export const marketingCampaigns = sqliteTable('marketing_campaigns', {
 		.$defaultFn(() => randomUUID()),
 	name: text('name').notNull(),
 	status: text('status', {
-		enum: ['Draft', 'Scheduled', 'Processing', 'Completed', 'Failed'],
+		enum: [
+			'Draft',
+			'Scheduled',
+			'Processing',
+			'Completed',
+			'Failed',
+			'Cancelled',
+		],
 	})
 		.notNull()
 		.default('Draft'),

@@ -37,7 +37,7 @@ msgstr "{0} blocks · rendered in your website branding"
 
 #. placeholder {0}: campaign.recipients.length
 #. placeholder {1}: campaign.targetAudienceCount
-#: ../../packages/marketing/src/components/campaign-detail.tsx:121
+#: ../../packages/marketing/src/components/campaign-detail.tsx:134
 msgid "{0} of {1} targeted"
 msgstr ""
 
@@ -512,7 +512,7 @@ msgstr ""
 #~ msgid "All plans"
 #~ msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:34
+#: ../../packages/marketing/src/components/campaign-detail.tsx:38
 msgid "All recipients"
 msgstr ""
 
@@ -739,7 +739,7 @@ msgstr ""
 msgid "Back to blocks"
 msgstr "Back to blocks"
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:31
+#: ../../packages/marketing/src/components/campaign-detail.tsx:35
 msgid "Back to broadcasts"
 msgstr ""
 
@@ -864,7 +864,7 @@ msgstr ""
 msgid "Broadcast not found"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:98
+#: ../../packages/marketing/src/components/campaign-detail.tsx:111
 msgid "Broadcast preview"
 msgstr "Broadcast preview"
 
@@ -915,12 +915,12 @@ msgstr "Called the owner, will fix bank details Monday"
 msgid "Caller (current admin)"
 msgstr "Caller (current admin)"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:89
+#: ../../packages/marketing/src/components/campaign-form.tsx:110
 msgid "Campaign name"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
-#: ../../packages/marketing/src/components/campaign-form.tsx:165
+#: ../../packages/marketing/src/components/campaign-form.tsx:188
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/admin-ban-user-dialog.tsx:166
@@ -946,6 +946,7 @@ msgstr "Cancel requests"
 msgid "Canceled"
 msgstr ""
 
+#: ../../packages/marketing/src/i18n/campaign-labels.ts:11
 #: app/routes/_admin+/gdpr-requests.tsx:430
 #: app/routes/_admin+/print-shop.tsx:76
 msgid "Cancelled"
@@ -967,7 +968,7 @@ msgstr "Center"
 msgid "Change email"
 msgstr "Change email"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:58
+#: ../../packages/marketing/src/components/campaign-form.tsx:78
 #: app/routes/_admin+/sign-in-help.tsx:292
 msgid "Channel"
 msgstr ""
@@ -976,7 +977,7 @@ msgstr ""
 msgid "Check code"
 msgstr "Check code"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:104
+#: ../../packages/marketing/src/components/campaign-form.tsx:127
 msgid "Check out our new summer menu"
 msgstr ""
 
@@ -1027,7 +1028,7 @@ msgid "Click rate"
 msgstr ""
 
 #. placeholder {0}: new Date(recipient.clickedAt).toLocaleString()
-#: ../../packages/marketing/src/components/campaign-detail.tsx:50
+#: ../../packages/marketing/src/components/campaign-detail.tsx:54
 msgid "Clicked {0}"
 msgstr ""
 
@@ -1044,7 +1045,7 @@ msgid "Client Secret"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:362
-#: ../../packages/marketing/src/components/email/email-templates.tsx:350
+#: ../../packages/marketing/src/components/email/email-templates.tsx:351
 msgid "Close"
 msgstr ""
 
@@ -1254,6 +1255,11 @@ msgstr ""
 #: app/routes/_admin+/legal-agreements.tsx:143
 msgid "Created"
 msgstr ""
+
+#. placeholder {0}: new Date(campaign.createdAt).toLocaleString()
+#: ../../packages/marketing/src/components/campaign-detail.tsx:87
+msgid "Created {0}"
+msgstr "Created {0}"
 
 #: app/routes/_admin+/roles+/$roleId.tsx:613
 #: app/routes/_admin+/roles+/system.$roleId.tsx:378
@@ -1619,7 +1625,7 @@ msgid "email"
 msgstr "email"
 
 #: ../../packages/marketing-workflow/src/nodes/action-email-node.tsx:21
-#: ../../packages/marketing/src/i18n/campaign-labels.ts:14
+#: ../../packages/marketing/src/i18n/campaign-labels.ts:15
 #: app/routes/_admin+/ip-addresses+/$ip.tsx:236
 #: app/routes/_admin+/sign-in-help.tsx:312
 #: app/routes/_admin+/waitlist.tsx:350
@@ -1637,7 +1643,7 @@ msgstr ""
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
-#: ../../packages/marketing/src/components/campaign-form.tsx:112
+#: ../../packages/marketing/src/components/campaign-form.tsx:135
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
@@ -2620,8 +2626,8 @@ msgstr "Menuza contacts"
 #~ msgid "Merge tags are replaced per recipient when the email is sent."
 #~ msgstr "Merge tags are replaced per recipient when the email is sent."
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:90
-#: ../../packages/marketing/src/components/campaign-form.tsx:118
+#: ../../packages/marketing/src/components/campaign-detail.tsx:103
+#: ../../packages/marketing/src/components/campaign-form.tsx:141
 #: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
 msgstr ""
@@ -2796,7 +2802,7 @@ msgstr "No code was sent in the last 7 days."
 msgid "No connected accounts"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:43
+#: ../../packages/marketing/src/components/campaign-detail.tsx:47
 msgid "No contact on file"
 msgstr ""
 
@@ -2804,7 +2810,7 @@ msgstr ""
 msgid "No custom fonts have been uploaded."
 msgstr "No custom fonts have been uploaded."
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:129
+#: ../../packages/marketing/src/components/campaign-detail.tsx:142
 msgid "No delivery records yet."
 msgstr ""
 
@@ -3054,7 +3060,7 @@ msgid "Open the screenshot"
 msgstr "Open the screenshot"
 
 #. placeholder {0}: new Date(recipient.openedAt).toLocaleString()
-#: ../../packages/marketing/src/components/campaign-detail.tsx:53
+#: ../../packages/marketing/src/components/campaign-detail.tsx:57
 msgid "Opened {0}"
 msgstr ""
 
@@ -3429,7 +3435,7 @@ msgid "Printing"
 msgstr "Printing"
 
 #: ../../packages/marketing-workflow/src/node-palette.tsx:40
-#: ../../packages/marketing/src/components/campaign-form.tsx:77
+#: ../../packages/marketing/src/components/campaign-form.tsx:98
 msgid "Pro"
 msgstr ""
 
@@ -3598,7 +3604,7 @@ msgstr "Recently released"
 msgid "recipients"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:117
+#: ../../packages/marketing/src/components/campaign-detail.tsx:130
 msgid "Recipients"
 msgstr ""
 
@@ -4044,7 +4050,7 @@ msgstr "Save template"
 msgid "Save the automation first before running test triggers."
 msgstr ""
 
-#: ../../packages/marketing/src/components/email/email-templates.tsx:347
+#: ../../packages/marketing/src/components/email/email-templates.tsx:348
 msgid "Save this design as a template"
 msgstr "Save this design as a template"
 
@@ -4215,7 +4221,7 @@ msgstr ""
 msgid "Send Email"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:50
+#: ../../packages/marketing/src/components/campaign-form.tsx:70
 msgid "Send now"
 msgstr ""
 
@@ -4239,7 +4245,7 @@ msgstr "Sending to the printer"
 msgid "Sending to the vendor failed unexpectedly"
 msgstr "Sending to the vendor failed unexpectedly"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:51
+#: ../../packages/marketing/src/components/campaign-form.tsx:71
 msgid "Sending..."
 msgstr ""
 
@@ -4253,8 +4259,8 @@ msgstr "Sensitive actions allowed until {validUntilTime}"
 
 #. placeholder {0}: new Date(campaign.createdAt).toLocaleString()
 #. placeholder {0}: new Date(recipient.sentAt).toLocaleString()
-#: ../../packages/marketing/src/components/campaign-detail.tsx:81
-#: ../../packages/marketing/src/components/campaign-detail.tsx:145
+#: ../../packages/marketing/src/components/campaign-detail.tsx:89
+#: ../../packages/marketing/src/components/campaign-detail.tsx:158
 msgid "Sent {0}"
 msgstr ""
 
@@ -4368,7 +4374,7 @@ msgid "Smaller, muted supporting copy."
 msgstr "Smaller, muted supporting copy."
 
 #: ../../packages/marketing-workflow/src/nodes/action-sms-node.tsx:19
-#: ../../packages/marketing/src/i18n/campaign-labels.ts:15
+#: ../../packages/marketing/src/i18n/campaign-labels.ts:16
 msgid "SMS"
 msgstr ""
 
@@ -4560,7 +4566,7 @@ msgstr ""
 msgid "Style"
 msgstr "Style"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:100
+#: ../../packages/marketing/src/components/campaign-form.tsx:122
 msgid "Subject"
 msgstr ""
 
@@ -4587,7 +4593,7 @@ msgstr ""
 msgid "Subscription Status"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:93
+#: ../../packages/marketing/src/components/campaign-form.tsx:115
 msgid "Summer promo"
 msgstr ""
 
@@ -4599,7 +4605,7 @@ msgstr "Support request"
 msgid "Support requests with this reference"
 msgstr "Support requests with this reference"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:125
+#: ../../packages/marketing/src/components/campaign-form.tsx:148
 msgid "supported"
 msgstr ""
 
@@ -5146,7 +5152,7 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-detail.tsx:140
+#: ../../packages/marketing/src/components/campaign-detail.tsx:153
 msgid "Unnamed recipient"
 msgstr ""
 
@@ -5514,7 +5520,7 @@ msgstr ""
 msgid "Write a reply"
 msgstr "Write a reply"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:147
+#: ../../packages/marketing/src/components/campaign-form.tsx:170
 msgid "Write your email. Use {{name}} to personalize."
 msgstr ""
 
@@ -5522,7 +5528,7 @@ msgstr ""
 msgid "Write your message"
 msgstr "Write your message"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:136
+#: ../../packages/marketing/src/components/campaign-form.tsx:159
 msgid "Write your text message"
 msgstr "Write your text message"
 

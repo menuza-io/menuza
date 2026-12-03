@@ -1,7 +1,8 @@
+import { i18n } from '@lingui/core'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { requireUserWithOrganizationPermission } from '#app/utils/organization/permissions.server.ts'
 import * as tenantApiServer from '#app/utils/tenant-api.server.ts'
-import { loader } from './campaigns.$campaignId.tsx'
+import { action, loader } from './campaigns.$campaignId.tsx'
 
 vi.mock('#app/utils/organization/permissions.server.ts', async (original) => ({
 	...(await original<object>()),
@@ -54,6 +55,7 @@ describe('campaign detail loader', () => {
 			'/operator/marketing/campaigns/c1/summary',
 		)
 		expect(result).toEqual({
+			orgSlug: 'test-org',
 			jwt: 'marketing-jwt',
 			tenantApiUrl: 'https://tenant-ksa.example.com',
 			campaignId: 'c1',
@@ -69,5 +71,63 @@ describe('campaign detail loader', () => {
 
 		fetchTenant.mockRejectedValueOnce(new Error('connect ECONNREFUSED'))
 		expect(await loader(args)).toMatchObject({ name: null })
+	})
+})
+
+describe('campaign detail action', () => {
+	let fetchTenant: ReturnType<typeof vi.fn>
+	i18n.loadAndActivate({ locale: 'en', messages: {} })
+	const post = (intent: string) =>
+		action({
+			...args,
+			request: new Request(request.url, {
+				method: 'POST',
+				body: new URLSearchParams({ intent }),
+			}),
+		})
+
+	beforeEach(() => {
+		fetchTenant = vi.fn()
+		vi.mocked(requireUserWithOrganizationPermission).mockResolvedValue('user_1')
+		vi.spyOn(tenantApiServer, 'getOperatorTenantClient').mockResolvedValue({
+			orgId: 'org_1',
+			orgSlug: 'test-org',
+			dataRegion: 'ksa',
+			jwt: 'jwt',
+			tenantApiUrl: 'https://tenant.example.com',
+			fetchTenant: fetchTenant as any,
+		})
+	})
+
+	it('cancels through the cancel route', async () => {
+		fetchTenant.mockResolvedValueOnce(Response.json({ success: true }))
+		expect(await post('cancel')).toMatchObject({ ok: true })
+		expect(fetchTenant).toHaveBeenCalledWith(
+			'/operator/marketing/campaigns/c1/cancel',
+			{ method: 'POST' },
+		)
+	})
+
+	it('goes to the new draft after a duplicate', async () => {
+		fetchTenant.mockResolvedValueOnce(Response.json({ campaignId: 'c2' }))
+		const result = (await post('duplicate')) as Response
+		expect(result.status).toBe(302)
+		expect(result.headers.get('Location')).toBe(
+			'/test-org/marketing/campaigns/c2/edit',
+		)
+	})
+
+	it('names why a refused delete was refused', async () => {
+		fetchTenant.mockResolvedValueOnce(
+			Response.json({ error: 'campaign_not_deletable' }, { status: 409 }),
+		)
+		const result = (await post('delete')) as { init?: { status: number } }
+		expect(result.init?.status).toBe(409)
+	})
+
+	it('refuses an unknown intent', async () => {
+		const result = (await post('nope')) as { init?: { status: number } }
+		expect(result.init?.status).toBe(400)
+		expect(fetchTenant).not.toHaveBeenCalled()
 	})
 })

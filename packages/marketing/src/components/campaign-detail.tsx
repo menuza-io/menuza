@@ -11,6 +11,7 @@ import {
 	ItemGroup,
 	ItemTitle,
 } from '@repo/ui/item'
+import { type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useCampaignLabels } from '../i18n/campaign-labels.ts'
 import { CampaignStatusBadge } from './campaign-list.tsx'
@@ -20,11 +21,14 @@ export function CampaignDetailView({
 	campaign,
 	backHref,
 	backLabel,
+	actions,
 }: {
 	campaign: CampaignDetail
 	/** Optional back link, for apps without a breadcrumb (e.g. Admin). */
 	backHref?: string
 	backLabel?: string
+	/** Extra controls beside the status badge (the App's broadcast actions). */
+	actions?: ReactNode
 }) {
 	const { _ } = useLingui()
 	const { channelLabel } = useCampaignLabels()
@@ -78,10 +82,19 @@ export function CampaignDetailView({
 							{' · '}
 							{formatAudience(campaign.audience)}
 							{' · '}
-							{_(msg`Sent ${new Date(campaign.createdAt).toLocaleString()}`)}
+							{['Draft', 'Scheduled', 'Cancelled'].includes(campaign.status)
+								? _(
+										msg`Created ${new Date(campaign.createdAt).toLocaleString()}`,
+									)
+								: _(msg`Sent ${new Date(campaign.createdAt).toLocaleString()}`)}
 						</>
 					}
-					actions={<CampaignStatusBadge status={campaign.status} />}
+					actions={
+						<div className="flex flex-wrap items-center gap-2">
+							{actions}
+							<CampaignStatusBadge status={campaign.status} />
+						</div>
+					}
 				/>
 			</div>
 

@@ -6,6 +6,7 @@ export const CAMPAIGN_STATUSES = [
 	'Processing',
 	'Completed',
 	'Failed',
+	'Cancelled',
 ] as const
 export type CampaignStatus = (typeof CAMPAIGN_STATUSES)[number]
 export const campaignStatusSchema = z.enum(CAMPAIGN_STATUSES)
