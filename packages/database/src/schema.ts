@@ -4207,3 +4207,63 @@ export const LegalAcceptance = sqliteTable(
 		),
 	],
 )
+
+/**
+ * A cancellation or downgrade request submitted by an organization owner.
+ * One open request (`status = 'requested'`) per organization at a time.
+ */
+export const SubscriptionChangeRequest = sqliteTable(
+	'SubscriptionChangeRequest',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		requestedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		/** `cancel_organization`, `cancel_locations` or `downgrade`. */
+		kind: text().notNull(),
+		locationIds: text(),
+		targetPlan: text(),
+		reason: text().notNull(),
+		subReason: text(),
+		note: text(),
+		effectiveAt: integer({ mode: 'timestamp_ms' }),
+		retentionOffer: text(),
+		/** `requested`, `handled` or `withdrawn`. */
+		status: text().default('requested').notNull(),
+		handledById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		handledAt: integer({ mode: 'timestamp_ms' }),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('SubscriptionChangeRequest_organizationId_createdAt_idx').on(
+			table.organizationId,
+			table.createdAt,
+		),
+		index('SubscriptionChangeRequest_status_createdAt_idx').on(
+			table.status,
+			table.createdAt,
+		),
+		uniqueIndex('SubscriptionChangeRequest_open_organizationId_key')
+			.on(table.organizationId)
+			.where(sql`${table.status} = 'requested'`),
+	],
+)

@@ -440,8 +440,8 @@ msgstr "Add points to {name}'s current total of {points}."
 msgid "Add waitlist points"
 msgstr "Add waitlist points"
 
-#: app/components/admin-sidebar.tsx:175
-#: app/components/admin-sidebar.tsx:183
+#: app/components/admin-sidebar.tsx:181
+#: app/components/admin-sidebar.tsx:189
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -449,7 +449,7 @@ msgstr "Add waitlist points"
 msgid "Admin"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:201
+#: app/components/admin-sidebar.tsx:207
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr ""
@@ -481,6 +481,7 @@ msgid "Alignment"
 msgstr "Alignment"
 
 #: app/routes/_admin+/marketing+/campaigns._index.tsx:30
+#: app/routes/_admin+/subscription-requests.tsx:36
 msgid "All"
 msgstr ""
 
@@ -510,6 +511,10 @@ msgstr ""
 #: ../../packages/marketing/src/components/campaign-detail.tsx:34
 msgid "All recipients"
 msgstr ""
+
+#: app/components/admin-change-requests-card.tsx:44
+msgid "All requests"
+msgstr "All requests"
 
 #: app/routes/_admin+/audit-logs.tsx:296
 #~ msgid "All severities"
@@ -551,6 +556,10 @@ msgstr "Alt text"
 #: app/routes/_admin+/print-shop.tsx:747
 msgid "Amount in US dollars, up to {left}"
 msgstr "Amount in US dollars, up to {left}"
+
+#: app/routes/_admin+/subscription-requests.tsx:140
+msgid "An offer was shown."
+msgstr "An offer was shown."
 
 #: app/components/admin-support-card.tsx:87
 msgid "Another account already uses that address."
@@ -918,6 +927,15 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+#: app/components/admin-change-requests-card.tsx:39
+#: app/routes/_admin+/subscription-requests.tsx:41
+msgid "Cancel and downgrade requests"
+msgstr "Cancel and downgrade requests"
+
+#: app/components/admin-sidebar.tsx:171
+msgid "Cancel requests"
+msgstr "Cancel requests"
+
 #: app/components/admin-organizations-table.tsx:102
 msgid "Canceled"
 msgstr ""
@@ -939,7 +957,7 @@ msgstr "Cancelling"
 msgid "Center"
 msgstr "Center"
 
-#: app/components/admin-support-card.tsx:251
+#: app/components/admin-support-card.tsx:258
 msgid "Change email"
 msgstr "Change email"
 
@@ -948,7 +966,7 @@ msgstr "Change email"
 msgid "Channel"
 msgstr ""
 
-#: app/components/admin-support-card.tsx:175
+#: app/components/admin-support-card.tsx:177
 msgid "Check code"
 msgstr "Check code"
 
@@ -1032,6 +1050,7 @@ msgid "Close request"
 msgstr "Close request"
 
 #: app/components/admin-support-card.tsx:161
+#: app/components/admin-support-card.tsx:186
 msgid "Code the caller reads out"
 msgstr "Code the caller reads out"
 
@@ -1789,6 +1808,10 @@ msgstr "Event"
 msgid "Event-driven workflows for tenant operator lifecycle."
 msgstr ""
 
+#: app/routes/_admin+/subscription-requests.tsx:43
+msgid "Every request an owner sent from the billing page, with the reason they gave. A request cancels nothing by itself: it takes effect at the end of the billing period, and you act on it here by hand."
+msgstr "Every request an owner sent from the billing page, with the reason they gave. A request cancels nothing by itself: it takes effect at the end of the billing period, and you act on it here by hand."
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:513
 msgid "Exactly Equals"
 msgstr ""
@@ -1893,6 +1916,10 @@ msgstr ""
 #: app/components/admin-users-table.tsx:331
 #~ msgid "Filter by organization"
 #~ msgstr ""
+
+#: app/routes/_admin+/subscription-requests.tsx:52
+msgid "Filter by status"
+msgstr "Filter by status"
 
 #: app/routes/_admin+/audit-logs.tsx:246
 #: app/routes/_admin+/gdpr-requests.tsx:474
@@ -2032,6 +2059,11 @@ msgstr ""
 #: app/components/sso-configuration-form.tsx:447
 msgid "Guest"
 msgstr ""
+
+#: app/routes/_admin+/subscription-requests.tsx:34
+#: app/routes/_admin+/subscription-requests.tsx:156
+msgid "Handled"
+msgstr "Handled"
 
 #: ../../packages/marketing/src/components/email/block-meta.ts:18
 msgid "Heading"
@@ -2527,6 +2559,10 @@ msgstr "Margin"
 msgid "Margin on the orders below: {total}"
 msgstr "Margin on the orders below: {total}"
 
+#: app/routes/_admin+/subscription-requests.tsx:179
+msgid "Mark handled"
+msgstr "Mark handled"
+
 #: app/components/admin-sidebar.tsx:68
 msgid "Marketing"
 msgstr ""
@@ -2659,7 +2695,7 @@ msgstr ""
 msgid "New Broadcast"
 msgstr ""
 
-#: app/components/admin-support-card.tsx:236
+#: app/components/admin-support-card.tsx:243
 msgid "New email"
 msgstr "New email"
 
@@ -2805,6 +2841,10 @@ msgstr ""
 #: app/components/admin-user-detail.tsx:611
 msgid "No recent comments"
 msgstr ""
+
+#: app/routes/_admin+/subscription-requests.tsx:67
+msgid "No requests."
+msgstr "No requests."
 
 #: app/components/sso-user-management.tsx:401
 msgid "No SSO activities have been recorded yet."
@@ -2960,6 +3000,11 @@ msgstr "Only an order held after a partial cancel can be refunded in part."
 msgid "Only the customer ID is sent. Regional tenant-api resolves PII locally."
 msgstr ""
 
+#: app/routes/_admin+/subscription-requests.tsx:33
+#: app/routes/_admin+/subscription-requests.tsx:154
+msgid "Open"
+msgstr "Open"
+
 #: app/routes/_admin+/marketing+/_index.tsx:55
 msgid "Open rate"
 msgstr ""
@@ -3005,6 +3050,7 @@ msgstr ""
 #: app/routes/_admin+/legal-agreements.tsx:137
 #: app/routes/_admin+/phone-numbers.tsx:361
 #: app/routes/_admin+/print-shop.tsx:796
+#: app/routes/_admin+/subscription-requests.tsx:75
 msgid "Organization"
 msgstr ""
 
@@ -3433,6 +3479,10 @@ msgstr ""
 msgid "Read our Cookie Policy"
 msgstr ""
 
+#: app/routes/_admin+/subscription-requests.tsx:81
+msgid "Reason"
+msgstr "Reason"
+
 #: app/components/admin-ban-user-dialog.tsx:100
 msgid "Reason for ban"
 msgstr ""
@@ -3622,6 +3672,7 @@ msgid "Reports"
 msgstr ""
 
 #: app/routes/_admin+/request-lookup.tsx:131
+#: app/routes/_admin+/subscription-requests.tsx:78
 msgid "Request"
 msgstr "Request"
 
@@ -3688,7 +3739,7 @@ msgstr ""
 msgid "Reset SSO link"
 msgstr "Reset SSO link"
 
-#: app/components/admin-support-card.tsx:269
+#: app/components/admin-support-card.tsx:276
 msgid "Reset two-factor sign-in"
 msgstr "Reset two-factor sign-in"
 
@@ -4112,6 +4163,10 @@ msgstr "Sensitive actions allowed until {validUntilTime}"
 msgid "Sent {0}"
 msgstr ""
 
+#: app/routes/_admin+/subscription-requests.tsx:105
+msgid "Sent by {sender}"
+msgstr "Sent by {sender}"
+
 #: app/routes/_admin+/print-shop.tsx:70
 msgid "Sent to the printer"
 msgstr "Sent to the printer"
@@ -4354,6 +4409,7 @@ msgstr "Start with a template"
 #: app/routes/_admin+/phone-numbers.tsx:358
 #: app/routes/_admin+/print-shop.tsx:797
 #: app/routes/_admin+/sign-in-help.tsx:298
+#: app/routes/_admin+/subscription-requests.tsx:87
 #: app/routes/_admin+/waitlist.tsx:365
 msgid "Status"
 msgstr ""
@@ -4475,7 +4531,7 @@ msgstr ""
 msgid "System Flags"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:204
+#: app/components/admin-sidebar.tsx:210
 msgid "System Management"
 msgstr ""
 
@@ -4517,6 +4573,14 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:308
 msgid "Tags"
 msgstr ""
+
+#: app/routes/_admin+/subscription-requests.tsx:84
+msgid "Takes effect"
+msgstr "Takes effect"
+
+#: app/components/admin-change-requests-card.tsx:77
+msgid "Takes effect {effective}"
+msgstr "Takes effect {effective}"
 
 #: app/routes/_admin+/marketing+/campaigns.new.tsx:193
 msgid "Target Audience"
@@ -4622,7 +4686,7 @@ msgstr "The caller must be an admin of this restaurant."
 msgid "The code could not be sent."
 msgstr "The code could not be sent."
 
-#: app/components/admin-support-card.tsx:208
+#: app/components/admin-support-card.tsx:215
 msgid "The code is shown under Profile, Security in the App and works for 10 minutes."
 msgstr "The code is shown under Profile, Security in the App and works for 10 minutes."
 
@@ -4656,7 +4720,7 @@ msgstr "The main paragraph copy of your email."
 msgid "The number could not be checked."
 msgstr "The number could not be checked."
 
-#: app/components/admin-support-card.tsx:190
+#: app/components/admin-support-card.tsx:197
 msgid "The operator has not opened the code yet. Ask them to open Profile, then Security."
 msgstr "The operator has not opened the code yet. Ask them to open Profile, then Security."
 
@@ -4736,7 +4800,7 @@ msgstr "The vendor refused the order"
 msgid "Theme"
 msgstr ""
 
-#: app/components/admin-support-card.tsx:224
+#: app/components/admin-support-card.tsx:231
 msgid "These need a verification from the last 15 minutes. The server checks it."
 msgstr "These need a verification from the last 15 minutes. The server checks it."
 
@@ -4768,7 +4832,7 @@ msgstr "This order is changing right now. Refresh and try again."
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 
-#: app/components/admin-support-card.tsx:185
+#: app/components/admin-support-card.tsx:192
 msgid "This request has ended. Ask for a new code."
 msgstr "This request has ended. Ask for a new code."
 
@@ -4822,7 +4886,7 @@ msgstr ""
 msgid "Too many codes were sent. Try again later."
 msgstr "Too many codes were sent. Try again later."
 
-#: app/components/admin-support-card.tsx:215
+#: app/components/admin-support-card.tsx:222
 msgid "Too many requests. Try again later."
 msgstr "Too many requests. Try again later."
 
@@ -5131,7 +5195,7 @@ msgid "Verified"
 msgstr "Verified"
 
 #: app/components/admin-support-card.tsx:104
-#: app/components/admin-support-card.tsx:205
+#: app/components/admin-support-card.tsx:212
 msgid "Verify caller"
 msgstr "Verify caller"
 
@@ -5301,6 +5365,11 @@ msgstr "Width"
 msgid "Window sticker"
 msgstr "Window sticker"
 
+#: app/routes/_admin+/subscription-requests.tsx:35
+#: app/routes/_admin+/subscription-requests.tsx:157
+msgid "Withdrawn"
+msgstr "Withdrawn"
+
 #: ../../packages/marketing-workflow/src/validation.ts:14
 msgid "Workflow must contain at least one Trigger node."
 msgstr ""
@@ -5329,7 +5398,7 @@ msgstr "Write your text message"
 #~ msgid "Write your text message. Max 160 characters."
 #~ msgstr ""
 
-#: app/components/admin-support-card.tsx:179
+#: app/components/admin-support-card.tsx:181
 msgid "Wrong code. {attemptsLeft} tries left."
 msgstr "Wrong code. {attemptsLeft} tries left."
 

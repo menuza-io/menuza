@@ -18,6 +18,7 @@
     "./support-verification": "./src/support-verification.ts",
     "./sign-in-delivery": "./src/sign-in-delivery.ts",
     "./support-assignments": "./src/support-assignments.ts",
+    "./cancel-request": "./src/cancel-request.ts",
     "./image-focal": "./src/image-focal.ts",
     "./sms-compliance": "./src/sms-compliance.ts",
     "./payout-reconciliation": "./src/payout-reconciliation.ts",

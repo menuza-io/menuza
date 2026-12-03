@@ -617,6 +617,10 @@ msgstr "{dayLabel} يفتح"
 msgid "{dayName}: {people} people scheduled, {open} open shifts. Open this day."
 msgstr "{dayName}: عدد المجدولين {people}، والورديات الشاغرة {open}. افتح هذا اليوم."
 
+#: app/components/billing/past-due-card.tsx:115
+msgid "{days, plural, one {It has been # day.} other {It has been # days.}}"
+msgstr "{days, plural, one {مرّ يوم واحد.} two {مرّ يومان.} few {مرّت # أيام.} many {مرّ # يومًا.} other {مرّ # يوم.}}"
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:814
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:826
 msgid "{days} days"
@@ -2802,6 +2806,10 @@ msgstr "أي نوع صوت"
 msgid "Anyone with this link can see the job and apply."
 msgstr "يمكن لأي شخص لديه هذا الرابط رؤية الوظيفة والتقديم عليها."
 
+#: app/components/billing/cancel-request-form.tsx:221
+msgid "Anything else we should know? (optional)"
+msgstr "هل هناك شيء آخر يجب أن نعرفه؟ (اختياري)"
+
 #: app/components/staff/onboarding/onboarding-labels.ts:29
 msgid "Anything else you need done, like handing over a uniform."
 msgstr "أي شيء آخر تحتاج إلى إنجازه، مثل تسليم الزي."
@@ -3284,6 +3292,7 @@ msgstr "المتوسط/يوم"
 msgid "B&W"
 msgstr "أبيض وأسود"
 
+#: app/components/billing/cancel-request-form.tsx:300
 #: app/components/hiring/job-editor.tsx:398
 #: app/components/kiosk/kiosk-screens.tsx:264
 #: app/components/kiosk/kiosk-screens.tsx:495
@@ -3310,6 +3319,10 @@ msgstr "العودة إلى المتقدّمين"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:102
 msgid "Back to automations"
 msgstr "العودة إلى الأتمتة"
+
+#: app/components/billing/cancel-request-form.tsx:86
+msgid "Back to billing"
+msgstr "العودة إلى الفوترة"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:137
 msgid "Back to blocks"
@@ -3399,6 +3412,10 @@ msgstr "قبل التحويل، يسأل الوكيل المتصل إن كان �
 #: app/components/hiring/job-editor.tsx:803
 msgid "Before you can publish"
 msgstr "قبل أن تتمكن من النشر"
+
+#: app/components/billing/cancel-request-form.tsx:235
+msgid "Before you go"
+msgstr "قبل أن تغادر"
 
 #: app/components/phone-agent/agent-details.tsx:131
 msgid "Behind the scenes"
@@ -3906,6 +3923,10 @@ msgstr "يمكنه تعديل ملاحظات الزملاء"
 msgid "Can ship"
 msgstr "قابل للشحن"
 
+#: app/components/billing/cancel-request-form.tsx:200
+msgid "Can you tell us more?"
+msgstr "هل يمكنك إخبارنا بالمزيد؟"
+
 #: app/components/phone-agent/phrase-fields.tsx:99
 msgid "Can't text that number"
 msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
@@ -3922,7 +3943,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/dashboard/dashboard-name-dialog.tsx:149
 #: app/components/dashboard/dashboard-options-menu.tsx:78
 #: app/components/form-actions.tsx:27
-#: app/components/help/help-dialog.tsx:244
+#: app/components/help/help-dialog.tsx:243
 #: app/components/hiring/decline-dialog.tsx:164
 #: app/components/hiring/hire-dialog.tsx:311
 #: app/components/hiring/interview-dialog.tsx:279
@@ -4024,9 +4045,22 @@ msgstr "إلغاء الحذف"
 msgid "Cancel editing"
 msgstr "إلغاء التعديل"
 
+#: app/utils/billing/cancel-request-labels.ts:18
+msgid "Cancel everything"
+msgstr "إلغاء كل شيء"
+
 #: app/components/hiring/candidate-parts.tsx:278
 msgid "Cancel interview"
 msgstr "إلغاء المقابلة"
+
+#: app/components/billing/change-request-card.tsx:38
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:154
+msgid "Cancel or downgrade"
+msgstr "الإلغاء أو التخفيض"
+
+#: app/components/billing/cancel-request-form.tsx:304
+msgid "Cancel or downgrade request"
+msgstr "طلب الإلغاء أو التخفيض"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:399
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:429
@@ -4041,6 +4075,10 @@ msgstr "إلغاء الرد"
 #: app/components/my-schedule/requests-view.tsx:312
 msgid "Cancel request"
 msgstr "إلغاء الطلب"
+
+#: app/utils/billing/cancel-request-labels.ts:14
+msgid "Cancel some locations"
+msgstr "إلغاء بعض المواقع"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:406
 msgid "Cancel this order?"
@@ -4366,6 +4404,10 @@ msgstr "راجع الإعلان"
 msgid "Check out our new summer menu"
 msgstr "اطّلع على قائمة الصيف الجديدة"
 
+#: app/utils/billing/cancel-request-labels.ts:55
+msgid "Check the form: choose what you want to do, a reason, and confirm."
+msgstr "راجع النموذج: اختر ما تريد فعله وسببًا ثم أكّد."
+
 #: app/components/phone-agent/settings-page.tsx:139
 msgid "Check the format of this value."
 msgstr "تحقق من تنسيق هذه القيمة."
@@ -4548,7 +4590,7 @@ msgstr "اختر منصبًا."
 msgid "Choose a request to read the thread."
 msgstr "اختر طلبًا لقراءة المحادثة."
 
-#: app/components/help/help-dialog.tsx:95
+#: app/components/help/help-dialog.tsx:94
 msgid "Choose a restaurant first, then contact support."
 msgstr "اختر مطعمًا أولًا ثم تواصل مع الدعم."
 
@@ -4653,6 +4695,10 @@ msgstr "اختر طريقة احتساب العمل الإضافي قبل الح
 #: app/utils/staffing/staff-errors.ts:33
 msgid "Choose how overtime is counted for people who work at more than one workplace."
 msgstr "اختر طريقة احتساب الساعات الإضافية لمن يعمل في أكثر من مكان عمل."
+
+#: app/utils/billing/cancel-request-labels.ts:59
+msgid "Choose locations that belong to this organization."
+msgstr "اختر مواقع تابعة لهذه المنظمة."
 
 #: app/components/phone-agent/test-call-panel.tsx:519
 msgid "Choose one"
@@ -5018,6 +5064,10 @@ msgstr "تُغلق في"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:744
 msgid "Closing"
 msgstr "الختام"
+
+#: app/utils/billing/cancel-request-labels.ts:44
+msgid "Closing for good"
+msgstr "إغلاق نهائي"
 
 #: app/components/phone-agent/business-details-section.tsx:236
 #: app/components/phone-agent/settings-page.tsx:155
@@ -5410,7 +5460,7 @@ msgstr "هاتف التواصل"
 msgid "Contact sales"
 msgstr "تواصل مع المبيعات"
 
-#: app/components/help/help-dialog.tsx:83
+#: app/components/help/help-dialog.tsx:82
 #: app/routes/_app+/$orgSlug_+/support.tsx:200
 #: app/routes/organizations+/create.tsx:1405
 msgid "Contact support"
@@ -7019,6 +7069,10 @@ msgstr "لا تنتهي صلاحيتها"
 msgid "Does not work at this workplace"
 msgstr "لا يعمل في مكان العمل هذا"
 
+#: app/utils/billing/cancel-request-labels.ts:48
+msgid "Doing it in house"
+msgstr "التنفيذ داخليًا"
+
 #: app/components/settings/cards/organization/site-card.tsx:496
 msgid "Domain"
 msgstr "النطاق"
@@ -7111,9 +7165,17 @@ msgstr "تنزيل نسخة احتياطية للموظفين"
 msgid "Download the PDF"
 msgstr "تنزيل ملف PDF"
 
+#: app/components/billing/cancel-request-form.tsx:246
+msgid "Download what you may want to keep. Nothing is deleted when you send this request."
+msgstr "نزّل ما تريد الاحتفاظ به. لا يُحذف أي شيء عند إرسال هذا الطلب."
+
 #: app/components/settings/cards/privacy-card.tsx:46
 msgid "Download your data"
 msgstr "تنزيل بياناتك"
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:143
+msgid "Download your menu"
+msgstr "تنزيل قائمتك"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:297
 msgid "draft"
@@ -7706,6 +7768,10 @@ msgstr "نهاية اليوم"
 #~ msgid "End of the call"
 #~ msgstr "نهاية المكالمة"
 
+#: app/utils/billing/cancel-request-labels.ts:19
+msgid "End the subscription for the whole organization."
+msgstr "إنهاء الاشتراك للمنظمة كلها."
+
 #: app/components/hiring/job-labels.ts:52
 msgid "Ended"
 msgstr "انتهت"
@@ -8252,6 +8318,18 @@ msgstr "تصدير CSV"
 msgid "Export data"
 msgstr "تصدير البيانات"
 
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:144
+msgid "Export your customer list"
+msgstr "تصدير قائمة عملائك"
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:145
+msgid "Export your reports"
+msgstr "تصدير تقاريرك"
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:146
+msgid "Export your website"
+msgstr "تصدير موقعك"
+
 #: app/components/staff/labor/labor-page.tsx:187
 #: app/components/staff/timesheets/timesheets-page.tsx:504
 msgid "Exported {count} rows."
@@ -8311,6 +8389,10 @@ msgstr "فشل"
 #: app/routes/mock-payments+/dashboard.tsx:186
 msgid "Failed ({lastStatus})"
 msgstr "فشل ({lastStatus})"
+
+#: app/components/billing/past-due-card.tsx:183
+msgid "Failed on {when}."
+msgstr "فشلت العملية في {when}."
 
 #: app/routes/_auth+/login.tsx:491
 msgid "Failed to authenticate with passkey: {errorMessage}"
@@ -8419,6 +8501,10 @@ msgstr "فشل البحث عن المستخدمين"
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.tsx:275
 msgid "Failed to trigger test automation"
 msgstr "فشل تشغيل اختبار الأتمتة"
+
+#: app/components/billing/past-due-card.tsx:179
+msgid "Failed with {brand} ending {last4} on {when}."
+msgstr "فشلت العملية ببطاقة {brand} المنتهية بـ {last4} في {when}."
 
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:324
 msgid "Fallback"
@@ -8975,6 +9061,10 @@ msgstr "الانتقال إلى هناك"
 msgid "Go to"
 msgstr "الانتقال إلى"
 
+#: app/components/billing/past-due-banner.tsx:26
+msgid "Go to billing"
+msgstr "الانتقال إلى الفوترة"
+
 #: app/routes/_app+/$orgSlug_+/dashboards+/$dashboardId.tsx:234
 msgid "Go to Home"
 msgstr "الانتقال إلى الرئيسية"
@@ -9118,6 +9208,10 @@ msgstr "حُوّلت إلى خط النشاط التجاري"
 #: app/components/phone-agent/flow-editor/flow-meta.ts:76
 msgid "Hang up"
 msgstr "إنهاء المكالمة"
+
+#: app/utils/billing/cancel-request-labels.ts:51
+msgid "Hard to use"
+msgstr "صعب الاستخدام"
 
 #: app/components/dashboard/share-dashboard-dialog.tsx:196
 msgid "Has access"
@@ -9325,6 +9419,7 @@ msgstr "التوظيف: تقدّم شخص إلى وظيفة"
 msgid "Hiring…"
 msgstr "جارٍ التوظيف…"
 
+#: app/components/billing/past-due-card.tsx:166
 #: app/components/hiring/candidate-sheet.tsx:361
 #: app/components/staff/timesheets/card-history.tsx:133
 msgid "History"
@@ -9468,7 +9563,7 @@ msgstr "كيف يمكنني مساعدتك؟"
 msgid "How can I implement this?"
 msgstr "كيف يمكنني تنفيذ هذا؟"
 
-#: app/components/help/help-dialog.tsx:150
+#: app/components/help/help-dialog.tsx:149
 msgid "How can we help?"
 msgstr "كيف يمكننا مساعدتك؟"
 
@@ -9527,13 +9622,29 @@ msgstr "أوافق"
 msgid "I agree to the Terms of Service and Privacy Policy"
 msgstr "أوافق على شروط الخدمة وسياسة الخصوصية"
 
+#: app/utils/billing/cancel-request-labels.ts:30
+msgid "I am closing or it is seasonal"
+msgstr "سأغلق أو أن النشاط موسمي"
+
+#: app/utils/billing/cancel-request-labels.ts:31
+msgid "I am switching to something else"
+msgstr "سأنتقل إلى شيء آخر"
+
 #: app/components/my-schedule/shift-change-sheet.tsx:162
 msgid "I cannot work it"
 msgstr "لا أستطيع العمل فيها"
 
-#: app/components/help/help-dialog.tsx:126
+#: app/utils/billing/cancel-request-labels.ts:39
+msgid "I found something cheaper"
+msgstr "وجدت ما هو أرخص"
+
+#: app/components/help/help-dialog.tsx:125
 msgid "I have a question"
 msgstr "لديّ سؤال"
+
+#: app/components/billing/cancel-request-form.tsx:292
+msgid "I understand, send the request"
+msgstr "فهمت، أرسل الطلب"
 
 #: app/components/settings/cards/organization/danger-zone-card.tsx:121
 msgid "I'll not be able to access the organization and its data anymore"
@@ -9813,6 +9924,7 @@ msgstr "تفعيل Stripe فورًا (محاكاة)"
 #: app/components/settings/cards/organization/integrations-card.tsx:101
 #: app/components/workspace-breadcrumb.tsx:65
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1035
+#: app/utils/billing/cancel-request-labels.ts:42
 msgid "Integrations"
 msgstr "التكاملات"
 
@@ -9980,6 +10092,10 @@ msgstr "موثّق (صحيح)"
 #: app/components/staff/onboarding/certificate-form.tsx:112
 msgid "Issued"
 msgstr "تاريخ الإصدار"
+
+#: app/utils/billing/cancel-request-labels.ts:28
+msgid "It costs too much"
+msgstr "التكلفة مرتفعة جدًا"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:257
 msgid "It could not be completed or was cancelled, so the full amount went back to the card you paid with. It can take a few days to show."
@@ -10202,6 +10318,10 @@ msgstr "استمر بالانتظار"
 #: app/components/staff/schedule/templates-dialog.tsx:293
 msgid "Keep who works each shift"
 msgstr "الإبقاء على من يعمل في كل وردية"
+
+#: app/utils/billing/cancel-request-labels.ts:23
+msgid "Keep your restaurant and switch to a plan that costs less."
+msgstr "احتفظ بمطعمك وانتقل إلى خطة أقل تكلفة."
 
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1444
 msgid "Keeps original indexing"
@@ -11694,6 +11814,10 @@ msgstr "نقل المهمة {position} للأعلى"
 msgid "Move to"
 msgstr "نقل إلى"
 
+#: app/utils/billing/cancel-request-labels.ts:22
+msgid "Move to a smaller plan"
+msgstr "الانتقال إلى خطة أصغر"
+
 #: app/components/hiring/applicant-labels.ts:93
 msgid "Moved"
 msgstr "تم النقل"
@@ -11710,6 +11834,10 @@ msgstr "أُعيد إلى مسار التقديم، إلى مرحلة {to}"
 #: app/components/hiring/candidate-parts.tsx:417
 msgid "Moved from {from} to {to}"
 msgstr "نُقل من {from} إلى {to}"
+
+#: app/utils/billing/cancel-request-labels.ts:47
+msgid "Moving to another platform"
+msgstr "الانتقال إلى منصة أخرى"
 
 #: app/components/settings/cards/security-card.tsx:160
 msgid "Multi-factor authentication"
@@ -11745,7 +11873,7 @@ msgstr "جدولي"
 msgid "My schedule link"
 msgstr "رابط جدولي"
 
-#: app/components/help/help-dialog.tsx:240
+#: app/components/help/help-dialog.tsx:239
 msgid "My support requests"
 msgstr "طلبات الدعم الخاصة بي"
 
@@ -11823,6 +11951,10 @@ msgstr "بحاجة إلى رمز جديد؟ اطلب واحداً هنا."
 #: app/components/settings/cards/organization/integrations-card.tsx:139
 msgid "Need an integration but don't see it here?"
 msgstr "هل تحتاج إلى تكامل ولكن لا تراه هنا؟"
+
+#: app/components/billing/change-request-card.tsx:41
+msgid "Need to stop a location, end your subscription or move to a smaller plan? Send a request here. It takes effect at the end of your billing period."
+msgstr "تريد إيقاف موقع أو إنهاء اشتراكك أو الانتقال إلى خطة أصغر؟ أرسل طلبًا هنا. يسري عند نهاية فترة الفوترة."
 
 #: app/utils/staffing/schedule-errors.ts:73
 msgid "Needs a look"
@@ -12077,6 +12209,10 @@ msgstr "الفترة التالية"
 #: app/components/my-schedule/my-schedule-page.tsx:167
 msgid "Next shift: {upcomingDay}, <0>{upcomingRange}</0>"
 msgstr "الوردية القادمة: {upcomingDay}، <0>{upcomingRange}</0>"
+
+#: app/components/billing/past-due-card.tsx:190
+msgid "Next try {nextTry}."
+msgstr "المحاولة التالية {nextTry}."
 
 #: app/components/staff/schedule/schedule-toolbar.tsx:111
 msgid "Next week"
@@ -12367,6 +12503,10 @@ msgstr "لم تُرسل دعوة: البريد الإلكتروني متوقف"
 #: app/components/hiring/candidate-parts.tsx:444
 msgid "No invitation sent: no email on file"
 msgstr "لم تُرسل دعوة: لا يوجد بريد إلكتروني مسجّل"
+
+#: app/components/billing/past-due-card.tsx:154
+msgid "No invoice is open any more. Refresh in a moment, the banner goes once the payment is recorded."
+msgstr "لا توجد فاتورة مفتوحة بعد الآن. حدّث الصفحة بعد لحظات؛ سيختفي الشريط عند تسجيل الدفعة."
 
 #: app/components/settings/cards/organization/invoices-card.tsx:97
 msgid "No invoices found"
@@ -12953,6 +13093,10 @@ msgstr "غير مؤهل"
 msgid "Not eligible for rehire."
 msgstr "غير مؤهل لإعادة التوظيف."
 
+#: app/utils/billing/cancel-request-labels.ts:38
+msgid "Not enough sales to justify it"
+msgstr "المبيعات لا تكفي لتبرير ذلك"
+
 #: app/components/staff/labor/labor-overview.tsx:486
 msgid "Not entered"
 msgstr "غير مُدخل"
@@ -13171,6 +13315,14 @@ msgstr "لم يُحصَّل أي مبلغ بعد."
 #: app/components/staff/onboarding/onboarding-tab.tsx:212
 msgid "Nothing has been set up for this person."
 msgstr "لم يتم إعداد أي شيء لهذا الشخص."
+
+#: app/components/billing/change-request-card.tsx:90
+msgid "Nothing has changed. It takes effect at the end of your billing period."
+msgstr "لم يتغير شيء. يسري الطلب عند نهاية فترة الفوترة."
+
+#: app/components/billing/change-request-card.tsx:85
+msgid "Nothing has changed. It takes effect on {date}, the end of your billing period."
+msgstr "لم يتغير شيء. يسري الطلب في {date}، نهاية فترة الفوترة."
 
 #: app/components/ui/notification-bell.tsx:319
 msgid "Nothing here yet!"
@@ -13891,6 +14043,10 @@ msgstr "طلب بتاريخ {date}"
 msgid "Order prints"
 msgstr "اطلب مطبوعات"
 
+#: app/utils/billing/cancel-request-labels.ts:40
+msgid "Ordering features"
+msgstr "ميزات الطلب"
+
 #: app/components/print/print-order-labels.ts:51
 msgid "Ordering this print also needs permission to see its QR codes."
 msgstr "يتطلب طلب هذه المطبوعة أيضًا صلاحية رؤية رموز QR فيها."
@@ -14277,6 +14433,10 @@ msgstr "كلمة المرور شائعة جداً"
 msgid "Password login is disabled because your organization \"{orgName}\" requires SSO."
 msgstr "تسجيل الدخول بكلمة المرور معطل لأن منظمتك \"{orgName}\" تتطلب تسجيل الدخول الموحد."
 
+#: app/components/billing/past-due-card.tsx:104
+msgid "Past due"
+msgstr "متأخر السداد"
+
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:245
 msgid "Paste a list or choose a CSV file. You review it next."
 msgstr "الصق قائمة أو اختر ملف CSV. ستراجعها في الخطوة التالية."
@@ -14383,6 +14543,14 @@ msgstr "أسبوع الأجور"
 msgid "Payment"
 msgstr "الدفعة"
 
+#: app/components/billing/past-due-card.tsx:102
+msgid "Payment failed"
+msgstr "فشل الدفع"
+
+#: app/components/billing/past-due-banner.tsx:20
+msgid "Payment failed. Update your payment method."
+msgstr "فشلت عملية الدفع. حدّث طريقة الدفع."
+
 #: app/utils/print/print-notifications.ts:24
 #: app/utils/print/print-notifications.ts:47
 msgid "Payment is confirmed. Submission to the printer is pending. You can cancel until production starts."
@@ -14400,6 +14568,7 @@ msgstr "محاكاة المدفوعات"
 msgid "Payment not finished"
 msgstr "لم يكتمل الدفع"
 
+#: app/components/billing/past-due-card.tsx:229
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.$orderId.tsx:230
 msgid "Payment received"
 msgstr "تم استلام الدفعة"
@@ -15987,6 +16156,10 @@ msgstr "صلة القرابة"
 msgid "Relaxed"
 msgstr "مرن"
 
+#: app/utils/billing/cancel-request-labels.ts:50
+msgid "Reliability"
+msgstr "الموثوقية"
+
 #: app/components/phone-agent/settings-page.tsx:411
 #: app/components/staff/labor-policy-editor.tsx:1087
 msgid "Reload"
@@ -16380,7 +16553,7 @@ msgstr "رد…"
 msgid "Report"
 msgstr "تقرير"
 
-#: app/components/help/help-dialog.tsx:81
+#: app/components/help/help-dialog.tsx:80
 msgid "Report a problem"
 msgstr "الإبلاغ عن مشكلة"
 
@@ -16396,12 +16569,17 @@ msgstr "قوالب التقارير"
 #: app/components/command-menu.tsx:89
 #: app/components/roles/tenant-role-access-manager.tsx:171
 #: app/components/workspace-breadcrumb.tsx:17
+#: app/utils/billing/cancel-request-labels.ts:41
 msgid "Reports"
 msgstr "التقارير"
 
 #: app/components/dashboard/report-block-options.tsx:70
 msgid "Reports you save on the Reports page appear here."
 msgstr "تظهر هنا التقارير التي تحفظها في صفحة التقارير."
+
+#: app/components/billing/change-request-card.tsx:53
+msgid "Request a change"
+msgstr "طلب تغيير"
 
 #: app/components/staff/schedule/time-off-page.tsx:162
 msgid "Request approved."
@@ -16610,6 +16788,10 @@ msgstr "إعادة المحاولة"
 #: app/routes/_app+/$orgSlug_+/marketing+/social.$postId.tsx:399
 msgid "Retry failed accounts"
 msgstr "إعادة المحاولة للحسابات الفاشلة"
+
+#: app/components/billing/past-due-card.tsx:141
+msgid "Retry payment"
+msgstr "إعادة محاولة الدفع"
 
 #: app/components/staff/schedule/templates-dialog.tsx:83
 msgid "Reuse a pattern of shifts week after week."
@@ -17334,7 +17516,7 @@ msgstr "الساعات المجدولة مقابل الفعلية وتسجيلا
 msgid "Screening"
 msgstr "الفرز"
 
-#: app/components/help/help-dialog.tsx:163
+#: app/components/help/help-dialog.tsx:162
 msgid "Screenshot (optional)"
 msgstr "لقطة شاشة (اختياري)"
 
@@ -17494,6 +17676,10 @@ msgstr "جارٍ البحث…"
 #: app/components/hiring/job-labels.ts:21
 msgid "Seasonal"
 msgstr "موسمي"
+
+#: app/utils/billing/cancel-request-labels.ts:45
+msgid "Seasonal: I will be back"
+msgstr "موسمي: سأعود لاحقًا"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:625
 msgid "Second language"
@@ -17747,8 +17933,12 @@ msgstr "لدى الأعضاء المحددين صلاحية الوصول الم�
 msgid "Sell one product on your public site. The platform keeps {SHOP_PLATFORM_FEE_PERCENT}% and the rest is paid out to you."
 msgstr "قم ببيع منتج واحد على موقعك العام. تحتفظ المنصة بنسبة {SHOP_PLATFORM_FEE_PERCENT}% ويتم دفع الباقي لك."
 
+#: app/utils/billing/cancel-request-labels.ts:46
+msgid "Selling the business"
+msgstr "بيع النشاط"
+
 #: ../../packages/ai/src/components/ai-chat.tsx:1133
-#: app/components/help/help-dialog.tsx:247
+#: app/components/help/help-dialog.tsx:246
 #: app/components/home-prompt.tsx:373
 #: app/components/my-schedule/availability-sheet.tsx:203
 msgid "Send"
@@ -17809,6 +17999,7 @@ msgstr "إرسال الآن"
 msgid "Send reply"
 msgstr "إرسال الرد"
 
+#: app/components/billing/cancel-request-form.tsx:297
 #: app/components/my-schedule/shift-change-sheet.tsx:264
 #: app/components/my-schedule/time-off-sheet.tsx:230
 msgid "Send request"
@@ -17833,6 +18024,10 @@ msgstr "إرسال إلى Canva"
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:165
 msgid "Sending message"
 msgstr "جاري إرسال الرسالة"
+
+#: app/components/billing/cancel-request-form.tsx:278
+msgid "Sending this request cancels nothing today. Menuza support will follow up, and you can withdraw the request any time before then."
+msgstr "إرسال هذا الطلب لا يلغي شيئًا اليوم. سيتابع دعم Menuza الأمر، ويمكنك سحب الطلب في أي وقت قبل ذلك."
 
 #: app/components/print/artwork-labels.ts:16
 msgid "Sending to Canva needs PDF rendering, which is not set up here."
@@ -17900,7 +18095,7 @@ msgstr "أُرسل لاحقًا"
 msgid "Sent to {formatted}"
 msgstr "أُرسل إلى {formatted}"
 
-#: app/components/help/help-dialog.tsx:64
+#: app/components/help/help-dialog.tsx:63
 msgid "Sent to Menuza support"
 msgstr "تم الإرسال إلى دعم Menuza"
 
@@ -17923,6 +18118,10 @@ msgstr "بزوائد"
 #: app/components/note/integration-controls.tsx:306
 msgid "Service"
 msgstr "الخدمة"
+
+#: app/utils/billing/cancel-request-labels.ts:32
+msgid "Service or reliability"
+msgstr "الخدمة أو الموثوقية"
 
 #: app/components/settings/cards/sessions-card.tsx:229
 msgid "Session Details"
@@ -18591,7 +18790,19 @@ msgstr "عدّل شخص آخر بطاقة الدوام هذه. أعد تحميل
 msgid "Someone on your team already has this email or phone number. Check the team list before hiring."
 msgstr "يوجد شخص في فريقك بهذا البريد الإلكتروني أو رقم الهاتف. راجع قائمة الفريق قبل التوظيف."
 
-#: app/components/help/help-dialog.tsx:135
+#: app/utils/billing/cancel-request-labels.ts:33
+msgid "Something else"
+msgstr "شيء آخر"
+
+#: app/utils/billing/cancel-request-labels.ts:43
+msgid "Something else is missing"
+msgstr "ينقصني شيء آخر"
+
+#: app/utils/billing/cancel-request-labels.ts:29
+msgid "Something I need is missing"
+msgstr "ينقصني شيء أحتاجه"
+
+#: app/components/help/help-dialog.tsx:134
 msgid "Something is broken"
 msgstr "هناك شيء معطّل"
 
@@ -18966,6 +19177,10 @@ msgstr "ما زال في الدوام"
 msgid "Stop"
 msgstr "إيقاف"
 
+#: app/utils/billing/cancel-request-labels.ts:15
+msgid "Stop billing for the locations you choose. The rest stays as it is."
+msgstr "إيقاف الفوترة للمواقع التي تختارها. يبقى الباقي كما هو."
+
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:168
 msgid "Stop generation"
 msgstr "إيقاف التوليد"
@@ -19052,7 +19267,7 @@ msgstr "رابط النطاق الفرعي"
 msgid "Subject"
 msgstr "الموضوع"
 
-#: app/components/help/help-dialog.tsx:141
+#: app/components/help/help-dialog.tsx:140
 msgid "Subject (optional)"
 msgstr "الموضوع (اختياري)"
 
@@ -19145,6 +19360,7 @@ msgid "Super Admin"
 msgstr "المسؤول الأعلى"
 
 #: app/routes/_app+/$orgSlug_+/support.tsx:187
+#: app/utils/billing/cancel-request-labels.ts:49
 msgid "Support"
 msgstr "الدعم"
 
@@ -19275,6 +19491,10 @@ msgstr "الانتقال إلى الإعدادات"
 #: app/components/home-prompt.tsx:57
 msgid "Take me to the page where I can invite team members to my organization."
 msgstr "خذني إلى الصفحة التي يمكنني منها دعوة أعضاء الفريق إلى مؤسستي."
+
+#: app/components/billing/cancel-request-form.tsx:243
+msgid "Take your data with you first"
+msgstr "خذ بياناتك معك أولًا"
 
 #: app/components/phone-agent/test-call-sheet.tsx:105
 msgid "Talk to your agent from this browser and use the dial pad to press keys. Test calls use the same call flow, rules, and business details as real calls and appear in Calls marked as tests."
@@ -19410,9 +19630,13 @@ msgstr "أخبرنا عن منظمتك..."
 msgid "Tell us more about your organization"
 msgstr "أخبرنا المزيد عن منظمتك"
 
-#: app/components/help/help-dialog.tsx:87
+#: app/components/help/help-dialog.tsx:86
 msgid "Tell us what you need. We already have the page you are on, so you do not have to explain where you were."
 msgstr "أخبرنا بما تحتاجه. لدينا الصفحة التي أنت عليها بالفعل، فلا داعي لشرح مكانك."
+
+#: app/routes/_app+/$orgSlug_+/settings+/billing_.cancel.tsx:157
+msgid "Tell us what you want to change and why. This is a request: it takes effect at the end of your billing period."
+msgstr "أخبرنا بما تريد تغييره ولماذا. هذا طلب: يسري عند نهاية فترة الفوترة."
 
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.terminate.tsx:110
 msgid "Tell us why and when. You confirm on the next step."
@@ -19595,6 +19819,10 @@ msgstr "إرسال رسالة نصية إلى هذه الأرقام"
 #: app/components/hiring/applicant-labels.ts:69
 msgid "Thank them"
 msgstr "شكرهم"
+
+#: app/components/billing/past-due-card.tsx:232
+msgid "Thank you. Your subscription is paid up."
+msgstr "شكرًا لك. اشتراكك مسدَّد."
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:149
 msgid "Thanks for calling {BUSINESS_TOKEN}."
@@ -19902,7 +20130,7 @@ msgstr "تعذّرت قراءة المبلغ."
 msgid "The API key will expire on this date. Leave unchecked for no expiration."
 msgstr "سينتهي صلاحية مفتاح API في هذا التاريخ. اترك بدون تحديد لعدم انتهاء الصلاحية."
 
-#: app/components/help/help-dialog.tsx:203
+#: app/components/help/help-dialog.tsx:202
 msgid "The app version"
 msgstr "إصدار التطبيق"
 
@@ -19953,6 +20181,10 @@ msgstr "يجب أن تكون صفحة Canva بهذا المقاس. لا بأس �
 #: app/components/staff/timesheets/card-sheet.tsx:431
 msgid "The card is removed from the hours. It stays in the history with your reason, and {name} is not paid for it."
 msgstr "تُزال البطاقة من الساعات. تبقى في السجل مع سببك، ولا يُدفع لـ {name} مقابلها."
+
+#: app/components/billing/past-due-card.tsx:239
+msgid "The card was declined. Update your payment method, then try again."
+msgstr "تم رفض البطاقة. حدّث طريقة الدفع ثم حاول مرة أخرى."
 
 #: app/components/hiring/job-editor.tsx:794
 msgid "The closing date has passed. Choose a new one."
@@ -20081,7 +20313,7 @@ msgstr "يجب أن يأتي الانتهاء بعد البدء."
 msgid "The end time cannot be the same as the start time, and a shift cannot be longer than 25 hours."
 msgstr "لا يمكن أن يكون وقت النهاية هو وقت البداية نفسه، ولا يمكن أن تتجاوز الوردية 25 ساعة."
 
-#: app/components/help/help-dialog.tsx:207
+#: app/components/help/help-dialog.tsx:206
 msgid "The error reference: {errorId}"
 msgstr "مرجع الخطأ: {errorId}"
 
@@ -20258,7 +20490,7 @@ msgstr "تعذّر إكمال الطلب، لذلك استرددنا المبل�
 msgid "The page will not mention pay. Showing a range tends to bring more applications."
 msgstr "لن تذكر الصفحة الأجر. إظهار نطاق للأجر يجلب عادةً طلبات أكثر."
 
-#: app/components/help/help-dialog.tsx:200
+#: app/components/help/help-dialog.tsx:199
 msgid "The page you are on: {path}"
 msgstr "الصفحة التي أنت عليها: {path}"
 
@@ -20279,6 +20511,10 @@ msgstr "يجب أن تتطابق كلمات المرور"
 msgid "The path on your old site that visitors or search engines request."
 msgstr "المسار في موقعك القديم الذي يطلبه الزوار أو محركات البحث."
 
+#: app/components/billing/past-due-card.tsx:253
+msgid "The payment did not go through"
+msgstr "لم تتم عملية الدفع"
+
 #: app/routes/_app+/$orgSlug_+/staff+/_index.tsx:22
 msgid "The people who work at your organization: roster, time clock, schedule, and hiring."
 msgstr "الأشخاص الذين يعملون في منظمتك: قائمة الموظفين، ساعة الدوام، الجدول، والتوظيف."
@@ -20298,6 +20534,10 @@ msgstr "يجب أن يكون مجموع النسب 100."
 #: app/components/media-library/photo-studio-dialog.tsx:201
 msgid "The photo could not be generated. Try again."
 msgstr "تعذّر إنشاء الصورة. حاول مرة أخرى."
+
+#: app/utils/billing/cancel-request-labels.ts:37
+msgid "The price is too high for us"
+msgstr "السعر مرتفع جدًا بالنسبة لنا"
 
 #: app/components/print/artwork-labels.ts:18
 msgid "The print file could not be made. Try again shortly."
@@ -20335,11 +20575,11 @@ msgstr "يقارن الجدول الطلبات التي تصلك عادة كل �
 msgid "The schedule is not available right now"
 msgstr "الجدول غير متاح الآن"
 
-#: app/components/help/help-dialog.tsx:222
+#: app/components/help/help-dialog.tsx:221
 msgid "The screenshot could not be used. Use a PNG, JPEG or WebP of 4 MB or less."
 msgstr "تعذّر استخدام لقطة الشاشة. استخدم صورة PNG أو JPEG أو WebP بحجم 4 ميغابايت أو أقل."
 
-#: app/components/help/help-dialog.tsx:174
+#: app/components/help/help-dialog.tsx:173
 msgid "The screenshot must be 4 MB or smaller."
 msgstr "يجب ألا يتجاوز حجم لقطة الشاشة 4 ميغابايت."
 
@@ -20520,6 +20760,10 @@ msgstr "لا توجد ورديات لحفظها. أضف بعض الورديات 
 msgid "There is already a request waiting on this shift."
 msgstr "يوجد طلب بانتظار القرار على هذه الوردية بالفعل."
 
+#: app/utils/billing/cancel-request-labels.ts:56
+msgid "There is no active subscription to change."
+msgstr "لا يوجد اشتراك فعّال لتغييره."
+
 #: app/utils/staffing/labor-errors.ts:36
 msgid "There is no Date column."
 msgstr "لا يوجد عمود للتاريخ."
@@ -20539,6 +20783,10 @@ msgstr "لا يوجد عمود لصافي المبيعات."
 #: app/components/dashboard/share-dashboard-dialog.tsx:158
 msgid "There is no one else in this organization to share with."
 msgstr "لا يوجد أشخاص آخرون في هذه المؤسسة لمشاركتها معهم."
+
+#: app/utils/billing/cancel-request-labels.ts:60
+msgid "There is no smaller plan to move to."
+msgstr "لا توجد خطة أصغر للانتقال إليها."
 
 #: app/utils/staffing/schedule-errors.ts:18
 msgid "There is nothing new to publish this week."
@@ -21151,6 +21399,10 @@ msgstr "ستُميَّز هذه الوردية للمراجعة لأنها طو�
 msgid "This submission doesn’t include an email address. You can review its details, but an email reply isn’t available."
 msgstr "لا يتضمن هذا الرد عنوان بريد إلكتروني. يمكنك مراجعة تفاصيله، لكن لا يمكن الإجابة عليه بالبريد الإلكتروني."
 
+#: app/components/billing/past-due-card.tsx:245
+msgid "This subscription is not past due."
+msgstr "هذا الاشتراك غير متأخر السداد."
+
 #: app/components/website/link-inspector.tsx:600
 msgid "This tab"
 msgstr "علامة التبويب هذه"
@@ -21170,6 +21422,10 @@ msgstr "هذا الجهاز اللوحي غير جاهز بعد. اسأل مدي
 #: app/components/kiosk/kiosk-pair.tsx:28
 msgid "This tablet was disconnected"
 msgstr "تم فصل هذا الجهاز اللوحي"
+
+#: app/components/billing/cancel-request-form.tsx:265
+msgid "This takes effect on {cutoff}, the end of your billing period. Until then everything keeps working and you are not charged anything extra."
+msgstr "يسري هذا في {cutoff}، نهاية فترة الفوترة. حتى ذلك الحين يستمر كل شيء بالعمل ولن يُخصم منك أي مبلغ إضافي."
 
 #: app/components/media-library/photo-studio-dialog.tsx:766
 msgid "This usually takes 10 to 30 seconds per photo."
@@ -21845,6 +22101,14 @@ msgstr "جرّب نمطًا آخر"
 msgid "Try different filters."
 msgstr "جرّب عوامل تصفية مختلفة."
 
+#: app/components/billing/past-due-card.tsx:216
+msgid "Trying your payment method"
+msgstr "جارٍ تجربة طريقة الدفع"
+
+#: app/components/billing/past-due-card.tsx:141
+msgid "Trying…"
+msgstr "جارٍ المحاولة…"
+
 #: app/components/phone-agent/business-details-section.tsx:25
 msgid "Tuesday"
 msgstr "الثلاثاء"
@@ -22105,6 +22369,10 @@ msgstr "استراحة غير مدفوعة (بالدقائق)"
 msgid "Unpaid break taken off"
 msgstr "تم خصم الاستراحة غير المدفوعة"
 
+#: app/components/billing/past-due-card.tsx:132
+msgid "Unpaid invoice"
+msgstr "فاتورة غير مدفوعة"
+
 #: app/components/my-schedule/requests-view.tsx:82
 #: app/components/my-schedule/time-off-sheet.tsx:155
 #: app/components/staff/schedule/time-off-sheet.tsx:31
@@ -22220,6 +22488,10 @@ msgstr "تحديث شعار المنظمة"
 #: app/components/roles/tenant-role-access-manager.tsx:148
 msgid "Update organization name, slug, and general preferences."
 msgstr "تحديث اسم المنظمة والمعرّف والتفضيلات العامة."
+
+#: app/components/billing/past-due-card.tsx:201
+msgid "Update payment method"
+msgstr "تحديث طريقة الدفع"
 
 #: app/components/settings/cards/profile-photo.tsx:25
 msgid "Update Profile Photo"
@@ -22803,6 +23075,10 @@ msgstr "عرض ملاحظات الفريق"
 msgid "View team schedule"
 msgstr "عرض جدول الفريق"
 
+#: app/components/billing/past-due-card.tsx:211
+msgid "View the invoice"
+msgstr "عرض الفاتورة"
+
 #: app/components/roles/tenant-role-access-manager.tsx:358
 msgid "View time cards"
 msgstr "عرض بطاقات الدوام"
@@ -23018,6 +23294,10 @@ msgstr "تعذّرت مصادقة وسيلة الدفع. يرجى اختيار �
 msgid "We could not approve this print"
 msgstr "لم نتمكن من اعتماد هذه المطبوعة"
 
+#: app/components/billing/past-due-card.tsx:108
+msgid "We could not charge your payment method for your subscription. Your plan stays on while you fix it."
+msgstr "تعذّر خصم اشتراكك من طريقة الدفع. تبقى خطتك فعّالة أثناء معالجة الأمر."
+
 #: app/components/staff/region-staff-guard.tsx:130
 msgid "We could not check how many staff records there are, so assume there are some."
 msgstr "تعذّر التحقق من عدد سجلات الموظفين، لذا افترض وجود بعضها."
@@ -23125,6 +23405,10 @@ msgstr "تعذّر تحميل التوفر. حاول مرة أخرى."
 msgid "We could not load plan pricing right now. You can still manage an existing subscription from the customer portal."
 msgstr "تعذر تحميل أسعار الخطط حاليًا. لا يزال بإمكانك إدارة اشتراك حالي من بوابة العملاء."
 
+#: app/components/billing/past-due-card.tsx:147
+msgid "We could not load the invoice right now. You can still update your payment method."
+msgstr "تعذّر تحميل الفاتورة الآن. ما زال بإمكانك تحديث طريقة الدفع."
+
 #: app/components/staff/schedule/month-view.tsx:113
 msgid "We could not load the month. Try again."
 msgstr "تعذّر تحميل الشهر. حاول مرة أخرى."
@@ -23153,6 +23437,10 @@ msgstr "تعذّر تحميل قوالبك. حاول مرة أخرى."
 msgid "We could not price this order"
 msgstr "تعذّر تسعير هذا الطلب"
 
+#: app/components/billing/past-due-card.tsx:247
+msgid "We could not reach the payment provider. Try again shortly."
+msgstr "تعذّر الوصول إلى مزوّد الدفع. حاول مرة أخرى بعد قليل."
+
 #: app/utils/staffing/staff-errors.ts:52
 msgid "We could not reach the staff service. Check your connection."
 msgstr "تعذّر الوصول إلى خدمة الموظفين. تحقق من اتصالك."
@@ -23160,6 +23448,14 @@ msgstr "تعذّر الوصول إلى خدمة الموظفين. تحقق من 
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:78
 msgid "We could not read that file."
 msgstr "تعذّرت قراءة هذا الملف."
+
+#: app/components/billing/cancel-request-form.tsx:271
+msgid "We could not read your billing date right now, so we cannot send the request. Try again in a moment."
+msgstr "تعذّرت قراءة تاريخ الفوترة الآن، لذلك لا يمكن إرسال الطلب. حاول مرة أخرى بعد قليل."
+
+#: app/utils/billing/cancel-request-labels.ts:57
+msgid "We could not read your billing date right now. Try again in a moment."
+msgstr "تعذّرت قراءة تاريخ الفوترة الآن. حاول مرة أخرى بعد قليل."
 
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:235
 msgid "We could not record your acceptance."
@@ -23177,9 +23473,13 @@ msgstr "تعذّر حفظ المنطقة الزمنية. حاول مرة أخر�
 msgid "We could not save this print"
 msgstr "تعذّر حفظ هذه المطبوعة"
 
-#: app/components/help/help-dialog.tsx:227
+#: app/components/help/help-dialog.tsx:226
 msgid "We could not send that. Check the message and try again."
 msgstr "تعذّر الإرسال. راجع الرسالة وحاول مرة أخرى."
+
+#: app/components/billing/cancel-request-form.tsx:116
+msgid "We could not send the request"
+msgstr "تعذّر إرسال الطلب"
 
 #: app/components/staff/pin-panel.tsx:55
 msgid "We do not keep a copy, so it cannot be looked up later. Give it to them now, then press Done."
@@ -23198,7 +23498,7 @@ msgstr "وجدنا منظمتك:"
 msgid "We just sent you a text with a link to our website."
 msgstr "أرسلنا لك للتو رسالة نصية تحتوي على رابط إلى موقعنا الإلكتروني."
 
-#: app/components/help/help-dialog.tsx:212
+#: app/components/help/help-dialog.tsx:211
 msgid "We never attach a guest's name, phone, email or order."
 msgstr "لا نرفق أبدًا اسم الضيف أو هاتفه أو بريده الإلكتروني أو طلبه."
 
@@ -23226,11 +23526,11 @@ msgstr "سنرسل إلى {email} رابطًا لإنشاء تسجيل دخول.
 msgid "We will email {email} a link to create a login. They join as a member, without access to staff or pay data. This is optional; they can clock in with a PIN either way."
 msgstr "سنرسل إلى {email} رابطًا لإنشاء حساب دخول. ينضمون كأعضاء، دون صلاحية الوصول إلى بيانات الموظفين أو الأجور. هذا اختياري؛ يمكنهم تسجيل الحضور برمز PIN في الحالتين."
 
-#: app/components/help/help-dialog.tsx:65
+#: app/components/help/help-dialog.tsx:64
 msgid "We will reply under Support and by email."
 msgstr "سنرد عليك في قسم الدعم وبالبريد الإلكتروني."
 
-#: app/components/help/help-dialog.tsx:191
+#: app/components/help/help-dialog.tsx:190
 msgid "We will send with your message"
 msgstr "سنرسل مع رسالتك"
 
@@ -23383,7 +23683,7 @@ msgstr "كم الأجر؟"
 msgid "What else should I know?"
 msgstr "ماذا يجب أن أعرف أيضاً؟"
 
-#: app/components/help/help-dialog.tsx:148
+#: app/components/help/help-dialog.tsx:147
 msgid "What happened, and what did you expect?"
 msgstr "ماذا حدث، وماذا كنت تتوقع؟"
 
@@ -23395,7 +23695,7 @@ msgstr "ما اسمها"
 msgid "What is the job?"
 msgstr "ما هي الوظيفة؟"
 
-#: app/components/help/help-dialog.tsx:117
+#: app/components/help/help-dialog.tsx:116
 msgid "What is this about"
 msgstr "ما موضوع هذا الطلب"
 
@@ -23455,6 +23755,10 @@ msgstr "ما الأدوات التي يمكن أن تساعد؟"
 #: app/routes/_app+/$orgSlug_+/website+/forms.new.tsx:119
 msgid "What would you like to collect?"
 msgstr "ما الذي ترغب في جمعه؟"
+
+#: app/components/billing/cancel-request-form.tsx:126
+msgid "What would you like to do?"
+msgstr "ماذا تريد أن تفعل؟"
 
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:52
 msgid "What would you like to know?"
@@ -23602,6 +23906,10 @@ msgstr "يعتمد جواز مشاركة إكراميات الطلبات عبر 
 msgid "Which breaks people take, and whether a missing one is flagged."
 msgstr "أي الاستراحات يأخذها الموظفون، وهل يُعلَّم غيابها."
 
+#: app/components/billing/cancel-request-form.tsx:151
+msgid "Which locations?"
+msgstr "أي المواقع؟"
+
 #: app/components/staff/schedule/scope-picker.tsx:44
 #: app/components/staff/schedule/scope-picker.tsx:51
 msgid "Which shifts"
@@ -23695,6 +24003,10 @@ msgstr "لماذا تضيف هذه؟"
 msgid "Why are you changing this?"
 msgstr "لماذا تغيّر هذه؟"
 
+#: app/components/billing/cancel-request-form.tsx:175
+msgid "Why?"
+msgstr "لماذا؟"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:262
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:322
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:324
@@ -23708,6 +24020,14 @@ msgstr "ستتم إعادة التوجيه إلى"
 #: app/components/print/print-labels.ts:19
 msgid "Window sticker"
 msgstr "ملصق واجهة"
+
+#: app/components/billing/cancel-request-form.tsx:82
+msgid "Withdraw it on the billing page if you want to send a new one."
+msgstr "اسحبه من صفحة الفوترة إن أردت إرسال طلب جديد."
+
+#: app/components/billing/change-request-card.tsx:100
+msgid "Withdraw request"
+msgstr "سحب الطلب"
 
 #: app/components/hiring/applicant-labels.ts:57
 msgid "Withdrew their application"
@@ -23944,6 +24264,14 @@ msgstr "لديك بالفعل {MAX_TRAINING_RULES} قاعدة، وهو الحد 
 msgid "You already have a lot of requests waiting. Wait for a manager to answer, or cancel one."
 msgstr "لديك طلبات كثيرة بالانتظار. انتظر ردّ المدير أو ألغِ أحدها."
 
+#: app/components/billing/cancel-request-form.tsx:79
+msgid "You already have a request open"
+msgstr "لديك طلب مفتوح بالفعل"
+
+#: app/utils/billing/cancel-request-labels.ts:58
+msgid "You already have a request open. Withdraw it first to send a new one."
+msgstr "لديك طلب مفتوح بالفعل. اسحبه أولًا لإرسال طلب جديد."
+
 #: app/utils/kiosk/kiosk-messages.ts:62
 msgid "You are already clocked in."
 msgstr "لقد سجّلت حضورك بالفعل."
@@ -24023,6 +24351,10 @@ msgstr "يمكنك إلغاء الوصول في أي وقت من قسم العم
 #: app/routes/mcp+/authorize.tsx:464
 msgid "You can revoke this access at any time from your MCP settings page. The access token will expire in 1 hour."
 msgstr "يمكنك إلغاء هذا الوصول في أي وقت من صفحة إعدادات MCP. ستنتهي صلاحية رمز الوصول بعد ساعة واحدة."
+
+#: app/components/billing/past-due-card.tsx:243
+msgid "You can try again in about a minute."
+msgstr "يمكنك المحاولة مرة أخرى بعد نحو دقيقة."
 
 #: app/components/staff/labor-policy-editor.tsx:1063
 msgid "You can view these rules but not change them."
@@ -24389,7 +24721,11 @@ msgstr "خطوات الإعداد المتبقية."
 msgid "Your reply"
 msgstr "ردك"
 
-#: app/components/help/help-dialog.tsx:195
+#: app/components/billing/change-request-card.tsx:70
+msgid "Your request is with us"
+msgstr "طلبك لدينا"
+
+#: app/components/help/help-dialog.tsx:194
 msgid "Your restaurant and the place you were working in"
 msgstr "مطعمك والمكان الذي كنت تعمل فيه"
 
