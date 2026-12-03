@@ -430,6 +430,7 @@ export async function startSenderDomain(input: {
 					domain: current.domain,
 					providerRef: current.providerRef,
 					dataRegion: (current.dataRegion ?? dataRegion) as 'us' | 'ksa',
+					records: parseStoredRecords(current.dnsRecords),
 				}
 			: null
 	let registration
@@ -473,6 +474,7 @@ export async function startSenderDomain(input: {
 		await removeRecordsFromZone(
 			input.organization.id,
 			previousToRemove.domain,
+			previousToRemove.records,
 		).catch(() => undefined)
 	}
 	const wroteToZone = await writeRecordsToZone(
