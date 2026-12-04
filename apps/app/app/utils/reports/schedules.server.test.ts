@@ -432,6 +432,11 @@ describe('managing a schedule', () => {
 			organizationId: organization.id,
 		})
 		expect(emails.map((e) => e.subscribed)).toEqual([false])
+		// The row carries the delivery time, so rows for one report can be told apart.
+		expect(emails[0]).toMatchObject({
+			hour: expect.any(Number),
+			timeZone: expect.any(String),
+		})
 		await setMemberReportEmail({
 			userId: user.id,
 			organizationId: organization.id,

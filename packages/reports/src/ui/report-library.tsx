@@ -8,7 +8,7 @@ import {
 import { Icon } from '@repo/ui/icon'
 import { Input } from '@repo/ui/input'
 import { PageHeader } from '@repo/ui/page-header'
-import { useMemo, useState } from 'react'
+import { type ReactNode, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { type ReportScope } from '../catalog.ts'
 import { type ReportTemplate, templateCategories } from '../templates.ts'
@@ -171,12 +171,15 @@ export function ReportStart({
 	templates,
 	savedReports,
 	basePath,
+	secondaryActions,
 }: {
 	heading: string
 	description: string
 	templates: ReportTemplate[]
 	savedReports: SavedReportSummary[]
 	basePath: string
+	/** Extra header actions, such as a link to scheduled reports. */
+	secondaryActions?: ReactNode
 }) {
 	const labels = useReportLabels()
 	const categories = templateCategories(templates)
@@ -187,10 +190,13 @@ export function ReportStart({
 				title={heading}
 				description={description}
 				actions={
-					<Button render={<Link to={`${basePath}/new`} />}>
-						<Icon name="plus" className="size-4" />
-						New report
-					</Button>
+					<div className="flex flex-wrap gap-2">
+						{secondaryActions}
+						<Button render={<Link to={`${basePath}/new`} />}>
+							<Icon name="plus" className="size-4" />
+							New report
+						</Button>
+					</div>
 				}
 			/>
 

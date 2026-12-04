@@ -8,8 +8,10 @@ import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
 import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
 import { GeneralErrorBoundary } from '#app/components/error-boundary.tsx'
 import { NotificationPreferencesCard } from '#app/components/settings/cards/notification-preferences-card.tsx'
+import { ReportEmailsCard } from '#app/components/settings/cards/report-emails-card.tsx'
 import { resolveDomainAlertRecipients } from '#app/utils/domains/recipients.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
+import { listMemberReportEmails } from '#app/utils/reports/schedules.server.ts'
 import {
 	isStaffingFeatureEnabled,
 	userHasStaffingPermission,
@@ -19,6 +21,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	const userId = await requireUserId(request)
 	const org = await requireUserOrganization(request, params.orgSlug, {
 		id: true,
+		slug: true,
 	})
 	// Time clock alerts are offered only where they can arrive: the time clock
 	// flag is on and this member can read timesheets (what the alerts open).
@@ -55,8 +58,14 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	const showSsoAlerts = (await resolveDomainAlertRecipients(org.id)).some(
 		(recipient) => recipient.userId === userId,
 	)
+	const reportEmails = await listMemberReportEmails({
+		userId,
+		organizationId: org.id,
+	})
 	return {
 		organizationId: org.id,
+		orgSlug: org.slug,
+		reportEmails,
 		showStaffingAlerts,
 		showScheduleAlerts,
 		showHiringAlerts,
@@ -68,6 +77,8 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 export default function NotificationSettings() {
 	const {
 		organizationId,
+		orgSlug,
+		reportEmails,
 		showStaffingAlerts,
 		showScheduleAlerts,
 		showHiringAlerts,
@@ -86,6 +97,11 @@ export default function NotificationSettings() {
 					showSsoAlerts={showSsoAlerts}
 				/>
 			</AnnotatedSection>
+			{reportEmails.length > 0 ? (
+				<AnnotatedSection>
+					<ReportEmailsCard orgSlug={orgSlug} schedules={reportEmails} />
+				</AnnotatedSection>
+			) : null}
 		</AnnotatedLayout>
 	)
 }

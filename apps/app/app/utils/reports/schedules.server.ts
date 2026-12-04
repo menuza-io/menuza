@@ -462,6 +462,9 @@ export async function listMemberReportEmails(input: {
 			title: SavedReport.title,
 			builtIn: ReportSchedule.builtIn,
 			cadence: ReportSchedule.cadence,
+			weekday: ReportSchedule.weekday,
+			hour: ReportSchedule.hour,
+			timeZone: ReportSchedule.timeZone,
 			unsubscribedAt: ReportScheduleRecipient.unsubscribedAt,
 		})
 		.from(ReportScheduleRecipient)
@@ -481,6 +484,9 @@ export async function listMemberReportEmails(input: {
 		title: row.title,
 		builtIn: row.builtIn,
 		cadence: row.cadence,
+		weekday: row.weekday,
+		hour: row.hour,
+		timeZone: row.timeZone,
 		subscribed: row.unsubscribedAt === null,
 	}))
 }

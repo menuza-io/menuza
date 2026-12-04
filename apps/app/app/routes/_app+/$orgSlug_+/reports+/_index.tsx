@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro'
 import { requireUserId } from '@repo/auth'
 import {
 	catalogForGrants,
@@ -9,7 +10,8 @@ import {
 } from '@repo/reports'
 import { listSavedReports, parseDefinition } from '@repo/reports/server'
 import { ReportStart } from '@repo/reports/ui'
-import { useLoaderData } from 'react-router'
+import { Button } from '@repo/ui/button'
+import { Link, useLoaderData } from 'react-router'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import { resolveReportGrantsForRequest } from '#app/utils/staffing/report-grants.server.ts'
 import { type Route } from './+types/_index.ts'
@@ -73,6 +75,14 @@ export default function ReportsIndex() {
 			templates={data.templates}
 			savedReports={data.savedReports}
 			basePath={basePath}
+			secondaryActions={
+				<Button
+					variant="outline"
+					render={<Link to={`${basePath}/schedules`} />}
+				>
+					<Trans>Scheduled reports</Trans>
+				</Button>
+			}
 		/>
 	)
 }

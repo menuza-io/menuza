@@ -1109,6 +1109,10 @@ msgstr "{text} overtime"
 msgid "{threadTotalReplies, plural, one {# reply} other {# replies}}"
 msgstr "{threadTotalReplies, plural, one {# reply} other {# replies}}"
 
+#: app/components/reports/report-schedules-screen.tsx:244
+msgid "{title} (shows customer details, cannot be scheduled)"
+msgstr "{title} (shows customer details, cannot be scheduled)"
+
 #: app/components/staff/schedule/publication-history.tsx:170
 msgid "{told, plural, one {# person told} other {# people told}}"
 msgstr "{told, plural, one {# person told} other {# people told}}"
@@ -1168,6 +1172,10 @@ msgstr "{verifiedDomain} is verified."
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:568
 msgid "{warningCount} warnings to review"
 msgstr "{warningCount} warnings to review"
+
+#: app/components/settings/cards/report-emails-card.tsx:86
+msgid "{weekday} at {time} ({zone})"
+msgstr "{weekday} at {time} ({zone})"
 
 #: app/components/staff/labor-example.tsx:202
 msgid "{weekText} of {limitText}"
@@ -1673,6 +1681,10 @@ msgstr "A role is required"
 msgid "A saved report or a report template."
 msgstr "A saved report or a report template."
 
+#: app/components/reports/report-schedules-screen.tsx:181
+msgid "A schedule can have {maxRecipients} recipients."
+msgstr "A schedule can have {maxRecipients} recipients."
+
 #: app/components/staff/labor-policy-editor.tsx:1298
 msgid "A second, higher rate after more hours in a day."
 msgstr "A second, higher rate after more hours in a day."
@@ -1854,6 +1866,7 @@ msgstr "Across your organization"
 
 #: app/components/command-menu.tsx:299
 #: app/components/phone-agent/flow-editor/node-palette.tsx:106
+#: app/components/reports/report-schedules-screen.tsx:324
 #: app/components/roles/tenant-role-access-manager.tsx:1154
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:976
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:640
@@ -1880,6 +1893,7 @@ msgstr "Activate payouts"
 msgid "active"
 msgstr ""
 
+#: app/components/reports/report-schedules-screen.tsx:380
 #: app/components/settings/cards/sessions-card.tsx:249
 #: app/components/staff/details-tab.tsx:265
 #: app/components/staff/staff-status.tsx:12
@@ -2992,6 +3006,10 @@ msgstr "An interview was updated"
 msgid "An MX record needs a priority from 0 to 65535."
 msgstr "An MX record needs a priority from 0 to 65535."
 
+#: app/components/reports/report-schedules-screen.tsx:179
+msgid "An organization can have {maxSchedules} schedules. Delete one first."
+msgstr "An organization can have {maxSchedules} schedules. Delete one first."
+
 #: app/routes/organizations+/create.tsx:653
 msgid "An organization is a workspace where teams collect, organize, and work together."
 msgstr ""
@@ -3459,6 +3477,10 @@ msgstr "Assistant instructions"
 #~ msgid "Assistant paused"
 #~ msgstr "Assistant paused"
 
+#: app/components/settings/cards/report-emails-card.tsx:87
+msgid "at {time} ({zone})"
+msgstr "at {time} ({zone})"
+
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:275
 msgid "At sign-up"
 msgstr "At sign-up"
@@ -3706,6 +3728,10 @@ msgstr ""
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:513
 msgid "Back to phone agent"
 msgstr "Back to phone agent"
+
+#: app/components/reports/report-schedules-screen.tsx:270
+msgid "Back to reports"
+msgstr "Back to reports"
 
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:85
 msgid "Back to steps"
@@ -4360,6 +4386,7 @@ msgstr "Can't text that number"
 #: app/components/phone-agent/phone-number-dialogs.tsx:676
 #: app/components/phone-agent/training-rules-section.tsx:639
 #: app/components/phone-agent/training-rules-section.tsx:691
+#: app/components/reports/report-schedules-screen.tsx:610
 #: app/components/roles/tenant-role-access-manager.tsx:891
 #: app/components/roles/tenant-role-access-manager.tsx:1356
 #: app/components/settings/cards/organization/announcement-sheet.tsx:547
@@ -6329,6 +6356,14 @@ msgstr "Could not reach the time clock. Check the connection and try again."
 msgid "Could not save the banner setting."
 msgstr "Could not save the banner setting."
 
+#: app/components/reports/report-schedules-screen.tsx:193
+msgid "Could not save the schedule. Try again."
+msgstr "Could not save the schedule. Try again."
+
+#: app/components/settings/cards/report-emails-card.tsx:123
+msgid "Could not save your choice. Try again."
+msgstr "Could not save your choice. Try again."
+
 #: app/components/chat/chat-composer.tsx:237
 msgid "Could not send message."
 msgstr "Could not send message."
@@ -6926,6 +6961,10 @@ msgstr "CVC"
 msgid "Cycles"
 msgstr ""
 
+#: app/components/settings/cards/report-emails-card.tsx:72
+msgid "daily"
+msgstr "daily"
+
 #: app/components/staff/labor-policy-editor.tsx:1296
 msgid "Daily double time"
 msgstr "Daily double time"
@@ -6945,6 +6984,15 @@ msgstr "Daily overtime off · Week starts {weekStart}"
 #: app/components/staff/labor-policy-editor.tsx:484
 msgid "Daily overtime on · Week starts {weekStart}"
 msgstr "Daily overtime on · Week starts {weekStart}"
+
+#: app/components/reports/report-schedules-screen.tsx:332
+#: app/components/settings/cards/report-emails-card.tsx:92
+msgid "Daily summary"
+msgstr "Daily summary"
+
+#: app/components/reports/report-schedules-screen.tsx:237
+msgid "Daily summary (yesterday against the same weekday last week)"
+msgstr "Daily summary (yesterday against the same weekday last week)"
 
 #: app/components/settings/cards/danger-card.tsx:44
 #: app/components/settings/cards/organization/danger-zone-card.tsx:49
@@ -7197,6 +7245,7 @@ msgstr ""
 #: app/components/marketing/campaign-actions.tsx:164
 #: app/components/marketing/campaign-actions.tsx:205
 #: app/components/note/comment-item.tsx:239
+#: app/components/reports/report-schedules-screen.tsx:431
 #: app/components/roles/tenant-role-access-manager.tsx:1199
 #: app/components/roles/tenant-role-access-manager.tsx:1363
 #: app/components/settings/passkey-manager.tsx:220
@@ -8168,6 +8217,7 @@ msgstr "Early out"
 #: app/components/marketing/campaign-actions.tsx:104
 #: app/components/note/comment-item.tsx:232
 #: app/components/phone-agent/summary-card.tsx:55
+#: app/components/reports/report-schedules-screen.tsx:422
 #: app/components/roles/tenant-role-access-manager.tsx:1189
 #: app/components/staff/kiosk-manager.tsx:447
 #: app/components/staff/onboarding/certificates-tab.tsx:278
@@ -8290,6 +8340,10 @@ msgstr "Edit role"
 msgid "Edit rule"
 msgstr "Edit rule"
 
+#: app/components/reports/report-schedules-screen.tsx:454
+msgid "Edit schedule"
+msgstr "Edit schedule"
+
 #: app/routes/_app+/$orgSlug_+/media.tsx:3053
 msgid "Edit selected media"
 msgstr "Edit selected media"
@@ -8370,6 +8424,10 @@ msgstr "Eligible for rehire."
 #: app/utils/website/field-types.ts:40
 msgid "Email"
 msgstr ""
+
+#: app/components/reports/report-schedules-screen.tsx:258
+msgid "Email a saved report, or a daily summary, to members of your team at a set time. Reports are run and sent from the region your data lives in, and never include customer names, phones or emails."
+msgstr "Email a saved report, or a daily summary, to members of your team at a set time. Reports are run and sent from the region your data lives in, and never include customer names, phones or emails."
 
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:765
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:890
@@ -8983,6 +9041,10 @@ msgstr ""
 msgid "Every {day}"
 msgstr "Every {day}"
 
+#: app/components/reports/report-schedules-screen.tsx:210
+msgid "Every {weekday} at {hour} ({zone})"
+msgstr "Every {weekday} at {hour} ({zone})"
+
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:326
 msgid "Every active member can read and post."
 msgstr "Every active member can read and post."
@@ -9015,10 +9077,19 @@ msgstr "Every change to a record is logged under Website, Activity."
 msgid "Every customer record with the same phone number is erased too."
 msgstr "Every customer record with the same phone number is erased too."
 
+#: app/components/reports/report-schedules-screen.tsx:492
+msgid "Every day"
+msgstr "Every day"
+
+#: app/components/reports/report-schedules-screen.tsx:208
+msgid "Every day at {hour} ({zone})"
+msgstr "Every day at {hour} ({zone})"
+
 #: app/components/staff/timesheets/pay-period-dialog.tsx:110
 msgid "Every two weeks"
 msgstr "Every two weeks"
 
+#: app/components/reports/report-schedules-screen.tsx:496
 #: app/components/staff/schedule/availability-sheet.tsx:226
 #: app/components/staff/timesheets/pay-period-dialog.tsx:109
 msgid "Every week"
@@ -10551,6 +10622,7 @@ msgstr "How it went:"
 msgid "How many visitors get from your website to an order. Counted without identifying anyone: a visit is one browser session."
 msgstr "How many visitors get from your website to an order. Counted without identifying anyone: a visit is one browser session."
 
+#: app/components/reports/report-schedules-screen.tsx:490
 #: app/components/staff/timesheets/pay-period-dialog.tsx:164
 msgid "How often"
 msgstr "How often"
@@ -11547,6 +11619,7 @@ msgstr "Labor view"
 #: app/components/hiring/job-labels.ts:45
 #: app/components/nav-user.tsx:263
 #: app/components/phone-agent/voice-picker.tsx:390
+#: app/components/reports/report-schedules-screen.tsx:544
 msgid "Language"
 msgstr ""
 
@@ -11620,6 +11693,10 @@ msgstr "Last day"
 msgid "Last Encountered"
 msgstr "Last Encountered"
 
+#: app/components/reports/report-schedules-screen.tsx:650
+msgid "Last error: {message}"
+msgstr "Last error: {message}"
+
 #: app/components/settings/cards/privacy-card.tsx:57
 msgid "Last exported: {lastExportDateFormatted}"
 msgstr ""
@@ -11640,6 +11717,10 @@ msgstr "Last name"
 #: app/components/staff/schedule-link-section.tsx:88
 msgid "Last opened {lastOpened}."
 msgstr "Last opened {lastOpened}."
+
+#: app/components/reports/report-schedules-screen.tsx:318
+msgid "Last sent"
+msgstr "Last sent"
 
 #: app/routes/_auth+/login.tsx:533
 #: app/routes/_auth+/login.tsx:544
@@ -12734,6 +12815,10 @@ msgstr "Members & invites"
 msgid "Members hear about each new response in the app and, if they choose, by email (at most one email every 10 minutes). The message names the form, never the answers."
 msgstr "Members hear about each new response in the app and, if they choose, by email (at most one email every 10 minutes). The message names the form, never the answers."
 
+#: app/components/reports/report-schedules-screen.tsx:561
+msgid "Members only, up to {maxRecipients}. Each person receives only what their own access allows."
+msgstr "Members only, up to {maxRecipients}. Each person receives only what their own access allows."
+
 #: app/utils/dashboards/config.ts:100
 msgid "Members who created the most notes."
 msgstr "Members who created the most notes."
@@ -12972,6 +13057,10 @@ msgstr "month"
 #: app/components/staff/schedule/schedule-toolbar.tsx:131
 msgid "Month"
 msgstr "Month"
+
+#: app/components/settings/cards/report-emails-card.tsx:75
+msgid "monthly"
+msgstr "monthly"
 
 #: app/components/settings/cards/organization/billing-card.tsx:232
 #: app/routes/organizations+/create.tsx:933
@@ -13428,6 +13517,14 @@ msgstr "New Redirect"
 #: app/components/workspace-header-actions.tsx:62
 msgid "New report"
 msgstr "New report"
+
+#: app/components/reports/report-schedules-screen.tsx:278
+msgid "New schedule"
+msgstr "New schedule"
+
+#: app/components/reports/report-schedules-screen.tsx:454
+msgid "New scheduled report"
+msgstr "New scheduled report"
 
 #: app/components/website/link-inspector.tsx:601
 msgid "New tab"
@@ -14127,6 +14224,10 @@ msgstr "No sales to compare"
 #: ../../packages/marketing/src/components/email/email-templates.tsx:281
 msgid "No saved templates yet. Design an email, then choose Save as template."
 msgstr "No saved templates yet. Design an email, then choose Save as template."
+
+#: app/components/reports/report-schedules-screen.tsx:285
+msgid "No scheduled reports yet"
+msgstr "No scheduled reports yet"
 
 #: app/components/hiring/applicant-labels.ts:86
 msgid "No screening questions"
@@ -14904,6 +15005,14 @@ msgstr "On shifts longer than"
 msgid "On that date"
 msgstr "On that date"
 
+#: app/components/reports/report-schedules-screen.tsx:211
+msgid "On the 1st of each month at {hour} ({zone})"
+msgstr "On the 1st of each month at {hour} ({zone})"
+
+#: app/components/reports/report-schedules-screen.tsx:499
+msgid "On the 1st of the month"
+msgstr "On the 1st of the month"
+
 #: app/utils/staffing/schedule-errors.ts:84
 msgid "on time off"
 msgstr "on time off"
@@ -15149,6 +15258,10 @@ msgstr "Only the owner can rename this dashboard."
 #: app/components/dashboard/share-dashboard-dialog.tsx:71
 msgid "Only the owner can share this dashboard."
 msgstr "Only the owner can share this dashboard."
+
+#: app/components/reports/report-schedules-screen.tsx:191
+msgid "Only the person who made a schedule, or an administrator, can change it."
+msgstr "Only the person who made a schedule, or an administrator, can change it."
 
 #: app/components/hiring/job-editor.tsx:539
 msgid "Only what you type here and your business name are used. Nothing is saved until you save."
@@ -15963,6 +16076,7 @@ msgid "Pasted. Warning: {why}"
 msgstr "Pasted. Warning: {why}"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:198
+#: app/components/reports/report-schedules-screen.tsx:398
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:441
 msgid "Pause"
 msgstr ""
@@ -15980,11 +16094,16 @@ msgid "paused"
 msgstr ""
 
 #: app/components/phone-agent/phone-number-dialogs.tsx:136
+#: app/components/reports/report-schedules-screen.tsx:376
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:61
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:265
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:145
 msgid "Paused"
 msgstr ""
+
+#: app/components/reports/report-schedules-screen.tsx:375
+msgid "Paused after failures"
+msgstr "Paused after failures"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.tsx:342
 msgid "Pausing automation..."
@@ -16467,6 +16586,10 @@ msgstr "Pick a time that has not passed yet."
 #: app/utils/hiring/applicant-errors.ts:20
 msgid "Pick a time within the next year."
 msgstr "Pick a time within the next year."
+
+#: app/components/reports/report-schedules-screen.tsx:185
+msgid "Pick at least one recipient."
+msgstr "Pick at least one recipient."
 
 #: app/components/staff/kiosk-manager.tsx:405
 #: app/components/staff/kiosk-manager.tsx:468
@@ -17529,6 +17652,10 @@ msgstr "Reason (only you see this)"
 msgid "Reason: {reason}"
 msgstr "Reason: {reason}"
 
+#: app/components/settings/cards/report-emails-card.tsx:77
+#~ msgid "Receive this report by email"
+#~ msgstr "Receive this report by email"
+
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:408
 msgid "Receives tips"
 msgstr "Receives tips"
@@ -17558,8 +17685,14 @@ msgid "recipients"
 msgstr ""
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:130
+#: app/components/reports/report-schedules-screen.tsx:315
+#: app/components/reports/report-schedules-screen.tsx:558
 msgid "Recipients"
 msgstr ""
+
+#: app/components/reports/report-schedules-screen.tsx:183
+msgid "Recipients must be members of this organization."
+msgstr "Recipients must be members of this organization."
 
 #: app/components/staff/schedule/recommend-dialog.tsx:141
 #: app/components/staff/schedule/schedule-page.tsx:460
@@ -18248,6 +18381,10 @@ msgstr "Reply-to verified"
 msgid "Reply…"
 msgstr "Reply…"
 
+#: app/components/reports/report-schedules-screen.tsx:309
+#: app/components/reports/report-schedules-screen.tsx:332
+#: app/components/reports/report-schedules-screen.tsx:465
+#: app/components/settings/cards/report-emails-card.tsx:92
 #: app/components/workspace-breadcrumb.tsx:77
 #: app/utils/dashboards/config.ts:107
 msgid "Report"
@@ -18256,6 +18393,10 @@ msgstr "Report"
 #: app/components/help/help-dialog.tsx:80
 msgid "Report a problem"
 msgstr "Report a problem"
+
+#: app/components/settings/cards/report-emails-card.tsx:39
+msgid "Report emails"
+msgstr "Report emails"
 
 #: app/components/dashboard/blocks/report-block.tsx:104
 msgid "Report not found"
@@ -18508,6 +18649,10 @@ msgstr ""
 #: app/components/media-library/photo-studio-dialog.tsx:429
 msgid "Results"
 msgstr "Results"
+
+#: app/components/reports/report-schedules-screen.tsx:398
+msgid "Resume"
+msgstr "Resume"
 
 #: ../../packages/ai/src/components/ai-elements/prompt-input.tsx:171
 msgid "Retry"
@@ -19011,6 +19156,10 @@ msgstr "Save rate"
 msgid "Save record"
 msgstr "Save record"
 
+#: app/components/reports/report-schedules-screen.tsx:638
+msgid "Save schedule"
+msgstr "Save schedule"
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:890
 #~ msgid "Save settings"
 #~ msgstr "Save settings"
@@ -19281,6 +19430,15 @@ msgstr "Scheduled for {date}"
 #: app/components/staff/schedule/publish-dialog.tsx:144
 msgid "Scheduled hours"
 msgstr "Scheduled hours"
+
+#: app/components/reports/report-schedules-screen.tsx:256
+#: app/routes/_app+/$orgSlug_+/reports+/_index.tsx:83
+msgid "Scheduled reports"
+msgstr "Scheduled reports"
+
+#: app/components/settings/cards/report-emails-card.tsx:42
+msgid "Scheduled reports that are emailed to you. Every email also has a one-click unsubscribe link."
+msgstr "Scheduled reports that are emailed to you. Every email also has a one-click unsubscribe link."
 
 #: app/components/staff/region-staff-guard.tsx:115
 msgid "Scheduled shifts: {shiftCount} (not included in the backup)"
@@ -19800,6 +19958,10 @@ msgstr "Send an invitation?"
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:153
 msgid "Send anyway"
 msgstr "Send anyway"
+
+#: app/components/reports/report-schedules-screen.tsx:525
+msgid "Send at"
+msgstr "Send at"
 
 #: app/components/phone-agent/phone-number-dialogs.tsx:558
 msgid "Send code"
@@ -20613,6 +20775,14 @@ msgstr "Skip this task"
 msgid "Skipped"
 msgstr "Skipped"
 
+#: app/components/reports/report-schedules-screen.tsx:348
+msgid "skipped: no access"
+msgstr "skipped: no access"
+
+#: app/components/reports/report-schedules-screen.tsx:353
+msgid "skipped: no longer a member"
+msgstr "skipped: no longer a member"
+
 #: app/components/website/hero-video-maker.tsx:158
 msgid "Slow pans"
 msgstr "Slow pans"
@@ -21058,6 +21228,10 @@ msgstr "Start with a template"
 msgid "Start with an example and change it to match your business."
 msgstr "Start with an example and change it to match your business."
 
+#: app/components/reports/report-schedules-screen.tsx:287
+msgid "Start with the daily summary: yesterday's sales, orders, tips and more, every morning."
+msgstr "Start with the daily summary: yesterday's sales, orders, tips and more, every morning."
+
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:356
 msgid "Started At"
 msgstr ""
@@ -21117,6 +21291,7 @@ msgstr "Station"
 msgid "Stats"
 msgstr "Stats"
 
+#: app/components/reports/report-schedules-screen.tsx:321
 #: app/components/roles/tenant-role-access-manager.tsx:1000
 #: app/components/settings/cards/organization/email-sending-card.tsx:327
 #: app/components/settings/cards/sessions-card.tsx:239
@@ -22133,6 +22308,10 @@ msgstr "That record type is not supported."
 msgid "That report is not available in this organization."
 msgstr "That report is not available in this organization."
 
+#: app/components/reports/report-schedules-screen.tsx:187
+msgid "That report is not available to you."
+msgstr "That report is not available to you."
+
 #: app/utils/kiosk/kiosk-messages.ts:94
 msgid "That role is not available. Choose another."
 msgstr "That role is not available. Choose another."
@@ -22411,6 +22590,10 @@ msgstr "The customer could not be erased. Try again; erasing again is safe."
 msgid "The customer data service is unavailable. Try again later; erasing again is safe."
 msgstr "The customer data service is unavailable. Try again later; erasing again is safe."
 
+#: app/components/reports/report-schedules-screen.tsx:189
+msgid "The daily summary is sent every day."
+msgstr "The daily summary is sent every day."
+
 #: app/components/dashboard/dashboard-options-menu.tsx:56
 msgid "The dashboard could not be deleted."
 msgstr "The dashboard could not be deleted."
@@ -22482,6 +22665,10 @@ msgstr "The download could not be made"
 #: app/components/hiring/job-editor.tsx:483
 msgid "The drafting tool could not help right now. Write it yourself or try again."
 msgstr "The drafting tool could not help right now. Write it yourself or try again."
+
+#: app/components/reports/report-schedules-screen.tsx:457
+msgid "The email holds a summary and a link to download the CSV. It is sent at the hour you pick, in the time zone you pick."
+msgstr "The email holds a summary and a link to download the CSV. It is sent at the hour you pick, in the time zone you pick."
 
 #: app/components/staff/schedule/shift-editor-sheet.tsx:106
 msgid "The end cannot be the same as the start."
@@ -22710,6 +22897,10 @@ msgstr "The number customers dial today, in international format. You'll verify 
 #: app/utils/print/print-notifications.ts:55
 msgid "The order could not be completed, so we refunded it in full."
 msgstr "The order could not be completed, so we refunded it in full."
+
+#: app/components/reports/report-schedules-screen.tsx:536
+msgid "The organization's reporting time zone. A day is each location's own."
+msgstr "The organization's reporting time zone. A day is each location's own."
 
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:239
 msgid "The original is ahead."
@@ -23774,6 +23965,10 @@ msgstr "This replaces the blocks you have now with a copy of the template."
 msgid "This replaces your draft, including unsaved changes. It can't be undone."
 msgstr "This replaces your draft, including unsaved changes. It can't be undone."
 
+#: app/components/reports/report-schedules-screen.tsx:177
+msgid "This report shows a customer name, phone or email, so it cannot be emailed on a schedule. Remove those columns or filters first."
+msgstr "This report shows a customer name, phone or email, so it cannot be emailed on a schedule. Remove those columns or filters first."
+
 #: app/components/dashboard/blocks/report-block.tsx:111
 msgid "This report was deleted."
 msgstr "This report was deleted."
@@ -24063,6 +24258,7 @@ msgstr "Time tracking is turned off at this workplace."
 
 #: ../../packages/marketing-workflow/src/birthday-trigger-settings.tsx:57
 #: app/components/phone-agent/business-details-section.tsx:118
+#: app/components/reports/report-schedules-screen.tsx:535
 #: app/components/staff/time-zone-card.tsx:54
 #: app/components/staff/time-zone-card.tsx:75
 msgid "Time zone"
@@ -24971,6 +25167,10 @@ msgstr "Unscheduled"
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1026
 msgid "Unstar"
 msgstr ""
+
+#: app/components/reports/report-schedules-screen.tsx:343
+msgid "unsubscribed"
+msgstr "unsubscribed"
 
 #: app/components/my-schedule/availability-sheet.tsx:170
 #: app/components/my-schedule/time-off-sheet.tsx:199
@@ -26366,6 +26566,14 @@ msgstr "Week"
 msgid "Week starts on"
 msgstr "Week starts on"
 
+#: app/components/reports/report-schedules-screen.tsx:514
+msgid "Weekday"
+msgstr "Weekday"
+
+#: app/components/settings/cards/report-emails-card.tsx:74
+msgid "weekly"
+msgstr "weekly"
+
 #: ../../packages/marketing/src/components/email/email-templates.tsx:224
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:287
 msgid "Weekly newsletter"
@@ -26544,6 +26752,7 @@ msgstr "What your hours cost against your sales, the sales you enter, and how ti
 msgid "What's missing?"
 msgstr ""
 
+#: app/components/reports/report-schedules-screen.tsx:312
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:927
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:263
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:97
