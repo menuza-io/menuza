@@ -22,6 +22,10 @@ msgstr "{orgName} هي الآن مؤسستك الافتراضية"
 msgid "+{0} more organizations"
 msgstr "+{0} مؤسسات أخرى"
 
+#: components/app-update-prompt.tsx:54
+msgid "A new version of the app is available."
+msgstr "يتوفر إصدار جديد من التطبيق."
+
 #: app/(auth)/verify-code.tsx:187
 msgid "ABC123"
 msgstr "ABC123"
@@ -85,7 +89,7 @@ msgstr "المصادقة"
 msgid "Authentication Error"
 msgstr "خطأ في المصادقة"
 
-#: app/(auth)/forgot-password.tsx:162
+#: app/(auth)/forgot-password.tsx:166
 #: app/(auth)/verify-email.tsx:185
 msgid "Back to sign in"
 msgstr "العودة إلى تسجيل الدخول"
@@ -432,7 +436,7 @@ msgstr "إجراءات سريعة"
 msgid "Remember me"
 msgstr "تذكرني"
 
-#: app/(auth)/forgot-password.tsx:155
+#: app/(auth)/forgot-password.tsx:159
 msgid "Remember your password?"
 msgstr "هل تتذكر كلمة المرور؟"
 
@@ -465,15 +469,16 @@ msgid "Send again"
 msgstr "إرسال مرة أخرى"
 
 #: app/(auth)/forgot-password.tsx:99
+#: app/(auth)/forgot-password.tsx:149
 msgid "Send again in {secondsLeft}s"
 msgstr "إرسال مرة أخرى بعد {secondsLeft} ثانية"
 
-#: app/(auth)/forgot-password.tsx:146
+#: app/(auth)/forgot-password.tsx:150
 msgid "Send reset link"
 msgstr "إرسال رابط إعادة التعيين"
 
 #: app/(auth)/forgot-password.tsx:101
-#: app/(auth)/forgot-password.tsx:146
+#: app/(auth)/forgot-password.tsx:147
 #: app/(auth)/verify-code.tsx:252
 #: app/(auth)/verify-email.tsx:169
 msgid "Sending..."
@@ -604,6 +609,10 @@ msgstr "هذا الرمز غير صحيح. تحقق منه وحاول مرة أ�
 msgid "The easiest way to..."
 msgstr "أسهل طريقة لـ..."
 
+#: components/app-update-prompt.tsx:34
+msgid "This version is no longer supported. Update the app to keep using it."
+msgstr "لم يعد هذا الإصدار مدعوماً. حدّث التطبيق لمتابعة استخدامه."
+
 #: lib/auth/use-failure-message.ts:23
 msgid "Too many tries. Wait a minute and try again."
 msgstr "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى."
@@ -620,6 +629,15 @@ msgstr "المصادقة الثنائية"
 #: app/(dashboard)/settings/security.tsx:48
 msgid "Two-factor authentication setup will be available soon."
 msgstr "سيتوفر إعداد المصادقة الثنائية قريباً."
+
+#: components/app-update-prompt.tsx:42
+#: components/app-update-prompt.tsx:57
+msgid "Update"
+msgstr "تحديث"
+
+#: components/app-update-prompt.tsx:30
+msgid "Update required"
+msgstr "التحديث مطلوب"
 
 #: app/(dashboard)/settings/security.tsx:74
 msgid "Update your account password"

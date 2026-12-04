@@ -4,6 +4,7 @@ import * as Linking from 'expo-linking'
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import React, { useEffect } from 'react'
+import { AppUpdatePrompt } from '../components/app-update-prompt'
 import { AuthGuard } from '../components/auth-guard'
 import { AuthProvider } from '../lib/auth/auth-context'
 import { I18nProvider } from '../lib/i18n'
@@ -87,6 +88,9 @@ export default function RootLayout() {
 
 				{/* Auth guard handles protected route logic */}
 				<AuthGuard />
+
+				{/* Update banner, or a blocking screen below the minimum version */}
+				<AppUpdatePrompt />
 			</AuthProvider>
 		</I18nProvider>
 	)

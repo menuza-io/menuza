@@ -22,6 +22,10 @@ msgstr "{orgName} is now your default organization"
 msgid "+{0} more organizations"
 msgstr "+{0} more organizations"
 
+#: components/app-update-prompt.tsx:54
+msgid "A new version of the app is available."
+msgstr "A new version of the app is available."
+
 #: app/(auth)/verify-code.tsx:187
 msgid "ABC123"
 msgstr "ABC123"
@@ -85,7 +89,7 @@ msgstr "Authentication"
 msgid "Authentication Error"
 msgstr "Authentication Error"
 
-#: app/(auth)/forgot-password.tsx:162
+#: app/(auth)/forgot-password.tsx:166
 #: app/(auth)/verify-email.tsx:185
 msgid "Back to sign in"
 msgstr "Back to sign in"
@@ -432,7 +436,7 @@ msgstr "Quick Actions"
 msgid "Remember me"
 msgstr "Remember me"
 
-#: app/(auth)/forgot-password.tsx:155
+#: app/(auth)/forgot-password.tsx:159
 msgid "Remember your password?"
 msgstr "Remember your password?"
 
@@ -465,15 +469,16 @@ msgid "Send again"
 msgstr "Send again"
 
 #: app/(auth)/forgot-password.tsx:99
+#: app/(auth)/forgot-password.tsx:149
 msgid "Send again in {secondsLeft}s"
 msgstr "Send again in {secondsLeft}s"
 
-#: app/(auth)/forgot-password.tsx:146
+#: app/(auth)/forgot-password.tsx:150
 msgid "Send reset link"
 msgstr "Send reset link"
 
 #: app/(auth)/forgot-password.tsx:101
-#: app/(auth)/forgot-password.tsx:146
+#: app/(auth)/forgot-password.tsx:147
 #: app/(auth)/verify-code.tsx:252
 #: app/(auth)/verify-email.tsx:169
 msgid "Sending..."
@@ -604,6 +609,10 @@ msgstr "That code isn't right. Check it and try again."
 msgid "The easiest way to..."
 msgstr "The easiest way to..."
 
+#: components/app-update-prompt.tsx:34
+msgid "This version is no longer supported. Update the app to keep using it."
+msgstr "This version is no longer supported. Update the app to keep using it."
+
 #: lib/auth/use-failure-message.ts:23
 msgid "Too many tries. Wait a minute and try again."
 msgstr "Too many tries. Wait a minute and try again."
@@ -620,6 +629,15 @@ msgstr "Two-Factor Authentication"
 #: app/(dashboard)/settings/security.tsx:48
 msgid "Two-factor authentication setup will be available soon."
 msgstr "Two-factor authentication setup will be available soon."
+
+#: components/app-update-prompt.tsx:42
+#: components/app-update-prompt.tsx:57
+msgid "Update"
+msgstr "Update"
+
+#: components/app-update-prompt.tsx:30
+msgid "Update required"
+msgstr "Update required"
 
 #: app/(dashboard)/settings/security.tsx:74
 msgid "Update your account password"
