@@ -182,6 +182,9 @@ export enum AuditAction {
 	PAYMENT_SUCCEEDED = 'payment_succeeded',
 	PAYMENT_FAILED = 'payment_failed',
 
+	// Operator push
+	OPERATOR_PUSH_DEVICE_MOVED = 'operator_push_device_moved',
+
 	// SSO (Expanded)
 	SSO_CONFIG_CREATED = 'sso_config_created',
 	SSO_CONFIG_UPDATED = 'sso_config_updated',

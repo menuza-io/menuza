@@ -3021,6 +3021,41 @@ export const NotificationPreference = sqliteTable(
 	],
 )
 
+/**
+ * A member's phone registered for operator push (Expo token). The token is
+ * unique: signing in as someone else on the same phone moves it.
+ */
+export const OperatorPushDevice = sqliteTable(
+	'OperatorPushDevice',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		userId: text()
+			.notNull()
+			.references(() => User.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+		token: text().notNull(),
+		platform: text().notNull(),
+		locale: text().default('en').notNull(),
+		deviceName: text(),
+		appVersion: text(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		lastSeenAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('OperatorPushDevice_token_key').on(table.token),
+		index('OperatorPushDevice_userId_lastSeenAt_idx').on(
+			table.userId,
+			table.lastSeenAt,
+		),
+	],
+)
+
 export const Notification = sqliteTable(
 	'Notification',
 	{
