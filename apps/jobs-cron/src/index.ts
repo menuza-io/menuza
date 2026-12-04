@@ -69,6 +69,10 @@ const PRINT_SYNC_PATH = '/resources/jobs/print-sync'
 // Hourly App job: ends expired impersonation sessions and writes their END
 // audit entries (a session lasts 15 minutes, so a daily sweep would be late).
 const IMPERSONATION_CLEANUP_PATH = '/resources/jobs/impersonation-cleanup'
+// Hourly App job: sends the scheduled report emails that are due in each
+// schedule's own time zone. The App decides what is due; the region runs the
+// report and sends the email (#121).
+const REPORT_SCHEDULES_PATH = '/resources/jobs/report-schedules'
 // Workflows sleep at most 365 days; a day of margin covers clock skew between
 // the App and this Worker. A post due later is left to the hourly
 // social-publish sweep (the App logs the refused wake-up and carries on).
@@ -644,6 +648,10 @@ export default {
 				[
 					'Impersonation cleanup',
 					(jobEnv: Env) => invokeJob(jobEnv, IMPERSONATION_CLEANUP_PATH),
+				],
+				[
+					'Scheduled report emails',
+					(jobEnv: Env) => invokeJob(jobEnv, REPORT_SCHEDULES_PATH),
 				],
 				[
 					'Website publish sweep',

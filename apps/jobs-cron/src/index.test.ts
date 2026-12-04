@@ -691,6 +691,7 @@ describe('Jobs-Cron Worker Endpoints', () => {
 					'fulfilled',
 					'fulfilled',
 					'fulfilled',
+					'fulfilled',
 				])
 				const calls = fetchMock.mock.calls.map(([url, init]: any) => [
 					url,
@@ -728,6 +729,11 @@ describe('Jobs-Cron Worker Endpoints', () => {
 							token,
 						],
 						[
+							'https://app.example.com/resources/jobs/report-schedules',
+							'POST',
+							token,
+						],
+						[
 							'https://app.example.com/resources/jobs/website-publish',
 							'POST',
 							token,
@@ -739,7 +745,7 @@ describe('Jobs-Cron Worker Endpoints', () => {
 						],
 					]),
 				)
-				expect(calls).toHaveLength(9)
+				expect(calls).toHaveLength(10)
 			})
 
 			it('sends the staff tick an empty body so each node runs every organization', async () => {
@@ -779,6 +785,7 @@ describe('Jobs-Cron Worker Endpoints', () => {
 					'fulfilled',
 					'fulfilled',
 					'fulfilled',
+					'fulfilled',
 				])
 				// The healthy node still ran its tick.
 				expect(fetchMock.mock.calls.map(([url]) => url)).toContain(
@@ -804,6 +811,7 @@ describe('Jobs-Cron Worker Endpoints', () => {
 					'https://app.example.com/resources/jobs/print-sync',
 					'https://app.example.com/resources/jobs/social-publish',
 					'https://app.example.com/resources/jobs/impersonation-cleanup',
+					'https://app.example.com/resources/jobs/report-schedules',
 					'https://app.example.com/resources/jobs/website-publish',
 					'https://app.example.com/resources/jobs/hero-video',
 				])

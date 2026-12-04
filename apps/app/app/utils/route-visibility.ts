@@ -48,6 +48,8 @@ export const PUBLIC_ROUTE_PATTERNS: readonly string[] = [
 	'resources+/images.tsx',
 	'resources+/fonts.tsx',
 	'resources+/healthcheck.tsx',
+	// One-click unsubscribe link in scheduled report emails (signed token).
+	'resources+/report-unsubscribe.ts',
 	// Read by the mobile apps: versions and a store link only.
 	'resources+/app-version.ts',
 ]

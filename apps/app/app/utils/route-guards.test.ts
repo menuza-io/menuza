@@ -152,6 +152,8 @@ const PUBLIC_ROUTES: Record<string, string> = {
 	'resources+/healthcheck.tsx': 'health check, no data',
 	'resources+/print.webhook.$vendor.ts':
 		'print vendor webhook; secret token in the URL, only triggers a status fetch',
+	'resources+/report-unsubscribe.ts':
+		'one-click unsubscribe from a scheduled report email; HMAC-signed token names one recipient, GET changes nothing, rate limited',
 	'resources+/sidebar-state.ts': 'sets the caller’s own sidebar cookie',
 	'resources+/sites.$slug.ts':
 		'public published-site data; rate limited, 404 unless published',

@@ -44,10 +44,45 @@ jobs: `/resources/jobs/print-sync`; `/resources/jobs/social-publish`, a sweep
 behind the per-post `SocialPostWorkflow` that wakes the App when a scheduled
 social post is due (see `docs/social-media.md`); and
 `/resources/jobs/impersonation-cleanup`, which ends expired admin impersonation
-sessions and writes each one's `ADMIN_IMPERSONATION_END` audit entry. The
+sessions and writes each one's `ADMIN_IMPERSONATION_END` audit entry; and
+`/resources/jobs/report-schedules` (see Scheduled report emails below). The
 Workers free plan allows five cron triggers per Worker, so new daily jobs share
 an existing trigger (each job is still its own request with its own error
 logging).
+
+### Scheduled report emails
+
+`POST /resources/jobs/report-schedules` (hourly, token:
+`INTERNAL_COMMAND_TOKEN`) sends the saved-report emails (#121). The App decides
+what is due: each `ReportSchedule` has a cadence (daily, weekly or monthly),
+hour and time zone, and `dueRunKey` yields the local date of the run (one send
+per `lastRunKey`; a tick that missed the hour still sends within 6 hours). A
+failed run is retried twice from the same instant (30 minutes, then 2 hours, via
+`nextAttemptAt`); three failed days in a row pause the schedule
+(`pausedReason = 'failures'`) and email its creator. Per recipient the App
+checks active membership and resolves the grants the member's reports token
+would carry (`subjects`, `scopeIds`), then POSTs only ids, member emails and the
+report definition to the organization's regional node
+(`POST /internal/reports/send`); the answer is a status per recipient. Report
+data never passes through the US plane, and the response of the job carries
+counts only. The built-in daily summary has no sender here and is skipped.
+
+Two more App routes serve the region and the email:
+
+- `POST /resources/report-link-check` (internal token): the region asks, before
+  it serves an email's CSV link (`/reports/csv/:id`), whether the recipient may
+  still have it. Ids in, grants out. A deleted or paused schedule, an
+  unsubscribed or removed recipient, or a report the member can no longer run
+  answers `active: false`.
+- `GET|POST /resources/report-unsubscribe?token=` (public): the signed link in
+  every email. GET only shows a confirmation button (scanners open links); POST,
+  also used by mail clients' one-click, sets
+  `ReportScheduleRecipient.unsubscribedAt`. Links are signed with
+  `REPORT_UNSUBSCRIBE_SECRET` (at least 16 characters; falls back to
+  `SESSION_SECRET`) and never expire, so set the dedicated secret so a session
+  secret rotation keeps old links working. Setting it after emails went out
+  invalidates the links in those emails (they were signed with
+  `SESSION_SECRET`), so set it before the first send.
 
 ### Staff tick
 
