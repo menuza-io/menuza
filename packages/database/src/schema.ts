@@ -3004,6 +3004,7 @@ export const NotificationPreference = sqliteTable(
 		workflow: text().notNull(),
 		email: integer({ mode: 'boolean' }).default(true).notNull(),
 		inApp: integer({ mode: 'boolean' }).default(true).notNull(),
+		push: integer({ mode: 'boolean' }).default(true).notNull(),
 		createdAt: integer({ mode: 'timestamp_ms' })
 			.$defaultFn(() => new Date())
 			.notNull(),
@@ -3053,6 +3054,34 @@ export const OperatorPushDevice = sqliteTable(
 			table.userId,
 			table.lastSeenAt,
 		),
+	],
+)
+
+/**
+ * One accepted push ticket, kept until Expo's receipt is read (about 15
+ * minutes later) so a DeviceNotRegistered answer can delete the stale device.
+ */
+export const OperatorPushDelivery = sqliteTable(
+	'OperatorPushDelivery',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		deviceId: text()
+			.notNull()
+			.references(() => OperatorPushDevice.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		ticketId: text().notNull(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('OperatorPushDelivery_ticketId_key').on(table.ticketId),
+		index('OperatorPushDelivery_createdAt_idx').on(table.createdAt),
 	],
 )
 

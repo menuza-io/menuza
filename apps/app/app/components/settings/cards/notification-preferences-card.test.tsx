@@ -59,7 +59,7 @@ describe('NotificationPreferencesCard time clock alerts', () => {
 		expect(await screen.findByText(ATTENDANCE)).toBeTruthy()
 		expect(screen.getByText(OVERTIME)).toBeTruthy()
 		// Two existing workflows + two time clock ones, two switches each.
-		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(8))
+		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(10))
 	})
 
 	it('shows nothing about the time clock when it is not offered', async () => {
@@ -67,7 +67,7 @@ describe('NotificationPreferencesCard time clock alerts', () => {
 		await screen.findByText('Notifications when you are mentioned in a comment')
 		expect(screen.queryByText(ATTENDANCE)).toBeNull()
 		expect(screen.queryByText(OVERTIME)).toBeNull()
-		expect(screen.getAllByRole('switch')).toHaveLength(4)
+		expect(screen.getAllByRole('switch')).toHaveLength(6)
 	})
 
 	it('shows nothing about the time clock by default', async () => {
@@ -82,10 +82,13 @@ describe('NotificationPreferencesCard time clock alerts', () => {
 		])
 		await screen.findByText(OVERTIME)
 		await waitFor(() => {
-			const switches = screen.getAllByRole('switch')
-			const states = switches.map((s) => s.getAttribute('aria-checked'))
+			const state = (name: string) =>
+				screen.getByRole('switch', { name }).getAttribute('aria-checked')
 			// Attendance: email on, in-app on; overtime: email off, in-app on.
-			expect(states.slice(4)).toEqual(['true', 'true', 'false', 'true'])
+			expect(state(`Email ${ATTENDANCE}`)).toBe('true')
+			expect(state(`In-App ${ATTENDANCE}`)).toBe('true')
+			expect(state(`Email ${OVERTIME}`)).toBe('false')
+			expect(state(`In-App ${OVERTIME}`)).toBe('true')
 		})
 	})
 })
@@ -97,7 +100,7 @@ describe('NotificationPreferencesCard schedule alerts', () => {
 		renderCard(false, [], true)
 		expect(await screen.findByText(PUBLISHED)).toBeTruthy()
 		expect(screen.queryByText(ATTENDANCE)).toBeNull()
-		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(6))
+		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(8))
 	})
 
 	it('does not offer it unless asked', async () => {

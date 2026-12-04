@@ -100,3 +100,24 @@ describe('ExpoOperatorPushProvider', () => {
 		expect(fetchImpl).toHaveBeenCalledTimes(2)
 	})
 })
+
+describe('ExpoOperatorPushProvider receipts', () => {
+	it('maps receipts and skips a failed request', async () => {
+		const ok = new ExpoOperatorPushProvider({
+			fetchImpl: reply({
+				data: {
+					A: { status: 'ok' },
+					B: { status: 'error', details: { error: 'DeviceNotRegistered' } },
+					C: { status: 'error', details: { error: 'MessageTooBig' } },
+				},
+			}),
+		})
+		expect(await ok.receipts(['A', 'B', 'C'])).toEqual([
+			{ ticketId: 'A', status: 'delivered' },
+			{ ticketId: 'B', status: 'invalid_token' },
+			{ ticketId: 'C', status: 'error' },
+		])
+		const down = new ExpoOperatorPushProvider({ fetchImpl: reply({}, false) })
+		expect(await down.receipts(['A'])).toEqual([])
+	})
+})

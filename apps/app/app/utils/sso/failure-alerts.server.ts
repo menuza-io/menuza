@@ -16,6 +16,7 @@ import {
 import { sendEmail, StaffingAlertEmail } from '@repo/email'
 import { ENV } from 'varlock/env'
 import { resolveDomainAlertRecipients } from '#app/utils/domains/recipients.server.ts'
+import { pushNotification } from '#app/utils/push/notify.server.ts'
 import {
 	SSO_EMAIL,
 	SSO_FAILURE_NOTIFICATION_TYPE,
@@ -246,7 +247,16 @@ export async function recordSsoFailure(
 						})
 						.onConflictDoNothing()
 						.returning({ id: Notification.id })
-					if (created.length > 0) inApp++
+					if (created.length > 0) {
+						inApp++
+						await pushNotification({
+							userId: recipient.userId,
+							organizationId: organization.id,
+							kind: 'sso-failure',
+							notificationId: created[0]!.id,
+							url: `/${organization.slug}${ssoAlertPath()}`,
+						})
+					}
 				} catch {
 					// Continue to email and remaining recipients.
 				}

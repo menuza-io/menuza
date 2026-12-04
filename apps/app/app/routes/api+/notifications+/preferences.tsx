@@ -40,7 +40,7 @@ const preferenceSchema = z.object({
 		SSO_FAILURE_WORKFLOW,
 		...STAFFING_NOTIFICATION_WORKFLOWS,
 	]),
-	channel: z.enum(['email', 'inApp']),
+	channel: z.enum(['email', 'inApp', 'push']),
 	enabled: z.string().transform((val) => val === 'true'),
 })
 

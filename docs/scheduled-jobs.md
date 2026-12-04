@@ -26,16 +26,17 @@ as the Admin cache route).
 
 ## Cron schedules (UTC)
 
-| Cron        | Route                                       | Purpose                                         |
-| ----------- | ------------------------------------------- | ----------------------------------------------- |
-| `0 2 * * *` | `/resources/jobs/audit-log-archival`        | Archive old audit logs                          |
-| `0 3 * * *` | `/resources/jobs/mcp-token-cleanup`         | Remove expired MCP tokens                       |
-| `0 3 * * *` | `/resources/jobs/job-postings-expiry`       | Mark job postings past their closing date       |
-| `0 3 * * *` | `/resources/jobs/seat-reconcile`            | Sync Stripe seat counts with active members     |
-| `0 4 * * *` | `/resources/jobs/gdpr-erasure`              | Process pending GDPR erasures                   |
-| `0 4 * * *` | `/resources/jobs/voice-retention`           | Delete expired call recordings and caller data  |
-| `0 4 * * *` | `/resources/jobs/staffing-outbox`           | Deliver staffing link, unlink, and erase events |
-| `0 5 * * *` | `/resources/jobs/form-submission-retention` | Not scheduled (see below)                       |
+| Cron           | Route                                       | Purpose                                         |
+| -------------- | ------------------------------------------- | ----------------------------------------------- |
+| `*/15 * * * *` | `/resources/jobs/push-receipts`             | Read Expo push receipts, drop stale phones      |
+| `0 2 * * *`    | `/resources/jobs/audit-log-archival`        | Archive old audit logs                          |
+| `0 3 * * *`    | `/resources/jobs/mcp-token-cleanup`         | Remove expired MCP tokens                       |
+| `0 3 * * *`    | `/resources/jobs/job-postings-expiry`       | Mark job postings past their closing date       |
+| `0 3 * * *`    | `/resources/jobs/seat-reconcile`            | Sync Stripe seat counts with active members     |
+| `0 4 * * *`    | `/resources/jobs/gdpr-erasure`              | Process pending GDPR erasures                   |
+| `0 4 * * *`    | `/resources/jobs/voice-retention`           | Delete expired call recordings and caller data  |
+| `0 4 * * *`    | `/resources/jobs/staffing-outbox`           | Deliver staffing link, unlink, and erase events |
+| `0 5 * * *`    | `/resources/jobs/form-submission-retention` | Not scheduled (see below)                       |
 
 The hourly `0 * * * *` trigger fans out to every regional tenant-api node: the
 tenant engagement sync and the staff tick (below). The two are independent

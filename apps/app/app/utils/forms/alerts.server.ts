@@ -24,6 +24,7 @@ import {
 } from '@repo/database'
 import { StaffingAlertEmail, sendEmail } from '@repo/email'
 import { ENV } from 'varlock/env'
+import { pushNotification } from '#app/utils/push/notify.server.ts'
 import {
 	FORM_EMAIL_ACTION,
 	FORM_EMAIL_EYEBROW,
@@ -323,7 +324,16 @@ export async function deliverFormResponseAlert(
 				})
 				.onConflictDoNothing()
 				.returning({ id: Notification.id })
-			if (claimed.length > 0) inApp++
+			if (claimed.length > 0) {
+				inApp++
+				await pushNotification({
+					userId: recipient.userId,
+					organizationId: organization.id,
+					kind: 'form-response',
+					notificationId: claimed[0]!.id,
+					url: `/${organization.slug}${formAlertPath(event.formId)}`,
+				})
+			}
 		}
 		if (channels.email) {
 			const sent = await recordAndMaybeEmail(deps, {

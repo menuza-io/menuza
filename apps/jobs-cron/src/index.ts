@@ -36,6 +36,8 @@ export const JOB_ROUTES: Record<string, readonly string[]> = {
 		// Batched form response emails that waited out a member's 10-minute
 		// window (#142).
 		'/resources/jobs/form-alerts',
+		// Expo push receipts: removes phones Expo says are gone.
+		'/resources/jobs/push-receipts',
 	],
 	'0 2 * * *': [
 		'/resources/jobs/audit-log-archival',

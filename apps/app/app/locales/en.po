@@ -760,7 +760,7 @@ msgstr "{hours}h {rest}m"
 msgid "{hours}h ago"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:867
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:874
 msgid "{imported, plural, one {Imported # page as a draft.} other {Imported # pages as drafts.}}"
 msgstr "{imported, plural, one {Imported # page as a draft.} other {Imported # pages as drafts.}}"
 
@@ -959,7 +959,7 @@ msgstr "{overtimeText} of this week is paid at the overtime rate."
 msgid "{ownerName} · {access}"
 msgstr "{ownerName} · {access}"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1081
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1088
 msgid "{pageCount} pages"
 msgstr "{pageCount} pages"
 
@@ -1094,7 +1094,7 @@ msgstr "{selectedCount, plural, one {# selected} other {# selected}}"
 msgid "{selectedRoleCount} roles and {selectedMemberCount} people selected"
 msgstr "{selectedRoleCount} roles and {selectedMemberCount} people selected"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:876
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:883
 msgid "{skipped, plural, one {# section was skipped.} other {# sections were skipped.}}"
 msgstr "{skipped, plural, one {# section was skipped.} other {# sections were skipped.}}"
 
@@ -1341,7 +1341,7 @@ msgstr "1 missing URL logged"
 msgid "1 onboarding task is still open"
 msgstr "1 onboarding task is still open"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1079
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1086
 msgid "1 page"
 msgstr "1 page"
 
@@ -1625,11 +1625,11 @@ msgstr "A newer version was just published. Reload to read it."
 msgid "A note was added"
 msgstr "A note was added"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:898
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:905
 msgid "A page address was taken while importing. Try again."
 msgstr "A page address was taken while importing. Try again."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:894
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:901
 msgid "A page in that file has too many sections."
 msgstr "A page in that file has too many sections."
 
@@ -1714,7 +1714,7 @@ msgstr "A schedule can have {maxRecipients} recipients."
 msgid "A second, higher rate after more hours in a day."
 msgstr "A second, higher rate after more hours in a day."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:896
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:903
 msgid "A section in that file holds too much data."
 msgstr "A section in that file holds too much data."
 
@@ -1904,7 +1904,7 @@ msgstr "Across your organization"
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:976
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:640
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:227
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1053
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1060
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:927
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1113
 msgid "Actions"
@@ -4496,7 +4496,7 @@ msgstr "Can't text that number"
 #: app/routes/_app+/$orgSlug_+/staff+/team.import.tsx:270
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:144
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:513
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:816
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:823
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:1940
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1518
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1556
@@ -6626,7 +6626,7 @@ msgstr "Create and enhance images with AI, which uses paid model credits. Needs 
 msgid "Create and manage API keys to authenticate your MCP clients"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:977
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:984
 msgid "Create and manage pages for your organization's website."
 msgstr ""
 
@@ -6762,7 +6762,7 @@ msgstr ""
 msgid "Create your first one-time email or SMS campaign."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1004
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1011
 msgid "Create your first page to start building your website."
 msgstr ""
 
@@ -6799,7 +6799,7 @@ msgstr "Created {0}"
 msgid "Created {createdDate}"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1043
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1050
 msgid "Created By"
 msgstr ""
 
@@ -6829,7 +6829,7 @@ msgstr "Credit tips"
 msgid "Credit tips: {from} to {to}"
 msgstr "Credit tips: {from} to {to}"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:230
+#: app/components/settings/cards/notification-preferences-card.tsx:244
 msgid "Critical"
 msgstr ""
 
@@ -7307,8 +7307,8 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:167
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:490
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:527
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:753
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:831
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:760
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:838
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:849
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1050
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1572
@@ -7450,7 +7450,7 @@ msgstr ""
 msgid "Delete own notes"
 msgstr "Delete own notes"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:767
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:774
 msgid "Delete page?"
 msgstr ""
 
@@ -8001,7 +8001,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:548
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:270
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:482
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:684
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:691
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6237
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:138
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:473
@@ -8279,7 +8279,7 @@ msgstr "Early out"
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:240
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:483
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:509
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:710
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:717
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1043
 msgid "Edit"
 msgstr ""
@@ -8455,7 +8455,7 @@ msgstr "Eligible for rehire."
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:15
 #: app/components/hiring/candidate-parts.tsx:55
 #: app/components/organization-invitations.tsx:457
-#: app/components/settings/cards/notification-preferences-card.tsx:26
+#: app/components/settings/cards/notification-preferences-card.tsx:27
 #: app/components/settings/cards/profile-card.tsx:151
 #: app/components/staff/details-tab.tsx:219
 #: app/components/staff/review-rows.tsx:112
@@ -9282,7 +9282,7 @@ msgstr "Export CSV (this job)"
 msgid "Export data"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:941
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:948
 msgid "Export pages"
 msgstr "Export pages"
 
@@ -10499,7 +10499,7 @@ msgstr "Hiring manager"
 msgid "Hiring sections"
 msgstr "Hiring sections"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:42
+#: app/components/settings/cards/notification-preferences-card.tsx:44
 msgid "Hiring: someone applied for a job"
 msgstr "Hiring: someone applied for a job"
 
@@ -10549,13 +10549,13 @@ msgstr "Holidays"
 #: app/components/workspace-breadcrumb.tsx:100
 #: app/components/workspace-breadcrumb.tsx:142
 #: app/components/workspace-breadcrumb.tsx:156
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:662
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:669
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6272
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6294
 msgid "Home"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1064
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1071
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:380
 msgid "Home page"
 msgstr "Home page"
@@ -10904,7 +10904,7 @@ msgstr "Import finished"
 msgid "Import from Canva"
 msgstr "Import from Canva"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:934
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:941
 msgid "Import pages"
 msgstr "Import pages"
 
@@ -10940,7 +10940,7 @@ msgstr "Imported: {created} added, {updated} changed, {unchanged} already the sa
 msgid "Importing from Canva…"
 msgstr "Importing from Canva…"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:934
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:941
 msgid "Importing..."
 msgstr "Importing..."
 
@@ -10983,7 +10983,7 @@ msgstr "In use. Publish your page to make it live."
 msgid "In your manager account, open Staff, Time clock, then Tablets."
 msgstr "In your manager account, open Staff, Time clock, then Tablets."
 
-#: app/components/settings/cards/notification-preferences-card.tsx:27
+#: app/components/settings/cards/notification-preferences-card.tsx:28
 msgid "In-App"
 msgstr ""
 
@@ -12614,7 +12614,7 @@ msgstr ""
 msgid "Manage your connected accounts here."
 msgstr ""
 
-#: app/components/settings/cards/notification-preferences-card.tsx:293
+#: app/components/settings/cards/notification-preferences-card.tsx:309
 msgid "Manage your notification settings for different channels and workflows."
 msgstr ""
 
@@ -13548,7 +13548,7 @@ msgstr ""
 msgid "New page"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:992
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:999
 msgid "New Page"
 msgstr ""
 
@@ -14172,12 +14172,12 @@ msgstr ""
 msgid "No other members to share with"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1028
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1035
 msgid "No pages match that search"
 msgstr ""
 
 #: app/components/website/link-inspector.tsx:447
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1002
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1009
 msgid "No pages yet"
 msgstr ""
 
@@ -14962,7 +14962,7 @@ msgstr "Nothing yet."
 msgid "Notice only"
 msgstr "Notice only"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:290
+#: app/components/settings/cards/notification-preferences-card.tsx:306
 msgid "Notification Preferences"
 msgstr ""
 
@@ -14971,11 +14971,11 @@ msgstr ""
 msgid "Notifications"
 msgstr ""
 
-#: app/components/settings/cards/notification-preferences-card.tsx:38
+#: app/components/settings/cards/notification-preferences-card.tsx:40
 msgid "Notifications when someone comments on your notes"
 msgstr ""
 
-#: app/components/settings/cards/notification-preferences-card.tsx:37
+#: app/components/settings/cards/notification-preferences-card.tsx:39
 msgid "Notifications when you are mentioned in a comment"
 msgstr ""
 
@@ -15960,11 +15960,11 @@ msgstr "Ownership: {ownership}"
 #: app/components/workspace-breadcrumb.tsx:83
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:743
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:280
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1040
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1047
 msgid "Page"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:699
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:706
 msgid "Page actions"
 msgstr ""
 
@@ -15987,12 +15987,12 @@ msgstr ""
 #: app/components/workspace-breadcrumb.tsx:56
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:53
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:440
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:975
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:982
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:682
 msgid "Pages"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:910
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:917
 msgid "Pages export file"
 msgstr "Pages export file"
 
@@ -16551,6 +16551,10 @@ msgstr ""
 #: app/components/phone-agent/phone-number-dialogs.tsx:90
 msgid "Phone numbers"
 msgstr "Phone numbers"
+
+#: app/components/settings/cards/notification-preferences-card.tsx:29
+msgid "Phone push"
+msgstr "Phone push"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:477
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:311
@@ -17431,7 +17435,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:430
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:628
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:552
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:728
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:735
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6349
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:837
 msgid "Publish"
@@ -17505,7 +17509,7 @@ msgstr "Publish your website first."
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:546
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:268
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:480
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:682
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:689
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6235
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:136
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:471
@@ -19516,7 +19520,7 @@ msgstr "Schedule sections"
 msgid "Schedule view"
 msgstr "Schedule view"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:41
+#: app/components/settings/cards/notification-preferences-card.tsx:43
 msgid "Schedule: a week was published"
 msgstr "Schedule: a week was published"
 
@@ -19674,7 +19678,7 @@ msgstr "Search or filter to narrow the list."
 msgid "Search or jump to…"
 msgstr "Search or jump to…"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1018
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1025
 msgid "Search pages..."
 msgstr ""
 
@@ -20098,7 +20102,7 @@ msgstr "Send invitations to join the organization workspace."
 msgid "Send it again"
 msgstr "Send it again"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:779
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:786
 msgid "Send its visitors to"
 msgstr "Send its visitors to"
 
@@ -20855,7 +20859,7 @@ msgstr "Single sign-on is switched off, so sign-ins through it are refused."
 msgid "Single sign-on, custom SLA, private support channel, and more."
 msgstr ""
 
-#: app/components/settings/cards/notification-preferences-card.tsx:44
+#: app/components/settings/cards/notification-preferences-card.tsx:46
 msgid "Single sign-on: repeated sign-in failures"
 msgstr "Single sign-on: repeated sign-in failures"
 
@@ -21424,7 +21428,7 @@ msgstr "Stats"
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:514
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:236
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:217
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1046
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1053
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:100
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:122
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:222
@@ -22342,11 +22346,11 @@ msgstr "That email is not valid."
 msgid "That end time has not happened yet."
 msgstr "That end time has not happened yet."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:892
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:899
 msgid "That file has more pages than can be imported at once."
 msgstr "That file has more pages than can be imported at once."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:890
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:897
 msgid "That file is too large."
 msgstr "That file is too large."
 
@@ -22362,7 +22366,7 @@ msgstr "That file is too large. Use a file under 1 MB."
 msgid "That is a subdomain"
 msgstr "That is a subdomain"
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:899
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:906
 msgid "That is not a valid pages export."
 msgstr "That is not a valid pages export."
 
@@ -22899,7 +22903,7 @@ msgstr "The identity provider returned an error or could not be reached."
 msgid "The identity provider sent back a response that could not be read."
 msgstr "The identity provider sent back a response that could not be read."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:888
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:895
 msgid "The import did not finish. Check your connection and try again."
 msgstr "The import did not finish. Check your connection and try again."
 
@@ -23575,7 +23579,7 @@ msgstr "This account can look but not change jobs."
 msgid "This account is no longer connected. Connect it again, then retry."
 msgstr "This account is no longer connected. Connect it again, then retry."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:770
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:777
 msgid "This action cannot be undone. Are you sure you want to delete \"{pageTitle}\"?"
 msgstr ""
 
@@ -24355,11 +24359,11 @@ msgstr "Time clock"
 msgid "Time clock sections"
 msgstr "Time clock sections"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:39
+#: app/components/settings/cards/notification-preferences-card.tsx:41
 msgid "Time clock: someone has not clocked in or forgot to clock out"
 msgstr "Time clock: someone has not clocked in or forgot to clock out"
 
-#: app/components/settings/cards/notification-preferences-card.tsx:40
+#: app/components/settings/cards/notification-preferences-card.tsx:42
 msgid "Time clock: someone is close to overtime or has reached it"
 msgstr "Time clock: someone is close to overtime or has reached it"
 
@@ -24863,7 +24867,7 @@ msgstr "Try a different name or clear your search."
 msgid "Try a different search or clear the filters."
 msgstr "Try a different search or clear the filters."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1030
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1037
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:901
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1090
 msgid "Try a different search term or clear the search."
@@ -25283,7 +25287,7 @@ msgstr "Unpaid time off"
 
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:652
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:550
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:743
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:750
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6406
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:835
 msgid "Unpublish"
@@ -25426,7 +25430,7 @@ msgstr ""
 
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:636
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:220
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1049
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1056
 msgid "Updated"
 msgstr ""
 
@@ -26298,7 +26302,7 @@ msgstr "Warnings do not stop you from saving or publishing."
 msgid "Watch it, then accept it to use it on your site. Your current hero stays until you do."
 msgstr "Watch it, then accept it to use it on your site. Your current hero stays until you do."
 
-#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:807
+#: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:814
 msgid "We add a permanent redirect so links and search results keep working."
 msgstr "We add a permanent redirect so links and search results keep working."
 
@@ -26707,7 +26711,7 @@ msgstr "Website & Publishing"
 msgid "Website editor, announcements, and public pages."
 msgstr "Website editor, announcements, and public pages."
 
-#: app/components/settings/cards/notification-preferences-card.tsx:43
+#: app/components/settings/cards/notification-preferences-card.tsx:45
 msgid "Website forms: a form got a new response"
 msgstr "Website forms: a form got a new response"
 

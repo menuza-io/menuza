@@ -19,12 +19,14 @@ import { HoneypotInputs } from 'remix-utils/honeypot/react'
 const channelIcons: Record<string, IconName> = {
 	email: 'mail',
 	inApp: 'bell',
+	push: 'smartphone',
 }
 
 function getChannelLabel(channel: string, _: (msg: any) => string): string {
 	const labels: Record<string, any> = {
 		email: msg`Email`,
 		inApp: msg`In-App`,
+		push: msg`Phone push`,
 	}
 	return _(labels[channel]) || channel
 }
@@ -54,7 +56,16 @@ type Preference = {
 	workflow: string
 	email: boolean
 	inApp: boolean
+	push: boolean
 }
+
+// Workflows whose notifications also go to the operator phone app.
+const PUSH_WORKFLOWS = new Set([
+	'comment-mention-workflow',
+	'note-comment-workflow',
+	'form-response-workflow',
+	'sso-failure-workflow',
+])
 
 // Workflows configuration
 const workflows = [
@@ -136,7 +147,9 @@ function ChannelSwitchList({
 	disabled,
 }: ChannelSwitchListProps) {
 	const { _ } = useLingui()
-	const channels = ['email', 'inApp'] as const
+	const channels = PUSH_WORKFLOWS.has(preference.workflow)
+		? (['email', 'inApp', 'push'] as const)
+		: (['email', 'inApp'] as const)
 	return (
 		<div className="grid gap-1 sm:pl-4">
 			{channels.map((channel) => (
@@ -191,7 +204,8 @@ function WorkflowPreferenceRow({
 	// Optimistic UI updates
 	const pref = { ...serverPref }
 	if (isUpdating && fetcher.formData) {
-		const formChannel = fetcher.formData.get('channel') as 'email' | 'inApp'
+		const formChannel = fetcher.formData.get('channel') as
+			'email' | 'inApp' | 'push'
 		const formEnabled = fetcher.formData.get('enabled') === 'true'
 		if (formChannel) {
 			pref[formChannel] = formEnabled
@@ -280,7 +294,9 @@ export function NotificationPreferencesCard({
 
 	const getPreference = (workflowId: string): Preference => {
 		const pref = preferences.find((p) => p.workflow === workflowId)
-		return pref || { workflow: workflowId, email: true, inApp: true }
+		return (
+			pref || { workflow: workflowId, email: true, inApp: true, push: true }
+		)
 	}
 
 	return (

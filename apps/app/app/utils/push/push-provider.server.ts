@@ -30,13 +30,22 @@ export type OperatorPushTicket =
 			retryable: boolean
 	  }
 
+export type OperatorPushReceipt = {
+	ticketId: string
+	status: 'delivered' | 'invalid_token' | 'error'
+}
+
 export interface OperatorPushProvider {
 	readonly name: string
 	send(messages: OperatorPushMessage[]): Promise<OperatorPushTicket[]>
+	/** Receipts for earlier tickets; ids the service does not know are omitted. */
+	receipts(ticketIds: string[]): Promise<OperatorPushReceipt[]>
 }
 
 const EXPO_SEND = 'https://exp.host/--/api/v2/push/send'
+const EXPO_RECEIPTS = 'https://exp.host/--/api/v2/push/getReceipts'
 const EXPO_BATCH = 100
+const EXPO_RECEIPT_BATCH = 1000
 const TIMEOUT_MS = 8_000
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
@@ -135,6 +144,49 @@ export class ExpoOperatorPushProvider implements OperatorPushProvider {
 		}
 		return out
 	}
+	async receipts(ticketIds: string[]): Promise<OperatorPushReceipt[]> {
+		const fetchImpl = this.options.fetchImpl ?? fetch
+		const out: OperatorPushReceipt[] = []
+		for (let start = 0; start < ticketIds.length; start += EXPO_RECEIPT_BATCH) {
+			const ids = ticketIds.slice(start, start + EXPO_RECEIPT_BATCH)
+			try {
+				const response = await fetchImpl(EXPO_RECEIPTS, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						Accept: 'application/json',
+						...(this.options.accessToken
+							? { Authorization: `Bearer ${this.options.accessToken}` }
+							: {}),
+					},
+					body: JSON.stringify({ ids }),
+					redirect: 'manual',
+					signal: AbortSignal.timeout(TIMEOUT_MS),
+				})
+				if (!response.ok) continue
+				const json = (await response.json()) as {
+					data?: Record<
+						string,
+						{ status?: string; details?: { error?: string } }
+					>
+				} | null
+				const data = json?.data
+				if (!data || typeof data !== 'object') continue
+				for (const [ticketId, receipt] of Object.entries(data)) {
+					if (receipt?.status === 'ok') {
+						out.push({ ticketId, status: 'delivered' })
+					} else if (receipt?.details?.error === 'DeviceNotRegistered') {
+						out.push({ ticketId, status: 'invalid_token' })
+					} else {
+						out.push({ ticketId, status: 'error' })
+					}
+				}
+			} catch {
+				// Unread receipts stay unchecked and are read on the next run.
+			}
+		}
+		return out
+	}
 }
 
 /** In-memory emulator: records what it was asked to send. */
@@ -143,6 +195,9 @@ export class MockOperatorPushProvider implements OperatorPushProvider {
 	readonly sent: OperatorPushMessage[] = []
 	/** Tokens that answer `invalid_token`, to exercise device cleanup. */
 	readonly invalidTokens = new Set<string>()
+	/** Tokens whose receipt reports DeviceNotRegistered. */
+	readonly staleTokens = new Set<string>()
+	private readonly ticketTokens = new Map<string, string>()
 
 	async send(messages: OperatorPushMessage[]): Promise<OperatorPushTicket[]> {
 		this.sent.push(...messages)
@@ -150,12 +205,21 @@ export class MockOperatorPushProvider implements OperatorPushProvider {
 			if (this.invalidTokens.has(message.token)) {
 				return { messageId: message.messageId, status: 'invalid_token' }
 			}
-			return {
-				messageId: message.messageId,
-				status: 'ok',
-				ticketId: `mock-ticket-${message.messageId}`,
-			}
+			const ticketId = `mock-ticket-${message.messageId}`
+			this.ticketTokens.set(ticketId, message.token)
+			return { messageId: message.messageId, status: 'ok', ticketId }
 		})
+	}
+
+	async receipts(ticketIds: string[]): Promise<OperatorPushReceipt[]> {
+		return ticketIds
+			.filter((id) => this.ticketTokens.has(id))
+			.map((ticketId) => ({
+				ticketId,
+				status: this.staleTokens.has(this.ticketTokens.get(ticketId)!)
+					? ('invalid_token' as const)
+					: ('delivered' as const),
+			}))
 	}
 }
 

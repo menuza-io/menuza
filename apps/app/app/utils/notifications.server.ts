@@ -12,6 +12,7 @@ import { sendEmail, MentionEmail, CommentEmail } from '@repo/email'
 import { extractMentions, resolveMentionsToUserIds } from '@repo/notifications'
 
 import { sanitizeTextContent } from '#app/utils/content-sanitization.server.ts'
+import { pushNotification } from '#app/utils/push/notify.server.ts'
 
 const appUrl = process.env.BASE_URL
 invariant(appUrl, 'BASE_URL is required')
@@ -134,7 +135,7 @@ export async function notifyCommentMentions({
 
 			if (inAppEnabled) {
 				// 1. Save notification to DB using upsert to enforce uniqueness
-				await db
+				const [written] = await db
 					.insert(Notification)
 					.values({
 						userId,
@@ -157,7 +158,17 @@ export async function notifyCommentMentions({
 							updatedAt: new Date(),
 						},
 					})
+					.returning({ id: Notification.id })
 
+				if (written) {
+					await pushNotification({
+						userId,
+						organizationId,
+						kind: 'mention',
+						notificationId: written.id,
+						url: `/${organizationSlug}/notes/${noteId}`,
+					})
+				}
 				// Broadcast event logic moved to database polling in stream.tsx
 			}
 
@@ -245,7 +256,7 @@ export async function notifyNoteOwner({
 
 		if (inAppEnabled) {
 			// 1. Save notification to DB using upsert to enforce uniqueness
-			await db
+			const [written] = await db
 				.insert(Notification)
 				.values({
 					userId: noteOwnerId,
@@ -268,7 +279,17 @@ export async function notifyNoteOwner({
 						updatedAt: new Date(),
 					},
 				})
+				.returning({ id: Notification.id })
 
+			if (written) {
+				await pushNotification({
+					userId: noteOwnerId,
+					organizationId,
+					kind: 'comment',
+					notificationId: written.id,
+					url: `/${organizationSlug}/notes/${noteId}`,
+				})
+			}
 			// Broadcast event logic moved to database polling in stream.tsx
 		}
 
