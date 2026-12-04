@@ -17,6 +17,10 @@ msgstr ""
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
 
+#: components/shell/update-gate.tsx:57
+msgid "A new version of the app is available."
+msgstr "Hay una nueva versión de la app disponible."
+
 #: components/auth/connect-site-screen.tsx:24
 msgid "acme or acme.example.com"
 msgstr "acme o acme.example.com"
@@ -44,6 +48,10 @@ msgstr "Continuar"
 #: components/profile/profile-screen.tsx:132
 msgid "DD"
 msgstr "DD"
+
+#: components/shell/update-gate.tsx:62
+msgid "Dismiss"
+msgstr "Cerrar"
 
 #: components/profile/profile-screen.tsx:107
 msgid "Email"
@@ -115,6 +123,10 @@ msgstr "Nombre"
 msgid "Network error. Please try again."
 msgstr "Error de red. Inténtalo de nuevo."
 
+#: components/shell/update-gate.tsx:101
+msgid "Open the App Store or Google Play and update the app."
+msgstr "Abre App Store o Google Play y actualiza la app."
+
 #: components/profile/profile-screen.tsx:143
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "Opcional. Solo guardamos el mes y el día, nunca el año."
@@ -123,6 +135,10 @@ msgstr "Opcional. Solo guardamos el mes y el día, nunca el año."
 #: components/profile/profile-screen.tsx:147
 msgid "Phone number"
 msgstr "Número de teléfono"
+
+#: components/shell/update-gate.tsx:89
+msgid "Please update the app"
+msgstr "Actualiza la app"
 
 #: app/(tabs)/_layout.tsx:39
 msgid "Profile"
@@ -184,6 +200,10 @@ msgstr "El servicio no está disponible ahora. Inténtalo más tarde."
 msgid "This site isn't available in this app yet."
 msgstr "Este sitio aún no está disponible en esta aplicación."
 
+#: components/shell/update-gate.tsx:93
+msgid "This version is no longer supported. Update to keep using the app."
+msgstr "Esta versión ya no es compatible. Actualiza para seguir usando la app."
+
 #: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "Demasiados intentos. Inténtalo más tarde."
@@ -192,6 +212,11 @@ msgstr "Demasiados intentos. Inténtalo más tarde."
 #: components/ui/error-message.tsx:28
 msgid "Try again"
 msgstr "Intentar de nuevo"
+
+#: components/shell/update-gate.tsx:54
+#: components/shell/update-gate.tsx:97
+msgid "Update"
+msgstr "Actualizar"
 
 #: components/profile/profile-screen.tsx:95
 msgid "Update your basic details below."

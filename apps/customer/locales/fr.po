@@ -17,6 +17,10 @@ msgstr ""
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
 
+#: components/shell/update-gate.tsx:57
+msgid "A new version of the app is available."
+msgstr "Une nouvelle version de l'application est disponible."
+
 #: components/auth/connect-site-screen.tsx:24
 msgid "acme or acme.example.com"
 msgstr "acme ou acme.example.com"
@@ -44,6 +48,10 @@ msgstr "Continuer"
 #: components/profile/profile-screen.tsx:132
 msgid "DD"
 msgstr "JJ"
+
+#: components/shell/update-gate.tsx:62
+msgid "Dismiss"
+msgstr "Fermer"
 
 #: components/profile/profile-screen.tsx:107
 msgid "Email"
@@ -115,6 +123,10 @@ msgstr "Nom"
 msgid "Network error. Please try again."
 msgstr "Erreur réseau. Veuillez réessayer."
 
+#: components/shell/update-gate.tsx:101
+msgid "Open the App Store or Google Play and update the app."
+msgstr "Ouvrez l'App Store ou Google Play et mettez l'application à jour."
+
 #: components/profile/profile-screen.tsx:143
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "Facultatif. Nous ne gardons que le mois et le jour, jamais l’année."
@@ -123,6 +135,10 @@ msgstr "Facultatif. Nous ne gardons que le mois et le jour, jamais l’année."
 #: components/profile/profile-screen.tsx:147
 msgid "Phone number"
 msgstr "Numéro de téléphone"
+
+#: components/shell/update-gate.tsx:89
+msgid "Please update the app"
+msgstr "Veuillez mettre à jour l'application"
 
 #: app/(tabs)/_layout.tsx:39
 msgid "Profile"
@@ -184,6 +200,10 @@ msgstr "Le service est indisponible pour le moment. Veuillez réessayer plus tar
 msgid "This site isn't available in this app yet."
 msgstr "Ce site n'est pas encore disponible dans cette application."
 
+#: components/shell/update-gate.tsx:93
+msgid "This version is no longer supported. Update to keep using the app."
+msgstr "Cette version n'est plus prise en charge. Mettez à jour pour continuer à utiliser l'application."
+
 #: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "Trop de tentatives. Veuillez réessayer plus tard."
@@ -192,6 +212,11 @@ msgstr "Trop de tentatives. Veuillez réessayer plus tard."
 #: components/ui/error-message.tsx:28
 msgid "Try again"
 msgstr "Réessayer"
+
+#: components/shell/update-gate.tsx:54
+#: components/shell/update-gate.tsx:97
+msgid "Update"
+msgstr "Mettre à jour"
 
 #: components/profile/profile-screen.tsx:95
 msgid "Update your basic details below."

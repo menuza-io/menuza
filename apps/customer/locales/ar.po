@@ -17,6 +17,10 @@ msgstr ""
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
 
+#: components/shell/update-gate.tsx:57
+msgid "A new version of the app is available."
+msgstr "يتوفر إصدار جديد من التطبيق."
+
 #: components/auth/connect-site-screen.tsx:24
 msgid "acme or acme.example.com"
 msgstr "acme أو acme.example.com"
@@ -44,6 +48,10 @@ msgstr "متابعة"
 #: components/profile/profile-screen.tsx:132
 msgid "DD"
 msgstr "يي"
+
+#: components/shell/update-gate.tsx:62
+msgid "Dismiss"
+msgstr "إغلاق"
 
 #: components/profile/profile-screen.tsx:107
 msgid "Email"
@@ -115,6 +123,10 @@ msgstr "الاسم"
 msgid "Network error. Please try again."
 msgstr "خطأ في الشبكة. يرجى المحاولة مرة أخرى."
 
+#: components/shell/update-gate.tsx:101
+msgid "Open the App Store or Google Play and update the app."
+msgstr "افتح App Store أو Google Play وحدّث التطبيق."
+
 #: components/profile/profile-screen.tsx:143
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "اختياري. نحتفظ بالشهر واليوم فقط، وليس السنة أبدًا."
@@ -123,6 +135,10 @@ msgstr "اختياري. نحتفظ بالشهر واليوم فقط، وليس �
 #: components/profile/profile-screen.tsx:147
 msgid "Phone number"
 msgstr "رقم الهاتف"
+
+#: components/shell/update-gate.tsx:89
+msgid "Please update the app"
+msgstr "يرجى تحديث التطبيق"
 
 #: app/(tabs)/_layout.tsx:39
 msgid "Profile"
@@ -184,6 +200,10 @@ msgstr "الخدمة غير متاحة حاليًا. يرجى المحاولة �
 msgid "This site isn't available in this app yet."
 msgstr "هذا الموقع غير متاح في هذا التطبيق بعد."
 
+#: components/shell/update-gate.tsx:93
+msgid "This version is no longer supported. Update to keep using the app."
+msgstr "لم يعد هذا الإصدار مدعومًا. حدّث التطبيق لمواصلة استخدامه."
+
 #: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقًا."
@@ -192,6 +212,11 @@ msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقً
 #: components/ui/error-message.tsx:28
 msgid "Try again"
 msgstr "حاول مرة أخرى"
+
+#: components/shell/update-gate.tsx:54
+#: components/shell/update-gate.tsx:97
+msgid "Update"
+msgstr "تحديث"
 
 #: components/profile/profile-screen.tsx:95
 msgid "Update your basic details below."

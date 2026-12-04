@@ -7,6 +7,7 @@ import { useApplySiteTheme } from '../../lib/theme/use-site-theme'
 import { useThemePalette } from '../../lib/theme/use-theme-palette'
 import { ThemedStatusBar } from '../ui'
 import { AppShell } from './app-shell'
+import { UpdateGate } from './update-gate'
 
 /**
  * Everything between the store and the navigator: the active catalog, the
@@ -21,7 +22,9 @@ export function AppRoot({ children }: { children: ReactNode }) {
 		<I18nProvider i18n={i18n}>
 			<LayoutDirection rtl={language.isRtl}>
 				<ThemedStatusBar scheme={palette.scheme} />
-				<AppShell>{children}</AppShell>
+				<UpdateGate>
+					<AppShell>{children}</AppShell>
+				</UpdateGate>
 			</LayoutDirection>
 		</I18nProvider>
 	)

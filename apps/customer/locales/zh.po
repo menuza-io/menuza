@@ -17,6 +17,10 @@ msgstr ""
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
 
+#: components/shell/update-gate.tsx:57
+msgid "A new version of the app is available."
+msgstr "应用有新版本可用。"
+
 #: components/auth/connect-site-screen.tsx:24
 msgid "acme or acme.example.com"
 msgstr "acme 或 acme.example.com"
@@ -44,6 +48,10 @@ msgstr "继续"
 #: components/profile/profile-screen.tsx:132
 msgid "DD"
 msgstr "日"
+
+#: components/shell/update-gate.tsx:62
+msgid "Dismiss"
+msgstr "关闭"
 
 #: components/profile/profile-screen.tsx:107
 msgid "Email"
@@ -115,6 +123,10 @@ msgstr "姓名"
 msgid "Network error. Please try again."
 msgstr "网络错误，请重试。"
 
+#: components/shell/update-gate.tsx:101
+msgid "Open the App Store or Google Play and update the app."
+msgstr "请打开 App Store 或 Google Play 更新应用。"
+
 #: components/profile/profile-screen.tsx:143
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "选填。我们只保存月份和日期，从不保存年份。"
@@ -123,6 +135,10 @@ msgstr "选填。我们只保存月份和日期，从不保存年份。"
 #: components/profile/profile-screen.tsx:147
 msgid "Phone number"
 msgstr "手机号码"
+
+#: components/shell/update-gate.tsx:89
+msgid "Please update the app"
+msgstr "请更新应用"
 
 #: app/(tabs)/_layout.tsx:39
 msgid "Profile"
@@ -184,6 +200,10 @@ msgstr "服务暂时不可用，请稍后重试。"
 msgid "This site isn't available in this app yet."
 msgstr "此网站暂不支持在本应用中使用。"
 
+#: components/shell/update-gate.tsx:93
+msgid "This version is no longer supported. Update to keep using the app."
+msgstr "此版本已不再受支持。请更新以继续使用应用。"
+
 #: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "尝试次数过多，请稍后重试。"
@@ -192,6 +212,11 @@ msgstr "尝试次数过多，请稍后重试。"
 #: components/ui/error-message.tsx:28
 msgid "Try again"
 msgstr "重试"
+
+#: components/shell/update-gate.tsx:54
+#: components/shell/update-gate.tsx:97
+msgid "Update"
+msgstr "更新"
 
 #: components/profile/profile-screen.tsx:95
 msgid "Update your basic details below."
