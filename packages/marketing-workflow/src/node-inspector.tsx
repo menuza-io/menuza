@@ -34,6 +34,8 @@ interface NodeInspectorProps {
 	emailDesignerHeaderExtras?: ReactNode
 	/** Content inset for the email designer (e.g. a docked AI panel). */
 	emailDesignerContentClassName?: string
+	/** Where saved email templates live; turns on the designer's Templates dialog. */
+	emailTemplatesEndpoint?: string
 	className?: string
 }
 
@@ -57,6 +59,7 @@ export function NodeInspector({
 	errors = [],
 	emailDesignerHeaderExtras,
 	emailDesignerContentClassName,
+	emailTemplatesEndpoint,
 	className,
 }: NodeInspectorProps) {
 	const { _ } = useLingui()
@@ -377,6 +380,7 @@ export function NodeInspector({
 								title={_(msg`Email design`)}
 								subject={data.subject ?? ''}
 								headerExtras={emailDesignerHeaderExtras}
+								templatesEndpoint={emailTemplatesEndpoint}
 								// eslint-disable-next-line shadcn/require-static-classes -- callers forward a static content inset
 								contentClassName={emailDesignerContentClassName}
 								onSave={(blocks) => onSaveNodeData(node.id, { blocks })}

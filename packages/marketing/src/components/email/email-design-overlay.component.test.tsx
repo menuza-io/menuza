@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
-import { type EmailBlock } from '@repo/common/email-blocks'
+import {
+	getDefaultEmailBlock,
+	type EmailBlock,
+} from '@repo/common/email-blocks'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
@@ -22,10 +25,12 @@ function Harness({
 	initialBlocks,
 	onSave,
 	onOpenChange,
+	templatesEndpoint,
 }: {
 	initialBlocks: EmailBlock[]
 	onSave: (blocks: EmailBlock[]) => void
 	onOpenChange?: (open: boolean) => void
+	templatesEndpoint?: string
 }) {
 	const [open, setOpen] = useState(true)
 	return (
@@ -42,6 +47,7 @@ function Harness({
 				initialBlocks={initialBlocks}
 				subject="Welcome aboard"
 				onSave={onSave}
+				templatesEndpoint={templatesEndpoint}
 			/>
 		</I18nProvider>
 	)
@@ -171,5 +177,24 @@ describe('EmailDesignOverlay', () => {
 		await waitFor(() => expect(overlay()).toBeInTheDocument())
 		// Draft reset to the seed, so there is nothing to save again.
 		await waitFor(() => expect(saveButton()).toBeDisabled())
+	})
+
+	it('offers the saved-templates dialog only when given an endpoint', async () => {
+		const blocks = [getDefaultEmailBlock('heading')]
+		const { unmount } = render(
+			<Harness initialBlocks={blocks} onSave={() => {}} />,
+		)
+		expect(screen.queryByRole('button', { name: 'Templates' })).toBeNull()
+		unmount()
+		render(
+			<Harness
+				initialBlocks={blocks}
+				onSave={() => {}}
+				templatesEndpoint="/org/marketing/templates/designer"
+			/>,
+		)
+		expect(
+			await screen.findByRole('button', { name: 'Templates' }),
+		).toBeTruthy()
 	})
 })

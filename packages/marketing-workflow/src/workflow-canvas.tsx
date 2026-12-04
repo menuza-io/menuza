@@ -64,6 +64,8 @@ interface WorkflowCanvasProps {
 	journeyStatus: JourneyStatus
 	/** Extra controls rendered in the toolbar (e.g. the app's AI toggle). */
 	headerExtras?: ReactNode
+	/** Where saved email templates live; turns on the Templates dialog. */
+	emailTemplatesEndpoint?: string
 	/** Inset the canvas so the app's docked AI panel doesn't cover it. */
 	reserveAiPanelWidth?: boolean
 	onSave: (graph: WorkflowGraph, name: string) => Promise<void> | void
@@ -81,6 +83,7 @@ function WorkflowCanvasInner({
 	journeyName: initialName,
 	journeyStatus,
 	headerExtras,
+	emailTemplatesEndpoint,
 	reserveAiPanelWidth,
 	onSave,
 	onPublish,
@@ -302,6 +305,7 @@ function WorkflowCanvasInner({
 								onClose={() => setSelectedNodeId(null)}
 								errors={validation.nodeErrors[selectedNode.id] || []}
 								emailDesignerHeaderExtras={headerExtras}
+								emailTemplatesEndpoint={emailTemplatesEndpoint}
 								emailDesignerContentClassName={
 									// Docked AI panel (420px) + the same 8px gutter the
 									// designer's own sections use.
