@@ -43,6 +43,8 @@ type TenantFile = {
 	useTls?: boolean
 	iconBackground?: string
 	site?: { slug?: string; host?: string; origin?: string }
+	/** Expo (EAS) project id: push tokens are issued for it. */
+	easProjectId?: string
 }
 
 const TENANT_SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/
@@ -230,6 +232,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 		plugins: [
 			'expo-router',
 			'expo-status-bar',
+			'expo-notifications',
 			['expo-secure-store', { configureAndroidBackup: true }],
 			[
 				'expo-localization',
@@ -245,6 +248,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 		extra: {
 			...config.extra,
 			customer: extra,
+			...(text(tenant?.easProjectId)
+				? { eas: { projectId: text(tenant?.easProjectId) } }
+				: {}),
 		},
 	}
 }

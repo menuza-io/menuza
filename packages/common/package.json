@@ -263,6 +263,11 @@
       "import": "./src/site-embeds.ts",
       "default": "./src/site-embeds.ts"
     },
+    "./expo-push": {
+      "types": "./src/expo-push.ts",
+      "import": "./src/expo-push.ts",
+      "default": "./src/expo-push.ts"
+    },
     "./push": {
       "types": "./src/push.ts",
       "import": "./src/push.ts",

@@ -17,7 +17,7 @@ msgstr ""
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
 
-#: components/shell/update-gate.tsx:57
+#: components/shell/update-gate.tsx:59
 msgid "A new version of the app is available."
 msgstr "Hay una nueva versión de la app disponible."
 
@@ -25,11 +25,11 @@ msgstr "Hay una nueva versión de la app disponible."
 msgid "acme or acme.example.com"
 msgstr "acme o acme.example.com"
 
-#: components/profile/profile-screen.tsx:131
+#: components/profile/profile-screen.tsx:145
 msgid "Birthday day"
 msgstr "Día de nacimiento"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:135
 msgid "Birthday month"
 msgstr "Mes de nacimiento"
 
@@ -45,15 +45,15 @@ msgstr "Conéctate a tu sitio"
 msgid "Continue"
 msgstr "Continuar"
 
-#: components/profile/profile-screen.tsx:132
+#: components/profile/profile-screen.tsx:146
 msgid "DD"
 msgstr "DD"
 
-#: components/shell/update-gate.tsx:62
+#: components/shell/update-gate.tsx:64
 msgid "Dismiss"
 msgstr "Cerrar"
 
-#: components/profile/profile-screen.tsx:107
+#: components/profile/profile-screen.tsx:121
 msgid "Email"
 msgstr "Correo electrónico"
 
@@ -69,7 +69,7 @@ msgstr "Introduce un correo electrónico válido."
 msgid "Enter a valid phone number."
 msgstr "Introduce un número de teléfono válido."
 
-#: components/profile/profile-screen.tsx:142
+#: components/profile/profile-screen.tsx:156
 msgid "Enter both a month and a day, or leave both empty."
 msgstr "Introduce mes y día, o deja ambos vacíos."
 
@@ -89,12 +89,16 @@ msgstr "Introduce tu número de teléfono. Te enviaremos un código de verificac
 msgid "Enter your site address to load its branding."
 msgstr "Introduce la dirección de tu sitio para cargar su imagen de marca."
 
+#: components/profile/notifications-card.tsx:45
+msgid "Get updates from this business on this phone."
+msgstr "Recibe novedades de este negocio en este teléfono."
+
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:99
+#: components/profile/profile-screen.tsx:113
 msgid "Jane Doe"
 msgstr "Ana García"
 
-#: components/profile/profile-screen.tsx:194
+#: components/profile/profile-screen.tsx:210
 msgid "Language"
 msgstr "Idioma"
 
@@ -102,7 +106,7 @@ msgstr "Idioma"
 msgid "Learn more"
 msgstr "Más información"
 
-#: components/profile/profile-screen.tsx:76
+#: components/profile/profile-screen.tsx:79
 msgid "Loading your profile…"
 msgstr "Cargando tu perfil…"
 
@@ -110,12 +114,12 @@ msgstr "Cargando tu perfil…"
 msgid "Loading…"
 msgstr "Cargando…"
 
-#: components/profile/profile-screen.tsx:122
+#: components/profile/profile-screen.tsx:136
 msgid "MM"
 msgstr "MM"
 
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:98
+#: components/profile/profile-screen.tsx:112
 msgid "Name"
 msgstr "Nombre"
 
@@ -123,32 +127,41 @@ msgstr "Nombre"
 msgid "Network error. Please try again."
 msgstr "Error de red. Inténtalo de nuevo."
 
-#: components/shell/update-gate.tsx:101
+#: components/profile/notifications-card.tsx:25
+#: components/profile/notifications-card.tsx:42
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#: components/profile/notifications-card.tsx:60
+msgid "Notifications are off for this app. Turn them on in your phone's settings."
+msgstr "Las notificaciones están desactivadas para esta app. Actívalas en los ajustes de tu teléfono."
+
+#: components/shell/update-gate.tsx:104
 msgid "Open the App Store or Google Play and update the app."
 msgstr "Abre App Store o Google Play y actualiza la app."
 
-#: components/profile/profile-screen.tsx:143
+#: components/profile/profile-screen.tsx:157
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "Opcional. Solo guardamos el mes y el día, nunca el año."
 
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:147
+#: components/profile/profile-screen.tsx:161
 msgid "Phone number"
 msgstr "Número de teléfono"
 
-#: components/shell/update-gate.tsx:89
+#: components/shell/update-gate.tsx:92
 msgid "Please update the app"
 msgstr "Actualiza la app"
 
-#: app/(tabs)/_layout.tsx:39
+#: app/(tabs)/_layout.tsx:42
 msgid "Profile"
 msgstr "Perfil"
 
-#: components/profile/profile-screen.tsx:155
+#: components/profile/profile-screen.tsx:169
 msgid "Profile saved."
 msgstr "Perfil guardado."
 
-#: components/profile/profile-screen.tsx:159
+#: components/profile/profile-screen.tsx:173
 msgid "Save changes"
 msgstr "Guardar cambios"
 
@@ -160,11 +173,15 @@ msgstr "Enviar un código nuevo"
 msgid "Send code"
 msgstr "Enviar código"
 
+#: components/profile/notifications-card.tsx:52
+msgid "Send me offers and news"
+msgstr "Envíame ofertas y novedades"
+
 #: components/auth/login-screen.tsx:20
 msgid "Sign in"
 msgstr "Iniciar sesión"
 
-#: components/profile/profile-screen.tsx:166
+#: components/profile/profile-screen.tsx:182
 msgid "Sign out"
 msgstr "Cerrar sesión"
 
@@ -176,7 +193,7 @@ msgstr "Dirección del sitio"
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Inténtalo de nuevo."
 
-#: components/profile/profile-screen.tsx:184
+#: components/profile/profile-screen.tsx:200
 msgid "System default"
 msgstr "Predeterminado del sistema"
 
@@ -200,7 +217,7 @@ msgstr "El servicio no está disponible ahora. Inténtalo más tarde."
 msgid "This site isn't available in this app yet."
 msgstr "Este sitio aún no está disponible en esta aplicación."
 
-#: components/shell/update-gate.tsx:93
+#: components/shell/update-gate.tsx:96
 msgid "This version is no longer supported. Update to keep using the app."
 msgstr "Esta versión ya no es compatible. Actualiza para seguir usando la app."
 
@@ -209,16 +226,21 @@ msgid "Too many attempts. Please try again later."
 msgstr "Demasiados intentos. Inténtalo más tarde."
 
 #: components/auth/site-unavailable-screen.tsx:26
+#: components/profile/notifications-card.tsx:31
 #: components/ui/error-message.tsx:28
 msgid "Try again"
 msgstr "Intentar de nuevo"
 
-#: components/shell/update-gate.tsx:54
-#: components/shell/update-gate.tsx:97
+#: components/profile/notifications-card.tsx:64
+msgid "Turn on notifications"
+msgstr "Activar notificaciones"
+
+#: components/shell/update-gate.tsx:56
+#: components/shell/update-gate.tsx:100
 msgid "Update"
 msgstr "Actualizar"
 
-#: components/profile/profile-screen.tsx:95
+#: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."
 msgstr "Actualiza tus datos básicos a continuación."
 
@@ -227,7 +249,7 @@ msgid "Use a different number"
 msgstr "Usar otro número"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:170
+#: components/profile/profile-screen.tsx:186
 msgid "Use a different site"
 msgstr "Usar otro sitio"
 
@@ -243,6 +265,10 @@ msgstr "Verificar"
 msgid "We couldn't find that site. Check the address and try again."
 msgstr "No encontramos ese sitio. Revisa la dirección e inténtalo de nuevo."
 
+#: components/profile/notifications-card.tsx:28
+msgid "We couldn't load your notification settings."
+msgstr "No pudimos cargar tus ajustes de notificaciones."
+
 #: components/auth/verify-screen.tsx:40
 msgid "We sent a 6-digit code to {phone}."
 msgstr "Enviamos un código de 6 dígitos a {phone}."
@@ -255,11 +281,11 @@ msgstr "Te enviamos un código nuevo."
 msgid "Your name"
 msgstr "Tu nombre"
 
-#: components/profile/profile-screen.tsx:150
+#: components/profile/profile-screen.tsx:164
 msgid "Your phone number can't be changed here."
 msgstr "Tu número de teléfono no se puede cambiar aquí."
 
-#: components/profile/profile-screen.tsx:93
+#: components/profile/profile-screen.tsx:107
 msgid "Your profile"
 msgstr "Tu perfil"
 

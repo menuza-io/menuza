@@ -17,7 +17,7 @@ msgstr ""
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
 
-#: components/shell/update-gate.tsx:57
+#: components/shell/update-gate.tsx:59
 msgid "A new version of the app is available."
 msgstr "يتوفر إصدار جديد من التطبيق."
 
@@ -25,11 +25,11 @@ msgstr "يتوفر إصدار جديد من التطبيق."
 msgid "acme or acme.example.com"
 msgstr "acme أو acme.example.com"
 
-#: components/profile/profile-screen.tsx:131
+#: components/profile/profile-screen.tsx:145
 msgid "Birthday day"
 msgstr "يوم الميلاد"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:135
 msgid "Birthday month"
 msgstr "شهر الميلاد"
 
@@ -45,15 +45,15 @@ msgstr "اتصل بموقعك"
 msgid "Continue"
 msgstr "متابعة"
 
-#: components/profile/profile-screen.tsx:132
+#: components/profile/profile-screen.tsx:146
 msgid "DD"
 msgstr "يي"
 
-#: components/shell/update-gate.tsx:62
+#: components/shell/update-gate.tsx:64
 msgid "Dismiss"
 msgstr "إغلاق"
 
-#: components/profile/profile-screen.tsx:107
+#: components/profile/profile-screen.tsx:121
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
@@ -69,7 +69,7 @@ msgstr "أدخل عنوان بريد إلكتروني صالحًا."
 msgid "Enter a valid phone number."
 msgstr "أدخل رقم هاتف صالحًا."
 
-#: components/profile/profile-screen.tsx:142
+#: components/profile/profile-screen.tsx:156
 msgid "Enter both a month and a day, or leave both empty."
 msgstr "أدخل الشهر واليوم معًا، أو اتركهما فارغين."
 
@@ -89,12 +89,16 @@ msgstr "أدخل رقم هاتفك. سنرسل إليك رمز تحقق."
 msgid "Enter your site address to load its branding."
 msgstr "أدخل عنوان موقعك لتحميل هويته."
 
+#: components/profile/notifications-card.tsx:45
+msgid "Get updates from this business on this phone."
+msgstr "احصل على تحديثات من هذه الشركة على هذا الهاتف."
+
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:99
+#: components/profile/profile-screen.tsx:113
 msgid "Jane Doe"
 msgstr "سارة أحمد"
 
-#: components/profile/profile-screen.tsx:194
+#: components/profile/profile-screen.tsx:210
 msgid "Language"
 msgstr "اللغة"
 
@@ -102,7 +106,7 @@ msgstr "اللغة"
 msgid "Learn more"
 msgstr "اعرف المزيد"
 
-#: components/profile/profile-screen.tsx:76
+#: components/profile/profile-screen.tsx:79
 msgid "Loading your profile…"
 msgstr "جارٍ تحميل ملفك الشخصي…"
 
@@ -110,12 +114,12 @@ msgstr "جارٍ تحميل ملفك الشخصي…"
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
-#: components/profile/profile-screen.tsx:122
+#: components/profile/profile-screen.tsx:136
 msgid "MM"
 msgstr "شش"
 
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:98
+#: components/profile/profile-screen.tsx:112
 msgid "Name"
 msgstr "الاسم"
 
@@ -123,32 +127,41 @@ msgstr "الاسم"
 msgid "Network error. Please try again."
 msgstr "خطأ في الشبكة. يرجى المحاولة مرة أخرى."
 
-#: components/shell/update-gate.tsx:101
+#: components/profile/notifications-card.tsx:25
+#: components/profile/notifications-card.tsx:42
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: components/profile/notifications-card.tsx:60
+msgid "Notifications are off for this app. Turn them on in your phone's settings."
+msgstr "الإشعارات متوقفة لهذا التطبيق. فعّلها من إعدادات هاتفك."
+
+#: components/shell/update-gate.tsx:104
 msgid "Open the App Store or Google Play and update the app."
 msgstr "افتح App Store أو Google Play وحدّث التطبيق."
 
-#: components/profile/profile-screen.tsx:143
+#: components/profile/profile-screen.tsx:157
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "اختياري. نحتفظ بالشهر واليوم فقط، وليس السنة أبدًا."
 
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:147
+#: components/profile/profile-screen.tsx:161
 msgid "Phone number"
 msgstr "رقم الهاتف"
 
-#: components/shell/update-gate.tsx:89
+#: components/shell/update-gate.tsx:92
 msgid "Please update the app"
 msgstr "يرجى تحديث التطبيق"
 
-#: app/(tabs)/_layout.tsx:39
+#: app/(tabs)/_layout.tsx:42
 msgid "Profile"
 msgstr "الملف الشخصي"
 
-#: components/profile/profile-screen.tsx:155
+#: components/profile/profile-screen.tsx:169
 msgid "Profile saved."
 msgstr "تم حفظ الملف الشخصي."
 
-#: components/profile/profile-screen.tsx:159
+#: components/profile/profile-screen.tsx:173
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
@@ -160,11 +173,15 @@ msgstr "إرسال رمز جديد"
 msgid "Send code"
 msgstr "إرسال الرمز"
 
+#: components/profile/notifications-card.tsx:52
+msgid "Send me offers and news"
+msgstr "أرسل لي العروض والأخبار"
+
 #: components/auth/login-screen.tsx:20
 msgid "Sign in"
 msgstr "تسجيل الدخول"
 
-#: components/profile/profile-screen.tsx:166
+#: components/profile/profile-screen.tsx:182
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
@@ -176,7 +193,7 @@ msgstr "عنوان الموقع"
 msgid "Something went wrong. Please try again."
 msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 
-#: components/profile/profile-screen.tsx:184
+#: components/profile/profile-screen.tsx:200
 msgid "System default"
 msgstr "افتراضي النظام"
 
@@ -200,7 +217,7 @@ msgstr "الخدمة غير متاحة حاليًا. يرجى المحاولة �
 msgid "This site isn't available in this app yet."
 msgstr "هذا الموقع غير متاح في هذا التطبيق بعد."
 
-#: components/shell/update-gate.tsx:93
+#: components/shell/update-gate.tsx:96
 msgid "This version is no longer supported. Update to keep using the app."
 msgstr "لم يعد هذا الإصدار مدعومًا. حدّث التطبيق لمواصلة استخدامه."
 
@@ -209,16 +226,21 @@ msgid "Too many attempts. Please try again later."
 msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقًا."
 
 #: components/auth/site-unavailable-screen.tsx:26
+#: components/profile/notifications-card.tsx:31
 #: components/ui/error-message.tsx:28
 msgid "Try again"
 msgstr "حاول مرة أخرى"
 
-#: components/shell/update-gate.tsx:54
-#: components/shell/update-gate.tsx:97
+#: components/profile/notifications-card.tsx:64
+msgid "Turn on notifications"
+msgstr "تفعيل الإشعارات"
+
+#: components/shell/update-gate.tsx:56
+#: components/shell/update-gate.tsx:100
 msgid "Update"
 msgstr "تحديث"
 
-#: components/profile/profile-screen.tsx:95
+#: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."
 msgstr "حدّث بياناتك الأساسية أدناه."
 
@@ -227,7 +249,7 @@ msgid "Use a different number"
 msgstr "استخدم رقمًا آخر"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:170
+#: components/profile/profile-screen.tsx:186
 msgid "Use a different site"
 msgstr "استخدم موقعًا آخر"
 
@@ -243,6 +265,10 @@ msgstr "تحقق"
 msgid "We couldn't find that site. Check the address and try again."
 msgstr "لم نتمكن من العثور على هذا الموقع. تحقق من العنوان وحاول مرة أخرى."
 
+#: components/profile/notifications-card.tsx:28
+msgid "We couldn't load your notification settings."
+msgstr "تعذّر تحميل إعدادات الإشعارات."
+
 #: components/auth/verify-screen.tsx:40
 msgid "We sent a 6-digit code to {phone}."
 msgstr "أرسلنا رمزًا من 6 أرقام إلى {phone}."
@@ -255,11 +281,11 @@ msgstr "أرسلنا إليك رمزًا جديدًا."
 msgid "Your name"
 msgstr "اسمك"
 
-#: components/profile/profile-screen.tsx:150
+#: components/profile/profile-screen.tsx:164
 msgid "Your phone number can't be changed here."
 msgstr "لا يمكن تغيير رقم هاتفك هنا."
 
-#: components/profile/profile-screen.tsx:93
+#: components/profile/profile-screen.tsx:107
 msgid "Your profile"
 msgstr "ملفك الشخصي"
 

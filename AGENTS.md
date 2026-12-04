@@ -654,6 +654,14 @@ git commit --no-verify -m "fix: resolve ESLint warnings (verified manually)"
   `disabled`) drops each `POST /internal/reports/send` recipient with status
   `dropped` (not held, so re-enabling sends no backlog) and does not affect
   already-sent CSV links.
+- `PUSH_ENABLED` / `PUSH_KSA_APPROVED` - Tenant-api only, customer push
+  (`apps/customer`). `PUSH_ENABLED=false` (also `0`, `off`, `no`) is the kill
+  switch (unset is on); the KSA node stays off until `PUSH_KSA_APPROVED=true`
+  (legal sign-off). Tokens and the sender live in the regional tenant-api only.
+  See `docs/customer-push.md`.
+- `EXPO_ACCESS_TOKEN` - App (operator push) and tenant-api (customer push),
+  optional: needed only if Expo's "Enhanced Security for Push Notifications" is
+  on. Set it wherever that project sends.
 - `STAFFING_TICK_INTERVAL_SECONDS` - Tenant-api Node (OCI) runtime only,
   optional. Seconds between in-process staff ticks (default 300, minimum 60, `0`
   off). The hourly cron fan-out always runs; the Workers runtime uses Durable

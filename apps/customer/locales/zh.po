@@ -17,7 +17,7 @@ msgstr ""
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
 
-#: components/shell/update-gate.tsx:57
+#: components/shell/update-gate.tsx:59
 msgid "A new version of the app is available."
 msgstr "应用有新版本可用。"
 
@@ -25,11 +25,11 @@ msgstr "应用有新版本可用。"
 msgid "acme or acme.example.com"
 msgstr "acme 或 acme.example.com"
 
-#: components/profile/profile-screen.tsx:131
+#: components/profile/profile-screen.tsx:145
 msgid "Birthday day"
 msgstr "生日日期"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:135
 msgid "Birthday month"
 msgstr "生日月份"
 
@@ -45,15 +45,15 @@ msgstr "连接到您的网站"
 msgid "Continue"
 msgstr "继续"
 
-#: components/profile/profile-screen.tsx:132
+#: components/profile/profile-screen.tsx:146
 msgid "DD"
 msgstr "日"
 
-#: components/shell/update-gate.tsx:62
+#: components/shell/update-gate.tsx:64
 msgid "Dismiss"
 msgstr "关闭"
 
-#: components/profile/profile-screen.tsx:107
+#: components/profile/profile-screen.tsx:121
 msgid "Email"
 msgstr "电子邮件"
 
@@ -69,7 +69,7 @@ msgstr "请输入有效的电子邮件地址。"
 msgid "Enter a valid phone number."
 msgstr "请输入有效的电话号码。"
 
-#: components/profile/profile-screen.tsx:142
+#: components/profile/profile-screen.tsx:156
 msgid "Enter both a month and a day, or leave both empty."
 msgstr "请同时填写月份和日期，或都留空。"
 
@@ -89,12 +89,16 @@ msgstr "请输入您的电话号码，我们将发送验证码。"
 msgid "Enter your site address to load its branding."
 msgstr "输入您的网站地址以加载其品牌样式。"
 
+#: components/profile/notifications-card.tsx:45
+msgid "Get updates from this business on this phone."
+msgstr "在这部手机上接收该商家的通知。"
+
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:99
+#: components/profile/profile-screen.tsx:113
 msgid "Jane Doe"
 msgstr "张三"
 
-#: components/profile/profile-screen.tsx:194
+#: components/profile/profile-screen.tsx:210
 msgid "Language"
 msgstr "语言"
 
@@ -102,7 +106,7 @@ msgstr "语言"
 msgid "Learn more"
 msgstr "了解更多"
 
-#: components/profile/profile-screen.tsx:76
+#: components/profile/profile-screen.tsx:79
 msgid "Loading your profile…"
 msgstr "正在加载您的个人资料…"
 
@@ -110,12 +114,12 @@ msgstr "正在加载您的个人资料…"
 msgid "Loading…"
 msgstr "加载中…"
 
-#: components/profile/profile-screen.tsx:122
+#: components/profile/profile-screen.tsx:136
 msgid "MM"
 msgstr "月"
 
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:98
+#: components/profile/profile-screen.tsx:112
 msgid "Name"
 msgstr "姓名"
 
@@ -123,32 +127,41 @@ msgstr "姓名"
 msgid "Network error. Please try again."
 msgstr "网络错误，请重试。"
 
-#: components/shell/update-gate.tsx:101
+#: components/profile/notifications-card.tsx:25
+#: components/profile/notifications-card.tsx:42
+msgid "Notifications"
+msgstr "通知"
+
+#: components/profile/notifications-card.tsx:60
+msgid "Notifications are off for this app. Turn them on in your phone's settings."
+msgstr "此应用的通知已关闭。请在手机设置中开启。"
+
+#: components/shell/update-gate.tsx:104
 msgid "Open the App Store or Google Play and update the app."
 msgstr "请打开 App Store 或 Google Play 更新应用。"
 
-#: components/profile/profile-screen.tsx:143
+#: components/profile/profile-screen.tsx:157
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "选填。我们只保存月份和日期，从不保存年份。"
 
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:147
+#: components/profile/profile-screen.tsx:161
 msgid "Phone number"
 msgstr "手机号码"
 
-#: components/shell/update-gate.tsx:89
+#: components/shell/update-gate.tsx:92
 msgid "Please update the app"
 msgstr "请更新应用"
 
-#: app/(tabs)/_layout.tsx:39
+#: app/(tabs)/_layout.tsx:42
 msgid "Profile"
 msgstr "个人资料"
 
-#: components/profile/profile-screen.tsx:155
+#: components/profile/profile-screen.tsx:169
 msgid "Profile saved."
 msgstr "个人资料已保存。"
 
-#: components/profile/profile-screen.tsx:159
+#: components/profile/profile-screen.tsx:173
 msgid "Save changes"
 msgstr "保存更改"
 
@@ -160,11 +173,15 @@ msgstr "发送新验证码"
 msgid "Send code"
 msgstr "发送验证码"
 
+#: components/profile/notifications-card.tsx:52
+msgid "Send me offers and news"
+msgstr "向我发送优惠和资讯"
+
 #: components/auth/login-screen.tsx:20
 msgid "Sign in"
 msgstr "登录"
 
-#: components/profile/profile-screen.tsx:166
+#: components/profile/profile-screen.tsx:182
 msgid "Sign out"
 msgstr "退出登录"
 
@@ -176,7 +193,7 @@ msgstr "网站地址"
 msgid "Something went wrong. Please try again."
 msgstr "出了点问题，请重试。"
 
-#: components/profile/profile-screen.tsx:184
+#: components/profile/profile-screen.tsx:200
 msgid "System default"
 msgstr "系统默认"
 
@@ -200,7 +217,7 @@ msgstr "服务暂时不可用，请稍后重试。"
 msgid "This site isn't available in this app yet."
 msgstr "此网站暂不支持在本应用中使用。"
 
-#: components/shell/update-gate.tsx:93
+#: components/shell/update-gate.tsx:96
 msgid "This version is no longer supported. Update to keep using the app."
 msgstr "此版本已不再受支持。请更新以继续使用应用。"
 
@@ -209,16 +226,21 @@ msgid "Too many attempts. Please try again later."
 msgstr "尝试次数过多，请稍后重试。"
 
 #: components/auth/site-unavailable-screen.tsx:26
+#: components/profile/notifications-card.tsx:31
 #: components/ui/error-message.tsx:28
 msgid "Try again"
 msgstr "重试"
 
-#: components/shell/update-gate.tsx:54
-#: components/shell/update-gate.tsx:97
+#: components/profile/notifications-card.tsx:64
+msgid "Turn on notifications"
+msgstr "开启通知"
+
+#: components/shell/update-gate.tsx:56
+#: components/shell/update-gate.tsx:100
 msgid "Update"
 msgstr "更新"
 
-#: components/profile/profile-screen.tsx:95
+#: components/profile/profile-screen.tsx:109
 msgid "Update your basic details below."
 msgstr "在下方更新您的基本信息。"
 
@@ -227,7 +249,7 @@ msgid "Use a different number"
 msgstr "使用其他号码"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:170
+#: components/profile/profile-screen.tsx:186
 msgid "Use a different site"
 msgstr "使用其他网站"
 
@@ -243,6 +265,10 @@ msgstr "验证"
 msgid "We couldn't find that site. Check the address and try again."
 msgstr "找不到该网站，请检查地址后重试。"
 
+#: components/profile/notifications-card.tsx:28
+msgid "We couldn't load your notification settings."
+msgstr "无法加载你的通知设置。"
+
 #: components/auth/verify-screen.tsx:40
 msgid "We sent a 6-digit code to {phone}."
 msgstr "我们已向 {phone} 发送了 6 位验证码。"
@@ -255,11 +281,11 @@ msgstr "我们已向您发送了新验证码。"
 msgid "Your name"
 msgstr "您的姓名"
 
-#: components/profile/profile-screen.tsx:150
+#: components/profile/profile-screen.tsx:164
 msgid "Your phone number can't be changed here."
 msgstr "无法在此更改您的电话号码。"
 
-#: components/profile/profile-screen.tsx:93
+#: components/profile/profile-screen.tsx:107
 msgid "Your profile"
 msgstr "您的个人资料"
 

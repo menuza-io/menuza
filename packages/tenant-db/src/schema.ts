@@ -153,6 +153,64 @@ export const customerSubscriptions = sqliteTable(
 	],
 )
 
+export const CUSTOMER_PUSH_PLATFORMS = ['ios', 'android'] as const
+export type CustomerPushPlatform = (typeof CUSTOMER_PUSH_PLATFORMS)[number]
+
+/**
+ * One row per phone a signed-in customer enabled notifications on. The Expo
+ * token is a delivery address tied to a person, so it lives here in the
+ * regional database (never the control plane) and is deleted with the
+ * customer (person erasure) and on sign-out. A token is unique: signing in as
+ * someone else on the same phone moves the row instead of duplicating it.
+ */
+export const customerPushDevices = sqliteTable(
+	'customer_push_devices',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		customerId: text('customer_id')
+			.notNull()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		pushToken: text('push_token').notNull(),
+		platform: text('platform', { enum: CUSTOMER_PUSH_PLATFORMS }).notNull(),
+		locale: text('locale').notNull().default('en'),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' })
+			.notNull()
+			.$defaultFn(() => new Date()),
+		lastSeenAt: integer('last_seen_at', { mode: 'timestamp_ms' })
+			.notNull()
+			.$defaultFn(() => new Date()),
+	},
+	(table) => [
+		uniqueIndex('uniq_customer_push_devices_token').on(table.pushToken),
+		index('idx_customer_push_devices_customer').on(table.customerId),
+	],
+)
+
+/**
+ * What a customer agreed to receive by push. Service messages (about their own
+ * account or activity) need only a registered device; marketing is opt-in and
+ * off until the customer turns it on.
+ */
+export const customerPushPreferences = sqliteTable(
+	'customer_push_preferences',
+	{
+		customerId: text('customer_id')
+			.primaryKey()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		marketing: integer('marketing', { mode: 'boolean' })
+			.notNull()
+			.default(false),
+		marketingChangedAt: integer('marketing_changed_at', {
+			mode: 'timestamp_ms',
+		}),
+		updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+			.notNull()
+			.$defaultFn(() => new Date()),
+	},
+)
+
 // Record that a person's data was erased (see the person erasure service in
 // tenant-api). Holds no personal data: the customer row is gone, so its id
 // points at nothing, and the counts say how much was removed. Never purged.
@@ -3117,6 +3175,8 @@ export type MarketingMessage = typeof marketingMessages.$inferSelect
 export type NewMarketingMessage = typeof marketingMessages.$inferInsert
 
 export type CustomerSubscription = typeof customerSubscriptions.$inferSelect
+export type CustomerPushDevice = typeof customerPushDevices.$inferSelect
+export type CustomerPushPreference = typeof customerPushPreferences.$inferSelect
 export type NewCustomerSubscription = typeof customerSubscriptions.$inferInsert
 
 export type ShopOrder = typeof shopOrders.$inferSelect

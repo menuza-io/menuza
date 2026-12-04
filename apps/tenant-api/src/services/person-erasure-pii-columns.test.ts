@@ -120,6 +120,8 @@ describe('person erasure covers every PII column of the tenant schema', () => {
 			'customer_refresh_tokens',
 			'customer_subscriptions',
 			'customer_payment_methods',
+			'customer_push_devices',
+			'customer_push_preferences',
 			'journey_runs',
 			'journey_step_executions',
 			'loyalty_accounts',

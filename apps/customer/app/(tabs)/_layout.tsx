@@ -1,6 +1,7 @@
 import { useLingui } from '@lingui/react/macro'
 import { Tabs } from 'expo-router'
 import { type ColorValue } from 'react-native'
+import { PushLifecycle } from '../../components/shell/push-lifecycle'
 import { Icon } from '../../components/ui/icon'
 import { useThemePalette } from '../../lib/theme/use-theme-palette'
 
@@ -19,33 +20,36 @@ export default function TabsLayout() {
 	const palette = useThemePalette()
 
 	return (
-		<Tabs
-			screenOptions={{
-				headerShown: false,
-				tabBarActiveTintColor: palette.primary,
-				tabBarInactiveTintColor: palette.mutedForeground,
-				tabBarStyle: {
-					display: 'none',
-					backgroundColor: palette.card,
-					borderTopColor: palette.border,
-				},
-				sceneStyle: { backgroundColor: palette.background },
-			}}
-		>
-			<Tabs.Screen name="index" options={{ href: null }} />
-			<Tabs.Screen
-				name="profile"
-				options={{
-					title: t`Profile`,
-					tabBarIcon: ({ color, size }) => (
-						<Icon
-							name="person-circle-outline"
-							size={size}
-							color={tabIconColor(color, palette.primary)}
-						/>
-					),
+		<>
+			<PushLifecycle />
+			<Tabs
+				screenOptions={{
+					headerShown: false,
+					tabBarActiveTintColor: palette.primary,
+					tabBarInactiveTintColor: palette.mutedForeground,
+					tabBarStyle: {
+						display: 'none',
+						backgroundColor: palette.card,
+						borderTopColor: palette.border,
+					},
+					sceneStyle: { backgroundColor: palette.background },
 				}}
-			/>
-		</Tabs>
+			>
+				<Tabs.Screen name="index" options={{ href: null }} />
+				<Tabs.Screen
+					name="profile"
+					options={{
+						title: t`Profile`,
+						tabBarIcon: ({ color, size }) => (
+							<Icon
+								name="person-circle-outline"
+								size={size}
+								color={tabIconColor(color, palette.primary)}
+							/>
+						),
+					}}
+				/>
+			</Tabs>
+		</>
 	)
 }

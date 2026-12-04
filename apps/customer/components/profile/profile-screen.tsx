@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Pressable, View } from 'react-native'
 import { useAppSnapshot, useAppStore } from '../../lib/app/use-app'
 import { localeLabel } from '../../lib/i18n/site-locale'
+import { usePushSettings } from '../../lib/push/use-push'
 import {
 	birthMonthDayFromFields,
 	splitBirthMonthDay,
@@ -18,6 +19,7 @@ import {
 	Text,
 	TextField,
 } from '../ui'
+import { NotificationsCard } from './notifications-card'
 
 /**
  * The signed-in customer's details. Name and email are editable; the phone
@@ -35,6 +37,7 @@ export function ProfileScreen() {
 		error,
 		canChangeSite,
 	} = useAppSnapshot()
+	const push = usePushSettings()
 	const [name, setName] = useState(profile?.name ?? '')
 	const [email, setEmail] = useState(profile?.email ?? '')
 	const [birthMonth, setBirthMonth] = useState(
@@ -74,6 +77,17 @@ export function ProfileScreen() {
 			)
 		}
 		return <LoadingView label={t`Loading your profile…`} />
+	}
+
+	// This phone stops receiving pushes for the customer before the session ends:
+	// removing the device needs their token.
+	const signOut = async () => {
+		await push.manager?.unregister()
+		await store.signOut()
+	}
+	const leaveSite = async () => {
+		await push.manager?.unregister()
+		await store.leaveSite()
 	}
 
 	// undefined (half filled or not a real date) is not sent, so it blocks saving.
@@ -162,11 +176,13 @@ export function ProfileScreen() {
 
 				<LanguagePicker />
 
-				<Button variant="outline" onPress={() => void store.signOut()}>
+				<NotificationsCard push={push} />
+
+				<Button variant="outline" onPress={() => void signOut()}>
 					{t`Sign out`}
 				</Button>
 				{canChangeSite ? (
-					<Button variant="ghost" onPress={() => void store.leaveSite()}>
+					<Button variant="ghost" onPress={() => void leaveSite()}>
 						{t`Use a different site`}
 					</Button>
 				) : null}

@@ -3,6 +3,8 @@ import os from 'node:os'
 import path from 'node:path'
 import {
 	customerPaymentMethods,
+	customerPushDevices,
+	customerPushPreferences,
 	customerRefreshTokens,
 	customers,
 	customerSubscriptions,
@@ -100,6 +102,14 @@ async function seedPerson(
 		expMonth: 12,
 		expYear: 2034,
 	})
+	await db.insert(customerPushDevices).values({
+		customerId: id,
+		pushToken: `ExponentPushToken[tok_${input.phone.slice(-4)}_abcdefgh]`,
+		platform: 'ios',
+	})
+	await db
+		.insert(customerPushPreferences)
+		.values({ customerId: id, marketing: true })
 	const [journey] = await db
 		.insert(marketingJourneys)
 		.values({ name: 'Welcome journey' })
@@ -217,6 +227,8 @@ describe('person erasure', () => {
 			customerRefreshTokens,
 			customerSubscriptions,
 			customerPaymentMethods,
+			customerPushDevices,
+			customerPushPreferences,
 			journeyRuns,
 			journeyStepExecutions,
 			marketingMessages,
