@@ -85,6 +85,7 @@ export enum AuditAction {
 	WEBSITE_DOMAIN_CHANGED = 'website_domain_changed',
 	WEBSITE_LEGAL_PAGES_GENERATED = 'website_legal_pages_generated',
 	WEBSITE_LEGAL_PAGE_REGENERATED = 'website_legal_page_regenerated',
+	WEBSITE_PAGES_IMPORTED = 'website_pages_imported',
 	LEGAL_AGREEMENT_ACCEPTED = 'legal_agreement_accepted',
 	LEGAL_AGREEMENT_PUBLISHED = 'legal_agreement_published',
 	FONT_REMOVED = 'font_removed',
