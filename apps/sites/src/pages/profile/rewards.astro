@@ -1,0 +1,136 @@
+---
+import { msg } from '@lingui/core/macro'
+import AccountShell from '~/components/AccountShell.astro'
+import SitePage from '~/components/SitePage.astro'
+import {
+	siteCardClass,
+	siteListClass,
+	siteSectionHeaderClass,
+} from '~/lib/form-classes'
+
+const organization = Astro.locals.organization
+const i18n = Astro.locals.i18n
+
+const rewardsTitle = i18n._(msg`Rewards`)
+const rewardsDescription = i18n._(
+	msg`Your points balance, the rewards you can claim and your recent activity.`,
+)
+const yourBalance = i18n._(msg`Your balance`)
+const availableRewards = i18n._(msg`Rewards you can claim`)
+const availableRewardsHint = i18n._(
+	msg`Claiming holds the points until the team hands the reward over.`,
+)
+const pendingClaims = i18n._(msg`Waiting for approval`)
+const pendingClaimsHint = i18n._(
+	msg`These claims hold your points. You can cancel one to get them back.`,
+)
+const recentActivity = i18n._(msg`Recent activity`)
+const showMore = i18n._(msg`Show more`)
+const loadingLabel = i18n._(msg`Loading your rewards`)
+const unavailableTitle = i18n._(msg`Rewards are not available`)
+const unavailableHint = i18n._(
+	msg`This business does not offer rewards right now.`,
+)
+
+const labels = {
+	unitPoints: i18n._(msg`points`),
+	unitStars: i18n._(msg`stars`),
+	claim: i18n._(msg`Claim`),
+	cancelClaim: i18n._(msg`Cancel claim`),
+	notEnough: i18n._(msg`Not enough points`),
+	waiting: i18n._(msg`Waiting for approval`),
+	noRewards: i18n._(msg`No rewards are available yet.`),
+	noActivity: i18n._(msg`No activity yet.`),
+	claimed: i18n._(msg`Claim sent. The team will confirm it.`),
+	cancelled: i18n._(msg`Claim cancelled. Your points are back.`),
+	loadFailed: i18n._(msg`Could not load your rewards. Please try again.`),
+	network: i18n._(msg`Network error. Please try again.`),
+	error_generic: i18n._(msg`Something went wrong.`),
+	error_insufficient: i18n._(msg`You do not have enough points for this reward.`),
+	error_paused: i18n._(msg`Rewards are paused right now.`),
+	error_gone: i18n._(msg`This reward is no longer available.`),
+	error_tooMany: i18n._(
+		msg`You have too many claims waiting. Cancel one or wait for the team to decide.`,
+	),
+	error_decided: i18n._(msg`The team has already decided this claim.`),
+	entryAdded: i18n._(msg`Points added`),
+	entryRemoved: i18n._(msg`Points removed`),
+	entryEarn: i18n._(msg`Points earned`),
+	entryWelcome: i18n._(msg`Welcome bonus`),
+	entryHold: i18n._(msg`Reward claimed`),
+	entryRelease: i18n._(msg`Claim cancelled, points returned`),
+	entryOther: i18n._(msg`Points changed`),
+}
+
+if (!organization) {
+	return new Response('Not Found', { status: 404, statusText: 'Not Found' })
+}
+---
+
+<SitePage
+	organization={organization}
+	page={{ id: 'profile-rewards', title: rewardsTitle, slug: 'profile/rewards', isHomePage: false, sections: [] }}
+	title={`${rewardsTitle} - ${organization.name}`}
+>
+	<AccountShell current="rewards" title={rewardsTitle} description={rewardsDescription}>
+		<div id="profile-rewards-root" class="contents" data-labels={JSON.stringify(labels)}>
+			<div id="loyalty-loading" class="space-y-3" role="status" aria-label={loadingLabel}>
+				<div class="h-24 animate-pulse rounded-xl border border-border bg-muted/30"></div>
+				<div class="h-40 animate-pulse rounded-xl border border-border bg-muted/30"></div>
+			</div>
+
+			<section id="loyalty-unavailable" class={`hidden ${siteCardClass}`}>
+				<div class={siteSectionHeaderClass}>
+					<h2 class="font-heading text-lg text-foreground">{unavailableTitle}</h2>
+					<p class="text-sm text-muted-foreground">{unavailableHint}</p>
+				</div>
+			</section>
+
+			<div id="loyalty-content" class="hidden space-y-6" aria-busy="false">
+				<div id="loyalty-status" class="sr-only" role="status" aria-live="polite"></div>
+
+				<section class={siteCardClass} aria-labelledby="loyalty-balance-title">
+					<h2 id="loyalty-balance-title" class="text-sm font-medium text-muted-foreground">
+						{yourBalance}
+					</h2>
+					<p id="loyalty-balance" class="mt-1 font-heading text-3xl tabular-nums text-foreground"></p>
+				</section>
+
+				<section id="loyalty-held-section" class={`hidden ${siteCardClass}`} aria-labelledby="loyalty-held-title">
+					<div class={siteSectionHeaderClass}>
+						<h2 id="loyalty-held-title" class="font-heading text-lg text-foreground">{pendingClaims}</h2>
+						<p class="text-sm text-muted-foreground">{pendingClaimsHint}</p>
+					</div>
+					<ul id="loyalty-held" class={siteListClass}></ul>
+				</section>
+
+				<section class={siteCardClass} aria-labelledby="loyalty-rewards-title">
+					<div class={siteSectionHeaderClass}>
+						<h2 id="loyalty-rewards-title" class="font-heading text-lg text-foreground">{availableRewards}</h2>
+						<p class="text-sm text-muted-foreground">{availableRewardsHint}</p>
+					</div>
+					<ul id="loyalty-rewards" class={siteListClass}></ul>
+				</section>
+
+				<section class={siteCardClass} aria-labelledby="loyalty-history-title">
+					<div class={siteSectionHeaderClass}>
+						<h2 id="loyalty-history-title" class="font-heading text-lg text-foreground">{recentActivity}</h2>
+					</div>
+					<ul id="loyalty-history" class={siteListClass}></ul>
+					<button
+						id="loyalty-history-more"
+						type="button"
+						hidden
+						class="focus-ring mt-4 min-h-11 items-center justify-center rounded-[var(--radius)] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50"
+					>
+						{showMore}
+					</button>
+				</section>
+			</div>
+		</div>
+	</AccountShell>
+
+	<script>
+		import '../../scripts/profile-rewards.ts'
+	</script>
+</SitePage>

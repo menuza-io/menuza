@@ -74,6 +74,10 @@ msgstr "تصفح المتجر"
 msgid "Buy now"
 msgstr "اشترِ الآن"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Cancel claim"
+msgstr "إلغاء الطلب"
+
 #: src/pages/shop.astro.ts:3
 msgid "Card number"
 msgstr "رقم البطاقة"
@@ -103,6 +107,26 @@ msgstr "اختيار"
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "City"
 msgstr "المدينة"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim"
+msgstr "استبدال"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim cancelled, points returned"
+msgstr "تم إلغاء الطلب وإعادة النقاط"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim cancelled. Your points are back."
+msgstr "تم إلغاء الطلب. عادت نقاطك."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim sent. The team will confirm it."
+msgstr "تم إرسال الطلب. سيؤكده الفريق."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claiming holds the points until the team hands the reward over."
+msgstr "يحجز الاستبدال النقاط إلى أن يسلّم الفريق المكافأة."
 
 #: src/components/SitePopup.astro.ts:3
 msgid "Close"
@@ -141,6 +165,10 @@ msgstr "إعدادات ملفات تعريف الارتباط"
 #: src/components/careers/ShareJob.astro.ts:3
 msgid "Copy link"
 msgstr "نسخ الرابط"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Could not load your rewards. Please try again."
+msgstr "تعذّر تحميل مكافآتك. حاول مرة أخرى."
 
 #: src/pages/shop.astro.ts:3
 msgid "CVC"
@@ -243,6 +271,10 @@ msgstr "تم نسخ الرابط"
 msgid "Load content"
 msgstr "تحميل المحتوى"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Loading your rewards"
+msgstr "جارٍ تحميل مكافآتك"
+
 #: src/components/SiteHeader.astro.ts:3
 msgid "Logout"
 msgstr "تسجيل الخروج"
@@ -278,6 +310,7 @@ msgstr "الاسم"
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
 #: src/pages/verify.astro.ts:3
 msgid "Network error. Please try again."
 msgstr "خطأ في الشبكة. حاول مرة أخرى."
@@ -285,6 +318,10 @@ msgstr "خطأ في الشبكة. حاول مرة أخرى."
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "No"
 msgstr "لا"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "No activity yet."
+msgstr "لا يوجد نشاط بعد."
 
 #: src/pages/careers/index.astro.ts:3
 msgid "No openings right now."
@@ -295,9 +332,17 @@ msgstr "لا توجد وظائف شاغرة حاليًا."
 msgid "No orders yet."
 msgstr "لا توجد طلبات بعد."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "No rewards are available yet."
+msgstr "لا توجد مكافآت متاحة بعد."
+
 #: src/pages/profile.astro.ts:3
 msgid "No saved payment methods yet."
 msgstr "لا توجد بطاقات محفوظة بعد."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Not enough points"
+msgstr "نقاط غير كافية"
 
 #: src/components/BirthdayField.astro.ts:3
 msgid "Not set"
@@ -374,6 +419,26 @@ msgstr "يرجى الموافقة لنتمكن من الاحتفاظ بطلبك.
 msgid "Please check the answers marked below and try again."
 msgstr "يرجى مراجعة الإجابات المحددة أدناه والمحاولة مرة أخرى."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "points"
+msgstr "نقطة"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points added"
+msgstr "تمت إضافة نقاط"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points changed"
+msgstr "تغيّرت النقاط"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points earned"
+msgstr "نقاط مكتسبة"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points removed"
+msgstr "تمت إزالة نقاط"
+
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "Postcode"
 msgstr "الرمز البريدي"
@@ -422,9 +487,34 @@ msgstr "اقرأ سياسة ملفات تعريف الارتباط"
 msgid "Receipts for completed purchases appear here with status and amount."
 msgstr "تظهر إيصالات المشتريات المكتملة هنا مع الحالة والمبلغ."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Recent activity"
+msgstr "النشاط الأخير"
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Reject non-essential"
 msgstr "رفض غير الأساسية"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Reward claimed"
+msgstr "تم استبدال المكافأة"
+
+#: src/components/AccountShell.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards"
+msgstr "المكافآت"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards are not available"
+msgstr "المكافآت غير متاحة"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards are paused right now."
+msgstr "المكافآت متوقفة مؤقتًا الآن."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards you can claim"
+msgstr "مكافآت يمكنك استبدالها"
 
 #: src/pages/profile.astro.ts:3
 msgid "Save Changes"
@@ -476,6 +566,10 @@ msgstr "مشاركة هذه الوظيفة"
 msgid "Shop"
 msgstr "المتجر"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Show more"
+msgstr "عرض المزيد"
+
 #: src/components/SiteHeader.astro.ts:3
 #: src/pages/login.astro.ts:3
 msgid "Sign in"
@@ -488,12 +582,17 @@ msgstr "سجّل"
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
 msgid "Something went wrong."
 msgstr "حدث خطأ ما."
 
 #: src/components/SitePopup.astro.ts:3
 msgid "Something went wrong. Try again."
 msgstr "حدث خطأ ما. حاول مرة أخرى."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "stars"
+msgstr "نجوم"
 
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "Street address"
@@ -531,13 +630,25 @@ msgstr "شكرًا لك. تم إرسال طلبك. إذا بدا مناسبًا 
 msgid "The page you are looking for does not exist or has moved."
 msgstr "الصفحة التي تبحث عنها غير موجودة أو تم نقلها."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "The team has already decided this claim."
+msgstr "اتخذ الفريق قراره بشأن هذا الطلب بالفعل."
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "The verification check did not pass. Please try again."
 msgstr "لم تنجح خطوة التحقق. يرجى المحاولة مرة أخرى."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "These claims hold your points. You can cancel one to get them back."
+msgstr "تحجز هذه الطلبات نقاطك. يمكنك إلغاء أحدها لاستعادتها."
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "this business"
 msgstr "هذا النشاط"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "This business does not offer rewards right now."
+msgstr "لا يقدّم هذا النشاط مكافآت حاليًا."
 
 #: src/components/blocks/EmbedBlock.astro.ts:3
 msgid "This content is provided by another service and may set cookies."
@@ -558,6 +669,10 @@ msgstr "هذه الوظيفة لم تعد متاحة."
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "This job is no longer taking applications."
 msgstr "لم تعد هذه الوظيفة تستقبل طلبات."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "This reward is no longer available."
+msgstr "هذه المكافأة لم تعد متاحة."
 
 #: src/pages/shop.astro.ts:3
 msgid "This shop is not available right now."
@@ -595,6 +710,11 @@ msgstr "تحقق"
 msgid "Verifying..."
 msgstr "جارٍ التحقق..."
 
+#: src/pages/profile/rewards.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Waiting for approval"
+msgstr "بانتظار الموافقة"
+
 #: src/pages/shop/success.astro.ts:3
 msgid "We could not confirm this order."
 msgstr "تعذّر تأكيد هذا الطلب."
@@ -627,6 +747,10 @@ msgstr "أرسلنا رمزاً من 6 أرقام إلى"
 msgid "week"
 msgstr "أسبوع"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Welcome bonus"
+msgstr "مكافأة الترحيب"
+
 #: src/pages/complete-name.astro.ts:3
 msgid "What's your name?"
 msgstr "ما اسمك؟"
@@ -642,6 +766,22 @@ msgstr "سنة"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Yes"
 msgstr "نعم"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "You do not have enough points for this reward."
+msgstr "ليس لديك نقاط كافية لهذه المكافأة."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "You have too many claims waiting. Cancel one or wait for the team to decide."
+msgstr "لديك طلبات كثيرة قيد الانتظار. ألغِ أحدها أو انتظر قرار الفريق."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your balance"
+msgstr "رصيدك"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your points balance, the rewards you can claim and your recent activity."
+msgstr "رصيد نقاطك والمكافآت التي يمكنك استبدالها ونشاطك الأخير."
 
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Your privacy choices"

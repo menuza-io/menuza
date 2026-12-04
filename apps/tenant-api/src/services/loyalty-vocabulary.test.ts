@@ -18,7 +18,12 @@ const FORBIDDEN = [
 ]
 
 const files = import.meta.glob<string>(
-	['./loyalty-*.ts', '../routes/operator-loyalty.ts', '!./*.test.ts'],
+	[
+		'./loyalty-*.ts',
+		'../routes/operator-loyalty.ts',
+		'../routes/loyalty.ts',
+		'!./*.test.ts',
+	],
 	{ query: '?raw', import: 'default', eager: true },
 )
 

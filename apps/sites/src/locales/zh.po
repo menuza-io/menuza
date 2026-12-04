@@ -74,6 +74,10 @@ msgstr "浏览商店"
 msgid "Buy now"
 msgstr "立即购买"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Cancel claim"
+msgstr "取消兑换"
+
 #: src/pages/shop.astro.ts:3
 msgid "Card number"
 msgstr "卡号"
@@ -103,6 +107,26 @@ msgstr "选择"
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "City"
 msgstr "城市"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim"
+msgstr "兑换"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim cancelled, points returned"
+msgstr "兑换已取消，积分已退回"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim cancelled. Your points are back."
+msgstr "兑换已取消，您的积分已退回。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claim sent. The team will confirm it."
+msgstr "兑换已提交，团队将确认。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Claiming holds the points until the team hands the reward over."
+msgstr "兑换会先冻结积分，直到团队交付奖励。"
 
 #: src/components/SitePopup.astro.ts:3
 msgid "Close"
@@ -141,6 +165,10 @@ msgstr "Cookie 设置"
 #: src/components/careers/ShareJob.astro.ts:3
 msgid "Copy link"
 msgstr "复制链接"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Could not load your rewards. Please try again."
+msgstr "无法加载您的奖励，请重试。"
 
 #: src/pages/shop.astro.ts:3
 msgid "CVC"
@@ -243,6 +271,10 @@ msgstr "链接已复制"
 msgid "Load content"
 msgstr "加载内容"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Loading your rewards"
+msgstr "正在加载您的奖励"
+
 #: src/components/SiteHeader.astro.ts:3
 msgid "Logout"
 msgstr "退出"
@@ -278,6 +310,7 @@ msgstr "姓名"
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
 #: src/pages/verify.astro.ts:3
 msgid "Network error. Please try again."
 msgstr "网络错误，请重试。"
@@ -285,6 +318,10 @@ msgstr "网络错误，请重试。"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "No"
 msgstr "否"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "No activity yet."
+msgstr "暂无活动。"
 
 #: src/pages/careers/index.astro.ts:3
 msgid "No openings right now."
@@ -295,9 +332,17 @@ msgstr "目前没有空缺职位。"
 msgid "No orders yet."
 msgstr "暂无订单。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "No rewards are available yet."
+msgstr "暂无可用奖励。"
+
 #: src/pages/profile.astro.ts:3
 msgid "No saved payment methods yet."
 msgstr "暂无已保存的支付方式。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Not enough points"
+msgstr "积分不足"
 
 #: src/components/BirthdayField.astro.ts:3
 msgid "Not set"
@@ -374,6 +419,26 @@ msgstr "请表示同意，以便我们保存您的申请。"
 msgid "Please check the answers marked below and try again."
 msgstr "请检查下方标记的回答后重试。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "points"
+msgstr "积分"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points added"
+msgstr "已增加积分"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points changed"
+msgstr "积分已变动"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points earned"
+msgstr "获得积分"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Points removed"
+msgstr "已扣除积分"
+
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "Postcode"
 msgstr "邮政编码"
@@ -422,9 +487,34 @@ msgstr "阅读 Cookie 政策"
 msgid "Receipts for completed purchases appear here with status and amount."
 msgstr "已完成购买的收据将在此显示状态和金额。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Recent activity"
+msgstr "最近活动"
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Reject non-essential"
 msgstr "拒绝非必要项"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Reward claimed"
+msgstr "已兑换奖励"
+
+#: src/components/AccountShell.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards"
+msgstr "奖励"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards are not available"
+msgstr "奖励不可用"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards are paused right now."
+msgstr "奖励目前已暂停。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Rewards you can claim"
+msgstr "可兑换的奖励"
 
 #: src/pages/profile.astro.ts:3
 msgid "Save Changes"
@@ -476,6 +566,10 @@ msgstr "分享此职位"
 msgid "Shop"
 msgstr "商店"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Show more"
+msgstr "显示更多"
+
 #: src/components/SiteHeader.astro.ts:3
 #: src/pages/login.astro.ts:3
 msgid "Sign in"
@@ -488,12 +582,17 @@ msgstr "注册"
 #: src/pages/complete-name.astro.ts:3
 #: src/pages/login.astro.ts:3
 #: src/pages/profile.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
 msgid "Something went wrong."
 msgstr "出了点问题。"
 
 #: src/components/SitePopup.astro.ts:3
 msgid "Something went wrong. Try again."
 msgstr "出了点问题，请重试。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "stars"
+msgstr "星星"
 
 #: src/components/blocks/FormBlock.astro.ts:3
 msgid "Street address"
@@ -531,13 +630,25 @@ msgstr "谢谢。您的申请已提交。如果合适，他们会与您联系。
 msgid "The page you are looking for does not exist or has moved."
 msgstr "您要查找的页面不存在或已移动。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "The team has already decided this claim."
+msgstr "团队已处理此兑换。"
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "The verification check did not pass. Please try again."
 msgstr "验证未通过，请重试。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "These claims hold your points. You can cancel one to get them back."
+msgstr "这些兑换已冻结您的积分。取消后积分会退回。"
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "this business"
 msgstr "该商家"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "This business does not offer rewards right now."
+msgstr "该商家目前未提供奖励。"
 
 #: src/components/blocks/EmbedBlock.astro.ts:3
 msgid "This content is provided by another service and may set cookies."
@@ -558,6 +669,10 @@ msgstr "此职位已不再招聘。"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "This job is no longer taking applications."
 msgstr "该职位已不再接受申请。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "This reward is no longer available."
+msgstr "该奖励已不可用。"
 
 #: src/pages/shop.astro.ts:3
 msgid "This shop is not available right now."
@@ -595,6 +710,11 @@ msgstr "验证"
 msgid "Verifying..."
 msgstr "验证中..."
 
+#: src/pages/profile/rewards.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Waiting for approval"
+msgstr "等待批准"
+
 #: src/pages/shop/success.astro.ts:3
 msgid "We could not confirm this order."
 msgstr "我们无法确认此订单。"
@@ -627,6 +747,10 @@ msgstr "我们已将6位验证码发送至"
 msgid "week"
 msgstr "周"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Welcome bonus"
+msgstr "欢迎奖励"
+
 #: src/pages/complete-name.astro.ts:3
 msgid "What's your name?"
 msgstr "您叫什么名字？"
@@ -642,6 +766,22 @@ msgstr "年"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Yes"
 msgstr "是"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "You do not have enough points for this reward."
+msgstr "您的积分不足以兑换此奖励。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "You have too many claims waiting. Cancel one or wait for the team to decide."
+msgstr "待处理的兑换过多。请取消一项或等待团队处理。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your balance"
+msgstr "您的余额"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your points balance, the rewards you can claim and your recent activity."
+msgstr "您的积分余额、可兑换的奖励和最近活动。"
 
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Your privacy choices"

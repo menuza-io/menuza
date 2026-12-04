@@ -12,6 +12,7 @@ import { authRoutes } from './routes/auth.ts'
 import { shopRoutes } from './routes/shop.ts'
 import { subscriptionRoutes } from './routes/subscriptions.ts'
 import { pushRoutes } from './routes/push.ts'
+import { loyaltyCustomerRoutes } from './routes/loyalty.ts'
 import { engagementSyncRoutes } from './routes/engagement-sync.ts'
 import {
 	formOperatorRoutes,
@@ -197,6 +198,7 @@ export function createTenantApiApp() {
 	app.route('/shop', shopRoutes)
 	app.route('/subscriptions', subscriptionRoutes)
 	app.route('/push', pushRoutes)
+	app.route('/loyalty', loyaltyCustomerRoutes)
 	app.route('/forms', publicFormRoutes)
 	app.route('/analytics', analyticsRoutes)
 	app.route('/api', provisionRoutes)

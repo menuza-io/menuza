@@ -1,9 +1,10 @@
 # Loyalty (points)
 
-Status: slices 1 to 3 of a staged backport. Behind the `loyalty.enabled` flag
+Status: slices 1 to 4 of a staged backport. Behind the `loyalty.enabled` flag
 (default off). What exists today is the points ledger with manual adjustments,
 earning rules, a generic earn-event source registry, a welcome bonus, and a
-rewards catalog with redemption (hold, confirm, cancel). Tiers, expiry,
+rewards catalog with redemption (hold, confirm, cancel), and the customer wallet
+(balance, history, rewards, claim, cancel own hold) on Sites. Tiers, expiry,
 referrals and promotions are later slices (see [Slices](#slices)).
 
 ## What it does
@@ -172,11 +173,10 @@ Spending points is three steps, each one transaction:
   and `redeem:<id>:release` make each posting happen once.
 - **Approval.** A redemption records who started it, `operator` or `member`, and
   stays `held` until an operator confirms (the reward was handed over) or
-  cancels it. This slice only has the operator path: the operator redeems on the
-  customer's behalf from the customer window, and the page lists everything
-  waiting for approval. `redeemReward` already takes `initiator: 'member'`, so
-  the customer-facing wallet (slice 4) adds a browser-direct member route
-  without changing the ledger rules.
+  cancels it. An operator can redeem on the customer's behalf from the customer
+  window; a customer can claim for themselves from the wallet (see
+  [Customer wallet](#customer-wallet)), which calls the same `redeemReward` with
+  `initiator: 'member'`. The page lists everything waiting for approval.
 - **Database guards.** A redemption can only be inserted `held`; the one update
   that is allowed must set who decided and when; reward costs and redemption
   points must be stored as integers. A debit (hold) is never refused because the
@@ -193,6 +193,58 @@ Spending points is three steps, each one transaction:
   is not proof that the reward was not handed over. Operators decide them.
 - Redemption rows hold ids, the reward name and points, never free text from a
   customer.
+
+## Customer wallet
+
+Slice 4 puts the points in the customer's hands. The signed-in customer reads
+their own balance, history and the active rewards, claims a reward (a member
+hold) and cancels their own hold, from **Sites** at `/profile/rewards`
+("Rewards" in the account navigation). The browser calls tenant-api directly
+with the customer's access token (kept in `localStorage`, like every Sites
+customer call); Sites SSR and the App never see a balance. The customer app
+(`apps/customer`) is not part of this slice (see [Slices](#slices)).
+
+| Route (tenant-api)                     | Purpose                                                       |
+| -------------------------------------- | ------------------------------------------------------------- |
+| `GET /loyalty/wallet`                  | Program state and label, balance, lifetime earned, claims     |
+| `GET /loyalty/history?page=`           | Own ledger, newest first, 20 per page                         |
+| `GET /loyalty/rewards`                 | Active rewards only (id, name, description, cost)             |
+| `POST /loyalty/redemptions`            | Claim `{rewardId, idempotencyKey}` (hold, `initiator` member) |
+| `POST /loyalty/redemptions/:id/cancel` | Cancel a held claim the customer started                      |
+
+- **Own account only.** No route takes a customer id: it comes from the verified
+  access token. A redemption id that is not the caller's, or a hold staff placed
+  for them (`initiator` operator, so the wallet cannot release points an
+  operator is handing over against), answers `404 redemption_not_found` (checked
+  inside the cancel transaction through `decideRedemption`'s `customerId`), the
+  same as one that does not exist. Answers hold no name, phone or customer id,
+  and are `private, no-store`. Ledger rows leave out the source reference.
+- **The flag.** `loyalty.enabled` lives in the control plane and a customer
+  token outlives any flag change, so every wallet route asks the App
+  (`GET /resources/loyalty/context`, `INTERNAL_COMMAND_TOKEN`, answers only
+  `{orgId, enabled}`) and caches the answer for a minute
+  (`apps/tenant-api/src/lib/loyalty-flag.ts`). Off is `404 loyalty_unavailable`
+  on every route. If the App cannot be reached, a value up to five minutes old
+  is used; after that the routes answer `503` (fail closed). A flag turned off
+  takes effect within a minute when the flag lookup succeeds; while the App is
+  unreachable a cached enabled value is used for up to five minutes. Sites hides
+  the Rewards link until `GET /loyalty/wallet` succeeds, because Sites cannot
+  read the flag.
+- **Idempotency.** The client sends a key per claim attempt; the server stores
+  it as `member:<customerId>:<key>`, so two customers can never collide or probe
+  each other's keys. The page keeps one key per reward until the server has
+  given a definite answer, so a retry after a dropped connection is the same
+  claim, not a second hold. Replays answer 200 with `replayed: true`.
+- **Limits.** Per address (a generous pre-auth guard, since shop Wi-Fi shares
+  one address): 600 reads and 120 writes a minute; per customer after the token
+  is verified: 120 reads and 20 writes a minute (`429 rate_limited`). Per
+  customer: at most 50 held claims (`409 too_many_holds`). Request bodies are
+  validated with `loyaltyRedeemSchema` (ids and keys by pattern, no numbers from
+  the client: the cost comes from the reward row). Page numbers are clamped.
+- **Rules unchanged.** A claim needs the program `active` and the reward
+  `active` and cannot take the balance below zero; a cancel works while the
+  program is paused and only on a held claim (`409 redemption_decided`
+  otherwise). The operator still confirms or cancels a held claim.
 
 ## Access
 
@@ -238,7 +290,9 @@ Nothing here uses `inArray` over data-sized input (bound-parameter guard).
    that need them.
 3. Rewards catalog and redemption (hold, confirm, cancel) with operator approval
    (done). The member-initiated path arrives with the wallet.
-4. Customer-facing wallet: Sites block and the customer app, browser-direct.
+4. Customer-facing wallet: tenant-api customer routes and the Sites Rewards page
+   (done). The customer app (`apps/customer`, Expo) screen is a follow-up that
+   calls the same routes.
 5. Tiers (rolling window, multipliers) and points expiry (tick-driven, advance
    notice).
 6. Referrals (code, hold window, reversal) and bonus-point promotions.

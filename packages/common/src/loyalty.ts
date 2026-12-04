@@ -293,3 +293,45 @@ export const LOYALTY_SKIP_REASONS = [
 	'invalid_event',
 ] as const
 export type LoyaltySkipReason = (typeof LOYALTY_SKIP_REASONS)[number]
+
+/**
+ * The customer-facing wallet (slice 4). A customer sees only their own
+ * account, so none of these carry a customer id or a name.
+ */
+export const LOYALTY_WALLET_PAGE_SIZE = 20
+/** Newest redemptions in the wallet, plus every one still held. */
+export const LOYALTY_WALLET_REDEMPTIONS_LIMIT = 20
+
+export type LoyaltyWalletEntry = {
+	id: string
+	points: number
+	balanceAfter: number
+	type: LoyaltyLedgerType
+	reason: LoyaltyAdjustmentReason | null
+	createdAt: number
+}
+
+export type LoyaltyWalletRedemption = {
+	id: string
+	rewardId: string
+	rewardName: string
+	points: number
+	state: LoyaltyRedemptionState
+	initiator: LoyaltyRedemptionInitiator
+	createdAt: number
+	decidedAt: number | null
+}
+
+export type LoyaltyWalletReward = {
+	id: string
+	name: string
+	description: string | null
+	pointsCost: number
+}
+
+export type LoyaltyWallet = {
+	program: { status: LoyaltyProgramStatus; unitLabel: LoyaltyUnitLabel }
+	balance: number
+	lifetimeEarned: number
+	redemptions: LoyaltyWalletRedemption[]
+}
