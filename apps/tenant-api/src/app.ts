@@ -36,6 +36,10 @@ import { funnelOperatorRoutes } from './routes/operator-funnel.ts'
 import { mailboxRoutes } from './routes/mailbox.ts'
 import { provisionRoutes } from './routes/provision.ts'
 import {
+	reportsInternalRoutes,
+	reportsPublicRoutes,
+} from './routes/reports-internal.ts'
+import {
 	publicVoiceRoutes,
 	voiceOperatorRoutes,
 	voiceSystemRoutes,
@@ -212,6 +216,8 @@ export function createTenantApiApp() {
 	app.route('/operator/hiring', hiringOperatorRoutes)
 	app.route('/careers', careersRoutes)
 	app.route('/internal/staff', staffInternalRoutes)
+	app.route('/internal/reports', reportsInternalRoutes)
+	app.route('/reports', reportsPublicRoutes)
 	app.route('/kiosk', kioskRoutes)
 	app.route('/schedule-link', scheduleLinkRoutes)
 

@@ -48,6 +48,12 @@ const querySchema = z.object({
 	definition: reportDefinitionSchema,
 	/** The viewer's IANA zone, used when the report follows the user's zone. */
 	timeZone: z.string().max(64).optional(),
+	/**
+	 * The instant the report is cut at (default: now). A scheduled report sends
+	 * the run's own instant so a retry never moves "yesterday". Never in the
+	 * future: it can only look back over data the token already reads.
+	 */
+	asOf: z.string().datetime().optional(),
 })
 
 const TENANT_ANALYTICS_SUBJECTS = new Set([
@@ -384,7 +390,11 @@ analyticsRoutes.post('/query', async (c) => {
 		)
 	}
 
-	const now = new Date()
+	const requestedAsOf = parsed.data.asOf ? new Date(parsed.data.asOf) : null
+	const now =
+		requestedAsOf && requestedAsOf.getTime() <= Date.now()
+			? requestedAsOf
+			: new Date()
 	const timeZone = resolveReportTimeZone(
 		definition.settings.timezone,
 		parsed.data.timeZone,

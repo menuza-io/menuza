@@ -305,6 +305,22 @@ export async function resolveOrgId(
 		return orgIdFromJsonBody(request)
 	}
 
+	// App -> regional scheduled report send: body orgId, authenticated by
+	// INTERNAL_COMMAND_TOKEN inside the route handler.
+	if (pathname.startsWith('/internal/reports/')) {
+		return orgIdFromJsonBody(request)
+	}
+
+	// The signed CSV link in a report email: the organization is the path
+	// segment; the route verifies the token (which names the same organization)
+	// and asks the App before it answers.
+	const csvMatch = /^\/reports\/csv\/([^/]+)$/.exec(pathname)
+	if (csvMatch) {
+		// An org id is plain characters; a percent escape is never one.
+		const csvOrgId = csvMatch[1]!
+		return TENANT_ORG_ID_PATTERN.test(csvOrgId) ? csvOrgId : null
+	}
+
 	if (pathname.startsWith('/kiosk/')) {
 		return orgIdFromKioskRequest(request, pathname)
 	}

@@ -303,6 +303,37 @@ describe('resolveOrgId for schedule links and analytics tokens', () => {
 		}
 	})
 
+	describe('scheduled report routes', () => {
+		it('routes the internal send by its body orgId', async () => {
+			const request = new Request(`${base}/internal/reports/send`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ orgId: ORG }),
+			})
+			expect(await resolveOrgId(request, env)).toBe(ORG)
+			// A query orgId never chooses the organization.
+			const viaQuery = new Request(
+				`${base}/internal/reports/send?orgId=${OTHER}`,
+				{ method: 'POST', body: '{}' },
+			)
+			expect(await resolveOrgId(viaQuery, env)).toBeNull()
+		})
+
+		it('routes the CSV link by its path organization, and only a plain id', async () => {
+			expect(
+				await resolveOrgId(new Request(`${base}/reports/csv/${ORG}?t=x`), env),
+			).toBe(ORG)
+			for (const bad of ['%2e%2e', 'a%2Fb', 'org%20x', '..']) {
+				expect(
+					await resolveOrgId(
+						new Request(`${base}/reports/csv/${bad}?t=x`),
+						env,
+					),
+				).toBeNull()
+			}
+		})
+	})
+
 	describe('/analytics', () => {
 		const previous = {
 			op: process.env.OPERATOR_ANALYTICS_TOKEN,

@@ -302,6 +302,12 @@ const worker = {
 				{ status: 401, headers: { 'Cache-Control': 'private, no-store' } },
 			)
 		}
+		// The public CSV link answers every refusal in front of its token check
+		// through the app itself, so an unknown, foreign or unprovisioned
+		// organization is indistinguishable (body and headers) from a bad token on
+		// a live one.
+		const isCsvLink = /^\/reports\/csv\/[^/]+$/.test(url.pathname)
+		if (!orgId && isCsvLink) return edgeApp.fetch(request, env)
 		if (!orgId) {
 			return Response.json(
 				{ error: 'Could not resolve tenant organization for this request' },
@@ -316,7 +322,10 @@ const worker = {
 		}
 
 		const regionDenied = await assertOrgOnUsNode(orgId, env, request)
-		if (regionDenied) return regionDenied
+		if (regionDenied) {
+			if (isCsvLink) return edgeApp.fetch(request, env)
+			return regionDenied
+		}
 
 		return forwardToOrg(request, env, orgId)
 	},

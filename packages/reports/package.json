@@ -27,6 +27,16 @@
       "import": "./src/control-plane.server.ts",
       "default": "./src/control-plane.server.ts"
     },
+    "./send-contract": {
+      "types": "./src/send-contract.ts",
+      "import": "./src/send-contract.ts",
+      "default": "./src/send-contract.ts"
+    },
+    "./email": {
+      "types": "./src/report-email.ts",
+      "import": "./src/report-email.ts",
+      "default": "./src/report-email.ts"
+    },
     "./unsubscribe-token": {
       "types": "./src/report-unsubscribe-token.ts",
       "import": "./src/report-unsubscribe-token.ts",

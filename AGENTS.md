@@ -649,6 +649,11 @@ git commit --no-verify -m "fix: resolve ESLint warnings (verified manually)"
   and notices (dropped, not held, so re-enabling sends no backlog); in the App
   it stops manager alert emails (in-app notifications are unaffected). `false`
   (also `0`, `off`, `no`, `disabled`).
+- `REPORT_EMAIL_ENABLED` - Tenant-api only, optional (unset or `true` is on).
+  Kill switch for scheduled report emails: `false` (also `0`, `off`, `no`,
+  `disabled`) drops each `POST /internal/reports/send` recipient with status
+  `dropped` (not held, so re-enabling sends no backlog) and does not affect
+  already-sent CSV links.
 - `STAFFING_TICK_INTERVAL_SECONDS` - Tenant-api Node (OCI) runtime only,
   optional. Seconds between in-process staff ticks (default 300, minimum 60, `0`
   off). The hourly cron fan-out always runs; the Workers runtime uses Durable
