@@ -21,6 +21,14 @@ msgstr "+1 555 000 0000"
 msgid "acme or acme.example.com"
 msgstr "acme أو acme.example.com"
 
+#: components/profile/profile-screen.tsx:131
+msgid "Birthday day"
+msgstr "يوم الميلاد"
+
+#: components/profile/profile-screen.tsx:121
+msgid "Birthday month"
+msgstr "شهر الميلاد"
+
 #: components/auth/connect-site-screen.tsx:37
 msgid "Connect"
 msgstr "اتصال"
@@ -33,9 +41,17 @@ msgstr "اتصل بموقعك"
 msgid "Continue"
 msgstr "متابعة"
 
-#: components/profile/profile-screen.tsx:91
+#: components/profile/profile-screen.tsx:132
+msgid "DD"
+msgstr "يي"
+
+#: components/profile/profile-screen.tsx:107
 msgid "Email"
 msgstr "البريد الإلكتروني"
+
+#: lib/i18n/app-error-message.ts:29
+msgid "Enter a real month and day for your birthday."
+msgstr "أدخل شهرًا ويومًا صحيحين لعيد ميلادك."
 
 #: lib/i18n/app-error-message.ts:27
 msgid "Enter a valid email address."
@@ -45,7 +61,11 @@ msgstr "أدخل عنوان بريد إلكتروني صالحًا."
 msgid "Enter a valid phone number."
 msgstr "أدخل رقم هاتف صالحًا."
 
-#: components/auth/verify-screen.tsx:27
+#: components/profile/profile-screen.tsx:142
+msgid "Enter both a month and a day, or leave both empty."
+msgstr "أدخل الشهر واليوم معًا، أو اتركهما فارغين."
+
+#: components/auth/verify-screen.tsx:39
 msgid "Enter your code"
 msgstr "أدخل الرمز"
 
@@ -62,11 +82,11 @@ msgid "Enter your site address to load its branding."
 msgstr "أدخل عنوان موقعك لتحميل هويته."
 
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:83
+#: components/profile/profile-screen.tsx:99
 msgid "Jane Doe"
 msgstr "سارة أحمد"
 
-#: components/profile/profile-screen.tsx:149
+#: components/profile/profile-screen.tsx:194
 msgid "Language"
 msgstr "اللغة"
 
@@ -74,7 +94,7 @@ msgstr "اللغة"
 msgid "Learn more"
 msgstr "اعرف المزيد"
 
-#: components/profile/profile-screen.tsx:63
+#: components/profile/profile-screen.tsx:76
 msgid "Loading your profile…"
 msgstr "جارٍ تحميل ملفك الشخصي…"
 
@@ -82,17 +102,25 @@ msgstr "جارٍ تحميل ملفك الشخصي…"
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
+#: components/profile/profile-screen.tsx:122
+msgid "MM"
+msgstr "شش"
+
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:82
+#: components/profile/profile-screen.tsx:98
 msgid "Name"
 msgstr "الاسم"
 
-#: lib/i18n/app-error-message.ts:33
+#: lib/i18n/app-error-message.ts:35
 msgid "Network error. Please try again."
 msgstr "خطأ في الشبكة. يرجى المحاولة مرة أخرى."
 
+#: components/profile/profile-screen.tsx:143
+msgid "Optional. We only keep the month and day, never the year."
+msgstr "اختياري. نحتفظ بالشهر واليوم فقط، وليس السنة أبدًا."
+
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:102
+#: components/profile/profile-screen.tsx:147
 msgid "Phone number"
 msgstr "رقم الهاتف"
 
@@ -100,15 +128,15 @@ msgstr "رقم الهاتف"
 msgid "Profile"
 msgstr "الملف الشخصي"
 
-#: components/profile/profile-screen.tsx:110
+#: components/profile/profile-screen.tsx:155
 msgid "Profile saved."
 msgstr "تم حفظ الملف الشخصي."
 
-#: components/profile/profile-screen.tsx:114
+#: components/profile/profile-screen.tsx:159
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
-#: components/auth/verify-screen.tsx:59
+#: components/auth/verify-screen.tsx:71
 msgid "Send a new code"
 msgstr "إرسال رمز جديد"
 
@@ -120,7 +148,7 @@ msgstr "إرسال الرمز"
 msgid "Sign in"
 msgstr "تسجيل الدخول"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:166
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
@@ -128,11 +156,11 @@ msgstr "تسجيل الخروج"
 msgid "Site address"
 msgstr "عنوان الموقع"
 
-#: lib/i18n/app-error-message.ts:41
+#: lib/i18n/app-error-message.ts:43
 msgid "Something went wrong. Please try again."
 msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 
-#: components/profile/profile-screen.tsx:139
+#: components/profile/profile-screen.tsx:184
 msgid "System default"
 msgstr "افتراضي النظام"
 
@@ -148,7 +176,7 @@ msgstr "هذا الرمز غير صحيح أو منتهي الصلاحية. حا
 msgid "That name is too long."
 msgstr "هذا الاسم طويل جدًا."
 
-#: lib/i18n/app-error-message.ts:36
+#: lib/i18n/app-error-message.ts:38
 msgid "The service is unavailable right now. Please try again later."
 msgstr "الخدمة غير متاحة حاليًا. يرجى المحاولة لاحقًا."
 
@@ -156,7 +184,7 @@ msgstr "الخدمة غير متاحة حاليًا. يرجى المحاولة �
 msgid "This site isn't available in this app yet."
 msgstr "هذا الموقع غير متاح في هذا التطبيق بعد."
 
-#: lib/i18n/app-error-message.ts:31
+#: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقًا."
 
@@ -165,24 +193,24 @@ msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقً
 msgid "Try again"
 msgstr "حاول مرة أخرى"
 
-#: components/profile/profile-screen.tsx:79
+#: components/profile/profile-screen.tsx:95
 msgid "Update your basic details below."
 msgstr "حدّث بياناتك الأساسية أدناه."
 
-#: components/auth/verify-screen.tsx:67
+#: components/auth/verify-screen.tsx:79
 msgid "Use a different number"
 msgstr "استخدم رقمًا آخر"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:125
+#: components/profile/profile-screen.tsx:170
 msgid "Use a different site"
 msgstr "استخدم موقعًا آخر"
 
-#: components/auth/verify-screen.tsx:31
+#: components/auth/verify-screen.tsx:43
 msgid "Verification code"
 msgstr "رمز التحقق"
 
-#: components/auth/verify-screen.tsx:49
+#: components/auth/verify-screen.tsx:61
 msgid "Verify"
 msgstr "تحقق"
 
@@ -190,11 +218,11 @@ msgstr "تحقق"
 msgid "We couldn't find that site. Check the address and try again."
 msgstr "لم نتمكن من العثور على هذا الموقع. تحقق من العنوان وحاول مرة أخرى."
 
-#: components/auth/verify-screen.tsx:28
+#: components/auth/verify-screen.tsx:40
 msgid "We sent a 6-digit code to {phone}."
 msgstr "أرسلنا رمزًا من 6 أرقام إلى {phone}."
 
-#: components/auth/verify-screen.tsx:45
+#: components/auth/verify-screen.tsx:57
 msgid "We sent you a new code."
 msgstr "أرسلنا إليك رمزًا جديدًا."
 
@@ -202,14 +230,14 @@ msgstr "أرسلنا إليك رمزًا جديدًا."
 msgid "Your name"
 msgstr "اسمك"
 
-#: components/profile/profile-screen.tsx:105
+#: components/profile/profile-screen.tsx:150
 msgid "Your phone number can't be changed here."
 msgstr "لا يمكن تغيير رقم هاتفك هنا."
 
-#: components/profile/profile-screen.tsx:77
+#: components/profile/profile-screen.tsx:93
 msgid "Your profile"
 msgstr "ملفك الشخصي"
 
-#: lib/i18n/app-error-message.ts:29
+#: lib/i18n/app-error-message.ts:31
 msgid "Your session ended. Please sign in again."
 msgstr "انتهت جلستك. يُرجى تسجيل الدخول مرة أخرى."

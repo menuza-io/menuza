@@ -5,12 +5,12 @@ React Native for iOS and Android. It reuses the same public contracts as
 `apps/sites` and `apps/tenant-api`. The operator app is the separate
 `apps/mobile`.
 
-| What                                               | Where it comes from                                                                                        |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Branding (name, icon, theme tokens, announcements) | `GET {APP_URL}/resources/sites?slug=…\|host=…`, the same cached payload Sites SSR uses                     |
-| Sign in                                            | `POST {TENANT_API}/auth/send-code` and `/auth/verify` (phone OTP, regional node)                           |
-| Profile                                            | `GET {TENANT_API}/auth/me`, `POST {TENANT_API}/auth/profile` (name and email; phone fixed)                 |
-| Session                                            | Access token (15 min) and rotating refresh token in `expo-secure-store`, this device only (not in backups) |
+| What                                               | Where it comes from                                                                                                         |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Branding (name, icon, theme tokens, announcements) | `GET {APP_URL}/resources/sites?slug=…\|host=…`, the same cached payload Sites SSR uses                                      |
+| Sign in                                            | `POST {TENANT_API}/auth/send-code` and `/auth/verify` (phone OTP, regional node)                                            |
+| Profile                                            | `GET {TENANT_API}/auth/me`, `POST {TENANT_API}/auth/profile` (name, email and optional birthday month and day; phone fixed) |
+| Session                                            | Access token (15 min) and rotating refresh token in `expo-secure-store`, this device only (not in backups)                  |
 
 CMS pages, blocks and anything else on the organization's website stay there. A
 vertical adds its own features (a store per feature in `lib/app/features.ts` and

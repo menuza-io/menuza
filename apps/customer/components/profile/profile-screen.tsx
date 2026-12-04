@@ -3,6 +3,10 @@ import { useEffect, useState } from 'react'
 import { Pressable, View } from 'react-native'
 import { useAppSnapshot, useAppStore } from '../../lib/app/use-app'
 import { localeLabel } from '../../lib/i18n/site-locale'
+import {
+	birthMonthDayFromFields,
+	splitBirthMonthDay,
+} from '../../lib/support/birthday-fields'
 import { displayPhone } from '../../lib/support/phone-number'
 import { isAcceptableName } from '../auth/complete-name-screen'
 import {
@@ -33,12 +37,21 @@ export function ProfileScreen() {
 	} = useAppSnapshot()
 	const [name, setName] = useState(profile?.name ?? '')
 	const [email, setEmail] = useState(profile?.email ?? '')
+	const [birthMonth, setBirthMonth] = useState(
+		splitBirthMonthDay(profile?.birthMonthDay).month,
+	)
+	const [birthDay, setBirthDay] = useState(
+		splitBirthMonthDay(profile?.birthMonthDay).day,
+	)
 
 	// A fresh copy from the server (load, save) replaces what the fields show.
 	useEffect(() => {
 		if (!profile) return
 		setName(profile.name ?? '')
 		setEmail(profile.email ?? '')
+		const birthday = splitBirthMonthDay(profile.birthMonthDay)
+		setBirthMonth(birthday.month)
+		setBirthDay(birthday.day)
 	}, [profile])
 
 	// "Saved" and the last error describe what the fields held; typing replaces both.
@@ -63,9 +76,12 @@ export function ProfileScreen() {
 		return <LoadingView label={t`Loading your profile…`} />
 	}
 
-	const canSave = isAcceptableName(name) && !isSavingProfile
+	// undefined (half filled or not a real date) is not sent, so it blocks saving.
+	const birthday = birthMonthDayFromFields(birthMonth, birthDay)
+	const canSave =
+		isAcceptableName(name) && !isSavingProfile && birthday !== undefined
 	const save = () => {
-		if (canSave) void store.saveProfile(name, email)
+		if (canSave) void store.saveProfile(name, email, birthday)
 	}
 
 	return (
@@ -98,6 +114,35 @@ export function ProfileScreen() {
 						autoCapitalize="none"
 						autoCorrect={false}
 					/>
+					<View className="gap-1.5">
+						<View className="flex-row gap-3">
+							<View className="flex-1">
+								<TextField
+									label={t`Birthday month`}
+									placeholder={t`MM`}
+									value={birthMonth}
+									onChangeText={edit(setBirthMonth)}
+									keyboardType="number-pad"
+									maxLength={2}
+								/>
+							</View>
+							<View className="flex-1">
+								<TextField
+									label={t`Birthday day`}
+									placeholder={t`DD`}
+									value={birthDay}
+									onChangeText={edit(setBirthDay)}
+									keyboardType="number-pad"
+									maxLength={2}
+								/>
+							</View>
+						</View>
+						<Text variant="muted">
+							{birthday === undefined
+								? t`Enter both a month and a day, or leave both empty.`
+								: t`Optional. We only keep the month and day, never the year.`}
+						</Text>
+					</View>
 					<TextField
 						label={t`Phone number`}
 						value={displayPhone(profile.phone ?? '')}

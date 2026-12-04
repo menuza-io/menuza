@@ -79,6 +79,44 @@ describe('ProfileScreen', () => {
 		expect(screen.queryByText('Profile saved.')).toBeNull()
 	})
 
+	it('sends the birthday as MM-DD and clears it with null', async () => {
+		const ok = {
+			json: {
+				success: true,
+				accessToken: makeAccessToken({ name: 'Ada Lovelace' }),
+			},
+		}
+		const { transport } = await signedInProfile({ '/auth/profile': ok })
+		await screen.findByLabelText('Name')
+		fireEvent.changeText(screen.getByLabelText('Birthday month'), '3')
+		fireEvent.changeText(screen.getByLabelText('Birthday day'), '7')
+		fireEvent.press(screen.getByRole('button', { name: 'Save changes' }))
+		await screen.findByText('Profile saved.')
+		const bodies = () =>
+			transport.recorded
+				.filter((entry) => entry.url.pathname === '/auth/profile')
+				.map((entry) => entry.body as Record<string, unknown>)
+		expect(bodies()[0]).toMatchObject({ birthMonthDay: '03-07' })
+
+		fireEvent.changeText(screen.getByLabelText('Birthday month'), '')
+		fireEvent.changeText(screen.getByLabelText('Birthday day'), '')
+		fireEvent.press(screen.getByRole('button', { name: 'Save changes' }))
+		await waitFor(() => expect(bodies()).toHaveLength(2))
+		expect(bodies()[1]).toMatchObject({ birthMonthDay: null })
+	})
+
+	it('does not save a half-filled or impossible birthday', async () => {
+		const { transport } = await signedInProfile()
+		await screen.findByLabelText('Name')
+		fireEvent.changeText(screen.getByLabelText('Birthday month'), '2')
+		fireEvent.changeText(screen.getByLabelText('Birthday day'), '30')
+		fireEvent.press(screen.getByRole('button', { name: 'Save changes' }))
+		expect(transport.paths).not.toContain('/auth/profile')
+		expect(
+			screen.getByText('Enter both a month and a day, or leave both empty.'),
+		).toBeTruthy()
+	})
+
 	it('refuses an invalid email before calling the server', async () => {
 		const { transport } = await signedInProfile()
 		await screen.findByLabelText('Email')

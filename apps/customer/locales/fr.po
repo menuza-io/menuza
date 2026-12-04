@@ -21,6 +21,14 @@ msgstr "+1 555 000 0000"
 msgid "acme or acme.example.com"
 msgstr "acme ou acme.example.com"
 
+#: components/profile/profile-screen.tsx:131
+msgid "Birthday day"
+msgstr "Jour de naissance"
+
+#: components/profile/profile-screen.tsx:121
+msgid "Birthday month"
+msgstr "Mois de naissance"
+
 #: components/auth/connect-site-screen.tsx:37
 msgid "Connect"
 msgstr "Se connecter"
@@ -33,9 +41,17 @@ msgstr "Connectez-vous à votre site"
 msgid "Continue"
 msgstr "Continuer"
 
-#: components/profile/profile-screen.tsx:91
+#: components/profile/profile-screen.tsx:132
+msgid "DD"
+msgstr "JJ"
+
+#: components/profile/profile-screen.tsx:107
 msgid "Email"
 msgstr "E-mail"
+
+#: lib/i18n/app-error-message.ts:29
+msgid "Enter a real month and day for your birthday."
+msgstr "Saisissez un mois et un jour valides pour votre anniversaire."
 
 #: lib/i18n/app-error-message.ts:27
 msgid "Enter a valid email address."
@@ -45,7 +61,11 @@ msgstr "Saisissez une adresse e-mail valide."
 msgid "Enter a valid phone number."
 msgstr "Saisissez un numéro de téléphone valide."
 
-#: components/auth/verify-screen.tsx:27
+#: components/profile/profile-screen.tsx:142
+msgid "Enter both a month and a day, or leave both empty."
+msgstr "Saisissez le mois et le jour, ou laissez les deux vides."
+
+#: components/auth/verify-screen.tsx:39
 msgid "Enter your code"
 msgstr "Saisissez votre code"
 
@@ -62,11 +82,11 @@ msgid "Enter your site address to load its branding."
 msgstr "Saisissez l'adresse de votre site pour charger son image de marque."
 
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:83
+#: components/profile/profile-screen.tsx:99
 msgid "Jane Doe"
 msgstr "Marie Dupont"
 
-#: components/profile/profile-screen.tsx:149
+#: components/profile/profile-screen.tsx:194
 msgid "Language"
 msgstr "Langue"
 
@@ -74,7 +94,7 @@ msgstr "Langue"
 msgid "Learn more"
 msgstr "En savoir plus"
 
-#: components/profile/profile-screen.tsx:63
+#: components/profile/profile-screen.tsx:76
 msgid "Loading your profile…"
 msgstr "Chargement de votre profil…"
 
@@ -82,17 +102,25 @@ msgstr "Chargement de votre profil…"
 msgid "Loading…"
 msgstr "Chargement…"
 
+#: components/profile/profile-screen.tsx:122
+msgid "MM"
+msgstr "MM"
+
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:82
+#: components/profile/profile-screen.tsx:98
 msgid "Name"
 msgstr "Nom"
 
-#: lib/i18n/app-error-message.ts:33
+#: lib/i18n/app-error-message.ts:35
 msgid "Network error. Please try again."
 msgstr "Erreur réseau. Veuillez réessayer."
 
+#: components/profile/profile-screen.tsx:143
+msgid "Optional. We only keep the month and day, never the year."
+msgstr "Facultatif. Nous ne gardons que le mois et le jour, jamais l’année."
+
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:102
+#: components/profile/profile-screen.tsx:147
 msgid "Phone number"
 msgstr "Numéro de téléphone"
 
@@ -100,15 +128,15 @@ msgstr "Numéro de téléphone"
 msgid "Profile"
 msgstr "Profil"
 
-#: components/profile/profile-screen.tsx:110
+#: components/profile/profile-screen.tsx:155
 msgid "Profile saved."
 msgstr "Profil enregistré."
 
-#: components/profile/profile-screen.tsx:114
+#: components/profile/profile-screen.tsx:159
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
-#: components/auth/verify-screen.tsx:59
+#: components/auth/verify-screen.tsx:71
 msgid "Send a new code"
 msgstr "Envoyer un nouveau code"
 
@@ -120,7 +148,7 @@ msgstr "Envoyer le code"
 msgid "Sign in"
 msgstr "Connexion"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:166
 msgid "Sign out"
 msgstr "Se déconnecter"
 
@@ -128,11 +156,11 @@ msgstr "Se déconnecter"
 msgid "Site address"
 msgstr "Adresse du site"
 
-#: lib/i18n/app-error-message.ts:41
+#: lib/i18n/app-error-message.ts:43
 msgid "Something went wrong. Please try again."
 msgstr "Une erreur s'est produite. Veuillez réessayer."
 
-#: components/profile/profile-screen.tsx:139
+#: components/profile/profile-screen.tsx:184
 msgid "System default"
 msgstr "Par défaut du système"
 
@@ -148,7 +176,7 @@ msgstr "Ce code est incorrect ou a expiré. Réessayez."
 msgid "That name is too long."
 msgstr "Ce nom est trop long."
 
-#: lib/i18n/app-error-message.ts:36
+#: lib/i18n/app-error-message.ts:38
 msgid "The service is unavailable right now. Please try again later."
 msgstr "Le service est indisponible pour le moment. Veuillez réessayer plus tard."
 
@@ -156,7 +184,7 @@ msgstr "Le service est indisponible pour le moment. Veuillez réessayer plus tar
 msgid "This site isn't available in this app yet."
 msgstr "Ce site n'est pas encore disponible dans cette application."
 
-#: lib/i18n/app-error-message.ts:31
+#: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "Trop de tentatives. Veuillez réessayer plus tard."
 
@@ -165,24 +193,24 @@ msgstr "Trop de tentatives. Veuillez réessayer plus tard."
 msgid "Try again"
 msgstr "Réessayer"
 
-#: components/profile/profile-screen.tsx:79
+#: components/profile/profile-screen.tsx:95
 msgid "Update your basic details below."
 msgstr "Mettez à jour vos informations ci-dessous."
 
-#: components/auth/verify-screen.tsx:67
+#: components/auth/verify-screen.tsx:79
 msgid "Use a different number"
 msgstr "Utiliser un autre numéro"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:125
+#: components/profile/profile-screen.tsx:170
 msgid "Use a different site"
 msgstr "Utiliser un autre site"
 
-#: components/auth/verify-screen.tsx:31
+#: components/auth/verify-screen.tsx:43
 msgid "Verification code"
 msgstr "Code de vérification"
 
-#: components/auth/verify-screen.tsx:49
+#: components/auth/verify-screen.tsx:61
 msgid "Verify"
 msgstr "Vérifier"
 
@@ -190,11 +218,11 @@ msgstr "Vérifier"
 msgid "We couldn't find that site. Check the address and try again."
 msgstr "Nous n'avons pas trouvé ce site. Vérifiez l'adresse et réessayez."
 
-#: components/auth/verify-screen.tsx:28
+#: components/auth/verify-screen.tsx:40
 msgid "We sent a 6-digit code to {phone}."
 msgstr "Nous avons envoyé un code à 6 chiffres au {phone}."
 
-#: components/auth/verify-screen.tsx:45
+#: components/auth/verify-screen.tsx:57
 msgid "We sent you a new code."
 msgstr "Nous vous avons envoyé un nouveau code."
 
@@ -202,14 +230,14 @@ msgstr "Nous vous avons envoyé un nouveau code."
 msgid "Your name"
 msgstr "Votre nom"
 
-#: components/profile/profile-screen.tsx:105
+#: components/profile/profile-screen.tsx:150
 msgid "Your phone number can't be changed here."
 msgstr "Votre numéro de téléphone ne peut pas être modifié ici."
 
-#: components/profile/profile-screen.tsx:77
+#: components/profile/profile-screen.tsx:93
 msgid "Your profile"
 msgstr "Votre profil"
 
-#: lib/i18n/app-error-message.ts:29
+#: lib/i18n/app-error-message.ts:31
 msgid "Your session ended. Please sign in again."
 msgstr "Votre session a expiré. Veuillez vous reconnecter."

@@ -176,6 +176,7 @@ export class TenantApiClient {
 		name: string,
 		email: string | undefined,
 		accessToken: string,
+		birthMonthDay?: string | null,
 	): Promise<{ accessToken: string; refreshToken?: string }> {
 		const path = '/auth/profile'
 		const response = await this.#perform({
@@ -185,7 +186,12 @@ export class TenantApiClient {
 				Accept: 'application/json',
 				Authorization: `Bearer ${accessToken}`,
 			},
-			json: email === undefined ? { name } : { name, email },
+			json: {
+				name,
+				...(email === undefined ? {} : { email }),
+				// undefined leaves it alone, null clears it, MM-DD sets it.
+				...(birthMonthDay === undefined ? {} : { birthMonthDay }),
+			},
 		})
 		const payload = decodeResponse(response, verifyResultSchema, path)
 		if (!payload.accessToken) {

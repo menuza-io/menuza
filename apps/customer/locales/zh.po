@@ -21,6 +21,14 @@ msgstr "+1 555 000 0000"
 msgid "acme or acme.example.com"
 msgstr "acme 或 acme.example.com"
 
+#: components/profile/profile-screen.tsx:131
+msgid "Birthday day"
+msgstr "生日日期"
+
+#: components/profile/profile-screen.tsx:121
+msgid "Birthday month"
+msgstr "生日月份"
+
 #: components/auth/connect-site-screen.tsx:37
 msgid "Connect"
 msgstr "连接"
@@ -33,9 +41,17 @@ msgstr "连接到您的网站"
 msgid "Continue"
 msgstr "继续"
 
-#: components/profile/profile-screen.tsx:91
+#: components/profile/profile-screen.tsx:132
+msgid "DD"
+msgstr "日"
+
+#: components/profile/profile-screen.tsx:107
 msgid "Email"
 msgstr "电子邮件"
+
+#: lib/i18n/app-error-message.ts:29
+msgid "Enter a real month and day for your birthday."
+msgstr "请输入有效的生日月份和日期。"
 
 #: lib/i18n/app-error-message.ts:27
 msgid "Enter a valid email address."
@@ -45,7 +61,11 @@ msgstr "请输入有效的电子邮件地址。"
 msgid "Enter a valid phone number."
 msgstr "请输入有效的电话号码。"
 
-#: components/auth/verify-screen.tsx:27
+#: components/profile/profile-screen.tsx:142
+msgid "Enter both a month and a day, or leave both empty."
+msgstr "请同时填写月份和日期，或都留空。"
+
+#: components/auth/verify-screen.tsx:39
 msgid "Enter your code"
 msgstr "输入验证码"
 
@@ -62,11 +82,11 @@ msgid "Enter your site address to load its branding."
 msgstr "输入您的网站地址以加载其品牌样式。"
 
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:83
+#: components/profile/profile-screen.tsx:99
 msgid "Jane Doe"
 msgstr "张三"
 
-#: components/profile/profile-screen.tsx:149
+#: components/profile/profile-screen.tsx:194
 msgid "Language"
 msgstr "语言"
 
@@ -74,7 +94,7 @@ msgstr "语言"
 msgid "Learn more"
 msgstr "了解更多"
 
-#: components/profile/profile-screen.tsx:63
+#: components/profile/profile-screen.tsx:76
 msgid "Loading your profile…"
 msgstr "正在加载您的个人资料…"
 
@@ -82,17 +102,25 @@ msgstr "正在加载您的个人资料…"
 msgid "Loading…"
 msgstr "加载中…"
 
+#: components/profile/profile-screen.tsx:122
+msgid "MM"
+msgstr "月"
+
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:82
+#: components/profile/profile-screen.tsx:98
 msgid "Name"
 msgstr "姓名"
 
-#: lib/i18n/app-error-message.ts:33
+#: lib/i18n/app-error-message.ts:35
 msgid "Network error. Please try again."
 msgstr "网络错误，请重试。"
 
+#: components/profile/profile-screen.tsx:143
+msgid "Optional. We only keep the month and day, never the year."
+msgstr "选填。我们只保存月份和日期，从不保存年份。"
+
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:102
+#: components/profile/profile-screen.tsx:147
 msgid "Phone number"
 msgstr "手机号码"
 
@@ -100,15 +128,15 @@ msgstr "手机号码"
 msgid "Profile"
 msgstr "个人资料"
 
-#: components/profile/profile-screen.tsx:110
+#: components/profile/profile-screen.tsx:155
 msgid "Profile saved."
 msgstr "个人资料已保存。"
 
-#: components/profile/profile-screen.tsx:114
+#: components/profile/profile-screen.tsx:159
 msgid "Save changes"
 msgstr "保存更改"
 
-#: components/auth/verify-screen.tsx:59
+#: components/auth/verify-screen.tsx:71
 msgid "Send a new code"
 msgstr "发送新验证码"
 
@@ -120,7 +148,7 @@ msgstr "发送验证码"
 msgid "Sign in"
 msgstr "登录"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:166
 msgid "Sign out"
 msgstr "退出登录"
 
@@ -128,11 +156,11 @@ msgstr "退出登录"
 msgid "Site address"
 msgstr "网站地址"
 
-#: lib/i18n/app-error-message.ts:41
+#: lib/i18n/app-error-message.ts:43
 msgid "Something went wrong. Please try again."
 msgstr "出了点问题，请重试。"
 
-#: components/profile/profile-screen.tsx:139
+#: components/profile/profile-screen.tsx:184
 msgid "System default"
 msgstr "系统默认"
 
@@ -148,7 +176,7 @@ msgstr "验证码不正确或已过期，请重试。"
 msgid "That name is too long."
 msgstr "姓名过长。"
 
-#: lib/i18n/app-error-message.ts:36
+#: lib/i18n/app-error-message.ts:38
 msgid "The service is unavailable right now. Please try again later."
 msgstr "服务暂时不可用，请稍后重试。"
 
@@ -156,7 +184,7 @@ msgstr "服务暂时不可用，请稍后重试。"
 msgid "This site isn't available in this app yet."
 msgstr "此网站暂不支持在本应用中使用。"
 
-#: lib/i18n/app-error-message.ts:31
+#: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "尝试次数过多，请稍后重试。"
 
@@ -165,24 +193,24 @@ msgstr "尝试次数过多，请稍后重试。"
 msgid "Try again"
 msgstr "重试"
 
-#: components/profile/profile-screen.tsx:79
+#: components/profile/profile-screen.tsx:95
 msgid "Update your basic details below."
 msgstr "在下方更新您的基本信息。"
 
-#: components/auth/verify-screen.tsx:67
+#: components/auth/verify-screen.tsx:79
 msgid "Use a different number"
 msgstr "使用其他号码"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:125
+#: components/profile/profile-screen.tsx:170
 msgid "Use a different site"
 msgstr "使用其他网站"
 
-#: components/auth/verify-screen.tsx:31
+#: components/auth/verify-screen.tsx:43
 msgid "Verification code"
 msgstr "验证码"
 
-#: components/auth/verify-screen.tsx:49
+#: components/auth/verify-screen.tsx:61
 msgid "Verify"
 msgstr "验证"
 
@@ -190,11 +218,11 @@ msgstr "验证"
 msgid "We couldn't find that site. Check the address and try again."
 msgstr "找不到该网站，请检查地址后重试。"
 
-#: components/auth/verify-screen.tsx:28
+#: components/auth/verify-screen.tsx:40
 msgid "We sent a 6-digit code to {phone}."
 msgstr "我们已向 {phone} 发送了 6 位验证码。"
 
-#: components/auth/verify-screen.tsx:45
+#: components/auth/verify-screen.tsx:57
 msgid "We sent you a new code."
 msgstr "我们已向您发送了新验证码。"
 
@@ -202,14 +230,14 @@ msgstr "我们已向您发送了新验证码。"
 msgid "Your name"
 msgstr "您的姓名"
 
-#: components/profile/profile-screen.tsx:105
+#: components/profile/profile-screen.tsx:150
 msgid "Your phone number can't be changed here."
 msgstr "无法在此更改您的电话号码。"
 
-#: components/profile/profile-screen.tsx:77
+#: components/profile/profile-screen.tsx:93
 msgid "Your profile"
 msgstr "您的个人资料"
 
-#: lib/i18n/app-error-message.ts:29
+#: lib/i18n/app-error-message.ts:31
 msgid "Your session ended. Please sign in again."
 msgstr "您的会话已结束。请重新登录。"

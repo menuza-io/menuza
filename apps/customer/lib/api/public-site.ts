@@ -49,6 +49,7 @@ export const customerProfileSchema = z.object({
 	name: optionalText,
 	email: optionalText,
 	phone: optionalText,
+	birthMonthDay: optionalText,
 	needsName: z.boolean().nullish(),
 })
 

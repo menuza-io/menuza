@@ -607,7 +607,11 @@ export class AppStore<Features extends CustomerFeatures = CustomerFeatures> {
 	}
 
 	/** An empty email clears the stored one. */
-	async saveProfile(name: string, email: string): Promise<void> {
+	async saveProfile(
+		name: string,
+		email: string,
+		birthMonthDay?: string | null,
+	): Promise<void> {
 		const session = this.#snapshot.session
 		if (
 			!session ||
@@ -630,7 +634,11 @@ export class AppStore<Features extends CustomerFeatures = CustomerFeatures> {
 		const attempt = this.#authAttempt
 		this.#update({ isSavingProfile: true, error: null, didSaveProfile: false })
 		try {
-			const profile = await session.updateProfile(name, trimmedEmail)
+			const profile = await session.updateProfile(
+				name,
+				trimmedEmail,
+				birthMonthDay,
+			)
 			if (attempt !== this.#authAttempt) return
 			this.#update({
 				isSavingProfile: false,
