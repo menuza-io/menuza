@@ -19,6 +19,7 @@ import {
 	pinLookupMessage,
 	type StaffAssignmentInput,
 	type StaffCreateInput,
+	type StaffHourLimitsUpdate,
 	type StaffJobCreate,
 	type StaffListQuery,
 	type StaffPositionCreate,
@@ -35,6 +36,7 @@ import {
 import {
 	shiftRequests,
 	staffAuditLog,
+	staffHourLimits,
 	staffJobs,
 	staffScopeAssignments,
 	staffMembers,
@@ -924,6 +926,104 @@ export async function updatePrivate(
 			.where(eq(staffPrivate.staffId, staffId))
 			.limit(1)
 		return ok({ private: after ? serializePrivate(after) : emptyPrivate() })
+	})
+}
+
+// ---------------------------------------------------------------------------
+// Hour limits: a person's own daily and weekly caps, which replace the scope's.
+// ---------------------------------------------------------------------------
+
+export type StaffHourLimitsView = {
+	dailyMinutes: number | null
+	weeklyMinutes: number | null
+}
+
+function hourLimitsView(
+	row: typeof staffHourLimits.$inferSelect | undefined,
+): StaffHourLimitsView {
+	return {
+		dailyMinutes: row?.dailyCapMinutes ?? null,
+		weeklyMinutes: row?.weeklyCapMinutes ?? null,
+	}
+}
+
+export async function getHourLimits(
+	ctx: StaffContext,
+	staffId: string,
+): Promise<Result<{ limits: StaffHourLimitsView }>> {
+	const access = await loadVisible(ctx.db, ctx.scope, staffId)
+	if (!access.ok) return access
+	const [row] = await ctx.db
+		.select()
+		.from(staffHourLimits)
+		.where(eq(staffHourLimits.staffId, staffId))
+		.limit(1)
+	return ok({ limits: hourLimitsView(row) })
+}
+
+export async function setHourLimits(
+	ctx: StaffContext,
+	staffId: string,
+	patch: StaffHourLimitsUpdate,
+): Promise<Result<{ limits: StaffHourLimitsView }>> {
+	const { db, auth, scope } = ctx
+	return write(db, async (tx) => {
+		const access = await loadVisible(tx, scope, staffId)
+		if (!access.ok) return access
+		// A person's limits follow them to every place they work, so (like their
+		// private details) a scoped manager changes them only when every place the
+		// person works at is theirs. Reading stays available wherever they are seen.
+		if (!access.value.coversAll) return fail(403, 'scope_out_of_scope')
+		const [before] = await tx
+			.select()
+			.from(staffHourLimits)
+			.where(eq(staffHourLimits.staffId, staffId))
+			.limit(1)
+		const next = {
+			dailyCapMinutes:
+				patch.dailyMinutes !== undefined
+					? patch.dailyMinutes
+					: (before?.dailyCapMinutes ?? null),
+			weeklyCapMinutes:
+				patch.weeklyMinutes !== undefined
+					? patch.weeklyMinutes
+					: (before?.weeklyCapMinutes ?? null),
+		}
+		const changes: Record<string, unknown> = {}
+		if (next.dailyCapMinutes !== (before?.dailyCapMinutes ?? null)) {
+			changes.dailyMinutes = {
+				before: before?.dailyCapMinutes ?? null,
+				after: next.dailyCapMinutes,
+			}
+		}
+		if (next.weeklyCapMinutes !== (before?.weeklyCapMinutes ?? null)) {
+			changes.weeklyMinutes = {
+				before: before?.weeklyCapMinutes ?? null,
+				after: next.weeklyCapMinutes,
+			}
+		}
+		if (Object.keys(changes).length > 0) {
+			await tx
+				.insert(staffHourLimits)
+				.values({ staffId, ...next, updatedBy: auth.userId })
+				.onConflictDoUpdate({
+					target: staffHourLimits.staffId,
+					set: { ...next, updatedBy: auth.userId, updatedAt: Date.now() },
+				})
+			await writeStaffAudit(tx, auth, ctx.ipHash, {
+				action: 'staff.hour_limits.updated',
+				entityType: 'staff',
+				entityId: staffId,
+				staffId,
+				changes,
+			})
+		}
+		const [after] = await tx
+			.select()
+			.from(staffHourLimits)
+			.where(eq(staffHourLimits.staffId, staffId))
+			.limit(1)
+		return ok({ limits: hourLimitsView(after) })
 	})
 }
 

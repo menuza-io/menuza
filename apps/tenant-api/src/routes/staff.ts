@@ -20,6 +20,7 @@ import {
 	staffRateChangeSchema,
 	staffRehireSchema,
 	staffExportQuerySchema,
+	staffHourLimitsUpdateSchema,
 	staffTerminateSchema,
 	staffUpdateSchema,
 	staffingSettingsUpdateSchema,
@@ -43,6 +44,7 @@ import {
 	createJob,
 	createPosition,
 	createStaff,
+	getHourLimits,
 	getSettings,
 	getStaffDetail,
 	listAssignments,
@@ -54,6 +56,7 @@ import {
 	removeAssignment,
 	removeNote,
 	serializeSettings,
+	setHourLimits,
 	setPin,
 	terminateStaff,
 	updateAssignment,
@@ -497,6 +500,22 @@ staffOperatorRoutes.put(
 			return respond(await updatePrivate(ctx, param(c, 'id'), body.data))
 		},
 	),
+)
+
+staffOperatorRoutes.get(
+	'/:id/hour-limits',
+	guarded({ all: READ_STAFF }, async (ctx, c) =>
+		respond(await getHourLimits(ctx, param(c, 'id'))),
+	),
+)
+
+staffOperatorRoutes.put(
+	'/:id/hour-limits',
+	guarded(WRITE_STAFF, async (ctx, c) => {
+		const body = await readBody(c, staffHourLimitsUpdateSchema)
+		if ('error' in body) return body.error
+		return respond(await setHourLimits(ctx, param(c, 'id'), body.data))
+	}),
 )
 
 staffOperatorRoutes.get(

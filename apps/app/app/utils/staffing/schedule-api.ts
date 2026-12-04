@@ -195,6 +195,8 @@ export async function publishWeek(
 		weekStart: string
 		notifyMode: ScheduleNotifyMode
 		expectedVersion?: number
+		/** Why the week goes live although it takes someone over an hour cap. */
+		capReason?: string
 	},
 ) {
 	return publishResultSchema.parse(
@@ -271,7 +273,12 @@ export async function createTimeOff(client: StaffClient, body: TimeOffInput) {
 export async function decideTimeOff(
 	client: StaffClient,
 	requestId: string,
-	body: { decision: 'approve' | 'reject'; note?: string },
+	body: {
+		decision: 'approve' | 'reject'
+		note?: string
+		/** Why an approval goes ahead although it takes someone over an hour cap. */
+		capReason?: string
+	},
 ) {
 	return timeOffSchema.parse(
 		await client.request(`/time-off/${id(requestId)}/decision`, {

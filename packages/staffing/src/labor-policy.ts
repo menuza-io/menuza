@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { hourCapsSchema, NO_HOUR_CAPS } from './hour-caps.ts'
 import {
 	type LaborRules,
 	NEUTRAL_LABOR_RULES,
@@ -185,6 +186,11 @@ export const laborPolicyBaseSchema = z.object({
 	aggregateOvertimeAcrossScopes: z.boolean().nullable(),
 	rulePack: z.string().regex(/^[a-z][a-z0-9_-]{1,31}$/),
 	rulePackVersion: z.number().int().min(1),
+	/**
+	 * Most paid time a person may be scheduled in a day and a week. The schedule
+	 * warns above them; null is no cap.
+	 */
+	hourCaps: hourCapsSchema,
 })
 
 export type LaborPolicyFields = z.infer<typeof laborPolicyBaseSchema>
@@ -293,6 +299,7 @@ export const BUILTIN_LABOR_POLICY: LaborPolicyFields = {
 	aggregateOvertimeAcrossScopes: null,
 	rulePack: 'generic',
 	rulePackVersion: 1,
+	hourCaps: NO_HOUR_CAPS,
 }
 
 /**

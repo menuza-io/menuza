@@ -384,6 +384,7 @@ export async function createShiftRequest(
 					requestId: request!.id,
 					kind: input.kind,
 					changes: applied.value,
+					capReason: input.capReason,
 				})
 				if (!live.ok) return live
 				const [approvedRow] = await tx
@@ -442,6 +443,7 @@ export async function decideShiftRequest(
 				requestId: request.id,
 				kind: request.kind,
 				changes: applied.value,
+				capReason: input.capReason,
 			})
 			if (!live.ok) return live
 			appliedPublicationId = live.value.publicationIds[0] ?? null

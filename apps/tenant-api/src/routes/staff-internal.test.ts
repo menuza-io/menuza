@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
 	getTenantDb,
 	staffAuditLog,
+	staffHourLimits,
 	staffJobs,
 	staffScopeAssignments,
 	staffMembers,
@@ -466,6 +467,9 @@ describe('/internal/staff', () => {
 					emergencyContactName: 'Lina',
 				},
 			})
+			await h.request('PUT', `/${staff.id}/hour-limits`, {
+				body: { dailyMinutes: 360 },
+			})
 			await h.request('POST', `/${staff.id}/notes`, {
 				body: { body: 'Rana was late again' },
 			})
@@ -526,6 +530,12 @@ describe('/internal/staff', () => {
 					.select()
 					.from(staffPrivate)
 					.where(eq(staffPrivate.staffId, staff.id)),
+			).toHaveLength(0)
+			expect(
+				await db
+					.select()
+					.from(staffHourLimits)
+					.where(eq(staffHourLimits.staffId, staff.id)),
 			).toHaveLength(0)
 			expect(
 				await db

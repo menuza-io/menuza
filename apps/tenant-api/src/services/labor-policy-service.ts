@@ -121,6 +121,10 @@ export function policyRowToFields(row: LaborPolicyRow): LaborPolicyFields {
 		aggregateOvertimeAcrossScopes: row.aggregateOvertimeAcrossScopes,
 		rulePack: row.rulePack,
 		rulePackVersion: row.rulePackVersion,
+		hourCaps: {
+			dailyMinutes: row.hourCapDailyMinutes,
+			weeklyMinutes: row.hourCapWeeklyMinutes,
+		},
 	}
 }
 
@@ -162,6 +166,8 @@ export function policyFieldsToColumns(fields: LaborPolicyFields) {
 		aggregateOvertimeAcrossScopes: fields.aggregateOvertimeAcrossScopes,
 		rulePack: fields.rulePack,
 		rulePackVersion: fields.rulePackVersion,
+		hourCapDailyMinutes: fields.hourCaps.dailyMinutes,
+		hourCapWeeklyMinutes: fields.hourCaps.weeklyMinutes,
 	}
 }
 

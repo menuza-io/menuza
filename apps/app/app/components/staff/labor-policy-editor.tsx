@@ -120,6 +120,7 @@ const CORE_POLICY_PATHS = [
 	'breakRules.autoDeduction',
 	'weeklyOvertime',
 	'timeTrackingEnabled',
+	'hourCaps',
 ]
 
 /**

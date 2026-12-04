@@ -19,6 +19,9 @@ import {
 } from '@repo/tenant-db'
 import {
 	chunk,
+	hourCapBreachesFor,
+	isLive,
+	MAX_BREACHES_LISTED,
 	effectiveShift,
 	FrameCache,
 	isOpaqueId,
@@ -173,6 +176,31 @@ export async function publishWeek(
 			if (input.notifyMode !== 'everyone' || publishedAlready === 0) {
 				return fail(409, 'nothing_to_publish')
 			}
+		}
+
+		// Hour caps: publishing makes every live shift of the week real, so list
+		// who it takes over a daily or weekly cap. A publish with breaches needs a
+		// reason, which is audited; nothing else about it is refused.
+		const capBreaches = await hourCapBreachesFor(
+			{ ...ctx, db: tx },
+			frame,
+			// A leaver's new draft or edit becomes an open shift, so those hours never
+			// go live. An unchanged published shift stays assigned and still counts.
+			rows
+				.filter((row) => {
+					const pending =
+						row.status === 'draft' ||
+						(row.draftPatch !== null && Object.keys(row.draftPatch).length > 0)
+					return !(pending && leaver(effectiveShift(row).staffId))
+				})
+				.map(effectiveShift)
+				.filter((shift) => isLive(shift)),
+		)
+		if (capBreaches.length > 0 && input.capReason === undefined) {
+			return fail(409, 'hour_caps_exceeded', {
+				breaches: capBreaches.slice(0, MAX_BREACHES_LISTED),
+				total: capBreaches.length,
+			})
 		}
 
 		const changes: SchedulePublicationChange[] = []
@@ -359,6 +387,9 @@ export async function publishWeek(
 				notified: notification.queued,
 				notReached: notification.notReached.length,
 				...summary,
+				...(capBreaches.length > 0
+					? { capBreaches: capBreaches.length, capReason: input.capReason }
+					: {}),
 			},
 		})
 		return ok({

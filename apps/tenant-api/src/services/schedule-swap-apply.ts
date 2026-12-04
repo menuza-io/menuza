@@ -8,11 +8,16 @@ import {
 	type ShiftRow,
 } from '@repo/tenant-db'
 import {
+	effectiveShift,
 	FrameCache,
+	hourCapBreachesFor,
+	isLive,
+	MAX_BREACHES_LISTED,
 	snapWeekStart,
 	type ScheduleContext,
 	type ScheduleResult,
 } from './schedule-shared.ts'
+import { type PublishHourCapBreach } from '@repo/staffing'
 import {
 	loadLiveStaffIds,
 	planPublicationNotices,
@@ -33,7 +38,12 @@ import { fail, ok } from './timesheet-shared.ts'
  * pending in the week is published: another unpublished edit to the same shift
  * stays a draft.
  *
- * Conflicts stay warnings, as for any edit: the manager sees them on the
+ * Hour caps are the same soft gate as publishing a week: the new holder's
+ * daily and weekly hours are re-checked on the shifts as they will be, and an
+ * approval that takes someone over a cap needs a reason (`capReason`, audited).
+ * Without one it is refused with the breaches and nothing is written.
+ *
+ * Other conflicts stay warnings, as for any edit: the manager sees them on the
  * returned shifts. A shift that moved or changed hands since the request is
  * refused earlier as stale, so the manager reviews it instead.
  */
@@ -57,6 +67,7 @@ export async function publishRequestChanges(
 		requestId: string
 		kind: 'swap' | 'cover' | 'drop'
 		changes: readonly RequestedChange[]
+		capReason?: string
 	},
 ): Promise<ScheduleResult<AppliedSwap>> {
 	const wanted = new Map(input.changes.map((c) => [c.shiftId, c]))
@@ -69,6 +80,41 @@ export async function publishRequestChanges(
 					// bounded: at most the two shifts of one request
 					.where(inArray(shifts.id, [...wanted.keys()]))
 	const frames = new FrameCache({ db: tx, auth: ctx.auth, now: ctx.now })
+
+	// Hour caps, on the shifts as they will be (the draft holds the new person).
+	const byScope = new Map<string, ShiftRow[]>()
+	for (const row of rows) {
+		byScope.set(row.scopeId, [...(byScope.get(row.scopeId) ?? []), row])
+	}
+	const breaches: PublishHourCapBreach[] = []
+	for (const [scopeId, group] of byScope) {
+		const frame = await frames.get(scopeId, group[0]!.timeZone)
+		if (!frame) return fail(409, 'time_zone_unknown')
+		breaches.push(
+			...(await hourCapBreachesFor(
+				{ ...ctx, db: tx },
+				frame,
+				group.map(effectiveShift).filter((shift) => isLive(shift)),
+			)),
+		)
+	}
+	// A swap across workplaces checks each scope's shifts against the person's
+	// whole day or week, so the same breach can come back once per scope.
+	const seen = new Set<string>()
+	const unique = breaches.filter((breach) => {
+		const key = `${breach.staffId}:${breach.shiftId}:${breach.kind}:${breach.date}`
+		if (seen.has(key)) return false
+		seen.add(key)
+		return true
+	})
+	breaches.length = 0
+	breaches.push(...unique)
+	if (breaches.length > 0 && input.capReason === undefined) {
+		return fail(409, 'hour_caps_exceeded', {
+			breaches: breaches.slice(0, MAX_BREACHES_LISTED),
+			total: breaches.length,
+		})
+	}
 
 	// One publication per scope and workweek.
 	type Group = { scopeId: string; weekStart: string; rows: ShiftRow[] }
@@ -244,6 +290,9 @@ export async function publishRequestChanges(
 				version: newVersion,
 				shifts: changes.length,
 				notified: notification.queued,
+				...(breaches.length > 0
+					? { capBreaches: breaches.length, capReason: input.capReason }
+					: {}),
 			},
 		})
 	}

@@ -14,6 +14,7 @@ import {
 	staffCertificates,
 	staffNotes,
 	staffPositions,
+	staffHourLimits,
 	staffPrivate,
 	staffingSettings,
 	shiftRequests,
@@ -302,6 +303,10 @@ export async function eraseLinkedUser(
 				.delete(staffCertificates)
 				.where(eq(staffCertificates.staffId, staff.id))
 				.returning({ id: staffCertificates.id })
+			// Hour limits hold no personal detail but belong to this person alone.
+			await tx
+				.delete(staffHourLimits)
+				.where(eq(staffHourLimits.staffId, staff.id))
 			const deletedPrivate = await tx
 				.delete(staffPrivate)
 				.where(eq(staffPrivate.staffId, staff.id))

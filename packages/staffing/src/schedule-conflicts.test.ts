@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { type HourCaps, NO_PERSON_HOUR_LIMITS } from './hour-caps.ts'
 import { type LaborRules, NEUTRAL_LABOR_RULES } from './rules.ts'
 import {
 	type AvailabilityWindow,
 	availabilityFor,
 	availabilityViolation,
 	type ConflictShift,
+	type DetectInput,
 	detectPersonConflicts,
 	groupConflictsByShift,
 	type PersonConflictContext,
@@ -97,6 +99,8 @@ describe('stable codes', () => {
 			'position_mismatch',
 			'not_at_scope',
 			'staff_on_leave',
+			'daily_hours_cap',
+			'weekly_hours_cap',
 		])
 	})
 })
@@ -823,5 +827,47 @@ describe('determinism and shape', () => {
 		])
 		expect(grouped.get('a')).toHaveLength(2)
 		expect(grouped.get('b')).toHaveLength(1)
+	})
+})
+
+describe('hour caps', () => {
+	const CAPS: HourCaps = { dailyMinutes: 480, weeklyMinutes: 2880 }
+	const caps = { caps: CAPS, person: NO_PERSON_HOUR_LIMITS }
+	const run = (list: ConflictShift[], extra: Partial<DetectInput> = {}) =>
+		detectPersonConflicts({
+			shifts: list,
+			person: person(),
+			rules: NEUTRAL_LABOR_RULES,
+			minRestMinutes: 0,
+			hourCaps: caps,
+			...extra,
+		})
+
+	it('warns on the shift that gives a person a 9th hour in a day', () => {
+		const morning = shift('a', '2026-06-02', '08:00', '16:00')
+		const evening = shift('b', '2026-06-02', '17:00', '18:00')
+		expect(run([morning])).toEqual([])
+		const conflicts = run([morning, evening])
+		expect(codes(conflicts)).toEqual(['daily_hours_cap'])
+		expect(conflicts[0]).toMatchObject({
+			shiftId: 'b',
+			date: '2026-06-02',
+			detail: { capMinutes: 480, scheduledMinutes: 540 },
+		})
+	})
+
+	it('is skippable and absent without caps', () => {
+		const long = shift('a', '2026-06-02', '06:00', '18:00')
+		expect(
+			detectPersonConflicts({
+				shifts: [long],
+				person: person(),
+				rules: NEUTRAL_LABOR_RULES,
+				minRestMinutes: 0,
+			}),
+		).toEqual([])
+		expect(
+			run([long], { skip: new Set(['daily_hours_cap', 'weekly_hours_cap']) }),
+		).toEqual([])
 	})
 })

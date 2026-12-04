@@ -1,202 +1,209 @@
 {
-	"version": "7",
-	"dialect": "sqlite",
-	"entries": [
-		{
-			"idx": 0,
-			"version": "6",
-			"when": 1787549109274,
-			"tag": "0000_initial",
-			"breakpoints": true
-		},
-		{
-			"idx": 1,
-			"version": "6",
-			"when": 1788000000001,
-			"tag": "0001_shop_orders",
-			"breakpoints": true
-		},
-		{
-			"idx": 2,
-			"version": "6",
-			"when": 1788000000002,
-			"tag": "0002_shop_polar_orders",
-			"breakpoints": true
-		},
-		{
-			"idx": 3,
-			"version": "6",
-			"when": 1788000000003,
-			"tag": "0003_shop_checkout_orders",
-			"breakpoints": true
-		},
-		{
-			"idx": 4,
-			"version": "6",
-			"when": 1788000000004,
-			"tag": "0004_drop_unwired_journey_triggers",
-			"breakpoints": true
-		},
-		{
-			"idx": 5,
-			"version": "6",
-			"when": 1788719155295,
-			"tag": "0005_refresh-token-reuse-detection",
-			"breakpoints": true
-		},
-		{
-			"idx": 6,
-			"version": "6",
-			"when": 1788720000000,
-			"tag": "0006_journey-step-idempotency",
-			"breakpoints": true
-		},
-		{
-			"idx": 7,
-			"version": "6",
-			"when": 1788884863954,
-			"tag": "0007_website_forms",
-			"breakpoints": true
-		},
-		{
-			"idx": 8,
-			"version": "6",
-			"when": 1789060048515,
-			"tag": "0008_marketing_email_blocks",
-			"breakpoints": true
-		},
-		{
-			"idx": 9,
-			"version": "6",
-			"when": 1789447836172,
-			"tag": "0009_journey_step_executions_journey_idx",
-			"breakpoints": true
-		},
-		{
-			"idx": 10,
-			"version": "6",
-			"when": 1790710410117,
-			"tag": "0010_mailbox_read_receipts",
-			"breakpoints": true
-		},
-		{
-			"idx": 11,
-			"version": "6",
-			"when": 1791432305862,
-			"tag": "0011_voice_calls",
-			"breakpoints": true
-		},
-		{
-			"idx": 12,
-			"version": "6",
-			"when": 1791949810388,
-			"tag": "0012_staffing_foundation",
-			"breakpoints": true
-		},
-		{
-			"idx": 13,
-			"version": "6",
-			"when": 1792471906882,
-			"tag": "0013_customer_subscriptions",
-			"breakpoints": true
-		},
-		{
-			"idx": 14,
-			"version": "6",
-			"when": 1792505060665,
-			"tag": "0014_person_erasure_log",
-			"breakpoints": true
-		},
-		{
-			"idx": 15,
-			"version": "6",
-			"when": 1792520142671,
-			"tag": "0015_customer_subscription_email_confirmation",
-			"breakpoints": true
-		},
-		{
-			"idx": 16,
-			"version": "6",
-			"when": 1792524703189,
-			"tag": "0016_customer_subscription_confirmation_sent",
-			"breakpoints": true
-		},
-		{
-			"idx": 17,
-			"version": "6",
-			"when": 1793942129603,
-			"tag": "0017_sms_send_events",
-			"breakpoints": true
-		},
-		{
-			"idx": 18,
-			"version": "6",
-			"when": 1793995512691,
-			"tag": "0018_concurrency_guards",
-			"breakpoints": true
-		},
-		{
-			"idx": 19,
-			"version": "6",
-			"when": 1794110809032,
-			"tag": "0019_legacy_scheduled_drafts",
-			"breakpoints": true
-		},
-		{
-			"idx": 20,
-			"version": "6",
-			"when": 1794113488179,
-			"tag": "0020_broadcast_failures_sms_prune_index",
-			"breakpoints": true
-		},
-		{
-			"idx": 21,
-			"version": "6",
-			"when": 1796295150882,
-			"tag": "0021_website_forms_popups_ab",
-			"breakpoints": true
-		},
-		{
-			"idx": 22,
-			"version": "6",
-			"when": 1796339217225,
-			"tag": "0022_marketing_test_sends",
-			"breakpoints": true
-		},
-		{
-			"idx": 23,
-			"version": "6",
-			"when": 1796346474365,
-			"tag": "0023_marketing_campaign_retarget",
-			"breakpoints": true
-		},
-		{
-			"idx": 24,
-			"version": "6",
-			"when": 1796356394784,
-			"tag": "0024_customer_birthday",
-			"breakpoints": true
-		},
-		{
-			"idx": 25,
-			"version": "6",
-			"when": 1796362474978,
-			"tag": "0025_marketing_trigger_emissions",
-			"breakpoints": true
-		},
-		{
-			"idx": 26,
-			"version": "6",
-			"when": 1796386194306,
-			"tag": "0026_staff_announcements",
-			"breakpoints": true
-		},
-		{
-			"idx": 27,
-			"version": "6",
-			"when": 1796394121157,
-			"tag": "0027_shift_request_applied_publication",
-			"breakpoints": true
-		}
-	]
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1787549109274,
+      "tag": "0000_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1788000000001,
+      "tag": "0001_shop_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1788000000002,
+      "tag": "0002_shop_polar_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1788000000003,
+      "tag": "0003_shop_checkout_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1788000000004,
+      "tag": "0004_drop_unwired_journey_triggers",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1788719155295,
+      "tag": "0005_refresh-token-reuse-detection",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1788720000000,
+      "tag": "0006_journey-step-idempotency",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1788884863954,
+      "tag": "0007_website_forms",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1789060048515,
+      "tag": "0008_marketing_email_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1789447836172,
+      "tag": "0009_journey_step_executions_journey_idx",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1790710410117,
+      "tag": "0010_mailbox_read_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1791432305862,
+      "tag": "0011_voice_calls",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1791949810388,
+      "tag": "0012_staffing_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1792471906882,
+      "tag": "0013_customer_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1792505060665,
+      "tag": "0014_person_erasure_log",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1792520142671,
+      "tag": "0015_customer_subscription_email_confirmation",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1792524703189,
+      "tag": "0016_customer_subscription_confirmation_sent",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1793942129603,
+      "tag": "0017_sms_send_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1793995512691,
+      "tag": "0018_concurrency_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1794110809032,
+      "tag": "0019_legacy_scheduled_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1794113488179,
+      "tag": "0020_broadcast_failures_sms_prune_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1796295150882,
+      "tag": "0021_website_forms_popups_ab",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1796339217225,
+      "tag": "0022_marketing_test_sends",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796346474365,
+      "tag": "0023_marketing_campaign_retarget",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1796356394784,
+      "tag": "0024_customer_birthday",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1796362474978,
+      "tag": "0025_marketing_trigger_emissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1796386194306,
+      "tag": "0026_staff_announcements",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1796394121157,
+      "tag": "0027_shift_request_applied_publication",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1796398668119,
+      "tag": "0028_staff_hour_caps",
+      "breakpoints": true
+    }
+  ]
 }

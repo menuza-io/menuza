@@ -47,6 +47,38 @@ The request keeps only the earliest publication id
 entry per publication, with ids and counts. After approving, reload the week
 before publishing: its version moved.
 
+Approval re-checks hour caps (see [Hour caps](#hour-caps)) on the shifts as they
+will be: an approval that takes the new holder over a cap is refused with
+`409 hour_caps_exceeded` and the breaches, and nothing is written, until the
+decision (or a manager-entered request) carries a `capReason`. The reason and
+the count are audited on the approval entry.
+
+### Hour caps
+
+Tenant migration `0028_staff_hour_caps`, no new flag.
+
+- **Where the numbers live.** `@repo/staffing` `hour-caps.ts` is the pure rule:
+  a daily and a weekly cap of paid minutes (an unpaid break does not count; a
+  shift counts on the business day it starts). Caps are fields on a scope's
+  labor policy (`hourCaps`, two nullable `labor_policies.hour_cap_*_minutes`
+  columns), edited at Time clock, Rules ("Warn when someone is scheduled too
+  many hours"). Null is no cap, and a new scope starts with none. Every figure
+  is a number the organization chose, not a legal claim.
+- **Per person.** `staff_hour_limits` holds one person's own daily and weekly
+  limits (part-time work, minors); they replace the scope's caps for that
+  person, and `null` clears one back to the scope's cap.
+  `GET|PUT /operator/staff/:id/hour-limits` need the roster read and update
+  grants, and a manager limited to some workplaces may change the limits only of
+  a person who works nowhere else (reading works wherever the person is seen).
+  Edited on the person's Access tab. The row holds no personal detail and is
+  deleted when the person is erased.
+- **Warnings, not blocks.** `daily_hours_cap` and `weekly_hours_cap` are
+  schedule conflicts (numbers only: the cap in force and what is scheduled) on
+  the shift that takes someone over, judged on all of the person's shifts across
+  workplaces. Publishing a week that holds a breach is refused with
+  `409 hour_caps_exceeded` and the list of breaches until the request carries a
+  `capReason`; the reason and the count are audited with the publication.
+
 ### Announcements
 
 Under Team, Announcements, a manager writes a short plain-text notice for

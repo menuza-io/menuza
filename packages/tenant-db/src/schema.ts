@@ -1575,6 +1575,10 @@ export const laborPolicies = sqliteTable(
 		}),
 		rulePack: text('rule_pack').notNull().default('generic'),
 		rulePackVersion: integer('rule_pack_version').notNull().default(1),
+		// Hour caps: most paid minutes scheduled per person in a day and a week.
+		// Null is no cap. The schedule warns above them; nothing refuses a shift.
+		hourCapDailyMinutes: integer('hour_cap_daily_minutes'),
+		hourCapWeeklyMinutes: integer('hour_cap_weekly_minutes'),
 		version: integer('version').notNull().default(1),
 		updatedBy: text('updated_by'),
 		createdAt: integer('created_at').notNull().default(nowMs),
@@ -2045,6 +2049,18 @@ export const scheduleSettings = sqliteTable('schedule_settings', {
 	timeOffMinNoticeDays: integer('time_off_min_notice_days')
 		.notNull()
 		.default(0),
+	updatedBy: text('updated_by'),
+	updatedAt: integer('updated_at').notNull().default(nowMs),
+})
+
+// A person's own hour limits: replace the scope's daily and weekly caps
+// (part-time, minors). Null is "use the scope's cap". No personal details.
+export const staffHourLimits = sqliteTable('staff_hour_limits', {
+	staffId: text('staff_id')
+		.primaryKey()
+		.references(() => staffMembers.id),
+	dailyCapMinutes: integer('daily_cap_minutes'),
+	weeklyCapMinutes: integer('weekly_cap_minutes'),
 	updatedBy: text('updated_by'),
 	updatedAt: integer('updated_at').notNull().default(nowMs),
 })
@@ -3008,6 +3024,7 @@ export type VoiceRecordingDeletion = typeof voiceRecordingDeletions.$inferSelect
 export type VoiceLineVerification = typeof voiceLineVerifications.$inferSelect
 
 export type StaffMember = typeof staffMembers.$inferSelect
+export type StaffHourLimitsRow = typeof staffHourLimits.$inferSelect
 export type StaffAnnouncement = typeof staffAnnouncements.$inferSelect
 export type StaffAnnouncementRead = typeof staffAnnouncementReads.$inferSelect
 export type NewStaffMember = typeof staffMembers.$inferInsert

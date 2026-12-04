@@ -1,7 +1,8 @@
 import { Trans, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
-import { type LaborPolicyFields } from '@repo/staffing'
+import { type LaborPolicyFields, NO_HOUR_CAPS } from '@repo/staffing'
 import { Badge } from '@repo/ui/badge'
+import { Button } from '@repo/ui/button'
 import { Card } from '@repo/ui/card'
 import {
 	ChoiceCard,
@@ -219,6 +220,9 @@ function RuleNumber({
  * plain sentences with the numbers editable in place. Everything else lives
  * under Advanced.
  */
+const DEFAULT_DAILY_CAP_MINUTES = 8 * 60
+const DEFAULT_WEEKLY_CAP_MINUTES = 48 * 60
+
 export function CoreRules({
 	policy,
 	update,
@@ -253,6 +257,11 @@ export function CoreRules({
 		fieldError('breakRules.autoDeduction', true)
 	const autoAfterError = fieldError('breakRules.autoDeduction.afterMinutes')
 	const weeklyThresholdError = fieldError('weeklyOvertime.thresholdMinutes')
+	// Hour limits: the schedule warns when a person is scheduled above them.
+	const caps = policy.hourCaps
+	const capsOn = caps.dailyMinutes !== null || caps.weeklyMinutes !== null
+	const dailyCapError = fieldError('hourCaps.dailyMinutes')
+	const weeklyCapError = fieldError('hourCaps.weeklyMinutes')
 	const problems = [
 		...new Set(
 			[
@@ -262,6 +271,8 @@ export function CoreRules({
 				fieldError('breakRules.autoDeduction'),
 				weeklyThresholdError,
 				fieldError('weeklyOvertime'),
+				dailyCapError,
+				weeklyCapError,
 			].filter((message): message is string => message !== null),
 		),
 	]
@@ -418,6 +429,111 @@ export function CoreRules({
 								disabled={weekly === null}
 							/>
 						</RuleNumber>
+					</RuleRow>
+					<ItemSeparator className="my-0" />
+					<RuleRow
+						icon="alert-triangle"
+						title={<Trans>Warn when someone is scheduled too many hours</Trans>}
+						switchLabel={_(t`Hour limits for the schedule`)}
+						checked={capsOn}
+						onCheckedChange={(on) =>
+							update({
+								hourCaps: on
+									? {
+											dailyMinutes: DEFAULT_DAILY_CAP_MINUTES,
+											weeklyMinutes: DEFAULT_WEEKLY_CAP_MINUTES,
+										}
+									: NO_HOUR_CAPS,
+							})
+						}
+						hint={
+							<Trans>
+								The schedule warns when a shift takes someone over a limit, and
+								publishing lists every one. You can still publish if you say
+								why. Each person can have their own limit on their profile.
+							</Trans>
+						}
+					>
+						{capsOn ? (
+							<>
+								<RuleNumber
+									label={<Trans>At most</Trans>}
+									unit={<Trans>hours in a day</Trans>}
+								>
+									{caps.dailyMinutes === null ? (
+										<span className="flex items-center gap-2 text-sm">
+											<span className="text-muted-foreground">
+												<Trans>No limit</Trans>
+											</span>
+											<Button
+												type="button"
+												variant="outline"
+												size="sm"
+												onClick={() =>
+													update({
+														hourCaps: {
+															...caps,
+															dailyMinutes: DEFAULT_DAILY_CAP_MINUTES,
+														},
+													})
+												}
+											>
+												<Trans>Set a limit</Trans>
+											</Button>
+										</span>
+									) : (
+										<InlineNumber
+											label={_(t`Most hours in a day`)}
+											value={caps.dailyMinutes}
+											onValueChange={(dailyMinutes) =>
+												update({ hourCaps: { ...caps, dailyMinutes } })
+											}
+											toText={minutesToHoursText}
+											fromText={hoursTextToMinutes}
+											error={dailyCapError}
+										/>
+									)}
+								</RuleNumber>
+								<RuleNumber
+									label={<Trans>At most</Trans>}
+									unit={<Trans>hours in a week</Trans>}
+								>
+									{caps.weeklyMinutes === null ? (
+										<span className="flex items-center gap-2 text-sm">
+											<span className="text-muted-foreground">
+												<Trans>No limit</Trans>
+											</span>
+											<Button
+												type="button"
+												variant="outline"
+												size="sm"
+												onClick={() =>
+													update({
+														hourCaps: {
+															...caps,
+															weeklyMinutes: DEFAULT_WEEKLY_CAP_MINUTES,
+														},
+													})
+												}
+											>
+												<Trans>Set a limit</Trans>
+											</Button>
+										</span>
+									) : (
+										<InlineNumber
+											label={_(t`Most hours in a week`)}
+											value={caps.weeklyMinutes}
+											onValueChange={(weeklyMinutes) =>
+												update({ hourCaps: { ...caps, weeklyMinutes } })
+											}
+											toText={minutesToHoursText}
+											fromText={hoursTextToMinutes}
+											error={weeklyCapError}
+										/>
+									)}
+								</RuleNumber>
+							</>
+						) : null}
 					</RuleRow>
 				</ItemGroup>
 			</Card>

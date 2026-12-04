@@ -105,6 +105,7 @@ describe('staff schema', () => {
 			'staff_audit_log',
 			'staff_availability',
 			'staff_certificates',
+			'staff_hour_limits',
 			'staff_jobs',
 			'staff_members',
 			'staff_notes',

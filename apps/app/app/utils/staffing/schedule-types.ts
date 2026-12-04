@@ -42,6 +42,22 @@ const publishedFieldsSchema = z.object({
 	notes: z.string().nullable(),
 })
 
+/** A shift that takes someone over an hour cap, as the server lists it. */
+export const hourCapBreachSchema = z.object({
+	staffId: z.string(),
+	shiftId: z.string(),
+	kind: z.enum(['daily', 'weekly']),
+	date: z.string(),
+	capMinutes: z.number(),
+	scheduledMinutes: z.number(),
+})
+export type HourCapBreachRow = z.infer<typeof hourCapBreachSchema>
+
+export const hourCapRefusalSchema = z.object({
+	breaches: z.array(hourCapBreachSchema),
+	total: z.number(),
+})
+
 export const shiftSchema = z.object({
 	id: z.string(),
 	scopeId: z.string(),

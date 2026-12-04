@@ -36,13 +36,17 @@ import {
 	timeOffWhen,
 } from '#app/utils/staffing/schedule-requests.ts'
 import {
+	hourCapRefusalSchema,
+	type HourCapBreachRow,
 	shiftRequestListSchema,
 	timeOffListSchema,
 	type ShiftRequestRow,
 	type TimeOffRow,
 } from '#app/utils/staffing/schedule-types.ts'
+import { StaffApiError } from '#app/utils/staffing/staff-client.ts'
 import { todayLocalDate } from '#app/utils/staffing/staff-format.ts'
 import { formatDateLabel } from '#app/utils/staffing/timesheet-view.ts'
+import { HourCapBreaches } from './hour-cap-breaches.tsx'
 import { TimeOffSheet, useCategoryLabels } from './time-off-sheet.tsx'
 
 type StatusFilter = 'pending' | 'approved' | 'rejected' | 'all'
@@ -123,6 +127,14 @@ export function TimeOffPage({ scopes: rawScopes }: Props) {
 	>(null)
 	const [cancelling, setCancelling] = useState<string | null>(null)
 	const [note, setNote] = useState('')
+	// Set when approving a shift request would take someone over an hour limit:
+	// the server refuses without a reason, and the manager is asked for one.
+	const [capPrompt, setCapPrompt] = useState<{
+		row: ShiftRequestRow
+		breaches: HourCapBreachRow[]
+		total: number
+	} | null>(null)
+	const [capReason, setCapReason] = useState('')
 
 	async function decideOff(
 		row: TimeOffRow,
@@ -149,14 +161,31 @@ export function TimeOffPage({ scopes: rawScopes }: Props) {
 		row: ShiftRequestRow,
 		decision: 'approve' | 'reject',
 		text?: string,
+		reason?: string,
 	) {
-		const result = await action.run(() =>
-			decideShiftRequest(client, row.id, {
-				decision,
-				...(text ? { note: text } : {}),
-			}),
-		)
-		if (!result.ok) return false
+		const result = await action.run(async () => {
+			try {
+				return await decideShiftRequest(client, row.id, {
+					decision,
+					...(text ? { note: text } : {}),
+					...(reason ? { capReason: reason } : {}),
+				})
+			} catch (error) {
+				if (
+					decision === 'approve' &&
+					error instanceof StaffApiError &&
+					error.code === 'hour_caps_exceeded'
+				) {
+					const parsed = hourCapRefusalSchema.safeParse(error.details)
+					if (parsed.success) {
+						setCapPrompt({ row, ...parsed.data })
+						return null
+					}
+				}
+				throw error
+			}
+		})
+		if (!result.ok || result.value === null) return false
 		toast.success(
 			decision === 'approve'
 				? _(t`Request approved.`)
@@ -498,6 +527,68 @@ export function TimeOffPage({ scopes: rawScopes }: Props) {
 							}}
 						>
 							<Trans>Decline</Trans>
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+			<Dialog
+				open={capPrompt !== null}
+				onOpenChange={(next) => {
+					if (next) return
+					setCapPrompt(null)
+					setCapReason('')
+				}}
+			>
+				<DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
+					<DialogHeader>
+						<DialogTitle>
+							<Trans>Approve over an hour limit?</Trans>
+						</DialogTitle>
+						<DialogDescription>
+							<Trans>
+								Nothing changed yet. Approving puts the shift on the live
+								schedule and takes someone over a limit.
+							</Trans>
+						</DialogDescription>
+					</DialogHeader>
+					{capPrompt ? (
+						<HourCapBreaches
+							breaches={capPrompt.breaches}
+							total={capPrompt.total}
+							nameOf={nameOf}
+							reason={capReason}
+							onReason={setCapReason}
+						/>
+					) : null}
+					<DialogFooter>
+						<Button
+							type="button"
+							variant="ghost"
+							onClick={() => {
+								setCapPrompt(null)
+								setCapReason('')
+							}}
+						>
+							<Trans>Not now</Trans>
+						</Button>
+						<Button
+							type="button"
+							disabled={action.pending || capReason.trim().length === 0}
+							onClick={async () => {
+								if (!capPrompt) return
+								const done = await decideShift(
+									capPrompt.row,
+									'approve',
+									undefined,
+									capReason.trim(),
+								)
+								if (done) {
+									setCapPrompt(null)
+									setCapReason('')
+								}
+							}}
+						>
+							<Trans>Approve anyway</Trans>
 						</Button>
 					</DialogFooter>
 				</DialogContent>

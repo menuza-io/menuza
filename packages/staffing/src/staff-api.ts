@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { personHourLimitsSchema } from './hour-caps.ts'
 import {
 	currencySchema,
 	localDateSchema,
@@ -124,6 +125,20 @@ export const staffPrivateUpdateSchema = z
 	.strict()
 	.refine((value) => Object.keys(value).length > 0, 'Nothing to update')
 export type StaffPrivateUpdate = z.infer<typeof staffPrivateUpdateSchema>
+
+/**
+ * A person's own hour limits. Each field is optional so a manager can change
+ * one without sending the other; `null` clears a limit back to the scope's cap.
+ */
+export const staffHourLimitsUpdateSchema = z
+	.object({
+		dailyMinutes: personHourLimitsSchema.shape.dailyMinutes,
+		weeklyMinutes: personHourLimitsSchema.shape.weeklyMinutes,
+	})
+	.partial()
+	.strict()
+	.refine((value) => Object.keys(value).length > 0, 'Nothing to update')
+export type StaffHourLimitsUpdate = z.infer<typeof staffHourLimitsUpdateSchema>
 
 export const staffTerminateSchema = z
 	.object({

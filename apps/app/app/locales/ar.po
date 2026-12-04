@@ -159,7 +159,7 @@ msgid "{0, plural, one {# change not published} other {# changes not published}}
 msgstr "{0, plural, one {تغيير واحد غير منشور} two {تغييران غير منشورين} few {# تغييرات غير منشورة} many {# تغييرًا غير منشور} other {# تغييرًا غير منشور}}"
 
 #. placeholder {0}: summary.changed
-#: app/components/staff/schedule/publish-dialog.tsx:184
+#: app/components/staff/schedule/publish-dialog.tsx:217
 msgid "{0, plural, one {# changed shift} other {# changed shifts}}"
 msgstr "{0, plural, one {وردية واحدة معدّلة} two {ورديتان معدّلتان} few {# ورديات معدّلة} many {# وردية معدّلة} other {# وردية معدّلة}}"
 
@@ -179,7 +179,7 @@ msgid "{0, plural, one {# day is ready to import.} other {# days are ready to im
 msgstr "{0, plural, one {يوم واحد جاهز للاستيراد.} two {يومان جاهزان للاستيراد.} few {# أيام جاهزة للاستيراد.} many {# يومًا جاهزًا للاستيراد.} other {# يوم جاهز للاستيراد.}}"
 
 #. placeholder {0}: timeOffDays(row)
-#: app/components/staff/schedule/time-off-page.tsx:296
+#: app/components/staff/schedule/time-off-page.tsx:325
 msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يومًا}}"
 
@@ -219,12 +219,12 @@ msgid "{0, plural, one {# needs review} other {# need review}}"
 msgstr "{0, plural, one {بطاقة تحتاج إلى مراجعة} two {بطاقتان تحتاجان إلى مراجعة} few {# بطاقات تحتاج إلى مراجعة} many {# بطاقة تحتاج إلى مراجعة} other {# بطاقة تحتاج إلى مراجعة}}"
 
 #. placeholder {0}: summary.created
-#: app/components/staff/schedule/publish-dialog.tsx:175
+#: app/components/staff/schedule/publish-dialog.tsx:208
 msgid "{0, plural, one {# new shift} other {# new shifts}}"
 msgstr "{0, plural, one {وردية جديدة واحدة} two {ورديتان جديدتان} few {# ورديات جديدة} many {# وردية جديدة} other {# وردية جديدة}}"
 
 #. placeholder {0}: summary.warned
-#: app/components/staff/schedule/publish-dialog.tsx:203
+#: app/components/staff/schedule/publish-dialog.tsx:236
 msgid "{0, plural, one {# of these shifts has a warning. You can still publish.} other {# of these shifts have warnings. You can still publish.}}"
 msgstr "{0, plural, one {وردية واحدة من هذه عليها تحذير. ما زال بإمكانك النشر.} two {ورديتان من هذه عليهما تحذير. ما زال بإمكانك النشر.} few {# ورديات من هذه عليها تحذيرات. ما زال بإمكانك النشر.} many {# وردية من هذه عليها تحذيرات. ما زال بإمكانك النشر.} other {# وردية من هذه عليها تحذيرات. ما زال بإمكانك النشر.}}"
 
@@ -240,12 +240,12 @@ msgid "{0, plural, one {# open shift} other {# open shifts}}"
 msgstr "{0, plural, one {وردية شاغرة واحدة} two {ورديتان شاغرتان} few {# ورديات شاغرة} many {# وردية شاغرة} other {# وردية شاغرة}}"
 
 #. placeholder {0}: summary.openShifts
-#: app/components/staff/schedule/publish-dialog.tsx:136
+#: app/components/staff/schedule/publish-dialog.tsx:169
 msgid "{0, plural, one {# open} other {# open}}"
 msgstr "{0, plural, one {# شاغرة} two {# شاغرتان} few {# شاغرة} many {# شاغرة} other {# شاغرة}}"
 
 #. placeholder {0}: notification.notReached.length
-#: app/components/staff/schedule/publish-dialog.tsx:345
+#: app/components/staff/schedule/publish-dialog.tsx:394
 msgid "{0, plural, one {# person could not be emailed. Add an email address to their profile, then resend from the publish history.} other {# people could not be emailed. Add email addresses to their profiles, then resend from the publish history.}}"
 msgstr "{0, plural, one {تعذّر إرسال بريد إلى شخص واحد. أضف عنوان بريد إلى ملفه ثم أعد الإرسال من سجل النشر.} two {تعذّر إرسال بريد إلى شخصين. أضف عناوين بريد إلى ملفيهما ثم أعد الإرسال من سجل النشر.} few {تعذّر إرسال بريد إلى # أشخاص. أضف عناوين بريد إلى ملفاتهم ثم أعد الإرسال من سجل النشر.} many {تعذّر إرسال بريد إلى # شخصًا. أضف عناوين بريد إلى ملفاتهم ثم أعد الإرسال من سجل النشر.} other {تعذّر إرسال بريد إلى # شخص. أضف عناوين بريد إلى ملفاتهم ثم أعد الإرسال من سجل النشر.}}"
 
@@ -281,12 +281,12 @@ msgid "{0, plural, one {# shift added.} other {# shifts added.}}"
 msgstr "{0, plural, one {تمت إضافة وردية واحدة.} two {تمت إضافة ورديتين.} few {تمت إضافة # ورديات.} many {تمت إضافة # وردية.} other {تمت إضافة # وردية.}}"
 
 #. placeholder {0}: summary.conflicted
-#: app/components/staff/schedule/publish-dialog.tsx:163
+#: app/components/staff/schedule/publish-dialog.tsx:196
 msgid "{0, plural, one {# shift needs a look} other {# shifts need a look}}"
 msgstr "{0, plural, one {وردية واحدة تحتاج إلى مراجعة} two {ورديتان تحتاجان إلى مراجعة} few {# ورديات تحتاج إلى مراجعة} many {# وردية تحتاج إلى مراجعة} other {# وردية تحتاج إلى مراجعة}}"
 
 #. placeholder {0}: summary.removed
-#: app/components/staff/schedule/publish-dialog.tsx:193
+#: app/components/staff/schedule/publish-dialog.tsx:226
 msgid "{0, plural, one {# shift removed} other {# shifts removed}}"
 msgstr "{0, plural, one {وردية واحدة محذوفة} two {ورديتان محذوفتان} few {# ورديات محذوفة} many {# وردية محذوفة} other {# وردية محذوفة}}"
 
@@ -302,7 +302,7 @@ msgstr "{0, plural, one {ستُضاف وردية واحدة كمسودة.} two {
 
 #. placeholder {0}: summary.liveShifts
 #. placeholder {0}: template.slotCount
-#: app/components/staff/schedule/publish-dialog.tsx:128
+#: app/components/staff/schedule/publish-dialog.tsx:161
 #: app/components/staff/schedule/templates-dialog.tsx:224
 msgid "{0, plural, one {# shift} other {# shifts}}"
 msgstr "{0, plural, one {وردية واحدة} two {ورديتان} few {# ورديات} many {# وردية} other {# وردية}}"
@@ -367,7 +367,7 @@ msgid "{0, plural, one {Approve} other {Approve all}}"
 msgstr "{0, plural, one {موافقة} two {موافقة على الاثنين} few {موافقة على الكل} many {موافقة على الكل} other {موافقة على الكل}}"
 
 #. placeholder {0}: notification.queued
-#: app/components/staff/schedule/publish-dialog.tsx:333
+#: app/components/staff/schedule/publish-dialog.tsx:382
 msgid "{0, plural, one {Emailing # person now.} other {Emailing # people now.}}"
 msgstr "{0, plural, one {يجري إرسال بريد إلى شخص واحد الآن.} two {يجري إرسال بريد إلى شخصين الآن.} few {يجري إرسال بريد إلى # أشخاص الآن.} many {يجري إرسال بريد إلى # شخصًا الآن.} other {يجري إرسال بريد إلى # شخص الآن.}}"
 
@@ -503,7 +503,7 @@ msgstr "قبل {before}٪، بعد {after}٪"
 msgid "{bleed} mm bleed"
 msgstr "هامش قص {bleed} مم"
 
-#: app/components/staff/labor-policy-editor.tsx:482
+#: app/components/staff/labor-policy-editor.tsx:483
 msgid "{breakCount} break rules"
 msgstr "{breakCount} قواعد للاستراحة"
 
@@ -685,7 +685,7 @@ msgstr "{droppedCount, plural, zero {لم تُستبعد أي قاعدة.} one {
 msgid "{errorCount, plural, one {# validation error} other {# validation errors}}"
 msgstr "{errorCount, plural, one {خطأ تحقق واحد} other {# أخطاء تحقق}}"
 
-#: app/components/staff/schedule/publish-dialog.tsx:253
+#: app/components/staff/schedule/publish-dialog.tsx:296
 msgid "{estimate, plural, one {About # person will be emailed.} other {About # people will be emailed.}}"
 msgstr "{estimate, plural, one {سيصل بريد إلى نحو شخص واحد.} two {سيصل بريد إلى نحو شخصين.} few {سيصل بريد إلى نحو # أشخاص.} many {سيصل بريد إلى نحو # شخصًا.} other {سيصل بريد إلى نحو # شخص.}}"
 
@@ -808,7 +808,7 @@ msgstr "{memberCount, plural, zero {لا يوجد أشخاص} one {شخص واح
 
 #: app/components/hiring/candidate-parts.tsx:205
 #: app/components/hiring/interview-dialog.tsx:220
-#: app/components/staff/labor-policy-editor.tsx:1499
+#: app/components/staff/labor-policy-editor.tsx:1500
 msgid "{minutes} minutes"
 msgstr "{minutes} دقيقة"
 
@@ -900,7 +900,7 @@ msgstr "أُعيد توظيف {name}. أضف أماكن عمله من جديد."
 msgid "{notFoundCount} missing URLs logged"
 msgstr "تم تسجيل {notFoundCount} عناوين URL مفقودة"
 
-#: app/components/staff/labor-policy-editor.tsx:476
+#: app/components/staff/labor-policy-editor.tsx:477
 msgid "{onCount} of 3 on"
 msgstr "{onCount} من 3 مفعّلة"
 
@@ -1064,7 +1064,7 @@ msgstr "{replyCount, plural, zero {لا توجد ردود} one {رد واحد} t
 msgid "{rest}m"
 msgstr "{rest} د"
 
-#: app/components/staff/labor-policy-editor.tsx:489
+#: app/components/staff/labor-policy-editor.tsx:490
 msgid "{roundingLabel}, {roundingMinutes} minutes"
 msgstr "{roundingLabel}، {roundingMinutes} دقيقة"
 
@@ -1131,6 +1131,10 @@ msgstr "{told, plural, one {أُبلغ شخص واحد} two {أُبلغ شخصا
 #: app/components/staff/schedule/demand-strip.tsx:22
 msgid "{total, plural, one {# online order on a typical day} other {# online orders on a typical day}}"
 msgstr "{total, plural, one {# طلب عبر الإنترنت في يوم عادي} two {طلبان عبر الإنترنت في يوم عادي} few {# طلبات عبر الإنترنت في يوم عادي} many {# طلبًا عبر الإنترنت في يوم عادي} other {# طلبًا عبر الإنترنت في يوم عادي}}"
+
+#: app/components/staff/schedule/hour-cap-breaches.tsx:31
+msgid "{total, plural, one {# person would go over an hour limit} other {# shifts would take people over an hour limit}}"
+msgstr "{total, plural, one {سيتجاوز شخص واحد حدًّا للساعات} two {ستجعل ورديتان شخصين يتجاوزان حدًّا للساعات} few {ستجعل # ورديات أشخاصًا يتجاوزون حدًّا للساعات} many {ستجعل # ورديةً أشخاصًا يتجاوزون حدًّا للساعات} other {ستجعل # وردية أشخاصًا يتجاوزون حدًّا للساعات}}"
 
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:337
 msgid "{total} submissions"
@@ -1291,6 +1295,14 @@ msgstr "+٥ نقاط/إحالة"
 msgid "<0>{0}</0> {1} <1>\"{2}\"</1>"
 msgstr "<0>{0}</0> {1} <1>\"{2}\"</1>"
 
+#: app/components/staff/schedule/hour-cap-breaches.tsx:49
+msgid "<0>{scheduled}</0> in a day, limit <1>{limit}</1>"
+msgstr "<0>{scheduled}</0> في اليوم، والحد <1>{limit}</1>"
+
+#: app/components/staff/schedule/hour-cap-breaches.tsx:53
+msgid "<0>{scheduled}</0> in a week, limit <1>{limit}</1>"
+msgstr "<0>{scheduled}</0> في الأسبوع، والحد <1>{limit}</1>"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:96
 msgid "<p>Hi {{name}},</p><p>Check out our latest update.</p>"
 msgstr "<p>مرحباً {{name}}،</p><p>اطّلع على آخر تحديثاتنا.</p>"
@@ -1319,7 +1331,7 @@ msgstr "03/31/2026 (الشهر أولًا)"
 msgid "1 announcement"
 msgstr "إعلان واحد"
 
-#: app/components/staff/labor-policy-editor.tsx:481
+#: app/components/staff/labor-policy-editor.tsx:482
 msgid "1 break rule"
 msgstr "قاعدة استراحة واحدة"
 
@@ -1327,7 +1339,7 @@ msgstr "قاعدة استراحة واحدة"
 msgid "1 form"
 msgstr "نموذج واحد"
 
-#: app/components/staff/labor-policy-editor.tsx:1323
+#: app/components/staff/labor-policy-editor.tsx:1324
 msgid "1 means no premium. Holiday hours are not counted toward overtime."
 msgstr "القيمة 1 تعني بلا علاوة. ساعات العطل لا تُحتسب ضمن العمل الإضافي."
 
@@ -1525,7 +1537,7 @@ msgstr "رابط مُنسَّق كدعوة لاتخاذ إجراء."
 msgid "A link that starts with https://. Do not ask for ID numbers, bank details or tax forms here."
 msgstr "رابط يبدأ بـ https://. لا تطلب هنا أرقام الهوية أو البيانات المصرفية أو النماذج الضريبية."
 
-#: app/components/staff/access-tab.tsx:328
+#: app/components/staff/access-tab.tsx:333
 msgid "A login is optional. Without one they can still be on the schedule and clock in with a PIN."
 msgstr "تسجيل الدخول اختياري. وبدونه يمكن إدراجهم في الجدول وتسجيل الحضور برمز PIN."
 
@@ -1545,13 +1557,13 @@ msgstr "ردّ أحد المديرين على هذا الطلب بالفعل، �
 msgid "A manager approved this time card."
 msgstr "اعتمد أحد المديرين بطاقة الوقت هذه."
 
-#: app/components/staff/labor-policy-editor.tsx:472
-#: app/components/staff/labor-policy-editor.tsx:616
+#: app/components/staff/labor-policy-editor.tsx:473
+#: app/components/staff/labor-policy-editor.tsx:617
 msgid "A manager approves and locks them"
 msgstr "يعتمدها مدير ويقفلها"
 
-#: app/components/staff/labor-policy-editor.tsx:471
-#: app/components/staff/labor-policy-editor.tsx:612
+#: app/components/staff/labor-policy-editor.tsx:472
+#: app/components/staff/labor-policy-editor.tsx:613
 msgid "A manager approves them"
 msgstr "يعتمدها مدير"
 
@@ -1611,7 +1623,7 @@ msgstr "رقم جديد يجيب عليه الوكيل فقط."
 msgid "A newer version of this week was published after this one."
 msgstr "نُشرت نسخة أحدث من هذا الأسبوع بعد هذه النسخة."
 
-#: app/utils/staffing/schedule-errors.ts:34
+#: app/utils/staffing/schedule-errors.ts:35
 msgid "A newer version of this week was published since. Resend from the latest one."
 msgstr "نُشرت نسخة أحدث من هذا الأسبوع منذ ذلك الحين. أعد الإرسال من آخر نسخة."
 
@@ -1647,7 +1659,7 @@ msgstr "صورة تعجبك إضاءتها وخلفيتها وألوانها. ب
 msgid "A picture, logo, or product shot."
 msgstr "صورة أو شعار أو لقطة منتج."
 
-#: app/components/staff/access-tab.tsx:115
+#: app/components/staff/access-tab.tsx:116
 msgid "A PIN lets them clock in on a shared tablet at one workplace. You can set a new one, but never read an old one."
 msgstr "يتيح لهم الرمز السري تسجيل الحضور على جهاز لوحي مشترك في مكان عمل واحد. يمكنك تعيين رمز جديد، لكن لا يمكن الاطلاع على رمز قديم."
 
@@ -1708,7 +1720,7 @@ msgstr "تقرير محفوظ أو قالب تقرير."
 msgid "A schedule can have {maxRecipients} recipients."
 msgstr "يمكن أن يكون للجدول ما يصل إلى {maxRecipients} من المستلمين."
 
-#: app/components/staff/labor-policy-editor.tsx:1298
+#: app/components/staff/labor-policy-editor.tsx:1299
 msgid "A second, higher rate after more hours in a day."
 msgstr "أجر ثانٍ أعلى بعد عدد أكبر من الساعات في اليوم."
 
@@ -1946,7 +1958,7 @@ msgstr "نشط"
 msgid "Activity"
 msgstr "النشاط"
 
-#: app/components/staff/labor-policy-editor.tsx:1352
+#: app/components/staff/labor-policy-editor.tsx:1353
 #: app/components/staff/positions-tab.tsx:375
 #: app/components/staff/schedule/shift-editor-sheet.tsx:394
 #: app/components/website/form-builder-sidebar.tsx:217
@@ -2036,7 +2048,7 @@ msgstr "أضف عنوانًا"
 msgid "Add a hero, gallery, or any block between the header and footer."
 msgstr "أضف قسماً رئيسياً، معرض صور، أو أي كتلة بين الترويسة والتذييل."
 
-#: app/components/staff/labor-policy-editor.tsx:1343
+#: app/components/staff/labor-policy-editor.tsx:1344
 msgid "Add a holiday date"
 msgstr "إضافة تاريخ عطلة"
 
@@ -2159,7 +2171,7 @@ msgstr "إضافة عنوان"
 msgid "Add an announcement to share updates, maintenance notices, or promotions on your public site."
 msgstr "أضف إعلاناً لمشاركة التحديثات أو إشعارات الصيانة أو العروض الترويجية على موقعك العام."
 
-#: app/components/staff/access-tab.tsx:361
+#: app/components/staff/access-tab.tsx:366
 msgid "Add an email address to invite them to the app."
 msgstr "أضف بريدًا إلكترونيًا لدعوتهم إلى التطبيق."
 
@@ -2271,7 +2283,7 @@ msgstr "إضافة ميزة"
 msgid "Add field"
 msgstr "إضافة حقل"
 
-#: app/components/staff/labor-policy-editor.tsx:1439
+#: app/components/staff/labor-policy-editor.tsx:1440
 msgid "Add hours across all workplaces"
 msgstr "احتساب الساعات في جميع أماكن العمل"
 
@@ -2290,7 +2302,7 @@ msgstr "إضافة صور"
 msgid "Add link"
 msgstr "إضافة رابط"
 
-#: app/components/staff/labor-policy-editor.tsx:1213
+#: app/components/staff/labor-policy-editor.tsx:1214
 msgid "Add meal break"
 msgstr "إضافة استراحة وجبة"
 
@@ -2393,7 +2405,7 @@ msgstr "إضافة تفاعل"
 msgid "Add record"
 msgstr "إضافة سجل"
 
-#: app/components/staff/labor-policy-editor.tsx:1232
+#: app/components/staff/labor-policy-editor.tsx:1233
 msgid "Add rest break"
 msgstr "إضافة استراحة قصيرة"
 
@@ -2473,7 +2485,7 @@ msgstr "أضف الأشخاص الذين يعملون هنا مع مناصبهم
 msgid "Add them back to the workplace."
 msgstr "أضفهم إلى مكان العمل من جديد."
 
-#: app/components/staff/access-tab.tsx:133
+#: app/components/staff/access-tab.tsx:134
 msgid "Add them to a workplace to give them a PIN."
 msgstr "أضفهم إلى مكان عمل لمنحهم رمزًا سريًا."
 
@@ -2495,7 +2507,7 @@ msgstr "أضف هذا التكوين إلى ملف .kiro/settings/mcp.json:"
 msgid "Add time card"
 msgstr "إضافة بطاقة دوام"
 
-#: app/components/staff/schedule/time-off-page.tsx:223
+#: app/components/staff/schedule/time-off-page.tsx:252
 #: app/components/staff/schedule/time-off-sheet.tsx:166
 msgid "Add time off"
 msgstr "إضافة إجازة"
@@ -2653,7 +2665,7 @@ msgstr "انتحال شخصية المسؤول نشط"
 msgid "Advanced"
 msgstr "متقدم"
 
-#: app/components/staff/labor-policy-editor.tsx:568
+#: app/components/staff/labor-policy-editor.tsx:569
 msgid "Advanced settings"
 msgstr "إعدادات متقدمة"
 
@@ -2662,10 +2674,10 @@ msgstr "إعدادات متقدمة"
 msgid "Affects pay"
 msgstr "يؤثر على الأجور"
 
-#: app/components/staff/labor-core-rules.tsx:404
-#: app/components/staff/labor-core-rules.tsx:408
-#: app/components/staff/labor-policy-editor.tsx:1288
-#: app/components/staff/labor-policy-editor.tsx:1313
+#: app/components/staff/labor-core-rules.tsx:415
+#: app/components/staff/labor-core-rules.tsx:419
+#: app/components/staff/labor-policy-editor.tsx:1289
+#: app/components/staff/labor-policy-editor.tsx:1314
 msgid "After"
 msgstr "بعد"
 
@@ -2781,11 +2793,11 @@ msgstr "استهدف جملة أو جملتين تجعلان الزائر ينق
 msgid "Alcohol service permit"
 msgstr "تصريح تقديم المشروبات الكحولية"
 
-#: app/components/staff/labor-policy-editor.tsx:801
+#: app/components/staff/labor-policy-editor.tsx:802
 msgid "Alert after the shift starts by"
 msgstr "التنبيه بعد بدء الوردية بمقدار"
 
-#: app/components/staff/labor-policy-editor.tsx:772
+#: app/components/staff/labor-policy-editor.tsx:773
 msgid "Alerts and reminders"
 msgstr "التنبيهات والتذكيرات"
 
@@ -2806,7 +2818,7 @@ msgid "Alignment"
 msgstr "المحاذاة"
 
 #: app/components/kiosk/kiosk-screens.tsx:206
-#: app/components/staff/schedule/time-off-page.tsx:184
+#: app/components/staff/schedule/time-off-page.tsx:213
 #: app/components/staff/timesheets/review-queue.tsx:166
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:262
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:66
@@ -2916,14 +2928,14 @@ msgstr "كل الوسوم"
 
 #: app/components/hiring/applicants-page.tsx:258
 #: app/components/staff/schedule/availability-page.tsx:176
-#: app/components/staff/schedule/time-off-page.tsx:215
+#: app/components/staff/schedule/time-off-page.tsx:244
 #: app/components/staff/timeclock-today.tsx:115
 #: app/components/staff/timesheets/timesheet-filters.tsx:87
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:274
 msgid "All workplaces"
 msgstr "جميع أماكن العمل"
 
-#: app/components/staff/labor-policy-editor.tsx:146
+#: app/components/staff/labor-policy-editor.tsx:147
 msgid "All workplaces (default)"
 msgstr "جميع أماكن العمل (افتراضي)"
 
@@ -2935,7 +2947,7 @@ msgstr "التخصيص"
 msgid "Allow at least one Page you manage when Facebook asks."
 msgstr "اسمح بصفحة واحدة على الأقل من الصفحات التي تديرها عندما يطلب فيسبوك ذلك."
 
-#: app/components/staff/labor-policy-editor.tsx:647
+#: app/components/staff/labor-policy-editor.tsx:648
 msgid "Allow clock-in without a scheduled shift"
 msgstr "السماح بتسجيل الحضور دون وردية مجدولة"
 
@@ -2951,7 +2963,7 @@ msgstr "مسموح"
 msgid "already at overtime"
 msgstr "وصل إلى الوقت الإضافي"
 
-#: app/utils/staffing/schedule-errors.ts:86
+#: app/utils/staffing/schedule-errors.ts:89
 msgid "already booked"
 msgstr "محجوز مسبقًا"
 
@@ -3073,7 +3085,7 @@ msgstr "تم سحب الإعلان."
 
 #: app/components/app-sidebar.tsx:466
 #: app/components/command-menu.tsx:149
-#: app/components/my-schedule/announcements-view.tsx:89
+#: app/components/my-schedule/announcements-view.tsx:104
 #: app/components/staff/announcements/announcements-page.tsx:100
 #: app/components/workspace-breadcrumb.tsx:59
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:343
@@ -3201,11 +3213,11 @@ msgstr "مفاتيح API"
 msgid "App header"
 msgstr "ترويسة التطبيق"
 
-#: app/components/staff/access-tab.tsx:339
+#: app/components/staff/access-tab.tsx:344
 msgid "App invitations are not available for organizations in the Saudi region yet."
 msgstr "دعوات التطبيق غير متاحة بعد للمؤسسات في المنطقة السعودية."
 
-#: app/components/staff/access-tab.tsx:320
+#: app/components/staff/access-tab.tsx:325
 msgid "App login"
 msgstr "تسجيل الدخول إلى التطبيق"
 
@@ -3293,8 +3305,8 @@ msgstr "جارٍ التطبيق…"
 msgid "Approval is off for this workplace. Turn it on in Labor rules."
 msgstr "الموافقة متوقفة في مكان العمل هذا. فعّلها من قواعد العمل."
 
-#: app/components/staff/schedule/time-off-page.tsx:337
-#: app/components/staff/schedule/time-off-page.tsx:420
+#: app/components/staff/schedule/time-off-page.tsx:366
+#: app/components/staff/schedule/time-off-page.tsx:449
 #: app/components/staff/timesheets/card-sheet.tsx:298
 #: app/components/staff/timesheets/timesheets-page.tsx:946
 msgid "Approve"
@@ -3316,9 +3328,17 @@ msgstr "اعتمد مطبوعة، ثم اطلب نسخًا تُشحن إلى أ�
 msgid "Approve and connect"
 msgstr "الموافقة والربط"
 
+#: app/components/staff/schedule/time-off-page.tsx:591
+msgid "Approve anyway"
+msgstr "الموافقة على أي حال"
+
 #: app/components/print/print-order-labels.ts:37
 msgid "Approve each print before ordering it."
 msgstr "اعتمد كل مطبوعة قبل طلبها."
+
+#: app/components/staff/schedule/time-off-page.tsx:545
+msgid "Approve over an hour limit?"
+msgstr "الموافقة رغم تجاوز حد الساعات؟"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:878
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:1236
@@ -3343,7 +3363,7 @@ msgstr "اعتماد بطاقات الدوام وقفلها وفتحها. يشم
 
 #: app/components/my-schedule/status-badge.tsx:13
 #: app/components/my-schedule/time-cards-view.tsx:101
-#: app/components/staff/schedule/time-off-page.tsx:282
+#: app/components/staff/schedule/time-off-page.tsx:311
 #: app/components/staff/timesheets/card-history.tsx:51
 #: app/components/staff/timesheets/issue-copy.ts:57
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:140
@@ -3355,7 +3375,7 @@ msgstr "معتمدة"
 msgid "Approved."
 msgstr "تمت الموافقة."
 
-#: app/components/staff/schedule/time-off-page.tsx:440
+#: app/components/staff/schedule/time-off-page.tsx:469
 msgid "Approving a swap or cover changes the schedule as a draft. Publish the week to tell your team."
 msgstr "الموافقة على التبديل أو التغطية تعدّل الجدول كمسودة. انشر الأسبوع لإخبار فريقك."
 
@@ -3522,6 +3542,11 @@ msgstr "تعليمات المساعد"
 #: app/components/settings/cards/report-emails-card.tsx:87
 msgid "at {time} ({zone})"
 msgstr "الساعة {time} ({zone})"
+
+#: app/components/staff/labor-core-rules.tsx:460
+#: app/components/staff/labor-core-rules.tsx:498
+msgid "At most"
+msgstr "بحد أقصى"
 
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:275
 msgid "At sign-up"
@@ -3865,7 +3890,7 @@ msgstr "فارغ"
 msgid "Block {position}: {name}"
 msgstr "الكتلة {position}: {name}"
 
-#: app/components/staff/labor-policy-editor.tsx:663
+#: app/components/staff/labor-policy-editor.tsx:664
 msgid "Block clock-in that is too early"
 msgstr "منع تسجيل الحضور المبكر جدًا"
 
@@ -3977,7 +4002,7 @@ msgstr "بدأت الاستراحة"
 msgid "Break started, {firstName}"
 msgstr "بدأت استراحتك، {firstName}"
 
-#: app/components/staff/labor-policy-editor.tsx:879
+#: app/components/staff/labor-policy-editor.tsx:880
 #: app/components/staff/timesheets/card-fields.tsx:141
 msgid "Breaks"
 msgstr "الاستراحات"
@@ -4114,7 +4139,7 @@ msgstr "نقاط"
 msgid "Busiest around {peak}"
 msgstr "الأكثر ازدحامًا حوالي {peak}"
 
-#: app/components/staff/labor-policy-editor.tsx:1401
+#: app/components/staff/labor-policy-editor.tsx:1402
 msgid "Business day starts at"
 msgstr "يبدأ يوم العمل عند"
 
@@ -4441,8 +4466,8 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/settings/two-factor-form.tsx:123
 #: app/components/settings/two-factor-form.tsx:261
 #: app/components/social/post-composer.tsx:440
-#: app/components/staff/access-tab.tsx:259
-#: app/components/staff/access-tab.tsx:396
+#: app/components/staff/access-tab.tsx:264
+#: app/components/staff/access-tab.tsx:401
 #: app/components/staff/announcements/announcements-page.tsx:364
 #: app/components/staff/kiosk-manager.tsx:371
 #: app/components/staff/kiosk-manager.tsx:610
@@ -4461,7 +4486,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/staff/schedule-link-section.tsx:140
 #: app/components/staff/schedule/availability-sheet.tsx:199
 #: app/components/staff/schedule/copy-week-dialog.tsx:228
-#: app/components/staff/schedule/publish-dialog.tsx:263
+#: app/components/staff/schedule/publish-dialog.tsx:306
 #: app/components/staff/schedule/recommend-dialog.tsx:225
 #: app/components/staff/schedule/shift-editor-sheet.tsx:386
 #: app/components/staff/schedule/time-off-sheet.tsx:172
@@ -4560,7 +4585,7 @@ msgstr "إلغاء هذه الرسالة الجماعية؟"
 msgid "Cancel this order?"
 msgstr "إلغاء هذا الطلب؟"
 
-#: app/components/staff/schedule/time-off-page.tsx:367
+#: app/components/staff/schedule/time-off-page.tsx:396
 msgid "Cancel time off"
 msgstr "إلغاء الإجازة"
 
@@ -4568,7 +4593,7 @@ msgstr "إلغاء الإجازة"
 #: app/components/hiring/applicant-labels.ts:42
 #: app/components/my-schedule/status-badge.tsx:17
 #: app/components/print/print-order-labels.ts:20
-#: app/components/staff/schedule/time-off-page.tsx:286
+#: app/components/staff/schedule/time-off-page.tsx:315
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:153
 msgid "Cancelled"
 msgstr "ملغى"
@@ -4991,7 +5016,7 @@ msgstr "تحقق من بريدك الإلكتروني"
 msgid "Checked"
 msgstr "تم الفحص"
 
-#: app/components/staff/labor-policy-editor.tsx:705
+#: app/components/staff/labor-policy-editor.tsx:706
 msgid "Checked every few minutes while people are clocked in, and at least once an hour, so a reminder can arrive a little late."
 msgstr "يجري الفحص كل بضع دقائق أثناء وجود أشخاص على رأس العمل، ومرة واحدة على الأقل كل ساعة، لذا قد يصل التذكير متأخرًا قليلًا."
 
@@ -5244,11 +5269,11 @@ msgstr "اختر ملفاً..."
 msgid "Choose from library"
 msgstr "اختر من المكتبة"
 
-#: app/components/staff/labor-policy-editor.tsx:342
+#: app/components/staff/labor-policy-editor.tsx:343
 msgid "Choose how overtime is counted across workplaces."
 msgstr "اختر طريقة احتساب الساعات الإضافية بين أماكن العمل."
 
-#: app/components/staff/labor-policy-editor.tsx:1444
+#: app/components/staff/labor-policy-editor.tsx:1445
 msgid "Choose how overtime is counted before saving."
 msgstr "اختر طريقة احتساب العمل الإضافي قبل الحفظ."
 
@@ -5362,7 +5387,7 @@ msgstr "اختر من عمل."
 msgid "Choose your plan"
 msgstr "اختر خطتك"
 
-#: app/components/staff/labor-policy-editor.tsx:1435
+#: app/components/staff/labor-policy-editor.tsx:1436
 msgid "Choose…"
 msgstr "اختر…"
 
@@ -5504,7 +5529,7 @@ msgstr "تسجيل الانصراف"
 msgid "Clock out {from} to {to}"
 msgstr "الانصراف من {from} إلى {to}"
 
-#: app/components/staff/labor-policy-editor.tsx:744
+#: app/components/staff/labor-policy-editor.tsx:745
 msgid "Clock out after the shift ends by"
 msgstr "تسجيل الانصراف بعد انتهاء الوردية بـ"
 
@@ -5512,7 +5537,7 @@ msgstr "تسجيل الانصراف بعد انتهاء الوردية بـ"
 msgid "Clock out: {from} to {to}"
 msgstr "تسجيل الانصراف: من {from} إلى {to}"
 
-#: app/components/staff/labor-policy-editor.tsx:730
+#: app/components/staff/labor-policy-editor.tsx:731
 msgid "Clock people out automatically"
 msgstr "تسجيل انصراف الموظفين تلقائيًا"
 
@@ -5631,7 +5656,7 @@ msgstr "مغلق"
 msgid "Closes"
 msgstr "تُغلق"
 
-#: app/components/staff/labor-policy-editor.tsx:732
+#: app/components/staff/labor-policy-editor.tsx:733
 msgid "Closes a forgotten shift and marks it for a manager to fix. Off by default."
 msgstr "يغلق وردية نُسي إنهاؤها ويعلّمها لكي يصلحها مدير. معطّل افتراضيًا."
 
@@ -6492,7 +6517,7 @@ msgstr "تعذّر إرسال ضغطة المفتاح. حاول مرة أخرى.
 msgid "Couldn't start your microphone. Check it and try again."
 msgstr "تعذّر تشغيل الميكروفون. تحقّق منه وحاول مرة أخرى."
 
-#: app/components/staff/labor-policy-editor.tsx:688
+#: app/components/staff/labor-policy-editor.tsx:689
 msgid "Count as late after"
 msgstr "يُحتسب متأخرًا بعد"
 
@@ -6500,7 +6525,7 @@ msgstr "يُحتسب متأخرًا بعد"
 msgid "Count online orders as all sales. The share is judged against your target."
 msgstr "احتسب الطلبات عبر الإنترنت كل المبيعات. تُقيَّم النسبة مقابل هدفك."
 
-#: app/components/staff/labor-policy-editor.tsx:1436
+#: app/components/staff/labor-policy-editor.tsx:1437
 msgid "Count overtime at each workplace"
 msgstr "احتساب الساعات الإضافية في كل مكان عمل"
 
@@ -6528,7 +6553,7 @@ msgstr "القسيمة"
 msgid "Coupon (optional)"
 msgstr "قسيمة (اختياري)"
 
-#: app/components/staff/schedule/time-off-page.tsx:190
+#: app/components/staff/schedule/time-off-page.tsx:219
 msgid "Cover"
 msgstr "تغطية"
 
@@ -6720,7 +6745,7 @@ msgstr "إنشاء رمز الربط"
 msgid "Create Password"
 msgstr "إنشاء كلمة المرور"
 
-#: app/components/staff/access-tab.tsx:180
+#: app/components/staff/access-tab.tsx:181
 #: app/hooks/use-staff-attention.ts:158
 msgid "Create PIN"
 msgstr "إنشاء رمز PIN"
@@ -6937,7 +6962,7 @@ msgstr "عنوان URL مخصص"
 msgid "Custom voice"
 msgstr "صوت مخصص"
 
-#: app/components/staff/labor-core-rules.tsx:103
+#: app/components/staff/labor-core-rules.tsx:104
 msgid "Custom: what you have now"
 msgstr "مخصص: ما لديك الآن"
 
@@ -7008,7 +7033,7 @@ msgstr "دورات"
 msgid "daily"
 msgstr "يوميًا"
 
-#: app/components/staff/labor-policy-editor.tsx:1296
+#: app/components/staff/labor-policy-editor.tsx:1297
 msgid "Daily double time"
 msgstr "الأجر المضاعف اليومي"
 
@@ -7016,15 +7041,15 @@ msgstr "الأجر المضاعف اليومي"
 msgid "Daily Notes Created"
 msgstr "الملاحظات اليومية المنشأة"
 
-#: app/components/staff/labor-policy-editor.tsx:1274
+#: app/components/staff/labor-policy-editor.tsx:1275
 msgid "Daily overtime"
 msgstr "العمل الإضافي اليومي"
 
-#: app/components/staff/labor-policy-editor.tsx:485
+#: app/components/staff/labor-policy-editor.tsx:486
 msgid "Daily overtime off · Week starts {weekStart}"
 msgstr "الساعات الإضافية اليومية متوقفة · يبدأ الأسبوع {weekStart}"
 
-#: app/components/staff/labor-policy-editor.tsx:484
+#: app/components/staff/labor-policy-editor.tsx:485
 msgid "Daily overtime on · Week starts {weekStart}"
 msgstr "الساعات الإضافية اليومية مفعّلة · يبدأ الأسبوع {weekStart}"
 
@@ -7158,9 +7183,9 @@ msgstr "الإكراميات النقدية المصرّح بها"
 #: app/components/hiring/decline-dialog.tsx:174
 #: app/components/staff/schedule/availability-page.tsx:314
 #: app/components/staff/schedule/availability-page.tsx:375
-#: app/components/staff/schedule/time-off-page.tsx:348
-#: app/components/staff/schedule/time-off-page.tsx:431
-#: app/components/staff/schedule/time-off-page.tsx:500
+#: app/components/staff/schedule/time-off-page.tsx:377
+#: app/components/staff/schedule/time-off-page.tsx:460
+#: app/components/staff/schedule/time-off-page.tsx:529
 #: app/routes/_app+/organizations.tsx:325
 msgid "Decline"
 msgstr "رفض"
@@ -7177,7 +7202,7 @@ msgstr "تم إرسال رسالة الرفض بالبريد"
 msgid "Decline this availability?"
 msgstr "رفض هذا التوفر؟"
 
-#: app/components/staff/schedule/time-off-page.tsx:464
+#: app/components/staff/schedule/time-off-page.tsx:493
 msgid "Decline this request?"
 msgstr "رفض هذا الطلب؟"
 
@@ -7185,8 +7210,8 @@ msgstr "رفض هذا الطلب؟"
 #: app/components/hiring/applicant-labels.ts:98
 #: app/components/hiring/candidate-parts.tsx:457
 #: app/components/staff/schedule/availability-page.tsx:150
-#: app/components/staff/schedule/time-off-page.tsx:183
-#: app/components/staff/schedule/time-off-page.tsx:284
+#: app/components/staff/schedule/time-off-page.tsx:212
+#: app/components/staff/schedule/time-off-page.tsx:313
 msgid "Declined"
 msgstr "مرفوض"
 
@@ -7227,16 +7252,16 @@ msgstr "جارٍ الرفض…"
 msgid "Dedicated"
 msgstr "مخصص"
 
-#: app/components/staff/labor-core-rules.tsx:337
-#: app/components/staff/labor-core-rules.tsx:341
+#: app/components/staff/labor-core-rules.tsx:348
+#: app/components/staff/labor-core-rules.tsx:352
 msgid "Deduct"
 msgstr "خصم"
 
-#: app/components/staff/labor-core-rules.tsx:316
+#: app/components/staff/labor-core-rules.tsx:327
 msgid "Deduct an unpaid break"
 msgstr "خصم استراحة غير مدفوعة"
 
-#: app/components/staff/labor-core-rules.tsx:317
+#: app/components/staff/labor-core-rules.tsx:328
 msgid "Deduct an unpaid break when none was recorded"
 msgstr "خصم استراحة غير مدفوعة عند عدم تسجيل أي استراحة"
 
@@ -7744,12 +7769,12 @@ msgstr "تعطيل المصادقة الثنائية"
 msgid "Discard"
 msgstr "تجاهل"
 
-#: app/components/staff/labor-policy-editor.tsx:301
+#: app/components/staff/labor-policy-editor.tsx:302
 msgid "Discard and switch"
 msgstr "تجاهل والتبديل"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:202
-#: app/components/staff/labor-policy-editor.tsx:280
+#: app/components/staff/labor-policy-editor.tsx:281
 msgid "Discard unsaved changes?"
 msgstr "تجاهل التغييرات غير المحفوظة؟"
 
@@ -7850,7 +7875,7 @@ msgstr "لا يساوي"
 msgid "Does not expire"
 msgstr "لا تنتهي صلاحيتها"
 
-#: app/utils/staffing/schedule-errors.ts:69
+#: app/utils/staffing/schedule-errors.ts:70
 msgid "Does not work at this workplace"
 msgstr "لا يعمل في مكان العمل هذا"
 
@@ -7896,7 +7921,7 @@ msgstr "عدم إعادة المحاولة"
 #: app/components/staff/kiosk-manager.tsx:722
 #: app/components/staff/onboarding/task-row.tsx:272
 #: app/components/staff/pin-panel.tsx:96
-#: app/components/staff/schedule/publish-dialog.tsx:363
+#: app/components/staff/schedule/publish-dialog.tsx:412
 #: app/components/website/domain/buy-card.tsx:117
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:214
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:528
@@ -7913,7 +7938,7 @@ msgstr "أُنجزت في {when}"
 msgid "Double time"
 msgstr "أجر مضاعف"
 
-#: app/components/staff/labor-policy-editor.tsx:332
+#: app/components/staff/labor-policy-editor.tsx:333
 msgid "Double time must start after daily overtime."
 msgstr "يجب أن يبدأ الأجر المضاعف بعد العمل الإضافي اليومي."
 
@@ -8092,7 +8117,7 @@ msgstr "اسحب لإعادة الترتيب"
 msgid "Drag to reorder column"
 msgstr "اسحب لإعادة ترتيب العمود"
 
-#: app/components/staff/schedule/time-off-page.tsx:191
+#: app/components/staff/schedule/time-off-page.tsx:220
 msgid "Drop"
 msgstr "طرح"
 
@@ -8113,7 +8138,7 @@ msgstr "الاستحقاق"
 msgid "Due {when}"
 msgstr "الاستحقاق {when}"
 
-#: app/components/staff/labor-policy-editor.tsx:1149
+#: app/components/staff/labor-policy-editor.tsx:1150
 msgid "Due after"
 msgstr "تُستحق بعد"
 
@@ -8244,7 +8269,7 @@ msgstr "أقدم"
 msgid "Earlier weeks"
 msgstr "الأسابيع السابقة"
 
-#: app/components/staff/labor-policy-editor.tsx:676
+#: app/components/staff/labor-policy-editor.tsx:677
 msgid "Earliest clock-in, before the shift"
 msgstr "أبكر تسجيل حضور قبل الوردية"
 
@@ -8780,6 +8805,11 @@ msgstr "أدخل اسمًا جديدًا للوحة التحكم هذه."
 msgid "Enter a number of copies"
 msgstr "أدخل عدد النسخ"
 
+#: app/components/staff/hour-limits-section.tsx:136
+#: app/components/staff/hour-limits-section.tsx:148
+msgid "Enter a number of hours, or leave it empty."
+msgstr "أدخل عدد الساعات، أو اتركه فارغًا."
+
 #: app/components/staff/labor-policy-fields.tsx:109
 msgid "Enter a number."
 msgstr "أدخل رقمًا."
@@ -8835,11 +8865,11 @@ msgstr "أدخل مساراً داخلياً (مثل /new-page) أو عنوان 
 msgid "Enter backup code"
 msgstr "أدخل الرمز الاحتياطي"
 
-#: app/components/staff/labor-policy-editor.tsx:328
+#: app/components/staff/labor-policy-editor.tsx:329
 msgid "Enter between {min} and {max} hours."
 msgstr "أدخل قيمة بين {min} و{max} ساعة."
 
-#: app/components/staff/labor-policy-editor.tsx:324
+#: app/components/staff/labor-policy-editor.tsx:325
 msgid "Enter between {min} and {max} minutes."
 msgstr "أدخل قيمة بين {min} و{max} دقيقة."
 
@@ -8852,7 +8882,7 @@ msgstr "أدخل كل نسبة كرقم من 0 إلى 100."
 msgid "Enter email address"
 msgstr "أدخل عنوان البريد الإلكتروني"
 
-#: app/components/staff/labor-policy-editor.tsx:327
+#: app/components/staff/labor-policy-editor.tsx:328
 msgid "Enter more than 0 and up to {max} hours."
 msgstr "أدخل قيمة أكبر من 0 وحتى {max} ساعة."
 
@@ -9053,7 +9083,7 @@ msgstr "تكلفة العمل التقديرية {labor}"
 msgid "Est. pay"
 msgstr "الأجر التقديري"
 
-#: app/components/staff/schedule/publish-dialog.tsx:149
+#: app/components/staff/schedule/publish-dialog.tsx:182
 #: app/components/staff/schedule/week-grid.tsx:523
 msgid "Estimated labor cost"
 msgstr "تكلفة العمالة التقديرية"
@@ -9155,7 +9185,7 @@ msgstr "لن يرى الآخرون أن القناة موجودة."
 msgid "Everyone in this batch is added to this workplace."
 msgstr "تتم إضافة جميع أفراد هذه الدفعة إلى مكان العمل هذا."
 
-#: app/components/staff/schedule/publish-dialog.tsx:234
+#: app/components/staff/schedule/publish-dialog.tsx:277
 msgid "Everyone on the schedule"
 msgstr "كل من في الجدول"
 
@@ -9614,7 +9644,7 @@ msgstr "التصفية حسب الوسم"
 
 #: app/components/hiring/applicants-page.tsx:316
 #: app/components/staff/schedule/availability-page.tsx:175
-#: app/components/staff/schedule/time-off-page.tsx:214
+#: app/components/staff/schedule/time-off-page.tsx:243
 #: app/components/staff/timesheets/timesheet-filters.tsx:86
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:385
 msgid "Filter by workplace"
@@ -9675,7 +9705,7 @@ msgstr "خمس مهام للأسبوع الأول: تأكيد بيانات ال�
 msgid "Fix before publishing"
 msgstr "أصلح قبل النشر"
 
-#: app/components/staff/labor-policy-editor.tsx:1082
+#: app/components/staff/labor-policy-editor.tsx:1083
 msgid "Fix the highlighted settings to save."
 msgstr "صحّح الإعدادات المميزة لتتمكن من الحفظ."
 
@@ -9695,7 +9725,7 @@ msgstr "إصلاح هذه البطاقة"
 msgid "Fix validation errors before publishing"
 msgstr "أصلح أخطاء التحقق قبل النشر"
 
-#: app/components/staff/labor-policy-editor.tsx:1180
+#: app/components/staff/labor-policy-editor.tsx:1181
 msgid "Flag a shift for review when this break was not taken."
 msgstr "علّم الوردية للمراجعة عند عدم أخذ هذه الاستراحة."
 
@@ -9703,11 +9733,11 @@ msgstr "علّم الوردية للمراجعة عند عدم أخذ هذه ا�
 msgid "Flag applicants who answer differently. You still decide who to talk to."
 msgstr "يتم تمييز المتقدمين الذين يجيبون بشكل مختلف. وتبقى أنت من يقرر مع من تتحدث."
 
-#: app/components/staff/labor-core-rules.tsx:290
+#: app/components/staff/labor-core-rules.tsx:301
 msgid "Flag long shifts for review"
 msgstr "تمييز الورديات الطويلة للمراجعة"
 
-#: app/components/staff/labor-core-rules.tsx:302
+#: app/components/staff/labor-core-rules.tsx:313
 msgid "Flag shifts longer than"
 msgstr "تعليم الورديات الأطول من"
 
@@ -9769,7 +9799,7 @@ msgstr "لوردية لم تُسجَّل أبدًا أو تسجيل مفقود. 
 msgid "For our hours, press 1. To speak with our team, press 2."
 msgstr "لمعرفة ساعات العمل، اضغط 1. للتحدث مع فريقنا، اضغط 2."
 
-#: app/components/staff/labor-core-rules.tsx:358
+#: app/components/staff/labor-core-rules.tsx:369
 msgid "For shifts longer than"
 msgstr "للورديات الأطول من"
 
@@ -10164,7 +10194,7 @@ msgstr "التحقق من الموقع لدى Google"
 msgid "Google Tag Manager ID"
 msgstr "معرّف Google Tag Manager"
 
-#: app/components/my-schedule/announcements-view.tsx:113
+#: app/components/my-schedule/announcements-view.tsx:128
 msgid "Got it"
 msgstr "فهمت"
 
@@ -10283,7 +10313,7 @@ msgstr "صعب الاستخدام"
 msgid "Has access"
 msgstr "لديه صلاحية الوصول"
 
-#: app/utils/staffing/schedule-errors.ts:64
+#: app/utils/staffing/schedule-errors.ts:65
 msgid "Has approved time off"
 msgstr "لديه إجازة معتمدة"
 
@@ -10533,11 +10563,11 @@ msgstr "رسالة الانتظار"
 msgid "Holiday"
 msgstr "عطلة رسمية"
 
-#: app/components/staff/labor-policy-editor.tsx:1321
+#: app/components/staff/labor-policy-editor.tsx:1322
 msgid "Holiday pay rate"
 msgstr "أجر العطل"
 
-#: app/components/staff/labor-policy-editor.tsx:1319
+#: app/components/staff/labor-policy-editor.tsx:1320
 msgid "Holidays"
 msgstr "العطل"
 
@@ -10574,6 +10604,18 @@ msgstr "الدفع المستضاف غير متصل"
 msgid "hour"
 msgstr "ساعة"
 
+#: app/components/staff/hour-limits-section.tsx:105
+msgid "Hour limits"
+msgstr "حدود الساعات"
+
+#: app/components/staff/labor-core-rules.tsx:437
+msgid "Hour limits for the schedule"
+msgstr "حدود الساعات للجدول"
+
+#: app/components/staff/hour-limits-section.tsx:97
+msgid "Hour limits saved."
+msgstr "تم حفظ حدود الساعات."
+
 #: app/components/staff/positions-tab.tsx:554
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:253
 msgid "Hourly"
@@ -10586,10 +10628,10 @@ msgid "Hourly rate"
 msgstr "الأجر بالساعة"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:296
-#: app/components/staff/labor-core-rules.tsx:299
-#: app/components/staff/labor-core-rules.tsx:355
-#: app/components/staff/labor-policy-editor.tsx:759
-#: app/components/staff/labor-policy-editor.tsx:840
+#: app/components/staff/labor-core-rules.tsx:310
+#: app/components/staff/labor-core-rules.tsx:366
+#: app/components/staff/labor-policy-editor.tsx:760
+#: app/components/staff/labor-policy-editor.tsx:841
 #: app/components/staff/labor-policy-fields.tsx:261
 msgid "hours"
 msgstr "ساعات"
@@ -10610,7 +10652,7 @@ msgstr "الساعات والأشخاص"
 msgid "Hours are scheduled hours, not worked hours."
 msgstr "الساعات هي الساعات المجدولة وليست ساعات العمل الفعلية."
 
-#: app/components/staff/labor-policy-editor.tsx:1276
+#: app/components/staff/labor-policy-editor.tsx:1277
 msgid "Hours beyond a daily limit are paid at a higher rate."
 msgstr "تُدفع الساعات التي تتجاوز الحد اليومي بأجر أعلى."
 
@@ -10622,11 +10664,16 @@ msgstr "الساعات حسب الموظف"
 msgid "Hours changed by <0>{delta}</0>"
 msgstr "تغيّرت الساعات بمقدار <0>{delta}</0>"
 
-#: app/components/staff/labor-core-rules.tsx:405
+#: app/components/staff/labor-core-rules.tsx:461
+msgid "hours in a day"
+msgstr "ساعات في اليوم"
+
+#: app/components/staff/labor-core-rules.tsx:416
+#: app/components/staff/labor-core-rules.tsx:499
 msgid "hours in a week"
 msgstr "ساعات في الأسبوع"
 
-#: app/components/staff/labor-policy-editor.tsx:1161
+#: app/components/staff/labor-policy-editor.tsx:1162
 msgid "hours into the shift"
 msgstr "ساعات من بدء الوردية"
 
@@ -10692,11 +10739,11 @@ msgstr "عدد مرات تسجيل الحضور في الوقت المحدد ل�
 msgid "How people sign in"
 msgstr "طريقة تسجيل الدخول"
 
-#: app/components/staff/labor-core-rules.tsx:99
+#: app/components/staff/labor-core-rules.tsx:100
 msgid "How strict do you want to be?"
 msgstr "ما مدى الصرامة التي تريدها؟"
 
-#: app/components/staff/labor-policy-editor.tsx:638
+#: app/components/staff/labor-policy-editor.tsx:639
 msgid "How strict the clock is about the published schedule. These checks start working once scheduling is turned on."
 msgstr "مدى التزام الساعة بالجدول المنشور. تبدأ هذه الفحوص بالعمل بعد تفعيل الجدولة."
 
@@ -11170,17 +11217,17 @@ msgid "Invitation emailed"
 msgstr "تم إرسال الدعوة بالبريد"
 
 #: app/components/hiring/hire-dialog.tsx:380
-#: app/components/staff/access-tab.tsx:353
+#: app/components/staff/access-tab.tsx:358
 msgid "Invitation sent"
 msgstr "تم إرسال الدعوة"
 
 #: app/components/hiring/hire-dialog.tsx:343
-#: app/components/staff/access-tab.tsx:312
+#: app/components/staff/access-tab.tsx:317
 msgid "Invitation sent."
 msgstr "تم إرسال الدعوة."
 
 #: app/components/hiring/hire-dialog.tsx:362
-#: app/components/staff/access-tab.tsx:389
+#: app/components/staff/access-tab.tsx:394
 msgid "Invitations are not available for this organization."
 msgstr "الدعوات غير متاحة لهذه المؤسسة."
 
@@ -11217,7 +11264,7 @@ msgstr "دعوة أعضاء الفريق"
 msgid "Invite them to the app?"
 msgstr "دعوتهم إلى التطبيق؟"
 
-#: app/components/staff/access-tab.tsx:355
+#: app/components/staff/access-tab.tsx:360
 msgid "Invite to the app"
 msgstr "دعوة إلى التطبيق"
 
@@ -11472,7 +11519,7 @@ msgid "Keep dishware"
 msgstr "الاحتفاظ بالأواني"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:213
-#: app/components/staff/labor-policy-editor.tsx:291
+#: app/components/staff/labor-policy-editor.tsx:292
 msgid "Keep editing"
 msgstr "متابعة التعديل"
 
@@ -11536,7 +11583,7 @@ msgid "Keep transferred calls open"
 msgstr "إبقاء المكالمات المحوّلة مفتوحة"
 
 #: app/components/staff/schedule/availability-page.tsx:363
-#: app/components/staff/schedule/time-off-page.tsx:484
+#: app/components/staff/schedule/time-off-page.tsx:513
 msgid "Keep waiting"
 msgstr "استمر بالانتظار"
 
@@ -11662,7 +11709,7 @@ msgstr "نسبة تكلفة العمالة حسب مكان العمل"
 msgid "Labor rules"
 msgstr "قواعد العمل"
 
-#: app/components/staff/labor-policy-editor.tsx:519
+#: app/components/staff/labor-policy-editor.tsx:520
 msgid "Labor rules saved."
 msgstr "تم حفظ قواعد العمل."
 
@@ -11804,11 +11851,11 @@ msgstr "آخر استخدام"
 msgid "Late"
 msgstr "متأخر"
 
-#: app/components/staff/labor-policy-editor.tsx:475
+#: app/components/staff/labor-policy-editor.tsx:476
 msgid "Late after {lateMinutes} min · Scheduled people only"
 msgstr "التأخر بعد {lateMinutes} د · للمجدولين فقط"
 
-#: app/components/staff/labor-policy-editor.tsx:474
+#: app/components/staff/labor-policy-editor.tsx:475
 msgid "Late after {lateMinutes} min · Unscheduled clock-ins allowed"
 msgstr "التأخر بعد {lateMinutes} د · يُسمح بتسجيل الحضور لغير المجدولين"
 
@@ -11974,11 +12021,11 @@ msgid "Legal pages"
 msgstr "الصفحات القانونية"
 
 #: app/components/hiring/interview-dialog.tsx:215
-#: app/components/staff/labor-policy-editor.tsx:1165
+#: app/components/staff/labor-policy-editor.tsx:1166
 msgid "Length"
 msgstr "المدة"
 
-#: app/utils/staffing/schedule-errors.ts:67
+#: app/utils/staffing/schedule-errors.ts:68
 msgid "Less than the minimum rest since their last shift"
 msgstr "أقل من الحد الأدنى للراحة منذ آخر وردية له"
 
@@ -12187,7 +12234,7 @@ msgstr "جاري تحميل القنوات..."
 msgid "Loading labor figures"
 msgstr "جارٍ تحميل أرقام العمالة"
 
-#: app/components/staff/labor-policy-editor.tsx:251
+#: app/components/staff/labor-policy-editor.tsx:252
 msgid "Loading labor rules"
 msgstr "جارٍ تحميل قواعد العمل"
 
@@ -12342,7 +12389,7 @@ msgstr "تم القفل من جديد"
 msgid "Locked cards cannot be edited by anyone until they are unlocked, and the unlock is logged."
 msgstr "لا يمكن لأحد تعديل البطاقات المقفلة حتى يُفتح قفلها، ويُسجَّل فتح القفل."
 
-#: app/components/staff/labor-policy-editor.tsx:620
+#: app/components/staff/labor-policy-editor.tsx:621
 msgid "Locked timesheets cannot be edited until someone unlocks them."
 msgstr "لا يمكن تعديل سجلات الدوام المقفلة حتى يفتحها أحد."
 
@@ -12393,15 +12440,15 @@ msgstr "وردية طويلة"
 msgid "Long text"
 msgstr "نص طويل"
 
-#: app/components/staff/labor-core-rules.tsx:292
+#: app/components/staff/labor-core-rules.tsx:303
 msgid "Longer shifts are marked for review. They are not cut off."
 msgstr "تُعلَّم الورديات الأطول للمراجعة ولا يتم قطعها."
 
-#: app/components/staff/labor-core-rules.tsx:298
+#: app/components/staff/labor-core-rules.tsx:309
 msgid "Longer than"
 msgstr "أطول من"
 
-#: app/components/staff/schedule/time-off-page.tsx:319
+#: app/components/staff/schedule/time-off-page.tsx:348
 msgid "Longer than usual."
 msgstr "أطول من المعتاد."
 
@@ -12746,7 +12793,7 @@ msgstr "تحديد كمقروء"
 msgid "Mark unread"
 msgstr "تحديد كغير مقروء"
 
-#: app/components/my-schedule/announcements-view.tsx:63
+#: app/components/my-schedule/announcements-view.tsx:78
 msgid "Marked as read."
 msgstr "تم وضع علامة مقروء."
 
@@ -12813,7 +12860,7 @@ msgstr "خادم MCP"
 msgid "Meal (unpaid)"
 msgstr "وجبة (غير مدفوعة)"
 
-#: app/components/staff/labor-policy-editor.tsx:1130
+#: app/components/staff/labor-policy-editor.tsx:1131
 msgid "Meal break"
 msgstr "استراحة وجبة"
 
@@ -13016,7 +13063,7 @@ msgid "Minimal"
 msgstr "بسيط"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:295
-#: app/components/staff/labor-core-rules.tsx:338
+#: app/components/staff/labor-core-rules.tsx:349
 #: app/components/staff/labor-policy-fields.tsx:194
 msgid "minutes"
 msgstr "دقائق"
@@ -13025,7 +13072,7 @@ msgstr "دقائق"
 msgid "Minutes"
 msgstr "دقائق"
 
-#: app/components/staff/labor-policy-editor.tsx:690
+#: app/components/staff/labor-policy-editor.tsx:691
 msgid "Minutes past the start of a shift before a clock-in is marked late."
 msgstr "الدقائق بعد بدء الوردية قبل أن يُعلَّم تسجيل الحضور متأخرًا."
 
@@ -13171,6 +13218,16 @@ msgstr "المزيد من إجراءات الجدول"
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:315
 msgid "More team actions"
 msgstr "مزيد من إجراءات الفريق"
+
+#: app/components/staff/hour-limits-section.tsx:129
+#: app/components/staff/labor-core-rules.tsx:486
+msgid "Most hours in a day"
+msgstr "أقصى عدد ساعات في اليوم"
+
+#: app/components/staff/hour-limits-section.tsx:141
+#: app/components/staff/labor-core-rules.tsx:524
+msgid "Most hours in a week"
+msgstr "أقصى عدد ساعات في الأسبوع"
 
 #: app/components/hiring/applicant-board.tsx:298
 msgid "Move {name}"
@@ -13383,11 +13440,11 @@ msgstr "تريد إيقاف موقع أو إنهاء اشتراكك أو الا�
 msgid "Needs a better photo"
 msgstr "تحتاج إلى صورة أفضل"
 
-#: app/utils/staffing/schedule-errors.ts:73
+#: app/utils/staffing/schedule-errors.ts:76
 msgid "Needs a look"
 msgstr "تحتاج إلى نظرة"
 
-#: app/components/staff/labor-policy-editor.tsx:789
+#: app/components/staff/labor-policy-editor.tsx:790
 msgid "Needs a published schedule. Managers choose how they hear about it in their notification settings."
 msgstr "يتطلب جدولًا منشورًا. يختار المديرون طريقة تلقّي التنبيه من إعدادات الإشعارات."
 
@@ -13622,7 +13679,7 @@ msgstr "تجربة جديدة"
 msgid "New yearly salary"
 msgstr "الراتب السنوي الجديد"
 
-#: app/components/staff/schedule/publish-dialog.tsx:227
+#: app/components/staff/schedule/publish-dialog.tsx:270
 msgid "New, moved, edited and removed shifts."
 msgstr "ورديات جديدة ونُقلت وعُدّلت وحُذفت."
 
@@ -13739,8 +13796,8 @@ msgstr "لم يتم إنشاء مفاتيح API بعد"
 msgid "No applicants yet"
 msgstr "لا يوجد متقدّمون بعد"
 
-#: app/components/staff/labor-policy-editor.tsx:469
-#: app/components/staff/labor-policy-editor.tsx:609
+#: app/components/staff/labor-policy-editor.tsx:470
+#: app/components/staff/labor-policy-editor.tsx:610
 msgid "No approval needed"
 msgstr "لا حاجة إلى اعتماد"
 
@@ -13768,11 +13825,11 @@ msgstr "بدون شريط. فقط للمواقع التي ليس لديها عل
 msgid "No bleed"
 msgstr "بلا هامش قص"
 
-#: app/components/staff/labor-policy-editor.tsx:479
+#: app/components/staff/labor-policy-editor.tsx:480
 msgid "No break rules"
 msgstr "لا توجد قواعد للاستراحة"
 
-#: app/components/staff/labor-policy-editor.tsx:1118
+#: app/components/staff/labor-policy-editor.tsx:1119
 msgid "No break rules. People can still record breaks on the tablet."
 msgstr "لا توجد قواعد للاستراحات. يمكن للموظفين تسجيل الاستراحات على الجهاز."
 
@@ -13981,6 +14038,11 @@ msgstr "لم يتم العثور على مشكلات"
 msgid "No jobs yet"
 msgstr "لا توجد وظائف بعد"
 
+#: app/components/staff/labor-core-rules.tsx:466
+#: app/components/staff/labor-core-rules.tsx:504
+msgid "No limit"
+msgstr "بلا حد"
+
 #: app/components/staff/schedule-link-section.tsx:94
 msgid "No link is active. They get one in the next schedule email, as long as they have an email address."
 msgstr "لا يوجد رابط فعّال. سيصلهم رابط في رسالة الجدول القادمة ما دام لديهم عنوان بريد إلكتروني."
@@ -13989,7 +14051,7 @@ msgstr "لا يوجد رابط فعّال. سيصلهم رابط في رسالة
 msgid "No longer a member of this organization"
 msgstr "لم يعد عضوًا في هذه المؤسسة"
 
-#: app/utils/staffing/schedule-errors.ts:88
+#: app/utils/staffing/schedule-errors.ts:91
 msgid "no longer at this workplace"
 msgstr "لم يعد في مكان العمل هذا"
 
@@ -14002,11 +14064,11 @@ msgstr "لم يعد في القائمة"
 msgid "No longer on the team"
 msgstr "لم يعد في الفريق"
 
-#: app/utils/staffing/schedule-errors.ts:89
+#: app/utils/staffing/schedule-errors.ts:92
 msgid "no longer set up for the position"
 msgstr "لم يعد مهيأ لهذا المنصب"
 
-#: app/utils/staffing/schedule-errors.ts:87
+#: app/utils/staffing/schedule-errors.ts:90
 msgid "no longer working here"
 msgstr "لم يعد يعمل هنا"
 
@@ -14203,7 +14265,7 @@ msgstr "لا يوجد رقم رواتب"
 msgid "No PIN at {first} yet"
 msgstr "لا يوجد رمز سري في {first} بعد"
 
-#: app/components/staff/access-tab.tsx:160
+#: app/components/staff/access-tab.tsx:161
 msgid "No PIN yet"
 msgstr "لا يوجد رمز PIN بعد"
 
@@ -14401,7 +14463,7 @@ msgstr "لا توجد بطاقات دوام في هذا اليوم"
 msgid "No time off requested."
 msgstr "لا توجد طلبات إجازة."
 
-#: app/components/staff/schedule/time-off-page.tsx:249
+#: app/components/staff/schedule/time-off-page.tsx:278
 msgid "No time off to show"
 msgstr "لا توجد إجازات لعرضها"
 
@@ -14445,7 +14507,7 @@ msgstr "لم تُحتسب أي زيارات في هذه الفترة بعد."
 msgid "No voices match"
 msgstr "لا توجد أصوات مطابقة"
 
-#: app/components/staff/labor-policy-editor.tsx:212
+#: app/components/staff/labor-policy-editor.tsx:213
 msgid "No workplace is available to your account yet."
 msgstr "لا يتوفر أي مكان عمل لحسابك بعد."
 
@@ -14461,7 +14523,7 @@ msgstr "لا توجد أماكن عمل بعد"
 msgid "No worries, we'll send you reset instructions."
 msgstr "لا تقلق، سنرسل لك تعليمات إعادة التعيين."
 
-#: app/components/staff/schedule/publish-dialog.tsx:241
+#: app/components/staff/schedule/publish-dialog.tsx:284
 msgid "Nobody"
 msgstr "لا أحد"
 
@@ -14491,7 +14553,7 @@ msgid "Nobody is scheduled this day yet."
 msgstr "لم تتم جدولة أحد في هذا اليوم بعد."
 
 #: app/components/staff/schedule/publication-history.tsx:385
-#: app/components/staff/schedule/publish-dialog.tsx:339
+#: app/components/staff/schedule/publish-dialog.tsx:388
 msgid "Nobody needed an email."
 msgstr "لم يحتج أحد إلى رسالة بريد."
 
@@ -14507,7 +14569,7 @@ msgstr "لم يسجّل أحد استراحة والخصم التلقائي مت
 msgid "Nobody told"
 msgstr "لم يُبلَّغ أحد"
 
-#: app/components/staff/schedule/publish-dialog.tsx:251
+#: app/components/staff/schedule/publish-dialog.tsx:294
 msgid "Nobody will be emailed."
 msgstr "لن يصل بريد إلى أحد."
 
@@ -14532,7 +14594,7 @@ msgstr "لا شيء"
 #: app/components/settings/cards/organization/site-theme-card.tsx:946
 #: app/components/staff/empty-value.tsx:14
 #: app/components/staff/labor-example.tsx:163
-#: app/components/staff/schedule/publish-dialog.tsx:160
+#: app/components/staff/schedule/publish-dialog.tsx:193
 #: app/components/website/link-inspector.tsx:615
 #: app/components/website/link-inspector.tsx:634
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:634
@@ -14566,7 +14628,7 @@ msgstr "غير موافق عليه"
 msgid "Not at any workplace yet. Add one below."
 msgstr "ليس في أي مكان عمل بعد. أضف مكانًا أدناه."
 
-#: app/utils/staffing/schedule-errors.ts:85
+#: app/utils/staffing/schedule-errors.ts:88
 msgid "not available"
 msgstr "غير متاح"
 
@@ -14641,6 +14703,7 @@ msgid "Not notified"
 msgstr "لم يُبلَّغوا"
 
 #: ../../packages/ai/src/components/ai-chat.tsx:319
+#: app/components/staff/schedule/time-off-page.tsx:572
 msgid "Not now"
 msgstr "ليس الآن"
 
@@ -14664,7 +14727,7 @@ msgstr "لم يُرَ بعد"
 msgid "Not sent"
 msgstr "لم يُرسل"
 
-#: app/utils/staffing/schedule-errors.ts:68
+#: app/utils/staffing/schedule-errors.ts:69
 msgid "Not set up for this position here"
 msgstr "غير مهيأ لهذا المنصب هنا"
 
@@ -14720,7 +14783,7 @@ msgstr "ملاحظة"
 #: app/components/staff/onboarding/certificate-form.tsx:130
 #: app/components/staff/schedule/availability-page.tsx:350
 #: app/components/staff/schedule/availability-sheet.tsx:328
-#: app/components/staff/schedule/time-off-page.tsx:471
+#: app/components/staff/schedule/time-off-page.tsx:500
 #: app/components/staff/schedule/time-off-sheet.tsx:232
 #: app/components/staff/timesheets/card-fields.tsx:210
 #: app/components/workspace-breadcrumb.tsx:78
@@ -14842,6 +14905,10 @@ msgstr "لم يتغير شيء في هذه البطاقة بعد."
 msgid "Nothing accepted yet"
 msgstr "لم يُقبل شيء بعد"
 
+#: app/components/staff/schedule/time-off-page.tsx:548
+msgid "Nothing changed yet. Approving puts the shift on the live schedule and takes someone over a limit."
+msgstr "لم يتغير شيء بعد. الموافقة تضع الوردية في الجدول المنشور وتجعل شخصًا يتجاوز الحد."
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:447
 msgid "Nothing could be answered from your business details. Add the answers yourself."
 msgstr "تعذرت الإجابة عن أي شيء من تفاصيل نشاطك التجاري. أضف الإجابات بنفسك."
@@ -14891,7 +14958,7 @@ msgid "Nothing is saved until you confirm. Members keep their login; this only a
 msgstr "لا يتم حفظ أي شيء حتى تؤكد. يحتفظ الأعضاء بتسجيل دخولهم؛ هذا يضيفهم إلى فريقك فقط."
 
 #: app/components/staff/schedule/availability-page.tsx:208
-#: app/components/staff/schedule/time-off-page.tsx:247
+#: app/components/staff/schedule/time-off-page.tsx:276
 msgid "Nothing is waiting"
 msgstr "لا شيء بانتظار القرار"
 
@@ -15069,7 +15136,7 @@ msgstr "معلّق"
 #: app/components/staff/staff-status.tsx:14
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:250
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:269
-#: app/utils/staffing/schedule-errors.ts:70
+#: app/utils/staffing/schedule-errors.ts:71
 msgid "On leave"
 msgstr "في إجازة"
 
@@ -15077,7 +15144,7 @@ msgstr "في إجازة"
 msgid "On scroll"
 msgstr "عند التمرير"
 
-#: app/components/staff/labor-core-rules.tsx:354
+#: app/components/staff/labor-core-rules.tsx:365
 msgid "On shifts longer than"
 msgstr "في الورديات الأطول من"
 
@@ -15093,7 +15160,7 @@ msgstr "في الأول من كل شهر الساعة {hour} ({zone})"
 msgid "On the 1st of the month"
 msgstr "في الأول من الشهر"
 
-#: app/utils/staffing/schedule-errors.ts:84
+#: app/utils/staffing/schedule-errors.ts:87
 msgid "on time off"
 msgstr "في إجازة"
 
@@ -15270,7 +15337,7 @@ msgstr "قبول رقم فقط"
 msgid "Only an owner can accept, and not from a support session."
 msgstr "يمكن للمالك فقط أن يقبل، وليس من جلسة دعم."
 
-#: app/components/staff/labor-policy-editor.tsx:846
+#: app/components/staff/labor-policy-editor.tsx:847
 msgid "Only applies where overtime rules are set below. Exempt people are never counted."
 msgstr "ينطبق فقط حيث تُحدَّد قواعد العمل الإضافي أدناه. لا يُحتسب الأشخاص المستثنون أبدًا."
 
@@ -15311,7 +15378,7 @@ msgstr "لا يمكن تغيير تنبيهات الفريق إلا لمن يم�
 msgid "Only people who may see its QR codes can download this print."
 msgstr "لا يمكن تنزيل هذه المطبوعة إلا لمن يحق له رؤية رموز QR فيها."
 
-#: app/components/staff/labor-core-rules.tsx:81
+#: app/components/staff/labor-core-rules.tsx:82
 msgid "Only scheduled people clock in. Missing breaks are taken off."
 msgstr "يسجّل الحضور المجدولون فقط. تُخصم الاستراحات غير المسجلة."
 
@@ -15355,7 +15422,7 @@ msgstr "يمكن لمن أنشأ الجدولة أو لمسؤول فقط تغي�
 msgid "Only what you type here and your business name are used. Nothing is saved until you save."
 msgstr "يُستخدم فقط ما تكتبه هنا واسم نشاطك التجاري. لا يُحفظ شيء حتى تحفظ."
 
-#: app/components/staff/labor-core-rules.tsx:330
+#: app/components/staff/labor-core-rules.tsx:341
 msgid "Only where nobody pressed Start break. Each deduction is marked on the time card."
 msgstr "فقط حيث لم يضغط أحد على بدء الاستراحة. يُوضَّح كل خصم على بطاقة الدوام."
 
@@ -15852,7 +15919,7 @@ msgstr "الانصراف"
 msgid "Outline"
 msgstr "محدد"
 
-#: app/utils/staffing/schedule-errors.ts:65
+#: app/utils/staffing/schedule-errors.ts:66
 msgid "Outside their availability"
 msgstr "خارج توفره"
 
@@ -15877,11 +15944,19 @@ msgstr "فوق {target}."
 msgid "over target"
 msgstr "فوق الهدف"
 
+#: app/utils/staffing/schedule-errors.ts:72
+msgid "Over the daily hour limit"
+msgstr "تجاوز حد الساعات اليومي"
+
+#: app/utils/staffing/schedule-errors.ts:73
+msgid "Over the weekly hour limit"
+msgstr "تجاوز حد الساعات الأسبوعي"
+
 #: app/components/staff/labor/labor-tips.tsx:177
 msgid "over the whole range"
 msgstr "على الفترة كاملة"
 
-#: app/utils/staffing/schedule-errors.ts:63
+#: app/utils/staffing/schedule-errors.ts:64
 msgid "Overlaps another shift for this person"
 msgstr "يتداخل مع وردية أخرى لهذا الشخص"
 
@@ -15902,7 +15977,7 @@ msgstr "الساعات الإضافية والأجر تقديرات مبنية �
 msgid "Overtime and pay are estimates from your labor rules and each card's rate. They are not payroll."
 msgstr "الساعات الإضافية والأجر تقديرات مبنية على قواعد العمل وأجر كل بطاقة. وليست رواتب فعلية."
 
-#: app/components/staff/labor-policy-editor.tsx:901
+#: app/components/staff/labor-policy-editor.tsx:902
 msgid "Overtime and pay week"
 msgstr "العمل الإضافي وأسبوع الأجور"
 
@@ -15931,7 +16006,7 @@ msgstr "انتقلت الساعات الإضافية بعد الموافقة ع�
 msgid "Overtime moved after this card was approved. Reopen it to review the new figures before you pay."
 msgstr "انتقلت الساعات الإضافية بعد الموافقة على هذه البطاقة. أعد فتحها لمراجعة الأرقام الجديدة قبل الدفع."
 
-#: app/components/staff/labor-policy-editor.tsx:903
+#: app/components/staff/labor-policy-editor.tsx:904
 msgid "Overtime rules used to estimate hours and cost. Leave them off if you do not use them."
 msgstr "قواعد العمل الإضافي المستخدمة لتقدير الساعات والتكلفة. اتركها معطّلة إن لم تستخدمها."
 
@@ -16003,7 +16078,7 @@ msgstr "مدفوع"
 msgid "Paid <0>{paid}</0>"
 msgstr "مدفوع <0>{paid}</0>"
 
-#: app/components/staff/labor-policy-editor.tsx:1173
+#: app/components/staff/labor-policy-editor.tsx:1174
 msgid "Paid break"
 msgstr "استراحة مدفوعة"
 
@@ -16239,10 +16314,10 @@ msgstr "تم حفظ فترة الرواتب."
 msgid "Pay period settings"
 msgstr "إعدادات فترة الرواتب"
 
-#: app/components/staff/labor-core-rules.tsx:389
-#: app/components/staff/labor-core-rules.tsx:393
-#: app/components/staff/labor-policy-editor.tsx:1289
-#: app/components/staff/labor-policy-editor.tsx:1314
+#: app/components/staff/labor-core-rules.tsx:400
+#: app/components/staff/labor-core-rules.tsx:404
+#: app/components/staff/labor-policy-editor.tsx:1290
+#: app/components/staff/labor-policy-editor.tsx:1315
 msgid "Pay rate"
 msgstr "معدل الأجر"
 
@@ -16255,7 +16330,7 @@ msgstr "ادفع بأمان"
 msgid "Pay type"
 msgstr "نوع الأجر"
 
-#: app/components/staff/labor-policy-editor.tsx:1390
+#: app/components/staff/labor-policy-editor.tsx:1391
 msgid "Pay week"
 msgstr "أسبوع الأجور"
 
@@ -16385,11 +16460,11 @@ msgstr "الأشخاص الذين تقدّموا عبر موقعك. انقلهم
 msgid "People who clocked in late for a scheduled shift, and how often."
 msgstr "من تأخروا في تسجيل الحضور لمناوبة مجدولة، وعدد مرات ذلك."
 
-#: app/components/staff/labor-policy-editor.tsx:1420
+#: app/components/staff/labor-policy-editor.tsx:1421
 msgid "People who work at more than one workplace"
 msgstr "من يعملون في أكثر من مكان عمل"
 
-#: app/components/staff/schedule/publish-dialog.tsx:224
+#: app/components/staff/schedule/publish-dialog.tsx:267
 msgid "People whose shifts changed"
 msgstr "من تغيّرت ورديّاتهم"
 
@@ -16622,7 +16697,7 @@ msgstr "اختر كتلة لإدراجها في صفحتك."
 msgid "Pick a conversation"
 msgstr "اختر محادثة"
 
-#: app/components/staff/labor-policy-editor.tsx:1255
+#: app/components/staff/labor-policy-editor.tsx:1256
 #: app/utils/staffing/onboarding-view.ts:367
 #: app/utils/staffing/onboarding-view.ts:410
 #: app/utils/staffing/onboarding-view.ts:413
@@ -16662,7 +16737,7 @@ msgstr "اختر حقلاً لإضافته إلى نموذجك."
 msgid "Pick a layout, then customize the blocks."
 msgstr "اختر تخطيطًا ثم خصّص الكتل."
 
-#: app/components/staff/labor-core-rules.tsx:107
+#: app/components/staff/labor-core-rules.tsx:108
 msgid "Pick a starting point, then adjust anything below."
 msgstr "اختر نقطة بداية، ثم عدّل أي شيء أدناه."
 
@@ -16736,15 +16811,15 @@ msgstr "محاولات الرقم السري متوقفة مؤقتًا"
 msgid "PIN copied"
 msgstr "تم نسخ الرمز"
 
-#: app/components/staff/access-tab.tsx:102
+#: app/components/staff/access-tab.tsx:103
 msgid "PIN removed."
 msgstr "تمت إزالة رمز PIN."
 
-#: app/components/staff/access-tab.tsx:157
+#: app/components/staff/access-tab.tsx:158
 msgid "PIN set"
 msgstr "تم تعيين الرمز"
 
-#: app/components/staff/access-tab.tsx:155
+#: app/components/staff/access-tab.tsx:156
 msgid "PIN set on {setOn}"
 msgstr "تم تعيين الرمز في {setOn}"
 
@@ -16752,7 +16827,7 @@ msgstr "تم تعيين الرمز في {setOn}"
 msgid "Pink"
 msgstr "وردي"
 
-#: app/components/staff/access-tab.tsx:112
+#: app/components/staff/access-tab.tsx:113
 msgid "PINs"
 msgstr "رموز PIN"
 
@@ -17429,7 +17504,7 @@ msgstr "الوصول العام"
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:215
 #: app/components/hiring/job-editor.tsx:425
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:699
-#: app/components/staff/schedule/publish-dialog.tsx:273
+#: app/components/staff/schedule/publish-dialog.tsx:322
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:430
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:628
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:552
@@ -17459,8 +17534,12 @@ msgstr "انشر موقعاً عاماً لمؤسستك. يمكن للزوار �
 msgid "Publish and activate automation"
 msgstr "نشر وتفعيل الأتمتة"
 
+#: app/components/staff/schedule/publish-dialog.tsx:320
+msgid "Publish anyway"
+msgstr "النشر على أي حال"
+
 #: app/components/staff/schedule/publication-history.tsx:81
-#: app/components/staff/schedule/publish-dialog.tsx:360
+#: app/components/staff/schedule/publish-dialog.tsx:409
 msgid "Publish history"
 msgstr "سجل النشر"
 
@@ -17472,7 +17551,7 @@ msgstr "سجل النشر…"
 msgid "Publish now"
 msgstr "النشر الآن"
 
-#: app/components/staff/schedule/publish-dialog.tsx:244
+#: app/components/staff/schedule/publish-dialog.tsx:287
 msgid "Publish quietly, for example to fix a typo."
 msgstr "انشر بهدوء، مثلًا لتصحيح خطأ مطبعي."
 
@@ -17480,7 +17559,7 @@ msgstr "انشر بهدوء، مثلًا لتصحيح خطأ مطبعي."
 msgid "Publish the page first."
 msgstr "انشر الصفحة أولاً."
 
-#: app/components/staff/schedule/publish-dialog.tsx:116
+#: app/components/staff/schedule/publish-dialog.tsx:149
 msgid "Publish this week"
 msgstr "نشر هذا الأسبوع"
 
@@ -17501,7 +17580,7 @@ msgstr "انشر موقعك أولًا."
 #: app/components/phone-agent/test-call-panel.tsx:548
 #: app/components/social/social-labels.ts:25
 #: app/components/social/social-labels.ts:36
-#: app/components/staff/schedule/publish-dialog.tsx:325
+#: app/components/staff/schedule/publish-dialog.tsx:374
 #: app/components/staff/schedule/shift-block.tsx:38
 #: app/components/website/form-builder-sidebar.tsx:1020
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:546
@@ -17522,7 +17601,7 @@ msgstr "نُشر في {date}"
 msgid "Published call flow version {version}"
 msgstr "تم نشر الإصدار {version} من مسار المكالمة"
 
-#: app/components/staff/schedule/publish-dialog.tsx:331
+#: app/components/staff/schedule/publish-dialog.tsx:380
 msgid "Published quietly. Nobody was emailed."
 msgstr "نُشر بهدوء. لم يصل بريد إلى أحد."
 
@@ -17570,7 +17649,7 @@ msgstr "جارٍ النشر..."
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:494
 #: app/components/social/post-composer.tsx:417
-#: app/components/staff/schedule/publish-dialog.tsx:271
+#: app/components/staff/schedule/publish-dialog.tsx:318
 msgid "Publishing…"
 msgstr "جارٍ النشر…"
 
@@ -17679,7 +17758,7 @@ msgstr "إعادة الفحص"
 msgid "Re-send to non-openers"
 msgstr "إعادة الإرسال لمن لم يفتحوا"
 
-#: app/utils/staffing/schedule-errors.ts:66
+#: app/utils/staffing/schedule-errors.ts:67
 msgid "Reaches overtime this week"
 msgstr "يصل إلى الوقت الإضافي هذا الأسبوع"
 
@@ -17808,7 +17887,7 @@ msgstr "اقتراح جدول"
 msgid "recommended"
 msgstr "موصى به"
 
-#: app/components/staff/labor-core-rules.tsx:128
+#: app/components/staff/labor-core-rules.tsx:129
 msgid "Recommended"
 msgstr "موصى به"
 
@@ -18043,7 +18122,7 @@ msgstr "رفض"
 msgid "Relationship"
 msgstr "صلة القرابة"
 
-#: app/components/staff/labor-core-rules.tsx:88
+#: app/components/staff/labor-core-rules.tsx:89
 msgid "Relaxed"
 msgstr "مرن"
 
@@ -18052,7 +18131,7 @@ msgid "Reliability"
 msgstr "الموثوقية"
 
 #: app/components/phone-agent/settings-page.tsx:411
-#: app/components/staff/labor-policy-editor.tsx:1087
+#: app/components/staff/labor-policy-editor.tsx:1088
 msgid "Reload"
 msgstr "إعادة التحميل"
 
@@ -18076,15 +18155,15 @@ msgstr "تذكرني"
 msgid "Remember your password?"
 msgstr "هل تتذكر كلمة المرور الخاصة بك؟"
 
-#: app/components/staff/labor-policy-editor.tsx:703
+#: app/components/staff/labor-policy-editor.tsx:704
 msgid "Remind about a missed clock-out"
 msgstr "التذكير بانصراف غير مسجّل"
 
-#: app/components/staff/labor-policy-editor.tsx:720
+#: app/components/staff/labor-policy-editor.tsx:721
 msgid "Remind after the shift ends by"
 msgstr "التذكير بعد انتهاء الوردية بـ"
 
-#: app/components/staff/labor-policy-editor.tsx:825
+#: app/components/staff/labor-policy-editor.tsx:826
 msgid "Remind before the shift starts by"
 msgstr "التذكير قبل بدء الوردية بمقدار"
 
@@ -18092,11 +18171,11 @@ msgstr "التذكير قبل بدء الوردية بمقدار"
 msgid "Remind me later"
 msgstr "ذكّرني لاحقًا"
 
-#: app/components/staff/labor-policy-editor.tsx:811
+#: app/components/staff/labor-policy-editor.tsx:812
 msgid "Remind people before their shift"
 msgstr "تذكير الأشخاص قبل ورديتهم"
 
-#: app/components/staff/labor-core-rules.tsx:72
+#: app/components/staff/labor-core-rules.tsx:73
 msgid "Reminders, not hard blocks. No overtime until you turn it on."
 msgstr "تذكيرات وليست قيودًا صارمة. لا ساعات إضافية حتى تفعّلها."
 
@@ -18110,7 +18189,7 @@ msgstr "الإزالة غير منشورة"
 #: app/components/settings/cards/organization/site-icon-card.tsx:224
 #: app/components/staff/kiosk-manager.tsx:456
 #: app/components/staff/kiosk-manager.tsx:980
-#: app/components/staff/labor-policy-editor.tsx:1144
+#: app/components/staff/labor-policy-editor.tsx:1145
 #: app/components/staff/labor/labor-sales.tsx:201
 #: app/components/staff/onboarding/certificates-tab.tsx:283
 #: app/components/staff/onboarding/remove-dialog.tsx:60
@@ -18131,7 +18210,7 @@ msgstr "إزالة"
 msgid "Remove {0}"
 msgstr "إزالة {0}"
 
-#: app/components/staff/labor-policy-editor.tsx:1368
+#: app/components/staff/labor-policy-editor.tsx:1369
 msgid "Remove {date}"
 msgstr "إزالة {date}"
 
@@ -18253,8 +18332,8 @@ msgstr "إزالة الرقم"
 msgid "Remove option"
 msgstr "إزالة الخيار"
 
-#: app/components/staff/access-tab.tsx:193
-#: app/components/staff/access-tab.tsx:276
+#: app/components/staff/access-tab.tsx:194
+#: app/components/staff/access-tab.tsx:281
 msgid "Remove PIN"
 msgstr "إزالة رمز PIN"
 
@@ -18306,7 +18385,7 @@ msgstr "إزالة هذه الشهادة؟"
 msgid "Remove this note"
 msgstr "إزالة هذه الملاحظة"
 
-#: app/components/staff/access-tab.tsx:233
+#: app/components/staff/access-tab.tsx:238
 msgid "Remove this PIN?"
 msgstr "إزالة رمز PIN هذا؟"
 
@@ -18354,7 +18433,7 @@ msgstr "الأجهزة المُزالة ({removedCount})"
 msgid "Removing section"
 msgstr "إزالة القسم"
 
-#: app/components/staff/access-tab.tsx:274
+#: app/components/staff/access-tab.tsx:279
 #: app/components/staff/kiosk-manager.tsx:980
 #: app/components/staff/onboarding/remove-dialog.tsx:60
 #: app/components/staff/positions-tab.tsx:305
@@ -18527,11 +18606,11 @@ msgstr "تظهر هنا التقارير التي تحفظها في صفحة ا�
 msgid "Request a change"
 msgstr "طلب تغيير"
 
-#: app/components/staff/schedule/time-off-page.tsx:162
+#: app/components/staff/schedule/time-off-page.tsx:191
 msgid "Request approved."
 msgstr "تمت الموافقة على الطلب."
 
-#: app/components/staff/schedule/time-off-page.tsx:163
+#: app/components/staff/schedule/time-off-page.tsx:192
 msgid "Request declined."
 msgstr "تم رفض الطلب."
 
@@ -18582,7 +18661,7 @@ msgstr "مطلوب"
 #: app/components/phone-agent/phrase-fields.tsx:400
 #: app/components/settings/cards/organization/consent-banner-card.tsx:59
 #: app/components/settings/cards/organization/consent-banner-card.tsx:100
-#: app/components/staff/labor-policy-editor.tsx:1178
+#: app/components/staff/labor-policy-editor.tsx:1179
 #: app/components/website/create-form-dialog.tsx:235
 #: app/components/website/form-builder-sidebar.tsx:641
 msgid "Required"
@@ -18638,12 +18717,12 @@ msgstr "إعادة تعيين كلمة المرور"
 msgid "Reset Password"
 msgstr "إعادة تعيين كلمة المرور"
 
-#: app/components/staff/access-tab.tsx:178
-#: app/components/staff/access-tab.tsx:281
+#: app/components/staff/access-tab.tsx:179
+#: app/components/staff/access-tab.tsx:286
 msgid "Reset PIN"
 msgstr "إعادة تعيين رمز PIN"
 
-#: app/components/staff/access-tab.tsx:235
+#: app/components/staff/access-tab.tsx:240
 msgid "Reset this PIN?"
 msgstr "إعادة تعيين رمز PIN هذا؟"
 
@@ -18681,7 +18760,7 @@ msgid "Reset to the usual columns"
 msgstr "إعادة الأعمدة المعتادة"
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:495
-#: app/components/staff/access-tab.tsx:279
+#: app/components/staff/access-tab.tsx:284
 msgid "Resetting…"
 msgstr "جارٍ إعادة التعيين…"
 
@@ -18703,7 +18782,7 @@ msgstr "ستصل ردود نماذج موقعك إلى هنا."
 msgid "Rest (paid)"
 msgstr "راحة (مدفوعة)"
 
-#: app/components/staff/labor-policy-editor.tsx:1132
+#: app/components/staff/labor-policy-editor.tsx:1133
 msgid "Rest break"
 msgstr "استراحة قصيرة"
 
@@ -18889,7 +18968,7 @@ msgstr "تدوير لليسار"
 msgid "Rotate right"
 msgstr "تدوير لليمين"
 
-#: app/components/staff/labor-policy-editor.tsx:1470
+#: app/components/staff/labor-policy-editor.tsx:1471
 msgid "Round hours"
 msgstr "تقريب الساعات"
 
@@ -18898,15 +18977,15 @@ msgstr "تقريب الساعات"
 msgid "Rounded"
 msgstr "مستدير"
 
-#: app/components/staff/labor-policy-editor.tsx:925
+#: app/components/staff/labor-policy-editor.tsx:926
 msgid "Rounding"
 msgstr "التقريب"
 
-#: app/components/staff/labor-policy-editor.tsx:1490
+#: app/components/staff/labor-policy-editor.tsx:1491
 msgid "Rounding step"
 msgstr "خطوة التقريب"
 
-#: app/components/staff/labor-policy-editor.tsx:927
+#: app/components/staff/labor-policy-editor.tsx:928
 msgid "Rounds clock-in and clock-out when hours are added up. The exact punch times are always kept."
 msgstr "يقرّب وقت الحضور والانصراف عند جمع الساعات. تُحفظ أوقات البصمة الدقيقة دائمًا."
 
@@ -18922,7 +19001,7 @@ msgstr "منطق التوجيه:"
 msgid "Row {rowNumber}"
 msgstr "الصف {rowNumber}"
 
-#: app/components/staff/labor-policy-editor.tsx:228
+#: app/components/staff/labor-policy-editor.tsx:229
 msgid "Rules for"
 msgstr "القواعد الخاصة بـ"
 
@@ -19123,6 +19202,7 @@ msgstr "المملكة العربية السعودية (KSA)"
 #: app/components/save-bar.tsx:346
 #: app/components/settings/cards/organization/email-sending-card.tsx:121
 #: app/components/settings/email-form.tsx:98
+#: app/components/staff/hour-limits-section.tsx:121
 #: app/components/staff/kiosk-manager.tsx:910
 #: app/components/staff/labor/labor-sales.tsx:203
 #: app/components/staff/labor/tip-settings-dialog.tsx:291
@@ -19387,6 +19467,7 @@ msgstr "جارٍ الحفظ..."
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:493
 #: app/components/roles/tenant-role-access-manager.tsx:896
 #: app/components/save-bar.tsx:343
+#: app/components/staff/hour-limits-section.tsx:121
 #: app/components/staff/kiosk-manager.tsx:910
 #: app/components/staff/labor/tip-settings-dialog.tsx:291
 #: app/components/staff/onboarding/certificate-form.tsx:146
@@ -19490,7 +19571,7 @@ msgstr "جدولة أخرى"
 msgid "Schedule anyway"
 msgstr "جدولة على أي حال"
 
-#: app/components/staff/labor-policy-editor.tsx:571
+#: app/components/staff/labor-policy-editor.tsx:572
 msgid "Schedule checks, alerts, breaks, overtime details, rounding"
 msgstr "فحوصات الجدول، التنبيهات، الاستراحات، تفاصيل الساعات الإضافية، التقريب"
 
@@ -19498,7 +19579,7 @@ msgstr "فحوصات الجدول، التنبيهات، الاستراحات، 
 msgid "Schedule controls"
 msgstr "عناصر تحكم الجدول"
 
-#: app/components/staff/labor-policy-editor.tsx:636
+#: app/components/staff/labor-policy-editor.tsx:637
 msgid "Schedule enforcement"
 msgstr "الالتزام بالجدول"
 
@@ -19533,7 +19614,7 @@ msgstr "مجدول"
 msgid "Scheduled for {date}"
 msgstr "مجدول في {date}"
 
-#: app/components/staff/schedule/publish-dialog.tsx:144
+#: app/components/staff/schedule/publish-dialog.tsx:177
 msgid "Scheduled hours"
 msgstr "الساعات المجدولة"
 
@@ -20058,7 +20139,7 @@ msgstr "إرسال رسالة تجريبية"
 msgid "Send an alert for"
 msgstr "إرسال تنبيه عند"
 
-#: app/components/staff/access-tab.tsx:375
+#: app/components/staff/access-tab.tsx:380
 msgid "Send an invitation?"
 msgstr "إرسال دعوة؟"
 
@@ -20083,7 +20164,7 @@ msgid "Send from an address on your own domain, such as hello@yourdomain.com, so
 msgstr "أرسل من عنوان على نطاقك الخاص مثل hello@yourdomain.com ليراه الضيوف ويجتاز فحوصات البريد. إلى أن يتم التحقق منه، تستمر الرسائل بالخروج من عنواننا مع اسمك وعنوان الرد."
 
 #: app/components/hiring/hire-dialog.tsx:384
-#: app/components/staff/access-tab.tsx:414
+#: app/components/staff/access-tab.tsx:419
 msgid "Send invitation"
 msgstr "إرسال الدعوة"
 
@@ -20181,7 +20262,7 @@ msgstr "جارٍ الإرسال..."
 #: app/components/my-schedule/availability-sheet.tsx:203
 #: app/components/my-schedule/shift-change-sheet.tsx:264
 #: app/components/my-schedule/time-off-sheet.tsx:230
-#: app/components/staff/access-tab.tsx:412
+#: app/components/staff/access-tab.tsx:417
 #: app/components/staff/announcements/announcements-page.tsx:371
 msgid "Sending…"
 msgstr "جارٍ الإرسال…"
@@ -20216,7 +20297,7 @@ msgstr "أُعيد إرسالها"
 msgid "Sent again. See each account below."
 msgstr "تمت إعادة الإرسال. شاهد كل حساب أدناه."
 
-#: app/components/staff/labor-policy-editor.tsx:813
+#: app/components/staff/labor-policy-editor.tsx:814
 msgid "Sent by email to people who have an address on file."
 msgstr "يُرسل بالبريد الإلكتروني إلى من لديهم عنوان بريد محفوظ."
 
@@ -20280,6 +20361,11 @@ msgstr "معرف الجلسة"
 #: app/components/settings/cards/sessions-card.tsx:95
 msgid "Sessions"
 msgstr "الجلسات"
+
+#: app/components/staff/labor-core-rules.tsx:481
+#: app/components/staff/labor-core-rules.tsx:519
+msgid "Set a limit"
+msgstr "تحديد حد"
 
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:650
 msgid "Set a staff phone number in Call handling"
@@ -20514,11 +20600,11 @@ msgstr "ستُزال الوردية عند النشر."
 msgid "Shift with the up or right arrow makes a shift end later. Shift with the down or left arrow, earlier. Add Alt to move the start."
 msgstr "Shift مع السهم لأعلى أو لليمين يجعل الوردية تنتهي لاحقًا. Shift مع السهم لأسفل أو لليسار، أبكر. أضف Alt لتحريك البداية."
 
-#: app/components/staff/schedule/publish-dialog.tsx:127
+#: app/components/staff/schedule/publish-dialog.tsx:160
 msgid "Shifts"
 msgstr "الورديات"
 
-#: app/components/staff/labor-policy-editor.tsx:1410
+#: app/components/staff/labor-policy-editor.tsx:1411
 msgid "Shifts that run past midnight belong to the day they began."
 msgstr "الورديات التي تتجاوز منتصف الليل تُنسب إلى اليوم الذي بدأت فيه."
 
@@ -20592,7 +20678,7 @@ msgstr "نقص {short} ساعة عمل للأفراد مقابل الطلبات 
 msgid "Short by {short} person-hours and {over} over, against the orders you usually get"
 msgstr "نقص {short} ساعة عمل للأفراد وزيادة {over}، مقابل الطلبات التي تصلك عادة"
 
-#: app/components/staff/schedule/time-off-page.tsx:317
+#: app/components/staff/schedule/time-off-page.tsx:346
 msgid "Short notice."
 msgstr "مهلة قصيرة."
 
@@ -20682,7 +20768,7 @@ msgstr "إظهار السجلات"
 msgid "Show replies ({replyCount})"
 msgstr "إظهار الردود ({replyCount})"
 
-#: app/components/staff/schedule/time-off-page.tsx:198
+#: app/components/staff/schedule/time-off-page.tsx:227
 msgid "Show requests"
 msgstr "عرض الطلبات"
 
@@ -20758,7 +20844,7 @@ msgstr "يُعرض مرة واحدة فقط."
 msgid "Shown to recipients who have no value for this field."
 msgstr "يُعرض للمستلمين الذين لا يملكون قيمة لهذا الحقل."
 
-#: app/components/my-schedule/announcements-view.tsx:104
+#: app/components/my-schedule/announcements-view.tsx:119
 msgid "Shown until <0>{until}</0>"
 msgstr "يُعرض حتى <0>{until}</0>"
 
@@ -21165,7 +21251,7 @@ msgstr "بيانات الموظفين محفوظة في منطقة مختلفة 
 msgid "Staff data is not moved to the new region. Download a backup first: it goes from the current region straight to this device."
 msgstr "لا يتم نقل بيانات الموظفين إلى المنطقة الجديدة. نزّل نسخة احتياطية أولاً: فهي تنتقل من المنطقة الحالية مباشرة إلى هذا الجهاز."
 
-#: app/utils/staffing/schedule-errors.ts:35
+#: app/utils/staffing/schedule-errors.ts:36
 msgid "Staff email is switched off, so nothing can be sent right now."
 msgstr "بريد الموظفين متوقف، لذا لا يمكن إرسال شيء الآن."
 
@@ -21235,7 +21321,7 @@ msgstr "عضو عادي في المؤسسة مع إمكانية الوصول إ�
 msgid "Standard platform roles. Click any role to review its active permissions."
 msgstr "أدوار المنصة القياسية. انقر أي دور لمراجعة صلاحياته الفعّالة."
 
-#: app/components/staff/labor-core-rules.tsx:70
+#: app/components/staff/labor-core-rules.tsx:71
 msgid "Standard starter"
 msgstr "بداية قياسية"
 
@@ -21372,7 +21458,7 @@ msgstr "قوالب جاهزة"
 msgid "Starting date"
 msgstr "تاريخ البدء"
 
-#: app/components/staff/labor-core-rules.tsx:115
+#: app/components/staff/labor-core-rules.tsx:116
 #: app/components/website/create-form-dialog.tsx:97
 msgid "Starting point"
 msgstr "نقطة البداية"
@@ -21506,7 +21592,7 @@ msgstr "إيقاف المعاينة"
 msgid "Stopped replying"
 msgstr "توقف عن الرد"
 
-#: app/components/staff/labor-policy-editor.tsx:665
+#: app/components/staff/labor-policy-editor.tsx:666
 msgid "Stops people from starting long before their shift."
 msgstr "يمنع الموظفين من البدء قبل ورديتهم بوقت طويل."
 
@@ -21522,7 +21608,7 @@ msgstr "ترحيل التخزين"
 msgid "Street address"
 msgstr "عنوان الشارع"
 
-#: app/components/staff/labor-core-rules.tsx:79
+#: app/components/staff/labor-core-rules.tsx:80
 msgid "Strict"
 msgstr "صارم"
 
@@ -21703,7 +21789,7 @@ msgstr "مدعوم"
 msgid "Supported languages"
 msgstr "اللغات المدعومة"
 
-#: app/components/staff/schedule/time-off-page.tsx:189
+#: app/components/staff/schedule/time-off-page.tsx:218
 msgid "Swap"
 msgstr "تبديل"
 
@@ -21719,7 +21805,7 @@ msgstr "بدّلها بإحدى ورديات الزميل"
 msgid "Swap variable"
 msgstr "تبديل المتغير"
 
-#: app/components/staff/schedule/time-off-page.tsx:385
+#: app/components/staff/schedule/time-off-page.tsx:414
 msgid "Swap, cover and drop requests"
 msgstr "طلبات التبديل والتغطية والإسقاط"
 
@@ -21775,7 +21861,7 @@ msgstr "ساعات الدوام على الأجهزة اللوحية متوقف�
 msgid "Tablets"
 msgstr "الأجهزة اللوحية"
 
-#: app/components/staff/labor-core-rules.tsx:275
+#: app/components/staff/labor-core-rules.tsx:286
 msgid "Tablets accept clock-ins"
 msgstr "الأجهزة اللوحية تقبل تسجيل الحضور"
 
@@ -21940,7 +22026,7 @@ msgstr "مدير الفريق"
 
 #: app/components/chat/chat-compose-dialog.tsx:135
 #: app/components/staff/schedule/availability-page.tsx:153
-#: app/components/staff/schedule/time-off-page.tsx:179
+#: app/components/staff/schedule/time-off-page.tsx:208
 msgid "Team member"
 msgstr "عضو الفريق"
 
@@ -21968,7 +22054,7 @@ msgstr "أخبر المتصلين بوظيفة كل مفتاح."
 msgid "Tell it about your business"
 msgstr "عرّفه بنشاطك التجاري"
 
-#: app/components/staff/labor-policy-editor.tsx:784
+#: app/components/staff/labor-policy-editor.tsx:785
 msgid "Tell managers when someone has not clocked in"
 msgstr "إبلاغ المديرين عندما لا يسجّل أحدهم حضوره"
 
@@ -22004,7 +22090,7 @@ msgstr "أخبرنا بالسبب والموعد. ستؤكد في الخطوة �
 msgid "Tell your manager when you can usually work. It changes your schedule only after they approve it."
 msgstr "أخبر مديرك متى يمكنك العمل عادةً. لا يتغيّر جدولك إلا بعد موافقته."
 
-#: app/components/staff/schedule/publish-dialog.tsx:213
+#: app/components/staff/schedule/publish-dialog.tsx:256
 msgid "Tell your team"
 msgstr "أخبر فريقك"
 
@@ -22298,7 +22384,7 @@ msgstr "لا يمكن استخدام هذه القسيمة عبر الإنترن
 msgid "That date does not start a pay period."
 msgstr "هذا التاريخ ليس بداية فترة رواتب."
 
-#: app/components/staff/labor-policy-editor.tsx:1259
+#: app/components/staff/labor-policy-editor.tsx:1260
 msgid "That date is already listed."
 msgstr "هذا التاريخ مضاف بالفعل."
 
@@ -22469,7 +22555,7 @@ msgstr "هذا الدور غير متاح. اختر دورًا آخر."
 msgid "That section cannot be tested."
 msgstr "لا يمكن اختبار هذا القسم."
 
-#: app/utils/staffing/schedule-errors.ts:33
+#: app/utils/staffing/schedule-errors.ts:34
 msgid "That shift does not belong to this person."
 msgstr "هذه الوردية لا تخص هذا الشخص."
 
@@ -22719,7 +22805,7 @@ msgstr "ينتهي خصم القسيمة قبل موعد الإرسال. غيّ�
 msgid "The coupon's discount is paused, archived or gone. Resume it or choose another coupon."
 msgstr "خصم القسيمة متوقف أو مؤرشف أو محذوف. استأنفه أو اختر قسيمة أخرى."
 
-#: app/components/staff/access-tab.tsx:245
+#: app/components/staff/access-tab.tsx:250
 msgid "The current PIN stops working right away. You will see the new one once."
 msgstr "يتوقف رمز PIN الحالي عن العمل فورًا. سترى الرمز الجديد مرة واحدة فقط."
 
@@ -22767,7 +22853,7 @@ msgstr "تعذّرت قراءة التاريخ."
 msgid "The decline message could not be sent"
 msgstr "تعذّر إرسال رسالة الرفض"
 
-#: app/components/staff/labor-policy-editor.tsx:335
+#: app/components/staff/labor-policy-editor.tsx:336
 msgid "The deducted break must be shorter than the shift it applies after."
 msgstr "يجب أن تكون الاستراحة المخصومة أقصر من الوردية التي تنطبق بعدها."
 
@@ -22914,7 +23000,7 @@ msgid "The interview invitation could not be sent"
 msgstr "تعذّر إرسال دعوة المقابلة"
 
 #: app/components/hiring/hire-dialog.tsx:363
-#: app/components/staff/access-tab.tsx:390
+#: app/components/staff/access-tab.tsx:395
 msgid "The invitation was not sent. Try again."
 msgstr "لم يتم إرسال الدعوة. حاول مرة أخرى."
 
@@ -23140,7 +23226,7 @@ msgstr "لم تستلم جهة التسجيل تأكيدك بعد. انقر عل
 msgid "The registry sent you an email. Click its link within 15 days or the domain can be suspended."
 msgstr "أرسلت لك جهة التسجيل بريدًا. انقر على الرابط خلال 15 يومًا وإلا قد يُعلَّق النطاق."
 
-#: app/components/staff/labor-policy-editor.tsx:338
+#: app/components/staff/labor-policy-editor.tsx:339
 msgid "The reminder must come before the automatic clock-out."
 msgstr "يجب أن يأتي التذكير قبل تسجيل الانصراف التلقائي."
 
@@ -23171,6 +23257,14 @@ msgstr "يقارن الجدول الطلبات التي تصلك عادة كل �
 #: app/utils/my-schedule/my-schedule-messages.ts:75
 msgid "The schedule is not available right now"
 msgstr "الجدول غير متاح الآن"
+
+#: app/components/staff/labor-core-rules.tsx:450
+msgid "The schedule warns when a shift takes someone over a limit, and publishing lists every one. You can still publish if you say why. Each person can have their own limit on their profile."
+msgstr "ينبّه الجدول عندما تجعل وردية شخصًا يتجاوز الحد، ويعرض النشر كل حالة. يمكنك النشر مع ذلك إذا ذكرت السبب. يمكن لكل شخص أن يكون له حد خاص به في ملفه."
+
+#: app/components/staff/hour-limits-section.tsx:108
+msgid "The schedule warns when this person is scheduled past these hours. Leave a box empty to follow the workplace's limit. Use it for part-time work or a minor."
+msgstr "ينبّه الجدول عندما تتجاوز ساعات هذا الشخص هذه الحدود. اترك الخانة فارغة لاتباع حد مكان العمل. استخدمها للعمل بدوام جزئي أو للقاصرين."
 
 #: app/components/help/help-dialog.tsx:221
 msgid "The screenshot could not be used. Use a PNG, JPEG or WebP of 4 MB or less."
@@ -23433,7 +23527,7 @@ msgstr "لا يوجد ما يمكن حفظه بعد. أضف كتلة أولًا.
 msgid "There was an issue with your login attempt. Please try again."
 msgstr "حدثت مشكلة في محاولة تسجيل الدخول. يرجى المحاولة مرة أخرى."
 
-#: app/components/staff/labor-policy-editor.tsx:946
+#: app/components/staff/labor-policy-editor.tsx:947
 msgid "These are settings, not legal advice. Overtime, break and cost figures are estimates to help you plan, and are not payroll. Check the rules that apply to your business before relying on them."
 msgstr "هذه إعدادات وليست استشارة قانونية. أرقام العمل الإضافي والاستراحات والتكلفة تقديرات لمساعدتك في التخطيط وليست كشف رواتب. تحقق من القواعد المطبّقة على نشاطك قبل الاعتماد عليها."
 
@@ -23513,7 +23607,7 @@ msgstr "تعود إلى حالة معتمدة. يُسجَّل فتح القفل 
 msgid "They go back to review so they can be edited, and have to be approved again. The change is logged on each card."
 msgstr "تعود إلى المراجعة ليمكن تعديلها، وتحتاج إلى موافقة جديدة. يُسجَّل التغيير على كل بطاقة."
 
-#: app/components/staff/access-tab.tsx:324
+#: app/components/staff/access-tab.tsx:329
 msgid "They have a login and are a member of your organization."
 msgstr "لديهم تسجيل دخول وهم أعضاء في مؤسستك."
 
@@ -23557,7 +23651,7 @@ msgstr "تم تحديدهم كغير مؤهلين لإعادة التوظيف."
 msgid "They were marked not eligible for rehire. I want to rehire them anyway."
 msgstr "تم تحديدهم كغير مؤهلين لإعادة التوظيف. أريد إعادة توظيفهم رغم ذلك."
 
-#: app/components/staff/access-tab.tsx:240
+#: app/components/staff/access-tab.tsx:245
 msgid "They will not be able to clock in at this workplace until you create a new PIN."
 msgstr "لن يتمكنوا من تسجيل الحضور في مكان العمل هذا حتى تنشئ رمزًا سريًا جديدًا."
 
@@ -24134,7 +24228,7 @@ msgstr "حُذف هذا التقرير. أزل الكتلة أو أضف تقري
 msgid "This request has ended. Ask support to start a new one."
 msgstr "انتهى هذا الطلب. اطلب من الدعم بدء طلب جديد."
 
-#: app/utils/staffing/schedule-errors.ts:32
+#: app/utils/staffing/schedule-errors.ts:33
 msgid "This request was already decided."
 msgstr "تم البتّ في هذا الطلب مسبقًا."
 
@@ -24210,6 +24304,10 @@ msgstr "تم فصل هذا الجهاز اللوحي"
 msgid "This takes effect on {cutoff}, the end of your billing period. Until then everything keeps working and you are not charged anything extra."
 msgstr "يسري هذا في {cutoff}، نهاية فترة الفوترة. حتى ذلك الحين يستمر كل شيء بالعمل ولن يُخصم منك أي مبلغ إضافي."
 
+#: app/utils/staffing/schedule-errors.ts:32
+msgid "This takes someone over an hour limit. Say why you are going ahead to continue."
+msgstr "هذا يجعل شخصًا يتجاوز حد الساعات. اذكر سبب المتابعة للاستمرار."
+
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:226
 msgid "This test has already ended."
 msgstr "انتهت هذه التجربة بالفعل."
@@ -24218,7 +24316,7 @@ msgstr "انتهت هذه التجربة بالفعل."
 msgid "This usually takes 10 to 30 seconds per photo."
 msgstr "يستغرق هذا عادةً من 10 إلى 30 ثانية لكل صورة."
 
-#: app/components/staff/labor-policy-editor.tsx:344
+#: app/components/staff/labor-policy-editor.tsx:345
 msgid "This value is outside the allowed range."
 msgstr "هذه القيمة خارج النطاق المسموح."
 
@@ -24226,7 +24324,7 @@ msgstr "هذه القيمة خارج النطاق المسموح."
 msgid "This video could not be made. Your site did not change."
 msgstr "تعذّر إنشاء هذا الفيديو. لم يتغير موقعك."
 
-#: app/utils/staffing/schedule-errors.ts:36
+#: app/utils/staffing/schedule-errors.ts:37
 msgid "This was just sent. Wait a few minutes before sending it again."
 msgstr "أُرسلت للتو. انتظر بضع دقائق قبل إعادة إرسالها."
 
@@ -24270,7 +24368,7 @@ msgstr "سيؤدي هذا إلى:"
 msgid "This workplace already has several unused pairing codes. Cancel one or wait for them to expire."
 msgstr "لدى مكان العمل هذا عدة رموز اقتران غير مستخدمة. ألغِ أحدها أو انتظر انتهاء صلاحيتها."
 
-#: app/components/staff/labor-policy-editor.tsx:984
+#: app/components/staff/labor-policy-editor.tsx:985
 msgid "This workplace follows the default rules. Saving gives it its own copy, so later changes to the default will not reach it."
 msgstr "يتبع مكان العمل هذا القواعد الافتراضية. الحفظ يمنحه نسخته الخاصة، لذا لن تصله التغييرات اللاحقة على القواعد الافتراضية."
 
@@ -24307,7 +24405,7 @@ msgstr "معرّف بكسل TikTok"
 msgid "Time"
 msgstr "الوقت"
 
-#: app/components/staff/labor-core-rules.tsx:382
+#: app/components/staff/labor-core-rules.tsx:393
 msgid "Time and a half is 1.5. Hours past the weekly limit are paid at this rate. Estimates, not payroll."
 msgstr "الأجر ونصف يعني 1.5. تُدفع الساعات التي تتجاوز الحد الأسبوعي بهذا المعدل. تقديرات وليست كشف رواتب."
 
@@ -24380,7 +24478,7 @@ msgstr "تأخير زمني"
 msgid "Time off"
 msgstr "إجازة"
 
-#: app/components/staff/schedule/time-off-page.tsx:141
+#: app/components/staff/schedule/time-off-page.tsx:153
 msgid "Time off approved."
 msgstr "تمت الموافقة على الإجازة."
 
@@ -24388,11 +24486,11 @@ msgstr "تمت الموافقة على الإجازة."
 msgid "Time off asked"
 msgstr "إجازة مطلوبة"
 
-#: app/components/staff/schedule/time-off-page.tsx:173
+#: app/components/staff/schedule/time-off-page.tsx:202
 msgid "Time off cancelled."
 msgstr "تم إلغاء الإجازة."
 
-#: app/components/staff/schedule/time-off-page.tsx:142
+#: app/components/staff/schedule/time-off-page.tsx:154
 msgid "Time off declined."
 msgstr "تم رفض الإجازة."
 
@@ -24401,7 +24499,7 @@ msgstr "تم رفض الإجازة."
 msgid "Time off recorded."
 msgstr "تم تسجيل الإجازة."
 
-#: app/components/staff/schedule/time-off-page.tsx:255
+#: app/components/staff/schedule/time-off-page.tsx:284
 msgid "Time off you record, and requests your team sends, show up here."
 msgstr "تظهر هنا الإجازات التي تسجلها والطلبات التي يرسلها فريقك."
 
@@ -24430,7 +24528,7 @@ msgstr "الأوقات بتوقيت {timeZone}."
 msgid "Times are in the workplace's time zone, {timeZone}."
 msgstr "الأوقات بالمنطقة الزمنية لمكان العمل، {timeZone}."
 
-#: app/components/staff/labor-core-rules.tsx:390
+#: app/components/staff/labor-core-rules.tsx:401
 msgid "times the normal rate"
 msgstr "أضعاف المعدل العادي"
 
@@ -24438,8 +24536,8 @@ msgstr "أضعاف المعدل العادي"
 msgid "Timesheet view"
 msgstr "عرض سجلات الدوام"
 
-#: app/components/staff/labor-policy-editor.tsx:595
-#: app/components/staff/labor-policy-editor.tsx:600
+#: app/components/staff/labor-policy-editor.tsx:596
+#: app/components/staff/labor-policy-editor.tsx:601
 #: app/components/staff/timesheets/timesheets-page.tsx:583
 #: app/components/workspace-breadcrumb.tsx:30
 #: app/routes/_app+/$orgSlug_+/staff+/timeclock.tsx:45
@@ -24653,7 +24751,7 @@ msgstr "إجمالي الملاحظات"
 msgid "Total notes, the daily average and the trend."
 msgstr "إجمالي الملاحظات والمتوسط اليومي والاتجاه."
 
-#: app/components/staff/labor-core-rules.tsx:276
+#: app/components/staff/labor-core-rules.tsx:287
 msgid "Track time at this workplace"
 msgstr "تتبّع الوقت في مكان العمل هذا"
 
@@ -24846,7 +24944,7 @@ msgstr "جارٍ تشغيل اختبار للعميل \"{customerId}\"..."
 msgid "True"
 msgstr "صحيح"
 
-#: app/components/staff/labor-core-rules.tsx:90
+#: app/components/staff/labor-core-rules.tsx:91
 msgid "Trust your team. Few alerts and no automatic deductions."
 msgstr "ثق بفريقك. تنبيهات قليلة ولا خصومات تلقائية."
 
@@ -24893,7 +24991,7 @@ msgstr "جرّب تعديل البحث أو الفلتر."
 #: app/components/phone-agent/voice-picker.tsx:456
 #: app/components/staff/announcements/announcements-page.tsx:510
 #: app/components/staff/kiosk-manager.tsx:214
-#: app/components/staff/labor-policy-editor.tsx:245
+#: app/components/staff/labor-policy-editor.tsx:246
 #: app/components/staff/labor/labor-page.tsx:363
 #: app/components/staff/onboarding/certificates-tab.tsx:108
 #: app/components/staff/onboarding/onboarding-tab.tsx:126
@@ -25018,7 +25116,7 @@ msgstr "تشغيل صوت الوكيل"
 msgid "Turn on the agent"
 msgstr "شغّل الوكيل"
 
-#: app/components/staff/labor-core-rules.tsx:282
+#: app/components/staff/labor-core-rules.tsx:293
 msgid "Turn this off and tablets here will not accept punches."
 msgstr "عند إيقافه لن تقبل الأجهزة اللوحية هنا أي بصمات."
 
@@ -25054,7 +25152,7 @@ msgstr "مرتان في الشهر"
 msgid "Two"
 msgstr "اثنان"
 
-#: app/components/staff/labor-policy-editor.tsx:340
+#: app/components/staff/labor-policy-editor.tsx:341
 msgid "Two break rules start at the same point in the shift."
 msgstr "قاعدتا استراحة تبدآن عند النقطة نفسها من الوردية."
 
@@ -25381,7 +25479,7 @@ msgstr "حتى 5 عناوين."
 msgid "Up to 64 characters. Leave it empty to use {organizationName}."
 msgstr "حتى 64 حرفًا. اتركه فارغًا لاستخدام {organizationName}."
 
-#: app/components/staff/schedule/time-off-page.tsx:182
+#: app/components/staff/schedule/time-off-page.tsx:211
 msgid "Upcoming"
 msgstr "القادمة"
 
@@ -26194,7 +26292,7 @@ msgstr "انتظر مدة محددة قبل الخطوة التالية"
 
 #: app/components/social/social-labels.ts:34
 #: app/components/staff/schedule/availability-page.tsx:148
-#: app/components/staff/schedule/time-off-page.tsx:181
+#: app/components/staff/schedule/time-off-page.tsx:210
 msgid "Waiting"
 msgstr "بانتظار القرار"
 
@@ -26274,11 +26372,15 @@ msgstr "دافئ ومريح"
 msgid "Warm fade"
 msgstr "تلاشٍ دافئ"
 
-#: app/components/staff/labor-policy-editor.tsx:844
+#: app/components/staff/labor-policy-editor.tsx:845
 msgid "Warn managers about overtime"
 msgstr "تنبيه المديرين بشأن العمل الإضافي"
 
-#: app/components/staff/labor-policy-editor.tsx:859
+#: app/components/staff/labor-core-rules.tsx:436
+msgid "Warn when someone is scheduled too many hours"
+msgstr "التنبيه عند جدولة شخص لساعات كثيرة"
+
+#: app/components/staff/labor-policy-editor.tsx:860
 msgid "Warn when this close to the limit"
 msgstr "التنبيه عند الاقتراب من الحد بمقدار"
 
@@ -26288,7 +26390,7 @@ msgid "Warning"
 msgstr "تحذير"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:336
-#: app/components/staff/schedule/publish-dialog.tsx:157
+#: app/components/staff/schedule/publish-dialog.tsx:190
 msgid "Warnings"
 msgstr "تحذيرات"
 
@@ -26351,7 +26453,7 @@ msgid "We could not confirm your access to the schedule. Reload the page."
 msgstr "لم نتمكن من تأكيد وصولك إلى الجدول. أعد تحميل الصفحة."
 
 #: app/components/staff/kiosk-manager.tsx:135
-#: app/components/staff/labor-policy-editor.tsx:204
+#: app/components/staff/labor-policy-editor.tsx:205
 #: app/components/staff/labor/labor-page.tsx:344
 #: app/components/staff/timeclock-today.tsx:108
 #: app/components/staff/timesheets/card-sheet.tsx:92
@@ -26472,7 +26574,7 @@ msgstr "تعذر تحميل هذا الإعلان."
 msgid "We could not load this week. Check your connection and try again."
 msgstr "تعذّر تحميل هذا الأسبوع. تحقق من اتصالك وحاول مرة أخرى."
 
-#: app/components/staff/schedule/time-off-page.tsx:239
+#: app/components/staff/schedule/time-off-page.tsx:268
 msgid "We could not load time off. Try again."
 msgstr "تعذّر تحميل الإجازات. حاول مرة أخرى."
 
@@ -26572,7 +26674,7 @@ msgstr "تعذّر التحقق من السجلات"
 msgid "We do not keep a copy, so it cannot be looked up later. Give it to them now, then press Done."
 msgstr "لا نحتفظ بنسخة، لذا لا يمكن استرجاعه لاحقًا. سلّمه لهم الآن ثم اضغط تم."
 
-#: app/components/staff/labor-policy-editor.tsx:1448
+#: app/components/staff/labor-policy-editor.tsx:1449
 msgid "We do not pick this for you. Until you choose, overtime is estimated at each workplace separately."
 msgstr "لا نختار هذا نيابةً عنك. إلى أن تختار، تُقدَّر الساعات الإضافية في كل مكان عمل على حدة."
 
@@ -26645,7 +26747,7 @@ msgstr "نحوّل صورك الخاصة إلى مقطع قصير صامت مت�
 msgid "We use cookies to enhance your experience, analyze site traffic and deliver personalized content. <0>Read our Cookie Policy</0>."
 msgstr "نستخدم ملفات تعريف الارتباط لتحسين تجربتك وتحليل حركة المرور على الموقع وتقديم محتوى مخصص. <0>اقرأ سياسة ملفات تعريف الارتباط</0>."
 
-#: app/components/staff/access-tab.tsx:378
+#: app/components/staff/access-tab.tsx:383
 msgid "We will email {email} a link to create a login. They join as a member, without access to staff or pay data. Each person with a login counts toward your seats once they accept."
 msgstr "سنرسل إلى {email} رابطًا لإنشاء تسجيل دخول. ينضمون كأعضاء دون صلاحية الوصول إلى بيانات الموظفين أو الأجور. يُحتسب كل شخص لديه تسجيل دخول ضمن مقاعدك بمجرد قبوله."
 
@@ -26738,7 +26840,7 @@ msgstr "أسبوع"
 msgid "Week"
 msgstr "الأسبوع"
 
-#: app/components/staff/labor-policy-editor.tsx:1394
+#: app/components/staff/labor-policy-editor.tsx:1395
 msgid "Week starts on"
 msgstr "يبدأ الأسبوع يوم"
 
@@ -26755,8 +26857,8 @@ msgstr "أسبوعيًا"
 msgid "Weekly newsletter"
 msgstr "النشرة الأسبوعية"
 
-#: app/components/staff/labor-core-rules.tsx:373
-#: app/components/staff/labor-core-rules.tsx:374
+#: app/components/staff/labor-core-rules.tsx:384
+#: app/components/staff/labor-core-rules.tsx:385
 msgid "Weekly overtime"
 msgstr "العمل الإضافي الأسبوعي"
 
@@ -26963,7 +27065,7 @@ msgstr "عند إيقافه، تذهب المكالمات مباشرة إلى خ
 msgid "When off, people only see messages from after they joined."
 msgstr "عند الإيقاف، يرى الأشخاص الرسائل من بعد انضمامهم فقط."
 
-#: app/components/staff/labor-policy-editor.tsx:652
+#: app/components/staff/labor-policy-editor.tsx:653
 msgid "When off, people with no shift cannot clock in and need a manager."
 msgstr "عند الإيقاف لا يستطيع من ليست لديهم وردية تسجيل الحضور ويحتاجون إلى مدير."
 
@@ -27072,7 +27174,7 @@ msgstr "أين يذهب، وعمّن يسأل، أو تفاصيل الاتصال
 msgid "Whether online tips may be shared depends on where you operate. Delivery tips often belong to the driver, so they are left out unless you choose them."
 msgstr "يعتمد جواز مشاركة إكراميات الطلبات عبر الإنترنت على البلد الذي تعمل فيه. غالبًا ما تعود إكراميات التوصيل للسائق، لذا تُستبعد ما لم تختر ضمّها."
 
-#: app/components/staff/labor-policy-editor.tsx:881
+#: app/components/staff/labor-policy-editor.tsx:882
 msgid "Which breaks people take, and whether a missing one is flagged."
 msgstr "أي الاستراحات يأخذها الموظفون، وهل يُعلَّم غيابها."
 
@@ -27136,7 +27238,7 @@ msgstr "من يمكنه تولي هذه الوردية"
 msgid "Who else could take this shift"
 msgstr "من غيره يمكنه تولي هذه الوردية"
 
-#: app/components/staff/labor-policy-editor.tsx:774
+#: app/components/staff/labor-policy-editor.tsx:775
 msgid "Who gets told when the clock and the schedule disagree. Checked every few minutes while people are clocked in, and at least once an hour."
 msgstr "من يُبلَّغ عندما تختلف ساعة الدوام عن الجدول. يجري الفحص كل بضع دقائق أثناء وجود أشخاص على رأس العمل، ومرة واحدة على الأقل كل ساعة."
 
@@ -27152,7 +27254,7 @@ msgstr "من يُبلَّغ"
 msgid "Who is on the clock, the tablets people punch in on, and the rules they follow."
 msgstr "من هم على الساعة، والأجهزة اللوحية التي يسجلون عليها، والقواعد التي يتبعونها."
 
-#: app/components/staff/labor-policy-editor.tsx:596
+#: app/components/staff/labor-policy-editor.tsx:597
 msgid "Who signs off on time cards."
 msgstr "من يعتمد بطاقات الدوام."
 
@@ -27160,7 +27262,7 @@ msgstr "من يعتمد بطاقات الدوام."
 #~ msgid "Who the agent connects callers to, and when."
 #~ msgstr "إلى من يوصل الوكيل المتصلين، ومتى."
 
-#: app/components/staff/schedule/publish-dialog.tsx:218
+#: app/components/staff/schedule/publish-dialog.tsx:261
 msgid "Who to notify"
 msgstr "من يُبلَّغ"
 
@@ -27184,6 +27286,10 @@ msgstr "لماذا تضيف هذه؟"
 #: app/components/staff/timesheets/card-sheet.tsx:405
 msgid "Why are you changing this?"
 msgstr "لماذا تغيّر هذه؟"
+
+#: app/components/staff/schedule/hour-cap-breaches.tsx:65
+msgid "Why go ahead?"
+msgstr "لماذا المتابعة؟"
 
 #: app/components/billing/cancel-request-form.tsx:175
 msgid "Why?"
@@ -27450,7 +27556,7 @@ msgstr "نعم"
 msgid "Yes or no question"
 msgstr "سؤال بنعم أو لا"
 
-#: app/components/staff/schedule/time-off-page.tsx:359
+#: app/components/staff/schedule/time-off-page.tsx:388
 msgid "Yes, cancel it"
 msgstr "نعم، ألغِها"
 
@@ -27560,7 +27666,7 @@ msgstr "يمكنك تحويل 10 عناوين كحد أقصى لكل نطاق."
 msgid "You can keep up to 100 templates. Delete one to save another."
 msgstr "يمكنك الاحتفاظ بما يصل إلى 100 قالب. احذف قالبًا لحفظ آخر."
 
-#: app/components/staff/schedule/time-off-page.tsx:467
+#: app/components/staff/schedule/time-off-page.tsx:496
 msgid "You can leave a note. It is kept with the request."
 msgstr "يمكنك ترك ملاحظة. تُحفظ مع الطلب."
 
@@ -27588,7 +27694,7 @@ msgstr "يمكنك رؤية إعداد النطاق. تغييره يحتاج إ�
 msgid "You can try again in about a minute."
 msgstr "يمكنك المحاولة مرة أخرى بعد نحو دقيقة."
 
-#: app/components/staff/labor-policy-editor.tsx:1063
+#: app/components/staff/labor-policy-editor.tsx:1064
 msgid "You can view these rules but not change them."
 msgstr "يمكنك عرض هذه القواعد دون تغييرها."
 
@@ -27608,7 +27714,7 @@ msgstr "لا يمكنك تسجيل الحضور أو الانصراف على ه�
 msgid "You cannot open announcements right now. Reload the page or sign in again."
 msgstr "لا يمكنك فتح الإعلانات الآن. أعد تحميل الصفحة أو سجّل الدخول مرة أخرى."
 
-#: app/components/staff/labor-policy-editor.tsx:283
+#: app/components/staff/labor-policy-editor.tsx:284
 msgid "You changed some rules and have not saved them. Switching now throws those changes away."
 msgstr "غيّرت بعض القواعد ولم تحفظها. التبديل الآن سيتجاهل هذه التغييرات."
 
@@ -27985,7 +28091,7 @@ msgstr "نطاقك الجديد جاهز"
 msgid "Your next shifts"
 msgstr "ورديّاتك القادمة"
 
-#: app/components/staff/schedule/time-off-page.tsx:510
+#: app/components/staff/schedule/time-off-page.tsx:601
 msgid "Your note: {text}"
 msgstr "ملاحظتك: {text}"
 
@@ -28048,6 +28154,10 @@ msgstr "أسئلتك"
 #: app/routes/_auth+/waitlist.tsx:281
 msgid "Your rank"
 msgstr "ترتيبك"
+
+#: app/components/staff/schedule/hour-cap-breaches.tsx:75
+msgid "Your reason is kept in the audit log."
+msgstr "يُحفظ سببك في سجل التدقيق."
 
 #: app/routes/_auth+/waitlist.tsx:307
 msgid "Your referral link"
