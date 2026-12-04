@@ -1,5 +1,6 @@
 ---
 import { msg } from '@lingui/core/macro'
+import BirthdayField from '~/components/BirthdayField.astro'
 import SitePage from '~/components/SitePage.astro'
 
 const organization = Astro.locals.organization
@@ -106,6 +107,8 @@ if (!organization) {
 						{phoneCannotChange}
 					</p>
 				</div>
+
+				<BirthdayField />
 
 				<div id="error-message" class="hidden text-sm font-medium text-destructive"></div>
 				<div id="success-message" class="hidden text-sm font-medium text-green-500">{profileUpdated}</div>

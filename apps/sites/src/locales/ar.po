@@ -61,6 +61,10 @@ msgstr "قدّم الآن"
 msgid "Back to shop"
 msgstr "العودة إلى المتجر"
 
+#: src/components/BirthdayField.astro.ts:3
+msgid "Birthday (optional)"
+msgstr "عيد ميلاد (اختياري)"
+
 #: src/pages/profile.astro.ts:3
 #: src/pages/profile/orders.astro.ts:3
 msgid "Browse the shop"
@@ -141,6 +145,10 @@ msgstr "نسخ الرابط"
 #: src/pages/shop.astro.ts:3
 msgid "CVC"
 msgstr "CVC"
+
+#: src/components/BirthdayField.astro.ts:3
+msgid "Day"
+msgstr "اليوم"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 #: src/pages/profile.astro.ts:3
@@ -255,6 +263,14 @@ msgstr "الجوال"
 msgid "month"
 msgstr "شهر"
 
+#: src/components/BirthdayField.astro.ts:3
+msgid "Month"
+msgstr "الشهر"
+
+#: src/components/BirthdayField.astro.ts:3
+msgid "Month and day only. We use it to send you a birthday treat if you agreed to hear from us."
+msgstr "الشهر واليوم فقط. نستخدمه لإرسال هدية عيد ميلاد إليك إذا وافقت على تلقي رسائلنا."
+
 #: src/pages/profile.astro.ts:3
 msgid "Name"
 msgstr "الاسم"
@@ -282,6 +298,10 @@ msgstr "لا توجد طلبات بعد."
 #: src/pages/profile.astro.ts:3
 msgid "No saved payment methods yet."
 msgstr "لا توجد بطاقات محفوظة بعد."
+
+#: src/components/BirthdayField.astro.ts:3
+msgid "Not set"
+msgstr "غير محدد"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Online applications are not available right now. Ask a team member."

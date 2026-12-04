@@ -1,4 +1,9 @@
 import { setSessionTokens, tenantFetch } from '~/lib/client-auth'
+import {
+	bindBirthdayField,
+	readBirthdayField,
+	writeBirthdayField,
+} from '~/lib/birthday-field'
 import { browserLocaleHref } from '~/lib/locale'
 
 type ShopOrderRow = {
@@ -147,9 +152,10 @@ async function loadProfile(options: {
 	nameInput: HTMLElement | null
 	emailInput: HTMLElement | null
 	phoneInput: HTMLElement | null
+	form: HTMLElement | null
 	onError: () => void
 }) {
-	const { nameInput, emailInput, phoneInput, onError } = options
+	const { nameInput, emailInput, phoneInput, form, onError } = options
 
 	try {
 		const res = await tenantFetch('/auth/me')
@@ -159,7 +165,12 @@ async function loadProfile(options: {
 		}
 		if (res.ok) {
 			const data = (await res.json()) as {
-				customer?: { name?: string; email?: string; phone?: string }
+				customer?: {
+					name?: string
+					email?: string
+					phone?: string
+					birthMonthDay?: string | null
+				}
 			}
 			if (data.customer) {
 				if (data.customer.name && nameInput instanceof HTMLInputElement) {
@@ -171,6 +182,7 @@ async function loadProfile(options: {
 				if (data.customer.phone && phoneInput instanceof HTMLInputElement) {
 					phoneInput.value = data.customer.phone
 				}
+				writeBirthdayField(form, data.customer.birthMonthDay)
 			}
 		}
 	} catch (err) {
@@ -203,7 +215,9 @@ export function initProfilePage() {
 	const networkLabel =
 		form?.dataset.network || 'Network error. Please try again.'
 
+	bindBirthdayField(form)
 	void loadProfile({
+		form,
 		nameInput,
 		emailInput,
 		phoneInput,
@@ -233,6 +247,8 @@ export function initProfilePage() {
 		const formData = new FormData(form)
 		const name = formData.get('name')?.toString() || ''
 		const email = formData.get('email')?.toString() || ''
+		// 'MM-DD', null (cleared) or undefined (incomplete: left unchanged).
+		const birthMonthDay = readBirthdayField(form)
 
 		errorMessage?.classList.add('hidden')
 		successMessage?.classList.add('hidden')
@@ -243,7 +259,11 @@ export function initProfilePage() {
 		try {
 			const res = await tenantFetch('/auth/profile', {
 				method: 'POST',
-				body: JSON.stringify({ name, email }),
+				body: JSON.stringify(
+					birthMonthDay === undefined
+						? { name, email }
+						: { name, email, birthMonthDay },
+				),
 			})
 			if (res.status === 401) {
 				window.location.replace(browserLocaleHref('/login'))

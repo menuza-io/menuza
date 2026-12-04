@@ -1,4 +1,5 @@
 import { loadPaymentMethods } from './profile-shop-data'
+import { readBirthdayField, writeBirthdayField } from '~/lib/birthday-field'
 import { setSessionTokens, tenantFetch } from '~/lib/client-auth'
 import { browserLocaleHref } from '~/lib/locale'
 
@@ -19,9 +20,15 @@ async function loadProfile(options: {
 		}
 		if (res.ok) {
 			const data = (await res.json()) as {
-				customer?: { name?: string; email?: string; phone?: string }
+				customer?: {
+					name?: string
+					email?: string
+					phone?: string
+					birthMonthDay?: string | null
+				}
 			}
 			if (data.customer) {
+				writeBirthdayField(form, data.customer.birthMonthDay)
 				if (data.customer.name && nameInput instanceof HTMLInputElement) {
 					nameInput.value = data.customer.name
 				}
@@ -94,6 +101,9 @@ export function initProfileSettingsPage() {
 		const name = formData.get('name')?.toString() || ''
 		const email = formData.get('email')?.toString() || ''
 
+		// 'MM-DD', null (cleared) or undefined (incomplete: left unchanged).
+		const birthMonthDay = readBirthdayField(form)
+
 		errorMessage?.classList.add('hidden')
 		successMessage?.classList.add('hidden')
 
@@ -103,7 +113,11 @@ export function initProfileSettingsPage() {
 		try {
 			const res = await tenantFetch('/auth/profile', {
 				method: 'POST',
-				body: JSON.stringify({ name, email }),
+				body: JSON.stringify(
+					birthMonthDay === undefined
+						? { name, email }
+						: { name, email, birthMonthDay },
+				),
 			})
 			if (res.status === 401) {
 				window.location.replace(browserLocaleHref('/login'))

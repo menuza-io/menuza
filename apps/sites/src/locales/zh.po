@@ -61,6 +61,10 @@ msgstr "立即申请"
 msgid "Back to shop"
 msgstr "返回商店"
 
+#: src/components/BirthdayField.astro.ts:3
+msgid "Birthday (optional)"
+msgstr "生日（可选）"
+
 #: src/pages/profile.astro.ts:3
 #: src/pages/profile/orders.astro.ts:3
 msgid "Browse the shop"
@@ -141,6 +145,10 @@ msgstr "复制链接"
 #: src/pages/shop.astro.ts:3
 msgid "CVC"
 msgstr "CVC"
+
+#: src/components/BirthdayField.astro.ts:3
+msgid "Day"
+msgstr "日"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 #: src/pages/profile.astro.ts:3
@@ -255,6 +263,14 @@ msgstr "移动端"
 msgid "month"
 msgstr "月"
 
+#: src/components/BirthdayField.astro.ts:3
+msgid "Month"
+msgstr "月"
+
+#: src/components/BirthdayField.astro.ts:3
+msgid "Month and day only. We use it to send you a birthday treat if you agreed to hear from us."
+msgstr "仅月份和日期。如果您同意接收我们的消息，我们会用它向您发送生日礼物。"
+
 #: src/pages/profile.astro.ts:3
 msgid "Name"
 msgstr "姓名"
@@ -282,6 +298,10 @@ msgstr "暂无订单。"
 #: src/pages/profile.astro.ts:3
 msgid "No saved payment methods yet."
 msgstr "暂无已保存的支付方式。"
+
+#: src/components/BirthdayField.astro.ts:3
+msgid "Not set"
+msgstr "未设置"
 
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Online applications are not available right now. Ask a team member."
