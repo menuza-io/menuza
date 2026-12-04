@@ -3396,6 +3396,99 @@ export const SavedReport = sqliteTable(
 	],
 )
 
+/**
+ * A scheduled report email (#121): a saved report, or the ready-made daily
+ * summary (`builtIn`), sent at a chosen hour in `timeZone` (the organization's
+ * reporting zone: the first location's unless edited). The control plane keeps
+ * only the schedule, who gets it and how the last sends went; the region runs
+ * the report and sends the email, and reports back a status.
+ * `lastRunKey` is the local date of the last run that finished (sent or given
+ * up), so a day sends once. A failed run keeps `retryCount` and
+ * `nextAttemptAt` until it succeeds or the retries are spent; three failed
+ * days in a row set `pausedAt` (`pausedReason` `failures`).
+ */
+export const ReportSchedule = sqliteTable(
+	'ReportSchedule',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		savedReportId: text().references(() => SavedReport.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+		/** `daily_summary` for the ready-made one; null for a saved report. */
+		builtIn: text(),
+		cadence: text().notNull(),
+		/** 0 = Sunday ... 6 = Saturday; only for weekly. */
+		weekday: integer(),
+		hour: integer().notNull(),
+		timeZone: text().notNull(),
+		/** `en` or `ar`: the language of the email. */
+		locale: text().default('en').notNull(),
+		createdById: text()
+			.notNull()
+			.references(() => User.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+		pausedAt: integer({ mode: 'timestamp_ms' }),
+		pausedReason: text(),
+		lastRunKey: text(),
+		lastSentAt: integer({ mode: 'timestamp_ms' }),
+		lastError: text(),
+		failureDays: integer().default(0).notNull(),
+		retryCount: integer().default(0).notNull(),
+		nextAttemptAt: integer({ mode: 'timestamp_ms' }),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index('ReportSchedule_organizationId_idx').on(table.organizationId),
+		index('ReportSchedule_savedReportId_idx').on(table.savedReportId),
+		index('ReportSchedule_pausedAt_idx').on(table.pausedAt),
+	],
+)
+
+/**
+ * Who receives a scheduled report: organization members only (no free-text
+ * address). `unsubscribedAt` is the recipient's own one-click opt-out;
+ * `lastStatus` is what the last send did for this person (`sent`,
+ * `skipped_no_access`, `skipped_not_member`, `failed`).
+ */
+export const ReportScheduleRecipient = sqliteTable(
+	'ReportScheduleRecipient',
+	{
+		scheduleId: text()
+			.notNull()
+			.references(() => ReportSchedule.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		userId: text()
+			.notNull()
+			.references(() => User.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+		unsubscribedAt: integer({ mode: 'timestamp_ms' }),
+		lastStatus: text(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		primaryKey({ columns: [table.scheduleId, table.userId] }),
+		index('ReportScheduleRecipient_userId_idx').on(table.userId),
+	],
+)
+
 // Per-user org dashboards. `config` holds only block types, report/template
 // ids and grid positions, never customer data. A user's `home` dashboard is
 // created lazily on their first change, and each user has at most one per org.
