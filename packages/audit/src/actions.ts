@@ -238,4 +238,7 @@ export enum AuditAction {
 	GDPR_ACCESS_REQUEST = 'gdpr_access_request',
 	AUDIT_LOG_EXPORTED = 'audit_log_exported',
 	AUDIT_LOG_VIEWED = 'audit_log_viewed',
+
+	// App update policy (Admin)
+	APP_VERSION_POLICY_UPDATED = 'app_version_policy_updated',
 }

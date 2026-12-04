@@ -162,6 +162,12 @@ export function AdminSidebar({
 			icon: FileTextIcon,
 		},
 		{
+			title: _(msg`App versions`),
+			url: '/app-versions',
+			isActive: location.pathname.startsWith('/app-versions'),
+			icon: ClockIcon,
+		},
+		{
 			title: _(msg`Legal agreements`),
 			url: '/legal-agreements',
 			isActive: location.pathname.startsWith('/legal-agreements'),

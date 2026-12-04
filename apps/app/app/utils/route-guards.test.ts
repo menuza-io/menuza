@@ -143,6 +143,8 @@ const PUBLIC_ROUTES: Record<string, string> = {
 		'OAuth token endpoint; the authorization code / refresh token is the credential',
 	'my-schedule.tsx': 'static shell; the link token is checked by tenant-api',
 	'r+/$code.tsx': 'public referral link redirect',
+	'resources+/app-version.ts':
+		'public app version policy; rate limited, versions and a store link only',
 	'resources+/cookie-consent.ts':
 		'sets the caller’s own consent cookie; same-origin check',
 	'resources+/fonts.tsx':

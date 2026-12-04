@@ -438,12 +438,12 @@ msgstr "{0, plural, one {Your photo} other {Your # photos}}"
 #~ msgstr "{0} · Here's what's happening in {1}"
 
 #. placeholder {0}: data.messageText?.length || 0
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:406
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:410
 msgid "{0} / 1600 chars"
 msgstr ""
 
 #. placeholder {0}: emailBlocks.length
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:329
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:332
 msgid "{0} blocks · rendered in your website branding"
 msgstr "{0} blocks · rendered in your website branding"
 
@@ -1241,11 +1241,11 @@ msgstr "**Your prints are on the way**"
 #. placeholder {0}: data.field === 'phoneVerified' ? 'Verification Status' : conditionFieldLabel(data.field || 'email')
 #. placeholder {1}: data.field === 'phoneVerified' ? ' is ' : data.operator === 'equals' ? ' equals ' : data.operator === 'not_equals' ? ' does not equal ' : ' contains '
 #. placeholder {2}: data.field === 'phoneVerified' ? data.value === 'true' ? 'Verified' : 'Not Verified' : data.value || '...'
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:545
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:549
 msgid "• If Customer {0}{1}<0>{2}</0> → <1>True branch</1>"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:571
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:575
 msgid "• Otherwise → <0>False branch</0>"
 msgstr ""
 
@@ -1276,7 +1276,7 @@ msgstr ""
 msgid "<p>Hi {{name}},</p><p>Check out our latest update.</p>"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:349
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:352
 msgid "<p>Hi {{name}},</p><p>Welcome to our service!</p>"
 msgstr ""
 
@@ -3699,7 +3699,7 @@ msgstr "Back to latest"
 msgid "Back to login"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:104
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:107
 msgid "Back to nodes"
 msgstr ""
 
@@ -3991,7 +3991,7 @@ msgstr ""
 msgid "Build"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:334
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:337
 msgid "Build a branded HTML email with blocks."
 msgstr "Build a branded HTML email with blocks."
 
@@ -5771,7 +5771,7 @@ msgstr ""
 msgid "Condition comparison field is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:500
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:504
 msgid "Condition Logic"
 msgstr ""
 
@@ -5783,7 +5783,7 @@ msgstr ""
 msgid "Conditional split"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:130
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:133
 msgid "Configuration required"
 msgstr ""
 
@@ -6056,7 +6056,7 @@ msgstr "Contact to collect"
 msgid "Contacts"
 msgstr "Contacts"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:519
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:523
 msgid "Contains (Partial Match)"
 msgstr ""
 
@@ -6826,7 +6826,7 @@ msgstr ""
 msgid "Custom Event"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:185
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:188
 msgid "Custom Event Name"
 msgstr ""
 
@@ -6871,7 +6871,7 @@ msgstr ""
 msgid "Customer and business data"
 msgstr "Customer and business data"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:439
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:443
 msgid "Customer Attribute"
 msgstr ""
 
@@ -7018,7 +7018,7 @@ msgstr "Day"
 msgid "days"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:244
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:247
 msgid "Days"
 msgstr ""
 
@@ -7325,8 +7325,8 @@ msgstr "Delete message"
 msgid "Delete message?"
 msgstr "Delete message?"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:119
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:120
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:122
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:123
 msgid "Delete node"
 msgstr ""
 
@@ -7520,7 +7520,7 @@ msgstr "Design branded posters, flyers and signs, and download a print-ready PDF
 msgid "Design branded posters, flyers and signs. Download a print-ready PDF for free, or have them printed and shipped."
 msgstr "Design branded posters, flyers and signs. Download a print-ready PDF for free, or have them printed and shipped."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:306
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:309
 msgid "Design email"
 msgstr "Design email"
 
@@ -7741,7 +7741,7 @@ msgstr "Do not show pay"
 msgid "Do you have a licence for this font?"
 msgstr "Do you have a licence for this font?"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:516
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:520
 msgid "Does Not Equal"
 msgstr ""
 
@@ -8028,12 +8028,12 @@ msgstr "Due today"
 msgid "Duplicate"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:206
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:209
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:357
 msgid "Duration"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:531
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:535
 msgid "e.g. @gmail.com"
 msgstr ""
 
@@ -8057,7 +8057,7 @@ msgstr "e.g. Add a few fresh flowers in the background"
 msgid "e.g. bob@gmail.com"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:189
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:192
 msgid "e.g. checkout_abandoned, tier_upgraded"
 msgstr ""
 
@@ -8073,7 +8073,7 @@ msgstr "e.g. Make the background a little darker"
 msgid "e.g. product or brand names"
 msgstr "e.g. product or brand names"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:284
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:287
 msgid "e.g. Sarah from Marketing"
 msgstr ""
 
@@ -8085,7 +8085,7 @@ msgstr "e.g. Speak with our team"
 msgid "e.g. urgent, meeting, project"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:272
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:275
 msgid "e.g. Welcome {{firstName}}!"
 msgstr "e.g. Welcome {{firstName}}!"
 
@@ -8219,7 +8219,7 @@ msgstr "Edit Custom Role"
 msgid "Edit dates of birth, home addresses, and emergency contacts. Includes View private details."
 msgstr "Edit dates of birth, home addresses, and emergency contacts. Includes View private details."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:304
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:307
 msgid "Edit design"
 msgstr "Edit design"
 
@@ -8363,7 +8363,7 @@ msgstr ""
 msgid "Email address"
 msgstr "Email address"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:459
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:463
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:304
 msgid "Email Address"
 msgstr ""
@@ -8372,8 +8372,8 @@ msgstr ""
 msgid "Email body content is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:293
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:377
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:296
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:380
 #: ../../packages/marketing/src/components/campaign-form.tsx:235
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
@@ -8401,7 +8401,7 @@ msgstr "Email forwarding turned off"
 msgid "Email from **{name}** is back on our address"
 msgstr "Email from **{name}** is back on our address"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:343
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:346
 msgid "Email HTML Body"
 msgstr ""
 
@@ -9052,7 +9052,7 @@ msgstr "Everywhere"
 msgid "Exact time (no rounding)"
 msgstr "Exact time (no rounding)"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:513
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:517
 msgid "Exactly Equals"
 msgstr ""
 
@@ -9775,7 +9775,7 @@ msgstr "From here the AI handles the rest of the call: questions, texted links, 
 #~ msgid "From here the AI handles the rest of the call: questions, texted links, and messages. It follows your Setup and Training rules, and can transfer to staff if auto-escalation is on."
 #~ msgstr "From here the AI handles the rest of the call: questions, texted links, and messages. It follows your Setup and Training rules, and can transfer to staff if auto-escalation is on."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:280
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:283
 msgid "From Name (Optional)"
 msgstr ""
 
@@ -10219,7 +10219,7 @@ msgstr ""
 msgid "Hi {{name}}, Check out our latest update."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:364
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:367
 msgid "Hi {{name}}, Welcome to our service!"
 msgstr ""
 
@@ -10231,7 +10231,7 @@ msgstr ""
 msgid "Hi {{name}}, your Epic Startup account is ready."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:414
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:418
 msgid "Hi {{name}}, your order has been confirmed!"
 msgstr ""
 
@@ -10454,7 +10454,7 @@ msgstr "Hourly rate"
 msgid "hours"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:241
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:244
 #: app/components/staff/labor/labor-overview.tsx:154
 #: app/components/staff/labor/labor-overview.tsx:378
 #: app/components/staff/labor/labor-tips.tsx:253
@@ -11098,7 +11098,7 @@ msgstr ""
 msgid "IP Address"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:488
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:492
 msgid "Is Verified (True)"
 msgstr ""
 
@@ -12850,7 +12850,7 @@ msgstr "Minimal"
 msgid "minutes"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:238
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:241
 msgid "Minutes"
 msgstr ""
 
@@ -13108,7 +13108,7 @@ msgstr "My schedule link"
 msgid "My support requests"
 msgstr "My support requests"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:468
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:472
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:307
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
 #: app/components/settings/cards/organization/email-sending-card.tsx:321
@@ -13301,7 +13301,7 @@ msgid "New channel"
 msgstr "New channel"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.new.tsx:115
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.new.tsx:215
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.new.tsx:216
 msgid "New Customer Journey"
 msgstr ""
 
@@ -14511,7 +14511,7 @@ msgstr "Not used by your site."
 msgid "Not used in any notes, comments, or pages"
 msgstr "Not used in any notes, comments, or pages"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:491
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:495
 msgid "Not Verified (False)"
 msgstr ""
 
@@ -16317,7 +16317,7 @@ msgstr ""
 msgid "Phone number"
 msgstr "Phone number"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:462
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:466
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:305
 msgid "Phone Number"
 msgstr ""
@@ -16326,7 +16326,7 @@ msgstr ""
 msgid "Phone numbers"
 msgstr "Phone numbers"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:465
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:469
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:306
 msgid "Phone Verification Status"
 msgstr ""
@@ -16536,7 +16536,7 @@ msgstr "Placed an order"
 msgid "Plain"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:359
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:362
 msgid "Plaintext Fallback (Optional)"
 msgstr ""
 
@@ -17943,7 +17943,7 @@ msgstr "Remove choice"
 msgid "Remove contact"
 msgstr "Remove contact"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:323
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:326
 msgid "Remove design"
 msgstr "Remove design"
 
@@ -18651,7 +18651,7 @@ msgstr "Rounds clock-in and clock-out when hours are added up. The exact punch t
 msgid "Route incoming traffic from an old path to a new destination."
 msgstr "Route incoming traffic from an old path to a new destination."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:542
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:546
 msgid "Routing Logic:"
 msgstr ""
 
@@ -19012,7 +19012,7 @@ msgstr ""
 msgid "Save the file and restart Kiro IDE"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/automations.new.tsx:222
+#: app/routes/_app+/$orgSlug_+/marketing+/automations.new.tsx:223
 msgid "Save the journey first before running test triggers."
 msgstr ""
 
@@ -19670,7 +19670,7 @@ msgstr "Select an issue to jump to its step."
 msgid "Select at least one language."
 msgstr "Select at least one language."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:455
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:459
 msgid "Select attribute"
 msgstr ""
 
@@ -19686,7 +19686,7 @@ msgstr ""
 msgid "Select languages"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:509
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:513
 msgid "Select operator"
 msgstr ""
 
@@ -19694,7 +19694,7 @@ msgstr ""
 msgid "Select Organization"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:484
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:488
 msgid "Select status"
 msgstr ""
 
@@ -19702,7 +19702,7 @@ msgstr ""
 msgid "Select the languages visitors can browse your site in."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:155
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:158
 msgid "Select trigger type"
 msgstr ""
 
@@ -19710,7 +19710,7 @@ msgstr ""
 msgid "Select type"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:176
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:179
 msgid "Select which event initiates this automated journey."
 msgstr ""
 
@@ -20630,7 +20630,7 @@ msgstr ""
 msgid "SMS message exceeds 1600 characters maximum."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:394
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:398
 msgid "SMS Message Text"
 msgstr ""
 
@@ -20638,7 +20638,7 @@ msgstr ""
 msgid "SMS message text is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:426
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:430
 msgid "SMS messages over 160 characters will be segmented according to standard GSM telecommunication protocols."
 msgstr ""
 
@@ -21274,7 +21274,7 @@ msgstr ""
 msgid "Subject (optional)"
 msgstr "Subject (optional)"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:268
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:271
 msgid "Subject Line"
 msgstr ""
 
@@ -21549,7 +21549,7 @@ msgstr "Target {target}"
 msgid "Target {target}, not applied"
 msgstr "Target {target}, not applied"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:527
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:531
 msgid "Target Value"
 msgstr ""
 
@@ -22495,7 +22495,7 @@ msgstr "the EU"
 
 #. placeholder {0}: data.duration || 1
 #. placeholder {1}: delayUnitLabel(data.unit || 'hours')
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:255
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:258
 msgid "The execution engine will durably sleep for {0} {1} before continuing to the next node."
 msgstr ""
 
@@ -24454,7 +24454,7 @@ msgstr ""
 msgid "Trigger Event"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:146
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:149
 msgid "Trigger Event Type"
 msgstr ""
 
@@ -24825,8 +24825,8 @@ msgstr "Undo redirect"
 msgid "Unedited boilerplate text detected in email body."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:225
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:234
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:228
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:237
 msgid "Unit"
 msgstr ""
 
@@ -25459,7 +25459,7 @@ msgstr ""
 msgid "Verification is locked for an hour after too many wrong codes."
 msgstr "Verification is locked for an hour after too many wrong codes."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:477
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:481
 msgid "Verification Status"
 msgstr ""
 
@@ -26362,7 +26362,7 @@ msgstr "Weekly overtime"
 msgid "weeks"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:247
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:250
 msgid "Weeks"
 msgstr ""
 

@@ -5107,6 +5107,46 @@ export const IndexNowPing = sqliteTable(
 )
 
 /**
+ * What Admin tells an app about versions: one row per app kind and platform.
+ * The recommended version shows a dismissable banner, the minimum a blocking
+ * screen. Nothing here is personal: the public policy route returns these
+ * fields and no more.
+ */
+export const AppVersionPolicy = sqliteTable(
+	'AppVersionPolicy',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		app: text({ enum: ['operator', 'customer'] }).notNull(),
+		platform: text({ enum: ['ios', 'android'] }).notNull(),
+		recommendedVersion: text(),
+		minimumVersion: text(),
+		/** Shown with the banner or the blocking screen; plain text, never HTML. */
+		message: text(),
+		storeUrl: text(),
+		updatedById: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('AppVersionPolicy_app_platform_key').on(
+			table.app,
+			table.platform,
+		),
+	],
+)
+
+/**
  * An organization's own saved email layouts for broadcasts and automations.
  * Control plane only: a template is a name and the designer's blocks, never an
  * audience, coupon or schedule, and it holds no customer data.

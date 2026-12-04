@@ -48,6 +48,8 @@ export const PUBLIC_ROUTE_PATTERNS: readonly string[] = [
 	'resources+/images.tsx',
 	'resources+/fonts.tsx',
 	'resources+/healthcheck.tsx',
+	// Read by the mobile apps: versions and a store link only.
+	'resources+/app-version.ts',
 ]
 
 /** Output folder (inside the client build) for code that needs a session. */
