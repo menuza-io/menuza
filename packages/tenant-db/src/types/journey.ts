@@ -23,6 +23,7 @@ export const journeyStatusSchema = z.enum(JOURNEY_STATUSES)
 export const JOURNEY_TRIGGER_TYPES = [
 	'phone_verified',
 	'profile_completed',
+	'birthday_coming_up',
 	'custom_event',
 	'manual',
 ] as const

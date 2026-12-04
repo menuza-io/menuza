@@ -123,6 +123,7 @@ describe('person erasure covers every PII column of the tenant schema', () => {
 			'journey_runs',
 			'journey_step_executions',
 			'marketing_messages',
+			'marketing_trigger_emissions',
 			'shop_orders',
 			'voice_calls',
 		])

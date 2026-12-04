@@ -7,6 +7,7 @@ import {
 	journeyRuns,
 	journeyStepExecutions,
 	marketingMessages,
+	marketingTriggerEmissions,
 	personErasureLog,
 	runTenantTransaction,
 	shopOrders,
@@ -373,6 +374,9 @@ export async function erasePerson(
 				await tx
 					.delete(marketingMessages)
 					.where(inArray(marketingMessages.customerId, chunk))
+				await tx
+					.delete(marketingTriggerEmissions)
+					.where(inArray(marketingTriggerEmissions.customerId, chunk))
 				await tx
 					.delete(journeyStepExecutions)
 					.where(inArray(journeyStepExecutions.customerId, chunk))

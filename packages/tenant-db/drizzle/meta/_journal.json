@@ -176,6 +176,13 @@
 			"when": 1796356394784,
 			"tag": "0024_customer_birthday",
 			"breakpoints": true
+		},
+		{
+			"idx": 25,
+			"version": "6",
+			"when": 1796362474978,
+			"tag": "0025_marketing_trigger_emissions",
+			"breakpoints": true
 		}
 	]
 }

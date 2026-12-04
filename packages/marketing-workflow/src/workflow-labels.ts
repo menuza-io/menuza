@@ -20,6 +20,10 @@ const TENANT_TRIGGER_MSGS: Record<
 		label: msg`Profile Completed`,
 		desc: msg`Runs when customer updates name/email`,
 	},
+	birthday_coming_up: {
+		label: msg`Birthday Coming Up`,
+		desc: msg`Runs a few days before a customer's birthday`,
+	},
 	custom_event: {
 		label: msg`Custom Event`,
 		desc: msg`Runs when custom event triggers`,
@@ -33,6 +37,7 @@ const TENANT_TRIGGER_MSGS: Record<
 const TENANT_TRIGGER_OPTION_MSGS: Record<string, ReturnType<typeof msg>> = {
 	phone_verified: msg`Phone Verified (OTP Success)`,
 	profile_completed: msg`Profile Completed (Name/Email)`,
+	birthday_coming_up: msg`Birthday Coming Up`,
 	custom_event: msg`Custom Event`,
 	manual: msg`Manual Trigger`,
 }

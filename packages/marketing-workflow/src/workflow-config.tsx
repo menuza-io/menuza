@@ -33,6 +33,10 @@ const TENANT_TRIGGER_LABELS: Record<string, { label: string; desc: string }> = {
 		label: 'Profile Completed',
 		desc: 'Runs when customer updates name/email',
 	},
+	birthday_coming_up: {
+		label: 'Birthday Coming Up',
+		desc: "Runs a few days before a customer's birthday",
+	},
 	custom_event: {
 		label: 'Custom Event',
 		desc: 'Runs when custom event triggers',
@@ -46,6 +50,7 @@ const TENANT_TRIGGER_LABELS: Record<string, { label: string; desc: string }> = {
 const TENANT_TRIGGER_OPTIONS: TriggerOption[] = [
 	{ value: 'phone_verified', label: 'Phone Verified (OTP Success)' },
 	{ value: 'profile_completed', label: 'Profile Completed (Name/Email)' },
+	{ value: 'birthday_coming_up', label: 'Birthday Coming Up' },
 	{ value: 'custom_event', label: 'Custom Event' },
 	{ value: 'manual', label: 'Manual Trigger' },
 ]

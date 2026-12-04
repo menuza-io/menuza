@@ -13,36 +13,42 @@ import { randomUUID } from 'node:crypto'
 // ==========================================
 // 1. CUSTOMERS TABLE
 // ==========================================
-export const customers = sqliteTable('customers', {
-	id: text('id')
-		.primaryKey()
-		.$defaultFn(() => randomUUID()),
-	name: text('name').notNull(),
-	email: text('email'),
-	phone: text('phone').unique(),
-	phoneVerified: integer('phone_verified', { mode: 'boolean' }).default(false),
-	phoneVerificationCode: text('phone_verification_code'),
-	phoneVerificationExpiresAt: integer('phone_verification_expires_at', {
-		mode: 'timestamp',
-	}),
-	refreshTokenHash: text('refresh_token_hash'),
-	refreshTokenExpiresAt: integer('refresh_token_expires_at', {
-		mode: 'timestamp',
-	}),
-	stripeCustomerId: text('stripe_customer_id').unique(),
-	// Birthday as `MM-DD`, year never kept. Personal data: cleared with the
-	// person, never in an export, a log or a cross-plane payload. A birthday
-	// alone is not marketing consent.
-	birthMonthDay: text('birth_month_day'),
-	// When the birthday was last set (ms).
-	birthMonthDaySetAt: integer('birth_month_day_set_at'),
-	createdAt: integer('created_at', { mode: 'timestamp' }).default(
-		sql`(strftime('%s', 'now'))`,
-	),
-	updatedAt: integer('updated_at', { mode: 'timestamp' }).default(
-		sql`(strftime('%s', 'now'))`,
-	),
-})
+export const customers = sqliteTable(
+	'customers',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		name: text('name').notNull(),
+		email: text('email'),
+		phone: text('phone').unique(),
+		phoneVerified: integer('phone_verified', { mode: 'boolean' }).default(
+			false,
+		),
+		phoneVerificationCode: text('phone_verification_code'),
+		phoneVerificationExpiresAt: integer('phone_verification_expires_at', {
+			mode: 'timestamp',
+		}),
+		refreshTokenHash: text('refresh_token_hash'),
+		refreshTokenExpiresAt: integer('refresh_token_expires_at', {
+			mode: 'timestamp',
+		}),
+		stripeCustomerId: text('stripe_customer_id').unique(),
+		// Birthday as `MM-DD`, year never kept. Personal data: cleared with the
+		// person, never in an export, a log or a cross-plane payload. A birthday
+		// alone is not marketing consent.
+		birthMonthDay: text('birth_month_day'),
+		// When the birthday was last set (ms).
+		birthMonthDaySetAt: integer('birth_month_day_set_at'),
+		createdAt: integer('created_at', { mode: 'timestamp' }).default(
+			sql`(strftime('%s', 'now'))`,
+		),
+		updatedAt: integer('updated_at', { mode: 'timestamp' }).default(
+			sql`(strftime('%s', 'now'))`,
+		),
+	},
+	(table) => [index('idx_customers_birth_month_day').on(table.birthMonthDay)],
+)
 
 // Refresh tokens are retained after rotation so reuse of an older token can
 // invalidate the session instead of being indistinguishable from a typo.
@@ -210,7 +216,13 @@ export const marketingJourneys = sqliteTable(
 			.notNull()
 			.default('draft'),
 		triggerType: text('trigger_type', {
-			enum: ['phone_verified', 'profile_completed', 'custom_event', 'manual'],
+			enum: [
+				'phone_verified',
+				'profile_completed',
+				'birthday_coming_up',
+				'custom_event',
+				'manual',
+			],
 		})
 			.notNull()
 			.default('phone_verified'),
@@ -2969,3 +2981,37 @@ export type OnboardingTemplateRow = typeof onboardingTemplates.$inferSelect
 export type OnboardingTemplateTaskRow =
 	typeof onboardingTemplateTasks.$inferSelect
 export type StaffCertificateRow = typeof staffCertificates.$inferSelect
+
+/**
+ * What a time-driven journey trigger already started, so it fires once.
+ * `(customer, trigger, ref)` is the key: `birthday_coming_up` uses the year.
+ * A `pending` row is a claim, promoted to `fired` once the journey started and
+ * retried when stale. No contact data.
+ */
+export const marketingTriggerEmissions = sqliteTable(
+	'marketing_trigger_emissions',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		customerId: text('customer_id')
+			.notNull()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		trigger: text('trigger').notNull(),
+		ref: text('ref').notNull(),
+		status: text('status', { enum: ['pending', 'fired'] })
+			.notNull()
+			.default('pending'),
+		claimedAt: integer('claimed_at').notNull(),
+		// How many passes took the claim (a stale claim is retaken, up to a cap).
+		attempts: integer('attempts').notNull().default(1),
+		firedAt: integer('fired_at'),
+	},
+	(table) => [
+		uniqueIndex('uniq_marketing_trigger_emissions').on(
+			table.customerId,
+			table.trigger,
+			table.ref,
+		),
+	],
+)

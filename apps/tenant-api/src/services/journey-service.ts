@@ -1283,6 +1283,7 @@ export async function evaluateAndSpawnTriggers(
 	customerId: string,
 	tenantApiUrl?: string,
 	contextData: Record<string, unknown> = {},
+	options: { journeyId?: string } = {},
 ) {
 	const db = await getTenantDb(orgId)
 
@@ -1294,6 +1295,9 @@ export async function evaluateAndSpawnTriggers(
 			and(
 				eq(marketingJourneys.status, 'active'),
 				eq(marketingJourneys.triggerType, triggerType as any),
+				options.journeyId
+					? eq(marketingJourneys.id, options.journeyId)
+					: undefined,
 			),
 		)
 		.all()
