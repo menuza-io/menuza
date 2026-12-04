@@ -44,6 +44,10 @@ export interface CampaignFormProps {
 	 * draft, preview) is never checked.
 	 */
 	checkBeforeSend?: boolean
+	/** Offer "Send a test" (email only): posts `intent=test_send`. */
+	canTestSend?: boolean
+	/** What the last test send said. */
+	testResult?: { ok: boolean; message: string } | null
 }
 
 export function CampaignForm({
@@ -59,6 +63,8 @@ export function CampaignForm({
 	lockChannel = false,
 	secondaryAction,
 	checkBeforeSend = true,
+	canTestSend = false,
+	testResult,
 }: CampaignFormProps) {
 	const { _ } = useLingui()
 	const { channelLabel } = useCampaignLabels()
@@ -132,6 +138,17 @@ export function CampaignForm({
 
 	return (
 		<div ref={rootRef} className="space-y-6">
+			{/* The first submit button in the form is the one Enter presses. It
+			    is this hidden one, which posts the main action (no intent), so the
+			    visible Save draft and Send a test buttons can keep their natural
+			    tab order. */}
+			<button
+				type="submit"
+				hidden
+				tabIndex={-1}
+				aria-hidden="true"
+				disabled={isSubmitting}
+			/>
 			<BroadcastCheckDialog
 				open={checkOpen}
 				onOpenChange={setCheckOpen}
@@ -146,6 +163,16 @@ export function CampaignForm({
 				}}
 			/>
 			{error ? <p className="text-destructive text-sm">{error}</p> : null}
+			{testResult ? (
+				<p
+					role="status"
+					className={
+						testResult.ok ? 'text-success text-sm' : 'text-destructive text-sm'
+					}
+				>
+					{testResult.message}
+				</p>
+			) : null}
 
 			<div className="space-y-2">
 				<Label>{_(msg`Channel`)}</Label>
@@ -265,6 +292,17 @@ export function CampaignForm({
 				)}
 				<div className="flex items-center gap-2">
 					{secondaryAction}
+					{canTestSend && channel === 'email' ? (
+						<Button
+							type="submit"
+							name="intent"
+							value="test_send"
+							variant="outline"
+							disabled={isSubmitting}
+						>
+							{_(msg`Send a test`)}
+						</Button>
+					) : null}
 					<Button
 						ref={submitRef}
 						type="submit"

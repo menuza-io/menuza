@@ -358,6 +358,30 @@ export const journeyStepExecutions = sqliteTable(
 	],
 )
 
+/**
+ * One row per "Send a test" an operator made, to rate-limit them. Holds the
+ * control-plane user id, the channel and the time: never the address a test
+ * went to. Rows older than a day are pruned.
+ */
+export const marketingTestSends = sqliteTable(
+	'marketing_test_sends',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		operatorId: text('operator_id').notNull(),
+		channel: text('channel', { enum: ['email', 'sms'] }).notNull(),
+		sentAt: integer('sent_at', { mode: 'timestamp' }).notNull(),
+	},
+	(table) => [
+		index('marketing_test_sends_operator_sent_idx').on(
+			table.operatorId,
+			table.sentAt,
+		),
+		index('marketing_test_sends_sent_idx').on(table.sentAt),
+	],
+)
+
 // ==========================================
 // 5. EXISTING CAMPAIGN TABLES (Preserved & Enhanced)
 // ==========================================

@@ -1,6 +1,7 @@
 import { i18n } from '@lingui/core'
 import { msg, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { requireUserId } from '@repo/auth'
 import { getDomainUrl } from '@repo/common'
 import {
 	buildEmailTemplateBlocks,
@@ -31,6 +32,10 @@ import {
 	previewEmail,
 	resolveBlockImageUrls,
 } from '#app/utils/email/designer.server.ts'
+import {
+	sendTestBroadcast,
+	testSendClientFor,
+} from '#app/utils/marketing/campaign-test-send.server.ts'
 import {
 	ORG_PERMISSIONS,
 	requireUserWithOrganizationPermission,
@@ -175,6 +180,20 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		return { error: i18n._(t`Message content is required`) }
 	}
 
+	if (intent === 'test_send') {
+		const testResult = await sendTestBroadcast({
+			makeFetchTenant: testSendClientFor(request, orgSlug),
+			userId: await requireUserId(request),
+			message: {
+				channel: channel === 'sms' ? 'sms' : 'email',
+				subject: typeof subject === 'string' ? subject : null,
+				content: resolvedContent,
+				contentHtml: contentHtml ?? null,
+			},
+		})
+		return { testResult }
+	}
+
 	const createRes = await fetchTenant('/operator/marketing/campaigns', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
@@ -223,9 +242,15 @@ export default function NewCampaignRoute() {
 
 			<Form method="post">
 				<CampaignForm
-					error={actionData?.error}
+					error={actionData && 'error' in actionData ? actionData.error : null}
 					isSubmitting={isSubmitting}
 					cancelTo=".."
+					canTestSend
+					testResult={
+						actionData && 'testResult' in actionData
+							? actionData.testResult
+							: null
+					}
 					emailDesigner={<EmailDesignerField orgSlug={orgSlug} />}
 				/>
 			</Form>

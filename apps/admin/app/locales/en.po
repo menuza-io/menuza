@@ -927,12 +927,12 @@ msgstr "Called the owner, will fix bank details Monday"
 msgid "Caller (current admin)"
 msgstr "Caller (current admin)"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:180
+#: ../../packages/marketing/src/components/campaign-form.tsx:204
 msgid "Campaign name"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
-#: ../../packages/marketing/src/components/campaign-form.tsx:258
+#: ../../packages/marketing/src/components/campaign-form.tsx:282
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/admin-ban-user-dialog.tsx:166
@@ -980,7 +980,7 @@ msgstr "Center"
 msgid "Change email"
 msgstr "Change email"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:148
+#: ../../packages/marketing/src/components/campaign-form.tsx:172
 #: app/routes/_admin+/sign-in-help.tsx:292
 msgid "Channel"
 msgstr ""
@@ -993,7 +993,7 @@ msgstr "Check before it goes out"
 msgid "Check code"
 msgstr "Check code"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:197
+#: ../../packages/marketing/src/components/campaign-form.tsx:221
 msgid "Check out our new summer menu"
 msgstr ""
 
@@ -1660,7 +1660,7 @@ msgstr ""
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
-#: ../../packages/marketing/src/components/campaign-form.tsx:205
+#: ../../packages/marketing/src/components/campaign-form.tsx:229
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
@@ -2648,7 +2648,7 @@ msgstr "Menuza contacts"
 #~ msgstr "Merge tags are replaced per recipient when the email is sent."
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:103
-#: ../../packages/marketing/src/components/campaign-form.tsx:211
+#: ../../packages/marketing/src/components/campaign-form.tsx:235
 #: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
 msgstr ""
@@ -3464,7 +3464,7 @@ msgid "Printing"
 msgstr "Printing"
 
 #: ../../packages/marketing-workflow/src/node-palette.tsx:40
-#: ../../packages/marketing/src/components/campaign-form.tsx:168
+#: ../../packages/marketing/src/components/campaign-form.tsx:192
 msgid "Pro"
 msgstr ""
 
@@ -4250,6 +4250,10 @@ msgstr ""
 msgid "Send a one-time message to tenant operators."
 msgstr ""
 
+#: ../../packages/marketing/src/components/campaign-form.tsx:297
+msgid "Send a test"
+msgstr "Send a test"
+
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:153
 msgid "Send anyway"
 msgstr "Send anyway"
@@ -4258,7 +4262,7 @@ msgstr "Send anyway"
 msgid "Send Email"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:129
+#: ../../packages/marketing/src/components/campaign-form.tsx:136
 msgid "Send now"
 msgstr ""
 
@@ -4282,7 +4286,7 @@ msgstr "Sending to the printer"
 msgid "Sending to the vendor failed unexpectedly"
 msgstr "Sending to the vendor failed unexpectedly"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:130
+#: ../../packages/marketing/src/components/campaign-form.tsx:137
 msgid "Sending..."
 msgstr ""
 
@@ -4603,7 +4607,7 @@ msgstr ""
 msgid "Style"
 msgstr "Style"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:192
+#: ../../packages/marketing/src/components/campaign-form.tsx:216
 msgid "Subject"
 msgstr ""
 
@@ -4630,7 +4634,7 @@ msgstr ""
 msgid "Subscription Status"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:185
+#: ../../packages/marketing/src/components/campaign-form.tsx:209
 msgid "Summer promo"
 msgstr ""
 
@@ -4642,7 +4646,7 @@ msgstr "Support request"
 msgid "Support requests with this reference"
 msgstr "Support requests with this reference"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:218
+#: ../../packages/marketing/src/components/campaign-form.tsx:242
 msgid "supported"
 msgstr ""
 
@@ -5601,7 +5605,7 @@ msgstr ""
 msgid "Write a reply"
 msgstr "Write a reply"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:240
+#: ../../packages/marketing/src/components/campaign-form.tsx:264
 msgid "Write your email. Use {{name}} to personalize."
 msgstr ""
 
@@ -5609,7 +5613,7 @@ msgstr ""
 msgid "Write your message"
 msgstr "Write your message"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:229
+#: ../../packages/marketing/src/components/campaign-form.tsx:253
 msgid "Write your text message"
 msgstr "Write your text message"
 

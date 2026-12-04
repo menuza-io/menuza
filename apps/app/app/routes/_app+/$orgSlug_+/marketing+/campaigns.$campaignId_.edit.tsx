@@ -1,6 +1,7 @@
 import { i18n, type MessageDescriptor } from '@lingui/core'
 import { msg, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { requireUserId } from '@repo/auth'
 import { getDomainUrl } from '@repo/common'
 import { parseEmailBlocks, type EmailBlock } from '@repo/common/email-blocks'
 import { CampaignForm, EmailBlockEditor } from '@repo/marketing'
@@ -25,6 +26,10 @@ import {
 	previewEmail,
 	resolveBlockImageUrls,
 } from '#app/utils/email/designer.server.ts'
+import {
+	sendTestBroadcast,
+	testSendClientFor,
+} from '#app/utils/marketing/campaign-test-send.server.ts'
 import {
 	ORG_PERMISSIONS,
 	requireUserWithOrganizationPermission,
@@ -120,7 +125,12 @@ export async function action({ request, params }: ActionFunctionArgs) {
 
 	// The primary button posts no intent; every other value must be known, so an
 	// unknown one can never turn into a send.
-	if (intent !== null && intent !== 'save' && intent !== 'email_preview') {
+	if (
+		intent !== null &&
+		intent !== 'save' &&
+		intent !== 'email_preview' &&
+		intent !== 'test_send'
+	) {
 		return { error: i18n._(msg`Something went wrong. Try again.`) }
 	}
 
@@ -169,6 +179,20 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		contentBlocks = JSON.stringify(blocks)
 	}
 	if (!content) return { error: i18n._(t`Message content is required`) }
+
+	if (intent === 'test_send') {
+		const testResult = await sendTestBroadcast({
+			makeFetchTenant: testSendClientFor(request, orgSlug),
+			userId: await requireUserId(request),
+			message: {
+				channel: stored.channel === 'sms' ? 'sms' : 'email',
+				subject: typeof subject === 'string' ? subject : null,
+				content,
+				contentHtml: contentHtml ?? null,
+			},
+		})
+		return { testResult }
+	}
 
 	// A draft is sent by its primary button; "Save draft" and a scheduled
 	// broadcast's "Save changes" only store the edit.
@@ -227,6 +251,12 @@ export default function EditCampaignRoute() {
 			<Form method="post">
 				<CampaignForm
 					lockChannel
+					canTestSend
+					testResult={
+						actionData && 'testResult' in actionData
+							? actionData.testResult
+							: null
+					}
 					checkBeforeSend={isDraft}
 					defaults={{
 						name: campaign.name,

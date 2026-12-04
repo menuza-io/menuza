@@ -31,6 +31,10 @@ import {
 	updateCampaign,
 	type CampaignActionError,
 } from '../services/campaign-actions.ts'
+import {
+	reserveTestSend,
+	sendTestEmail,
+} from '../services/broadcast-test-send.ts'
 import { ensureEmailEngagementSynced } from '../services/email-engagement-sync.ts'
 import {
 	erasePerson,
@@ -84,6 +88,11 @@ export async function authenticateOperator(
 		 * read, export and unrestrict responses of a restricted form.
 		 */
 		restrictedForms?: boolean
+		/**
+		 * Signed by App for a test send only: the operator's own address. It is
+		 * read from here, never from a request body.
+		 */
+		testEmail?: string
 	}
 	try {
 		const secret = new TextEncoder().encode(operatorToken)
@@ -676,6 +685,55 @@ operatorRoutes.post('/marketing/campaigns', async (c) => {
 		return c.json({ success: true, campaignId, status })
 	} catch (error) {
 		console.error('Error creating campaign:', error)
+		return c.json({ error: 'Internal Server Error' }, 500)
+	}
+})
+
+const testSendSchema = z.object({
+	channel: z.literal('email'),
+	subject: z.string().max(998).nullable().optional(),
+	content: z.string().max(100_000),
+	contentHtml: z.string().max(500_000).nullable().optional(),
+})
+
+operatorRoutes.post('/marketing/test-send', async (c) => {
+	let auth
+	try {
+		auth = await authenticateOperator(c, undefined, 'marketing')
+	} catch (response) {
+		return response as Response
+	}
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const to = auth.testEmail
+	if (!auth.sub || !to || !z.string().email().safeParse(to).success) {
+		return c.json({ error: 'test_send_no_recipient' }, 400)
+	}
+	const parsed = testSendSchema.safeParse(await c.req.json().catch(() => null))
+	if (!parsed.success) return c.json({ error: 'Invalid request body' }, 400)
+	const body = parsed.data
+	if (body.content.trim() === '' && !body.contentHtml) {
+		return c.json(
+			{ error: 'broadcast_blocked', problems: ['empty_message'] },
+			400,
+		)
+	}
+	try {
+		const db = await getTenantDb(auth.orgId)
+		if (!(await reserveTestSend(db, auth.sub, 'email'))) {
+			return c.json({ error: 'test_send_limited' }, 429)
+		}
+		const sent = await sendTestEmail({
+			orgId: auth.orgId,
+			to,
+			subject: body.subject ?? null,
+			content: body.content,
+			contentHtml: body.contentHtml ?? null,
+		})
+		if (!sent) return c.json({ error: 'test_send_failed' }, 502)
+		return c.json({ success: true })
+	} catch (error) {
+		console.error('Error sending test broadcast:', error)
 		return c.json({ error: 'Internal Server Error' }, 500)
 	}
 })

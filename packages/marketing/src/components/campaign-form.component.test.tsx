@@ -91,4 +91,51 @@ describe('CampaignForm pre-send check', () => {
 		expect(onSubmit).toHaveBeenCalledTimes(1)
 		expect(onSubmit).toHaveBeenCalledWith(null)
 	})
+
+	it('offers a test send for email only, skips the check, and shows the answer', () => {
+		const { onSubmit } = setup({
+			canTestSend: true,
+			testResult: { ok: true, message: 'A test was sent to a@b.test.' },
+		})
+		fill('Campaign name', 'Promo')
+		fill('Subject', 'Hello')
+		fill('Message', 'lorem ipsum')
+		expect(screen.getByRole('status').textContent).toContain('A test was sent')
+		fireEvent.click(screen.getByRole('button', { name: 'Send a test' }))
+		// A test is never held by the pre-send check.
+		expect(onSubmit).toHaveBeenCalledWith('intent')
+	})
+
+	it('hides the test button without the flag and on texts', () => {
+		setup({ canTestSend: false })
+		expect(screen.queryByRole('button', { name: 'Send a test' })).toBeNull()
+	})
+
+	it('a hidden unnamed submit comes first, so Enter sends, not tests or saves', () => {
+		setup({
+			canTestSend: true,
+			secondaryAction: (
+				<button type="submit" name="intent" value="save">
+					Save draft
+				</button>
+			),
+		})
+		const submits = Array.from(
+			document.querySelectorAll<HTMLButtonElement>('button[type="submit"]'),
+		)
+		expect(submits[0]!.hidden).toBe(true)
+		expect(submits[0]!.getAttribute('name')).toBeNull()
+		// Visible buttons keep reading order: the main one is last.
+		const visible = submits.filter((button) => !button.hidden)
+		expect(visible.at(-1)!.textContent).toContain('Send now')
+	})
+
+	it('disables the hidden default submit while submitting, so Enter cannot resend', () => {
+		setup({ canTestSend: true, isSubmitting: true })
+		const first = document.querySelector<HTMLButtonElement>(
+			'button[type="submit"]',
+		)!
+		expect(first.hidden).toBe(true)
+		expect(first.disabled).toBe(true)
+	})
 })
