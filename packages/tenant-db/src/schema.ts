@@ -30,6 +30,12 @@ export const customers = sqliteTable('customers', {
 		mode: 'timestamp',
 	}),
 	stripeCustomerId: text('stripe_customer_id').unique(),
+	// Birthday as `MM-DD`, year never kept. Personal data: cleared with the
+	// person, never in an export, a log or a cross-plane payload. A birthday
+	// alone is not marketing consent.
+	birthMonthDay: text('birth_month_day'),
+	// When the birthday was last set (ms).
+	birthMonthDaySetAt: integer('birth_month_day_set_at'),
 	createdAt: integer('created_at', { mode: 'timestamp' }).default(
 		sql`(strftime('%s', 'now'))`,
 	),

@@ -5,6 +5,7 @@ import { SignJWT, jwtVerify } from 'jose'
 import { ENV } from 'varlock/env'
 import { z } from 'zod'
 
+import { BIRTHDAY_ERROR, birthMonthDayFieldSchema } from '@repo/common/birthday'
 import {
 	isTurnstileConfigured,
 	parseTurnstileHostnames,
@@ -129,6 +130,8 @@ const profileSchema = z.object({
 		.email('Invalid email address')
 		.or(z.literal(''))
 		.optional(),
+	// `MM-DD`, or null to clear. Absent leaves the stored value alone.
+	birthMonthDay: birthMonthDayFieldSchema.optional(),
 })
 
 const MIN_JWT_SECRET_LENGTH = 16
@@ -1001,13 +1004,17 @@ authRoutes.post(
 		const parsed = profileSchema.safeParse(body)
 
 		if (!parsed.success) {
+			// An invalid birthday is refused with a code only, never its value.
+			if (parsed.error.issues.some((i) => i.path[0] === 'birthMonthDay')) {
+				return c.json({ error: BIRTHDAY_ERROR }, 400)
+			}
 			return c.json(
 				{ error: parsed.error.issues[0]?.message || 'Invalid payload' },
 				400,
 			)
 		}
 
-		const { name, email } = parsed.data
+		const { name, email, birthMonthDay } = parsed.data
 
 		try {
 			const existing = await db
@@ -1025,6 +1032,12 @@ authRoutes.post(
 				.set({
 					name,
 					...(email !== undefined ? { email: email || null } : {}),
+					...(birthMonthDay !== undefined
+						? {
+								birthMonthDay,
+								birthMonthDaySetAt: birthMonthDay === null ? null : Date.now(),
+							}
+						: {}),
 					updatedAt: new Date(),
 				})
 				.where(eq(customers.id, customerId))
@@ -1090,6 +1103,7 @@ authRoutes.get('/me', async (c) => {
 			email: customer.email,
 			phone: customer.phone,
 			needsName: customerNeedsName(customer.name),
+			birthMonthDay: customer.birthMonthDay ?? null,
 		},
 	})
 })
