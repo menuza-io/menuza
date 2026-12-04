@@ -4,6 +4,9 @@ import {
 	LOYALTY_ERROR_CODES,
 	LOYALTY_LEDGER_TYPES,
 	LOYALTY_PROGRAM_STATUSES,
+	LOYALTY_REDEMPTION_INITIATORS,
+	LOYALTY_REDEMPTION_STATES,
+	LOYALTY_REWARD_STATUSES,
 	LOYALTY_UNIT_LABELS,
 } from '@repo/common/loyalty'
 import { z } from 'zod'
@@ -49,8 +52,46 @@ const ledgerRow = z.object({
 	createdAt: z.number(),
 })
 
+export const rewardSchema = z.object({
+	id: z.string(),
+	name: z.string(),
+	description: z.string().nullable(),
+	pointsCost: z.number(),
+	status: z.enum(LOYALTY_REWARD_STATUSES),
+	updatedAt: z.number(),
+})
+export const rewardsSchema = z.object({ rewards: z.array(rewardSchema) })
+export const rewardResultSchema = z.object({ reward: rewardSchema })
+
+export const redemptionSchema = z.object({
+	id: z.string(),
+	customerId: z.string(),
+	customerName: z.string(),
+	rewardId: z.string(),
+	rewardName: z.string(),
+	points: z.number(),
+	state: z.enum(LOYALTY_REDEMPTION_STATES),
+	initiator: z.enum(LOYALTY_REDEMPTION_INITIATORS),
+	createdAt: z.number(),
+	decidedAt: z.number().nullable(),
+})
+export const redemptionsSchema = z.object({
+	redemptions: z.array(redemptionSchema),
+	total: z.number(),
+	page: z.number(),
+	limit: z.number(),
+})
+export const redemptionResultSchema = z.object({
+	redemption: redemptionSchema,
+	balance: z.number(),
+	replayed: z.boolean(),
+})
+
 export const memberDetailSchema = z.object({
-	member: memberRow.extend({ history: z.array(ledgerRow) }),
+	member: memberRow.extend({
+		history: z.array(ledgerRow),
+		redemptions: z.array(redemptionSchema),
+	}),
 })
 
 export const adjustResultSchema = z.object({
@@ -60,6 +101,8 @@ export const adjustResultSchema = z.object({
 })
 
 export type MemberRow = z.infer<typeof memberRow>
+export type RewardRow = z.infer<typeof rewardSchema>
+export type RedemptionRow = z.infer<typeof redemptionSchema>
 export type LedgerRow = z.infer<typeof ledgerRow>
 
 /** The error code of a failed answer, when it is one the page can explain. */

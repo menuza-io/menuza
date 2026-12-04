@@ -1,5 +1,9 @@
 import {
 	LOYALTY_MEMBERS_PAGE_SIZE,
+	LOYALTY_REDEMPTION_STATES,
+	LOYALTY_REDEMPTIONS_PAGE_SIZE,
+	loyaltyRedeemSchema,
+	loyaltyRewardInputSchema,
 	loyaltyEarnRequestSchema,
 	loyaltyAdjustmentSchema,
 	loyaltyProgramUpdateSchema,
@@ -7,6 +11,14 @@ import {
 import { getTenantDb } from '@repo/tenant-db'
 import { Hono } from 'hono'
 import { listLoyaltyEarnSourceTypes } from '../services/loyalty-earn-sources.ts'
+import {
+	createReward,
+	decideRedemption,
+	listRedemptions,
+	listRewards,
+	redeemReward,
+	updateReward,
+} from '../services/loyalty-rewards-service.ts'
 import {
 	adjustPoints,
 	earnFromSource,
@@ -19,8 +31,8 @@ import {
 import { authenticateOperator, requireOperatorClaim } from './operator.ts'
 
 /**
- * `/operator/loyalty` (slices 1 and 2): the points program, earning rule and
- * ledger, read and
+ * `/operator/loyalty` (slices 1 to 3): the points program, earning rule,
+ * ledger, rewards catalog and redemptions, read and
  * changed by the browser with a `customers`-area operator token (the App mints
  * it after `read:settings:any`, and with `canUpdate` only for
  * `update:settings:any`). Balances are customer data, so these answers are
@@ -183,3 +195,148 @@ loyaltyOperatorRoutes.post('/earn', async (c) => {
 	const earned = result.value.outcome === 'earned' && !result.value.replayed
 	return c.json(result.value, earned ? 201 : 200, NO_STORE)
 })
+
+loyaltyOperatorRoutes.get('/rewards', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const db = await getTenantDb(auth.orgId)
+	return c.json({ rewards: await listRewards(db) }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.post('/rewards', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const parsed = loyaltyRewardInputSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await createReward(
+		db,
+		parsed.data,
+		auth.sub ?? 'operator',
+		Date.now(),
+	)
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	return c.json(
+		{ reward: result.value.reward },
+		result.value.replayed ? 200 : 201,
+		NO_STORE,
+	)
+})
+
+loyaltyOperatorRoutes.put('/rewards/:rewardId', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const rewardId = c.req.param('rewardId')
+	const parsed = loyaltyRewardInputSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!ID.test(rewardId) || !parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await updateReward(
+		db,
+		rewardId,
+		parsed.data,
+		auth.sub ?? 'operator',
+		Date.now(),
+	)
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	return c.json({ reward: result.value }, 200, NO_STORE)
+})
+
+/** Redemptions across customers, newest first; `?state=held` is the queue. */
+loyaltyOperatorRoutes.get('/redemptions', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const stateQuery = c.req.query('state')
+	const state = LOYALTY_REDEMPTION_STATES.find((value) => value === stateQuery)
+	if (stateQuery !== undefined && stateQuery !== '' && !state) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const page = Math.min(
+		10_000,
+		Math.max(1, Number.parseInt(c.req.query('page') ?? '1', 10) || 1),
+	)
+	const db = await getTenantDb(auth.orgId)
+	const result = await listRedemptions(db, {
+		state,
+		page,
+		limit: LOYALTY_REDEMPTIONS_PAGE_SIZE,
+	})
+	return c.json(
+		{ ...result, page, limit: LOYALTY_REDEMPTIONS_PAGE_SIZE },
+		200,
+		NO_STORE,
+	)
+})
+
+/**
+ * Holds the points of a reward for a customer. An operator acts for the
+ * customer here, so `initiator` is `operator`; a customer-facing request path
+ * (a later slice) passes `member` to the same service.
+ */
+loyaltyOperatorRoutes.post('/members/:customerId/redemptions', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const customerId = c.req.param('customerId')
+	const parsed = loyaltyRedeemSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!ID.test(customerId) || !parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await redeemReward(db, {
+		customerId,
+		...parsed.data,
+		initiator: 'operator',
+		actor: auth.sub ?? 'operator',
+		now: Date.now(),
+	})
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	return c.json(result.value, result.value.replayed ? 200 : 201, NO_STORE)
+})
+
+for (const decision of ['confirm', 'cancel'] as const) {
+	loyaltyOperatorRoutes.post(
+		`/redemptions/:redemptionId/${decision}`,
+		async (c) => {
+			const auth = await authenticate(c)
+			if (auth instanceof Response) return auth
+			const denied = requireOperatorClaim(c, auth, 'canUpdate')
+			if (denied) return denied
+			const redemptionId = c.req.param('redemptionId')
+			if (!ID.test(redemptionId)) {
+				return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+			}
+			const db = await getTenantDb(auth.orgId)
+			const result = await decideRedemption(db, {
+				redemptionId,
+				decision,
+				actor: auth.sub ?? 'operator',
+				now: Date.now(),
+			})
+			if (!result.ok) {
+				return c.json({ error: result.code }, result.status, NO_STORE)
+			}
+			return c.json(result.value, 200, NO_STORE)
+		},
+	)
+}

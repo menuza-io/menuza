@@ -4,7 +4,8 @@ import { z } from 'zod'
  * Loyalty (points): the shared, PII-free contract between App (operator page)
  * and tenant-api (the regional service). Slice 1 is the points ledger with
  * manual adjustments; slice 2 adds earning rules, a generic earn-event source
- * registry and a welcome bonus; rewards, tiers and expiry come later.
+ * registry and a welcome bonus; slice 3 adds a rewards catalog and redemption
+ * (hold, confirm, cancel); tiers and expiry come later.
  * Points are whole numbers. Nothing here names a person.
  */
 
@@ -21,7 +22,26 @@ export const LOYALTY_ADJUSTMENT_REASONS = [
 ] as const
 
 export const LOYALTY_EARN_METHODS = ['spend', 'visit'] as const
-export const LOYALTY_LEDGER_TYPES = ['adjustment', 'earn', 'welcome'] as const
+export const LOYALTY_LEDGER_TYPES = [
+	'adjustment',
+	'earn',
+	'welcome',
+	'redeem_hold',
+	'redeem_release',
+] as const
+export const LOYALTY_REWARD_STATUSES = ['active', 'archived'] as const
+/** held: points reserved. confirmed: handed over. cancelled: points returned. */
+export const LOYALTY_REDEMPTION_STATES = [
+	'held',
+	'confirmed',
+	'cancelled',
+] as const
+export const LOYALTY_REDEMPTION_INITIATORS = ['operator', 'member'] as const
+/** Most rewards a program may hold (archived ones included). */
+export const LOYALTY_MAX_REWARDS = 200
+export const LOYALTY_REDEMPTIONS_PAGE_SIZE = 25
+/** Most redemptions one customer may have on hold at once. */
+export const LOYALTY_MAX_HELD_PER_CUSTOMER = 50
 /** Largest points one rule step or welcome bonus may give. */
 export const LOYALTY_MAX_RULE_POINTS = 100_000
 /** Largest spend unit a spend rule may use (1,000,000.00 in major units). */
@@ -39,6 +59,10 @@ export const LOYALTY_MAX_BALANCE = 10_000_000
 export const LOYALTY_MEMBERS_PAGE_SIZE = 25
 export const LOYALTY_HISTORY_LIMIT = 50
 
+export type LoyaltyRewardStatus = (typeof LOYALTY_REWARD_STATUSES)[number]
+export type LoyaltyRedemptionState = (typeof LOYALTY_REDEMPTION_STATES)[number]
+export type LoyaltyRedemptionInitiator =
+	(typeof LOYALTY_REDEMPTION_INITIATORS)[number]
 export type LoyaltyEarnMethod = (typeof LOYALTY_EARN_METHODS)[number]
 export type LoyaltyLedgerType = (typeof LOYALTY_LEDGER_TYPES)[number]
 export type LoyaltyProgramStatus = (typeof LOYALTY_PROGRAM_STATUSES)[number]
@@ -149,6 +173,64 @@ export const loyaltyAdjustmentSchema = z.object({
 		.regex(/^[A-Za-z0-9_-]+$/),
 })
 
+export const loyaltyRewardInputSchema = z.object({
+	/** On create only: a client-chosen id, so a retried create is one reward. */
+	id: z
+		.string()
+		.regex(/^[A-Za-z0-9_-]{8,64}$/)
+		.optional(),
+	name: z
+		.string()
+		.trim()
+		.min(1, 'Enter a name.')
+		.max(80, 'At most 80 characters.'),
+	description: z
+		.string()
+		.trim()
+		.max(280, 'At most 280 characters.')
+		.nullable()
+		.transform((value) => (value === '' ? null : value)),
+	pointsCost: z
+		.number({ error: 'Enter a whole number of points.' })
+		.int('Enter a whole number of points.')
+		.min(1, 'Enter at least 1 point.')
+		.max(LOYALTY_MAX_BALANCE, `At most ${LOYALTY_MAX_BALANCE} points.`),
+	status: z.enum(LOYALTY_REWARD_STATUSES),
+})
+
+/** Spend points on a reward for one customer. */
+export const loyaltyRedeemSchema = z.object({
+	rewardId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+	/** Chosen by the client; a repeat of the same key is the same redemption. */
+	idempotencyKey: z
+		.string()
+		.min(8)
+		.max(64)
+		.regex(/^[A-Za-z0-9_-]+$/),
+})
+
+export type LoyaltyRewardView = {
+	id: string
+	name: string
+	description: string | null
+	pointsCost: number
+	status: LoyaltyRewardStatus
+	updatedAt: number
+}
+
+export type LoyaltyRedemptionView = {
+	id: string
+	customerId: string
+	customerName: string
+	rewardId: string
+	rewardName: string
+	points: number
+	state: LoyaltyRedemptionState
+	initiator: LoyaltyRedemptionInitiator
+	createdAt: number
+	decidedAt: number | null
+}
+
 export type LoyaltyProgramView = {
 	status: LoyaltyProgramStatus
 	unitLabel: LoyaltyUnitLabel
@@ -191,6 +273,12 @@ export const LOYALTY_ERROR_CODES = [
 	'source_event_open',
 	'already_welcomed',
 	'welcome_off',
+	'reward_not_found',
+	'reward_archived',
+	'reward_limit',
+	'redemption_not_found',
+	'redemption_decided',
+	'too_many_holds',
 ] as const
 export type LoyaltyErrorCode = (typeof LOYALTY_ERROR_CODES)[number]
 

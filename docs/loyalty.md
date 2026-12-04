@@ -1,10 +1,10 @@
 # Loyalty (points)
 
-Status: slices 1 and 2 of a staged backport. Behind the `loyalty.enabled` flag
+Status: slices 1 to 3 of a staged backport. Behind the `loyalty.enabled` flag
 (default off). What exists today is the points ledger with manual adjustments,
-earning rules, a generic earn-event source registry and a welcome bonus.
-Rewards, tiers, expiry, referrals and promotions are later slices (see
-[Slices](#slices)).
+earning rules, a generic earn-event source registry, a welcome bonus, and a
+rewards catalog with redemption (hold, confirm, cancel). Tiers, expiry,
+referrals and promotions are later slices (see [Slices](#slices)).
 
 ## What it does
 
@@ -26,18 +26,20 @@ Rewards, tiers, expiry, referrals and promotions are later slices (see
 Balances belong to a customer, so they follow customer data
 ([tenant-data-residency.md](./tenant-data-residency.md)):
 
-| Where         | What                                                                                                                              |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger` (`packages/tenant-db/src/schema.ts`, migrations `0029`, `0031`) |
-| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                        |
-| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them      |
+| Where         | What                                                                                                                                                                                |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger`, `loyalty_rewards`, `loyalty_redemptions` (`packages/tenant-db/src/schema.ts`, migrations `0029`, `0031`, `0032`) |
+| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                                                                          |
+| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them                                                        |
 
 The ledger holds a customer id, a signed integer, the balance after, a reason
 **code** (never free text), an idempotency key and the operator's control-plane
 user id. Nothing in it names a person.
 
-**Person erasure.** `loyalty_accounts` and `loyalty_ledger` are keyed by
-`customer_id`. `erasePerson` deletes both inside its regional transaction, and
+**Person erasure.** `loyalty_accounts`, `loyalty_ledger` and
+`loyalty_redemptions` are keyed by `customer_id`. `erasePerson` deletes all
+three inside its regional transaction (the same erasure marker lets the
+append-only and never-delete triggers pass), and
 `person-erasure-pii-columns.test.ts` fails if a new `customer_id` table is not
 handled.
 
@@ -75,11 +77,13 @@ amounts are integers; money is in minor units.
   event that earns, in the same transaction, or by an operator with
   `POST /members/:customerId/welcome` ("Give the welcome bonus" in the customer
   window). Neither pays twice.
-- **Ledger types**: `adjustment`, `earn`, `welcome`. An earn row carries the
-  source type and an opaque `source_ref` (ids only, never a name); the actor is
-  `system`. Migration `0031` rebuilt the table to widen the type CHECK and
-  recreated the append-only triggers (`loyalty-schema.test.ts` migrates slice 1
-  data through it).
+- **Ledger types**: `adjustment`, `earn`, `welcome`, plus `redeem_hold` and
+  `redeem_release` from slice 3 (migration `0032` widened the CHECK the same way
+  `0031` did and recreated the triggers). An earn row carries the source type
+  and an opaque `source_ref` (ids only, never a name); the actor is `system`.
+  Migration `0031` rebuilt the table to widen the type CHECK and recreated the
+  append-only triggers (`loyalty-schema.test.ts` migrates slice 1 data through
+  it).
 
 ### Source registry
 
@@ -128,6 +132,68 @@ event finishes; an operator can re-check one event with `POST /earn`.
 - Keep business-type words out of the core: `loyalty-vocabulary.test.ts` scans
   the loyalty service files and the operator route.
 
+## Rewards and redemption
+
+A reward is catalog data written by an operator: a name (1 to 80 characters), an
+optional description, a cost in points (1 to 10,000,000) and a status, `active`
+or `archived`. A reward is never deleted, only archived, so every redemption
+keeps its reward row; at most 200 rewards exist per program. Editing a reward
+does not change redemptions already made: each redemption stores the name and
+the points it was made with.
+
+Spending points is three steps, each one transaction:
+
+| Step    | Redemption state | Balance                       | Ledger row                                     |
+| ------- | ---------------- | ----------------------------- | ---------------------------------------------- |
+| hold    | `held`           | drops by the cost, now        | `redeem_hold` (negative, `source_ref` = id)    |
+| confirm | `confirmed`      | unchanged (the hold is final) | none (the hold row is the debit)               |
+| cancel  | `cancelled`      | rises by the held points      | `redeem_release` (positive, `source_ref` = id) |
+
+- **Holds reserve points.** The hold is the same atomic `balance = balance + n`
+  statement as any change, so it cannot take the balance below zero and two
+  overlapping redemptions cannot spend the same points (the loser gets
+  `409 insufficient_balance` and its transaction, redemption row included, rolls
+  back). Holding needs the program `active` and the reward `active`.
+- **A hold is decided once.** `confirm` and `cancel` are one
+  `UPDATE ... WHERE state = 'held'`; a cancel posts its release row in the same
+  transaction, so points come back at most once. Repeating the same decision
+  answers with the first result (`replayed: true`); the opposite decision on a
+  decided redemption is `409 redemption_decided`. A trigger backs this up: a
+  held row may only become `confirmed` or `cancelled`, every other column is
+  frozen, and deletes pass only during person erasure.
+- **Cancel always works.** It does not need the program to be `active`, and a
+  release ignores the 10,000,000 balance limit (the balance may have grown while
+  the points were held). A release is not counted in `lifetime_earned`; neither
+  is a hold subtracted from it.
+- **Idempotency.** The client sends a key per redemption; the same key with the
+  same customer and reward returns the first redemption (HTTP 200,
+  `replayed: true`, even if the reward was archived since), a different customer
+  or reward is `409 idempotency_conflict`. The ledger keys `redeem:<id>:hold`
+  and `redeem:<id>:release` make each posting happen once.
+- **Approval.** A redemption records who started it, `operator` or `member`, and
+  stays `held` until an operator confirms (the reward was handed over) or
+  cancels it. This slice only has the operator path: the operator redeems on the
+  customer's behalf from the customer window, and the page lists everything
+  waiting for approval. `redeemReward` already takes `initiator: 'member'`, so
+  the customer-facing wallet (slice 4) adds a browser-direct member route
+  without changing the ledger rules.
+- **Database guards.** A redemption can only be inserted `held`; the one update
+  that is allowed must set who decided and when; reward costs and redemption
+  points must be stored as integers. A debit (hold) is never refused because the
+  balance is above the 10,000,000 limit; only credits are.
+- **Creating a reward** may carry a client-chosen `id`; a retry with the same id
+  and fields returns the same reward (`200`), different fields are
+  `409 idempotency_conflict`. Archived rewards count toward the 200 limit.
+- **Screens.** The approval queue pages ("Show more") and reloads when a
+  customer window changes a hold; the customer window always lists a customer's
+  held redemptions, however old.
+- **Holds per customer** are limited to 50 (`409 too_many_holds`), so the
+  customer window can always list every one.
+- **No timers.** A held redemption never expires on its own, because a timeout
+  is not proof that the reward was not handed over. Operators decide them.
+- Redemption rows hold ids, the reward name and points, never free text from a
+  customer.
+
 ## Access
 
 - Flag: `loyalty.enabled` (`@repo/common/loyalty`), checked by the page loader.
@@ -143,16 +209,23 @@ event finishes; an operator can re-check one event with `POST /earn`.
 
 ## API (tenant-api, `/operator/loyalty`)
 
-| Route                               | Needs     | Purpose                                   |
-| ----------------------------------- | --------- | ----------------------------------------- |
-| `GET /program`                      | token     | State and currency label                  |
-| `PUT /program`                      | canUpdate | Save state, label, earning rule, welcome  |
-| `GET /members?search=&page=`        | token     | Customers with balances, 25 per page      |
-| `GET /members/:customerId`          | token     | One customer, balance and last 50 changes |
-| `POST /members/:customerId/adjust`  | canUpdate | Add or remove points (idempotent)         |
-| `POST /members/:customerId/welcome` | canUpdate | Give the welcome bonus, once              |
-| `GET /earn/sources`                 | token     | Registered source types                   |
-| `POST /earn`                        | canUpdate | Re-check one event `{source, sourceRef}`  |
+| Route                                   | Needs     | Purpose                                   |
+| --------------------------------------- | --------- | ----------------------------------------- |
+| `GET /program`                          | token     | State and currency label                  |
+| `PUT /program`                          | canUpdate | Save state, label, earning rule, welcome  |
+| `GET /members?search=&page=`            | token     | Customers with balances, 25 per page      |
+| `GET /members/:customerId`              | token     | One customer, balance and last 50 changes |
+| `POST /members/:customerId/adjust`      | canUpdate | Add or remove points (idempotent)         |
+| `POST /members/:customerId/welcome`     | canUpdate | Give the welcome bonus, once              |
+| `GET /earn/sources`                     | token     | Registered source types                   |
+| `POST /earn`                            | canUpdate | Re-check one event `{source, sourceRef}`  |
+| `GET /rewards`                          | token     | The catalog (active first, then archived) |
+| `POST /rewards`                         | canUpdate | Add a reward                              |
+| `PUT /rewards/:rewardId`                | canUpdate | Edit or archive a reward                  |
+| `GET /redemptions?state=&page=`         | token     | Redemptions, newest first, 25 per page    |
+| `POST /members/:customerId/redemptions` | canUpdate | Hold the points of a reward (idempotent)  |
+| `POST /redemptions/:id/confirm`         | canUpdate | Confirm a held redemption                 |
+| `POST /redemptions/:id/cancel`          | canUpdate | Cancel it and return the points           |
 
 Search matches name or phone as a literal substring (`%` and `_` are escaped).
 Nothing here uses `inArray` over data-sized input (bound-parameter guard).
@@ -161,9 +234,10 @@ Nothing here uses `inArray` over data-sized input (bound-parameter guard).
 
 1. **Points ledger and manual adjustments** (done).
 2. **Earning rules, a generic earn-event source registry and a welcome bonus**
-   (this slice). Refund reversal, tier multipliers and promotions come with the
-   slices that need them.
-3. Rewards catalog and redemption (hold, confirm, cancel) with member approval.
+   (done). Refund reversal, tier multipliers and promotions come with the slices
+   that need them.
+3. Rewards catalog and redemption (hold, confirm, cancel) with operator approval
+   (done). The member-initiated path arrives with the wallet.
 4. Customer-facing wallet: Sites block and the customer app, browser-direct.
 5. Tiers (rolling window, multipliers) and points expiry (tick-driven, advance
    notice).

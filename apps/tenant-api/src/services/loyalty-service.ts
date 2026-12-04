@@ -11,6 +11,7 @@ import {
 	type LoyaltyLedgerRow,
 	type LoyaltyMemberRow,
 	type LoyaltyProgramView,
+	type LoyaltyRedemptionView,
 } from '@repo/common/loyalty'
 import {
 	customers,
@@ -23,6 +24,7 @@ import {
 import { and, count, desc, eq, or, sql } from 'drizzle-orm'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import { getLoyaltyEarnSource } from './loyalty-earn-sources.ts'
+import { readMemberRedemptionViews } from './loyalty-redemption-views.ts'
 
 /**
  * Loyalty points, slices 1 and 2: one program per organization, a points
@@ -38,11 +40,14 @@ import { getLoyaltyEarnSource } from './loyalty-earn-sources.ts'
  * nothing.
  */
 
-type Failure = { ok: false; status: 404 | 409; code: LoyaltyErrorCode }
+export type Failure = { ok: false; status: 404 | 409; code: LoyaltyErrorCode }
 export type LoyaltyResult<T> = { ok: true; value: T } | Failure
 
-const ok = <T>(value: T): LoyaltyResult<T> => ({ ok: true, value })
-const fail = (status: Failure['status'], code: LoyaltyErrorCode): Failure => ({
+export const ok = <T>(value: T): LoyaltyResult<T> => ({ ok: true, value })
+export const fail = (
+	status: Failure['status'],
+	code: LoyaltyErrorCode,
+): Failure => ({
 	ok: false,
 	status,
 	code,
@@ -144,6 +149,7 @@ export async function listMembers(
 
 export type LoyaltyMemberDetail = LoyaltyMemberRow & {
 	history: LoyaltyLedgerRow[]
+	redemptions: LoyaltyRedemptionView[]
 }
 
 export async function readMember(
@@ -177,7 +183,12 @@ export async function readMember(
 		.where(eq(loyaltyLedger.customerId, customerId))
 		.orderBy(desc(loyaltyLedger.createdAt), desc(loyaltyLedger.id))
 		.limit(LOYALTY_HISTORY_LIMIT)
-	return ok({ ...row, history })
+	const redemptions = await readMemberRedemptionViews(
+		db,
+		customerId,
+		LOYALTY_HISTORY_LIMIT,
+	)
+	return ok({ ...row, history, redemptions })
 }
 
 export type AdjustResult = {
@@ -209,14 +220,14 @@ export async function adjustPoints(
 	}
 }
 
-function isIdempotencyRace(error: unknown): boolean {
+export function isIdempotencyRace(error: unknown): boolean {
 	for (
 		let e = error;
 		e instanceof Error;
 		e = (e as { cause?: unknown }).cause
 	) {
 		if (
-			/UNIQUE constraint failed: loyalty_ledger\.(idempotency_key|customer_id, loyalty_ledger\.earn_day)/i.test(
+			/UNIQUE constraint failed: loyalty_(ledger\.(idempotency_key|customer_id, loyalty_ledger\.earn_day)|redemptions\.idempotency_key|rewards\.id)/i.test(
 				e.message,
 			)
 		) {
@@ -228,7 +239,7 @@ function isIdempotencyRace(error: unknown): boolean {
 
 type AdjustInput = Parameters<typeof adjustPoints>[1]
 
-class Refusal extends Error {
+export class Refusal extends Error {
 	constructor(readonly failure: Failure) {
 		super(failure.code)
 	}
@@ -307,7 +318,7 @@ async function adjustInTransaction(
 	)
 }
 
-type Tx = Parameters<Parameters<typeof runTenantTransaction>[1]>[0]
+export type Tx = Parameters<Parameters<typeof runTenantTransaction>[1]>[0]
 
 type Posting = {
 	customerId: string
@@ -322,6 +333,9 @@ type Posting = {
 	now: number
 }
 
+/** Returning held points is not new earning and must always be possible. */
+const RETURNS_POINTS: readonly LoyaltyLedgerType[] = ['redeem_release']
+
 /**
  * The one place a balance changes: one atomic statement computes the new
  * balance from the stored one (so overlapping changes add up instead of
@@ -330,7 +344,7 @@ type Posting = {
  * refusal is thrown, not returned, so the transaction rolls back and a refused
  * change leaves no empty account row behind.
  */
-async function postToLedger(
+export async function postToLedger(
 	tx: Tx,
 	posting: Posting,
 ): Promise<{ balance: number; entry: LoyaltyLedgerRow }> {
@@ -338,7 +352,10 @@ async function postToLedger(
 		.insert(loyaltyAccounts)
 		.values({ customerId: posting.customerId, updatedAt: posting.now })
 		.onConflictDoNothing()
-	const added = posting.points > 0 ? posting.points : 0
+	const returned = RETURNS_POINTS.includes(posting.type)
+	// A return neither counts as earned nor is held back by the balance limit
+	// (the balance may have grown while the points were on hold).
+	const added = posting.points > 0 && !returned ? posting.points : 0
 	const [updated] = await tx
 		.update(loyaltyAccounts)
 		.set({
@@ -350,7 +367,11 @@ async function postToLedger(
 			and(
 				eq(loyaltyAccounts.customerId, posting.customerId),
 				sql`${loyaltyAccounts.balance} + ${posting.points} >= 0`,
-				sql`${loyaltyAccounts.balance} + ${posting.points} <= ${LOYALTY_MAX_BALANCE}`,
+				// Only a credit is held to the limit. A debit always lowers the
+				// balance, so it must pass even from a balance above the cap.
+				returned || posting.points < 0
+					? undefined
+					: sql`${loyaltyAccounts.balance} + ${posting.points} <= ${LOYALTY_MAX_BALANCE}`,
 			),
 		)
 		.returning({ balance: loyaltyAccounts.balance })
@@ -379,7 +400,7 @@ async function postToLedger(
 }
 
 /** Runs `attempt`, once more if it lost a race on a unique ledger key. */
-async function withRaceRetry<T>(attempt: () => Promise<T>): Promise<T> {
+export async function withRaceRetry<T>(attempt: () => Promise<T>): Promise<T> {
 	for (let tries = 0; ; tries++) {
 		try {
 			return await attempt()
@@ -674,7 +695,7 @@ export async function grantWelcomeBonus(
 	}
 }
 
-function toRow(row: {
+export function toRow(row: {
 	id: string
 	points: number
 	balanceAfter: number

@@ -225,6 +225,13 @@
 			"when": 1796409701926,
 			"tag": "0031_loyalty_earning",
 			"breakpoints": true
+		},
+		{
+			"idx": 32,
+			"version": "6",
+			"when": 1796414644828,
+			"tag": "0032_loyalty_rewards",
+			"breakpoints": true
 		}
 	]
 }

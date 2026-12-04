@@ -29,6 +29,15 @@ const PROGRAM = {
 	updatedAt: 1,
 }
 
+/** The rewards panel's two reads, for tests that stub fetch by hand. */
+function catalogRoutes(url: string): Response | null {
+	if (url.endsWith('/rewards')) return Response.json({ rewards: [] })
+	if (url.includes('/redemptions?')) {
+		return Response.json({ redemptions: [], total: 0, page: 1, limit: 25 })
+	}
+	return null
+}
+
 function stub(
 	options: {
 		status?: 'paused' | 'active'
@@ -36,6 +45,8 @@ function stub(
 		welcome?: () => Response
 		adjust?: () => Response
 		members?: unknown[]
+		rewards?: unknown[]
+		held?: unknown[]
 		total?: number
 	} = {},
 ) {
@@ -52,6 +63,17 @@ function stub(
 				body: init?.body ? JSON.parse(String(init.body)) : undefined,
 				auth: headers?.Authorization ?? null,
 			})
+			if (url.endsWith('/rewards')) {
+				return Response.json({ rewards: options.rewards ?? [] })
+			}
+			if (url.includes('/redemptions?')) {
+				return Response.json({
+					redemptions: options.held ?? [],
+					total: (options.held ?? []).length,
+					page: 1,
+					limit: 25,
+				})
+			}
 			if (url.endsWith('/program')) {
 				return Response.json({
 					program: {
@@ -88,6 +110,7 @@ function stub(
 						balance: 20,
 						lifetimeEarned: 20,
 						history: [ENTRY],
+						redemptions: [],
 					},
 				})
 			}
@@ -296,7 +319,8 @@ describe('LoyaltyPage', () => {
 		expect(
 			await screen.findByText('Customers could not be loaded.'),
 		).toBeTruthy()
-		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(2)
+		// Program, rewards and customers each offer a retry.
+		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(3)
 	})
 
 	it('does not let the form save defaults when the program failed to load', async () => {
@@ -304,6 +328,8 @@ describe('LoyaltyPage', () => {
 			'fetch',
 			vi.fn(async (input: RequestInfo | URL) => {
 				const url = String(input)
+				const catalog = catalogRoutes(url)
+				if (catalog) return catalog
 				if (url.endsWith('/program')) return new Response('{}', { status: 500 })
 				return Response.json({ members: [], total: 0, page: 1, limit: 25 })
 			}),
@@ -332,6 +358,8 @@ describe('LoyaltyPage', () => {
 			'fetch',
 			vi.fn(async (input: RequestInfo | URL) => {
 				const url = String(input)
+				const catalog = catalogRoutes(url)
+				if (catalog) return catalog
 				if (url.endsWith('/program')) {
 					return Response.json({
 						program: { ...PROGRAM, status: 'active' },
@@ -373,6 +401,8 @@ describe('LoyaltyPage', () => {
 			'fetch',
 			vi.fn(async (input: RequestInfo | URL) => {
 				const url = String(input)
+				const catalog = catalogRoutes(url)
+				if (catalog) return catalog
 				if (url.endsWith('/program')) {
 					return Response.json({
 						program: { ...PROGRAM, status: 'active' },
@@ -432,7 +462,7 @@ describe('LoyaltyPage', () => {
 		await waitFor(() =>
 			expect(points.getAttribute('aria-invalid')).toBe('true'),
 		)
-		expect(document.activeElement).toBe(points)
+		expect(points).toHaveFocus()
 		expect(calls.some((c) => c.method === 'PUT')).toBe(false)
 	})
 

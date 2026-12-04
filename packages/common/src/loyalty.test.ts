@@ -3,6 +3,8 @@ import {
 	earnedPoints,
 	isValidTimeZone,
 	loyaltyProgramUpdateSchema,
+	loyaltyRedeemSchema,
+	loyaltyRewardInputSchema,
 	localDay,
 } from './loyalty.ts'
 
@@ -86,5 +88,67 @@ describe('loyaltyProgramUpdateSchema', () => {
 				currency: null,
 			}).success,
 		).toBe(true)
+	})
+})
+
+describe('loyaltyRewardInputSchema', () => {
+	const ok = {
+		name: ' Free drink ',
+		description: '',
+		pointsCost: 50,
+		status: 'active',
+	}
+
+	it('trims the name and turns an empty description into null', () => {
+		const parsed = loyaltyRewardInputSchema.parse(ok)
+		expect(parsed).toMatchObject({ name: 'Free drink', description: null })
+	})
+
+	it('refuses an unsafe, fractional or out-of-range cost', () => {
+		for (const pointsCost of [
+			0,
+			-1,
+			1.5,
+			10_000_001,
+			Number.NaN,
+			Number.POSITIVE_INFINITY,
+			Number.MAX_SAFE_INTEGER + 2,
+		]) {
+			expect(
+				loyaltyRewardInputSchema.safeParse({ ...ok, pointsCost }).success,
+				String(pointsCost),
+			).toBe(false)
+		}
+	})
+
+	it('refuses a blank or long name, a long description and an unknown status', () => {
+		for (const bad of [
+			{ name: '   ' },
+			{ name: 'x'.repeat(81) },
+			{ description: 'x'.repeat(281) },
+			{ status: 'deleted' },
+		]) {
+			expect(
+				loyaltyRewardInputSchema.safeParse({ ...ok, ...bad }).success,
+			).toBe(false)
+		}
+	})
+})
+
+describe('loyaltyRedeemSchema', () => {
+	it('needs a safe reward id and an idempotency key', () => {
+		expect(
+			loyaltyRedeemSchema.safeParse({
+				rewardId: 'abc-123',
+				idempotencyKey: 'key-00001',
+			}).success,
+		).toBe(true)
+		for (const bad of [
+			{ rewardId: 'a b', idempotencyKey: 'key-00001' },
+			{ rewardId: 'abc', idempotencyKey: 'short' },
+			{ rewardId: '', idempotencyKey: 'key-00001' },
+		]) {
+			expect(loyaltyRedeemSchema.safeParse(bad).success).toBe(false)
+		}
 	})
 })

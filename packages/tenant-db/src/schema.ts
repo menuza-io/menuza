@@ -3057,6 +3057,18 @@ export const LOYALTY_LEDGER_TYPE_VALUES = [
 	'adjustment',
 	'earn',
 	'welcome',
+	'redeem_hold',
+	'redeem_release',
+] as const
+export const LOYALTY_REWARD_STATUS_VALUES = ['active', 'archived'] as const
+export const LOYALTY_REDEMPTION_STATE_VALUES = [
+	'held',
+	'confirmed',
+	'cancelled',
+] as const
+export const LOYALTY_REDEMPTION_INITIATOR_VALUES = [
+	'operator',
+	'member',
 ] as const
 export const LOYALTY_EARN_METHOD_VALUES = ['spend', 'visit'] as const
 export const LOYALTY_ADJUSTMENT_REASON_VALUES = [
@@ -3182,7 +3194,7 @@ export const loyaltyLedger = sqliteTable(
 		check('chk_loyalty_ledger_balance_after', sql`${table.balanceAfter} >= 0`),
 		check(
 			'chk_loyalty_ledger_type',
-			sql`${table.type} IN ('adjustment', 'earn', 'welcome')`,
+			sql`${table.type} IN ('adjustment', 'earn', 'welcome', 'redeem_hold', 'redeem_release')`,
 		),
 		uniqueIndex('uq_loyalty_ledger_idempotency').on(table.idempotencyKey),
 		uniqueIndex('uq_loyalty_ledger_visit_day')
@@ -3193,6 +3205,95 @@ export const loyaltyLedger = sqliteTable(
 			table.createdAt,
 			table.id,
 		),
+	],
+)
+
+// Rewards catalog (slice 3). A reward is never deleted, only archived, so a
+// redemption always has its reward row. Names are operator-written catalog
+// text, not customer data.
+export const loyaltyRewards = sqliteTable(
+	'loyalty_rewards',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		name: text('name').notNull(),
+		description: text('description'),
+		pointsCost: integer('points_cost').notNull(),
+		status: text('status', { enum: [...LOYALTY_REWARD_STATUS_VALUES] })
+			.notNull()
+			.default('active'),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		updatedAt: integer('updated_at').notNull().default(nowMs),
+		updatedBy: text('updated_by'),
+	},
+	(table) => [
+		check(
+			'chk_loyalty_rewards_cost',
+			sql`typeof(${table.pointsCost}) = 'integer' AND ${table.pointsCost} BETWEEN 1 AND 10000000`,
+		),
+		check(
+			'chk_loyalty_rewards_status',
+			sql`${table.status} IN ('active', 'archived')`,
+		),
+		index('idx_loyalty_rewards_status').on(table.status, table.createdAt),
+	],
+)
+
+// One row per spend of points on a reward. `held`: the points left the balance
+// (a `redeem_hold` ledger row). `confirmed`: the reward was handed over; the
+// hold is final. `cancelled`: the points came back (a `redeem_release` ledger
+// row). A held row may move to one of the other two, once; triggers refuse
+// every other change and every delete outside person erasure.
+export const loyaltyRedemptions = sqliteTable(
+	'loyalty_redemptions',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		customerId: text('customer_id')
+			.notNull()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		rewardId: text('reward_id')
+			.notNull()
+			.references(() => loyaltyRewards.id),
+		// What the reward was called and cost when it was redeemed.
+		rewardName: text('reward_name').notNull(),
+		points: integer('points').notNull(),
+		state: text('state', { enum: [...LOYALTY_REDEMPTION_STATE_VALUES] })
+			.notNull()
+			.default('held'),
+		initiator: text('initiator', {
+			enum: [...LOYALTY_REDEMPTION_INITIATOR_VALUES],
+		}).notNull(),
+		// Client-chosen; a repeat of the same key is the same redemption.
+		idempotencyKey: text('idempotency_key').notNull(),
+		// Control-plane user id of the operator who requested or decided.
+		createdBy: text('created_by').notNull(),
+		decidedBy: text('decided_by'),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		decidedAt: integer('decided_at'),
+	},
+	(table) => [
+		check(
+			'chk_loyalty_redemptions_points',
+			sql`typeof(${table.points}) = 'integer' AND ${table.points} >= 1`,
+		),
+		check(
+			'chk_loyalty_redemptions_state',
+			sql`${table.state} IN ('held', 'confirmed', 'cancelled')`,
+		),
+		check(
+			'chk_loyalty_redemptions_initiator',
+			sql`${table.initiator} IN ('operator', 'member')`,
+		),
+		uniqueIndex('uq_loyalty_redemptions_idempotency').on(table.idempotencyKey),
+		index('idx_loyalty_redemptions_customer').on(
+			table.customerId,
+			table.createdAt,
+			table.id,
+		),
+		index('idx_loyalty_redemptions_state').on(table.state, table.createdAt),
 	],
 )
 
@@ -3211,6 +3312,8 @@ export type Customer = typeof customers.$inferSelect
 export type LoyaltyProgram = typeof loyaltyProgram.$inferSelect
 export type LoyaltyAccount = typeof loyaltyAccounts.$inferSelect
 export type LoyaltyLedgerEntry = typeof loyaltyLedger.$inferSelect
+export type LoyaltyReward = typeof loyaltyRewards.$inferSelect
+export type LoyaltyRedemption = typeof loyaltyRedemptions.$inferSelect
 export type NewCustomer = typeof customers.$inferInsert
 
 export type MarketingJourney = typeof marketingJourneys.$inferSelect

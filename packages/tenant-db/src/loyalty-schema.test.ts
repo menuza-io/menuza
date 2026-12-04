@@ -14,6 +14,8 @@ import {
 	loyaltyErasureWindow,
 	loyaltyLedger,
 	loyaltyProgram,
+	loyaltyRedemptions,
+	loyaltyRewards,
 } from './schema.ts'
 
 async function rejectsWith(promise: PromiseLike<unknown>, pattern: RegExp) {
@@ -66,6 +68,8 @@ describe('loyalty schema', () => {
 			'loyalty_erasure_window',
 			'loyalty_ledger',
 			'loyalty_program',
+			'loyalty_redemptions',
+			'loyalty_rewards',
 		])
 	})
 
@@ -295,6 +299,190 @@ describe('loyalty schema', () => {
 				/append-only/,
 			)
 			await rejectsWith(old.run(sql`DELETE FROM loyalty_ledger`), /append-only/)
+		} finally {
+			upgraded.close()
+			fs.rmSync(dir, { recursive: true, force: true })
+		}
+	})
+	it('accepts redemption ledger types and bounds a reward', async () => {
+		const row = { customerId: 'c1', points: 5, balanceAfter: 5, actor: 'u1' }
+		await db.insert(loyaltyLedger).values({
+			...row,
+			points: -5,
+			balanceAfter: 0,
+			type: 'redeem_hold',
+			source: 'reward',
+			sourceRef: 'r1',
+			idempotencyKey: 'redeem:r1:hold',
+		})
+		await db.insert(loyaltyLedger).values({
+			...row,
+			type: 'redeem_release',
+			idempotencyKey: 'redeem:r1:release',
+		})
+		for (const bad of [
+			{ pointsCost: 0 },
+			{ pointsCost: 10_000_001 },
+			{ pointsCost: 1.5 },
+		]) {
+			await rejectsWith(
+				db.insert(loyaltyRewards).values({ name: 'Free drink', ...bad }),
+				/CHECK|constraint/i,
+			)
+		}
+		for (const cost of [1, 10_000_000]) {
+			await db
+				.insert(loyaltyRewards)
+				.values({ name: `ok ${cost}`, pointsCost: cost })
+		}
+		await rejectsWith(
+			db.run(
+				sql`INSERT INTO loyalty_rewards (id, name, points_cost, status) VALUES ('x', 'n', 5, 'deleted')`,
+			),
+			/CHECK|constraint/i,
+		)
+	})
+
+	it('decides a redemption once and never deletes it outside erasure', async () => {
+		await db
+			.insert(loyaltyRewards)
+			.values({ id: 'r1', name: 'Free drink', pointsCost: 5 })
+		const base = {
+			id: 'd1',
+			customerId: 'c1',
+			rewardId: 'r1',
+			rewardName: 'Free drink',
+			points: 5,
+			initiator: 'operator' as const,
+			idempotencyKey: 'k-red-1',
+			createdBy: 'u1',
+		}
+		await db.insert(loyaltyRedemptions).values(base)
+		await rejectsWith(
+			db.insert(loyaltyRedemptions).values({ ...base, id: 'd2' }),
+			/UNIQUE|constraint/i,
+		)
+		// A row cannot start decided.
+		await rejectsWith(
+			db.insert(loyaltyRedemptions).values({
+				...base,
+				id: 'd3',
+				idempotencyKey: 'k-red-3',
+				state: 'confirmed',
+			}),
+			/starts held/,
+		)
+		await db
+			.insert(customers)
+			.values({ id: 'c2', name: 'B', phone: '+15550002' })
+		const decision = {
+			state: 'confirmed' as const,
+			decidedBy: 'u2',
+			decidedAt: 5,
+		}
+		// Nothing but the decision may change, even in an otherwise valid one.
+		for (const change of [
+			{ points: 1 },
+			{ customerId: 'c2' },
+			{ rewardName: 'Other' },
+			{ initiator: 'member' as const },
+		]) {
+			await rejectsWith(
+				db.update(loyaltyRedemptions).set({ ...decision, ...change }),
+				/decided once/,
+			)
+		}
+		// Staying held, or deciding without who and when, is refused.
+		await rejectsWith(
+			db.update(loyaltyRedemptions).set({ state: 'held', decidedBy: 'u2' }),
+			/decided once/,
+		)
+		await rejectsWith(
+			db.update(loyaltyRedemptions).set({ state: 'cancelled' }),
+			/decided once/,
+		)
+		await db
+			.update(loyaltyRedemptions)
+			.set({ state: 'confirmed', decidedBy: 'u2', decidedAt: 5 })
+		// Decided: it never moves again.
+		await rejectsWith(
+			db.update(loyaltyRedemptions).set({ state: 'cancelled' }),
+			/decided once/,
+		)
+		await rejectsWith(db.delete(loyaltyRedemptions), /never deleted/)
+		await db.insert(loyaltyErasureWindow).values({ id: 'erasing' })
+		await db.delete(loyaltyRedemptions)
+		expect(await db.select().from(loyaltyRedemptions)).toHaveLength(0)
+	})
+
+	it('refuses a reward to be removed while redemptions name it', async () => {
+		await db
+			.insert(loyaltyRewards)
+			.values({ id: 'r1', name: 'Free drink', pointsCost: 5 })
+		await db.insert(loyaltyRedemptions).values({
+			customerId: 'c1',
+			rewardId: 'r1',
+			rewardName: 'Free drink',
+			points: 5,
+			initiator: 'member',
+			idempotencyKey: 'k-red-2',
+			createdBy: 'u1',
+		})
+		await rejectsWith(db.delete(loyaltyRewards), /FOREIGN|constraint/i)
+	})
+
+	it('keeps slice 2 rows and every trigger across migration 0032', async () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tenant-db-loyalty-r-'))
+		const upgraded = createClient({ url: `file:${path.join(dir, 'up.db')}` })
+		try {
+			const pkgRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+			const copy = path.join(dir, 'drizzle')
+			fs.cpSync(path.join(pkgRoot, 'drizzle'), copy, { recursive: true })
+			const journalPath = path.join(copy, 'meta', '_journal.json')
+			const journal = JSON.parse(fs.readFileSync(journalPath, 'utf8'))
+			const entries = journal.entries as { tag: string }[]
+			fs.writeFileSync(
+				journalPath,
+				JSON.stringify({
+					...journal,
+					entries: entries.filter((e) => e.tag < '0032_loyalty_rewards'),
+				}),
+			)
+			const old = drizzle(upgraded)
+			await migrate(old, { migrationsFolder: copy })
+			await old.run(sql`PRAGMA foreign_keys = ON`)
+			await old.run(
+				sql`INSERT INTO customers (id, name, phone) VALUES ('c1', 'A', '+1555')`,
+			)
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, source, source_ref, earn_day, idempotency_key, actor) VALUES ('l1', 'c1', 'earn', 5, 5, 'shop_order', 'o1', '2026-06-01', 'k1', 'system')`,
+			)
+			fs.writeFileSync(journalPath, JSON.stringify(journal))
+			await migrate(old, { migrationsFolder: copy })
+			expect(await old.all(sql`SELECT * FROM loyalty_ledger`)).toMatchObject([
+				{
+					id: 'l1',
+					type: 'earn',
+					source: 'shop_order',
+					earn_day: '2026-06-01',
+				},
+			])
+			// The widened type CHECK is live after the upgrade.
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l3', 'c1', 'redeem_hold', -1, 4, 'redeem:x:hold', 'u')`,
+			)
+			await rejectsWith(
+				old.run(sql`UPDATE loyalty_ledger SET points = 9`),
+				/append-only/,
+			)
+			await rejectsWith(old.run(sql`DELETE FROM loyalty_ledger`), /append-only/)
+			// The one-visit-per-day index survived the rebuild too.
+			await rejectsWith(
+				old.run(
+					sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, earn_day, idempotency_key, actor) VALUES ('l2', 'c1', 'earn', 1, 6, '2026-06-01', 'k2', 'system')`,
+				),
+				/UNIQUE|constraint/i,
+			)
 		} finally {
 			upgraded.close()
 			fs.rmSync(dir, { recursive: true, force: true })

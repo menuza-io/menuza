@@ -7,8 +7,6 @@ import {
 	loyaltyProgramUpdateSchema,
 	type LoyaltyAdjustmentReason,
 	type LoyaltyEarnMethod,
-	type LoyaltyErrorCode,
-	type LoyaltyLedgerType,
 	type LoyaltyProgramStatus,
 	type LoyaltyUnitLabel,
 } from '@repo/common/loyalty'
@@ -39,6 +37,15 @@ import { WorkspacePage } from '@repo/ui/workspace'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { EmptyState } from '#app/components/empty-state.tsx'
+import {
+	ERROR_MESSAGES,
+	REASON_LABELS,
+	TYPE_LABELS,
+} from '#app/components/loyalty/loyalty-messages.ts'
+import {
+	RewardsPanel,
+	MemberRewards,
+} from '#app/components/loyalty/rewards-panel.tsx'
 import { SelectField, TextField } from '#app/components/staff/controls.tsx'
 import {
 	adjustResultSchema,
@@ -48,33 +55,8 @@ import {
 	programSchema,
 	type LedgerRow,
 	type MemberRow,
+	type RedemptionRow,
 } from '#app/utils/loyalty/loyalty-api.ts'
-
-const REASON_LABELS = {
-	goodwill: msg`Goodwill`,
-	correction: msg`Correction`,
-	promotion: msg`Promotion`,
-	other: msg`Other`,
-} as const satisfies Record<LoyaltyAdjustmentReason, unknown>
-
-const ERROR_MESSAGES = {
-	program_inactive: msg`The program is paused. Turn it on before changing balances.`,
-	insufficient_balance: msg`That would take the balance below zero.`,
-	balance_limit: msg`That would take the balance above the limit.`,
-	idempotency_conflict: msg`This change was already used for something else. Close the window and try again.`,
-	customer_not_found: msg`This customer no longer exists.`,
-	unknown_source: msg`That source of points is not set up.`,
-	source_event_not_found: msg`That event could not be found.`,
-	source_event_open: msg`That event is not finished yet.`,
-	already_welcomed: msg`This customer already received the welcome bonus.`,
-	welcome_off: msg`Set welcome bonus points above zero and save the program first.`,
-} as const satisfies Record<LoyaltyErrorCode, unknown>
-
-const TYPE_LABELS = {
-	adjustment: msg`Adjustment`,
-	earn: msg`Earned`,
-	welcome: msg`Welcome bonus`,
-} as const satisfies Record<LoyaltyLedgerType, unknown>
 
 type RuleField =
 	| 'earnPoints'
@@ -178,6 +160,8 @@ export function LoyaltyPage(props: Props) {
 	const membersLoaded = useRef(false)
 	const [listError, setListError] = useState(false)
 	const [adjusting, setAdjusting] = useState<MemberRow | null>(null)
+	// Bumped when a customer window changes holds, so the queue reloads.
+	const [queueVersion, setQueueVersion] = useState(0)
 
 	const programRequest = useRef(0)
 	const loadProgram = useCallback(async () => {
@@ -485,6 +469,14 @@ export function LoyaltyPage(props: Props) {
 				) : null}
 			</Frame>
 
+			<RewardsPanel
+				request={request}
+				canUpdate={canUpdate}
+				unitName={unitName}
+				refreshKey={queueVersion}
+				onChanged={() => void loadMembers()}
+			/>
+
 			<form
 				className="flex max-w-sm gap-2"
 				role="search"
@@ -614,7 +606,10 @@ export function LoyaltyPage(props: Props) {
 					welcomePoints={savedWelcomePoints}
 					request={request}
 					onClose={() => setAdjusting(null)}
-					onChanged={() => void loadMembers()}
+					onChanged={() => {
+						void loadMembers()
+						setQueueVersion((version) => version + 1)
+					}}
 				/>
 			) : null}
 		</WorkspacePage>
@@ -643,6 +638,7 @@ function AdjustDialog({
 	const { _ } = useLingui()
 	const [balance, setBalance] = useState(member.balance)
 	const [history, setHistory] = useState<LedgerRow[] | null>(null)
+	const [redemptions, setRedemptions] = useState<RedemptionRow[]>([])
 	const [historyError, setHistoryError] = useState(false)
 	const [points, setPoints] = useState('')
 	const [reason, setReason] = useState<LoyaltyAdjustmentReason>('goodwill')
@@ -662,6 +658,7 @@ function AdjustDialog({
 			if (!res.ok || !parsed.success) throw new Error('history')
 			if (mine !== historyRequest.current) return
 			setHistory(parsed.data.member.history)
+			setRedemptions(parsed.data.member.redemptions)
 			setBalance(parsed.data.member.balance)
 			setHistoryError(false)
 		} catch {
@@ -811,6 +808,20 @@ function AdjustDialog({
 						</DialogFooter>
 					</form>
 				) : null}
+
+				<MemberRewards
+					customerId={member.customerId}
+					balance={balance}
+					unitName={unitName}
+					canUpdate={canUpdate}
+					programOn={programOn}
+					redemptions={redemptions}
+					request={request}
+					onChanged={() => {
+						void loadHistory()
+						onChanged()
+					}}
+				/>
 
 				<section
 					aria-label={_(t`Recent changes`)}
