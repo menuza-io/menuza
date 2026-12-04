@@ -143,6 +143,11 @@
       "import": "./src/merge-tags.ts",
       "default": "./src/merge-tags.ts"
     },
+    "./loyalty": {
+      "types": "./src/loyalty.ts",
+      "import": "./src/loyalty.ts",
+      "default": "./src/loyalty.ts"
+    },
     "./print-shop": {
       "types": "./src/print-shop.ts",
       "import": "./src/print-shop.ts",

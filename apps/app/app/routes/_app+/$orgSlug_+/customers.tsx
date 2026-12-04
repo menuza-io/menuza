@@ -55,7 +55,12 @@ import {
 import { WorkspacePage, WorkspaceToolbar } from '@repo/ui/workspace'
 import { formatDistanceToNow } from 'date-fns'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useLoaderData, type LoaderFunctionArgs } from 'react-router'
+import {
+	Link,
+	useLoaderData,
+	useParams,
+	type LoaderFunctionArgs,
+} from 'react-router'
 import { EmptyState } from '#app/components/empty-state.tsx'
 import {
 	classifyEraseError,
@@ -63,6 +68,7 @@ import {
 	type EraseErrorKind,
 	matchesEraseConfirmation,
 } from '#app/utils/customers/erase-dialog.ts'
+import { loyaltyEnabled } from '#app/utils/loyalty/access.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	requireUserWithOrganizationPermission,
@@ -300,7 +306,9 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 
 	// The same permission gates both, so read-only members see no Edit action
 	// that tenant-api would refuse.
-	return { jwt, tenantApiUrl, canErase, canEdit: canErase }
+	// Loyalty (points) has its own page; the link shows only while it is on.
+	const loyalty = await loyaltyEnabled(organization.id)
+	return { jwt, tenantApiUrl, canErase, canEdit: canErase, loyalty }
 }
 
 function CustomerRow({
@@ -396,8 +404,9 @@ function CustomerRow({
 }
 
 export default function CustomersRoute() {
-	const { jwt, tenantApiUrl, canErase, canEdit } =
+	const { jwt, tenantApiUrl, canErase, canEdit, loyalty } =
 		useLoaderData<typeof loader>()
+	const { orgSlug } = useParams()
 	const [erasingCustomer, setErasingCustomer] =
 		useState<CustomerListItem | null>(null)
 	const [isErasing, setIsErasing] = useState(false)
@@ -570,6 +579,16 @@ export default function CustomersRoute() {
 			<PageHeader
 				title="Customers"
 				description="Search, filter, and update customer contact details. Data is served from your tenant region."
+				actions={
+					loyalty ? (
+						<Button
+							variant="outline"
+							render={<Link to={`/${orgSlug}/loyalty`} />}
+						>
+							<Trans>Loyalty</Trans>
+						</Button>
+					) : null
+				}
 			/>
 
 			<WorkspaceToolbar>

@@ -32,6 +32,7 @@ import { timeclockOperatorRoutes } from './routes/timeclock.ts'
 import { kioskRoutes } from './routes/kiosk.ts'
 import { laborRoutes } from './routes/labor.ts'
 import { operatorRoutes } from './routes/operator.ts'
+import { loyaltyOperatorRoutes } from './routes/operator-loyalty.ts'
 import { funnelOperatorRoutes } from './routes/operator-funnel.ts'
 import { mailboxRoutes } from './routes/mailbox.ts'
 import { provisionRoutes } from './routes/provision.ts'
@@ -207,6 +208,7 @@ export function createTenantApiApp() {
 	app.route('/operator/forms', formOperatorRoutes)
 	app.route('/operator/mailbox', mailboxRoutes)
 	app.route('/operator/funnel', funnelOperatorRoutes)
+	app.route('/operator/loyalty', loyaltyOperatorRoutes)
 	app.route('/operator/journeys', journeyOperatorRoutes)
 	app.route('/operator/calls', voiceOperatorRoutes)
 	app.route('/operator/staff', staffOperatorRoutes)

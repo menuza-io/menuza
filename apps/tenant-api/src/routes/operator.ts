@@ -90,6 +90,11 @@ export async function authenticateOperator(
 		 */
 		restrictedForms?: boolean
 		/**
+		 * Signed only by the loyalty page loader, after it checked the
+		 * `loyalty.enabled` flag. `/operator/loyalty/*` needs it.
+		 */
+		loyalty?: boolean
+		/**
 		 * Signed by App for a test send only: the operator's own address. It is
 		 * read from here, never from a request body.
 		 */

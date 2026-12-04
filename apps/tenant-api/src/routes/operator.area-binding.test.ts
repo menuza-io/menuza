@@ -238,6 +238,8 @@ describe('every /operator route refuses a token bound to another area', () => {
 		])
 	})
 
+	// Loyalty routes also need the `loyalty` claim (see operator-loyalty.test.ts),
+	// so a plain customers token reaches none of them.
 	it('a customers token reaches only the customers routes', async () => {
 		const reached = await reachedRoutes(
 			await mint({ area: 'customers', canUpdate: true, canDelete: true }),

@@ -2,6 +2,7 @@ import type * as AuthModule from '@repo/auth'
 import { userHasOrganizationPermission } from '@repo/auth'
 import { type FilterCondition } from '@repo/ui/filters'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { loyaltyEnabled } from '#app/utils/loyalty/access.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import { getOperatorTenantClient } from '#app/utils/tenant-api.server.ts'
 import { isActiveCustomerCondition, loader } from './customers.tsx'
@@ -9,6 +10,9 @@ import { isActiveCustomerCondition, loader } from './customers.tsx'
 vi.mock('@repo/auth', async (importOriginal) => ({
 	...(await importOriginal<typeof AuthModule>()),
 	userHasOrganizationPermission: vi.fn(),
+}))
+vi.mock('#app/utils/loyalty/access.server.ts', () => ({
+	loyaltyEnabled: vi.fn().mockResolvedValue(false),
 }))
 vi.mock('#app/utils/organization/loader.server.ts', () => ({
 	requireUserOrganization: vi.fn(),
@@ -116,5 +120,12 @@ describe('customers loader', () => {
 			'acme',
 			{ area: 'customers', canUpdate: false, canDelete: false },
 		)
+	})
+
+	it('shows the Loyalty link only while the flag is on', async () => {
+		vi.mocked(userHasOrganizationPermission).mockResolvedValue(true)
+		expect(await load()).toMatchObject({ loyalty: false })
+		vi.mocked(loyaltyEnabled).mockResolvedValueOnce(true)
+		expect(await load()).toMatchObject({ loyalty: true })
 	})
 })

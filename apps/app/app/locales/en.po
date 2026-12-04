@@ -1438,7 +1438,7 @@ msgstr "A call can have up to {MAX_CALL_TAGS} tags. Remove one to add another."
 #~ msgid "A call recording could not be deleted, so nothing was erased. Try again in a moment."
 #~ msgstr "A call recording could not be deleted, so nothing was erased. Try again in a moment."
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:84
+#: app/routes/_app+/$orgSlug_+/customers.tsx:90
 msgid "A call recording could not be deleted. Some voice data may already be erased; the customer's account is still there. Try again: erasing again completes it."
 msgstr "A call recording could not be deleted. Some voice data may already be erased; the customer's account is still there. Try again: erasing again completes it."
 
@@ -1910,6 +1910,7 @@ msgid "Across your organization"
 msgstr "Across your organization"
 
 #: app/components/command-menu.tsx:299
+#: app/components/loyalty/loyalty-page.tsx:278
 #: app/components/phone-agent/flow-editor/node-palette.tsx:106
 #: app/components/reports/report-schedules-screen.tsx:324
 #: app/components/roles/tenant-role-access-manager.tsx:1154
@@ -2650,6 +2651,10 @@ msgstr "Address removed"
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:2884
 msgid "Adds a noindex tag so this page stays off Google and Bing."
 msgstr ""
+
+#: app/components/loyalty/loyalty-page.tsx:300
+msgid "Adjust"
+msgstr "Adjust"
 
 #: app/routes/_app+/organizations.tsx:386
 msgid "Adjust your search query to show more."
@@ -3832,6 +3837,14 @@ msgstr ""
 msgid "Backup downloaded."
 msgstr "Backup downloaded."
 
+#: app/components/loyalty/loyalty-page.tsx:430
+msgid "Balance updated."
+msgstr "Balance updated."
+
+#: app/components/loyalty/loyalty-page.tsx:450
+msgid "Balance: <0>{balance}</0> {unitName}"
+msgstr "Balance: <0>{balance}</0> {unitName}"
+
 #: app/components/staff/schedule/recommend-dialog.tsx:156
 msgid "Base it on"
 msgstr "Base it on"
@@ -4502,7 +4515,7 @@ msgstr "Can't text that number"
 #: app/components/website/domain/records-panel.tsx:144
 #: app/components/website/form-builder-sidebar.tsx:212
 #: app/components/website/translate-provider.tsx:258
-#: app/routes/_app+/$orgSlug_+/customers.tsx:830
+#: app/routes/_app+/$orgSlug_+/customers.tsx:849
 #: app/routes/_app+/$orgSlug_+/marketing+/print.new.tsx:213
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:297
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:478
@@ -5612,6 +5625,7 @@ msgstr "Clocked out, {firstName}"
 #: app/components/chat/chat-group-settings-dialog.tsx:181
 #: app/components/hiring/job-editor.tsx:923
 #: app/components/kiosk/kiosk-chrome.tsx:255
+#: app/components/loyalty/loyalty-page.tsx:493
 #: app/components/onboarding-checklist.tsx:177
 #: app/components/phone-agent/voice-picker.tsx:559
 #: app/components/staff/kiosk-manager.tsx:792
@@ -6359,6 +6373,10 @@ msgstr "Copying…"
 msgid "Corners"
 msgstr ""
 
+#: app/components/loyalty/loyalty-page.tsx:51
+msgid "Correction"
+msgstr "Correction"
+
 #: app/components/staff/schedule/week-grid.tsx:578
 msgid "Costs are estimates from pay rates and scheduled hours. They are not payroll."
 msgstr "Costs are estimates from pay rates and scheduled hours. They are not payroll."
@@ -6414,7 +6432,7 @@ msgstr "Could not load replies."
 msgid "Could not make a PIN. Try again."
 msgstr "Could not make a PIN. Try again."
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:86
+#: app/routes/_app+/$orgSlug_+/customers.tsx:92
 msgid "Could not reach the customer data service. Check your connection and try again."
 msgstr "Could not reach the customer data service. Check your connection and try again."
 
@@ -7010,6 +7028,14 @@ msgstr ""
 #: app/components/workspace-breadcrumb.tsx:11
 msgid "Customers"
 msgstr ""
+
+#: app/components/loyalty/loyalty-page.tsx:256
+msgid "Customers appear here after they sign up on your site."
+msgstr "Customers appear here after they sign up on your site."
+
+#: app/components/loyalty/loyalty-page.tsx:246
+msgid "Customers could not be loaded."
+msgstr "Customers could not be loaded."
 
 #: app/components/settings/cards/organization/shop-card.tsx:351
 msgid "Customers pay this amount. You receive {orgSharePercent}% after the platform fee."
@@ -9041,15 +9067,15 @@ msgid "Erase caller's data"
 msgstr "Erase caller's data"
 
 #: app/components/phone-agent/call-detail-sheet.tsx:600
-#: app/routes/_app+/$orgSlug_+/customers.tsx:848
+#: app/routes/_app+/$orgSlug_+/customers.tsx:867
 msgid "Erase data"
 msgstr "Erase data"
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:776
+#: app/routes/_app+/$orgSlug_+/customers.tsx:795
 msgid "Erase this customer's data?"
 msgstr "Erase this customer's data?"
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:846
+#: app/routes/_app+/$orgSlug_+/customers.tsx:865
 msgid "Erasing..."
 msgstr "Erasing..."
 
@@ -9150,7 +9176,7 @@ msgstr "Every card is approved. This period is ready for payroll."
 msgid "Every change to a record is logged under Website, Activity."
 msgstr "Every change to a record is logged under Website, Activity."
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:788
+#: app/routes/_app+/$orgSlug_+/customers.tsx:807
 msgid "Every customer record with the same phone number is erased too."
 msgstr "Every customer record with the same phone number is erased too."
 
@@ -9836,7 +9862,7 @@ msgstr "Form settings"
 msgid "Form submissions"
 msgstr "Form submissions"
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:794
+#: app/routes/_app+/$orgSlug_+/customers.tsx:813
 msgid "Form submissions are redacted on a best-effort basis: only ones that contain the exact phone number or email address are found. Backups are not changed."
 msgstr "Form submissions are redacted on a best-effort basis: only ones that contain the exact phone number or email address are found. Backups are not changed."
 
@@ -10084,6 +10110,10 @@ msgstr "Get your agent answering calls"
 msgid "Give away {when}"
 msgstr "Give away {when}"
 
+#: app/components/loyalty/loyalty-page.tsx:173
+msgid "Give customers points and see their balances. Balances stay in your customer data region."
+msgstr "Give customers points and see their balances. Balances stay in your customer data region."
+
 #: app/components/app-sidebar.tsx:175
 #: app/components/app-sidebar.tsx:673
 #: app/components/core/feedback-modal.tsx:69
@@ -10175,6 +10205,10 @@ msgstr "Goodbye"
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:589
 msgid "Goodbye message"
 msgstr "Goodbye message"
+
+#: app/components/loyalty/loyalty-page.tsx:50
+msgid "Goodwill"
+msgstr "Goodwill"
 
 #: app/components/settings/cards/organization/site-analytics-card.tsx:120
 msgid "Google Analytics ID"
@@ -10539,9 +10573,14 @@ msgstr "Hiring…"
 
 #: app/components/billing/past-due-card.tsx:166
 #: app/components/hiring/candidate-sheet.tsx:361
+#: app/components/loyalty/loyalty-page.tsx:302
 #: app/components/staff/timesheets/card-history.tsx:133
 msgid "History"
 msgstr "History"
+
+#: app/components/loyalty/loyalty-page.tsx:511
+msgid "History could not be loaded."
+msgstr "History could not be loaded."
 
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1009
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1131
@@ -12491,6 +12530,11 @@ msgstr "Low rating"
 msgid "Low ratings"
 msgstr "Low ratings"
 
+#: app/components/loyalty/loyalty-page.tsx:171
+#: app/routes/_app+/$orgSlug_+/customers.tsx:588
+msgid "Loyalty"
+msgstr "Loyalty"
+
 #: app/components/staff/timeclock-today.tsx:309
 #: app/components/staff/timesheets/card-fields.tsx:68
 #: app/components/staff/timesheets/timesheet-table.tsx:334
@@ -13345,6 +13389,7 @@ msgstr "My support requests"
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:480
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:312
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
+#: app/components/loyalty/loyalty-page.tsx:268
 #: app/components/settings/cards/organization/email-sending-card.tsx:321
 #: app/components/settings/cards/organization/general-settings-card.tsx:89
 #: app/components/settings/cards/organization/verified-domain-card.tsx:150
@@ -13376,6 +13421,10 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:483
 msgid "Name (only you see it)"
 msgstr "Name (only you see it)"
+
+#: app/components/loyalty/loyalty-page.tsx:198
+msgid "Name for the currency"
+msgstr "Name for the currency"
 
 #: app/components/staff/kiosk-manager.tsx:566
 msgid "Name it so you can tell tablets apart, then open the pairing page on it."
@@ -13691,6 +13740,7 @@ msgstr "Newer template available"
 
 #: app/components/hiring/job-editor.tsx:417
 #: app/components/kiosk/kiosk-screens.tsx:276
+#: app/components/loyalty/loyalty-page.tsx:334
 #: app/components/website/create-page-dialog.tsx:131
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:518
 msgid "Next"
@@ -13871,6 +13921,10 @@ msgstr "No certificates yet"
 msgid "No changes recorded yet."
 msgstr "No changes recorded yet."
 
+#: app/components/loyalty/loyalty-page.tsx:517
+msgid "No changes yet."
+msgstr "No changes yet."
+
 #: app/components/note/integration-controls.tsx:366
 msgid "No channels available"
 msgstr ""
@@ -13931,6 +13985,10 @@ msgstr "No coupon"
 #: app/components/roles/tenant-role-access-manager.tsx:1128
 msgid "No custom roles created yet."
 msgstr "No custom roles created yet."
+
+#: app/components/loyalty/loyalty-page.tsx:254
+msgid "No customers found"
+msgstr "No customers found"
 
 #: app/components/social/social-calendar.tsx:269
 msgid "No date"
@@ -15116,6 +15174,7 @@ msgstr "Old path (Source)"
 msgid "Old URL (Source)"
 msgstr "Old URL (Source)"
 
+#: app/components/loyalty/loyalty-page.tsx:193
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:361
 msgid "On"
 msgstr "On"
@@ -15884,6 +15943,7 @@ msgid "OT {hours}"
 msgstr "OT {hours}"
 
 #: app/components/hiring/job-labels.ts:46
+#: app/components/loyalty/loyalty-page.tsx:53
 #: app/components/phone-agent/vertical-labels.ts:18
 #: app/components/staff/onboarding/onboarding-labels.ts:52
 msgid "Other"
@@ -16038,6 +16098,10 @@ msgstr "Ownership: {ownership}"
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1047
 msgid "Page"
 msgstr ""
+
+#: app/components/loyalty/loyalty-page.tsx:324
+msgid "Page {page} of {lastPage}"
+msgstr "Page {page} of {lastPage}"
 
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:706
 msgid "Page actions"
@@ -16262,6 +16326,7 @@ msgstr ""
 msgid "paused"
 msgstr ""
 
+#: app/components/loyalty/loyalty-page.tsx:192
 #: app/components/phone-agent/phone-number-dialogs.tsx:136
 #: app/components/reports/report-schedules-screen.tsx:376
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:61
@@ -16565,6 +16630,7 @@ msgid "Personal invite link"
 msgstr ""
 
 #: app/components/hiring/candidate-parts.tsx:70
+#: app/components/loyalty/loyalty-page.tsx:271
 #: app/components/staff/details-tab.tsx:208
 #: app/components/staff/review-rows.tsx:96
 #: app/components/staff/review-rows.tsx:104
@@ -17055,9 +17121,21 @@ msgstr ""
 msgid "Point your own domain at Sites with a CNAME record. SSL is provisioned automatically when Cloudflare for SaaS is configured."
 msgstr ""
 
+#: app/components/loyalty/loyalty-page.tsx:165
+msgid "points"
+msgstr "points"
+
+#: app/components/loyalty/loyalty-page.tsx:203
+msgid "Points"
+msgstr "Points"
+
 #: app/components/website/domain/domain-ui.tsx:216
 msgid "Points elsewhere"
 msgstr "Points elsewhere"
+
+#: app/components/loyalty/loyalty-page.tsx:469
+msgid "Points to add or remove"
+msgstr "Points to add or remove"
 
 #: app/components/phone-agent/vertical-labels.ts:40
 msgid "Policies"
@@ -17267,6 +17345,7 @@ msgstr ""
 msgid "Preview of the first days"
 msgstr "Preview of the first days"
 
+#: app/components/loyalty/loyalty-page.tsx:321
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:507
 msgid "Previous"
 msgstr "Previous"
@@ -17460,6 +17539,14 @@ msgstr ""
 msgid "Profile Settings"
 msgstr ""
 
+#: app/components/loyalty/loyalty-page.tsx:187
+msgid "Program"
+msgstr "Program"
+
+#: app/components/loyalty/loyalty-page.tsx:157
+msgid "Program saved."
+msgstr "Program saved."
+
 #: app/components/media-library/photo-studio-dialog.tsx:775
 msgid "Progress"
 msgstr "Progress"
@@ -17467,6 +17554,10 @@ msgstr "Progress"
 #: app/components/settings/cards/organization/integrations-card.tsx:22
 msgid "Project management"
 msgstr "Project management"
+
+#: app/components/loyalty/loyalty-page.tsx:52
+msgid "Promotion"
+msgstr "Promotion"
 
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:427
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:570
@@ -17822,6 +17913,7 @@ msgstr "Reading page details"
 msgid "Ready"
 msgstr "Ready"
 
+#: app/components/loyalty/loyalty-page.tsx:476
 #: app/components/staff/positions-tab.tsx:848
 #: app/components/staff/timesheets/reason-field.tsx:36
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.rehire.tsx:96
@@ -17853,6 +17945,11 @@ msgstr "Recent"
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:242
 msgid "Recent campaigns"
 msgstr ""
+
+#: app/components/loyalty/loyalty-page.tsx:503
+#: app/components/loyalty/loyalty-page.tsx:507
+msgid "Recent changes"
+msgstr "Recent changes"
 
 #: app/components/settings/cards/organization/shop-card.tsx:418
 msgid "Recent orders"
@@ -19199,6 +19296,7 @@ msgstr ""
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/components/chat/chat-message.tsx:222
 #: app/components/dashboard/dashboard-options-menu.tsx:153
+#: app/components/loyalty/loyalty-page.tsx:209
 #: app/components/note/comment-input.tsx:192
 #: app/components/organization-members.tsx:134
 #: app/components/save-bar.tsx:346
@@ -19273,6 +19371,10 @@ msgstr "Save card"
 #: app/routes/mock-payments+/stripe.checkout.$sessionId.tsx:141
 msgid "Save card for later charges"
 msgstr "Save card for later charges"
+
+#: app/components/loyalty/loyalty-page.tsx:496
+msgid "Save change"
+msgstr "Save change"
 
 #: app/components/hiring/interview-dialog.tsx:285
 #: app/components/phone-agent/training-rules-section.tsx:645
@@ -19654,6 +19756,7 @@ msgid "Seamless white backdrop, soft even light"
 msgstr "Seamless white backdrop, soft even light"
 
 #: app/components/app-sidebar.tsx:232
+#: app/components/loyalty/loyalty-page.tsx:237
 #: app/components/website/domain/buy-card.tsx:317
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:305
 msgid "Search"
@@ -19679,6 +19782,10 @@ msgstr "Search by name"
 msgid "Search by name or email..."
 msgstr ""
 
+#: app/components/loyalty/loyalty-page.tsx:231
+msgid "Search by name or phone"
+msgstr "Search by name or phone"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns._index.tsx:108
 msgid "Search campaigns..."
 msgstr ""
@@ -19698,6 +19805,10 @@ msgstr "Search Console is not connected."
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:240
 msgid "Search Console reported warnings for your sitemap."
 msgstr "Search Console reported warnings for your sitemap."
+
+#: app/components/loyalty/loyalty-page.tsx:230
+msgid "Search customers"
+msgstr "Search customers"
 
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:283
 msgid "Search engine verification"
@@ -21340,6 +21451,14 @@ msgstr "Standing application"
 msgid "Star"
 msgstr "Star"
 
+#: app/components/loyalty/loyalty-page.tsx:165
+msgid "stars"
+msgstr "stars"
+
+#: app/components/loyalty/loyalty-page.tsx:204
+msgid "Stars"
+msgstr "Stars"
+
 #: app/components/staff/timesheets/card-fields.tsx:322
 msgid "Start"
 msgstr "Start"
@@ -22623,6 +22742,14 @@ msgstr "That week so far"
 msgid "That would change email records, so we stopped."
 msgstr "That would change email records, so we stopped."
 
+#: app/components/loyalty/loyalty-page.tsx:59
+msgid "That would take the balance above the limit."
+msgstr "That would take the balance above the limit."
+
+#: app/components/loyalty/loyalty-page.tsx:58
+msgid "That would take the balance below zero."
+msgstr "That would take the balance below zero."
+
 #: app/components/dashboard/share-dashboard-dialog.tsx:264
 msgid "The access could not be changed. Please try again."
 msgstr "The access could not be changed. Please try again."
@@ -22767,6 +22894,11 @@ msgstr "The card on file was declined. Update your card now so you do not lose t
 msgid "The card was declined. Update your payment method, then try again."
 msgstr "The card was declined. Update your payment method, then try again."
 
+#: app/components/loyalty/loyalty-page.tsx:426
+#: app/components/loyalty/loyalty-page.tsx:438
+msgid "The change could not be saved. Try again."
+msgstr "The change could not be saved. Try again."
+
 #: app/components/hiring/job-editor.tsx:794
 msgid "The closing date has passed. Choose a new one."
 msgstr "The closing date has passed. Choose a new one."
@@ -22815,7 +22947,7 @@ msgstr "The current PIN stops working right away. You will see the new one once.
 #~ msgid "The customer could not be erased. Nothing was changed."
 #~ msgstr "The customer could not be erased. Nothing was changed."
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:87
+#: app/routes/_app+/$orgSlug_+/customers.tsx:93
 msgid "The customer could not be erased. Try again; erasing again is safe."
 msgstr "The customer could not be erased. Try again; erasing again is safe."
 
@@ -22823,7 +22955,7 @@ msgstr "The customer could not be erased. Try again; erasing again is safe."
 #~ msgid "The customer data service is unavailable. Nothing was erased; try again later."
 #~ msgstr "The customer data service is unavailable. Nothing was erased; try again later."
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:85
+#: app/routes/_app+/$orgSlug_+/customers.tsx:91
 msgid "The customer data service is unavailable. Try again later; erasing again is safe."
 msgstr "The customer data service is unavailable. Try again later; erasing again is safe."
 
@@ -23211,6 +23343,22 @@ msgstr "The price is too high for us"
 #: app/components/print/artwork-labels.ts:18
 msgid "The print file could not be made. Try again shortly."
 msgstr "The print file could not be made. Try again shortly."
+
+#: app/components/loyalty/loyalty-page.tsx:117
+msgid "The program could not be loaded."
+msgstr "The program could not be loaded."
+
+#: app/components/loyalty/loyalty-page.tsx:159
+msgid "The program could not be saved. Try again."
+msgstr "The program could not be saved. Try again."
+
+#: app/components/loyalty/loyalty-page.tsx:57
+msgid "The program is paused. Turn it on before changing balances."
+msgstr "The program is paused. Turn it on before changing balances."
+
+#: app/components/loyalty/loyalty-page.tsx:462
+msgid "The program is paused. Turn it on to change balances."
+msgstr "The program is paused. Turn it on to change balances."
 
 #: app/components/print/print-order-labels.ts:50
 msgid "The QR codes could not be checked right now. Try again in a minute."
@@ -23804,6 +23952,10 @@ msgstr "This card is not locked."
 msgid "This card is still open. Add the end time first."
 msgstr "This card is still open. Add the end time first."
 
+#: app/components/loyalty/loyalty-page.tsx:60
+msgid "This change was already used for something else. Close the window and try again."
+msgstr "This change was already used for something else. Close the window and try again."
+
 #: app/utils/staffing/onboarding-errors.ts:18
 msgid "This checklist was already added for them."
 msgstr "This checklist was already added for them."
@@ -23824,9 +23976,13 @@ msgstr "This code expired. Make a new one."
 msgid "This coupon block needs a coupon. Choose one, or remove the block."
 msgstr "This coupon block needs a coupon. Choose one, or remove the block."
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:530
+#: app/routes/_app+/$orgSlug_+/customers.tsx:539
 msgid "this customer"
 msgstr "this customer"
+
+#: app/components/loyalty/loyalty-page.tsx:61
+msgid "This customer no longer exists."
+msgstr "This customer no longer exists."
 
 #: app/routes/_app+/$orgSlug_+/dashboards+/$dashboardId.tsx:226
 msgid "This dashboard does not exist or you do not have access to it."
@@ -24048,7 +24204,7 @@ msgstr "This period"
 msgid "This period has more cards than we can add up here. Narrow the filters."
 msgstr "This period has more cards than we can add up here. Narrow the filters."
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:779
+#: app/routes/_app+/$orgSlug_+/customers.tsx:798
 msgid "This permanently deletes the account, login sessions, subscriptions, saved cards, journeys, messages and phone calls for {erasingLabel}. Orders stay for your records, without a link to the person. This cannot be undone."
 msgstr "This permanently deletes the account, login sessions, subscriptions, saved cards, journeys, messages and phone calls for {erasingLabel}. Orders stay for your records, without a link to the person. This cannot be undone."
 
@@ -24985,6 +25141,7 @@ msgstr ""
 #: app/components/chat/chat-view.tsx:680
 #: app/components/hiring/applicants-page.tsx:406
 #: app/components/hiring/candidate-sheet.tsx:113
+#: app/components/loyalty/loyalty-page.tsx:248
 #: app/components/mailbox/calls-tab.tsx:289
 #: app/components/media-library/photo-studio-dialog.tsx:946
 #: app/components/my-schedule/my-schedule-page.tsx:197
@@ -25184,7 +25341,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:805
+#: app/routes/_app+/$orgSlug_+/customers.tsx:824
 msgid "Type {eraseTargets} to confirm"
 msgstr "Type {eraseTargets} to confirm"
 
@@ -25741,6 +25898,10 @@ msgstr "Use a full link that starts with https://"
 #: app/components/media-library/photo-studio-dialog.tsx:415
 msgid "Use a JPEG, PNG, or WebP photo up to 10 MB."
 msgstr "Use a JPEG, PNG, or WebP photo up to 10 MB."
+
+#: app/components/loyalty/loyalty-page.tsx:470
+msgid "Use a minus sign to remove, for example -10."
+msgstr "Use a minus sign to remove, for example -10."
 
 #: app/components/hiring/job-editor.tsx:450
 msgid "Use a number like 18 or 18.50."
@@ -27624,7 +27785,7 @@ msgstr "You are clocked out."
 msgid "You are covered during our beta phase. No billing required at this time."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/customers.tsx:83
+#: app/routes/_app+/$orgSlug_+/customers.tsx:89
 msgid "You are not allowed to erase customer data."
 msgstr "You are not allowed to erase customer data."
 

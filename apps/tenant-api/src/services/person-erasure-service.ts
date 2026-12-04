@@ -6,6 +6,9 @@ import {
 	getTenantDbOrgId,
 	journeyRuns,
 	journeyStepExecutions,
+	loyaltyAccounts,
+	loyaltyErasureWindow,
+	loyaltyLedger,
 	marketingMessages,
 	marketingTriggerEmissions,
 	personErasureLog,
@@ -370,7 +373,20 @@ export async function erasePerson(
 
 			// Deleted explicitly, not only by FK cascade, so a missing foreign-key
 			// pragma can never leave a token, subscription or journey behind.
+			// The ledger is append-only (trigger); this marker, which exists only
+			// inside this transaction, is what lets its delete trigger pass.
+			await tx
+				.insert(loyaltyErasureWindow)
+				.values({ id: 'erasing' })
+				.onConflictDoNothing()
 			await forEachInChunks(customerIds, async (chunk) => {
+				// Points: the ledger and the running balance belong to the person.
+				await tx
+					.delete(loyaltyLedger)
+					.where(inArray(loyaltyLedger.customerId, chunk))
+				await tx
+					.delete(loyaltyAccounts)
+					.where(inArray(loyaltyAccounts.customerId, chunk))
 				await tx
 					.delete(marketingMessages)
 					.where(inArray(marketingMessages.customerId, chunk))
@@ -403,6 +419,8 @@ export async function erasePerson(
 				await eraseArchivedRows(tx, chunk)
 				await tx.delete(customers).where(inArray(customers.id, chunk))
 			})
+
+			await tx.delete(loyaltyErasureWindow)
 
 			// Send-code rate-limit rows hold an HMAC of the phone number.
 			await eraseSmsSendEvents(tx, identity.phones)

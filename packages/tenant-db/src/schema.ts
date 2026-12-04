@@ -6,6 +6,7 @@ import {
 	uniqueIndex,
 	primaryKey,
 	real,
+	check,
 } from 'drizzle-orm/sqlite-core'
 import { sql, relations } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
@@ -2984,9 +2985,120 @@ export const hiringEventsRelations = relations(hiringEvents, ({ one }) => ({
 }))
 
 // ==========================================
+// LOYALTY (points). One program per organization and one points balance per
+// customer, kept in the regional database with the customer. The ledger is
+// the record: every change to a balance is one row, and the balance in
+// `loyalty_accounts` is only the running total of those rows, written in the
+// same transaction (the CHECK keeps it from going below zero). Slice 1 has
+// manual adjustments only; earning, rewards, tiers and expiry add ledger
+// types later. Person erasure deletes a customer's account and ledger.
+// ==========================================
+export const LOYALTY_PROGRAM_STATUS_VALUES = ['paused', 'active'] as const
+export const LOYALTY_UNIT_LABEL_VALUES = ['points', 'stars'] as const
+export const LOYALTY_LEDGER_TYPE_VALUES = ['adjustment'] as const
+export const LOYALTY_ADJUSTMENT_REASON_VALUES = [
+	'goodwill',
+	'correction',
+	'promotion',
+	'other',
+] as const
+
+export const loyaltyProgram = sqliteTable(
+	'loyalty_program',
+	{
+		// A singleton: the one row has the id `default`.
+		id: text('id').primaryKey().default('default'),
+		status: text('status', { enum: [...LOYALTY_PROGRAM_STATUS_VALUES] })
+			.notNull()
+			.default('paused'),
+		unitLabel: text('unit_label', { enum: [...LOYALTY_UNIT_LABEL_VALUES] })
+			.notNull()
+			.default('points'),
+		updatedAt: integer('updated_at').notNull().default(nowMs),
+		// Control-plane user id of the operator who last changed it.
+		updatedBy: text('updated_by'),
+	},
+	(table) => [
+		check('chk_loyalty_program_singleton', sql`${table.id} = 'default'`),
+		check(
+			'chk_loyalty_program_status',
+			sql`${table.status} IN ('paused', 'active')`,
+		),
+		check(
+			'chk_loyalty_program_unit',
+			sql`${table.unitLabel} IN ('points', 'stars')`,
+		),
+	],
+)
+
+export const loyaltyAccounts = sqliteTable(
+	'loyalty_accounts',
+	{
+		customerId: text('customer_id')
+			.primaryKey()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		balance: integer('balance').notNull().default(0),
+		// Everything ever added; never reduced by spending or removals.
+		lifetimeEarned: integer('lifetime_earned').notNull().default(0),
+		updatedAt: integer('updated_at').notNull().default(nowMs),
+	},
+	(table) => [
+		check('chk_loyalty_accounts_balance', sql`${table.balance} >= 0`),
+		check('chk_loyalty_accounts_lifetime', sql`${table.lifetimeEarned} >= 0`),
+		index('idx_loyalty_accounts_balance').on(table.balance),
+	],
+)
+
+export const loyaltyLedger = sqliteTable(
+	'loyalty_ledger',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		customerId: text('customer_id')
+			.notNull()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		type: text('type', { enum: [...LOYALTY_LEDGER_TYPE_VALUES] }).notNull(),
+		// Signed: positive adds, negative removes. Never zero.
+		points: integer('points').notNull(),
+		// The balance after this row, so a statement needs no replay.
+		balanceAfter: integer('balance_after').notNull(),
+		// A code, never free text (so no person data can end up here).
+		reason: text('reason', { enum: [...LOYALTY_ADJUSTMENT_REASON_VALUES] }),
+		// Client-chosen; a repeat of the same key is the same change.
+		idempotencyKey: text('idempotency_key').notNull(),
+		// Control-plane user id of the operator.
+		actor: text('actor').notNull(),
+		createdAt: integer('created_at').notNull().default(nowMs),
+	},
+	(table) => [
+		check('chk_loyalty_ledger_points', sql`${table.points} <> 0`),
+		check('chk_loyalty_ledger_balance_after', sql`${table.balanceAfter} >= 0`),
+		check('chk_loyalty_ledger_type', sql`${table.type} IN ('adjustment')`),
+		uniqueIndex('uq_loyalty_ledger_idempotency').on(table.idempotencyKey),
+		index('idx_loyalty_ledger_customer').on(
+			table.customerId,
+			table.createdAt,
+			table.id,
+		),
+	],
+)
+
+// Person erasure is the only way a ledger row is ever deleted. It inserts one
+// marker row here, deletes the person's ledger rows, and removes the marker, all
+// in one transaction; the `loyalty_ledger_no_delete` trigger lets a delete
+// through only while a marker exists. Nothing else writes this table.
+export const loyaltyErasureWindow = sqliteTable('loyalty_erasure_window', {
+	id: text('id').primaryKey(),
+})
+
+// ==========================================
 // 12. INFERRED TYPES
 // ==========================================
 export type Customer = typeof customers.$inferSelect
+export type LoyaltyProgram = typeof loyaltyProgram.$inferSelect
+export type LoyaltyAccount = typeof loyaltyAccounts.$inferSelect
+export type LoyaltyLedgerEntry = typeof loyaltyLedger.$inferSelect
 export type NewCustomer = typeof customers.$inferInsert
 
 export type MarketingJourney = typeof marketingJourneys.$inferSelect
