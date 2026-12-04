@@ -22,12 +22,12 @@ msgid "(Expired)"
 msgstr "(منتهي الصلاحية)"
 
 #. placeholder {0}: data.messageText?.length || 0
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:410
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:418
 msgid "{0} / 1600 chars"
 msgstr "{0} / 1600 حرف"
 
 #. placeholder {0}: emailBlocks.length
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:332
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:340
 msgid "{0} blocks · rendered in your website branding"
 msgstr "{0} كتل · مُعرَّضة بعلامة موقعك التجارية"
 
@@ -144,11 +144,11 @@ msgstr "{userCount} مستخدم"
 #. placeholder {0}: data.field === 'phoneVerified' ? 'Verification Status' : conditionFieldLabel(data.field || 'email')
 #. placeholder {1}: data.field === 'phoneVerified' ? ' is ' : data.operator === 'equals' ? ' equals ' : data.operator === 'not_equals' ? ' does not equal ' : ' contains '
 #. placeholder {2}: data.field === 'phoneVerified' ? data.value === 'true' ? 'Verified' : 'Not Verified' : data.value || '...'
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:549
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:557
 msgid "• If Customer {0}{1}<0>{2}</0> → <1>True branch</1>"
 msgstr "• إذا كان العميل {0}{1}<0>{2}</0> → <1>فرع صحيح</1>"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:575
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:583
 msgid "• Otherwise → <0>False branch</0>"
 msgstr "• وإلا → <0>فرع خاطئ</0>"
 
@@ -179,7 +179,7 @@ msgstr "<0>{0}</0> {1} <1>\"{2}\"</1>"
 msgid "<p>Hi {{name}},</p><p>Check out our latest update.</p>"
 msgstr "<p>مرحباً {{name}}،</p><p>اطّلع على آخر تحديثاتنا.</p>"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:352
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:360
 msgid "<p>Hi {{name}},</p><p>Welcome to our service!</p>"
 msgstr "<p>مرحباً {{name}}،</p><p>مرحباً بك في خدمتنا!</p>"
 
@@ -768,7 +768,7 @@ msgstr "العودة إلى البثّات"
 msgid "Back to feedback and support"
 msgstr "العودة إلى الملاحظات والدعم"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:107
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:108
 msgid "Back to nodes"
 msgstr "العودة إلى العُقد"
 
@@ -911,7 +911,7 @@ msgstr "البثّات"
 msgid "Broadcasts and automations for tenant operators."
 msgstr "البثّات والأتمتة لمشغّلي المستأجرين."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:337
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:345
 msgid "Build a branded HTML email with blocks."
 msgstr "أنشئ بريدًا HTML بعلامتك التجارية باستخدام الكتل."
 
@@ -1147,7 +1147,7 @@ msgstr "فرع شرطي"
 msgid "Condition comparison field is required."
 msgstr "حقل مقارنة الشرط مطلوب."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:504
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:512
 msgid "Condition Logic"
 msgstr "منطق الشرط"
 
@@ -1167,7 +1167,7 @@ msgstr "تغييرات الإعداد"
 msgid "Configuration"
 msgstr "الإعداد"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:133
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:134
 msgid "Configuration required"
 msgstr "الإعداد مطلوب"
 
@@ -1219,7 +1219,7 @@ msgstr "الاتصالات"
 msgid "contains"
 msgstr "يحتوي على"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:523
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:531
 msgid "Contains (Partial Match)"
 msgstr "يحتوي (تطابق جزئي)"
 
@@ -1337,7 +1337,7 @@ msgstr "المستخدمون المسجلون حالياً"
 msgid "Custom Event"
 msgstr "حدث مخصص"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:188
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:196
 msgid "Custom Event Name"
 msgstr "اسم الحدث المخصص"
 
@@ -1362,7 +1362,7 @@ msgstr "هاتف <0>العميل</0> {0}<1>موثّق</1>"
 msgid "Customer app"
 msgstr "تطبيق العميل"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:443
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:451
 msgid "Customer Attribute"
 msgstr "سمة العميل"
 
@@ -1407,9 +1407,13 @@ msgstr "التاريخ"
 msgid "days"
 msgstr "أيام"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:247
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:255
 msgid "Days"
 msgstr "أيام"
+
+#: ../../packages/marketing-workflow/src/birthday-trigger-settings.tsx:34
+msgid "Days before the birthday"
+msgstr "عدد الأيام قبل عيد الميلاد"
 
 #: app/components/sso-user-management.tsx:302
 msgid "Deactivate"
@@ -1456,8 +1460,8 @@ msgstr "حذف مفتاح ذاكرة التخزين المؤقت"
 msgid "Delete connection"
 msgstr "حذف الاتصال"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:122
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:123
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:124
 msgid "Delete node"
 msgstr "حذف العقدة"
 
@@ -1485,7 +1489,7 @@ msgstr "وصف ما يمكن لهذا الدور فعله..."
 msgid "Description"
 msgstr "الوصف"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:309
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:317
 msgid "Design email"
 msgstr "تصميم البريد"
 
@@ -1544,7 +1548,7 @@ msgstr "إرسال بريد إلكتروني مخصص مع وسوم الدمج"
 msgid "Dispatch text message with merge tags"
 msgstr "إرسال رسالة نصية مع وسوم الدمج"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:520
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:528
 msgid "Does Not Equal"
 msgstr "لا يساوي"
 
@@ -1573,15 +1577,19 @@ msgstr "حد تغيّر السعر (%)"
 msgid "Duplicate"
 msgstr "تكرار"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:209
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:217
 msgid "Duration"
 msgstr "المدة"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:535
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:543
 msgid "e.g. @gmail.com"
 msgstr "مثال: @gmail.com"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:192
+#: ../../packages/marketing-workflow/src/birthday-trigger-settings.tsx:61
+msgid "e.g. America/New_York"
+msgstr "مثال: America/New_York"
+
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:200
 msgid "e.g. checkout_abandoned, tier_upgraded"
 msgstr "مثال: checkout_abandoned, tier_upgraded"
 
@@ -1597,7 +1605,7 @@ msgstr "مثل: إنشاء، قراءة، موافقة، نشر"
 msgid "e.g. cust_123"
 msgstr "مثال: cust_123"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:287
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:295
 msgid "e.g. Sarah from Marketing"
 msgstr "مثال: سارة من التسويق"
 
@@ -1605,7 +1613,7 @@ msgstr "مثال: سارة من التسويق"
 #~ msgid "e.g. VIP, lead-hot, subscriber"
 #~ msgstr "مثال: VIP, lead-hot, subscriber"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:275
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:283
 msgid "e.g. Welcome {{firstName}}!"
 msgstr "مثال: مرحبًا {{firstName}}!"
 
@@ -1637,7 +1645,7 @@ msgstr "يُطبع كل منتج ومقاس قابل للشحن لدى مورّ�
 msgid "Edit"
 msgstr "تحرير"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:307
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:315
 msgid "Edit design"
 msgstr "تعديل التصميم"
 
@@ -1675,7 +1683,7 @@ msgstr "بريد إلكتروني"
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:463
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:471
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:309
 msgid "Email Address"
 msgstr "عنوان البريد الإلكتروني"
@@ -1684,15 +1692,15 @@ msgstr "عنوان البريد الإلكتروني"
 msgid "Email body content is required."
 msgstr "محتوى نص البريد الإلكتروني مطلوب."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:296
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:380
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:304
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:388
 #: ../../packages/marketing/src/components/campaign-form.tsx:235
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
 msgstr "تصميم البريد"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:346
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:354
 msgid "Email HTML Body"
 msgstr "نص HTML للبريد الإلكتروني"
 
@@ -1876,7 +1884,7 @@ msgstr "كل خط مخصص رفعه عضو، ومن أكّد أنه يملك ت�
 msgid "Every request an owner sent from the billing page, with the reason they gave. A request cancels nothing by itself: it takes effect at the end of the billing period, and you act on it here by hand."
 msgstr "كل طلب أرسله مالك من صفحة الفوترة مع السبب الذي ذكره. لا يلغي الطلب شيئًا بذاته: يسري عند نهاية فترة الفوترة، وتتصرف بناءً عليه هنا يدويًا."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:517
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:525
 msgid "Exactly Equals"
 msgstr "يساوي تماماً"
 
@@ -2085,7 +2093,7 @@ msgstr "من"
 msgid "From"
 msgstr "من"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:283
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:291
 msgid "From Name (Optional)"
 msgstr "اسم المرسل (اختياري)"
 
@@ -2162,7 +2170,7 @@ msgstr "محجوز: حُذفت المؤسسة السابقة بينما كان �
 msgid "Hi {{name}}, Check out our latest update."
 msgstr "مرحباً {{name}}، اطّلع على آخر تحديثاتنا."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:367
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:375
 msgid "Hi {{name}}, Welcome to our service!"
 msgstr "مرحباً {{name}}، مرحباً بك في خدمتنا!"
 
@@ -2174,7 +2182,7 @@ msgstr "مرحباً {{name}}، تحديث حسابك جاهز!"
 msgid "Hi {{name}}, your Epic Startup account is ready."
 msgstr "مرحباً {{name}}، حسابك في Epic Startup جاهز."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:418
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:426
 msgid "Hi {{name}}, your order has been confirmed!"
 msgstr "مرحباً {{name}}، تم تأكيد طلبك!"
 
@@ -2210,7 +2218,7 @@ msgstr "التخزين الساخن: {hotStorageDays} يوم"
 msgid "hours"
 msgstr "ساعات"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:244
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:252
 msgid "Hours"
 msgstr "ساعات"
 
@@ -2371,7 +2379,7 @@ msgstr "معلومات IP"
 msgid "is"
 msgstr "هو"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:492
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:500
 msgid "Is Verified (True)"
 msgstr "موثّق (صحيح)"
 
@@ -2705,7 +2713,7 @@ msgstr "الحد الأدنى للإصدار"
 msgid "minutes"
 msgstr "دقائق"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:241
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:249
 msgid "Minutes"
 msgstr "دقائق"
 
@@ -2742,7 +2750,7 @@ msgstr "انقل كل المطاعم التي يتولاها أحد أعضاء �
 msgid "N/A"
 msgstr "غير متاح"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:472
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:480
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:312
 #: app/routes/_admin+/roles+/$roleId.tsx:569
 #: app/routes/_admin+/roles+/$roleId.tsx:802
@@ -3029,7 +3037,7 @@ msgstr "غير مقبولة: {missingKey} الإصدار {missingVersion}"
 msgid "Not Set"
 msgstr "غير محدد"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:495
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:503
 msgid "Not Verified (False)"
 msgstr "غير موثّق (خاطئ)"
 
@@ -3385,7 +3393,7 @@ msgstr "الملاحظات الشخصية + المؤسسة"
 msgid "Phone number"
 msgstr "رقم الهاتف"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:466
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:474
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:310
 msgid "Phone Number"
 msgstr "رقم الهاتف"
@@ -3395,7 +3403,7 @@ msgstr "رقم الهاتف"
 msgid "Phone numbers"
 msgstr "أرقام الهاتف"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:469
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:477
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:311
 msgid "Phone Verification Status"
 msgstr "حالة توثيق الهاتف"
@@ -3434,7 +3442,7 @@ msgstr "PKCE مفعل"
 msgid "Placed"
 msgstr "تاريخ الطلب"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:362
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:370
 msgid "Plaintext Fallback (Optional)"
 msgstr "نص عادي احتياطي (اختياري)"
 
@@ -3783,7 +3791,7 @@ msgstr "إزالة"
 msgid "Remove block"
 msgstr "إزالة الكتلة"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:326
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:334
 msgid "Remove design"
 msgstr "إزالة التصميم"
 
@@ -4019,7 +4027,7 @@ msgstr "الأدوار المراد نقلها (دون تحديد يُنقل ا�
 msgid "Routed to"
 msgstr "موجّه إلى"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:546
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:554
 msgid "Routing Logic:"
 msgstr "منطق التوجيه:"
 
@@ -4270,7 +4278,7 @@ msgstr "اعرف ما إذا كان رمز تسجيل الدخول قد أُرس
 msgid "Select access level"
 msgstr "اختر مستوى الوصول"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:459
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:467
 msgid "Select attribute"
 msgstr "اختر السمة"
 
@@ -4282,7 +4290,7 @@ msgstr "اختر الجمهور"
 msgid "Select flag type"
 msgstr "اختر نوع المؤشر"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:513
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:521
 msgid "Select operator"
 msgstr "اختر العامل"
 
@@ -4291,15 +4299,15 @@ msgstr "اختر العامل"
 msgid "Select role type"
 msgstr "اختر نوع الدور"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:488
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:496
 msgid "Select status"
 msgstr "اختر الحالة"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:158
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:159
 msgid "Select trigger type"
 msgstr "اختر نوع المحفّز"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:179
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:180
 msgid "Select which event initiates this automated journey."
 msgstr "اختر الحدث الذي يبدأ هذه الرحلة المؤتمتة."
 
@@ -4480,7 +4488,7 @@ msgstr "رسالة نصية"
 msgid "SMS message exceeds 1600 characters maximum."
 msgstr "تتجاوز الرسالة النصية الحد الأقصى 1600 حرفاً."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:398
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:406
 msgid "SMS Message Text"
 msgstr "نص الرسالة النصية"
 
@@ -4488,7 +4496,7 @@ msgstr "نص الرسالة النصية"
 msgid "SMS message text is required."
 msgstr "نص الرسالة النصية مطلوب."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:430
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:438
 msgid "SMS messages over 160 characters will be segmented according to standard GSM telecommunication protocols."
 msgstr "ستُقسَّم الرسائل النصية التي تتجاوز 160 حرفاً وفق بروتوكولات GSM الاتصالية القياسية."
 
@@ -4672,7 +4680,7 @@ msgstr "النمط"
 msgid "Subject"
 msgstr "الموضوع"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:271
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:279
 msgid "Subject Line"
 msgstr "سطر الموضوع"
 
@@ -4806,7 +4814,7 @@ msgstr "الجمهور المستهدف"
 #~ msgid "Target Tag Name"
 #~ msgstr "اسم الوسم المستهدف"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:531
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:539
 msgid "Target Value"
 msgstr "القيمة المستهدفة"
 
@@ -4928,7 +4936,7 @@ msgstr "خصم القسيمة متوقف أو مؤرشف أو محذوف. است
 
 #. placeholder {0}: data.duration || 1
 #. placeholder {1}: delayUnitLabel(data.unit || 'hours')
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:258
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:266
 msgid "The execution engine will durably sleep for {0} {1} before continuing to the next node."
 msgstr "سينتظر محرك التنفيذ لمدة {0} {1} قبل الانتقال إلى العقدة التالية."
 
@@ -5129,6 +5137,10 @@ msgstr "تأخير زمني"
 msgid "Time Delay"
 msgstr "تأخير زمني"
 
+#: ../../packages/marketing-workflow/src/birthday-trigger-settings.tsx:57
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
 #: app/components/organization-tabs.tsx:33
 #: app/routes/_admin+/organizations+/$organizationId_+/timeline.tsx:139
 msgid "Timeline"
@@ -5234,7 +5246,7 @@ msgstr "تشغيل تنفيذ اختباري لمعرّف عميل محدد."
 msgid "Trigger Event"
 msgstr "حدث المحفّز"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:149
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:150
 msgid "Trigger Event Type"
 msgstr "نوع حدث المحفّز"
 
@@ -5287,8 +5299,8 @@ msgstr "إزالة من القائمة السوداء"
 msgid "Unedited boilerplate text detected in email body."
 msgstr "تم اكتشاف نص قالب غير معدَّل في نص البريد الإلكتروني."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:228
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:237
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:236
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:245
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -5466,7 +5478,7 @@ msgstr "المورد، {item}"
 msgid "Vendors were cancelled for this order: refund it instead of retrying."
 msgstr "أُلغيت طلبات الموردين لهذا الطلب: استرده بدلًا من إعادة المحاولة."
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:481
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:489
 msgid "Verification Status"
 msgstr "حالة التوثيق"
 
@@ -5591,7 +5603,7 @@ msgstr "النشرة الأسبوعية"
 msgid "weeks"
 msgstr "أسابيع"
 
-#: ../../packages/marketing-workflow/src/node-inspector.tsx:250
+#: ../../packages/marketing-workflow/src/node-inspector.tsx:258
 msgid "Weeks"
 msgstr "أسابيع"
 

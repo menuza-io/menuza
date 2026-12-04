@@ -199,6 +199,16 @@ describe('birthday journeys', () => {
 		expect(evaluateAndSpawnTriggers).not.toHaveBeenCalled()
 	})
 
+	it('runs in UTC when the stored time zone is blank', async () => {
+		await db
+			.update(marketingJourneys)
+			.set({ triggerConfig: { daysBefore: 7, timeZone: '' } })
+		await guest('03-10', '+15550000001')
+		expect(await runBirthdayJourneys(ORG, { now: TEN_AM })).toEqual({
+			started: 1,
+		})
+	})
+
 	it('ignores paused journeys', async () => {
 		await guest('03-10', '+15550000001')
 		await db.update(marketingJourneys).set({ status: 'paused' })

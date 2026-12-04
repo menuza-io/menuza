@@ -18,6 +18,7 @@ import {
 import { Textarea } from '@repo/ui/textarea'
 import { type Node } from '@xyflow/react'
 import { useState, type ReactNode } from 'react'
+import { BirthdayTriggerSettings } from './birthday-trigger-settings.tsx'
 import { type DelayUnit } from './types.ts'
 import { useWorkflowConfig } from './workflow-config.tsx'
 import { useWorkflowUiLabels } from './workflow-labels.ts'
@@ -181,6 +182,13 @@ export function NodeInspector({
 									</Trans>
 								</p>
 							</div>
+
+							{data.triggerType === 'birthday_coming_up' && (
+								<BirthdayTriggerSettings
+									config={(data.config || {}) as Record<string, unknown>}
+									onChange={handleConfigChange}
+								/>
+							)}
 
 							{data.triggerType === 'custom_event' && (
 								<div className="space-y-1.5">

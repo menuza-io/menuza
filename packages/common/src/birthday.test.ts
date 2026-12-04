@@ -5,7 +5,49 @@ import {
 	candidateBirthMonthDays,
 	parseBirthMonthDay,
 	toBirthMonthDay,
+	validateBirthdayTriggerConfig,
 } from './birthday.ts'
+
+describe('validateBirthdayTriggerConfig', () => {
+	const ok = (z: string) => z === 'UTC' || z === 'Asia/Riyadh'
+	it('accepts defaults and valid values and keeps other keys', () => {
+		expect(validateBirthdayTriggerConfig({}, ok)).toEqual({
+			ok: true,
+			config: {},
+		})
+		expect(
+			validateBirthdayTriggerConfig(
+				{ daysBefore: 0, timeZone: 'Asia/Riyadh', x: 1 },
+				ok,
+			),
+		).toEqual({
+			ok: true,
+			config: { daysBefore: 0, timeZone: 'Asia/Riyadh', x: 1 },
+		})
+	})
+	it('treats a cleared time zone as not set', () => {
+		for (const blank of ['', '   ']) {
+			expect(
+				validateBirthdayTriggerConfig({ daysBefore: 3, timeZone: blank }, ok),
+			).toEqual({ ok: true, config: { daysBefore: 3 } })
+		}
+	})
+	it('refuses bad days and zones without echoing them', () => {
+		for (const d of [-1, 61, 1.5, '7', null]) {
+			expect(validateBirthdayTriggerConfig({ daysBefore: d }, ok)).toEqual({
+				ok: false,
+				error: 'invalid_days_before',
+			})
+		}
+		expect(
+			validateBirthdayTriggerConfig({ timeZone: 'Mars/Base' }, ok),
+		).toEqual({ ok: false, error: 'invalid_time_zone' })
+		expect(validateBirthdayTriggerConfig({ timeZone: 5 }, ok)).toEqual({
+			ok: false,
+			error: 'invalid_time_zone',
+		})
+	})
+})
 
 describe('birthday', () => {
 	it('accepts real month-days only, including 29 February', () => {
