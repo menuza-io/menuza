@@ -22,7 +22,7 @@ msgstr "{orgName} هي الآن مؤسستك الافتراضية"
 msgid "+{0} more organizations"
 msgstr "+{0} مؤسسات أخرى"
 
-#: components/app-update-prompt.tsx:54
+#: components/app-update-prompt.tsx:57
 msgid "A new version of the app is available."
 msgstr "يتوفر إصدار جديد من التطبيق."
 
@@ -30,11 +30,11 @@ msgstr "يتوفر إصدار جديد من التطبيق."
 msgid "ABC123"
 msgstr "ABC123"
 
-#: app/(dashboard)/settings/index.tsx:125
+#: app/(dashboard)/settings/index.tsx:215
 msgid "About"
 msgstr "حول"
 
-#: app/(dashboard)/settings/index.tsx:97
+#: app/(dashboard)/settings/index.tsx:166
 msgid "Account"
 msgstr "الحساب"
 
@@ -63,6 +63,10 @@ msgstr "إضافة مؤسسة"
 msgid "Add Organization"
 msgstr "إضافة مؤسسة"
 
+#: app/(dashboard)/settings/index.tsx:97
+msgid "Allow notifications for this app in your phone settings, then try again."
+msgstr "اسمح بالإشعارات لهذا التطبيق من إعدادات هاتفك ثم حاول مرة أخرى."
+
 #: app/(auth)/sign-up.tsx:271
 #: app/(auth)/verify-code.tsx:276
 msgid "Already have an account?"
@@ -72,11 +76,11 @@ msgstr "لديك حساب بالفعل؟"
 msgid "and"
 msgstr "و"
 
-#: app/(dashboard)/settings/index.tsx:119
+#: app/(dashboard)/settings/index.tsx:188
 msgid "App"
 msgstr "التطبيق"
 
-#: app/(dashboard)/settings/index.tsx:51
+#: app/(dashboard)/settings/index.tsx:120
 msgid "Are you sure you want to sign out?"
 msgstr "هل أنت متأكد من تسجيل الخروج؟"
 
@@ -112,7 +116,8 @@ msgstr "بالتسجيل، أنت توافق على"
 
 #: app/(dashboard)/create-organization.tsx:222
 #: app/(dashboard)/organizations.tsx:35
-#: app/(dashboard)/settings/index.tsx:52
+#: app/(dashboard)/settings/index.tsx:99
+#: app/(dashboard)/settings/index.tsx:121
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -146,6 +151,14 @@ msgstr "المتابعة باستخدام GitHub"
 #: components/ui/social-button.tsx:54
 msgid "Continue with Google"
 msgstr "المتابعة باستخدام Google"
+
+#: app/(dashboard)/settings/index.tsx:79
+msgid "Could not turn off notifications. Check your connection and try again."
+msgstr "تعذّر إيقاف الإشعارات. تحقق من اتصالك وحاول مرة أخرى."
+
+#: app/(dashboard)/settings/index.tsx:109
+msgid "Could not turn on notifications. Check your connection and try again."
+msgstr "تعذّر تشغيل الإشعارات. تحقق من اتصالك وحاول مرة أخرى."
 
 #: app/(auth)/sign-in.tsx:335
 msgid "Create account"
@@ -193,7 +206,7 @@ msgid "Don't have an account?"
 msgstr "ليس لديك حساب؟"
 
 #: app/(dashboard)/index.tsx:99
-#: app/(dashboard)/settings/index.tsx:103
+#: app/(dashboard)/settings/index.tsx:172
 msgid "Edit Profile"
 msgstr "تعديل الملف الشخصي"
 
@@ -238,7 +251,7 @@ msgstr "أدخل كلمة المرور"
 msgid "Enter your username"
 msgstr "أدخل اسم المستخدم"
 
-#: app/(dashboard)/settings/index.tsx:127
+#: app/(dashboard)/settings/index.tsx:217
 msgid "Epic Stack Mobile"
 msgstr "Epic Stack Mobile"
 
@@ -338,6 +351,15 @@ msgstr "لم يتم توفير عنوان بريد إلكتروني للتحقق
 msgid "No organizations found"
 msgstr "لم يتم العثور على مؤسسات"
 
+#: app/(dashboard)/settings/index.tsx:96
+#: app/(dashboard)/settings/index.tsx:108
+msgid "Notifications are off"
+msgstr "الإشعارات متوقفة"
+
+#: app/(dashboard)/settings/index.tsx:78
+msgid "Notifications are still on"
+msgstr "الإشعارات لا تزال قيد التشغيل"
+
 #: app/(auth)/sign-in.tsx:133
 #: app/(auth)/sign-up.tsx:84
 #: app/(dashboard)/create-organization.tsx:93
@@ -347,6 +369,10 @@ msgstr "لم يتم العثور على مؤسسات"
 #: app/(dashboard)/settings/security.tsx:57
 msgid "OK"
 msgstr "موافق"
+
+#: app/(dashboard)/settings/index.tsx:101
+msgid "Open Settings"
+msgstr "فتح الإعدادات"
 
 #: components/organization-switcher.tsx:68
 msgid "Opens organization switcher"
@@ -428,6 +454,11 @@ msgstr "سياسة الخصوصية"
 msgid "Profile updated successfully"
 msgstr "تم تحديث الملف الشخصي بنجاح"
 
+#: app/(dashboard)/settings/index.tsx:201
+#: app/(dashboard)/settings/index.tsx:209
+msgid "Push notifications"
+msgstr "الإشعارات الفورية"
+
 #: app/(dashboard)/index.tsx:79
 msgid "Quick Actions"
 msgstr "إجراءات سريعة"
@@ -460,7 +491,7 @@ msgstr "إعادة إرسال رسالة التحقق بعد {secondsLeft} ثا�
 msgid "Reset your password"
 msgstr "إعادة تعيين كلمة المرور"
 
-#: app/(dashboard)/settings/index.tsx:109
+#: app/(dashboard)/settings/index.tsx:178
 msgid "Security"
 msgstr "الأمان"
 
@@ -530,9 +561,9 @@ msgstr "تسجيل الدخول"
 msgid "Sign in with your social account or username"
 msgstr "سجل الدخول باستخدام حسابك الاجتماعي أو اسم المستخدم"
 
-#: app/(dashboard)/settings/index.tsx:51
-#: app/(dashboard)/settings/index.tsx:54
-#: app/(dashboard)/settings/index.tsx:139
+#: app/(dashboard)/settings/index.tsx:120
+#: app/(dashboard)/settings/index.tsx:123
+#: app/(dashboard)/settings/index.tsx:229
 msgid "Sign Out"
 msgstr "تسجيل الخروج"
 
@@ -631,7 +662,7 @@ msgid "Two-factor authentication setup will be available soon."
 msgstr "سيتوفر إعداد المصادقة الثنائية قريباً."
 
 #: components/app-update-prompt.tsx:42
-#: components/app-update-prompt.tsx:57
+#: components/app-update-prompt.tsx:60
 msgid "Update"
 msgstr "تحديث"
 
@@ -683,7 +714,7 @@ msgstr "جارٍ التحقق من بريدك الإلكتروني..."
 msgid "Verifying..."
 msgstr "جاري التحقق..."
 
-#: app/(dashboard)/settings/index.tsx:127
+#: app/(dashboard)/settings/index.tsx:217
 msgid "Version 1.0.0"
 msgstr "الإصدار 1.0.0"
 

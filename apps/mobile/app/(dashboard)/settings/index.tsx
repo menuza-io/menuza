@@ -1,10 +1,24 @@
 import { Ionicons } from '@expo/vector-icons'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { router } from 'expo-router'
-import React from 'react'
-import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import {
+	View,
+	Text,
+	ScrollView,
+	TouchableOpacity,
+	Alert,
+	Linking,
+	Switch,
+} from 'react-native'
 import { Screen, Card, Divider } from '../../../components/ui'
 import { useAuth } from '../../../lib/auth/hooks/use-auth'
+import {
+	isPushEnabled,
+	registerForPush,
+	setPushPreference,
+	unregisterPush,
+} from '../../../lib/push/push-service'
 
 interface SettingsItemProps {
 	icon: keyof typeof Ionicons.glyphMap
@@ -46,6 +60,61 @@ function SettingsItem({
 export default function SettingsScreen() {
 	const { t } = useLingui()
 	const { user, logout } = useAuth()
+
+	const [pushOn, setPushOn] = useState(false)
+	const [pushBusy, setPushBusy] = useState(false)
+	useEffect(() => {
+		void isPushEnabled().then(setPushOn)
+	}, [])
+
+	const togglePush = async (next: boolean) => {
+		if (pushBusy) return
+		setPushBusy(true)
+		try {
+			if (!next) {
+				if (!(await unregisterPush())) {
+					// Still registered: keep the switch on so the member can retry.
+					Alert.alert(
+						t`Notifications are still on`,
+						t`Could not turn off notifications. Check your connection and try again.`,
+					)
+					return
+				}
+				await setPushPreference(false)
+				setPushOn(false)
+				return
+			}
+			const result = await registerForPush()
+			if (result === 'registered') {
+				await setPushPreference(true)
+				setPushOn(true)
+				return
+			}
+			setPushOn(false)
+			if (result === 'denied') {
+				Alert.alert(
+					t`Notifications are off`,
+					t`Allow notifications for this app in your phone settings, then try again.`,
+					[
+						{ text: t`Cancel`, style: 'cancel' },
+						{
+							text: t`Open Settings`,
+							onPress: () => void Linking.openSettings(),
+						},
+					],
+				)
+			} else {
+				Alert.alert(
+					t`Notifications are off`,
+					t`Could not turn on notifications. Check your connection and try again.`,
+				)
+			}
+		} catch {
+			setPushOn(false)
+		} finally {
+			setPushBusy(false)
+		}
+	}
 
 	const handleLogout = () => {
 		Alert.alert(t`Sign Out`, t`Are you sure you want to sign out?`, [
@@ -120,6 +189,27 @@ export default function SettingsScreen() {
 						</Text>
 					</View>
 					<View className="px-4">
+						<View className="flex-row items-center py-3">
+							<Ionicons
+								name="notifications-outline"
+								size={22}
+								color="#888"
+								accessibilityElementsHidden
+								importantForAccessibility="no"
+							/>
+							<Text className="text-foreground ml-3 flex-1 text-base">
+								<Trans>Push notifications</Trans>
+							</Text>
+							<Switch
+								value={pushOn}
+								onValueChange={(next) => void togglePush(next)}
+								disabled={pushBusy}
+								accessibilityRole="switch"
+								accessibilityState={{ checked: pushOn, busy: pushBusy }}
+								accessibilityLabel={t`Push notifications`}
+							/>
+						</View>
+						<Divider />
 						<SettingsItem
 							icon="information-circle-outline"
 							label={t`About`}

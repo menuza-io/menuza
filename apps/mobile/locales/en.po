@@ -22,7 +22,7 @@ msgstr "{orgName} is now your default organization"
 msgid "+{0} more organizations"
 msgstr "+{0} more organizations"
 
-#: components/app-update-prompt.tsx:54
+#: components/app-update-prompt.tsx:57
 msgid "A new version of the app is available."
 msgstr "A new version of the app is available."
 
@@ -30,11 +30,11 @@ msgstr "A new version of the app is available."
 msgid "ABC123"
 msgstr "ABC123"
 
-#: app/(dashboard)/settings/index.tsx:125
+#: app/(dashboard)/settings/index.tsx:215
 msgid "About"
 msgstr "About"
 
-#: app/(dashboard)/settings/index.tsx:97
+#: app/(dashboard)/settings/index.tsx:166
 msgid "Account"
 msgstr "Account"
 
@@ -63,6 +63,10 @@ msgstr "Add organization"
 msgid "Add Organization"
 msgstr "Add Organization"
 
+#: app/(dashboard)/settings/index.tsx:97
+msgid "Allow notifications for this app in your phone settings, then try again."
+msgstr "Allow notifications for this app in your phone settings, then try again."
+
 #: app/(auth)/sign-up.tsx:271
 #: app/(auth)/verify-code.tsx:276
 msgid "Already have an account?"
@@ -72,11 +76,11 @@ msgstr "Already have an account?"
 msgid "and"
 msgstr "and"
 
-#: app/(dashboard)/settings/index.tsx:119
+#: app/(dashboard)/settings/index.tsx:188
 msgid "App"
 msgstr "App"
 
-#: app/(dashboard)/settings/index.tsx:51
+#: app/(dashboard)/settings/index.tsx:120
 msgid "Are you sure you want to sign out?"
 msgstr "Are you sure you want to sign out?"
 
@@ -112,7 +116,8 @@ msgstr "By signing up, you agree to our"
 
 #: app/(dashboard)/create-organization.tsx:222
 #: app/(dashboard)/organizations.tsx:35
-#: app/(dashboard)/settings/index.tsx:52
+#: app/(dashboard)/settings/index.tsx:99
+#: app/(dashboard)/settings/index.tsx:121
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -146,6 +151,14 @@ msgstr "Continue with GitHub"
 #: components/ui/social-button.tsx:54
 msgid "Continue with Google"
 msgstr "Continue with Google"
+
+#: app/(dashboard)/settings/index.tsx:79
+msgid "Could not turn off notifications. Check your connection and try again."
+msgstr "Could not turn off notifications. Check your connection and try again."
+
+#: app/(dashboard)/settings/index.tsx:109
+msgid "Could not turn on notifications. Check your connection and try again."
+msgstr "Could not turn on notifications. Check your connection and try again."
 
 #: app/(auth)/sign-in.tsx:335
 msgid "Create account"
@@ -193,7 +206,7 @@ msgid "Don't have an account?"
 msgstr "Don't have an account?"
 
 #: app/(dashboard)/index.tsx:99
-#: app/(dashboard)/settings/index.tsx:103
+#: app/(dashboard)/settings/index.tsx:172
 msgid "Edit Profile"
 msgstr "Edit Profile"
 
@@ -238,7 +251,7 @@ msgstr "Enter your password"
 msgid "Enter your username"
 msgstr "Enter your username"
 
-#: app/(dashboard)/settings/index.tsx:127
+#: app/(dashboard)/settings/index.tsx:217
 msgid "Epic Stack Mobile"
 msgstr "Epic Stack Mobile"
 
@@ -338,6 +351,15 @@ msgstr "No email address provided for verification."
 msgid "No organizations found"
 msgstr "No organizations found"
 
+#: app/(dashboard)/settings/index.tsx:96
+#: app/(dashboard)/settings/index.tsx:108
+msgid "Notifications are off"
+msgstr "Notifications are off"
+
+#: app/(dashboard)/settings/index.tsx:78
+msgid "Notifications are still on"
+msgstr "Notifications are still on"
+
 #: app/(auth)/sign-in.tsx:133
 #: app/(auth)/sign-up.tsx:84
 #: app/(dashboard)/create-organization.tsx:93
@@ -347,6 +369,10 @@ msgstr "No organizations found"
 #: app/(dashboard)/settings/security.tsx:57
 msgid "OK"
 msgstr "OK"
+
+#: app/(dashboard)/settings/index.tsx:101
+msgid "Open Settings"
+msgstr "Open Settings"
 
 #: components/organization-switcher.tsx:68
 msgid "Opens organization switcher"
@@ -428,6 +454,11 @@ msgstr "Privacy Policy"
 msgid "Profile updated successfully"
 msgstr "Profile updated successfully"
 
+#: app/(dashboard)/settings/index.tsx:201
+#: app/(dashboard)/settings/index.tsx:209
+msgid "Push notifications"
+msgstr "Push notifications"
+
 #: app/(dashboard)/index.tsx:79
 msgid "Quick Actions"
 msgstr "Quick Actions"
@@ -460,7 +491,7 @@ msgstr "Resend verification email in {secondsLeft}s"
 msgid "Reset your password"
 msgstr "Reset your password"
 
-#: app/(dashboard)/settings/index.tsx:109
+#: app/(dashboard)/settings/index.tsx:178
 msgid "Security"
 msgstr "Security"
 
@@ -530,9 +561,9 @@ msgstr "Sign In"
 msgid "Sign in with your social account or username"
 msgstr "Sign in with your social account or username"
 
-#: app/(dashboard)/settings/index.tsx:51
-#: app/(dashboard)/settings/index.tsx:54
-#: app/(dashboard)/settings/index.tsx:139
+#: app/(dashboard)/settings/index.tsx:120
+#: app/(dashboard)/settings/index.tsx:123
+#: app/(dashboard)/settings/index.tsx:229
 msgid "Sign Out"
 msgstr "Sign Out"
 
@@ -631,7 +662,7 @@ msgid "Two-factor authentication setup will be available soon."
 msgstr "Two-factor authentication setup will be available soon."
 
 #: components/app-update-prompt.tsx:42
-#: components/app-update-prompt.tsx:57
+#: components/app-update-prompt.tsx:60
 msgid "Update"
 msgstr "Update"
 
@@ -683,7 +714,7 @@ msgstr "Verifying your email..."
 msgid "Verifying..."
 msgstr "Verifying..."
 
-#: app/(dashboard)/settings/index.tsx:127
+#: app/(dashboard)/settings/index.tsx:217
 msgid "Version 1.0.0"
 msgstr "Version 1.0.0"
 

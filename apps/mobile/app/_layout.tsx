@@ -7,8 +7,16 @@ import React, { useEffect } from 'react'
 import { AppUpdatePrompt } from '../components/app-update-prompt'
 import { AuthGuard } from '../components/auth-guard'
 import { AuthProvider } from '../lib/auth/auth-context'
+import { useAuth } from '../lib/auth/hooks/use-auth'
 import { I18nProvider } from '../lib/i18n'
 import { handleDeepLink } from '../lib/navigation'
+import { usePushNotifications } from '../lib/push/use-push-notifications'
+
+function PushNotifications() {
+	const { isAuthenticated } = useAuth()
+	usePushNotifications(isAuthenticated)
+	return null
+}
 
 export default function RootLayout() {
 	useEffect(() => {
@@ -88,6 +96,7 @@ export default function RootLayout() {
 
 				{/* Auth guard handles protected route logic */}
 				<AuthGuard />
+				<PushNotifications />
 
 				{/* Update banner, or a blocking screen below the minimum version */}
 				<AppUpdatePrompt />

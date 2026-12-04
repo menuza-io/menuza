@@ -640,6 +640,43 @@ export class JWTAuthApi {
 	}
 
 	/**
+	 * Registers this phone for operator push (POST /api/push/devices).
+	 */
+	async registerPushDevice(body: {
+		token: string
+		platform: 'ios' | 'android'
+		locale?: string
+		deviceName?: string
+		appVersion?: string
+	}): Promise<ApiResponse<{ deviceId: string }>> {
+		try {
+			return await this.httpClient.post<{ deviceId: string }>(
+				'/api/push/devices',
+				body,
+			)
+		} catch (error) {
+			return this.handleError(error as Error)
+		}
+	}
+
+	/**
+	 * Removes a push registration by its opaque device id (not the push token,
+	 * which would end up in access logs). The route also takes it as a query
+	 * parameter, which survives proxies that drop DELETE bodies.
+	 */
+	async removePushDevice(
+		deviceId: string,
+	): Promise<ApiResponse<{ removed: boolean }>> {
+		try {
+			return await this.httpClient.delete<{ removed: boolean }>(
+				`/api/push/devices?${new URLSearchParams({ deviceId }).toString()}`,
+			)
+		} catch (error) {
+			return this.handleError(error as Error)
+		}
+	}
+
+	/**
 	 * Gets the current HTTP client configuration
 	 */
 	getConfig(): JWTAuthApiConfig {
