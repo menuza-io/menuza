@@ -37,6 +37,18 @@ function mint(claims: Record<string, unknown> = {}, orgId = ORG_A) {
 		.sign(new TextEncoder().encode(secret))
 }
 
+const PROGRAM = {
+	status: 'active',
+	unitLabel: 'stars',
+	earnMethod: 'spend',
+	earnPoints: 1,
+	earnPerMinor: 100,
+	currency: 'USD',
+	minimumSpendMinor: 0,
+	timeZone: 'UTC',
+	welcomePoints: 0,
+}
+
 describe('operator loyalty routes', () => {
 	let tempDir: string
 	let app: Hono
@@ -102,10 +114,10 @@ describe('operator loyalty routes', () => {
 		fs.rmSync(tempDir, { recursive: true, force: true })
 	})
 
-	async function activate() {
+	async function activate(changes: Record<string, unknown> = {}) {
 		const res = await call('PUT', '/program', writer, {
-			status: 'active',
-			unitLabel: 'stars',
+			...PROGRAM,
+			...changes,
 		})
 		expect(res.status).toBe(200)
 	}
@@ -150,8 +162,7 @@ describe('operator loyalty routes', () => {
 		expect((await call('GET', '/program', reader)).status).toBe(200)
 		expect((await call('GET', '/members', reader)).status).toBe(200)
 		const put = await call('PUT', '/program', reader, {
-			status: 'active',
-			unitLabel: 'points',
+			...PROGRAM,
 		})
 		expect(put.status).toBe(403)
 		expect((await adjust('c1', 5, 'key-00001', reader)).status).toBe(403)

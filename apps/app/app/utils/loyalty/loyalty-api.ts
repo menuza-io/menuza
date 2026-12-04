@@ -1,6 +1,8 @@
 import {
 	LOYALTY_ADJUSTMENT_REASONS,
+	LOYALTY_EARN_METHODS,
 	LOYALTY_ERROR_CODES,
+	LOYALTY_LEDGER_TYPES,
 	LOYALTY_PROGRAM_STATUSES,
 	LOYALTY_UNIT_LABELS,
 } from '@repo/common/loyalty'
@@ -11,6 +13,13 @@ export const programSchema = z.object({
 	program: z.object({
 		status: z.enum(LOYALTY_PROGRAM_STATUSES),
 		unitLabel: z.enum(LOYALTY_UNIT_LABELS),
+		earnMethod: z.enum(LOYALTY_EARN_METHODS),
+		earnPoints: z.number(),
+		earnPerMinor: z.number(),
+		currency: z.string().nullable(),
+		minimumSpendMinor: z.number(),
+		timeZone: z.string(),
+		welcomePoints: z.number(),
 		updatedAt: z.number().nullable(),
 	}),
 })
@@ -34,7 +43,9 @@ const ledgerRow = z.object({
 	id: z.string(),
 	points: z.number(),
 	balanceAfter: z.number(),
+	type: z.enum(LOYALTY_LEDGER_TYPES),
 	reason: z.enum(LOYALTY_ADJUSTMENT_REASONS).nullable(),
+	source: z.string().nullable(),
 	createdAt: z.number(),
 })
 

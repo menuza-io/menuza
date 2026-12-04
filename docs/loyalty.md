@@ -1,8 +1,9 @@
 # Loyalty (points)
 
-Status: slice 1 of a staged backport. Behind the `loyalty.enabled` flag (default
-off). What exists today is the points ledger with manual adjustments. Earning
-rules, rewards, tiers, expiry, referrals and promotions are later slices (see
+Status: slices 1 and 2 of a staged backport. Behind the `loyalty.enabled` flag
+(default off). What exists today is the points ledger with manual adjustments,
+earning rules, a generic earn-event source registry and a welcome bonus.
+Rewards, tiers, expiry, referrals and promotions are later slices (see
 [Slices](#slices)).
 
 ## What it does
@@ -15,16 +16,21 @@ rules, rewards, tiers, expiry, referrals and promotions are later slices (see
   sees the customer's recent changes. This is the page at `/:orgSlug/loyalty`;
   the Customers page links to it while the flag is on.
 
+- One earning rule per program (slice 2): points by amount spent, or a flat
+  amount per visit, plus an optional one-time welcome bonus. Points from events
+  arrive only when a vertical registers a source (see
+  [Earning and sources](#earning-and-sources)).
+
 ## Data and residency
 
 Balances belong to a customer, so they follow customer data
 ([tenant-data-residency.md](./tenant-data-residency.md)):
 
-| Where         | What                                                                                                                         |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger` (`packages/tenant-db/src/schema.ts`, migration `0029`)     |
-| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                   |
-| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them |
+| Where         | What                                                                                                                              |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger` (`packages/tenant-db/src/schema.ts`, migrations `0029`, `0031`) |
+| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                        |
+| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them      |
 
 The ledger holds a customer id, a signed integer, the balance after, a reason
 **code** (never free text), an idempotency key and the operator's control-plane
@@ -52,6 +58,76 @@ handled.
   the loser's transaction rolls back and re-reads the first result.
 - `lifetime_earned` only grows (positive adjustments); removals never reduce it.
 
+## Earning and sources
+
+The program row holds the rule (`earn_method`, `earn_points`, `earn_per_minor`,
+`currency`, `minimum_spend_minor`, `time_zone`) and `welcome_points`. All
+amounts are integers; money is in minor units.
+
+- **spend**: `earn_points` per `earn_per_minor` of qualifying spend, rounded
+  down once per event, at least `minimum_spend_minor`. Needs a currency; an
+  event in another currency never earns. One event earns at most 100,000.
+- **visit**: `earn_points` per qualifying event, at most one per customer per
+  local day in `time_zone`. A partial unique index on `(customer_id, earn_day)`
+  makes that a fact of the database, not only of the service.
+- **Welcome bonus**: `welcome_points` (0 is off), given once per customer
+  (`welcome:<customerId>` idempotency key). It is paid together with the first
+  event that earns, in the same transaction, or by an operator with
+  `POST /members/:customerId/welcome` ("Give the welcome bonus" in the customer
+  window). Neither pays twice.
+- **Ledger types**: `adjustment`, `earn`, `welcome`. An earn row carries the
+  source type and an opaque `source_ref` (ids only, never a name); the actor is
+  `system`. Migration `0031` rebuilt the table to widen the type CHECK and
+  recreated the append-only triggers (`loyalty-schema.test.ts` migrates slice 1
+  data through it).
+
+### Source registry
+
+The template keeps no purchases of its own, so by default nothing earns by
+itself. A vertical registers one source per kind of finished event, once at
+startup, like `registerOrderSource` does for Staff:
+
+```ts
+registerLoyaltyEarnSource({
+	type: 'shop_order', // /^[a-z][a-z0-9_]{1,31}$/
+	async read(db, sourceRef) {
+		// Return the facts of one event, or null if it does not exist.
+		return { customerId, occurredAt, amountMinor, currency, state }
+	},
+})
+```
+
+(`apps/tenant-api/src/services/loyalty-earn-sources.ts`.) `state` is `open`
+(answer 409, nothing written), `completed` or `cancelled` (skipped). The
+vertical then calls `earnFromSource(db, { source, sourceRef, now })` when an
+event finishes; an operator can re-check one event with `POST /earn`.
+
+- The source is **re-read** on every call. The request names only the source and
+  reference; an amount or customer in the body is ignored.
+- Idempotency key `earn:<source>:<ref>`. A repeat returns the first result
+  (`replayed: true`) even if the source has changed since, so a late refund or
+  cancellation never rewrites an award. Reversal on refund is not part of this
+  slice.
+- A skipped event writes nothing and says why (`program_inactive`,
+  `no_customer`, `currency_mismatch`, `below_minimum`, `already_visited_today`,
+  `cancelled`); `no_customer` also covers a customer erased after the event.
+- **No clawback yet.** An earn is not reversed when its source event is later
+  refunded or cancelled (a replay deliberately ignores later source changes). A
+  vertical must not assume refunds are handled; a `reversal` ledger type is
+  planned. Use a manual adjustment meanwhile.
+- **Skips leave no trace and re-checks are retroactive.** A skipped event writes
+  nothing, so an operator re-check after the rule changes can earn it later.
+- A replayed earn reports the welcome bonus that the first call paid.
+- A stored time zone the runtime does not know falls back to UTC for the visit
+  day; an event with a non-finite time is skipped (`invalid_event`).
+- Registering a source type twice throws unless `{ replace: true }` is passed.
+- `POST /earn` and `/welcome` need `canUpdate` but have no per-organization rate
+  limit of their own; an integration should call `earnFromSource` in process.
+- An earn that would push the balance over 10,000,000 is refused with
+  `409 balance_limit`, like an adjustment.
+- Keep business-type words out of the core: `loyalty-vocabulary.test.ts` scans
+  the loyalty service files and the operator route.
+
 ## Access
 
 - Flag: `loyalty.enabled` (`@repo/common/loyalty`), checked by the page loader.
@@ -67,23 +143,26 @@ handled.
 
 ## API (tenant-api, `/operator/loyalty`)
 
-| Route                              | Needs     | Purpose                                   |
-| ---------------------------------- | --------- | ----------------------------------------- |
-| `GET /program`                     | token     | State and currency label                  |
-| `PUT /program`                     | canUpdate | Save state and currency label             |
-| `GET /members?search=&page=`       | token     | Customers with balances, 25 per page      |
-| `GET /members/:customerId`         | token     | One customer, balance and last 50 changes |
-| `POST /members/:customerId/adjust` | canUpdate | Add or remove points (idempotent)         |
+| Route                               | Needs     | Purpose                                   |
+| ----------------------------------- | --------- | ----------------------------------------- |
+| `GET /program`                      | token     | State and currency label                  |
+| `PUT /program`                      | canUpdate | Save state, label, earning rule, welcome  |
+| `GET /members?search=&page=`        | token     | Customers with balances, 25 per page      |
+| `GET /members/:customerId`          | token     | One customer, balance and last 50 changes |
+| `POST /members/:customerId/adjust`  | canUpdate | Add or remove points (idempotent)         |
+| `POST /members/:customerId/welcome` | canUpdate | Give the welcome bonus, once              |
+| `GET /earn/sources`                 | token     | Registered source types                   |
+| `POST /earn`                        | canUpdate | Re-check one event `{source, sourceRef}`  |
 
 Search matches name or phone as a literal substring (`%` and `_` are escaped).
 Nothing here uses `inArray` over data-sized input (bound-parameter guard).
 
 ## Slices
 
-1. **Points ledger and manual adjustments** (this slice).
-2. Earning rules and a generic earn event: a source registry like
-   `registerOrderSource`, so a vertical (not this template) reports qualifying
-   purchases. Welcome bonus.
+1. **Points ledger and manual adjustments** (done).
+2. **Earning rules, a generic earn-event source registry and a welcome bonus**
+   (this slice). Refund reversal, tier multipliers and promotions come with the
+   slices that need them.
 3. Rewards catalog and redemption (hold, confirm, cancel) with member approval.
 4. Customer-facing wallet: Sites block and the customer app, browser-direct.
 5. Tiers (rolling window, multipliers) and points expiry (tick-driven, advance
@@ -93,4 +172,4 @@ Nothing here uses `inArray` over data-sized input (bound-parameter guard).
 
 Deliberately not backported: anything tied to orders, menus, kitchens or
 coupons. This template has none of those, so a vertical registers its own source
-in slice 2 instead of the core knowing about them.
+through the registry instead of the core knowing about them.

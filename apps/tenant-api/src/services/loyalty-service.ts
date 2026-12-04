@@ -1,13 +1,16 @@
 import {
+	earnedPoints,
+	localDay,
 	LOYALTY_HISTORY_LIMIT,
 	LOYALTY_MAX_BALANCE,
+	LOYALTY_MAX_EVENT_MINOR,
+	type LoyaltyLedgerType,
+	type LoyaltySkipReason,
 	type LoyaltyAdjustmentReason,
 	type LoyaltyErrorCode,
 	type LoyaltyLedgerRow,
 	type LoyaltyMemberRow,
-	type LoyaltyProgramStatus,
 	type LoyaltyProgramView,
-	type LoyaltyUnitLabel,
 } from '@repo/common/loyalty'
 import {
 	customers,
@@ -19,10 +22,12 @@ import {
 } from '@repo/tenant-db'
 import { and, count, desc, eq, or, sql } from 'drizzle-orm'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
+import { getLoyaltyEarnSource } from './loyalty-earn-sources.ts'
 
 /**
- * Loyalty points, slice 1: one program per organization and a points ledger
- * with manual adjustments. Regional data: balances belong to a customer, so
+ * Loyalty points, slices 1 and 2: one program per organization, a points
+ * ledger with manual adjustments, earning from events a registered source
+ * reports, and a one-time welcome bonus. Regional data: balances belong to a customer, so
  * they live in the tenant database next to the customer and never reach the
  * control plane.
  *
@@ -43,25 +48,47 @@ const fail = (status: Failure['status'], code: LoyaltyErrorCode): Failure => ({
 	code,
 })
 
+const DEFAULT_PROGRAM: LoyaltyProgramView = {
+	status: 'paused',
+	unitLabel: 'points',
+	earnMethod: 'spend',
+	earnPoints: 1,
+	earnPerMinor: 100,
+	currency: null,
+	minimumSpendMinor: 0,
+	timeZone: 'UTC',
+	welcomePoints: 0,
+	updatedAt: null,
+}
+
 export async function readProgram(
-	db: TenantDatabase,
+	db: Pick<TenantDatabase, 'select'>,
 ): Promise<LoyaltyProgramView> {
 	const [row] = await db
 		.select()
 		.from(loyaltyProgram)
 		.where(eq(loyaltyProgram.id, 'default'))
 		.limit(1)
-	if (!row) return { status: 'paused', unitLabel: 'points', updatedAt: null }
+	if (!row) return DEFAULT_PROGRAM
 	return {
 		status: row.status,
 		unitLabel: row.unitLabel,
+		earnMethod: row.earnMethod,
+		earnPoints: row.earnPoints,
+		earnPerMinor: row.earnPerMinor,
+		currency: row.currency,
+		minimumSpendMinor: row.minimumSpendMinor,
+		timeZone: row.timeZone,
+		welcomePoints: row.welcomePoints,
 		updatedAt: row.updatedAt,
 	}
 }
 
+export type LoyaltyProgramInput = Omit<LoyaltyProgramView, 'updatedAt'>
+
 export async function saveProgram(
 	db: TenantDatabase,
-	input: { status: LoyaltyProgramStatus; unitLabel: LoyaltyUnitLabel },
+	input: LoyaltyProgramInput,
 	actor: string,
 	now: number,
 ): Promise<LoyaltyProgramView> {
@@ -141,7 +168,9 @@ export async function readMember(
 			id: loyaltyLedger.id,
 			points: loyaltyLedger.points,
 			balanceAfter: loyaltyLedger.balanceAfter,
+			type: loyaltyLedger.type,
 			reason: loyaltyLedger.reason,
+			source: loyaltyLedger.source,
 			createdAt: loyaltyLedger.createdAt,
 		})
 		.from(loyaltyLedger)
@@ -187,7 +216,7 @@ function isIdempotencyRace(error: unknown): boolean {
 		e = (e as { cause?: unknown }).cause
 	) {
 		if (
-			/UNIQUE constraint failed: loyalty_ledger\.idempotency_key/i.test(
+			/UNIQUE constraint failed: loyalty_ledger\.(idempotency_key|customer_id, loyalty_ledger\.earn_day)/i.test(
 				e.message,
 			)
 		) {
@@ -259,72 +288,408 @@ async function adjustInTransaction(
 					.where(eq(customers.id, input.customerId))
 				if (!customer) return fail(404, 'customer_not_found')
 
-				// One atomic statement computes the new balance from the stored one,
-				// so overlapping adjustments add up instead of overwriting each
-				// other. The WHERE keeps it within zero and the limit; no row back
-				// means it was refused.
-				await tx
-					.insert(loyaltyAccounts)
-					.values({ customerId: input.customerId, updatedAt: input.now })
-					.onConflictDoNothing()
-				const added = input.points > 0 ? input.points : 0
-				const [updated] = await tx
-					.update(loyaltyAccounts)
-					.set({
-						balance: sql`${loyaltyAccounts.balance} + ${input.points}`,
-						lifetimeEarned: sql`${loyaltyAccounts.lifetimeEarned} + ${added}`,
-						updatedAt: input.now,
-					})
-					.where(
-						and(
-							eq(loyaltyAccounts.customerId, input.customerId),
-							sql`${loyaltyAccounts.balance} + ${input.points} >= 0`,
-							sql`${loyaltyAccounts.balance} + ${input.points} <= ${LOYALTY_MAX_BALANCE}`,
-						),
-					)
-					.returning({ balance: loyaltyAccounts.balance })
-				if (!updated) {
-					// Thrown, not returned, so the transaction rolls back and a refused
-					// change leaves no empty account row behind.
-					throw new Refusal(
-						fail(
-							409,
-							input.points < 0 ? 'insufficient_balance' : 'balance_limit',
-						),
-					)
-				}
-				const next = updated.balance
-				const [entry] = await tx
-					.insert(loyaltyLedger)
-					.values({
-						customerId: input.customerId,
-						type: 'adjustment',
-						points: input.points,
-						balanceAfter: next,
-						reason: input.reason,
-						idempotencyKey: input.idempotencyKey,
-						actor: input.actor,
-						createdAt: input.now,
-					})
-					.returning()
-				return ok({ balance: next, entry: toRow(entry!), replayed: false })
+				const posted = await postToLedger(tx, {
+					customerId: input.customerId,
+					type: 'adjustment',
+					points: input.points,
+					reason: input.reason,
+					idempotencyKey: input.idempotencyKey,
+					actor: input.actor,
+					now: input.now,
+				})
+				return ok({
+					balance: posted.balance,
+					entry: posted.entry,
+					replayed: false,
+				})
 			},
 		),
 	)
+}
+
+type Tx = Parameters<Parameters<typeof runTenantTransaction>[1]>[0]
+
+type Posting = {
+	customerId: string
+	type: LoyaltyLedgerType
+	points: number
+	reason?: LoyaltyAdjustmentReason
+	source?: string
+	sourceRef?: string
+	earnDay?: string
+	idempotencyKey: string
+	actor: string
+	now: number
+}
+
+/**
+ * The one place a balance changes: one atomic statement computes the new
+ * balance from the stored one (so overlapping changes add up instead of
+ * overwriting each other), and one ledger row records it. The WHERE keeps the
+ * balance within zero and the limit; no row back means it was refused. A
+ * refusal is thrown, not returned, so the transaction rolls back and a refused
+ * change leaves no empty account row behind.
+ */
+async function postToLedger(
+	tx: Tx,
+	posting: Posting,
+): Promise<{ balance: number; entry: LoyaltyLedgerRow }> {
+	await tx
+		.insert(loyaltyAccounts)
+		.values({ customerId: posting.customerId, updatedAt: posting.now })
+		.onConflictDoNothing()
+	const added = posting.points > 0 ? posting.points : 0
+	const [updated] = await tx
+		.update(loyaltyAccounts)
+		.set({
+			balance: sql`${loyaltyAccounts.balance} + ${posting.points}`,
+			lifetimeEarned: sql`${loyaltyAccounts.lifetimeEarned} + ${added}`,
+			updatedAt: posting.now,
+		})
+		.where(
+			and(
+				eq(loyaltyAccounts.customerId, posting.customerId),
+				sql`${loyaltyAccounts.balance} + ${posting.points} >= 0`,
+				sql`${loyaltyAccounts.balance} + ${posting.points} <= ${LOYALTY_MAX_BALANCE}`,
+			),
+		)
+		.returning({ balance: loyaltyAccounts.balance })
+	if (!updated) {
+		throw new Refusal(
+			fail(409, posting.points < 0 ? 'insufficient_balance' : 'balance_limit'),
+		)
+	}
+	const [entry] = await tx
+		.insert(loyaltyLedger)
+		.values({
+			customerId: posting.customerId,
+			type: posting.type,
+			points: posting.points,
+			balanceAfter: updated.balance,
+			reason: posting.reason ?? null,
+			source: posting.source ?? null,
+			sourceRef: posting.sourceRef ?? null,
+			earnDay: posting.earnDay ?? null,
+			idempotencyKey: posting.idempotencyKey,
+			actor: posting.actor,
+			createdAt: posting.now,
+		})
+		.returning()
+	return { balance: updated.balance, entry: toRow(entry!) }
+}
+
+/** Runs `attempt`, once more if it lost a race on a unique ledger key. */
+async function withRaceRetry<T>(attempt: () => Promise<T>): Promise<T> {
+	for (let tries = 0; ; tries++) {
+		try {
+			return await attempt()
+		} catch (error) {
+			if (error instanceof Refusal) throw error
+			if (tries >= 1 || !isIdempotencyRace(error)) throw error
+		}
+	}
+}
+
+export type EarnOutcome =
+	| {
+			outcome: 'earned'
+			points: number
+			welcomePoints: number
+			balance: number
+			entry: LoyaltyLedgerRow
+			replayed: boolean
+	  }
+	| { outcome: 'skipped'; reason: LoyaltySkipReason }
+
+const SYSTEM_ACTOR = 'system'
+
+const skipped = (reason: LoyaltySkipReason) =>
+	ok<EarnOutcome>({ outcome: 'skipped', reason })
+
+/**
+ * Earns points from one finished event a registered source reports. The
+ * source is re-read here, never a client's numbers. `earn:<source>:<ref>` is
+ * the idempotency key, so one event earns at most once however often it is
+ * reported; a repeat returns the first result. The first qualifying event of a
+ * customer also grants the welcome bonus (if it is on), in the same
+ * transaction.
+ */
+export async function earnFromSource(
+	db: TenantDatabase,
+	input: { source: string; sourceRef: string; now: number },
+): Promise<LoyaltyResult<EarnOutcome>> {
+	const source = getLoyaltyEarnSource(input.source)
+	if (!source) return fail(404, 'unknown_source')
+	const key = `earn:${input.source}:${input.sourceRef}`
+
+	try {
+		return await withRaceRetry(async () => {
+			// A repeat answers from the ledger first, so a source that has changed
+			// since (a later refund, a cancelled event) cannot rewrite the answer.
+			const [previous] = await db
+				.select()
+				.from(loyaltyLedger)
+				.where(eq(loyaltyLedger.idempotencyKey, key))
+				.limit(1)
+			if (previous) return ok(await replayedEarn(db, previous))
+
+			const facts = await source.read(db, input.sourceRef)
+			if (!facts) return fail(404, 'source_event_not_found')
+			if (facts.state === 'open') return fail(409, 'source_event_open')
+			if (facts.state === 'cancelled') return skipped('cancelled')
+			if (!facts.customerId) return skipped('no_customer')
+			const customerId = facts.customerId
+			if (
+				!Number.isFinite(facts.occurredAt) ||
+				!Number.isSafeInteger(facts.amountMinor) ||
+				facts.amountMinor < 0 ||
+				facts.amountMinor > LOYALTY_MAX_EVENT_MINOR
+			) {
+				return skipped('invalid_event')
+			}
+			// The rule is read again inside every transaction attempt, so a busy
+			// retry never works from a program that was saved in the meantime.
+			const evaluate = (program: LoyaltyProgramView) => {
+				if (program.status !== 'active') return skipped('program_inactive')
+				if (
+					program.earnMethod === 'spend' &&
+					(program.currency === null || program.currency !== facts.currency)
+				) {
+					return skipped('currency_mismatch')
+				}
+				const points = earnedPoints(program, facts.amountMinor)
+				if (points <= 0) return skipped('below_minimum')
+				const earnDay =
+					program.earnMethod === 'visit'
+						? safeLocalDay(facts.occurredAt, program.timeZone)
+						: undefined
+				return { points, earnDay }
+			}
+			const early = evaluate(await readProgram(db))
+			if ('ok' in early) return early as LoyaltyResult<EarnOutcome>
+
+			return await retryOnSqliteBusy(() =>
+				runTenantTransaction(
+					db,
+					async (tx): Promise<LoyaltyResult<EarnOutcome>> => {
+						// Checked again inside the transaction: another writer may have
+						// won while the source was being read.
+						const [again] = await tx
+							.select()
+							.from(loyaltyLedger)
+							.where(eq(loyaltyLedger.idempotencyKey, key))
+							.limit(1)
+						if (again) return ok(await replayedEarn(tx, again))
+						const program = await readProgram(tx)
+						const verdict = evaluate(program)
+						if ('ok' in verdict) return verdict as LoyaltyResult<EarnOutcome>
+						const { points, earnDay } = verdict
+						const [customer] = await tx
+							.select({ id: customers.id })
+							.from(customers)
+							.where(eq(customers.id, customerId))
+						if (!customer) return skipped('no_customer')
+						if (earnDay) {
+							const [visited] = await tx
+								.select({ id: loyaltyLedger.id })
+								.from(loyaltyLedger)
+								.where(
+									and(
+										eq(loyaltyLedger.customerId, customerId),
+										eq(loyaltyLedger.earnDay, earnDay),
+									),
+								)
+								.limit(1)
+							if (visited) return skipped('already_visited_today')
+						}
+						const welcome = await welcomeInTransaction(tx, program, {
+							customerId,
+							earnKey: key,
+							now: input.now,
+						})
+						const posted = await postToLedger(tx, {
+							customerId,
+							type: 'earn',
+							points,
+							source: input.source,
+							sourceRef: input.sourceRef,
+							earnDay,
+							idempotencyKey: key,
+							actor: SYSTEM_ACTOR,
+							now: input.now,
+						})
+						return ok<EarnOutcome>({
+							outcome: 'earned',
+							points,
+							welcomePoints: welcome,
+							balance: posted.balance,
+							entry: posted.entry,
+							replayed: false,
+						})
+					},
+				),
+			)
+		})
+	} catch (error) {
+		if (error instanceof Refusal) return error.failure
+		throw error
+	}
+}
+
+/**
+ * The stored zone was valid when saved, but a runtime with another ICU build
+ * may not know it: fall back to UTC instead of failing the earn.
+ */
+function safeLocalDay(atMs: number, timeZone: string): string {
+	try {
+		return localDay(atMs, timeZone)
+	} catch {
+		return localDay(atMs, 'UTC')
+	}
+}
+
+async function replayedEarn(
+	db: Pick<TenantDatabase, 'select'>,
+	previous: Parameters<typeof toRow>[0] & {
+		customerId: string
+		idempotencyKey: string
+	},
+): Promise<EarnOutcome> {
+	const [account] = await db
+		.select({ balance: loyaltyAccounts.balance })
+		.from(loyaltyAccounts)
+		.where(eq(loyaltyAccounts.customerId, previous.customerId))
+	// The welcome bonus paid with this earn was written in its transaction.
+	const [welcome] = await db
+		.select({ points: loyaltyLedger.points })
+		.from(loyaltyLedger)
+		.where(
+			and(
+				eq(loyaltyLedger.idempotencyKey, `welcome:${previous.customerId}`),
+				// The welcome row names the earn it was paid with.
+				eq(loyaltyLedger.sourceRef, previous.idempotencyKey),
+			),
+		)
+		.limit(1)
+	return {
+		outcome: 'earned',
+		points: previous.points,
+		welcomePoints: welcome?.points ?? 0,
+		balance: account?.balance ?? previous.balanceAfter,
+		entry: toRow(previous),
+		replayed: true,
+	}
+}
+
+/**
+ * Grants the welcome bonus once per customer, inside the caller's
+ * transaction. Returns the points granted, or 0 when it is off or already
+ * given. `welcome:<customer>` is the idempotency key.
+ */
+async function welcomeInTransaction(
+	tx: Tx,
+	program: LoyaltyProgramView,
+	input: { customerId: string; earnKey: string; now: number },
+): Promise<number> {
+	if (program.welcomePoints <= 0) return 0
+	const key = `welcome:${input.customerId}`
+	const [given] = await tx
+		.select({ id: loyaltyLedger.id })
+		.from(loyaltyLedger)
+		.where(eq(loyaltyLedger.idempotencyKey, key))
+		.limit(1)
+	if (given) return 0
+	await postToLedger(tx, {
+		customerId: input.customerId,
+		type: 'welcome',
+		points: program.welcomePoints,
+		// Links the bonus to the earn it was paid with (ids only).
+		sourceRef: input.earnKey,
+		idempotencyKey: key,
+		actor: SYSTEM_ACTOR,
+		now: input.now,
+	})
+	return program.welcomePoints
+}
+
+export type WelcomeResult = {
+	balance: number
+	entry: LoyaltyLedgerRow
+	replayed: boolean
+}
+
+/** An operator enrolls a customer: grants the welcome bonus, once. */
+export async function grantWelcomeBonus(
+	db: TenantDatabase,
+	input: { customerId: string; now: number },
+): Promise<LoyaltyResult<WelcomeResult>> {
+	try {
+		return await withRaceRetry(() =>
+			retryOnSqliteBusy(() =>
+				runTenantTransaction(
+					db,
+					async (tx): Promise<LoyaltyResult<WelcomeResult>> => {
+						const key = `welcome:${input.customerId}`
+						const [previous] = await tx
+							.select()
+							.from(loyaltyLedger)
+							.where(eq(loyaltyLedger.idempotencyKey, key))
+							.limit(1)
+						if (previous) {
+							const [account] = await tx
+								.select({ balance: loyaltyAccounts.balance })
+								.from(loyaltyAccounts)
+								.where(eq(loyaltyAccounts.customerId, input.customerId))
+							return ok({
+								balance: account?.balance ?? previous.balanceAfter,
+								entry: toRow(previous),
+								replayed: true,
+							})
+						}
+						const program = await readProgram(tx)
+						if (program.status !== 'active')
+							return fail(409, 'program_inactive')
+						if (program.welcomePoints <= 0) return fail(409, 'welcome_off')
+						const [customer] = await tx
+							.select({ id: customers.id })
+							.from(customers)
+							.where(eq(customers.id, input.customerId))
+						if (!customer) return fail(404, 'customer_not_found')
+						const posted = await postToLedger(tx, {
+							customerId: input.customerId,
+							type: 'welcome',
+							points: program.welcomePoints,
+							idempotencyKey: key,
+							actor: SYSTEM_ACTOR,
+							now: input.now,
+						})
+						return ok({ ...posted, replayed: false })
+					},
+				),
+			),
+		)
+	} catch (error) {
+		if (error instanceof Refusal) return error.failure
+		throw error
+	}
 }
 
 function toRow(row: {
 	id: string
 	points: number
 	balanceAfter: number
+	type: LoyaltyLedgerType
 	reason: LoyaltyAdjustmentReason | null
+	source: string | null
 	createdAt: number
 }): LoyaltyLedgerRow {
 	return {
 		id: row.id,
 		points: row.points,
 		balanceAfter: row.balanceAfter,
+		type: row.type,
 		reason: row.reason,
+		source: row.source,
 		createdAt: row.createdAt,
 	}
 }

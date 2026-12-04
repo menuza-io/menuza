@@ -3053,7 +3053,12 @@ export const hiringEventsRelations = relations(hiringEvents, ({ one }) => ({
 // ==========================================
 export const LOYALTY_PROGRAM_STATUS_VALUES = ['paused', 'active'] as const
 export const LOYALTY_UNIT_LABEL_VALUES = ['points', 'stars'] as const
-export const LOYALTY_LEDGER_TYPE_VALUES = ['adjustment'] as const
+export const LOYALTY_LEDGER_TYPE_VALUES = [
+	'adjustment',
+	'earn',
+	'welcome',
+] as const
+export const LOYALTY_EARN_METHOD_VALUES = ['spend', 'visit'] as const
 export const LOYALTY_ADJUSTMENT_REASON_VALUES = [
 	'goodwill',
 	'correction',
@@ -3072,11 +3077,47 @@ export const loyaltyProgram = sqliteTable(
 		unitLabel: text('unit_label', { enum: [...LOYALTY_UNIT_LABEL_VALUES] })
 			.notNull()
 			.default('points'),
+		// Earning rule (slice 2). `spend`: `earnPoints` per `earnPerMinor` of
+		// qualifying spend, rounded down once per event. `visit`: `earnPoints`
+		// per qualifying event, at most one per customer per local day.
+		earnMethod: text('earn_method', { enum: [...LOYALTY_EARN_METHOD_VALUES] })
+			.notNull()
+			.default('spend'),
+		earnPoints: integer('earn_points').notNull().default(1),
+		earnPerMinor: integer('earn_per_minor').notNull().default(100),
+		// ISO 4217, upper case. Null until set: an event earns nothing then, and
+		// an event in another currency never earns.
+		currency: text('currency'),
+		minimumSpendMinor: integer('minimum_spend_minor').notNull().default(0),
+		// Decides the local calendar day for `visit`.
+		timeZone: text('time_zone').notNull().default('UTC'),
+		// One-time grant for a new member; 0 is off.
+		welcomePoints: integer('welcome_points').notNull().default(0),
 		updatedAt: integer('updated_at').notNull().default(nowMs),
 		// Control-plane user id of the operator who last changed it.
 		updatedBy: text('updated_by'),
 	},
 	(table) => [
+		check(
+			'chk_loyalty_program_earn_method',
+			sql`${table.earnMethod} IN ('spend', 'visit')`,
+		),
+		check(
+			'chk_loyalty_program_earn_points',
+			sql`${table.earnPoints} BETWEEN 1 AND 100000`,
+		),
+		check(
+			'chk_loyalty_program_earn_per_minor',
+			sql`${table.earnPerMinor} BETWEEN 1 AND 100000000`,
+		),
+		check(
+			'chk_loyalty_program_min_spend',
+			sql`${table.minimumSpendMinor} >= 0`,
+		),
+		check(
+			'chk_loyalty_program_welcome',
+			sql`${table.welcomePoints} BETWEEN 0 AND 100000`,
+		),
 		check('chk_loyalty_program_singleton', sql`${table.id} = 'default'`),
 		check(
 			'chk_loyalty_program_status',
@@ -3123,17 +3164,30 @@ export const loyaltyLedger = sqliteTable(
 		balanceAfter: integer('balance_after').notNull(),
 		// A code, never free text (so no person data can end up here).
 		reason: text('reason', { enum: [...LOYALTY_ADJUSTMENT_REASON_VALUES] }),
+		// Earn rows: the registered source type and its opaque reference. Codes
+		// and ids only, never a name.
+		source: text('source'),
+		sourceRef: text('source_ref'),
+		// `visit` earn rows: the local day (YYYY-MM-DD) the visit counted for. The
+		// partial unique index below makes "one per customer per day" a fact.
+		earnDay: text('earn_day'),
 		// Client-chosen; a repeat of the same key is the same change.
 		idempotencyKey: text('idempotency_key').notNull(),
-		// Control-plane user id of the operator.
+		// Control-plane user id of the operator, or `system` for earn and welcome.
 		actor: text('actor').notNull(),
 		createdAt: integer('created_at').notNull().default(nowMs),
 	},
 	(table) => [
 		check('chk_loyalty_ledger_points', sql`${table.points} <> 0`),
 		check('chk_loyalty_ledger_balance_after', sql`${table.balanceAfter} >= 0`),
-		check('chk_loyalty_ledger_type', sql`${table.type} IN ('adjustment')`),
+		check(
+			'chk_loyalty_ledger_type',
+			sql`${table.type} IN ('adjustment', 'earn', 'welcome')`,
+		),
 		uniqueIndex('uq_loyalty_ledger_idempotency').on(table.idempotencyKey),
+		uniqueIndex('uq_loyalty_ledger_visit_day')
+			.on(table.customerId, table.earnDay)
+			.where(sql`${table.earnDay} IS NOT NULL`),
 		index('idx_loyalty_ledger_customer').on(
 			table.customerId,
 			table.createdAt,

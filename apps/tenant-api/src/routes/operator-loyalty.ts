@@ -1,12 +1,16 @@
 import {
 	LOYALTY_MEMBERS_PAGE_SIZE,
+	loyaltyEarnRequestSchema,
 	loyaltyAdjustmentSchema,
 	loyaltyProgramUpdateSchema,
 } from '@repo/common/loyalty'
 import { getTenantDb } from '@repo/tenant-db'
 import { Hono } from 'hono'
+import { listLoyaltyEarnSourceTypes } from '../services/loyalty-earn-sources.ts'
 import {
 	adjustPoints,
+	earnFromSource,
+	grantWelcomeBonus,
 	listMembers,
 	readMember,
 	readProgram,
@@ -15,7 +19,8 @@ import {
 import { authenticateOperator, requireOperatorClaim } from './operator.ts'
 
 /**
- * `/operator/loyalty` (slice 1): the points program and ledger, read and
+ * `/operator/loyalty` (slices 1 and 2): the points program, earning rule and
+ * ledger, read and
  * changed by the browser with a `customers`-area operator token (the App mints
  * it after `read:settings:any`, and with `canUpdate` only for
  * `update:settings:any`). Balances are customer data, so these answers are
@@ -129,4 +134,52 @@ loyaltyOperatorRoutes.post('/members/:customerId/adjust', async (c) => {
 		return c.json({ error: result.code }, result.status, NO_STORE)
 	}
 	return c.json(result.value, result.value.replayed ? 200 : 201, NO_STORE)
+})
+
+loyaltyOperatorRoutes.post('/members/:customerId/welcome', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const customerId = c.req.param('customerId')
+	if (!ID.test(customerId)) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await grantWelcomeBonus(db, { customerId, now: Date.now() })
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	return c.json(result.value, result.value.replayed ? 200 : 201, NO_STORE)
+})
+
+loyaltyOperatorRoutes.get('/earn/sources', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	return c.json({ sources: listLoyaltyEarnSourceTypes() }, 200, NO_STORE)
+})
+
+/**
+ * An operator re-checks one finished event of a registered source (for
+ * example after a fix). The body names the event only; the amount and the
+ * customer are re-read from the source, never taken from the request.
+ */
+loyaltyOperatorRoutes.post('/earn', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const parsed = loyaltyEarnRequestSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await earnFromSource(db, { ...parsed.data, now: Date.now() })
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	const earned = result.value.outcome === 'earned' && !result.value.replayed
+	return c.json(result.value, earned ? 201 : 200, NO_STORE)
 })
