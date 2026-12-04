@@ -1,0 +1,1 @@
+ALTER TABLE `shift_requests` ADD `applied_publication_id` text;

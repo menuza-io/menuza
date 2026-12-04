@@ -29,14 +29,18 @@ import {
 	requireSchedulablePerson,
 	transact,
 } from './schedule-shift-service.ts'
+import {
+	publishRequestChanges,
+	type RequestedChange,
+} from './schedule-swap-apply.ts'
 import { type StaffDb, writeStaffAudit } from './staff-audit.ts'
 import { fail, moneyAccess, ok } from './timesheet-shared.ts'
 
 /**
  * Swap, cover and drop requests, decided by a manager. Approval changes the
- * shift through the same draft mechanics as any edit: the published shift is
- * untouched and the new person shows as a pending change until the week is
- * published. A request that no longer matches the schedule (the shift moved,
+ * shift through the same draft mechanics as any edit and then publishes exactly
+ * that change (`schedule-swap-apply.ts`), so the new person is live at once and
+ * both people are told. A request that no longer matches the schedule (the shift moved,
  * was removed or changed hands) is refused as stale instead of guessing.
  */
 
@@ -161,7 +165,7 @@ async function applyRequest(
 	request: ShiftRequestRow,
 	shift: ShiftRow,
 	options: { enteredNow?: boolean } = {},
-): Promise<ScheduleResult<string[]>> {
+): Promise<ScheduleResult<RequestedChange[]>> {
 	// A manager entering and approving in one step sees the shift as it is now.
 	const moved = (row: ShiftRow, which: 'shift' | 'target') =>
 		!options.enteredNow && movedSince(row, request, which)
@@ -178,7 +182,15 @@ async function applyRequest(
 
 	if (request.kind === 'drop') {
 		const changed = await applyShiftChange(tx, ctx, shift, { staffId: null })
-		return changed.ok ? ok([shift.id]) : changed
+		return changed.ok
+			? ok([
+					{
+						shiftId: shift.id,
+						fromStaffId: request.requesterStaffId,
+						toStaffId: null,
+					},
+				])
+			: changed
 	}
 
 	const target = await requireSchedulablePerson(
@@ -192,7 +204,15 @@ async function applyRequest(
 		const changed = await applyShiftChange(tx, ctx, shift, {
 			staffId: request.targetStaffId,
 		})
-		return changed.ok ? ok([shift.id]) : changed
+		return changed.ok
+			? ok([
+					{
+						shiftId: shift.id,
+						fromStaffId: request.requesterStaffId,
+						toStaffId: request.targetStaffId,
+					},
+				])
+			: changed
 	}
 
 	// Swap: the two shifts change hands together.
@@ -234,7 +254,18 @@ async function applyRequest(
 		staffId: request.requesterStaffId,
 	})
 	if (!second.ok) return second
-	return ok([shift.id, other.id])
+	return ok([
+		{
+			shiftId: shift.id,
+			fromStaffId: request.requesterStaffId,
+			toStaffId: request.targetStaffId,
+		},
+		{
+			shiftId: other.id,
+			fromStaffId: request.targetStaffId,
+			toStaffId: request.requesterStaffId,
+		},
+	])
 }
 
 async function viewsOf(
@@ -347,13 +378,21 @@ export async function createShiftRequest(
 					enteredNow: true,
 				})
 				if (!applied.ok) return applied
-				ids = applied.value
+				ids = applied.value.map((change) => change.shiftId)
+				// A swap entered by a manager has already happened: it goes live now.
+				const live = await publishRequestChanges(tx, ctx, {
+					requestId: request!.id,
+					kind: input.kind,
+					changes: applied.value,
+				})
+				if (!live.ok) return live
 				const [approvedRow] = await tx
 					.update(shiftRequests)
 					.set({
 						status: 'approved',
 						decidedBy: ctx.auth.userId,
 						decidedAt: ctx.now,
+						appliedPublicationId: live.value.publicationIds[0] ?? null,
 						updatedAt: ctx.now,
 					})
 					.where(eq(shiftRequests.id, request!.id))
@@ -391,10 +430,21 @@ export async function decideShiftRequest(
 		const { request, shift } = loaded.value
 		if (request.status !== 'pending') return fail(409, 'already_decided')
 		let ids: string[] = []
+		let appliedPublicationId: string | null = null
 		if (input.decision === 'approve') {
 			const applied = await applyRequest(tx, ctx, request, shift)
 			if (!applied.ok) return applied
-			ids = applied.value
+			ids = applied.value.map((change) => change.shiftId)
+			// Approving changes whose shift it is on the live schedule and tells
+			// both people. A shift that moved since the request was made never
+			// gets here: `applyRequest` refuses it as stale for the manager to review.
+			const live = await publishRequestChanges(tx, ctx, {
+				requestId: request.id,
+				kind: request.kind,
+				changes: applied.value,
+			})
+			if (!live.ok) return live
+			appliedPublicationId = live.value.publicationIds[0] ?? null
 		}
 		const status = input.decision === 'approve' ? 'approved' : 'rejected'
 		const [updated] = await tx
@@ -404,6 +454,7 @@ export async function decideShiftRequest(
 				decidedBy: ctx.auth.userId,
 				decidedAt: ctx.now,
 				decisionNote: input.note ?? null,
+				appliedPublicationId,
 				updatedAt: ctx.now,
 			})
 			.where(and(eq(shiftRequests.id, id), eq(shiftRequests.status, 'pending')))
@@ -415,7 +466,7 @@ export async function decideShiftRequest(
 			entityId: id,
 			staffId: request.requesterStaffId,
 			scopeId: shift.scopeId,
-			changes: { kind: request.kind },
+			changes: { kind: request.kind, applied: appliedPublicationId !== null },
 		})
 		return ok({ request: updated, shift, ids })
 	})

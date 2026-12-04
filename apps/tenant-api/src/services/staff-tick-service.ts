@@ -1074,9 +1074,11 @@ function startAtOf(row: NotificationOutboxRow): number | null {
  * (two publications, or a resend), only the newest is sent: each one is built
  * from the live schedule, so the older ones would repeat it.
  */
-function supersededScheduleRows(
-	rows: readonly NotificationOutboxRow[],
-): Set<string> {
+function supersededScheduleRows(rows: readonly NotificationOutboxRow[]): {
+	out: Set<string>
+	merged: NotificationOutboxRow[]
+} {
+	const merged = new Set<NotificationOutboxRow>()
 	const newest = new Map<string, NotificationOutboxRow>()
 	const keyOf = (row: NotificationOutboxRow) => {
 		const payload = row.payload as Record<string, unknown> | null
@@ -1090,9 +1092,22 @@ function supersededScheduleRows(
 	}
 	const out = new Set<string>()
 	for (const row of scheduleRows) {
-		if (newest.get(keyOf(row))!.id !== row.id) out.add(row.id)
+		const latest = newest.get(keyOf(row))!
+		if (latest.id === row.id) continue
+		out.add(row.id)
+		// The one message that is sent still reports what the skipped ones would
+		// have: a shift taken off the person earlier in the week stays listed.
+		const from = row.payload as Record<string, unknown> | null
+		const into = latest.payload as Record<string, unknown> | null
+		if (!from || !into) continue
+		for (const field of ['changedShiftIds', 'removedShiftIds']) {
+			const mine = Array.isArray(from[field]) ? (from[field] as string[]) : []
+			const theirs = Array.isArray(into[field]) ? (into[field] as string[]) : []
+			into[field] = [...new Set([...theirs, ...mine])]
+		}
+		merged.add(latest)
 	}
-	return out
+	return { out, merged: [...merged] }
 }
 
 async function deliverStaffRows(
@@ -1106,7 +1121,10 @@ async function deliverStaffRows(
 	])
 	const emailOn = ctx.deps.emailEnabled()
 	let sent = 0
-	const superseded = supersededScheduleRows(rows)
+	const { out: superseded, merged } = supersededScheduleRows(rows)
+	// Save the merged ids on the message that is kept before the older ones are
+	// skipped: if it is not delivered in this pass, the next one still lists them.
+	for (const row of merged) await markRow(ctx.db, row, { payload: row.payload })
 	for (const row of rows) {
 		if (!isStaffOutboxKind(row.kind)) continue
 		if (superseded.has(row.id)) {

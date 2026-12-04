@@ -23,6 +23,30 @@ decisions are in [the plan](./staffing-plan.md) and
 | Labor      | Labor cost and labor percentage against sales, manual sales entry or CSV import (or orders from a vertical's order source), tip pool report, forecast gap on the schedule, report subjects | `staffing.labor`      |
 | Hiring     | Job posts and a careers page, applicants in a pipeline, interviews, decline with a message, hire in one step, onboarding checklists and certificates                                       | `staffing.hiring`     |
 
+### Swap, cover and drop approvals
+
+A manager decides a swap, cover or drop request. Approving it applies it: the
+change goes through the same draft mechanics as any edit and then publishes
+exactly that change (one publication row, ids only, with the week's publish
+counter moved), so the new person is live at once and both people, including the
+one who lost the shift, get the usual "your schedule changed" message. Nothing
+else pending in the week is published, so another unpublished edit to the same
+shift stays a draft. A shift that moved or changed hands since the request is
+refused as stale and the manager reviews it. A swap a manager enters is approved
+and applied in one step: there is no review-then-publish step, so approval is
+live and notifies both people at once (the dialogs say so; with
+`STAFFING_EMAIL_ENABLED` off the approval still completes and the emails are
+dropped). The week is the one the live shift is in, never the week of a pending
+draft move, and approval is refused as stale if the live holder differs from the
+request or a pending reassignment sits on the shift. Other managers get the
+usual "schedule published" notice. A swap across two weeks or workplaces writes
+one publication per week and scope (the swap is counted once, on the earliest).
+The request keeps only the earliest publication id
+(`shift_requests.applied_publication_id`); the audit log has one
+`schedule.swap.approved`, `schedule.cover.approved` or `schedule.drop.approved`
+entry per publication, with ids and counts. After approving, reload the week
+before publishing: its version moved.
+
 ### Announcements
 
 Under Team, Announcements, a manager writes a short plain-text notice for
@@ -233,8 +257,6 @@ run alone: `seed:staff`, `seed:timeclock`, `seed:schedule`,
 - Document upload for onboarding (needs a regional object store), staff
   self-service acknowledgement, and applicant messaging beyond the invitation
   and decline emails.
-- Swaps that change who works a shift are not applied automatically; a manager
-  decides.
 - No self-serve toggle for the flags yet (S2); they are set in Admin.
 - One scope per organization: the generic module has no workplace picker. See
   [Verticals](#verticals).
