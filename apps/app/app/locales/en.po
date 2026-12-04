@@ -1656,6 +1656,10 @@ msgstr "A print of your design."
 msgid "A push notification cannot use merge tags such as {{name}}."
 msgstr "A push notification cannot use merge tags such as {{name}}."
 
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:66
+msgid "A re-send is available 48 hours after the broadcast finished."
+msgstr "A re-send is available 48 hours after the broadcast finished."
+
 #: app/components/staff/timesheets/issue-copy.ts:36
 msgid "A required break was not taken or not recorded."
 msgstr "A required break was not taken or not recorded."
@@ -1717,7 +1721,7 @@ msgstr "A template can hold up to 30 tasks."
 msgid "A template with that name already exists."
 msgstr "A template with that name already exists."
 
-#: app/utils/marketing/campaign-test-send.server.ts:117
+#: app/utils/marketing/campaign-test-send.server.ts:120
 msgid "A test was sent to {address}."
 msgstr "A test was sent to {address}."
 
@@ -3938,11 +3942,11 @@ msgstr "Bring the right people together in a group."
 msgid "Broadcast"
 msgstr "Broadcast"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:106
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:111
 msgid "Broadcast cancelled"
 msgstr "Broadcast cancelled"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:214
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:234
 msgid "Broadcast not found"
 msgstr ""
 
@@ -4290,7 +4294,7 @@ msgstr "Calls with an important tag always stay open."
 msgid "Calls your agent answers will appear here. Try a test call from your browser to see how it sounds."
 msgstr "Calls your agent answers will appear here. Try a test call from your browser to see how it sounds."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:204
+#: ../../packages/marketing/src/components/campaign-form.tsx:210
 msgid "Campaign name"
 msgstr ""
 
@@ -4315,7 +4319,7 @@ msgid "Can't text that number"
 msgstr "Can't text that number"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
-#: ../../packages/marketing/src/components/campaign-form.tsx:282
+#: ../../packages/marketing/src/components/campaign-form.tsx:288
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/chat/chat-compose-dialog.tsx:411
@@ -4332,7 +4336,7 @@ msgstr "Can't text that number"
 #: app/components/hiring/interview-dialog.tsx:279
 #: app/components/hiring/job-editor.tsx:910
 #: app/components/kiosk/kiosk-screens.tsx:631
-#: app/components/marketing/campaign-actions.tsx:109
+#: app/components/marketing/campaign-actions.tsx:151
 #: app/components/media-library/media-library-picker.tsx:343
 #: app/components/media-library/photo-studio-dialog.tsx:963
 #: app/components/media-library/photo-studio-dialog.tsx:990
@@ -4426,7 +4430,7 @@ msgstr "Can't text that number"
 msgid "Cancel"
 msgstr ""
 
-#: app/components/marketing/campaign-actions.tsx:165
+#: app/components/marketing/campaign-actions.tsx:207
 msgid "Cancel broadcast"
 msgstr "Cancel broadcast"
 
@@ -4473,7 +4477,7 @@ msgstr "Cancel request"
 msgid "Cancel some locations"
 msgstr "Cancel some locations"
 
-#: app/components/marketing/campaign-actions.tsx:137
+#: app/components/marketing/campaign-actions.tsx:179
 msgid "Cancel this broadcast?"
 msgstr "Cancel this broadcast?"
 
@@ -4766,7 +4770,7 @@ msgstr "Changes undone."
 msgid "Changing this URL will break existing links to the page."
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:172
+#: ../../packages/marketing/src/components/campaign-form.tsx:178
 #: app/components/note/integration-controls.tsx:333
 msgid "Channel"
 msgstr ""
@@ -4843,7 +4847,7 @@ msgstr "Check nameservers"
 msgid "Check now"
 msgstr "Check now"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:221
+#: ../../packages/marketing/src/components/campaign-form.tsx:227
 msgid "Check out our new summer menu"
 msgstr ""
 
@@ -7181,8 +7185,8 @@ msgstr ""
 #: app/components/dashboard/dashboard-options-menu.tsx:140
 #: app/components/hiring/erase-dialog.tsx:89
 #: app/components/hiring/job-editor.tsx:921
-#: app/components/marketing/campaign-actions.tsx:122
-#: app/components/marketing/campaign-actions.tsx:163
+#: app/components/marketing/campaign-actions.tsx:164
+#: app/components/marketing/campaign-actions.tsx:205
 #: app/components/note/comment-item.tsx:239
 #: app/components/roles/tenant-role-access-manager.tsx:1199
 #: app/components/roles/tenant-role-access-manager.tsx:1363
@@ -7383,7 +7387,7 @@ msgstr "Delete team notes"
 msgid "Delete template {templateName}"
 msgstr "Delete template {templateName}"
 
-#: app/components/marketing/campaign-actions.tsx:135
+#: app/components/marketing/campaign-actions.tsx:177
 msgid "Delete this broadcast?"
 msgstr "Delete this broadcast?"
 
@@ -8018,7 +8022,7 @@ msgstr "Due after hire"
 msgid "Due today"
 msgstr "Due today"
 
-#: app/components/marketing/campaign-actions.tsx:98
+#: app/components/marketing/campaign-actions.tsx:115
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:453
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:226
 msgid "Duplicate"
@@ -8148,7 +8152,7 @@ msgstr "Early out"
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:146
 #: app/components/dashboard/access-labels.ts:20
 #: app/components/favorite-notes.tsx:116
-#: app/components/marketing/campaign-actions.tsx:87
+#: app/components/marketing/campaign-actions.tsx:104
 #: app/components/note/comment-item.tsx:232
 #: app/components/phone-agent/summary-card.tsx:55
 #: app/components/roles/tenant-role-access-manager.tsx:1189
@@ -8370,7 +8374,7 @@ msgstr ""
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
-#: ../../packages/marketing/src/components/campaign-form.tsx:229
+#: ../../packages/marketing/src/components/campaign-form.tsx:235
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
@@ -9282,7 +9286,7 @@ msgstr ""
 msgid "Failed to load AI Assistant"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:215
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:235
 msgid "Failed to load broadcast"
 msgstr ""
 
@@ -11143,7 +11147,7 @@ msgstr "It is already sending, so it can no longer be changed."
 msgid "It is registered and your site is being set up on it. Confirm the email from the registry to keep it."
 msgstr "It is registered and your site is being set up on it. Confirm the email from the registry to keep it."
 
-#: app/components/marketing/campaign-actions.tsx:142
+#: app/components/marketing/campaign-actions.tsx:184
 msgid "It is removed for good. A broadcast that was already sent cannot be deleted."
 msgstr "It is removed for good. A broadcast that was already sent cannot be deleted."
 
@@ -11203,7 +11207,7 @@ msgstr "It went live at the time you chose."
 msgid "It will not be published."
 msgstr "It will not be published."
 
-#: app/components/marketing/campaign-actions.tsx:147
+#: app/components/marketing/campaign-actions.tsx:189
 msgid "It will not be sent. You can still duplicate it later."
 msgstr "It will not be sent. You can still duplicate it later."
 
@@ -11319,7 +11323,7 @@ msgstr "Keep dishware"
 msgid "Keep editing"
 msgstr "Keep editing"
 
-#: app/components/marketing/campaign-actions.tsx:155
+#: app/components/marketing/campaign-actions.tsx:197
 #: app/components/staff/kiosk-manager.tsx:970
 #: app/components/staff/schedule/shift-editor-sheet.tsx:737
 #: app/components/website/domain/site-domains-card.tsx:294
@@ -11992,7 +11996,7 @@ msgstr "Loading applicant"
 msgid "Loading assistant…"
 msgstr "Loading assistant…"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:202
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:222
 msgid "Loading broadcast…"
 msgstr "Loading broadcast…"
 
@@ -12750,7 +12754,7 @@ msgid "Menuza support asked to confirm it's you"
 msgstr "Menuza support asked to confirm it's you"
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:103
-#: ../../packages/marketing/src/components/campaign-form.tsx:235
+#: ../../packages/marketing/src/components/campaign-form.tsx:241
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:415
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:632
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:667
@@ -15040,6 +15044,10 @@ msgstr "Only a draft or cancelled broadcast can be deleted."
 msgid "Only a draft or scheduled broadcast can be cancelled."
 msgstr "Only a draft or scheduled broadcast can be cancelled."
 
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:69
+msgid "Only a finished broadcast can be re-sent."
+msgstr "Only a finished broadcast can be re-sent."
+
 #: app/utils/staffing/onboarding-errors.ts:22
 msgid "Only a form task has a link."
 msgstr "Only a form task has a link."
@@ -15059,6 +15067,10 @@ msgstr "Only applies where overtime rules are set below. Exempt people are never
 #: app/utils/staffing/timesheet-errors.ts:31
 msgid "Only approved cards can be locked or reopened."
 msgstr "Only approved cards can be locked or reopened."
+
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:68
+msgid "Only emails can be re-sent to people who did not open them."
+msgstr "Only emails can be re-sent to people who did not open them."
 
 #: app/components/website/form-builder-sidebar.tsx:1072
 msgid "Only members with the “Read restricted form responses” permission can open or export the responses, including ones already received. Others see that the form exists and how many responses it has."
@@ -15381,6 +15393,10 @@ msgstr "Open the time clock to see who is missing."
 #: app/components/staff/kiosk-manager.tsx:733
 msgid "Open this on the tablet"
 msgstr "Open this on the tablet"
+
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:70
+msgid "Open tracking is not available, so a re-send to non-openers cannot be made."
+msgstr "Open tracking is not available, so a re-send to non-openers cannot be made."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:294
 msgid "Open visual builder"
@@ -17084,7 +17100,7 @@ msgid "Private"
 msgstr ""
 
 #: ../../packages/marketing-workflow/src/node-palette.tsx:40
-#: ../../packages/marketing/src/components/campaign-form.tsx:192
+#: ../../packages/marketing/src/components/campaign-form.tsx:198
 msgid "Pro"
 msgstr ""
 
@@ -17417,6 +17433,10 @@ msgstr "Rating thanks"
 #: app/components/settings/cards/organization/email-sending-card.tsx:385
 msgid "Re-check"
 msgstr "Re-check"
+
+#: app/components/marketing/campaign-actions.tsx:139
+msgid "Re-send to non-openers"
+msgstr "Re-send to non-openers"
 
 #: app/utils/staffing/schedule-errors.ts:66
 msgid "Reaches overtime this week"
@@ -19748,7 +19768,7 @@ msgstr ""
 #~ msgid "Send a short call summary by text or email when something needs attention. Alerts include the caller's number."
 #~ msgstr "Send a short call summary by text or email when something needs attention. Alerts include the caller's number."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:297
+#: ../../packages/marketing/src/components/campaign-form.tsx:303
 msgid "Send a test"
 msgstr "Send a test"
 
@@ -20769,8 +20789,8 @@ msgstr "Something went wrong. Reload the page and try again."
 #: ../../packages/marketing/src/components/email/email-templates.tsx:59
 #: app/components/hiring/job-editor.tsx:486
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId_.edit.tsx:134
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:93
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:131
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:98
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:151
 #: app/utils/marketing/campaign-test-send.server.ts:46
 #: app/utils/staffing/staff-errors.ts:51
 msgid "Something went wrong. Try again."
@@ -21244,7 +21264,7 @@ msgstr "Sub-entities"
 msgid "Subdomain URL"
 msgstr ""
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:216
+#: ../../packages/marketing/src/components/campaign-form.tsx:222
 #: app/components/website/link-inspector.tsx:477
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:619
 msgid "Subject"
@@ -21334,7 +21354,7 @@ msgstr ""
 msgid "Summary"
 msgstr "Summary"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:209
+#: ../../packages/marketing/src/components/campaign-form.tsx:215
 msgid "Summer promo"
 msgstr ""
 
@@ -21359,7 +21379,7 @@ msgstr "Support request"
 msgid "Support requests"
 msgstr "Support requests"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:242
+#: ../../packages/marketing/src/components/campaign-form.tsx:248
 msgid "supported"
 msgstr ""
 
@@ -23240,6 +23260,10 @@ msgstr "This block has no item chosen."
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:22
 msgid "This block still has the text a new block starts with."
 msgstr "This block still has the text a new block starts with."
+
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:67
+msgid "This broadcast already has a re-send."
+msgstr "This broadcast already has a re-send."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId_.edit.tsx:103
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:62
@@ -25624,6 +25648,10 @@ msgstr "View phone agent"
 msgid "View private details"
 msgstr "View private details"
 
+#: app/components/marketing/campaign-actions.tsx:128
+msgid "View re-send"
+msgstr "View re-send"
+
 #: app/components/roles/tenant-role-access-manager.tsx:176
 msgid "View reports"
 msgstr "View reports"
@@ -25923,7 +25951,7 @@ msgstr "We could not charge your payment method for your subscription. Your plan
 msgid "We could not check how many staff records there are, so assume there are some."
 msgstr "We could not check how many staff records there are, so assume there are some."
 
-#: app/utils/marketing/campaign-test-send.server.ts:108
+#: app/utils/marketing/campaign-test-send.server.ts:111
 msgid "We could not confirm the test was sent. Check your inbox before trying again."
 msgstr "We could not confirm the test was sent. Check your inbox before trying again."
 
@@ -26941,7 +26969,7 @@ msgstr "Write the policy they are acknowledging."
 msgid "Write the question."
 msgstr "Write the question."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:264
+#: ../../packages/marketing/src/components/campaign-form.tsx:270
 msgid "Write your email. Use {{name}} to personalize."
 msgstr ""
 
@@ -26957,7 +26985,7 @@ msgstr ""
 msgid "Write your reply…"
 msgstr "Write your reply…"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:253
+#: ../../packages/marketing/src/components/campaign-form.tsx:259
 msgid "Write your text message"
 msgstr "Write your text message"
 

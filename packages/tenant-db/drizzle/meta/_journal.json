@@ -162,6 +162,13 @@
 			"when": 1796339217225,
 			"tag": "0022_marketing_test_sends",
 			"breakpoints": true
+		},
+		{
+			"idx": 23,
+			"version": "6",
+			"when": 1796346474365,
+			"tag": "0023_marketing_campaign_retarget",
+			"breakpoints": true
 		}
 	]
 }

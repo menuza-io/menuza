@@ -61,6 +61,12 @@ export interface CampaignDetail {
 	audience?: string | null
 	createdAt: string | Date
 	scheduledAt?: string | Date | null
+	/** When a Completed broadcast finished. */
+	finishedAt?: string | Date | null
+	/** The broadcast this one is a re-send of, when it is. */
+	retargetOfCampaignId?: string | null
+	/** The re-send of this broadcast, once there is one. */
+	retargetedByCampaignId?: string | null
 	recipients: CampaignRecipient[]
 	/**
 	 * Recipients whose send outcome is unknown: their message row was left

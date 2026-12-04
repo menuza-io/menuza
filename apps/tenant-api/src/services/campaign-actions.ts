@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, notInArray } from 'drizzle-orm'
+import { RETARGET_MIN_AGE_MS } from '@repo/common/broadcast-checks'
 import { marketingCampaigns, type TenantDatabase } from '@repo/tenant-db'
 import { broadcastLease } from './broadcast-dispatch.ts'
 
@@ -21,11 +22,27 @@ export type CampaignActionError =
 	| 'campaign_not_cancellable'
 	| 'campaign_not_deletable'
 	| 'scheduled_in_past'
+	| 'campaign_not_completed'
+	| 'retarget_not_supported'
+	| 'retarget_too_early'
+	| 'already_retargeted'
 
 export type ActionResult<T> =
 	{ ok: true; value: T } | { ok: false; error: CampaignActionError }
 
 const fail = (error: CampaignActionError) => ({ ok: false as const, error })
+
+export { RETARGET_MIN_AGE_MS }
+
+function isUniqueViolation(error: unknown): boolean {
+	const text =
+		String(
+			(error as { message?: string; cause?: { message?: string } })?.message ??
+				'',
+		) +
+		String((error as { cause?: { message?: string } })?.cause?.message ?? '')
+	return /UNIQUE constraint failed/i.test(text)
+}
 
 const EDITABLE = ['Draft', 'Scheduled'] as const
 const DELETABLE = ['Draft', 'Cancelled'] as const
@@ -109,6 +126,69 @@ export async function duplicateCampaign(
 		segmentationRules: source.segmentationRules,
 		scheduledAt: null,
 	})
+	return { ok: true, value: { campaignId } }
+}
+
+/**
+ * Re-send to non-openers: a linked Draft of a Completed email broadcast, once,
+ * after 48 hours. The audience is not frozen here: the dispatcher picks the
+ * people the original reached who still have no open and no click and are
+ * still subscribed when it sends (`loadBroadcastAudience` with `retargetOf`).
+ * SMS has no open signal, so no re-send.
+ */
+export async function retargetCampaign(
+	db: Db,
+	id: string,
+	options: { subject?: string | null; now?: number } = {},
+): Promise<ActionResult<{ campaignId: string }>> {
+	const now = options.now ?? Date.now()
+	const source = await db
+		.select()
+		.from(marketingCampaigns)
+		.where(eq(marketingCampaigns.id, id))
+		.get()
+	if (!source) return fail('not_found')
+	if (source.channel !== 'email') return fail('retarget_not_supported')
+	if (source.status !== 'Completed') return fail('campaign_not_completed')
+	// `updatedAt` is the finish time: once a campaign is Completed only the
+	// dispatcher's `finish` writes the row (edits need Draft or Scheduled).
+	// Anything new that writes Completed rows must keep it that way or add a
+	// dedicated completion column.
+	const finishedAt = source.updatedAt?.getTime() ?? now
+	if (now - finishedAt < RETARGET_MIN_AGE_MS) return fail('retarget_too_early')
+
+	const existing = await db
+		.select({ id: marketingCampaigns.id })
+		.from(marketingCampaigns)
+		.where(
+			and(
+				eq(marketingCampaigns.retargetOfCampaignId, id),
+				notInArray(marketingCampaigns.status, ['Failed', 'Cancelled']),
+			),
+		)
+		.get()
+	if (existing) return fail('already_retargeted')
+
+	const campaignId = randomUUID()
+	try {
+		await db.insert(marketingCampaigns).values({
+			id: campaignId,
+			name: `${source.name} (re-send)`.slice(0, 200),
+			status: 'Draft',
+			channel: 'email',
+			subject: options.subject?.trim() || source.subject,
+			content: source.content,
+			contentBlocks: source.contentBlocks,
+			contentHtml: source.contentHtml,
+			segmentationRules: source.segmentationRules,
+			retargetOfCampaignId: id,
+			scheduledAt: null,
+		})
+	} catch (error) {
+		// Two clicks at once: the unique index lets exactly one through.
+		if (isUniqueViolation(error)) return fail('already_retargeted')
+		throw error
+	}
 	return { ok: true, value: { campaignId } }
 }
 

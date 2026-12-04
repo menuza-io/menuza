@@ -255,3 +255,6 @@ export function isTooLate(input: {
 }) {
 	return input.nowMs - input.scheduledAtMs > input.lateAfterMinutes * 60_000
 }
+
+/** A re-send to non-openers waits this long after the original finished. */
+export const RETARGET_MIN_AGE_MS = 48 * 60 * 60 * 1000

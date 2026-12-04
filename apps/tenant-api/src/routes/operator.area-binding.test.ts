@@ -233,6 +233,7 @@ describe('every /operator route refuses a token bound to another area', () => {
 			'POST /operator/marketing/campaigns',
 			'POST /operator/marketing/campaigns/x/cancel',
 			'POST /operator/marketing/campaigns/x/duplicate',
+			'POST /operator/marketing/campaigns/x/retarget',
 			'POST /operator/marketing/test-send',
 		])
 	})

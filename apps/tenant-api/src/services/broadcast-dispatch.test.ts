@@ -7,6 +7,10 @@ import { Hono } from 'hono'
 import { SignJWT } from 'jose'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { brand } from '@repo/config/brand'
+import {
+	fetchOciEngagementEvents,
+	isOciEngagementLoggingConfigured,
+} from '@repo/email'
 import { sendSms } from '@repo/sms'
 import {
 	customers,
@@ -38,6 +42,7 @@ import {
 vi.mock('@repo/email', () => ({
 	getOciMarketingMetrics: vi.fn().mockResolvedValue(null),
 	isOciEngagementLoggingConfigured: vi.fn().mockReturnValue(false),
+	fetchOciEngagementEvents: vi.fn().mockResolvedValue([]),
 }))
 vi.mock('@repo/sms', () => ({
 	sendSms: vi.fn().mockResolvedValue({ success: true }),
@@ -235,6 +240,95 @@ describe('broadcast dispatch', () => {
 		expect(result.claimed).toBe(0)
 		expect(emailedTo()).toEqual([])
 		expect((await getCampaign(db, id))?.status).toBe('Processing')
+	})
+
+	it('a re-send reaches only those who did not open, and fails without open data', async () => {
+		const db = await getTenantDb(orgId)
+		const [opened, quiet] = await emailCustomers(db, 2)
+		const original = await campaign(db, { status: 'Completed' })
+		await db.insert(marketingMessages).values([
+			{
+				campaignId: original,
+				customerId: opened!.id,
+				channel: 'email',
+				status: 'Sent',
+				openedAt: new Date(),
+			},
+			{
+				campaignId: original,
+				customerId: quiet!.id,
+				channel: 'email',
+				status: 'Sent',
+			},
+		])
+
+		// No engagement logging: "not opened" cannot be known, so nothing is sent.
+		const off = broadcastLease(Date.now())
+		const failedId = await campaign(db, {
+			updatedAt: off,
+			retargetOfCampaignId: await campaign(db, { status: 'Completed' }),
+		})
+		expect(await dispatchBroadcast(orgId, failedId, off)).toBe('failed')
+		expect((await getCampaign(db, failedId))?.status).toBe('Failed')
+		expect(emailedTo()).toEqual([])
+
+		vi.mocked(isOciEngagementLoggingConfigured).mockReturnValue(true)
+		try {
+			const lease = broadcastLease(Date.now() + 5_000)
+			const id = await campaign(db, {
+				updatedAt: lease,
+				retargetOfCampaignId: original,
+			})
+			expect(await dispatchBroadcast(orgId, id, lease)).toBe('completed')
+			expect(emailedTo()).toEqual([quiet!.email])
+		} finally {
+			vi.mocked(isOciEngagementLoggingConfigured).mockReturnValue(false)
+		}
+	})
+
+	it('a re-send whose open-data sync keeps failing counts toward the failure cap', async () => {
+		const db = await getTenantDb(orgId)
+		await emailCustomers(db, 1)
+		const original = await campaign(db, { status: 'Completed' })
+		vi.mocked(isOciEngagementLoggingConfigured).mockReturnValue(true)
+		vi.mocked(fetchOciEngagementEvents).mockRejectedValue(new Error('down'))
+		try {
+			const lease = broadcastLease(Date.now())
+			const id = await campaign(db, {
+				updatedAt: lease,
+				retargetOfCampaignId: original,
+				dispatchFailures: BROADCAST_MAX_FAILURES - 1,
+			})
+			expect(await dispatchBroadcast(orgId, id, lease)).toBe('failed')
+			expect((await getCampaign(db, id))?.status).toBe('Failed')
+			expect(emailedTo()).toEqual([])
+		} finally {
+			vi.mocked(isOciEngagementLoggingConfigured).mockReturnValue(false)
+			vi.mocked(fetchOciEngagementEvents).mockResolvedValue([])
+		}
+	})
+
+	it('a re-send of an old broadcast asks for no more than 14 days of opens', async () => {
+		const db = await getTenantDb(orgId)
+		await emailCustomers(db, 1)
+		const original = await campaign(db, {
+			status: 'Completed',
+			createdAt: new Date(Date.now() - 40 * 24 * 3_600_000),
+		})
+		vi.mocked(isOciEngagementLoggingConfigured).mockReturnValue(true)
+		vi.mocked(fetchOciEngagementEvents).mockClear()
+		try {
+			const lease = broadcastLease(Date.now())
+			const id = await campaign(db, {
+				updatedAt: lease,
+				retargetOfCampaignId: original,
+			})
+			await dispatchBroadcast(orgId, id, lease)
+			const asked = vi.mocked(fetchOciEngagementEvents).mock.calls[0]![0]
+			expect(asked?.lookbackHours).toBe(14 * 24)
+		} finally {
+			vi.mocked(isOciEngagementLoggingConfigured).mockReturnValue(false)
+		}
 	})
 
 	it('a dispatcher that lost its lease stops before sending', async () => {

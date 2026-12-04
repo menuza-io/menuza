@@ -927,12 +927,12 @@ msgstr "تم الاتصال بالمالك، سيتم إصلاح بيانات ا
 msgid "Caller (current admin)"
 msgstr "المتصل (المسؤول الحالي)"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:204
+#: ../../packages/marketing/src/components/campaign-form.tsx:210
 msgid "Campaign name"
 msgstr "اسم الحملة"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
-#: ../../packages/marketing/src/components/campaign-form.tsx:282
+#: ../../packages/marketing/src/components/campaign-form.tsx:288
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/admin-ban-user-dialog.tsx:166
@@ -980,7 +980,7 @@ msgstr "وسط"
 msgid "Change email"
 msgstr "تغيير البريد الإلكتروني"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:172
+#: ../../packages/marketing/src/components/campaign-form.tsx:178
 #: app/routes/_admin+/sign-in-help.tsx:292
 msgid "Channel"
 msgstr "القناة"
@@ -993,7 +993,7 @@ msgstr "تحقق قبل الإرسال"
 msgid "Check code"
 msgstr "التحقق من الرمز"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:221
+#: ../../packages/marketing/src/components/campaign-form.tsx:227
 msgid "Check out our new summer menu"
 msgstr "اطّلع على قائمة الصيف الجديدة"
 
@@ -1660,7 +1660,7 @@ msgstr "محتوى نص البريد الإلكتروني مطلوب."
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
-#: ../../packages/marketing/src/components/campaign-form.tsx:229
+#: ../../packages/marketing/src/components/campaign-form.tsx:235
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
@@ -2648,7 +2648,7 @@ msgstr "جهات اتصال Menuza"
 #~ msgstr "تُستبدل وسوم الدمج بقيم خاصة بكل مستلم عند إرسال البريد الإلكتروني."
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:103
-#: ../../packages/marketing/src/components/campaign-form.tsx:235
+#: ../../packages/marketing/src/components/campaign-form.tsx:241
 #: app/routes/_admin+/request-lookup.tsx:137
 msgid "Message"
 msgstr "الرسالة"
@@ -3464,7 +3464,7 @@ msgid "Printing"
 msgstr "قيد الطباعة"
 
 #: ../../packages/marketing-workflow/src/node-palette.tsx:40
-#: ../../packages/marketing/src/components/campaign-form.tsx:192
+#: ../../packages/marketing/src/components/campaign-form.tsx:198
 msgid "Pro"
 msgstr "احترافي"
 
@@ -4250,7 +4250,7 @@ msgstr "اختر الحدث الذي يبدأ هذه الرحلة المؤتمت
 msgid "Send a one-time message to tenant operators."
 msgstr "أرسل رسالة لمرة واحدة إلى مشغّلي المستأجرين."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:297
+#: ../../packages/marketing/src/components/campaign-form.tsx:303
 msgid "Send a test"
 msgstr "إرسال رسالة تجريبية"
 
@@ -4607,7 +4607,7 @@ msgstr "فحوصات هيكلية للمحفّزات والاتصالات وإع
 msgid "Style"
 msgstr "النمط"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:216
+#: ../../packages/marketing/src/components/campaign-form.tsx:222
 msgid "Subject"
 msgstr "الموضوع"
 
@@ -4634,7 +4634,7 @@ msgstr "بدأ الاشتراك"
 msgid "Subscription Status"
 msgstr "حالة الاشتراك"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:209
+#: ../../packages/marketing/src/components/campaign-form.tsx:215
 msgid "Summer promo"
 msgstr "عرض الصيف"
 
@@ -4646,7 +4646,7 @@ msgstr "طلب دعم"
 msgid "Support requests with this reference"
 msgstr "طلبات الدعم بهذا المرجع"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:242
+#: ../../packages/marketing/src/components/campaign-form.tsx:248
 msgid "supported"
 msgstr "مدعوم"
 
@@ -5605,7 +5605,7 @@ msgstr "التحقق من سير العمل"
 msgid "Write a reply"
 msgstr "اكتب ردًا"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:264
+#: ../../packages/marketing/src/components/campaign-form.tsx:270
 msgid "Write your email. Use {{name}} to personalize."
 msgstr "اكتب بريدك الإلكتروني. استخدم {{name}} للتخصيص."
 
@@ -5613,7 +5613,7 @@ msgstr "اكتب بريدك الإلكتروني. استخدم {{name}} للتخ
 msgid "Write your message"
 msgstr "اكتب رسالتك"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:253
+#: ../../packages/marketing/src/components/campaign-form.tsx:259
 msgid "Write your text message"
 msgstr "اكتب رسالتك النصية"
 

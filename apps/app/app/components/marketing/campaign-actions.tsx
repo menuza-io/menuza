@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
-import { type CampaignStatus } from '@repo/marketing'
+import { RETARGET_MIN_AGE_MS } from '@repo/common/broadcast-checks'
+import { type CampaignChannel, type CampaignStatus } from '@repo/marketing'
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -21,6 +22,11 @@ import { useHasPermission } from '#app/hooks/use-organization-permissions.ts'
 export type CampaignActionTarget = {
 	id: string
 	status: CampaignStatus
+	channel?: CampaignChannel
+	/** When a Completed broadcast finished (for the re-send wait). */
+	finishedAt?: string | Date | null
+	/** The re-send of this broadcast, once there is one. */
+	retargetedByCampaignId?: string | null
 }
 
 /**
@@ -71,6 +77,17 @@ export function CampaignActions({
 	const deletable =
 		campaign.status === 'Draft' || campaign.status === 'Cancelled'
 
+	const finishedAt = campaign.finishedAt
+		? new Date(campaign.finishedAt).getTime()
+		: null
+	// A re-send needs a finished email at least 48 hours old; tenant-api
+	// enforces the same rules.
+	const canRetarget =
+		campaign.status === 'Completed' &&
+		campaign.channel === 'email' &&
+		finishedAt !== null &&
+		Date.now() - finishedAt >= RETARGET_MIN_AGE_MS
+
 	const submit = (intent: string) =>
 		fetcher.submit({ intent }, { method: 'post', action: path })
 
@@ -97,6 +114,31 @@ export function CampaignActions({
 					<Icon name="copy" className="size-3.5" />
 					<Trans>Duplicate</Trans>
 				</Button>
+				{campaign.retargetedByCampaignId ? (
+					<Button
+						variant="outline"
+						size="sm"
+						render={
+							<Link
+								to={`/${orgSlug}/marketing/campaigns/${campaign.retargetedByCampaignId}`}
+							/>
+						}
+					>
+						<Icon name="paper-plane" className="size-3.5" />
+						<Trans>View re-send</Trans>
+					</Button>
+				) : canRetarget ? (
+					<Button
+						type="button"
+						variant="outline"
+						size="sm"
+						disabled={busy}
+						onClick={() => submit('retarget')}
+					>
+						<Icon name="paper-plane" className="size-3.5" />
+						<Trans>Re-send to non-openers</Trans>
+					</Button>
+				) : null}
 				{editable ? (
 					<Button
 						type="button"

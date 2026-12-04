@@ -1,0 +1,2 @@
+ALTER TABLE `marketing_campaigns` ADD `retarget_of_campaign_id` text;--> statement-breakpoint
+CREATE UNIQUE INDEX `marketing_campaigns_retarget_of_uidx` ON `marketing_campaigns` (`retarget_of_campaign_id`) WHERE "marketing_campaigns"."status" NOT IN ('Failed', 'Cancelled');

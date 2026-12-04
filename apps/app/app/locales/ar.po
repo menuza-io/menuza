@@ -1654,6 +1654,10 @@ msgstr "مطبوعة من تصميمك."
 msgid "A push notification cannot use merge tags such as {{name}}."
 msgstr "لا يمكن لإشعار الدفع استخدام وسوم الدمج مثل {{name}}."
 
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:66
+msgid "A re-send is available 48 hours after the broadcast finished."
+msgstr "يتوفر إعادة الإرسال بعد 48 ساعة من انتهاء البث."
+
 #: app/components/staff/timesheets/issue-copy.ts:36
 msgid "A required break was not taken or not recorded."
 msgstr "لم تُؤخذ استراحة مطلوبة أو لم تُسجَّل."
@@ -1715,7 +1719,7 @@ msgstr "يمكن أن يحتوي القالب على 30 مهمة كحد أقصى
 msgid "A template with that name already exists."
 msgstr "يوجد قالب بهذا الاسم مسبقًا."
 
-#: app/utils/marketing/campaign-test-send.server.ts:117
+#: app/utils/marketing/campaign-test-send.server.ts:120
 msgid "A test was sent to {address}."
 msgstr "تم إرسال رسالة تجريبية إلى {address}."
 
@@ -3936,11 +3940,11 @@ msgstr "اجمع الأشخاص المناسبين في مجموعة."
 msgid "Broadcast"
 msgstr "بثّ"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:106
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:111
 msgid "Broadcast cancelled"
 msgstr "تم إلغاء الرسالة الجماعية"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:214
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:234
 msgid "Broadcast not found"
 msgstr "لم يتم العثور على البث"
 
@@ -4288,7 +4292,7 @@ msgstr "تبقى المكالمات ذات الوسم المهم مفتوحة د
 msgid "Calls your agent answers will appear here. Try a test call from your browser to see how it sounds."
 msgstr "ستظهر هنا المكالمات التي يرد عليها وكيلك. جرّب مكالمة تجريبية من متصفحك لتسمع كيف يبدو."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:204
+#: ../../packages/marketing/src/components/campaign-form.tsx:210
 msgid "Campaign name"
 msgstr "اسم الحملة"
 
@@ -4313,7 +4317,7 @@ msgid "Can't text that number"
 msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 
 #: ../../packages/marketing-workflow/src/workflow-toolbar.tsx:410
-#: ../../packages/marketing/src/components/campaign-form.tsx:282
+#: ../../packages/marketing/src/components/campaign-form.tsx:288
 #: ../../packages/marketing/src/components/email/add-email-block-dialog.tsx:132
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:171
 #: app/components/chat/chat-compose-dialog.tsx:411
@@ -4330,7 +4334,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 #: app/components/hiring/interview-dialog.tsx:279
 #: app/components/hiring/job-editor.tsx:910
 #: app/components/kiosk/kiosk-screens.tsx:631
-#: app/components/marketing/campaign-actions.tsx:109
+#: app/components/marketing/campaign-actions.tsx:151
 #: app/components/media-library/media-library-picker.tsx:343
 #: app/components/media-library/photo-studio-dialog.tsx:963
 #: app/components/media-library/photo-studio-dialog.tsx:990
@@ -4424,7 +4428,7 @@ msgstr "تعذّر إرسال رسالة نصية إلى هذا الرقم"
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: app/components/marketing/campaign-actions.tsx:165
+#: app/components/marketing/campaign-actions.tsx:207
 msgid "Cancel broadcast"
 msgstr "إلغاء الرسالة الجماعية"
 
@@ -4471,7 +4475,7 @@ msgstr "إلغاء الطلب"
 msgid "Cancel some locations"
 msgstr "إلغاء بعض المواقع"
 
-#: app/components/marketing/campaign-actions.tsx:137
+#: app/components/marketing/campaign-actions.tsx:179
 msgid "Cancel this broadcast?"
 msgstr "إلغاء هذه الرسالة الجماعية؟"
 
@@ -4764,7 +4768,7 @@ msgstr "تم التراجع عن التغييرات."
 msgid "Changing this URL will break existing links to the page."
 msgstr "تغيير هذا الرابط سيؤدي إلى تعطيل الروابط الحالية لهذه الصفحة."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:172
+#: ../../packages/marketing/src/components/campaign-form.tsx:178
 #: app/components/note/integration-controls.tsx:333
 msgid "Channel"
 msgstr "القناة"
@@ -4841,7 +4845,7 @@ msgstr "فحص خوادم الأسماء"
 msgid "Check now"
 msgstr "افحص الآن"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:221
+#: ../../packages/marketing/src/components/campaign-form.tsx:227
 msgid "Check out our new summer menu"
 msgstr "اطّلع على قائمة الصيف الجديدة"
 
@@ -7179,8 +7183,8 @@ msgstr "وحدة التأخير مطلوبة."
 #: app/components/dashboard/dashboard-options-menu.tsx:140
 #: app/components/hiring/erase-dialog.tsx:89
 #: app/components/hiring/job-editor.tsx:921
-#: app/components/marketing/campaign-actions.tsx:122
-#: app/components/marketing/campaign-actions.tsx:163
+#: app/components/marketing/campaign-actions.tsx:164
+#: app/components/marketing/campaign-actions.tsx:205
 #: app/components/note/comment-item.tsx:239
 #: app/components/roles/tenant-role-access-manager.tsx:1199
 #: app/components/roles/tenant-role-access-manager.tsx:1363
@@ -7381,7 +7385,7 @@ msgstr "حذف ملاحظات الفريق"
 msgid "Delete template {templateName}"
 msgstr "حذف القالب {templateName}"
 
-#: app/components/marketing/campaign-actions.tsx:135
+#: app/components/marketing/campaign-actions.tsx:177
 msgid "Delete this broadcast?"
 msgstr "حذف هذه الرسالة الجماعية؟"
 
@@ -8016,7 +8020,7 @@ msgstr "الاستحقاق بعد التوظيف"
 msgid "Due today"
 msgstr "مستحقة اليوم"
 
-#: app/components/marketing/campaign-actions.tsx:98
+#: app/components/marketing/campaign-actions.tsx:115
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:453
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:226
 msgid "Duplicate"
@@ -8146,7 +8150,7 @@ msgstr "انصراف مبكر"
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:146
 #: app/components/dashboard/access-labels.ts:20
 #: app/components/favorite-notes.tsx:116
-#: app/components/marketing/campaign-actions.tsx:87
+#: app/components/marketing/campaign-actions.tsx:104
 #: app/components/note/comment-item.tsx:232
 #: app/components/phone-agent/summary-card.tsx:55
 #: app/components/roles/tenant-role-access-manager.tsx:1189
@@ -8368,7 +8372,7 @@ msgstr "محتوى نص البريد الإلكتروني مطلوب."
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:293
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:377
-#: ../../packages/marketing/src/components/campaign-form.tsx:229
+#: ../../packages/marketing/src/components/campaign-form.tsx:235
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:120
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:144
 msgid "Email design"
@@ -9280,7 +9284,7 @@ msgstr "فشل تنسيق الرسم البياني للتحقق"
 msgid "Failed to load AI Assistant"
 msgstr "فشل تحميل مساعد الذكاء الاصطناعي"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:215
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:235
 msgid "Failed to load broadcast"
 msgstr "فشل تحميل البث"
 
@@ -11141,7 +11145,7 @@ msgstr "يجري إرسالها بالفعل، لذا لم يعد بالإمكا
 msgid "It is registered and your site is being set up on it. Confirm the email from the registry to keep it."
 msgstr "تم تسجيله ويجري إعداد موقعك عليه. أكّد البريد الوارد من جهة التسجيل للاحتفاظ به."
 
-#: app/components/marketing/campaign-actions.tsx:142
+#: app/components/marketing/campaign-actions.tsx:184
 msgid "It is removed for good. A broadcast that was already sent cannot be deleted."
 msgstr "ستُحذف نهائيًا. لا يمكن حذف رسالة جماعية تم إرسالها بالفعل."
 
@@ -11201,7 +11205,7 @@ msgstr "تم نشره في الوقت الذي اخترته."
 msgid "It will not be published."
 msgstr "لن يتم نشره."
 
-#: app/components/marketing/campaign-actions.tsx:147
+#: app/components/marketing/campaign-actions.tsx:189
 msgid "It will not be sent. You can still duplicate it later."
 msgstr "لن يتم إرسالها. ما زال بإمكانك تكرارها لاحقًا."
 
@@ -11317,7 +11321,7 @@ msgstr "الاحتفاظ بالأواني"
 msgid "Keep editing"
 msgstr "متابعة التعديل"
 
-#: app/components/marketing/campaign-actions.tsx:155
+#: app/components/marketing/campaign-actions.tsx:197
 #: app/components/staff/kiosk-manager.tsx:970
 #: app/components/staff/schedule/shift-editor-sheet.tsx:737
 #: app/components/website/domain/site-domains-card.tsx:294
@@ -11990,7 +11994,7 @@ msgstr "جارٍ تحميل المتقدّم"
 msgid "Loading assistant…"
 msgstr "جارٍ تحميل المساعد…"
 
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:202
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:222
 msgid "Loading broadcast…"
 msgstr "جارٍ تحميل البث…"
 
@@ -12748,7 +12752,7 @@ msgid "Menuza support asked to confirm it's you"
 msgstr "طلب دعم Menuza التأكد من أنك أنت"
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:103
-#: ../../packages/marketing/src/components/campaign-form.tsx:235
+#: ../../packages/marketing/src/components/campaign-form.tsx:241
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:415
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:632
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:667
@@ -15038,6 +15042,10 @@ msgstr "يمكن حذف المسودة أو الرسالة الجماعية ال
 msgid "Only a draft or scheduled broadcast can be cancelled."
 msgstr "يمكن إلغاء المسودة أو الرسالة الجماعية المجدولة فقط."
 
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:69
+msgid "Only a finished broadcast can be re-sent."
+msgstr "يمكن إعادة إرسال البث المنتهي فقط."
+
 #: app/utils/staffing/onboarding-errors.ts:22
 msgid "Only a form task has a link."
 msgstr "مهمة النموذج فقط لها رابط."
@@ -15057,6 +15065,10 @@ msgstr "ينطبق فقط حيث تُحدَّد قواعد العمل الإضا
 #: app/utils/staffing/timesheet-errors.ts:31
 msgid "Only approved cards can be locked or reopened."
 msgstr "يمكن قفل البطاقات المعتمدة أو إعادة فتحها فقط."
+
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:68
+msgid "Only emails can be re-sent to people who did not open them."
+msgstr "يمكن إعادة إرسال رسائل البريد الإلكتروني فقط إلى من لم يفتحوها."
 
 #: app/components/website/form-builder-sidebar.tsx:1072
 msgid "Only members with the “Read restricted form responses” permission can open or export the responses, including ones already received. Others see that the form exists and how many responses it has."
@@ -15379,6 +15391,10 @@ msgstr "افتح ساعة الدوام لمعرفة من لم يسجّل حضو�
 #: app/components/staff/kiosk-manager.tsx:733
 msgid "Open this on the tablet"
 msgstr "افتح هذا على الجهاز اللوحي"
+
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:70
+msgid "Open tracking is not available, so a re-send to non-openers cannot be made."
+msgstr "تتبّع الفتح غير متاح، لذا لا يمكن إعادة الإرسال لمن لم يفتحوا الرسالة."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.$journeyId.runs.tsx:294
 msgid "Open visual builder"
@@ -17082,7 +17098,7 @@ msgid "Private"
 msgstr "خاص"
 
 #: ../../packages/marketing-workflow/src/node-palette.tsx:40
-#: ../../packages/marketing/src/components/campaign-form.tsx:192
+#: ../../packages/marketing/src/components/campaign-form.tsx:198
 msgid "Pro"
 msgstr "احترافي"
 
@@ -17415,6 +17431,10 @@ msgstr "شكر التقييم"
 #: app/components/settings/cards/organization/email-sending-card.tsx:385
 msgid "Re-check"
 msgstr "إعادة الفحص"
+
+#: app/components/marketing/campaign-actions.tsx:139
+msgid "Re-send to non-openers"
+msgstr "إعادة الإرسال لمن لم يفتحوا"
 
 #: app/utils/staffing/schedule-errors.ts:66
 msgid "Reaches overtime this week"
@@ -19746,7 +19766,7 @@ msgstr "أرسل بريداً إلكترونياً أو رسالة نصية لم
 #~ msgid "Send a short call summary by text or email when something needs attention. Alerts include the caller's number."
 #~ msgstr "أرسل ملخصًا قصيرًا للمكالمة برسالة نصية أو بريد إلكتروني عندما يتطلب أمر ما الانتباه. تتضمن التنبيهات رقم المتصل."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:297
+#: ../../packages/marketing/src/components/campaign-form.tsx:303
 msgid "Send a test"
 msgstr "إرسال رسالة تجريبية"
 
@@ -20767,8 +20787,8 @@ msgstr "حدث خطأ ما. أعد تحميل الصفحة وحاول مرة أ�
 #: ../../packages/marketing/src/components/email/email-templates.tsx:59
 #: app/components/hiring/job-editor.tsx:486
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId_.edit.tsx:134
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:93
-#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:131
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:98
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:151
 #: app/utils/marketing/campaign-test-send.server.ts:46
 #: app/utils/staffing/staff-errors.ts:51
 msgid "Something went wrong. Try again."
@@ -21242,7 +21262,7 @@ msgstr "الكيانات الفرعية"
 msgid "Subdomain URL"
 msgstr "رابط النطاق الفرعي"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:216
+#: ../../packages/marketing/src/components/campaign-form.tsx:222
 #: app/components/website/link-inspector.tsx:477
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:619
 msgid "Subject"
@@ -21332,7 +21352,7 @@ msgstr "تلخيص هذه الملاحظة"
 msgid "Summary"
 msgstr "الملخص"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:209
+#: ../../packages/marketing/src/components/campaign-form.tsx:215
 msgid "Summer promo"
 msgstr "عرض الصيف"
 
@@ -21357,7 +21377,7 @@ msgstr "طلب دعم"
 msgid "Support requests"
 msgstr "طلبات الدعم"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:242
+#: ../../packages/marketing/src/components/campaign-form.tsx:248
 msgid "supported"
 msgstr "مدعوم"
 
@@ -23238,6 +23258,10 @@ msgstr "لم يتم اختيار عنصر لهذه الكتلة."
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:22
 msgid "This block still has the text a new block starts with."
 msgstr "ما زالت هذه الكتلة تحتوي على النص الافتراضي للكتلة الجديدة."
+
+#: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:67
+msgid "This broadcast already has a re-send."
+msgstr "لهذا البث إعادة إرسال بالفعل."
 
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId_.edit.tsx:103
 #: app/routes/_app+/$orgSlug_+/marketing+/campaigns.$campaignId.tsx:62
@@ -25622,6 +25646,10 @@ msgstr "عرض وكيل الهاتف"
 msgid "View private details"
 msgstr "عرض التفاصيل الخاصة"
 
+#: app/components/marketing/campaign-actions.tsx:128
+msgid "View re-send"
+msgstr "عرض إعادة الإرسال"
+
 #: app/components/roles/tenant-role-access-manager.tsx:176
 msgid "View reports"
 msgstr "عرض التقارير"
@@ -25921,7 +25949,7 @@ msgstr "تعذّر خصم اشتراكك من طريقة الدفع. تبقى خ
 msgid "We could not check how many staff records there are, so assume there are some."
 msgstr "تعذّر التحقق من عدد سجلات الموظفين، لذا افترض وجود بعضها."
 
-#: app/utils/marketing/campaign-test-send.server.ts:108
+#: app/utils/marketing/campaign-test-send.server.ts:111
 msgid "We could not confirm the test was sent. Check your inbox before trying again."
 msgstr "تعذّر التأكد من إرسال الرسالة التجريبية. تحقق من بريدك قبل المحاولة مرة أخرى."
 
@@ -26939,7 +26967,7 @@ msgstr "اكتب السياسة التي سيقرّون بها."
 msgid "Write the question."
 msgstr "اكتب السؤال."
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:264
+#: ../../packages/marketing/src/components/campaign-form.tsx:270
 msgid "Write your email. Use {{name}} to personalize."
 msgstr "اكتب بريدك الإلكتروني. استخدم {{name}} للتخصيص."
 
@@ -26955,7 +26983,7 @@ msgstr "اكتب محتوى ملاحظتك..."
 msgid "Write your reply…"
 msgstr "اكتب ردك…"
 
-#: ../../packages/marketing/src/components/campaign-form.tsx:253
+#: ../../packages/marketing/src/components/campaign-form.tsx:259
 msgid "Write your text message"
 msgstr "اكتب رسالتك النصية"
 

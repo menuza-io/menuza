@@ -1,4 +1,4 @@
-import { count, desc, eq, inArray } from 'drizzle-orm'
+import { and, count, desc, eq, inArray, notInArray } from 'drizzle-orm'
 import { Hono, type Context } from 'hono'
 import { jwtVerify } from 'jose'
 import { randomUUID } from 'node:crypto'
@@ -28,6 +28,7 @@ import {
 	cancelCampaign,
 	deleteCampaign,
 	duplicateCampaign,
+	retargetCampaign,
 	updateCampaign,
 	type CampaignActionError,
 } from '../services/campaign-actions.ts'
@@ -522,6 +523,16 @@ operatorRoutes.get('/marketing/campaigns/:campaignId', async (c) => {
 			.from(marketingMessages)
 			.where(eq(marketingMessages.campaignId, campaignId))
 		const recipientTotal = recipientTotalRow?.total ?? 0
+		const [retargetRow] = await db
+			.select({ id: marketingCampaigns.id })
+			.from(marketingCampaigns)
+			.where(
+				and(
+					eq(marketingCampaigns.retargetOfCampaignId, campaignId),
+					notInArray(marketingCampaigns.status, ['Failed', 'Cancelled']),
+				),
+			)
+			.limit(1)
 
 		const segmentationRules = campaign.segmentationRules as
 			{ audience?: string } | null | undefined
@@ -540,6 +551,10 @@ operatorRoutes.get('/marketing/campaigns/:campaignId', async (c) => {
 				audience: segmentationRules?.audience ?? 'all',
 				createdAt: campaign.createdAt,
 				scheduledAt: campaign.scheduledAt,
+				/** When it finished (a Completed broadcast is not written again). */
+				finishedAt: campaign.status === 'Completed' ? campaign.updatedAt : null,
+				retargetOfCampaignId: campaign.retargetOfCampaignId,
+				retargetedByCampaignId: retargetRow?.id ?? null,
 				recipients,
 				recipientsPagination: {
 					limit: OPERATOR_LIST_LIMIT,
@@ -745,6 +760,10 @@ const ACTION_STATUS: Record<CampaignActionError, 400 | 404 | 409> = {
 	campaign_not_cancellable: 409,
 	campaign_not_deletable: 409,
 	scheduled_in_past: 400,
+	campaign_not_completed: 409,
+	retarget_not_supported: 400,
+	retarget_too_early: 409,
+	already_retargeted: 409,
 }
 
 const updateCampaignSchema = z
@@ -942,6 +961,52 @@ operatorRoutes.delete('/marketing/campaigns/:campaignId', async (c) => {
 			: c.json({ error: result.error }, ACTION_STATUS[result.error])
 	} catch (error) {
 		console.error('Error deleting campaign:', error)
+		return c.json({ error: 'Internal Server Error' }, 500)
+	}
+})
+
+const retargetSchema = z.object({
+	subject: z.string().trim().max(300).nullable().optional(),
+})
+
+/**
+ * A new linked Draft that goes only to the people a finished email broadcast
+ * reached who have not opened or clicked it (once, after 48 hours).
+ */
+operatorRoutes.post('/marketing/campaigns/:campaignId/retarget', async (c) => {
+	let auth
+	try {
+		auth = await authenticateOperator(c, undefined, 'marketing')
+	} catch (response) {
+		return response as Response
+	}
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	// No body is fine; a body that is not valid JSON is not.
+	const raw = await c.req.text()
+	let json: unknown = {}
+	if (raw.trim() !== '') {
+		try {
+			json = JSON.parse(raw)
+		} catch {
+			return c.json({ error: 'Invalid request body' }, 400)
+		}
+	}
+	const parsed = retargetSchema.safeParse(json)
+	if (!parsed.success) return c.json({ error: 'Invalid request body' }, 400)
+	if (!isOciEngagementLoggingConfigured()) {
+		return c.json({ error: 'retarget_no_open_data' }, 409)
+	}
+	try {
+		const db = await getTenantDb(auth.orgId)
+		const result = await retargetCampaign(db, c.req.param('campaignId'), {
+			subject: parsed.data.subject,
+		})
+		return result.ok
+			? c.json({ success: true, campaignId: result.value.campaignId })
+			: c.json({ error: result.error }, ACTION_STATUS[result.error])
+	} catch (error) {
+		console.error('Error creating re-send:', error)
 		return c.json({ error: 'Internal Server Error' }, 500)
 	}
 })

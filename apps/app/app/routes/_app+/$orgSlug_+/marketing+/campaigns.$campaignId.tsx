@@ -63,6 +63,11 @@ const ACTION_ERRORS: Record<string, MessageDescriptor> = {
 	campaign_not_cancellable: msg`Only a draft or scheduled broadcast can be cancelled.`,
 	campaign_not_deletable: msg`Only a draft or cancelled broadcast can be deleted.`,
 	not_found: msg`That broadcast no longer exists.`,
+	retarget_too_early: msg`A re-send is available 48 hours after the broadcast finished.`,
+	already_retargeted: msg`This broadcast already has a re-send.`,
+	retarget_not_supported: msg`Only emails can be re-sent to people who did not open them.`,
+	campaign_not_completed: msg`Only a finished broadcast can be re-sent.`,
+	retarget_no_open_data: msg`Open tracking is not available, so a re-send to non-openers cannot be made.`,
 }
 
 /**
@@ -117,6 +122,21 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			const res = await fetchTenant(
 				`/operator/marketing/campaigns/${encodeURIComponent(campaignId)}/duplicate`,
 				{ method: 'POST' },
+			)
+			if (!res.ok) return refused(res)
+			const { campaignId: draftId } = (await res.json()) as {
+				campaignId: string
+			}
+			return redirect(`/${orgSlug}/marketing/campaigns/${draftId}/edit`)
+		}
+		case 'retarget': {
+			const res = await fetchTenant(
+				`/operator/marketing/campaigns/${encodeURIComponent(campaignId)}/retarget`,
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: '{}',
+				},
 			)
 			if (!res.ok) return refused(res)
 			const { campaignId: draftId } = (await res.json()) as {
@@ -223,7 +243,14 @@ export default function CampaignDetailRoute() {
 			actions={
 				<CampaignActions
 					orgSlug={orgSlug}
-					campaign={{ id: state.campaign.id, status: state.campaign.status }}
+					campaign={{
+						id: state.campaign.id,
+						status: state.campaign.status,
+						channel: state.campaign.channel,
+						finishedAt: state.campaign.finishedAt ?? null,
+						retargetedByCampaignId:
+							state.campaign.retargetedByCampaignId ?? null,
+					}}
 					onChanged={onChanged}
 				/>
 			}

@@ -18,12 +18,20 @@ import {
 	type TenantDatabase,
 } from '@repo/tenant-db'
 import { sendTenantEmail } from '../lib/tenant-email.ts'
-import { cancelCampaign, updateCampaign } from '../services/campaign-actions.ts'
+import {
+	cancelCampaign,
+	RETARGET_MIN_AGE_MS,
+	retargetCampaign,
+	updateCampaign,
+} from '../services/campaign-actions.ts'
 import {
 	claimBroadcast,
 	runBroadcastTick,
 } from '../services/broadcast-dispatch.ts'
-import { emailConsentHash } from '../services/marketing-audience.ts'
+import {
+	emailConsentHash,
+	loadBroadcastAudience,
+} from '../services/marketing-audience.ts'
 import { operatorRoutes } from './operator.ts'
 
 vi.mock('@repo/email', () => ({
@@ -376,5 +384,133 @@ describe('broadcast actions: edit, cancel, delete, duplicate', () => {
 		expect(
 			(await call('PATCH', `/campaigns/${good}`, { sendNow: true })).status,
 		).toBe(200)
+	})
+
+	describe('re-send to non-openers', () => {
+		const later = (id: Promise<string> | string, ageMs: number) =>
+			Promise.resolve(id).then(async (campaignId) => {
+				await db
+					.update(marketingCampaigns)
+					.set({ updatedAt: new Date(Date.now() - ageMs) })
+					.where(eq(marketingCampaigns.id, campaignId))
+				return campaignId
+			})
+
+		it('needs a completed email broadcast that finished 48 hours ago, once', async () => {
+			const draft = await campaign()
+			expect((await retargetCampaign(db, draft)).ok).toBe(false)
+			const sms = await later(
+				campaign({ status: 'Completed', channel: 'sms' }),
+				RETARGET_MIN_AGE_MS * 2,
+			)
+			expect(await retargetCampaign(db, sms)).toEqual({
+				ok: false,
+				error: 'retarget_not_supported',
+			})
+			const fresh = await later(campaign({ status: 'Completed' }), HOUR)
+			expect(await retargetCampaign(db, fresh)).toEqual({
+				ok: false,
+				error: 'retarget_too_early',
+			})
+			const old = await later(
+				campaign({ status: 'Completed', name: 'Promo' }),
+				RETARGET_MIN_AGE_MS + HOUR,
+			)
+			const first = await retargetCampaign(db, old, {
+				subject: ' Still there? ',
+			})
+			expect(first.ok).toBe(true)
+			if (!first.ok) return
+			const linked = await row(first.value.campaignId)
+			expect(linked).toMatchObject({
+				status: 'Draft',
+				name: 'Promo (re-send)',
+				subject: 'Still there?',
+				retargetOfCampaignId: old,
+			})
+			expect(await retargetCampaign(db, old)).toEqual({
+				ok: false,
+				error: 'already_retargeted',
+			})
+			// A re-send that failed (or was cancelled) frees the slot for another.
+			await db
+				.update(marketingCampaigns)
+				.set({ status: 'Failed' })
+				.where(eq(marketingCampaigns.id, first.value.campaignId))
+			const again = await retargetCampaign(db, old)
+			expect(again.ok).toBe(true)
+			if (again.ok)
+				expect(again.value.campaignId).not.toBe(first.value.campaignId)
+			expect(await retargetCampaign(db, randomUUID())).toEqual({
+				ok: false,
+				error: 'not_found',
+			})
+		})
+
+		it('the audience is those reached who neither opened nor clicked, and still subscribed', async () => {
+			const [a, b, c, d] = await subscribed(4)
+			const original = await campaign({ status: 'Completed' })
+			const message = (customerId: string, extra = {}) =>
+				db.insert(marketingMessages).values({
+					campaignId: original,
+					customerId,
+					channel: 'email',
+					status: 'Sent',
+					...extra,
+				})
+			await message(a!.id)
+			await message(b!.id, { openedAt: new Date() })
+			await message(c!.id, { clickedAt: new Date() })
+			// d was never reached by the original: not a non-opener.
+			await db
+				.update(customerSubscriptions)
+				.set({ unsubscribedAt: new Date() })
+				.where(eq(customerSubscriptions.customerId, a!.id))
+			expect(
+				await loadBroadcastAudience(db, {
+					channel: 'email',
+					retargetOf: original,
+				}),
+			).toEqual([])
+			await db
+				.update(customerSubscriptions)
+				.set({ unsubscribedAt: null })
+				.where(eq(customerSubscriptions.customerId, a!.id))
+			const audience = await loadBroadcastAudience(db, {
+				channel: 'email',
+				retargetOf: original,
+			})
+			expect(audience.map((customer) => customer.id)).toEqual([a!.id])
+			expect(d).toBeTruthy()
+		})
+
+		it('the route refuses while open data is off, and needs the update right', async () => {
+			const id = await later(
+				campaign({ status: 'Completed' }),
+				RETARGET_MIN_AGE_MS * 2,
+			)
+			const res = await call('POST', `/campaigns/${id}/retarget`, {})
+			expect(res.status).toBe(409)
+			expect(await res.json()).toEqual({ error: 'retarget_no_open_data' })
+			const malformed = await app.request(
+				`/operator/marketing/campaigns/${id}/retarget`,
+				{
+					method: 'POST',
+					headers: {
+						Authorization: `Bearer ${await mint()}`,
+						'Content-Type': 'application/json',
+					},
+					body: '{"subject":',
+				},
+			)
+			expect(malformed.status).toBe(400)
+			const denied = await call(
+				'POST',
+				`/campaigns/${id}/retarget`,
+				{},
+				await mint({ canUpdate: false }),
+			)
+			expect(denied.status).toBe(403)
+		})
 	})
 })

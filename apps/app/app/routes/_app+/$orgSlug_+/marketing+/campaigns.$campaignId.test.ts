@@ -117,6 +117,22 @@ describe('campaign detail action', () => {
 		)
 	})
 
+	it('goes to the re-send draft, and names why a re-send is refused', async () => {
+		fetchTenant.mockResolvedValueOnce(Response.json({ campaignId: 'c3' }))
+		const ok = (await post('retarget')) as Response
+		expect(ok.headers.get('Location')).toBe(
+			'/test-org/marketing/campaigns/c3/edit',
+		)
+		expect(fetchTenant.mock.calls[0]![0]).toBe(
+			'/operator/marketing/campaigns/c1/retarget',
+		)
+		fetchTenant.mockResolvedValueOnce(
+			Response.json({ error: 'retarget_too_early' }, { status: 409 }),
+		)
+		const early = (await post('retarget')) as { init?: { status: number } }
+		expect(early.init?.status).toBe(409)
+	})
+
 	it('names why a refused delete was refused', async () => {
 		fetchTenant.mockResolvedValueOnce(
 			Response.json({ error: 'campaign_not_deletable' }, { status: 409 }),

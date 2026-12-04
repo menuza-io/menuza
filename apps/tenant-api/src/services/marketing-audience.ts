@@ -1,6 +1,7 @@
 import {
 	customers,
 	customerSubscriptions,
+	marketingMessages,
 	type Customer,
 	type CustomerSubscriptionChannel,
 	type CustomerSubscriptionSource,
@@ -48,6 +49,12 @@ export async function loadBroadcastAudience(
 		 * (the ids are bound parameters).
 		 */
 		customerIds?: readonly string[]
+		/**
+		 * A re-send to non-openers: only people this earlier broadcast reached
+		 * (a message row marked Sent) who have neither opened nor clicked it.
+		 * Consent is still judged as it is now.
+		 */
+		retargetOf?: string
 	},
 ): Promise<Customer[]> {
 	if (params.customerIds && params.customerIds.length === 0) return []
@@ -72,6 +79,23 @@ export async function loadBroadcastAudience(
 				params.customerIds
 					? // bounded: callers pass one broadcast batch (BROADCAST_BATCH_SIZE)
 						inArray(customers.id, [...params.customerIds])
+					: undefined,
+				params.retargetOf
+					? // bounded: a subquery, not a bound id list (the earlier audience is large)
+						inArray(
+							customers.id,
+							db
+								.select({ id: marketingMessages.customerId })
+								.from(marketingMessages)
+								.where(
+									and(
+										eq(marketingMessages.campaignId, params.retargetOf),
+										eq(marketingMessages.status, 'Sent'),
+										isNull(marketingMessages.openedAt),
+										isNull(marketingMessages.clickedAt),
+									),
+								),
+						)
 					: undefined,
 			),
 		)

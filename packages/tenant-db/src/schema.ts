@@ -385,49 +385,64 @@ export const marketingTestSends = sqliteTable(
 // ==========================================
 // 5. EXISTING CAMPAIGN TABLES (Preserved & Enhanced)
 // ==========================================
-export const marketingCampaigns = sqliteTable('marketing_campaigns', {
-	id: text('id')
-		.primaryKey()
-		.$defaultFn(() => randomUUID()),
-	name: text('name').notNull(),
-	status: text('status', {
-		enum: [
-			'Draft',
-			'Scheduled',
-			'Processing',
-			'Completed',
-			'Failed',
-			'Cancelled',
-		],
-	})
-		.notNull()
-		.default('Draft'),
-	channel: text('channel', { enum: ['email', 'sms'] })
-		.notNull()
-		.default('email'),
-	subject: text('subject'),
-	content: text('content').notNull().default(''),
-	/** JSON array of email blocks (source of truth for the email designer). */
-	contentBlocks: text('content_blocks'),
-	/** Design-time rendered HTML for email broadcasts. */
-	contentHtml: text('content_html'),
-	targetAudienceCount: integer('target_audience_count').default(0),
-	segmentationRules: text('segmentation_rules', { mode: 'json' }).default(
-		'{"audience": "all"}',
-	),
-	scheduledAt: integer('scheduled_at', { mode: 'timestamp' }),
-	/**
-	 * Dispatch attempts in a row that ended in an unexpected error; reset when
-	 * a batch goes out. The campaign is marked `Failed` at the cap.
-	 */
-	dispatchFailures: integer('dispatch_failures').notNull().default(0),
-	createdAt: integer('created_at', { mode: 'timestamp' }).default(
-		sql`(strftime('%s', 'now'))`,
-	),
-	updatedAt: integer('updated_at', { mode: 'timestamp' }).default(
-		sql`(strftime('%s', 'now'))`,
-	),
-})
+export const marketingCampaigns = sqliteTable(
+	'marketing_campaigns',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		name: text('name').notNull(),
+		status: text('status', {
+			enum: [
+				'Draft',
+				'Scheduled',
+				'Processing',
+				'Completed',
+				'Failed',
+				'Cancelled',
+			],
+		})
+			.notNull()
+			.default('Draft'),
+		channel: text('channel', { enum: ['email', 'sms'] })
+			.notNull()
+			.default('email'),
+		subject: text('subject'),
+		content: text('content').notNull().default(''),
+		/** JSON array of email blocks (source of truth for the email designer). */
+		contentBlocks: text('content_blocks'),
+		/** Design-time rendered HTML for email broadcasts. */
+		contentHtml: text('content_html'),
+		targetAudienceCount: integer('target_audience_count').default(0),
+		segmentationRules: text('segmentation_rules', { mode: 'json' }).default(
+			'{"audience": "all"}',
+		),
+		scheduledAt: integer('scheduled_at', { mode: 'timestamp' }),
+		/**
+		 * Dispatch attempts in a row that ended in an unexpected error; reset when
+		 * a batch goes out. The campaign is marked `Failed` at the cap.
+		 */
+		dispatchFailures: integer('dispatch_failures').notNull().default(0),
+		/**
+		 * Set on a re-send to non-openers: the broadcast it follows up. The unique
+		 * index below allows one re-send per broadcast.
+		 */
+		retargetOfCampaignId: text('retarget_of_campaign_id'),
+		createdAt: integer('created_at', { mode: 'timestamp' }).default(
+			sql`(strftime('%s', 'now'))`,
+		),
+		updatedAt: integer('updated_at', { mode: 'timestamp' }).default(
+			sql`(strftime('%s', 'now'))`,
+		),
+	},
+	(table) => [
+		// One live re-send per broadcast. A Failed or Cancelled one frees the
+		// slot, so a failed attempt does not use up the only re-send.
+		uniqueIndex('marketing_campaigns_retarget_of_uidx')
+			.on(table.retargetOfCampaignId)
+			.where(sql`${table.status} NOT IN ('Failed', 'Cancelled')`),
+	],
+)
 
 export const marketingMessages = sqliteTable(
 	'marketing_messages',
