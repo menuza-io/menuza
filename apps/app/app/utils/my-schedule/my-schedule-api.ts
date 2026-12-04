@@ -81,6 +81,22 @@ const timeCardSchema = z.object({
 })
 export type MyTimeCard = z.infer<typeof timeCardSchema>
 
+const announcementSchema = z.object({
+	id: z.string(),
+	title: z.string(),
+	body: z.string(),
+	expiresAt: z.number(),
+	createdAt: z.number(),
+	readAt: z.number().nullable(),
+})
+export type MyAnnouncement = z.infer<typeof announcementSchema>
+
+const announcementsSchema = z.object({
+	serverNow: z.number(),
+	announcements: z.array(announcementSchema),
+})
+export type MyAnnouncements = z.infer<typeof announcementsSchema>
+
 const timeCardsSchema = z.object({
 	serverNow: z.number(),
 	from: z.string(),
@@ -331,6 +347,12 @@ export function createMyScheduleApi(options: MyScheduleApiOptions) {
 		timeCards: (range: { from?: string; to?: string } = {}) =>
 			call(`/me/time-cards${query(range)}`, timeCardsSchema),
 		requests: () => call('/me/requests', requestsSchema),
+		announcements: () => call('/me/announcements', announcementsSchema),
+		/** "Got it": records that the person read the announcement. */
+		readAnnouncement: (announcementId: string) =>
+			post('/me/announcements/read', z.object({ readAt: z.number() }), {
+				announcementId,
+			}),
 		teammates: (shiftId: string) =>
 			call(`/me/teammates${query({ shiftId })}`, teammatesSchema),
 		requestTimeOff: (body: TimeOffBody) =>

@@ -1015,6 +1015,11 @@ msgstr "{queued, plural, one {Sending again to # person.} other {Sending again t
 msgid "{rating} out of 5"
 msgstr "{rating} out of 5"
 
+#: app/components/staff/announcements/announcements-page.tsx:189
+#: app/components/staff/announcements/announcements-page.tsx:450
+msgid "{read} of {total} have read it"
+msgstr "{read} of {total} have read it"
+
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:197
 msgid "{readyCount, plural, one {Add # person} other {Add # people}}"
 msgstr "{readyCount, plural, one {Add # person} other {Add # people}}"
@@ -1656,6 +1661,10 @@ msgstr "A place for every inquiry"
 msgid "A polite note that you will not be moving forward right now."
 msgstr "A polite note that you will not be moving forward right now."
 
+#: app/components/staff/announcements/announcements-page.tsx:87
+msgid "A position"
+msgstr "A position"
+
 #: app/utils/staffing/staff-errors.ts:22
 msgid "A position with that name already exists."
 msgstr "A position with that name already exists."
@@ -1794,6 +1803,10 @@ msgstr "A video is already being made. Wait for it to finish."
 #: app/components/website/domain/connect-card.tsx:161
 msgid "A website already answers on this domain"
 msgstr "A website already answers on this domain"
+
+#: app/components/staff/announcements/announcements-page.tsx:89
+msgid "A workplace"
+msgstr "A workplace"
 
 #: app/components/website/domain/connect-card.tsx:135
 msgid "A wrong change could stop email from arriving. Nothing is changed until you confirm, and these records must stay:"
@@ -2413,7 +2426,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:131
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:147
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:306
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:460
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:466
 msgid "Add staff"
 msgstr "Add staff"
 
@@ -2454,7 +2467,7 @@ msgstr ""
 msgid "Add the link to the form."
 msgstr "Add the link to the form."
 
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:448
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:454
 msgid "Add the people who work here with their positions and workplaces. They do not need a login to be on your team."
 msgstr "Add the people who work here with their positions and workplaces. They do not need a login to be on your team."
 
@@ -3052,9 +3065,20 @@ msgstr "Analytics and tracking"
 msgid "Announcement actions"
 msgstr "Announcement actions"
 
+#: app/components/staff/announcements/announcements-page.tsx:286
+msgid "Announcement sent."
+msgstr "Announcement sent."
+
+#: app/components/staff/announcements/announcements-page.tsx:426
+msgid "Announcement taken down."
+msgstr "Announcement taken down."
+
 #: app/components/app-sidebar.tsx:466
 #: app/components/command-menu.tsx:149
+#: app/components/my-schedule/announcements-view.tsx:89
+#: app/components/staff/announcements/announcements-page.tsx:100
 #: app/components/workspace-breadcrumb.tsx:59
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:343
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:101
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:584
 msgid "Announcements"
@@ -4421,6 +4445,7 @@ msgstr "Can't text that number"
 #: app/components/social/post-composer.tsx:440
 #: app/components/staff/access-tab.tsx:259
 #: app/components/staff/access-tab.tsx:396
+#: app/components/staff/announcements/announcements-page.tsx:364
 #: app/components/staff/kiosk-manager.tsx:371
 #: app/components/staff/kiosk-manager.tsx:610
 #: app/components/staff/kiosk-manager.tsx:907
@@ -5393,7 +5418,7 @@ msgstr "Clear draft"
 #: app/components/hiring/applicants-page.tsx:443
 #: app/components/staff/timesheets/timesheets-page.tsx:805
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:586
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:436
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:442
 msgid "Clear filters"
 msgstr "Clear filters"
 
@@ -7868,6 +7893,8 @@ msgstr "Don't retry"
 #: app/components/note/share-note-button.tsx:365
 #: app/components/phone-agent/call-request-card.tsx:41
 #: app/components/settings/backup-codes-display.tsx:108
+#: app/components/staff/announcements/announcements-page.tsx:497
+#: app/components/staff/announcements/announcements-page.tsx:513
 #: app/components/staff/kiosk-manager.tsx:722
 #: app/components/staff/onboarding/task-row.tsx:272
 #: app/components/staff/pin-panel.tsx:96
@@ -9115,6 +9142,8 @@ msgstr "Every two weeks"
 msgid "Every week"
 msgstr "Every week"
 
+#: app/components/staff/announcements/announcements-page.tsx:84
+#: app/components/staff/announcements/announcements-page.tsx:326
 #: app/components/staff/timeclock-today.tsx:122
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:139
 msgid "Everyone"
@@ -9195,6 +9224,7 @@ msgstr ""
 
 #: app/components/settings/cards/sessions-card.tsx:195
 #: app/components/settings/cards/sessions-card.tsx:253
+#: app/components/staff/announcements/announcements-page.tsx:93
 #: app/components/website/domain/registered-panel.tsx:59
 #: app/components/website/domain/site-domains-card.tsx:127
 msgid "Expired"
@@ -9236,7 +9266,7 @@ msgid "Export (CSV)"
 msgstr "Export (CSV)"
 
 #: app/components/forms/export-form-csv.tsx:88
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:344
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:350
 msgid "Export CSV"
 msgstr "Export CSV"
 
@@ -9563,7 +9593,7 @@ msgid "Filter by job"
 msgstr "Filter by job"
 
 #: app/components/staff/timesheets/timesheet-filters.tsx:94
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:387
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:393
 msgid "Filter by position"
 msgstr "Filter by position"
 
@@ -9576,7 +9606,7 @@ msgid "Filter by stage"
 msgstr "Filter by stage"
 
 #: app/components/staff/timesheets/timesheet-filters.tsx:103
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:372
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:378
 msgid "Filter by status"
 msgstr "Filter by status"
 
@@ -9588,7 +9618,7 @@ msgstr "Filter by tag"
 #: app/components/staff/schedule/availability-page.tsx:175
 #: app/components/staff/schedule/time-off-page.tsx:214
 #: app/components/staff/timesheets/timesheet-filters.tsx:86
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:379
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:385
 msgid "Filter by workplace"
 msgstr "Filter by workplace"
 
@@ -10136,6 +10166,10 @@ msgstr "Google site verification"
 msgid "Google Tag Manager ID"
 msgstr "Google Tag Manager ID"
 
+#: app/components/my-schedule/announcements-view.tsx:113
+msgid "Got it"
+msgstr "Got it"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/automations.new.tsx:120
 msgid "Graph data is required"
 msgstr ""
@@ -10363,7 +10397,7 @@ msgstr ""
 msgid "Hi {firstName}"
 msgstr "Hi {firstName}"
 
-#: app/components/my-schedule/my-schedule-page.tsx:162
+#: app/components/my-schedule/my-schedule-page.tsx:169
 msgid "Hi {name}"
 msgstr "Hi {name}"
 
@@ -10849,7 +10883,7 @@ msgstr "Import a file"
 
 #: app/routes/_app+/$orgSlug_+/staff+/team.import.tsx:262
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:329
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:467
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:473
 msgid "Import current members"
 msgstr "Import current members"
 
@@ -12714,6 +12748,10 @@ msgstr "Mark read"
 msgid "Mark unread"
 msgstr "Mark unread"
 
+#: app/components/my-schedule/announcements-view.tsx:63
+msgid "Marked as read."
+msgstr "Marked as read."
+
 #: app/components/staff/timesheets/card-history.tsx:50
 msgid "Marked as reviewed"
 msgstr "Marked as reviewed"
@@ -12890,6 +12928,7 @@ msgstr "Menuza support asked to confirm it's you"
 #: ../../packages/marketing/src/components/campaign-detail.tsx:103
 #: ../../packages/marketing/src/components/campaign-form.tsx:241
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:415
+#: app/components/staff/announcements/announcements-page.tsx:312
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:632
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:667
 #: app/routes/_app+/$orgSlug_+/website+/popups.$popupId.tsx:525
@@ -13233,8 +13272,8 @@ msgstr ""
 msgid "My dashboards"
 msgstr "My dashboards"
 
-#: app/components/my-schedule/my-schedule-page.tsx:162
-#: app/components/my-schedule/my-schedule-page.tsx:241
+#: app/components/my-schedule/my-schedule-page.tsx:169
+#: app/components/my-schedule/my-schedule-page.tsx:274
 msgid "My schedule"
 msgstr "My schedule"
 
@@ -13417,6 +13456,8 @@ msgid "New"
 msgstr "New"
 
 #: app/components/settings/cards/organization/announcement-sheet.tsx:330
+#: app/components/staff/announcements/announcements-page.tsx:119
+#: app/components/staff/announcements/announcements-page.tsx:296
 msgid "New announcement"
 msgstr ""
 
@@ -13612,7 +13653,7 @@ msgstr "Next month"
 msgid "Next period"
 msgstr "Next period"
 
-#: app/components/my-schedule/my-schedule-page.tsx:167
+#: app/components/my-schedule/my-schedule-page.tsx:174
 msgid "Next shift: {upcomingDay}, <0>{upcomingRange}</0>"
 msgstr "Next shift: {upcomingDay}, <0>{upcomingRange}</0>"
 
@@ -13679,6 +13720,10 @@ msgstr "No agent numbers are assigned to your business yet. Contact support to g
 #: app/components/website/domain/site-domains-card.tsx:35
 msgid "No ALIAS or CNAME at the root? Use {type} records:"
 msgstr "No ALIAS or CNAME at the root? Use {type} records:"
+
+#: app/components/staff/announcements/announcements-page.tsx:152
+msgid "No announcements"
+msgstr "No announcements"
 
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:614
 msgid "No announcements yet"
@@ -14087,7 +14132,7 @@ msgid "No one is on the clock"
 msgstr "No one is on the clock"
 
 #: app/components/hiring/applicants-page.tsx:420
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:425
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:431
 msgid "No one matches"
 msgstr "No one matches"
 
@@ -14390,7 +14435,7 @@ msgstr "No transfer"
 msgid "No transfer cases yet."
 msgstr "No transfer cases yet."
 
-#: app/components/my-schedule/my-schedule-page.tsx:171
+#: app/components/my-schedule/my-schedule-page.tsx:178
 msgid "No upcoming shifts are published."
 msgstr "No upcoming shifts are published."
 
@@ -14665,6 +14710,7 @@ msgstr "Not used in any notes, comments, or pages"
 msgid "Not Verified (False)"
 msgstr ""
 
+#: app/components/staff/announcements/announcements-page.tsx:467
 #: app/components/staff/timesheets/timesheets-page.tsx:932
 msgid "Not yet"
 msgstr "Not yet"
@@ -15143,6 +15189,14 @@ msgstr "One of those positions no longer exists. Reload and try again."
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:266
 msgid "One person per line: name, then phone or email. A header row with Name, Phone and Email also works."
 msgstr "One person per line: name, then phone or email. A header row with Name, Phone and Email also works."
+
+#: app/components/staff/announcements/announcements-page.tsx:327
+msgid "One position"
+msgstr "One position"
+
+#: app/components/staff/announcements/announcements-page.tsx:329
+msgid "One workplace"
+msgstr "One workplace"
 
 #: app/components/roles/tenant-role-access-manager.tsx:218
 msgid "One-time broadcasts and automated journeys."
@@ -16712,6 +16766,14 @@ msgstr "Placed an order"
 msgid "Plain"
 msgstr ""
 
+#: app/components/staff/announcements/announcements-page.tsx:299
+msgid "Plain text only. Do not put customer details in it. It stops showing on the date you choose."
+msgstr "Plain text only. Do not put customer details in it. It stops showing on the date you choose."
+
+#: app/components/staff/announcements/announcements-page.tsx:274
+#~ msgid "Plain text only. Do not put guest details in it. It stops showing on the date you choose."
+#~ msgstr "Plain text only. Do not put guest details in it. It stops showing on the date you choose."
+
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:370
 msgid "Plaintext Fallback (Optional)"
 msgstr ""
@@ -16951,6 +17013,7 @@ msgstr "Popups never show on checkout, payment, account or booking management pa
 #: app/components/hiring/hire-dialog.tsx:226
 #: app/components/hiring/job-editor.tsx:600
 #: app/components/hiring/job-summary.tsx:40
+#: app/components/staff/announcements/announcements-page.tsx:335
 #: app/components/staff/positions-tab.tsx:530
 #: app/components/staff/schedule/shift-editor-sheet.tsx:457
 #: app/components/staff/timesheets/card-fields.tsx:241
@@ -17186,7 +17249,7 @@ msgstr ""
 msgid "Primary form"
 msgstr "Primary form"
 
-#: app/components/my-schedule/my-schedule-page.tsx:156
+#: app/components/my-schedule/my-schedule-page.tsx:163
 #: app/components/print/print-labels.ts:32
 msgid "Print"
 msgstr "Print"
@@ -18491,7 +18554,7 @@ msgstr "Request time off"
 msgid "Requesting your authorization"
 msgstr ""
 
-#: app/components/my-schedule/my-schedule-page.tsx:193
+#: app/components/my-schedule/my-schedule-page.tsx:226
 #: app/components/phone-agent/call-detail-sheet.tsx:501
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:417
 msgid "Requests"
@@ -19396,7 +19459,7 @@ msgstr "Scan this domain"
 #: app/components/app-sidebar.tsx:412
 #: app/components/command-menu.tsx:135
 #: app/components/hiring/interview-dialog.tsx:287
-#: app/components/my-schedule/my-schedule-page.tsx:187
+#: app/components/my-schedule/my-schedule-page.tsx:220
 #: app/components/social/post-composer.tsx:428
 #: app/components/workspace-breadcrumb.tsx:33
 #: app/routes/_app+/$orgSlug_+/staff+/schedule.tsx:38
@@ -19460,6 +19523,7 @@ msgstr "Schedule: a week was published"
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:7
 #: app/components/hiring/applicant-labels.ts:40
 #: app/components/social/social-labels.ts:23
+#: app/components/staff/announcements/announcements-page.tsx:92
 msgid "Scheduled"
 msgstr ""
 
@@ -19589,7 +19653,7 @@ msgstr "Search name or job"
 msgid "Search name or position"
 msgstr "Search name or position"
 
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:365
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:371
 msgid "Search name, email or phone"
 msgstr "Search name, email or phone"
 
@@ -19601,7 +19665,7 @@ msgstr ""
 msgid "Search notes by title or content..."
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:508
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:514
 msgid "Search or filter to narrow the list."
 msgstr "Search or filter to narrow the list."
 
@@ -19639,7 +19703,7 @@ msgstr "Search submissions"
 msgid "Search submissions…"
 msgstr "Search submissions…"
 
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:366
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:372
 msgid "Search team"
 msgstr "Search team"
 
@@ -19963,6 +20027,7 @@ msgstr "Selling the business"
 #: app/components/help/help-dialog.tsx:246
 #: app/components/home-prompt.tsx:373
 #: app/components/my-schedule/availability-sheet.tsx:203
+#: app/components/staff/announcements/announcements-page.tsx:371
 #: app/components/website/domain/connect-card.tsx:784
 msgid "Send"
 msgstr "Send"
@@ -20115,6 +20180,7 @@ msgstr ""
 #: app/components/my-schedule/shift-change-sheet.tsx:264
 #: app/components/my-schedule/time-off-sheet.tsx:230
 #: app/components/staff/access-tab.tsx:412
+#: app/components/staff/announcements/announcements-page.tsx:371
 msgid "Sending…"
 msgstr "Sending…"
 
@@ -20573,6 +20639,10 @@ msgstr "Show conflicts"
 msgid "Show details"
 msgstr "Show details"
 
+#: app/components/staff/announcements/announcements-page.tsx:131
+msgid "Show expired and taken down"
+msgstr "Show expired and taken down"
+
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4328
 msgid "Show form title"
 msgstr "Show form title"
@@ -20594,7 +20664,7 @@ msgid "Show less"
 msgstr "Show less"
 
 #: app/components/chat/chat-message.tsx:110
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:504
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:510
 msgid "Show more"
 msgstr "Show more"
 
@@ -20654,7 +20724,11 @@ msgstr "Show upcoming shifts"
 msgid "Show when this field is answered"
 msgstr "Show when this field is answered"
 
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:493
+#: app/components/staff/announcements/announcements-page.tsx:91
+msgid "Showing"
+msgstr "Showing"
+
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:499
 msgid "Showing {shownCount} of {total}"
 msgstr "Showing {shownCount} of {total}"
 
@@ -20681,6 +20755,10 @@ msgstr "Shown once."
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:351
 msgid "Shown to recipients who have no value for this field."
 msgstr "Shown to recipients who have no value for this field."
+
+#: app/components/my-schedule/announcements-view.tsx:104
+msgid "Shown until <0>{until}</0>"
+msgstr "Shown until <0>{until}</0>"
 
 #: app/components/my-schedule/requests-view.tsx:79
 #: app/components/my-schedule/time-off-sheet.tsx:157
@@ -21430,6 +21508,10 @@ msgstr "Stopped replying"
 msgid "Stops people from starting long before their shift."
 msgstr "Stops people from starting long before their shift."
 
+#: app/components/staff/announcements/announcements-page.tsx:350
+msgid "Stops showing after"
+msgstr "Stops showing after"
+
 #: app/components/settings/cards/organization/s3-storage-card.tsx:351
 msgid "Storage migration"
 msgstr ""
@@ -21737,6 +21819,10 @@ msgstr "Take a message"
 msgid "Take a voicemail"
 msgstr "Take a voicemail"
 
+#: app/components/staff/announcements/announcements-page.tsx:493
+msgid "Take it down"
+msgstr "Take it down"
+
 #: app/components/home-prompt.tsx:45
 msgid "Take me to my reports and walk me through what to look at first."
 msgstr "Take me to my reports and walk me through what to look at first."
@@ -21752,6 +21838,10 @@ msgstr "Take me to the page where I can invite team members to my organization."
 #: app/components/billing/cancel-request-form.tsx:243
 msgid "Take your data with you first"
 msgstr "Take your data with you first"
+
+#: app/components/staff/announcements/announcements-page.tsx:94
+msgid "Taken down"
+msgstr "Taken down"
 
 #: app/components/website/domain/buy-card.tsx:113
 msgid "Taking the payment"
@@ -21813,6 +21903,7 @@ msgstr "Teal"
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:98
 #: app/components/app-sidebar.tsx:402
 #: app/components/command-menu.tsx:133
+#: app/components/staff/announcements/announcements-page.tsx:114
 #: app/components/staff/schedule/day-timeline.tsx:475
 #: app/components/staff/schedule/week-grid.tsx:359
 #: app/components/workspace-breadcrumb.tsx:25
@@ -21914,6 +22005,10 @@ msgstr "Tell your manager when you can usually work. It changes your schedule on
 #: app/components/staff/schedule/publish-dialog.tsx:213
 msgid "Tell your team"
 msgstr "Tell your team"
+
+#: app/components/staff/announcements/announcements-page.tsx:102
+msgid "Tell your team something and see who has read it. They see it on My schedule. No replies."
+msgstr "Tell your team something and see who has read it. They see it on My schedule. No replies."
 
 #: app/components/hiring/applicant-labels.ts:76
 msgid "Tells them the position has been filled."
@@ -23835,7 +23930,7 @@ msgstr "This overlaps another time card for the same person."
 msgid "This page already has a test running."
 msgstr "This page already has a test running."
 
-#: app/components/my-schedule/my-schedule-page.tsx:237
+#: app/components/my-schedule/my-schedule-page.tsx:270
 msgid "This page is only for you. Do not share the link from your email."
 msgstr "This page is only for you. Do not share the link from your email."
 
@@ -24236,7 +24331,7 @@ msgstr "Time card deleted."
 msgid "Time card for {name} saved."
 msgstr "Time card for {name} saved."
 
-#: app/components/my-schedule/my-schedule-page.tsx:190
+#: app/components/my-schedule/my-schedule-page.tsx:223
 #: app/components/staff/timesheets/timesheet-table.tsx:197
 msgid "Time cards"
 msgstr "Time cards"
@@ -24380,6 +24475,7 @@ msgid "Tips on online orders that count toward sales, by business day. How a poo
 msgstr "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 
 #: app/components/phone-agent/training-rules-section.tsx:516
+#: app/components/staff/announcements/announcements-page.tsx:306
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:3926
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4236
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4757
@@ -24763,7 +24859,7 @@ msgstr "Try a different name or clear your search."
 
 #: app/components/hiring/applicants-page.tsx:429
 #: app/components/staff/timesheets/timesheets-page.tsx:799
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:430
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:436
 msgid "Try a different search or clear the filters."
 msgstr "Try a different search or clear the filters."
 
@@ -24789,9 +24885,11 @@ msgstr ""
 #: app/components/hiring/candidate-sheet.tsx:113
 #: app/components/mailbox/calls-tab.tsx:289
 #: app/components/media-library/photo-studio-dialog.tsx:946
+#: app/components/my-schedule/my-schedule-page.tsx:197
 #: app/components/phone-agent/call-detail-sheet.tsx:367
 #: app/components/phone-agent/call-recording-player.tsx:154
 #: app/components/phone-agent/voice-picker.tsx:456
+#: app/components/staff/announcements/announcements-page.tsx:510
 #: app/components/staff/kiosk-manager.tsx:214
 #: app/components/staff/labor-policy-editor.tsx:245
 #: app/components/staff/labor/labor-page.tsx:363
@@ -24808,7 +24906,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:806
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:159
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.tsx:227
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:415
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:421
 msgid "Try again"
 msgstr "Try again"
 
@@ -25234,6 +25332,14 @@ msgstr "unsubscribed"
 #: app/components/staff/schedule/time-off-sheet.tsx:223
 msgid "Until"
 msgstr "Until"
+
+#: app/components/staff/announcements/announcements-page.tsx:443
+msgid "Until {expires}"
+msgstr "Until {expires}"
+
+#: app/components/staff/announcements/announcements-page.tsx:193
+msgid "Until {until}"
+msgstr "Until {until}"
 
 #: app/routes/_app+/$orgSlug_+/media.tsx:1540
 #: app/routes/_app+/$orgSlug_+/media.tsx:2070
@@ -26234,7 +26340,7 @@ msgid "We could not confirm your access to applicants. Reload the page to try ag
 msgstr "We could not confirm your access to applicants. Reload the page to try again."
 
 #: app/components/staff/onboarding/templates-page.tsx:122
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:399
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:405
 msgid "We could not confirm your access to staff data. Reload the page to try again."
 msgstr "We could not confirm your access to staff data. Reload the page to try again."
 
@@ -26332,6 +26438,10 @@ msgstr "We could not find this workplace's time zone. Set it in the time clock s
 msgid "We could not get a price right now. Try again in a minute."
 msgstr "We could not get a price right now. Try again in a minute."
 
+#: app/components/staff/announcements/announcements-page.tsx:147
+msgid "We could not load announcements. Try again."
+msgstr "We could not load announcements. Try again."
+
 #: app/components/staff/schedule/availability-page.tsx:200
 msgid "We could not load availability. Try again."
 msgstr "We could not load availability. Try again."
@@ -26352,6 +26462,10 @@ msgstr "We could not load the month. Try again."
 msgid "We could not load the team. Try again."
 msgstr "We could not load the team. Try again."
 
+#: app/components/staff/announcements/announcements-page.tsx:505
+msgid "We could not load this announcement."
+msgstr "We could not load this announcement."
+
 #: app/components/staff/schedule/schedule-page.tsx:401
 msgid "We could not load this week. Check your connection and try again."
 msgstr "We could not load this week. Check your connection and try again."
@@ -26359,6 +26473,10 @@ msgstr "We could not load this week. Check your connection and try again."
 #: app/components/staff/schedule/time-off-page.tsx:239
 msgid "We could not load time off. Try again."
 msgstr "We could not load time off. Try again."
+
+#: app/components/my-schedule/my-schedule-page.tsx:190
+msgid "We could not load your announcements."
+msgstr "We could not load your announcements."
 
 #: app/components/hiring/hire-dialog.tsx:249
 msgid "We could not load your positions. Close this and try again."
@@ -27020,6 +27138,10 @@ msgstr "Who else could take this shift"
 msgid "Who gets told when the clock and the schedule disagree. Checked every few minutes while people are clocked in, and at least once an hour."
 msgstr "Who gets told when the clock and the schedule disagree. Checked every few minutes while people are clocked in, and at least once an hour."
 
+#: app/components/staff/announcements/announcements-page.tsx:319
+msgid "Who is it for?"
+msgstr "Who is it for?"
+
 #: app/components/website/form-builder-sidebar.tsx:1106
 msgid "Who is notified"
 msgstr "Who is notified"
@@ -27172,6 +27294,7 @@ msgid "Working…"
 msgstr "Working…"
 
 #: app/components/hiring/hire-dialog.tsx:196
+#: app/components/staff/announcements/announcements-page.tsx:343
 #: app/components/staff/kiosk-manager.tsx:582
 #: app/components/staff/labor/labor-page.tsx:280
 #: app/components/staff/positions-tab.tsx:517
@@ -27236,6 +27359,10 @@ msgstr "Write it the way you'd explain it to a new staff member."
 #: app/routes/_app+/$orgSlug_+/marketing+/social.new.tsx:61
 msgid "Write once, then publish now, schedule it, or keep it as a draft."
 msgstr "Write once, then publish now, schedule it, or keep it as a draft."
+
+#: app/components/staff/announcements/announcements-page.tsx:154
+msgid "Write one to tell everyone, a position or a workplace something, and see who read it."
+msgstr "Write one to tell everyone, a position or a workplace something, and see who read it."
 
 #: app/components/settings/cards/organization/announcement-sheet.tsx:335
 msgid "Write the banner in the default language, then switch locales to translate. Enabled banners appear at the top of your public site."
@@ -27474,6 +27601,10 @@ msgstr "You can view this call flow, but you don't have permission to change it.
 #: app/components/kiosk/kiosk-screens.tsx:415
 msgid "You cannot clock in or out on this tablet right now. Ask a manager."
 msgstr "You cannot clock in or out on this tablet right now. Ask a manager."
+
+#: app/components/staff/announcements/announcements-page.tsx:136
+msgid "You cannot open announcements right now. Reload the page or sign in again."
+msgstr "You cannot open announcements right now. Reload the page or sign in again."
 
 #: app/components/staff/labor-policy-editor.tsx:283
 msgid "You changed some rules and have not saved them. Switching now throws those changes away."
@@ -28024,7 +28155,7 @@ msgstr "Your site stays on the old setup until your registrar uses these nameser
 msgid "Your team sees none of it until you publish."
 msgstr "Your team sees none of it until you publish."
 
-#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:443
+#: app/routes/_app+/$orgSlug_+/staff+/team.tsx:449
 msgid "Your team starts here"
 msgstr "Your team starts here"
 

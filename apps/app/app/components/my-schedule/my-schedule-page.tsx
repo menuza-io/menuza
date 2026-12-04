@@ -32,6 +32,7 @@ import {
 	takeLink,
 	type StoredLink,
 } from '#app/utils/my-schedule/my-schedule-session.ts'
+import { AnnouncementsView } from './announcements-view.tsx'
 import { RequestsView } from './requests-view.tsx'
 import { ShiftsView } from './shifts-view.tsx'
 import { TimeCardsView } from './time-cards-view.tsx'
@@ -87,6 +88,12 @@ export function MySchedulePage({ urls }: { urls: TenantApiUrls }) {
 	const requests = useMyScheduleData(
 		api && seen.has('requests') ? () => api.requests() : null,
 		`requests:${link?.token.slice(-8) ?? ''}`,
+	)
+
+	// The announcements meant for this person.
+	const announcements = useMyScheduleData(
+		api ? () => api.announcements() : null,
+		`announcements:${link?.token.slice(-8) ?? ''}`,
 	)
 
 	const data = schedule.data
@@ -173,6 +180,32 @@ export function MySchedulePage({ urls }: { urls: TenantApiUrls }) {
 					</p>
 				) : null}
 			</header>
+
+			{api && announcements.error && !announcements.data ? (
+				<div
+					role="alert"
+					className="flex flex-wrap items-center justify-between gap-2 text-sm"
+				>
+					<span>
+						<Trans>We could not load your announcements.</Trans>
+					</span>
+					<Button
+						type="button"
+						variant="outline"
+						onClick={announcements.reload}
+					>
+						<Trans>Try again</Trans>
+					</Button>
+				</div>
+			) : null}
+			{api && announcements.data ? (
+				<AnnouncementsView
+					api={api}
+					announcements={announcements.data.announcements}
+					locale={locale}
+					onChanged={announcements.reload}
+				/>
+			) : null}
 
 			<Tabs
 				value={tab}

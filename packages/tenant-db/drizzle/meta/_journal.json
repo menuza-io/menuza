@@ -183,6 +183,13 @@
 			"when": 1796362474978,
 			"tag": "0025_marketing_trigger_emissions",
 			"breakpoints": true
+		},
+		{
+			"idx": 26,
+			"version": "6",
+			"when": 1796386194306,
+			"tag": "0026_staff_announcements",
+			"breakpoints": true
 		}
 	]
 }

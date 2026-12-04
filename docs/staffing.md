@@ -23,6 +23,28 @@ decisions are in [the plan](./staffing-plan.md) and
 | Labor      | Labor cost and labor percentage against sales, manual sales entry or CSV import (or orders from a vertical's order source), tip pool report, forecast gap on the schedule, report subjects | `staffing.labor`      |
 | Hiring     | Job posts and a careers page, applicants in a pipeline, interviews, decline with a message, hire in one step, onboarding checklists and certificates                                       | `staffing.hiring`     |
 
+### Announcements
+
+Under Team, Announcements, a manager writes a short plain-text notice for
+everyone, one position or one workplace (scope). People see the notice on My
+schedule and tap "Got it"; the manager sees who has and who has not. There are
+no replies. A notice must have an expiry (at most 90 days), stops showing then,
+and can be taken down early. It is never deleted, so the record of who read it
+stays.
+
+- Data: `staff_announcements` and `staff_announcement_reads` in the regional
+  tenant database. The words and the receipts never reach the control plane, and
+  the audit log records ids and times, not the words.
+- Access: writing and taking down need `update:staff:any`; the list and the read
+  receipts need `read:staff:any`. A token limited to some scopes can write only
+  to a workplace it holds and sees only those announcements (everyone and
+  position notices reach across workplaces, so they need an unrestricted token).
+- Staff side: `GET /schedule-link/me/announcements` and
+  `POST /schedule-link/me/announcements/read` on the person's own link. Only the
+  words and dates leave, never who else read it. A notice that is not meant for
+  the person, has expired or was withdrawn answers as if it did not exist.
+- At most 50 notices are live at once.
+
 Staff are **not** members. An hourly worker with no email exists without a login
 and without costing a seat. Linking a staff record to a login is optional and
 changes only what that person can see about themselves.

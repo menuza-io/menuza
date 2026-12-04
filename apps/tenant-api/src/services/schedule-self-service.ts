@@ -60,7 +60,11 @@ import {
 	type ScheduleResult,
 	type SelfWriteGuard,
 } from './schedule-shared.ts'
-import { type StaffDb } from './staff-audit.ts'
+import {
+	loadMyAnnouncements,
+	markAnnouncementRead,
+} from './staff-announcements-service.ts'
+import { type StaffDb, writeStaffAudit } from './staff-audit.ts'
 import { buildLiveCards, fail, ok, selectCardRows } from './timesheet-shared.ts'
 import { inJsonList } from '../lib/chunked-in.ts'
 
@@ -829,4 +833,48 @@ export async function cancelMyShiftRequest(
 	const cancelled = await cancelShiftRequest(writeContext(ctx, scopeIds), id)
 	if (!cancelled.ok) return cancelled
 	return ok({ ...mine, status: 'cancelled' })
+}
+
+// ---------------------------------------------------------------------------
+// Announcements
+// ---------------------------------------------------------------------------
+
+export async function listMyAnnouncements(ctx: SelfContext) {
+	return loadMyAnnouncements({
+		db: ctx.db,
+		staffId: ctx.staff.id,
+		now: ctx.now,
+	})
+}
+
+/** "Got it" on My schedule. */
+export async function readMyAnnouncement(
+	ctx: SelfContext,
+	announcementId: string,
+) {
+	if (!isOpaqueId(announcementId)) return fail(404, 'not_found')
+	return markAnnouncementRead(
+		{
+			db: ctx.db,
+			staffId: ctx.staff.id,
+			now: ctx.now,
+			audit: (tx, event) =>
+				writeStaffAudit(
+					tx,
+					{
+						orgId: ctx.orgId,
+						userId: `staff:${ctx.staff.id}`,
+						scope: 'schedule',
+						grants: [],
+						scopeIds: null,
+						impersonated: false,
+						actorKind: 'staff_link',
+					},
+					ctx.ipHash,
+					event,
+				),
+		},
+		announcementId,
+		'schedule',
+	)
 }

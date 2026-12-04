@@ -1,6 +1,8 @@
 import { Hono, type Context } from 'hono'
 import { type ZodTypeAny, z } from 'zod'
 import {
+	announcementCreateSchema,
+	announcementListQuerySchema,
 	localDateSchema,
 	STAFF_BULK_MAX_ROWS,
 	staffAssignmentInputSchema,
@@ -62,8 +64,15 @@ import {
 	type Result,
 	type StaffContext,
 } from '../services/staff-service.ts'
+import {
+	createAnnouncement,
+	getAnnouncement,
+	listAnnouncements,
+	withdrawAnnouncement,
+} from '../services/staff-announcements-service.ts'
 import { describeStaffError, hashClientIp } from '../services/staff-audit.ts'
 import { exportForOperator } from '../services/staff-internal-service.ts'
+import { kioskDeps } from './kiosk.ts'
 
 /**
  * `/operator/staff`: roster, positions, assignments, effective-dated pay,
@@ -358,6 +367,68 @@ staffOperatorRoutes.get(
 		if (!parsed.success) return validationError(parsed.error)
 		return json(await listAudit(ctx, parsed.data))
 	}),
+)
+
+// ---------------------------------------------------------------------------
+// Announcements to staff. Declared before `/:id` so the static segment wins.
+// Writing needs the roster grant; the list and who read each one need only the
+// read grant. A token limited to some scopes sees and writes only for those
+// scopes.
+// ---------------------------------------------------------------------------
+
+staffOperatorRoutes.get(
+	'/announcements',
+	guarded({ all: READ_STAFF }, async (ctx, c) => {
+		const query = announcementListQuerySchema.safeParse(
+			Object.fromEntries(new URL(c.req.url).searchParams),
+		)
+		if (!query.success) return validationError(query.error)
+		return respond(
+			await listAnnouncements(
+				{ ...ctx, now: kioskDeps.punch.now() },
+				{ includeExpired: query.data.includeExpired },
+			),
+		)
+	}),
+)
+
+staffOperatorRoutes.post(
+	'/announcements',
+	guarded(WRITE_STAFF, async (ctx, c) => {
+		const body = await readBody(c, announcementCreateSchema)
+		if ('error' in body) return body.error
+		return respond(
+			await createAnnouncement(
+				{ ...ctx, now: kioskDeps.punch.now() },
+				body.data,
+			),
+			201,
+		)
+	}),
+)
+
+staffOperatorRoutes.get(
+	'/announcements/:id',
+	guarded({ all: READ_STAFF }, async (ctx, c) =>
+		respond(
+			await getAnnouncement(
+				{ ...ctx, now: kioskDeps.punch.now() },
+				param(c, 'id'),
+			),
+		),
+	),
+)
+
+staffOperatorRoutes.post(
+	'/announcements/:id/withdraw',
+	guarded(WRITE_STAFF, async (ctx, c) =>
+		respond(
+			await withdrawAnnouncement(
+				{ ...ctx, now: kioskDeps.punch.now() },
+				param(c, 'id'),
+			),
+		),
+	),
 )
 
 // A complete file of what this region holds about staff: the browser-side

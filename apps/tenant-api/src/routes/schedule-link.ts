@@ -1,6 +1,7 @@
 import { Hono, type Context } from 'hono'
 import { type ZodTypeAny, type z } from 'zod'
 import {
+	announcementReadSchema,
 	selfAvailabilitySchema,
 	selfRangeQuerySchema,
 	selfShiftRequestSchema,
@@ -25,6 +26,8 @@ import {
 	loadMySchedule,
 	loadMyTeammates,
 	loadMyTimeCards,
+	listMyAnnouncements,
+	readMyAnnouncement,
 	type SelfContext,
 } from '../services/schedule-self-service.ts'
 import { type ScheduleResult } from '../services/schedule-shared.ts'
@@ -149,6 +152,25 @@ scheduleLinkRoutes.get(
 		if ('error' in query) return query.error
 		return respond(await loadMyTeammates(ctx, query.data.shiftId))
 	}),
+)
+
+/** The announcements meant for this person that are live now. */
+scheduleLinkRoutes.get(
+	'/me/announcements',
+	guarded(async (ctx) => json(await listMyAnnouncements(ctx))),
+)
+
+/** "Got it" on an announcement. */
+scheduleLinkRoutes.post(
+	'/me/announcements/read',
+	guarded(
+		async (ctx, c) => {
+			const body = await readJsonBody(c, announcementReadSchema)
+			if ('error' in body) return body.error
+			return respond(await readMyAnnouncement(ctx, body.data.announcementId))
+		},
+		{ write: true },
+	),
 )
 
 // ---------------------------------------------------------------------------

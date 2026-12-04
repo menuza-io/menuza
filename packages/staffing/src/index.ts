@@ -1,4 +1,5 @@
 export * from './scope.ts'
+export * from './announcements-api.ts'
 export * from './clock-ops.ts'
 export * from './clock-state.ts'
 export * from './csv.ts'

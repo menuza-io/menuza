@@ -2362,6 +2362,73 @@ export const shiftRequests = sqliteTable(
 )
 
 // ==========================================
+// Announcements to staff: a short notice for everyone, one position or one
+// scope, shown on My schedule with a "Got it" that is recorded. Not a chat:
+// there are no replies. An announcement stops showing at `expires_at`; it is
+// never deleted, so the record of who read it stays. Staff data: it never
+// leaves the regional database.
+// ==========================================
+export const ANNOUNCEMENT_AUDIENCE_VALUES = [
+	'everyone',
+	'position',
+	'scope',
+] as const
+export const ANNOUNCEMENT_READ_SOURCE_VALUES = ['schedule'] as const
+
+export const staffAnnouncements = sqliteTable(
+	'staff_announcements',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		title: text('title').notNull(),
+		body: text('body').notNull(),
+		audience: text('audience', { enum: [...ANNOUNCEMENT_AUDIENCE_VALUES] })
+			.notNull()
+			.default('everyone'),
+		// A position id or a scope id, by `audience`; null for everyone.
+		audienceId: text('audience_id'),
+		startsAt: integer('starts_at').notNull(),
+		expiresAt: integer('expires_at').notNull(),
+		createdBy: text('created_by').notNull(),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		// A manager can take it down early; the reads stay.
+		withdrawnAt: integer('withdrawn_at'),
+		withdrawnBy: text('withdrawn_by'),
+	},
+	(table) => [
+		index('idx_staff_announcements_expires').on(table.expiresAt),
+		index('idx_staff_announcements_audience').on(
+			table.audience,
+			table.audienceId,
+		),
+	],
+)
+
+export const staffAnnouncementReads = sqliteTable(
+	'staff_announcement_reads',
+	{
+		announcementId: text('announcement_id')
+			.notNull()
+			.references(() => staffAnnouncements.id),
+		staffId: text('staff_id')
+			.notNull()
+			.references(() => staffMembers.id),
+		source: text('source', { enum: [...ANNOUNCEMENT_READ_SOURCE_VALUES] })
+			.notNull()
+			.default('schedule'),
+		readAt: integer('read_at').notNull().default(nowMs),
+	},
+	(table) => [
+		primaryKey({
+			columns: [table.announcementId, table.staffId],
+			name: 'staff_announcement_reads_pk',
+		}),
+		index('idx_staff_announcement_reads_staff').on(table.staffId),
+	],
+)
+
+// ==========================================
 // LABOR SUMMARY: SALES, TIP POOL AND STAFFING STANDARDS (labor_daily is
 // derived on read from time entries, rate snapshots and orders; nothing is
 // stored for it)
@@ -2935,6 +3002,8 @@ export type VoiceRecordingDeletion = typeof voiceRecordingDeletions.$inferSelect
 export type VoiceLineVerification = typeof voiceLineVerifications.$inferSelect
 
 export type StaffMember = typeof staffMembers.$inferSelect
+export type StaffAnnouncement = typeof staffAnnouncements.$inferSelect
+export type StaffAnnouncementRead = typeof staffAnnouncementReads.$inferSelect
 export type NewStaffMember = typeof staffMembers.$inferInsert
 export type StaffPrivate = typeof staffPrivate.$inferSelect
 export type StaffPosition = typeof staffPositions.$inferSelect

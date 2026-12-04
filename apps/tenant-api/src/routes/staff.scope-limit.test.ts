@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
 	getTenantDb,
+	staffAnnouncements,
 	staffAuditLog,
 	staffJobs,
 	staffScopeAssignments,
@@ -636,6 +637,89 @@ route('DELETE /:id/notes/:noteId', async (f) => {
 		404,
 		'delete C note via A',
 	)
+})
+
+// ---------------------------------------------------------------------------
+// Announcements
+// ---------------------------------------------------------------------------
+
+/** An announcement for LOC_2 and one for everyone, written behind the route. */
+async function seedAnnouncements() {
+	const db = await getTenantDb(ORG_A)
+	const base = {
+		body: 'Other scope words',
+		startsAt: Date.now() - 1000,
+		expiresAt: Date.now() + 86_400_000,
+		createdBy: 'operator-2',
+	}
+	const [second] = await db
+		.insert(staffAnnouncements)
+		.values({
+			...base,
+			title: 'Second only',
+			audience: 'scope',
+			audienceId: LOC_2,
+		})
+		.returning()
+	const [everyone] = await db
+		.insert(staffAnnouncements)
+		.values({ ...base, title: 'For everyone', audience: 'everyone' })
+		.returning()
+	return { second: second!.id, everyone: everyone!.id }
+}
+
+route('GET /announcements', async (f) => {
+	await seedAnnouncements()
+	const list = await call(f, { method: 'GET', path: '/announcements' })
+	expectStatus(list, 200, 'announcements')
+	expect(list.body.announcements).toEqual([])
+	expectNoLeak(list.raw, 'announcements', 'Other scope words', 'Second only')
+})
+
+route('POST /announcements', async (f) => {
+	const base = {
+		title: 'Attack',
+		body: 'Attack words',
+		expiresAt: Date.now() + 86_400_000,
+	}
+	expectStatus(
+		await call(f, {
+			method: 'POST',
+			path: '/announcements',
+			body: { ...base, audience: 'scope', audienceId: LOC_2 },
+		}),
+		403,
+		'announce to LOC_2',
+	)
+	expectStatus(
+		await call(f, {
+			method: 'POST',
+			path: '/announcements',
+			body: { ...base, audience: 'everyone' },
+		}),
+		403,
+		'announce to everyone',
+	)
+})
+
+route('GET /announcements/:id', async (f) => {
+	const ids = await seedAnnouncements()
+	for (const id of [ids.second, ids.everyone]) {
+		const other = await call(f, { method: 'GET', path: `/announcements/${id}` })
+		expectStatus(other, 404, 'announcement')
+		expectNoLeak(other.raw, 'announcement', 'Other scope words')
+	}
+})
+
+route('POST /announcements/:id/withdraw', async (f) => {
+	const ids = await seedAnnouncements()
+	for (const id of [ids.second, ids.everyone]) {
+		expectStatus(
+			await call(f, { method: 'POST', path: `/announcements/${id}/withdraw` }),
+			404,
+			'withdraw',
+		)
+	}
 })
 
 // ---------------------------------------------------------------------------
