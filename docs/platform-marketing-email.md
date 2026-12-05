@@ -297,6 +297,15 @@ What this means when you design a journey:
 - Messages a customer must get whatever their marketing choice (receipts,
   sign-in codes) are not journeys; send them from the code path that needs them.
 
+## Loyalty triggers and audience
+
+When `loyalty.enabled` is on, journeys can start from `loyalty_welcome_paid`,
+`loyalty_tier_reached`, `loyalty_reward_redeemed`, `loyalty_referral_credited`
+and `loyalty_points_expiring`, and a broadcast can be narrowed by tier, balance
+range or lifetime earned (`segmentationRules.loyalty`). Triggers are found by
+the regional tick, once per event, and carry ids only. Details and limits:
+[loyalty.md](./loyalty.md#marketing-hooks).
+
 ## Migration archives
 
 Two migrations remove duplicate rows before they add the unique indexes that

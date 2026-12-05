@@ -18,6 +18,7 @@ import { and, asc, desc, eq, gt, sql } from 'drizzle-orm'
 import { isLoyaltyEnabled } from '../lib/loyalty-flag.ts'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import { sendCustomerPush } from './customer-push.ts'
+import { emitPointsExpiring } from './loyalty-journeys.ts'
 import {
 	postToLedger,
 	readProgram,
@@ -315,7 +316,17 @@ async function sendExpiryNotice(
  */
 export async function runLoyaltyExpiry(
 	db: TenantDatabase,
-	options: { now?: number; after?: string; limit?: number } = {},
+	options: {
+		now?: number
+		after?: string
+		limit?: number
+		/** Starts `loyalty_points_expiring` journeys (the tick passes it). */
+		onExpiring?: (input: {
+			customerId: string
+			expiresAt: number
+			stage: number
+		}) => Promise<unknown>
+	} = {},
 ): Promise<ExpiryRun & { next: string | null }> {
 	const now = options.now ?? Date.now()
 	const program = await readProgram(db)
@@ -369,6 +380,13 @@ export async function runLoyaltyExpiry(
 			const stage =
 				left.expiringWithin7d > 0 ? 7 : left.expiringWithin30d > 0 ? 30 : null
 			if (stage === null) continue
+			await options
+				.onExpiring?.({ customerId, expiresAt: left.nextExpiryAt, stage })
+				.catch((error) => {
+					console.error('Expiring journey hook failed', {
+						error: error instanceof Error ? error.name : 'unknown',
+					})
+				})
 			const sent = await sendExpiryNotice(db, {
 				customerId,
 				stage,
@@ -431,6 +449,7 @@ export async function runLoyaltyTickForOrg(
 				now,
 				after: cursorAfter(startedAt),
 				limit: options.limit,
+				onExpiring: (input) => emitPointsExpiring(db, orgId, { ...input, now }),
 			})
 			// A pass cut short by the cap continues next tick (no hour of waiting);
 			// only a finished sweep that also won the cursor write starts the

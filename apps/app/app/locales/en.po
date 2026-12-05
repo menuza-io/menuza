@@ -712,7 +712,7 @@ msgstr "{failed, plural, one {# punch needs a manager} other {# punches need a m
 msgid "{failedTerm}: {failedTermError}"
 msgstr "{failedTerm}: {failedTermError}"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:326
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:351
 msgid "{field}"
 msgstr ""
 
@@ -1102,7 +1102,7 @@ msgstr "{selectedRoleCount} roles and {selectedMemberCount} people selected"
 msgid "{skipped, plural, one {# section was skipped.} other {# sections were skipped.}}"
 msgstr "{skipped, plural, one {# section was skipped.} other {# sections were skipped.}}"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:324
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:349
 msgid "{status}"
 msgstr ""
 
@@ -1154,7 +1154,7 @@ msgstr ""
 msgid "{trend}%"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:322
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:347
 msgid "{unit}"
 msgstr ""
 
@@ -1309,7 +1309,7 @@ msgstr "<0>{scheduled}</0> in a day, limit <1>{limit}</1>"
 msgid "<0>{scheduled}</0> in a week, limit <1>{limit}</1>"
 msgstr "<0>{scheduled}</0> in a week, limit <1>{limit}</1>"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:96
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:121
 msgid "<p>Hi {{name}},</p><p>Check out our latest update.</p>"
 msgstr ""
 
@@ -1317,7 +1317,7 @@ msgstr ""
 msgid "<p>Hi {{name}},</p><p>Welcome to our service!</p>"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:105
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:130
 msgid "<p>Hi {{name}},</p><p>Your organization {{organizationName}} is ready.</p>"
 msgstr ""
 
@@ -1969,7 +1969,7 @@ msgstr "Activate payments"
 msgid "Activate payouts"
 msgstr "Activate payouts"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:303
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:328
 msgid "active"
 msgstr ""
 
@@ -3471,7 +3471,7 @@ msgstr "Archive this print"
 msgid "Archive this print?"
 msgstr "Archive this print?"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:305
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:330
 msgid "archived"
 msgstr ""
 
@@ -3958,7 +3958,7 @@ msgid "Bing verification"
 msgstr "Bing verification"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:24
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:40
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:60
 msgid "Birthday Coming Up"
 msgstr "Birthday Coming Up"
 
@@ -5984,7 +5984,7 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:89
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:114
 msgid "Condition Branch"
 msgstr ""
 
@@ -7072,8 +7072,8 @@ msgstr "Custom colors"
 msgid "Custom domain"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:28
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:41
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:48
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:66
 msgid "Custom Event"
 msgstr ""
 
@@ -7109,7 +7109,7 @@ msgstr "Custom voice"
 msgid "Custom: what you have now"
 msgstr "Custom: what you have now"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:259
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:284
 msgid "customer"
 msgstr ""
 
@@ -7290,7 +7290,7 @@ msgstr "Dates"
 msgid "Day"
 msgstr "Day"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:297
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:322
 msgid "days"
 msgstr ""
 
@@ -7976,11 +7976,11 @@ msgstr "Disconnect every domain?"
 msgid "Dismiss"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:82
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:107
 msgid "Dispatch personalized email with merge tags"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:86
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:111
 msgid "Dispatch text message with merge tags"
 msgstr ""
 
@@ -8166,7 +8166,7 @@ msgstr "Download your menu"
 msgid "Download zone and stop"
 msgstr "Download zone and stop"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:302
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:327
 msgid "draft"
 msgstr ""
 
@@ -8704,7 +8704,7 @@ msgid "Email address"
 msgstr "Email address"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:471
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:309
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:334
 msgid "Email Address"
 msgstr ""
 
@@ -9297,7 +9297,7 @@ msgstr ""
 msgid "Entity"
 msgstr "Entity"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:107
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:132
 msgid "Epic Startup Team"
 msgstr ""
 
@@ -10727,7 +10727,7 @@ msgstr "hero, ramadan, drinks"
 msgid "Hi"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:97
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:122
 msgid "Hi {{name}}, Check out our latest update."
 msgstr ""
 
@@ -10735,11 +10735,11 @@ msgstr ""
 msgid "Hi {{name}}, Welcome to our service!"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:101
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:126
 msgid "Hi {{name}}, your account update is ready!"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:110
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:135
 msgid "Hi {{name}}, your Epic Startup account is ready."
 msgstr ""
 
@@ -10747,7 +10747,7 @@ msgstr ""
 msgid "Hi {{name}}, your order has been confirmed!"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:106
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:131
 msgid "Hi {{name}}, Your organization {{organizationName}} is ready."
 msgstr ""
 
@@ -10978,7 +10978,7 @@ msgstr "Hourly"
 msgid "Hourly rate"
 msgstr "Hourly rate"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:296
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:321
 #: app/components/staff/labor-core-rules.tsx:310
 #: app/components/staff/labor-core-rules.tsx:366
 #: app/components/staff/labor-policy-editor.tsx:760
@@ -12858,6 +12858,11 @@ msgstr "Low ratings"
 msgid "Loyalty"
 msgstr "Loyalty"
 
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:32
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:62
+msgid "Loyalty Tier Reached"
+msgstr "Loyalty Tier Reached"
+
 #: app/components/staff/timeclock-today.tsx:309
 #: app/components/staff/timesheets/card-fields.tsx:68
 #: app/components/staff/timesheets/timesheet-table.tsx:334
@@ -13092,9 +13097,9 @@ msgstr "Manager"
 msgid "manager@example.com"
 msgstr "manager@example.com"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:32
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:42
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:66
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:52
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:67
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:91
 msgid "Manual Trigger"
 msgstr ""
 
@@ -13435,7 +13440,7 @@ msgstr "Minimal"
 msgid "Minimum spend (smallest unit)"
 msgstr "Minimum spend (smallest unit)"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:295
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:320
 #: app/components/staff/labor-core-rules.tsx:349
 #: app/components/staff/labor-policy-fields.tsx:194
 msgid "minutes"
@@ -13727,7 +13732,7 @@ msgid "My support requests"
 msgstr "My support requests"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:480
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:312
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:337
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
 #: app/components/loyalty/loyalty-page.tsx:550
 #: app/components/loyalty/promotions-panel.tsx:538
@@ -16144,11 +16149,11 @@ msgstr "Opening hours"
 msgid "Operating System"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:280
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:305
 msgid "operator"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:54
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:79
 msgid "Operator Invited"
 msgstr ""
 
@@ -16240,7 +16245,7 @@ msgstr ""
 msgid "orders/h"
 msgstr "orders/h"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:50
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:75
 msgid "Organization Created"
 msgstr ""
 
@@ -16693,7 +16698,7 @@ msgstr ""
 #~ msgid "Pause transfers"
 #~ msgstr "Pause transfers"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:304
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:329
 msgid "paused"
 msgstr ""
 
@@ -17061,7 +17066,7 @@ msgid "Phone number"
 msgstr "Phone number"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:474
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:310
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:335
 msgid "Phone Number"
 msgstr ""
 
@@ -17074,7 +17079,7 @@ msgid "Phone push"
 msgstr "Phone push"
 
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:477
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:311
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:336
 msgid "Phone Verification Status"
 msgstr ""
 
@@ -17082,7 +17087,7 @@ msgstr ""
 msgid "Phone Verified"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:38
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:58
 msgid "Phone Verified (OTP Success)"
 msgstr ""
 
@@ -17303,7 +17308,7 @@ msgstr ""
 msgid "Plan a customer email"
 msgstr "Plan a customer email"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:314
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:339
 msgid "Plan Name"
 msgstr ""
 
@@ -17516,6 +17521,11 @@ msgstr "Points earned"
 #: app/components/website/domain/domain-ui.tsx:216
 msgid "Points elsewhere"
 msgstr "Points elsewhere"
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:44
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:65
+msgid "Points Expiring Soon"
+msgstr "Points Expiring Soon"
 
 #: app/components/loyalty/loyalty-page.tsx:448
 msgid "Points from purchases arrive only when your business connects a source of events. Until then, add points by hand."
@@ -17922,7 +17932,7 @@ msgstr ""
 msgid "Profile Completed"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:39
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:59
 msgid "Profile Completed (Name/Email)"
 msgstr ""
 
@@ -18540,6 +18550,11 @@ msgstr "Referral bonus"
 #: app/components/loyalty/loyalty-messages.ts:37
 msgid "Referral codes only work before a customer first earns."
 msgstr "Referral codes only work before a customer first earns."
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:40
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:64
+msgid "Referral Credited"
+msgstr "Referral Credited"
 
 #: app/components/loyalty/referrals-panel.tsx:90
 msgid "Referral settings could not be loaded."
@@ -19487,6 +19502,11 @@ msgstr "Reward (held)"
 msgid "Reward cancelled"
 msgstr "Reward cancelled"
 
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:36
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:63
+msgid "Reward Redeemed"
+msgstr "Reward Redeemed"
+
 #: app/components/loyalty/rewards-panel.tsx:500
 msgid "Reward saved."
 msgstr "Reward saved."
@@ -19629,23 +19649,43 @@ msgstr "Runs"
 msgid "Runs a few days before a customer's birthday"
 msgstr "Runs a few days before a customer's birthday"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:51
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:45
+msgid "Runs once when a customer has points about to expire"
+msgstr "Runs once when a customer has points about to expire"
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:41
+msgid "Runs when a customer is paid for a friend they referred"
+msgstr "Runs when a customer is paid for a friend they referred"
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:29
+msgid "Runs when a customer is paid the loyalty welcome bonus"
+msgstr "Runs when a customer is paid the loyalty welcome bonus"
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:33
+msgid "Runs when a customer reaches a higher loyalty tier"
+msgstr "Runs when a customer reaches a higher loyalty tier"
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:37
+msgid "Runs when a customer redemption is confirmed"
+msgstr "Runs when a customer redemption is confirmed"
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:76
 msgid "Runs when a new tenant organization is created"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:63
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:88
 msgid "Runs when a tenant cancels their subscription"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:59
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:84
 msgid "Runs when a tenant starts a paid subscription"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:55
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:80
 msgid "Runs when an operator is invited to an organization"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:29
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:49
 msgid "Runs when custom event triggers"
 msgstr ""
 
@@ -20768,7 +20808,7 @@ msgstr "Send at"
 msgid "Send code"
 msgstr "Send code"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:81
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:106
 msgid "Send Email"
 msgstr ""
 
@@ -20826,7 +20866,7 @@ msgstr "Send request"
 msgid "Send reset instructions"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:85
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:110
 msgid "Send SMS"
 msgstr ""
 
@@ -21839,7 +21879,7 @@ msgstr "Split by hours worked"
 msgid "Split by position percentage"
 msgstr "Split by position percentage"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:90
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:115
 msgid "Split path based on rules (True / False)"
 msgstr ""
 
@@ -22027,7 +22067,7 @@ msgstr "Start from the starter list"
 msgid "Start group conversations and add teammates."
 msgstr "Start group conversations and add teammates."
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:74
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:99
 msgid "Start journey on lifecycle event"
 msgstr ""
 
@@ -22342,7 +22382,7 @@ msgstr "Submitted"
 msgid "Subscribe"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:62
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:87
 msgid "Subscription Cancelled"
 msgstr ""
 
@@ -22350,7 +22390,7 @@ msgstr ""
 msgid "Subscription inactive"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:58
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:83
 msgid "Subscription Started"
 msgstr ""
 
@@ -22508,7 +22548,7 @@ msgstr "Tablets accept clock-ins"
 msgid "Tag name"
 msgstr "Tag name"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:313
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:338
 #: app/components/phone-agent/agent-details.tsx:57
 #: app/components/phone-agent/call-follow-up.tsx:206
 #: app/routes/_app+/$orgSlug_+/media.tsx:2320
@@ -22626,7 +22666,7 @@ msgstr "Tasks to finish when someone joins."
 msgid "Teal"
 msgstr "Teal"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:98
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:123
 #: app/components/app-sidebar.tsx:402
 #: app/components/command-menu.tsx:133
 #: app/components/staff/announcements/announcements-page.tsx:114
@@ -25298,7 +25338,7 @@ msgstr "Time clock: someone is close to overtime or has reached it"
 msgid "Time delay"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:77
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:102
 msgid "Time Delay"
 msgstr ""
 
@@ -25751,7 +25791,7 @@ msgstr ""
 msgid "Trigger a test execution for a specific customer ID."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:73
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:98
 msgid "Trigger Event"
 msgstr ""
 
@@ -25763,11 +25803,11 @@ msgstr ""
 msgid "Trigger event type is required."
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:67
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:92
 msgid "Triggered via admin test or API"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:33
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:53
 msgid "Triggered via operator test or API"
 msgstr ""
 
@@ -27158,7 +27198,7 @@ msgstr "Wages as a share of sales over the last 30 days: total wages divided by 
 msgid "Wait {0} {1}"
 msgstr ""
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:78
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:103
 msgid "Wait for a specified duration before next step"
 msgstr ""
 
@@ -27742,7 +27782,7 @@ msgstr "Weekly newsletter"
 msgid "Weekly overtime"
 msgstr "Weekly overtime"
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:298
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:323
 msgid "weeks"
 msgstr ""
 
@@ -27778,7 +27818,12 @@ msgstr "Welcome bonus"
 msgid "Welcome bonus given."
 msgstr "Welcome bonus given."
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:104
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:28
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:61
+msgid "Welcome Bonus Paid"
+msgstr "Welcome Bonus Paid"
+
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:129
 msgid "Welcome to Epic Startup, {{organizationName}}"
 msgstr ""
 
@@ -28925,7 +28970,7 @@ msgstr "Your domains"
 msgid "Your email design has changes that haven't been saved. Leaving now will lose them."
 msgstr "Your email design has changes that haven't been saved. Leaving now will lose them."
 
-#: ../../packages/marketing-workflow/src/workflow-labels.ts:95
+#: ../../packages/marketing-workflow/src/workflow-labels.ts:120
 msgid "Your Exclusive Update"
 msgstr ""
 

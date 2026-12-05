@@ -1,6 +1,6 @@
 # Loyalty (points)
 
-Status: slices 1 to 6 of a staged backport. Behind the `loyalty.enabled` flag
+Status: slices 1 to 7 of a staged backport. Behind the `loyalty.enabled` flag
 (default off). What exists today is the points ledger with manual adjustments,
 earning rules, a generic earn-event source registry, a welcome bonus, and a
 rewards catalog with redemption (hold, confirm, cancel), and the customer wallet
@@ -461,6 +461,61 @@ person, so person erasure leaves it alone. Up to 25 promotions per program
 - Not here (kept out of the generic core): per-item or per-category scope,
   weekly recurring windows and per-place lists.
 
+## Marketing hooks
+
+Slice 7 lets a journey start from loyalty events and a broadcast narrow its
+audience by loyalty standing. No migration: the trigger type is a TypeScript
+enum over a text column, and the tick finds events by reading the loyalty tables
+that already exist, so no earn, redeem or referral code path changed. Everything
+here needs `loyalty.enabled` (asked of the App, fail closed) and the program
+tables, and carries ids only across the journey boundary (no name, balance or
+tier label). See [platform-marketing-email.md](./platform-marketing-email.md).
+
+**Triggers** (`LOYALTY_JOURNEY_TRIGGERS` in `@repo/common/loyalty`, found by
+`runLoyaltyJourneys` on the same regional tick as birthday journeys):
+
+| Trigger                     | Fires for                                                          | Context                          |
+| --------------------------- | ------------------------------------------------------------------ | -------------------------------- |
+| `loyalty_welcome_paid`      | A `welcome` ledger row                                             | `ledgerId`                       |
+| `loyalty_tier_reached`      | A customer whose lifetime earned crossed into a higher tier        | `tierId`                         |
+| `loyalty_reward_redeemed`   | A redemption that was confirmed                                    | `redemptionId`, `rewardId`       |
+| `loyalty_referral_credited` | A credited referral that paid the referrer; the referrer starts it | `referralId`                     |
+| `loyalty_points_expiring`   | A customer's next lot nearing its date (30 or 7 days)              | `expiresAt` (ms), `stage` (30/7) |
+
+- **Once**: each event starts a journey at most once, through the same claim
+  table as birthdays (`marketing_trigger_emissions`, ref `<event>:<journey>`;
+  expiring uses the expiry date as the event; tier uses the tier id, so a
+  customer enters once per tier). A claim whose dispatch is refused or throws is
+  released and retried a few times at most.
+- **No replay**: a journey only hears events from its own publication on, never
+  older than 7 days, so turning one on does not message history. Tier reached
+  looks at accounts that earned since then and compares the standing before
+  those earnings with now; one SQL statement picks only accounts that crossed a
+  threshold since then and have not been started for it, so a pass converges at
+  any size; a jump over several thresholds starts each tier crossed. Returned
+  hold points (cancelled redemptions) do not count as earnings.
+- **Latency**: the tick runs every few minutes (Node) or hourly (Workers
+  fan-out), so a journey starts within a tick or two of the event, not at once;
+  a backlog is started in batches of 50 per journey per pass, the rest on the
+  next passes. Points expiring is slower: it rides the expiry sweep, which waits
+  at least 55 minutes after a completed sweep.
+- **Expiring** is raised by the expiry pass itself (`onExpiring`), so it covers
+  customers without a push device, once per customer and expiry date; it fires
+  at the first of the 30 and 7 day stages that sees the lot.
+- Messages still check marketing consent per send, like any journey step.
+
+**Audience filter** (broadcasts): `segmentationRules.loyalty`, saved with
+`POST/PATCH /operator/marketing/campaigns` as `loyalty` (`null` removes it), a
+strict object of `tierId`, `minBalance`, `maxBalance`, `minLifetimeEarned`
+(`loyaltyAudienceSchema`). It only narrows the consent audience
+(`loadBroadcastAudience`): a tier is the band from its threshold to the next
+tier's, a customer with no account counts as zero. Saving a rule needs the flag
+(`403 loyalty_off`) and an existing tier (`400 unknown_tier`); removing one
+never does. A stored rule that cannot be read, or names a tier that was deleted,
+matches nobody: a damaged rule never widens a send. Duplicated and re-sent
+broadcasts keep the rule. The filter is applied per batch at send time, so
+balances are as they are then.
+
 ## Access
 
 - Flag: `loyalty.enabled` (`@repo/common/loyalty`), checked by the page loader.
@@ -528,7 +583,10 @@ Nothing here uses `inArray` over data-sized input (bound-parameter guard).
    time, operator managed, largest bonus wins) are done; see
    [Promotions](#promotions). Scope by item, category or place, and weekly
    recurring windows were not backported.
-7. Marketing hooks: journey triggers and audience filters from loyalty state.
+7. Marketing hooks: five journey triggers and a loyalty audience filter for
+   broadcasts (done, see [Marketing hooks](#marketing-hooks)). Audience filters
+   for automations, a filter on points expiring, and an App editor control for
+   the broadcast filter are not done.
 
 Deliberately not backported: anything tied to orders, menus, kitchens or
 coupons. This template has none of those, so a vertical registers its own source

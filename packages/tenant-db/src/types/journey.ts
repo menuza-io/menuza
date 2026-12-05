@@ -24,6 +24,11 @@ export const JOURNEY_TRIGGER_TYPES = [
 	'phone_verified',
 	'profile_completed',
 	'birthday_coming_up',
+	'loyalty_welcome_paid',
+	'loyalty_tier_reached',
+	'loyalty_reward_redeemed',
+	'loyalty_referral_credited',
+	'loyalty_points_expiring',
 	'custom_event',
 	'manual',
 ] as const

@@ -37,6 +37,26 @@ const TENANT_TRIGGER_LABELS: Record<string, { label: string; desc: string }> = {
 		label: 'Birthday Coming Up',
 		desc: "Runs a few days before a customer's birthday",
 	},
+	loyalty_welcome_paid: {
+		label: 'Welcome Bonus Paid',
+		desc: 'Runs when a customer is paid the loyalty welcome bonus',
+	},
+	loyalty_tier_reached: {
+		label: 'Loyalty Tier Reached',
+		desc: 'Runs when a customer reaches a higher loyalty tier',
+	},
+	loyalty_reward_redeemed: {
+		label: 'Reward Redeemed',
+		desc: 'Runs when a customer redemption is confirmed',
+	},
+	loyalty_referral_credited: {
+		label: 'Referral Credited',
+		desc: 'Runs when a customer is paid for a friend they referred',
+	},
+	loyalty_points_expiring: {
+		label: 'Points Expiring Soon',
+		desc: 'Runs once when a customer has points about to expire',
+	},
 	custom_event: {
 		label: 'Custom Event',
 		desc: 'Runs when custom event triggers',
@@ -51,6 +71,11 @@ const TENANT_TRIGGER_OPTIONS: TriggerOption[] = [
 	{ value: 'phone_verified', label: 'Phone Verified (OTP Success)' },
 	{ value: 'profile_completed', label: 'Profile Completed (Name/Email)' },
 	{ value: 'birthday_coming_up', label: 'Birthday Coming Up' },
+	{ value: 'loyalty_welcome_paid', label: 'Welcome Bonus Paid' },
+	{ value: 'loyalty_tier_reached', label: 'Loyalty Tier Reached' },
+	{ value: 'loyalty_reward_redeemed', label: 'Reward Redeemed' },
+	{ value: 'loyalty_referral_credited', label: 'Referral Credited' },
+	{ value: 'loyalty_points_expiring', label: 'Points Expiring Soon' },
 	{ value: 'custom_event', label: 'Custom Event' },
 	{ value: 'manual', label: 'Manual Trigger' },
 ]

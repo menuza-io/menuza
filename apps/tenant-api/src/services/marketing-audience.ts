@@ -1,6 +1,7 @@
 import {
 	customers,
 	customerSubscriptions,
+	loyaltyTiers,
 	marketingMessages,
 	type Customer,
 	type CustomerSubscriptionChannel,
@@ -8,8 +9,9 @@ import {
 	type CustomerSubscriptionTopic,
 	type TenantDatabase,
 } from '@repo/tenant-db'
+import { type LoyaltyAudienceFilter } from '@repo/common/loyalty'
 import { hmacHash } from '../lib/secrets.ts'
-import { and, asc, eq, inArray, isNull } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 
 export type BroadcastChannel = CustomerSubscriptionChannel
 export type BroadcastAudience = 'all' | 'verified' | 'unverified'
@@ -55,9 +57,20 @@ export async function loadBroadcastAudience(
 		 * Consent is still judged as it is now.
 		 */
 		retargetOf?: string
+		/**
+		 * Narrow by loyalty standing (tier, balance range, lifetime earned). A
+		 * rule that cannot be read must be passed as `'invalid'`: it matches
+		 * nobody, so a damaged rule never widens a send.
+		 */
+		loyalty?: LoyaltyAudienceFilter | 'invalid' | null
 	},
 ): Promise<Customer[]> {
 	if (params.customerIds && params.customerIds.length === 0) return []
+	if (params.loyalty === 'invalid') return []
+	const standing = params.loyalty
+		? await loyaltyStandingCondition(db, params.loyalty)
+		: undefined
+	if (standing === 'nobody') return []
 	const topics = params.topics?.length ? [...params.topics] : [BROADCAST_TOPIC]
 	const rows = await db
 		.select({
@@ -76,6 +89,7 @@ export async function loadBroadcastAudience(
 				// bounded: marketing topics are a small closed enum
 				inArray(customerSubscriptions.topic, topics),
 				params.customerId ? eq(customers.id, params.customerId) : undefined,
+				standing,
 				params.customerIds
 					? // bounded: callers pass one broadcast batch (BROADCAST_BATCH_SIZE)
 						inArray(customers.id, [...params.customerIds])
@@ -129,6 +143,39 @@ export async function loadBroadcastAudience(
 		audience = audience.filter((c) => !c.phoneVerified)
 	}
 	return audience
+}
+
+/**
+ * The SQL for a loyalty rule, or `'nobody'` when it names a tier that is gone.
+ * A customer with no account counts as zero balance and zero lifetime. A tier
+ * is the band from its threshold up to the next tier's threshold.
+ */
+async function loyaltyStandingCondition(
+	db: TenantDatabase,
+	rule: LoyaltyAudienceFilter,
+) {
+	const balance = sql`COALESCE((SELECT a.balance FROM loyalty_accounts a WHERE a.customer_id = ${customers.id}), 0)`
+	const lifetime = sql`COALESCE((SELECT a.lifetime_earned FROM loyalty_accounts a WHERE a.customer_id = ${customers.id}), 0)`
+	const parts = []
+	if (rule.minBalance !== undefined)
+		parts.push(sql`${balance} >= ${rule.minBalance}`)
+	if (rule.maxBalance !== undefined)
+		parts.push(sql`${balance} <= ${rule.maxBalance}`)
+	if (rule.minLifetimeEarned !== undefined) {
+		parts.push(sql`${lifetime} >= ${rule.minLifetimeEarned}`)
+	}
+	if (rule.tierId !== undefined) {
+		const tiers = await db
+			.select({ id: loyaltyTiers.id, threshold: loyaltyTiers.threshold })
+			.from(loyaltyTiers)
+			.orderBy(asc(loyaltyTiers.threshold), asc(loyaltyTiers.id))
+		const index = tiers.findIndex((tier) => tier.id === rule.tierId)
+		if (index === -1) return 'nobody' as const
+		parts.push(sql`${lifetime} >= ${tiers[index]!.threshold}`)
+		const next = tiers[index + 1]
+		if (next) parts.push(sql`${lifetime} < ${next.threshold}`)
+	}
+	return parts.length > 0 ? and(...parts) : undefined
 }
 
 /**

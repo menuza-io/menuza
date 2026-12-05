@@ -9,16 +9,22 @@ import {
 } from '@repo/common/broadcast-checks'
 import { emailBlocksSchema, parseEmailBlocks } from '@repo/common/email-blocks'
 import {
+	loyaltyAudienceSchema,
+	type LoyaltyAudienceFilter,
+} from '@repo/common/loyalty'
+import {
 	getOciMarketingMetrics,
 	isOciEngagementLoggingConfigured,
 } from '@repo/email'
 import {
 	customers,
 	getTenantDb,
+	loyaltyTiers,
 	marketingCampaigns,
 	marketingMessages,
 } from '@repo/tenant-db'
 import { z } from 'zod'
+import { isLoyaltyEnabled } from '../lib/loyalty-flag.ts'
 import { getBearerToken, getOperatorToken } from '../lib/secrets.ts'
 import {
 	broadcastLease,
@@ -539,8 +545,11 @@ operatorRoutes.get('/marketing/campaigns/:campaignId', async (c) => {
 			)
 			.limit(1)
 
-		const segmentationRules = campaign.segmentationRules as
-			{ audience?: string } | null | undefined
+		const segmentationRules = (
+			typeof campaign.segmentationRules === 'string'
+				? safeJson(campaign.segmentationRules)
+				: campaign.segmentationRules
+		) as { audience?: string; loyalty?: unknown } | null | undefined
 
 		return c.json({
 			campaign: {
@@ -554,6 +563,7 @@ operatorRoutes.get('/marketing/campaigns/:campaignId', async (c) => {
 				contentHtml: campaign.contentHtml,
 				targetAudienceCount: campaign.targetAudienceCount,
 				audience: segmentationRules?.audience ?? 'all',
+				loyalty: segmentationRules?.loyalty ?? null,
 				createdAt: campaign.createdAt,
 				scheduledAt: campaign.scheduledAt,
 				/** When it finished (a Completed broadcast is not written again). */
@@ -574,10 +584,42 @@ operatorRoutes.get('/marketing/campaigns/:campaignId', async (c) => {
 	}
 })
 
+/**
+ * Refuses a loyalty audience rule the organization cannot use: the program flag
+ * must be on and a named tier must exist. Null when the rule is fine or absent.
+ */
+async function loyaltyAudienceProblem(
+	c: Context,
+	orgId: string,
+	rule: LoyaltyAudienceFilter | null | undefined,
+	/** The rule already stored: saving it unchanged never needs the flag. */
+	stored?: unknown,
+) {
+	if (!rule) return null
+	if (stored !== undefined && JSON.stringify(stored) === JSON.stringify(rule)) {
+		return null
+	}
+	if ((await isLoyaltyEnabled(orgId)) !== true) {
+		return c.json({ error: 'loyalty_off' }, 403)
+	}
+	if (rule.tierId) {
+		const db = await getTenantDb(orgId)
+		const [tier] = await db
+			.select({ id: loyaltyTiers.id })
+			.from(loyaltyTiers)
+			.where(eq(loyaltyTiers.id, rule.tierId))
+			.limit(1)
+		if (!tier) return c.json({ error: 'unknown_tier' }, 400)
+	}
+	return null
+}
+
 const createCampaignSchema = z.object({
 	name: z.string().trim().min(1, 'Name is required').max(200),
 	channel: z.enum(['email', 'sms']),
 	audience: z.enum(['all', 'verified', 'unverified']).default('all'),
+	/** Narrow by loyalty standing (needs `loyalty.enabled`). */
+	loyalty: loyaltyAudienceSchema.nullable().optional(),
 	subject: z.string().max(300).optional(),
 	content: z.string().min(1, 'Content is required').max(20_000),
 	/** JSON array of email designer blocks (source of truth for re-editing). */
@@ -662,6 +704,9 @@ operatorRoutes.post('/marketing/campaigns', async (c) => {
 		)
 	}
 
+	const loyaltyProblem = await loyaltyAudienceProblem(c, orgId, body.loyalty)
+	if (loyaltyProblem) return loyaltyProblem
+
 	const blocked = blockingBroadcastProblems({
 		channel,
 		subject,
@@ -692,7 +737,10 @@ operatorRoutes.post('/marketing/campaigns', async (c) => {
 				: null,
 			contentHtml: body.contentHtml || null,
 			status,
-			segmentationRules: JSON.stringify({ audience }),
+			segmentationRules: JSON.stringify({
+				audience,
+				...(body.loyalty ? { loyalty: body.loyalty } : {}),
+			}),
 			scheduledAt: isScheduled ? new Date(scheduledAt) : null,
 			updatedAt: lease,
 		})
@@ -775,6 +823,8 @@ const updateCampaignSchema = z
 	.object({
 		name: z.string().trim().min(1).max(200).optional(),
 		audience: z.enum(['all', 'verified', 'unverified']).optional(),
+		/** A loyalty narrowing; null removes it. */
+		loyalty: loyaltyAudienceSchema.nullable().optional(),
 		subject: z.string().max(300).nullable().optional(),
 		content: z.string().min(1).max(20_000).optional(),
 		contentBlocks: createCampaignSchema.shape.contentBlocks,
@@ -843,6 +893,18 @@ operatorRoutes.patch('/marketing/campaigns/:campaignId', async (c) => {
 			}
 		}
 
+		const loyaltyProblem = await loyaltyAudienceProblem(
+			c,
+			orgId,
+			body.loyalty,
+			(
+				(typeof current.segmentationRules === 'string'
+					? safeJson(current.segmentationRules)
+					: current.segmentationRules) as { loyalty?: unknown } | null
+			)?.loyalty,
+		)
+		if (loyaltyProblem) return loyaltyProblem
+
 		// Judge the audience as it will be after the edit.
 		const stored =
 			typeof current.segmentationRules === 'string'
@@ -883,6 +945,7 @@ operatorRoutes.patch('/marketing/campaigns/:campaignId', async (c) => {
 		const result = await updateCampaign(db, campaignId, {
 			name: body.name,
 			audience: body.audience,
+			loyalty: body.loyalty,
 			subject: body.subject,
 			content: body.content,
 			contentBlocks:

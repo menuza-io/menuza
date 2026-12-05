@@ -11,6 +11,7 @@ import { runBirthdayJourneys } from '../services/birthday-journeys.ts'
 import { startBroadcastTickForOrg } from '../services/broadcast-dispatch.ts'
 import { pruneSmsSendEventsForOrg } from '../services/sms-send-limits.ts'
 import { runLoyaltyTickForOrg } from '../services/loyalty-expiry-service.ts'
+import { runLoyaltyJourneys } from '../services/loyalty-journeys.ts'
 import { fanOutStaffTick } from '../services/staff-tick-fanout.ts'
 import { runStaffTickForOrg } from '../services/staff-tick-service.ts'
 
@@ -97,6 +98,8 @@ staffTickRoutes.post('/tick', async (c) => {
 		await runBirthdayJourneys(parsed.data.orgId)
 		// Points expiry and its advance notices (flag-gated, never throws).
 		await runLoyaltyTickForOrg(parsed.data.orgId)
+		// Loyalty journey triggers (flag-gated, never throws).
+		await runLoyaltyJourneys(parsed.data.orgId)
 		return c.json({ success: true, result }, 200, NO_STORE)
 	}
 
@@ -111,6 +114,7 @@ staffTickRoutes.post('/tick', async (c) => {
 			runDetached(c)(pruneSmsSendEventsForOrg(orgId))
 			await runBirthdayJourneys(orgId)
 			await runLoyaltyTickForOrg(orgId)
+			await runLoyaltyJourneys(orgId)
 			return result
 		},
 	})

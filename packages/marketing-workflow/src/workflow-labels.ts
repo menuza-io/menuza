@@ -24,6 +24,26 @@ const TENANT_TRIGGER_MSGS: Record<
 		label: msg`Birthday Coming Up`,
 		desc: msg`Runs a few days before a customer's birthday`,
 	},
+	loyalty_welcome_paid: {
+		label: msg`Welcome Bonus Paid`,
+		desc: msg`Runs when a customer is paid the loyalty welcome bonus`,
+	},
+	loyalty_tier_reached: {
+		label: msg`Loyalty Tier Reached`,
+		desc: msg`Runs when a customer reaches a higher loyalty tier`,
+	},
+	loyalty_reward_redeemed: {
+		label: msg`Reward Redeemed`,
+		desc: msg`Runs when a customer redemption is confirmed`,
+	},
+	loyalty_referral_credited: {
+		label: msg`Referral Credited`,
+		desc: msg`Runs when a customer is paid for a friend they referred`,
+	},
+	loyalty_points_expiring: {
+		label: msg`Points Expiring Soon`,
+		desc: msg`Runs once when a customer has points about to expire`,
+	},
 	custom_event: {
 		label: msg`Custom Event`,
 		desc: msg`Runs when custom event triggers`,
@@ -38,6 +58,11 @@ const TENANT_TRIGGER_OPTION_MSGS: Record<string, ReturnType<typeof msg>> = {
 	phone_verified: msg`Phone Verified (OTP Success)`,
 	profile_completed: msg`Profile Completed (Name/Email)`,
 	birthday_coming_up: msg`Birthday Coming Up`,
+	loyalty_welcome_paid: msg`Welcome Bonus Paid`,
+	loyalty_tier_reached: msg`Loyalty Tier Reached`,
+	loyalty_reward_redeemed: msg`Reward Redeemed`,
+	loyalty_referral_credited: msg`Referral Credited`,
+	loyalty_points_expiring: msg`Points Expiring Soon`,
 	custom_event: msg`Custom Event`,
 	manual: msg`Manual Trigger`,
 }

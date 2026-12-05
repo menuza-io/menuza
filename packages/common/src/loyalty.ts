@@ -934,3 +934,90 @@ export function computePromotionBonus(input: {
 	}
 	return best
 }
+
+// ---------------------------------------------------------------------------
+// Marketing hooks (slice 7): journey triggers and the broadcast audience filter
+// ---------------------------------------------------------------------------
+
+/**
+ * Journey triggers started by loyalty events. They carry ids only (a customer
+ * id and an event reference), never a name, a balance or a tier label.
+ */
+export const LOYALTY_JOURNEY_TRIGGERS = [
+	'loyalty_welcome_paid',
+	'loyalty_tier_reached',
+	'loyalty_reward_redeemed',
+	'loyalty_referral_credited',
+	'loyalty_points_expiring',
+] as const
+export type LoyaltyJourneyTrigger = (typeof LOYALTY_JOURNEY_TRIGGERS)[number]
+
+const audienceCount = z.number().int().min(0).max(LOYALTY_MAX_BALANCE)
+
+/**
+ * A broadcast audience narrowed by loyalty standing: a tier (a customer is in
+ * the tier their lifetime earned points put them in), a balance range and a
+ * minimum lifetime total. Every field is optional; a customer without an
+ * account counts as zero. It only ever narrows the consent-based audience.
+ */
+export const loyaltyAudienceSchema = z
+	.object({
+		tierId: z.string().min(1).max(64).optional(),
+		minBalance: audienceCount.optional(),
+		maxBalance: audienceCount.optional(),
+		minLifetimeEarned: audienceCount.optional(),
+	})
+	.strict()
+	.refine(
+		(rule) =>
+			rule.minBalance === undefined ||
+			rule.maxBalance === undefined ||
+			rule.minBalance <= rule.maxBalance,
+		{ error: 'invalid_balance_range', path: ['minBalance'] },
+	)
+export type LoyaltyAudienceFilter = z.infer<typeof loyaltyAudienceSchema>
+
+/**
+ * Reads a stored rule. `none` when there is no rule; `invalid` when something
+ * is stored that cannot be read, which a sender must treat as "send to nobody"
+ * (never widen the audience because a rule is damaged).
+ */
+export function readLoyaltyAudience(
+	value: unknown,
+):
+	| { status: 'none' }
+	| { status: 'invalid' }
+	| { status: 'filter'; filter: LoyaltyAudienceFilter } {
+	if (value === undefined || value === null) return { status: 'none' }
+	const parsed = loyaltyAudienceSchema.safeParse(value)
+	if (!parsed.success) return { status: 'invalid' }
+	if (Object.keys(parsed.data).length === 0) return { status: 'none' }
+	return { status: 'filter', filter: parsed.data }
+}
+
+/**
+ * Classifies a stored `segmentationRules` value, the one rule both sending and
+ * editing use: null, undefined and a stored JSON `null` are absent; an object
+ * is rules; everything else (blank text, unparsable text, arrays, numbers,
+ * booleans) is damaged and must never be read as "no restriction".
+ */
+export function classifyStoredRules(
+	value: unknown,
+):
+	| { status: 'absent' }
+	| { status: 'damaged' }
+	| { status: 'rules'; rules: Record<string, unknown> } {
+	let rules = value
+	if (typeof rules === 'string') {
+		try {
+			rules = JSON.parse(rules)
+		} catch {
+			return { status: 'damaged' }
+		}
+	}
+	if (rules === null || rules === undefined) return { status: 'absent' }
+	if (typeof rules !== 'object' || Array.isArray(rules)) {
+		return { status: 'damaged' }
+	}
+	return { status: 'rules', rules: rules as Record<string, unknown> }
+}
