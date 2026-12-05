@@ -29,6 +29,10 @@ msgstr "{count} {unit} verfallen am {date}."
 msgid "{count} more {unit} to reach {tier}."
 msgstr "Noch {count} {unit} bis {tier}."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "A code can only be used before you first earn."
+msgstr "Ein Code kann nur vor deinem ersten Punktegewinn verwendet werden."
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Accept all"
 msgstr "Alle akzeptieren"
@@ -60,6 +64,10 @@ msgstr "Bewerben"
 #: src/pages/careers/[slug].astro.ts:3
 msgid "Apply by {date}"
 msgstr "Bewerbung bis {date}"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Apply code"
+msgstr "Code einlösen"
 
 #: src/pages/careers/[slug].astro.ts:3
 msgid "Apply now"
@@ -140,6 +148,14 @@ msgstr "Beim Einlösen werden die Punkte reserviert, bis das Team die Prämie ü
 msgid "Close"
 msgstr "Schließen"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Code applied. You will get {points} {unit} when you first earn."
+msgstr "Code eingelöst. Du erhältst {points} {unit}, sobald du zum ersten Mal sammelst."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Code applied. Your friend gets a bonus when you first earn."
+msgstr "Code eingelöst. Dein Freund erhält einen Bonus, sobald du zum ersten Mal sammelst."
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Complete the verification check before sending."
 msgstr "Schließen Sie die Überprüfung vor dem Senden ab."
@@ -171,8 +187,13 @@ msgid "Cookie settings"
 msgstr "Cookie-Einstellungen"
 
 #: src/components/careers/ShareJob.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
 msgid "Copy link"
 msgstr "Link kopieren"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Could not copy. Share the code instead."
+msgstr "Kopieren nicht möglich. Teile stattdessen den Code."
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Could not load your rewards. Please try again."
@@ -223,6 +244,10 @@ msgstr "Ablaufdatum"
 msgid "First name"
 msgstr "Vorname"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Friends rewarded: {credited}. Waiting for their first purchase or visit: {pending}."
+msgstr "Belohnte Freunde: {credited}. Warten auf den ersten Einkauf oder Besuch: {pending}."
+
 #: src/pages/complete-name.astro.ts:3
 msgid "Full name"
 msgstr "Vollständiger Name"
@@ -242,6 +267,10 @@ msgstr "Geben Sie eine E-Mail-Adresse, eine Telefonnummer oder beides an."
 #: src/components/SiteNotFound.astro.ts:3
 msgid "Go to the home page"
 msgstr "Zur Startseite"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Have a friend's code?"
+msgstr "Du hast den Code eines Freundes?"
 
 #: src/lib/careers/labels.ts:31
 msgid "hour"
@@ -274,6 +303,10 @@ msgstr "Nachname"
 #: src/components/careers/ShareJob.astro.ts:3
 msgid "Link copied"
 msgstr "Link kopiert"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Link copied."
+msgstr "Link kopiert."
 
 #: src/components/blocks/EmbedBlock.astro.ts:3
 msgid "Load content"
@@ -503,6 +536,18 @@ msgstr "Quittungen für abgeschlossene Einkäufe werden hier mit Status und Betr
 msgid "Recent activity"
 msgstr "Letzte Aktivität"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Refer a friend"
+msgstr "Freunde werben"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Referral bonus"
+msgstr "Empfehlungsbonus"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Referrals are not available right now."
+msgstr "Empfehlungen sind derzeit nicht verfügbar."
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Reject non-essential"
 msgstr "Nicht notwendige ablehnen"
@@ -574,6 +619,18 @@ msgstr "Senden..."
 msgid "Share this job"
 msgstr "Diese Stelle teilen"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Share your code. When a friend earns {unit} for the first time, they get {referee}."
+msgstr "Teile deinen Code. Sammelt ein Freund zum ersten Mal {unit}, erhält er {referee}."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Share your code. When a friend earns {unit} for the first time, you get {referrer} and they get {referee}."
+msgstr "Teile deinen Code. Sammelt ein Freund zum ersten Mal {unit}, erhältst du {referrer} und er erhält {referee}."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Share your code. When a friend earns {unit} for the first time, you get {referrer}."
+msgstr "Teile deinen Code. Sammelt ein Freund zum ersten Mal {unit}, erhältst du {referrer}."
+
 #: src/pages/shop.astro.ts:3
 msgid "Shop"
 msgstr "Shop"
@@ -638,6 +695,14 @@ msgstr "Vielen Dank."
 msgid "Thank you. Your application has been sent. If it looks like a good fit, they will be in touch."
 msgstr "Vielen Dank. Ihre Bewerbung wurde gesendet. Wenn sie passt, melden wir uns bei Ihnen."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "That code is not valid. Check it and try again."
+msgstr "Dieser Code ist ungültig. Prüfe ihn und versuche es erneut."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "The code could not be applied. Please try again."
+msgstr "Der Code konnte nicht eingelöst werden. Bitte versuche es erneut."
+
 #: src/components/SiteNotFound.astro.ts:3
 msgid "The page you are looking for does not exist or has moved."
 msgstr "Die gesuchte Seite existiert nicht oder wurde verschoben."
@@ -693,6 +758,10 @@ msgstr "Dieser Shop ist derzeit nicht verfügbar."
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Too many applications were sent from here. Please try again later."
 msgstr "Von hier wurden zu viele Bewerbungen gesendet. Bitte versuchen Sie es später erneut."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Too many tries. Please wait and try again later."
+msgstr "Zu viele Versuche. Bitte warte und versuche es später erneut."
 
 #: src/pages/shop.astro.ts:3
 msgid "Unable to start checkout. Please try again."
@@ -780,6 +849,10 @@ msgid "Yes"
 msgstr "Ja"
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "You cannot use your own code."
+msgstr "Du kannst deinen eigenen Code nicht verwenden."
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "You do not have enough points for this reward."
 msgstr "Sie haben nicht genug Punkte für diese Prämie."
 
@@ -788,8 +861,16 @@ msgid "You earn {multiplier}x {unit} on every purchase or visit."
 msgstr "Du erhältst {multiplier}x {unit} bei jedem Einkauf oder Besuch."
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "You have already used a friend's code."
+msgstr "Du hast bereits den Code eines Freundes verwendet."
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "You have too many claims waiting. Cancel one or wait for the team to decide."
 msgstr "Zu viele Einlösungen warten. Stornieren Sie eine oder warten Sie auf die Entscheidung des Teams."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "You have used a friend's code."
+msgstr "Du hast den Code eines Freundes verwendet."
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your {unit} expire {months} months after you earn them."
@@ -798,6 +879,10 @@ msgstr "Deine {unit} verfallen {months} Monate nach dem Sammeln."
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your balance"
 msgstr "Ihr Guthaben"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your code"
+msgstr "Dein Code"
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your points balance, the rewards you can claim and your recent activity."

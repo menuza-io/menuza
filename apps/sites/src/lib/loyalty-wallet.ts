@@ -1,6 +1,7 @@
 import {
 	type LoyaltyWallet,
 	type LoyaltyWalletEntry,
+	type LoyaltyWalletReferral,
 	type LoyaltyWalletRedemption,
 	type LoyaltyWalletReward,
 } from '@repo/common/loyalty'
@@ -71,6 +72,113 @@ export function loadHistory(page: number) {
 					}
 				: null,
 	)
+}
+
+export function loadReferral() {
+	return read<LoyaltyWalletReferral>('/loyalty/referral', undefined, (body) =>
+		body.referral && typeof body.referral === 'object'
+			? (body.referral as LoyaltyWalletReferral)
+			: null,
+	)
+}
+
+/** Enters a friend's share code. The server checks it; nothing is paid until the first earn. */
+export function claimReferral(code: string) {
+	return read<{ refereePoints: number }>(
+		'/loyalty/referral/claim',
+		{ method: 'POST', body: JSON.stringify({ code }) },
+		(body) =>
+			body.claimed === true && typeof body.refereePoints === 'number'
+				? { refereePoints: body.refereePoints }
+				: null,
+	)
+}
+
+const REFERRAL_STORAGE_KEY = 'loyalty_referral_code'
+/** Same alphabet and length as the server's share codes. */
+const REFERRAL_CODE_SHAPE = /^[2-9A-HJKMNP-Z]{8}$/
+
+/** Upper-cases and drops spaces and dashes, like the server does. */
+export function cleanReferralCode(raw: string): string {
+	const typed = raw.replace(/[\s-]/g, '')
+	// Only plain letters and digits are upper-cased (`ß` would become `SS`);
+	// anything else goes to the server as typed, which refuses it.
+	return /^[A-Za-z0-9]*$/.test(typed) ? typed.toUpperCase() : typed
+}
+
+/**
+ * A share link carries `?ref=CODE`. The friend may have to sign in first, so a
+ * code that looks right is kept for this tab (sessionStorage, never sent
+ * anywhere on its own) until it is used. Returns the code to prefill, if any.
+ */
+export function captureReferralCode(
+	search: string,
+	store: Pick<Storage, 'getItem' | 'setItem'> | null,
+): string | null {
+	let fromLink: string | null = null
+	try {
+		const raw = new URLSearchParams(search).get('ref')
+		const code = raw ? cleanReferralCode(raw) : ''
+		if (REFERRAL_CODE_SHAPE.test(code)) fromLink = code
+	} catch {
+		fromLink = null
+	}
+	try {
+		if (fromLink) {
+			store?.setItem(REFERRAL_STORAGE_KEY, fromLink)
+			return fromLink
+		}
+		const kept = store?.getItem(REFERRAL_STORAGE_KEY) ?? null
+		return kept && REFERRAL_CODE_SHAPE.test(kept) ? kept : null
+	} catch {
+		return fromLink
+	}
+}
+
+/** True when the tab's store really holds this code (writes can fail silently in private mode). */
+export function referralCodeIsStored(
+	store: Pick<Storage, 'getItem'> | null,
+	code: string,
+): boolean {
+	try {
+		return store?.getItem(REFERRAL_STORAGE_KEY) === code
+	} catch {
+		return false
+	}
+}
+
+export function forgetReferralCode(store: Pick<Storage, 'removeItem'> | null) {
+	try {
+		store?.removeItem(REFERRAL_STORAGE_KEY)
+	} catch {
+		// Nothing to clean.
+	}
+}
+
+export type ReferralErrorKey =
+	'invalid' | 'self' | 'already' | 'notNew' | 'off' | 'limited' | 'generic'
+
+export function referralErrorKey(
+	status: number,
+	code: string | null,
+): ReferralErrorKey {
+	if (status === 429) return 'limited'
+	switch (code) {
+		case 'referral_code_invalid':
+		case 'invalid_request':
+			return 'invalid'
+		case 'referral_self':
+			return 'self'
+		case 'referral_already_claimed':
+			return 'already'
+		case 'referral_not_new':
+			return 'notNew'
+		case 'referral_off':
+		case 'program_inactive':
+			return 'off'
+		default:
+			return 'generic'
+	}
 }
 
 type Settled = { redemption: LoyaltyWalletRedemption; balance: number }

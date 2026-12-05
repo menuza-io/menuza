@@ -30,9 +30,19 @@ const PROGRAM = {
 	updatedAt: 1,
 }
 
-/** The rewards and tiers panels' reads, for tests that stub fetch by hand. */
+/** The rewards, tiers and referrals panels' reads, for tests that stub fetch by hand. */
 function catalogRoutes(url: string): Response | null {
 	if (url.endsWith('/tiers')) return Response.json({ tiers: [] })
+	if (url.endsWith('/referrals'))
+		return Response.json({
+			referrals: {
+				settings: { referrerPoints: 0, refereePoints: 0 },
+				pending: 0,
+				credited: 0,
+				referrerPointsGranted: 0,
+				refereePointsGranted: 0,
+			},
+		})
 	if (url.endsWith('/expiry'))
 		return Response.json({ expiry: { months: null } })
 	if (url.endsWith('/rewards')) return Response.json({ rewards: [] })
@@ -68,6 +78,16 @@ function stub(
 				auth: headers?.Authorization ?? null,
 			})
 			if (url.endsWith('/tiers')) return Response.json({ tiers: [] })
+			if (url.endsWith('/referrals'))
+				return Response.json({
+					referrals: {
+						settings: { referrerPoints: 0, refereePoints: 0 },
+						pending: 0,
+						credited: 0,
+						referrerPointsGranted: 0,
+						refereePointsGranted: 0,
+					},
+				})
 			if (url.endsWith('/expiry')) {
 				return Response.json({ expiry: { months: null } })
 			}
@@ -333,8 +353,8 @@ describe('LoyaltyPage', () => {
 		expect(
 			await screen.findByText('Customers could not be loaded.'),
 		).toBeTruthy()
-		// Program, rewards, tiers, expiry and customers each offer a retry.
-		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(5)
+		// Program, rewards, tiers, expiry, referrals and customers each offer a retry.
+		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(6)
 	})
 
 	it('does not let the form save defaults when the program failed to load', async () => {
@@ -412,6 +432,12 @@ describe('LoyaltyPage', () => {
 
 	it('does not flash the empty state while retrying a failed list', async () => {
 		let fail = true
+		// The retry's answer is held until the test lets it go, so the check for
+		// a flashed empty state does not depend on how fast the machine is.
+		let release: () => void = () => {}
+		const gate = new Promise<void>((resolve) => {
+			release = resolve
+		})
 		vi.stubGlobal(
 			'fetch',
 			vi.fn(async (input: RequestInfo | URL) => {
@@ -424,7 +450,7 @@ describe('LoyaltyPage', () => {
 					})
 				}
 				if (fail) return new Response('{}', { status: 500 })
-				await new Promise((resolve) => setTimeout(resolve, 30))
+				await gate
 				return Response.json({ members: [], total: 0, page: 1, limit: 25 })
 			}),
 		)
@@ -436,6 +462,7 @@ describe('LoyaltyPage', () => {
 			expect(screen.queryByText('Customers could not be loaded.')).toBeNull(),
 		)
 		expect(screen.queryByText('No customers found')).toBeNull()
+		release()
 		expect(await screen.findByText('No customers found')).toBeTruthy()
 	})
 

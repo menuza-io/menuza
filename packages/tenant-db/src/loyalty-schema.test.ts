@@ -15,6 +15,9 @@ import {
 	loyaltyExpiryNotices,
 	loyaltyLedger,
 	loyaltyProgram,
+	loyaltyReferralCodes,
+	loyaltyReferralSettings,
+	loyaltyReferrals,
 	loyaltyRedemptions,
 	loyaltyRewards,
 	loyaltyTiers,
@@ -72,6 +75,9 @@ describe('loyalty schema', () => {
 			'loyalty_ledger',
 			'loyalty_program',
 			'loyalty_redemptions',
+			'loyalty_referral_codes',
+			'loyalty_referral_settings',
+			'loyalty_referrals',
 			'loyalty_rewards',
 			'loyalty_tiers',
 		])
@@ -619,6 +625,160 @@ describe('loyalty schema', () => {
 			])
 			await old.run(
 				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l2', 'c1', 'expire', -1, 0, 'k2', 'system')`,
+			)
+			await rejectsWith(
+				old.run(sql`UPDATE loyalty_ledger SET points = 9`),
+				/append-only/,
+			)
+			await rejectsWith(old.run(sql`DELETE FROM loyalty_ledger`), /append-only/)
+		} finally {
+			upgraded.close()
+			fs.rmSync(dir, { recursive: true, force: true })
+		}
+	})
+	it('keeps referrals to one referrer per friend, never a customer themselves', async () => {
+		await db.insert(customers).values({ id: 'c2', name: 'B', phone: '+1556' })
+		await rejectsWith(
+			db
+				.insert(loyaltyReferrals)
+				.values({ referrerCustomerId: 'c1', refereeCustomerId: 'c1' }),
+			/CHECK|constraint/i,
+		)
+		await db
+			.insert(loyaltyReferrals)
+			.values({ referrerCustomerId: 'c1', refereeCustomerId: 'c2' })
+		await rejectsWith(
+			db
+				.insert(loyaltyReferrals)
+				.values({ referrerCustomerId: 'c2', refereeCustomerId: 'c2' }),
+			/CHECK|constraint|UNIQUE/i,
+		)
+		await db.insert(customers).values({ id: 'c3', name: 'C', phone: '+1557' })
+		await rejectsWith(
+			db
+				.insert(loyaltyReferrals)
+				.values({ referrerCustomerId: 'c3', refereeCustomerId: 'c2' }),
+			/UNIQUE|constraint/i,
+		)
+		await rejectsWith(
+			db.insert(loyaltyReferrals).values({
+				referrerCustomerId: 'c3',
+				refereeCustomerId: 'c1',
+				status: 'void' as 'pending',
+			}),
+			/CHECK|constraint/i,
+		)
+	})
+
+	it('holds one unique code per customer and one settings row', async () => {
+		await db
+			.insert(loyaltyReferralCodes)
+			.values({ customerId: 'c1', code: 'ABCD2345' })
+		await db.insert(customers).values({ id: 'c2', name: 'B', phone: '+1556' })
+		await rejectsWith(
+			db
+				.insert(loyaltyReferralCodes)
+				.values({ customerId: 'c2', code: 'ABCD2345' }),
+			/UNIQUE|constraint/i,
+		)
+		await rejectsWith(
+			db
+				.insert(loyaltyReferralCodes)
+				.values({ customerId: 'c2', code: 'SHORT' }),
+			/CHECK|constraint/i,
+		)
+		await db.insert(loyaltyReferralSettings).values({ referrerPoints: 5 })
+		await rejectsWith(
+			db.insert(loyaltyReferralSettings).values({ id: 'x' }),
+			/CHECK|constraint/i,
+		)
+		await rejectsWith(
+			db.update(loyaltyReferralSettings).set({ refereePoints: 100_001 }),
+			/CHECK|constraint/i,
+		)
+	})
+
+	it('deletes referral rows and codes with either customer', async () => {
+		await db.insert(customers).values({ id: 'c2', name: 'B', phone: '+1556' })
+		await db.insert(customers).values({ id: 'c3', name: 'C', phone: '+1557' })
+		await db
+			.insert(loyaltyReferralCodes)
+			.values({ customerId: 'c1', code: 'ABCD2345' })
+		await db
+			.insert(loyaltyReferrals)
+			.values({ referrerCustomerId: 'c1', refereeCustomerId: 'c2' })
+		// The friend side.
+		await db.delete(customers).where(eq(customers.id, 'c2'))
+		expect(await db.select().from(loyaltyReferrals)).toHaveLength(0)
+		// The referrer side, with a fresh referral.
+		await db
+			.insert(loyaltyReferrals)
+			.values({ referrerCustomerId: 'c1', refereeCustomerId: 'c3' })
+		expect(await db.select().from(loyaltyReferrals)).toHaveLength(1)
+		await db.delete(customers).where(eq(customers.id, 'c1'))
+		expect(await db.select().from(loyaltyReferrals)).toHaveLength(0)
+		expect(await db.select().from(loyaltyReferralCodes)).toHaveLength(0)
+	})
+
+	it('refuses a referrer past 100 friends', async () => {
+		const friends = Array.from({ length: 101 }, (_, i) => ({
+			id: `f${i}`,
+			name: `F${i}`,
+			phone: `+1558${String(i).padStart(4, '0')}`,
+		}))
+		await db.insert(customers).values(friends)
+		for (const friend of friends.slice(0, 100)) {
+			await db
+				.insert(loyaltyReferrals)
+				.values({ referrerCustomerId: 'c1', refereeCustomerId: friend.id })
+		}
+		await rejectsWith(
+			db
+				.insert(loyaltyReferrals)
+				.values({ referrerCustomerId: 'c1', refereeCustomerId: 'f100' }),
+			/referrer at limit/,
+		)
+	})
+
+	it('widens the ledger type and keeps the append-only triggers across migration 0034', async () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tenant-db-loyalty-34-'))
+		const upgraded = createClient({ url: `file:${path.join(dir, 'up.db')}` })
+		try {
+			const pkgRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+			const copy = path.join(dir, 'drizzle')
+			fs.cpSync(path.join(pkgRoot, 'drizzle'), copy, { recursive: true })
+			const journalPath = path.join(copy, 'meta', '_journal.json')
+			const journal = JSON.parse(fs.readFileSync(journalPath, 'utf8'))
+			const entries = journal.entries as { tag: string }[]
+			fs.writeFileSync(
+				journalPath,
+				JSON.stringify({
+					...journal,
+					entries: entries.filter((e) => e.tag < '0034_loyalty_referrals'),
+				}),
+			)
+			const old = drizzle(upgraded)
+			await migrate(old, { migrationsFolder: copy })
+			await old.run(sql`PRAGMA foreign_keys = ON`)
+			await old.run(
+				sql`INSERT INTO customers (id, name, phone) VALUES ('c1', 'A', '+1555')`,
+			)
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l1', 'c1', 'welcome', 5, 5, 'k1', 'system')`,
+			)
+			await rejectsWith(
+				old.run(
+					sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l0', 'c1', 'referral', 5, 10, 'k0', 'system')`,
+				),
+				/CHECK|constraint/i,
+			)
+			fs.writeFileSync(journalPath, JSON.stringify(journal))
+			await migrate(old, { migrationsFolder: copy })
+			expect(await old.all(sql`SELECT * FROM loyalty_ledger`)).toMatchObject([
+				{ id: 'l1', type: 'welcome', points: 5 },
+			])
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l2', 'c1', 'referral', 5, 10, 'k2', 'system')`,
 			)
 			await rejectsWith(
 				old.run(sql`UPDATE loyalty_ledger SET points = 9`),

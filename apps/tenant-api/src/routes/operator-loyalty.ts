@@ -9,10 +9,15 @@ import {
 	loyaltyProgramUpdateSchema,
 	loyaltyTiersUpdateSchema,
 	loyaltyExpiryUpdateSchema,
+	loyaltyReferralSettingsSchema,
 } from '@repo/common/loyalty'
 import { getTenantDb } from '@repo/tenant-db'
 import { Hono } from 'hono'
 import { listLoyaltyEarnSourceTypes } from '../services/loyalty-earn-sources.ts'
+import {
+	readReferralSummary,
+	saveReferralSettings,
+} from '../services/loyalty-referral-service.ts'
 import {
 	createReward,
 	decideRedemption,
@@ -121,6 +126,34 @@ loyaltyOperatorRoutes.put('/tiers', async (c) => {
 		Date.now(),
 	)
 	return c.json({ tiers }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.get('/referrals', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const db = await getTenantDb(auth.orgId)
+	return c.json({ referrals: await readReferralSummary(db) }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.put('/referrals', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const parsed = loyaltyReferralSettingsSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	await saveReferralSettings(
+		db,
+		parsed.data,
+		auth.sub ?? 'operator',
+		Date.now(),
+	)
+	return c.json({ referrals: await readReferralSummary(db) }, 200, NO_STORE)
 })
 
 loyaltyOperatorRoutes.get('/expiry', async (c) => {

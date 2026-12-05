@@ -130,13 +130,20 @@ describe('person erasure covers every PII column of the tenant schema', () => {
 			'loyalty_expiry_notices',
 			'loyalty_ledger',
 			'loyalty_redemptions',
+			'loyalty_referral_codes',
+			'loyalty_referrals',
 			'marketing_messages',
 			'marketing_trigger_emissions',
 			'shop_orders',
 			'voice_calls',
 		])
+		// A referral links two customers; both columns are erased by either one.
 		const keyed = columns
-			.filter(({ column }) => column === 'customer_id')
+			.filter(({ column }) =>
+				['customer_id', 'referrer_customer_id', 'referee_customer_id'].includes(
+					column,
+				),
+			)
 			.map(({ table }) => table)
 			.filter((table) => !handled.has(table))
 		expect(

@@ -28,6 +28,7 @@ import { and, count, desc, eq, or, sql } from 'drizzle-orm'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import { getLoyaltyEarnSource } from './loyalty-earn-sources.ts'
 import { readMemberRedemptionViews } from './loyalty-redemption-views.ts'
+import { creditReferralInTx } from './loyalty-referral-service.ts'
 import { listTiers, readStandingInTx } from './loyalty-tiers-service.ts'
 
 /**
@@ -245,6 +246,11 @@ export async function adjustPoints(
 	}
 }
 
+/**
+ * The `referrals.referee_customer_id` branch is for `claimReferral` (a lost race
+ * on a friend's single referral row is retried and then replays); earns never
+ * insert referral rows.
+ */
 export function isIdempotencyRace(error: unknown): boolean {
 	for (
 		let e = error;
@@ -252,7 +258,7 @@ export function isIdempotencyRace(error: unknown): boolean {
 		e = (e as { cause?: unknown }).cause
 	) {
 		if (
-			/UNIQUE constraint failed: loyalty_(ledger\.(idempotency_key|customer_id, loyalty_ledger\.earn_day)|redemptions\.idempotency_key|rewards\.id)/i.test(
+			/UNIQUE constraint failed: loyalty_(ledger\.(idempotency_key|customer_id, loyalty_ledger\.earn_day)|redemptions\.idempotency_key|rewards\.id|referrals\.referee_customer_id)/i.test(
 				e.message,
 			)
 		) {
@@ -571,11 +577,19 @@ export async function earnFromSource(
 							actor: SYSTEM_ACTOR,
 							now: input.now,
 						})
+						// A friend's first earn pays the referral bonus to both sides, in
+						// this same transaction (settings and balances read here again).
+						const referralBonus = await creditReferralInTx(tx, postToLedger, {
+							refereeCustomerId: customerId,
+							now: input.now,
+						})
 						return ok<EarnOutcome>({
 							outcome: 'earned',
 							points,
 							welcomePoints: welcome,
-							balance: posted.balance,
+							// The friend's referral bonus is already in the account, so the
+							// balance reported is the one a replay would read.
+							balance: posted.balance + referralBonus,
 							entry: posted.entry,
 							replayed: false,
 						})

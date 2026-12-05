@@ -29,6 +29,10 @@ msgstr "{count} {unit} 将于 {date} 到期。"
 msgid "{count} more {unit} to reach {tier}."
 msgstr "再获得 {count} {unit} 即可达到 {tier}。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "A code can only be used before you first earn."
+msgstr "代码只能在你首次获得奖励之前使用。"
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Accept all"
 msgstr "全部接受"
@@ -60,6 +64,10 @@ msgstr "申请"
 #: src/pages/careers/[slug].astro.ts:3
 msgid "Apply by {date}"
 msgstr "申请截止 {date}"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Apply code"
+msgstr "使用代码"
 
 #: src/pages/careers/[slug].astro.ts:3
 msgid "Apply now"
@@ -140,6 +148,14 @@ msgstr "兑换会先冻结积分，直到团队交付奖励。"
 msgid "Close"
 msgstr "关闭"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Code applied. You will get {points} {unit} when you first earn."
+msgstr "代码已使用。你首次获得{unit}时将获得 {points} {unit}。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Code applied. Your friend gets a bonus when you first earn."
+msgstr "代码已使用。你首次获得奖励时，你的朋友将获得奖励。"
+
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Complete the verification check before sending."
 msgstr "请在发送前完成验证。"
@@ -171,8 +187,13 @@ msgid "Cookie settings"
 msgstr "Cookie 设置"
 
 #: src/components/careers/ShareJob.astro.ts:3
+#: src/pages/profile/rewards.astro.ts:3
 msgid "Copy link"
 msgstr "复制链接"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Could not copy. Share the code instead."
+msgstr "无法复制。请直接分享代码。"
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Could not load your rewards. Please try again."
@@ -223,6 +244,10 @@ msgstr "有效期"
 msgid "First name"
 msgstr "名"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Friends rewarded: {credited}. Waiting for their first purchase or visit: {pending}."
+msgstr "已获得奖励的朋友：{credited}。等待首次消费或到店：{pending}。"
+
 #: src/pages/complete-name.astro.ts:3
 msgid "Full name"
 msgstr "全名"
@@ -242,6 +267,10 @@ msgstr "请提供电子邮箱、电话号码，或两者都提供。"
 #: src/components/SiteNotFound.astro.ts:3
 msgid "Go to the home page"
 msgstr "前往首页"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Have a friend's code?"
+msgstr "有朋友的代码吗？"
 
 #: src/lib/careers/labels.ts:31
 msgid "hour"
@@ -274,6 +303,10 @@ msgstr "姓"
 #: src/components/careers/ShareJob.astro.ts:3
 msgid "Link copied"
 msgstr "链接已复制"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Link copied."
+msgstr "链接已复制。"
 
 #: src/components/blocks/EmbedBlock.astro.ts:3
 msgid "Load content"
@@ -503,6 +536,18 @@ msgstr "已完成购买的收据将在此显示状态和金额。"
 msgid "Recent activity"
 msgstr "最近活动"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Refer a friend"
+msgstr "推荐朋友"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Referral bonus"
+msgstr "推荐奖励"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Referrals are not available right now."
+msgstr "推荐功能暂不可用。"
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Reject non-essential"
 msgstr "拒绝非必要项"
@@ -574,6 +619,18 @@ msgstr "发送中..."
 msgid "Share this job"
 msgstr "分享此职位"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Share your code. When a friend earns {unit} for the first time, they get {referee}."
+msgstr "分享你的代码。朋友首次获得{unit}时，他将获得 {referee}。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Share your code. When a friend earns {unit} for the first time, you get {referrer} and they get {referee}."
+msgstr "分享你的代码。朋友首次获得{unit}时，你将获得 {referrer}，他将获得 {referee}。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Share your code. When a friend earns {unit} for the first time, you get {referrer}."
+msgstr "分享你的代码。朋友首次获得{unit}时，你将获得 {referrer}。"
+
 #: src/pages/shop.astro.ts:3
 msgid "Shop"
 msgstr "商店"
@@ -638,6 +695,14 @@ msgstr "谢谢。"
 msgid "Thank you. Your application has been sent. If it looks like a good fit, they will be in touch."
 msgstr "谢谢。您的申请已提交。如果合适，他们会与您联系。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "That code is not valid. Check it and try again."
+msgstr "该代码无效。请检查后重试。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "The code could not be applied. Please try again."
+msgstr "无法使用该代码。请重试。"
+
 #: src/components/SiteNotFound.astro.ts:3
 msgid "The page you are looking for does not exist or has moved."
 msgstr "您要查找的页面不存在或已移动。"
@@ -693,6 +758,10 @@ msgstr "该商店目前不可用。"
 #: src/components/careers/ApplyPanel.astro.ts:3
 msgid "Too many applications were sent from here. Please try again later."
 msgstr "从此处提交的申请过多，请稍后再试。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Too many tries. Please wait and try again later."
+msgstr "尝试次数过多。请稍后再试。"
 
 #: src/pages/shop.astro.ts:3
 msgid "Unable to start checkout. Please try again."
@@ -780,6 +849,10 @@ msgid "Yes"
 msgstr "是"
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "You cannot use your own code."
+msgstr "你不能使用自己的代码。"
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "You do not have enough points for this reward."
 msgstr "您的积分不足以兑换此奖励。"
 
@@ -788,8 +861,16 @@ msgid "You earn {multiplier}x {unit} on every purchase or visit."
 msgstr "每次购买或到访可获得 {multiplier} 倍{unit}。"
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "You have already used a friend's code."
+msgstr "你已经使用过朋友的代码。"
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "You have too many claims waiting. Cancel one or wait for the team to decide."
 msgstr "待处理的兑换过多。请取消一项或等待团队处理。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "You have used a friend's code."
+msgstr "你已使用过朋友的代码。"
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your {unit} expire {months} months after you earn them."
@@ -798,6 +879,10 @@ msgstr "您的{unit}在获得 {months} 个月后到期。"
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your balance"
 msgstr "您的余额"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your code"
+msgstr "你的代码"
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your points balance, the rewards you can claim and your recent activity."

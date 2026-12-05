@@ -12,6 +12,9 @@ import {
 	loyaltyRedeemSchema,
 	loyaltyRewardInputSchema,
 	localDay,
+	loyaltyReferralSettingsSchema,
+	normalizeReferralCode,
+	referralsOn,
 } from './loyalty.ts'
 
 const spend = {
@@ -397,5 +400,48 @@ describe('expiry', () => {
 				false,
 			)
 		}
+	})
+})
+
+describe('referrals', () => {
+	it('normalizes a typed code and refuses anything that cannot be one', () => {
+		expect(normalizeReferralCode(' abcd-2345 ')).toBe('ABCD2345')
+		expect(normalizeReferralCode('abcd 2345')).toBe('ABCD2345')
+		for (const bad of [
+			'ABCD234',
+			'ABCD23456',
+			'ABCD234O',
+			'ABCD2341',
+			'ABCD234!',
+			'ABCD23ß',
+			'ＡＢＣＤ２３４５',
+			'',
+			'x'.repeat(41),
+			null,
+			undefined,
+			12345678,
+			{},
+		]) {
+			expect(normalizeReferralCode(bad)).toBeNull()
+		}
+	})
+
+	it('accepts whole numbers of points from 0 and nothing else', () => {
+		const ok = (value: unknown) =>
+			loyaltyReferralSettingsSchema.safeParse(value).success
+		expect(ok({ referrerPoints: 0, refereePoints: 0 })).toBe(true)
+		expect(ok({ referrerPoints: 100_000, refereePoints: 1 })).toBe(true)
+		expect(ok({ referrerPoints: -1, refereePoints: 0 })).toBe(false)
+		expect(ok({ referrerPoints: 100_001, refereePoints: 0 })).toBe(false)
+		expect(ok({ referrerPoints: 1.5, refereePoints: 0 })).toBe(false)
+		expect(ok({ referrerPoints: Number.NaN, refereePoints: 0 })).toBe(false)
+		expect(ok({ referrerPoints: '5', refereePoints: 0 })).toBe(false)
+		expect(ok({ referrerPoints: 5 })).toBe(false)
+	})
+
+	it('is on when either side gets points', () => {
+		expect(referralsOn({ referrerPoints: 0, refereePoints: 0 })).toBe(false)
+		expect(referralsOn({ referrerPoints: 1, refereePoints: 0 })).toBe(true)
+		expect(referralsOn({ referrerPoints: 0, refereePoints: 1 })).toBe(true)
 	})
 })

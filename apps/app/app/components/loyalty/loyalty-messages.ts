@@ -30,6 +30,11 @@ export const ERROR_MESSAGES = {
 	redemption_not_found: msg`That redemption no longer exists.`,
 	redemption_decided: msg`This redemption was already decided. Reload to see its state.`,
 	too_many_holds: msg`This customer has too many redemptions on hold. Confirm or cancel some first.`,
+	referral_off: msg`Referrals are off.`,
+	referral_code_invalid: msg`That referral code is not valid.`,
+	referral_self: msg`A customer cannot use their own referral code.`,
+	referral_already_claimed: msg`This customer already used a referral code.`,
+	referral_not_new: msg`Referral codes only work before a customer first earns.`,
 } as const satisfies Record<LoyaltyErrorCode, unknown>
 
 export const TYPE_LABELS = {
@@ -39,6 +44,7 @@ export const TYPE_LABELS = {
 	redeem_hold: msg`Reward (held)`,
 	redeem_release: msg`Reward cancelled`,
 	expire: msg`Expired`,
+	referral: msg`Referral bonus`,
 } as const satisfies Record<LoyaltyLedgerType, unknown>
 
 export const REDEMPTION_STATE_LABELS = {

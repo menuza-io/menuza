@@ -12,6 +12,8 @@ import {
 	loyaltyErasureWindow,
 	loyaltyExpiryNotices,
 	loyaltyLedger,
+	loyaltyReferralCodes,
+	loyaltyReferrals,
 	loyaltyRedemptions,
 	marketingMessages,
 	marketingTriggerEmissions,
@@ -391,6 +393,16 @@ export async function erasePerson(
 				await tx
 					.delete(loyaltyRedemptions)
 					.where(inArray(loyaltyRedemptions.customerId, chunk))
+				// A referral links two customers: it goes with either of them.
+				await tx
+					.delete(loyaltyReferrals)
+					.where(inArray(loyaltyReferrals.refereeCustomerId, chunk))
+				await tx
+					.delete(loyaltyReferrals)
+					.where(inArray(loyaltyReferrals.referrerCustomerId, chunk))
+				await tx
+					.delete(loyaltyReferralCodes)
+					.where(inArray(loyaltyReferralCodes.customerId, chunk))
 				await tx
 					.delete(loyaltyExpiryNotices)
 					.where(inArray(loyaltyExpiryNotices.customerId, chunk))

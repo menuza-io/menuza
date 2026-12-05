@@ -6,7 +6,8 @@ import { z } from 'zod'
  * manual adjustments; slice 2 adds earning rules, a generic earn-event source
  * registry and a welcome bonus; slice 3 adds a rewards catalog and redemption
  * (hold, confirm, cancel); slice 5 adds tiers (a level from lifetime earned
- * points, with an optional earn multiplier) and points expiry.
+ * points, with an optional earn multiplier) and points expiry; slice 6 adds
+ * referrals (a share code, one bonus for each side on the friend's first earn).
  * Points are whole numbers. Nothing here names a person.
  */
 
@@ -30,6 +31,7 @@ export const LOYALTY_LEDGER_TYPES = [
 	'redeem_hold',
 	'redeem_release',
 	'expire',
+	'referral',
 ] as const
 export const LOYALTY_REWARD_STATUSES = ['active', 'archived'] as const
 /** held: points reserved. confirmed: handed over. cancelled: points returned. */
@@ -576,6 +578,11 @@ export const LOYALTY_ERROR_CODES = [
 	'redemption_not_found',
 	'redemption_decided',
 	'too_many_holds',
+	'referral_off',
+	'referral_code_invalid',
+	'referral_self',
+	'referral_already_claimed',
+	'referral_not_new',
 ] as const
 export type LoyaltyErrorCode = (typeof LOYALTY_ERROR_CODES)[number]
 
@@ -644,4 +651,91 @@ export type LoyaltyWallet = {
 		nextExpiryPoints: number
 		expiringWithin30d: number
 	} | null
+}
+
+/**
+ * Referrals (slice 6). A customer has one share code. A friend who is new to
+ * the program enters it once; when the friend first earns points, the
+ * referrer and the friend each get a bonus, exactly once. No answer to a
+ * customer names the other person: a referrer sees counts, a friend sees
+ * nothing about who referred them.
+ */
+export const LOYALTY_REFERRAL_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
+export const LOYALTY_REFERRAL_CODE_LENGTH = 8
+/** Most referrals one customer may bring in over the life of the program. */
+export const LOYALTY_REFERRAL_MAX_PER_REFERRER = 100
+export const LOYALTY_REFERRAL_STATUSES = ['pending', 'credited'] as const
+export type LoyaltyReferralStatus = (typeof LOYALTY_REFERRAL_STATUSES)[number]
+
+/**
+ * Upper-cases a typed code and drops spaces and dashes. Returns null when it
+ * cannot be a code (wrong length or a character outside the alphabet), so a
+ * malformed value never reaches a query.
+ */
+export function normalizeReferralCode(raw: unknown): string | null {
+	if (typeof raw !== 'string' || raw.length > 40) return null
+	const typed = raw.replace(/[\s-]/g, '')
+	if (typed.length !== LOYALTY_REFERRAL_CODE_LENGTH) return null
+	let code = ''
+	for (const ch of typed) {
+		// Only ASCII letters and digits may be upper-cased: `ß` would become `SS`
+		// and could match a different code.
+		if (!/^[A-Za-z0-9]$/.test(ch)) return null
+		const upper = ch.toUpperCase()
+		if (!LOYALTY_REFERRAL_CODE_ALPHABET.includes(upper)) return null
+		code += upper
+	}
+	return code
+}
+
+export const loyaltyReferralSettingsSchema = z.object({
+	/** Points the referrer gets; 0 is none. */
+	referrerPoints: z
+		.number({ error: 'Enter a whole number of points.' })
+		.int('Enter a whole number of points.')
+		.min(0, 'Enter 0 or more.')
+		.max(LOYALTY_MAX_RULE_POINTS, `At most ${LOYALTY_MAX_RULE_POINTS} points.`),
+	/** Points the friend gets; 0 is none. */
+	refereePoints: z
+		.number({ error: 'Enter a whole number of points.' })
+		.int('Enter a whole number of points.')
+		.min(0, 'Enter 0 or more.')
+		.max(LOYALTY_MAX_RULE_POINTS, `At most ${LOYALTY_MAX_RULE_POINTS} points.`),
+})
+export type LoyaltyReferralSettings = z.infer<
+	typeof loyaltyReferralSettingsSchema
+>
+
+export const loyaltyReferralClaimSchema = z.object({
+	code: z.string().max(40),
+})
+
+/** True when referrals are on: at least one side gets points. */
+export function referralsOn(settings: LoyaltyReferralSettings): boolean {
+	return settings.referrerPoints > 0 || settings.refereePoints > 0
+}
+
+/** What the operator sees: the settings and totals, never a person. */
+export type LoyaltyReferralSummary = {
+	settings: LoyaltyReferralSettings
+	pending: number
+	credited: number
+	referrerPointsGranted: number
+	refereePointsGranted: number
+}
+
+/** The signed-in customer's own referral card. */
+export type LoyaltyWalletReferral = {
+	enabled: boolean
+	/** Null when referrals are off. */
+	code: string | null
+	referrerPoints: number
+	refereePoints: number
+	/** Friends this customer brought in, by state. */
+	pending: number
+	credited: number
+	/** True when this customer already entered someone's code. */
+	hasReferrer: boolean
+	/** A code may still be entered: none yet and no earned points so far. */
+	canClaim: boolean
 }

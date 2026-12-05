@@ -339,6 +339,60 @@ customer call); Sites SSR and the App never see a balance. The customer app
   program is paused and only on a held claim (`409 redemption_decided`
   otherwise). The operator still confirms or cancels a held claim.
 
+## Referrals
+
+Slice 6 lets customers bring friends in. It is regional customer data like the
+rest (migration `0034_loyalty_referrals`; ledger type `referral`).
+
+- **Settings**: `loyalty_referral_settings` (a singleton): points for the
+  customer who shares and for the friend, 0 to 100000 each. Both 0 is off.
+  Referrals also need the program to be `active`. The operator edits them in the
+  Referrals panel on the loyalty page (counts only; no customer is named there).
+- **Share code**: each customer has one 8-character code
+  (`loyalty_referral_codes`, an alphabet without `0 1 I L O`), made on first use
+  by `GET /loyalty/referral`. Nothing is created while referrals are off.
+- **Entering a code**: `POST /loyalty/referral/claim` `{code}`, by the signed-in
+  friend, once. Refused (409) for your own code (`referral_self`), when you
+  already have a referrer (`referral_already_claimed`,
+  `uq_loyalty_referrals_referee` makes one referrer per customer a fact), and
+  once you have an `earn` row (`referral_not_new`). An unknown code, and a
+  referrer who already brought in 100 friends, both answer 404
+  `referral_code_invalid`, so a probe cannot tell an unknown code from a full
+  one (a valid code still succeeds, so the claim limits are what slow guessing).
+  A trigger also holds the cap of 100 against racing claims. The same code
+  entered again is the same claim (200). The customer id always comes from the
+  token. Rate limits: per address (60 per hour) and per customer (10 per hour),
+  on top of the usual customer limits.
+- **Payment**: the claim pays nothing. When the friend first earns, the earn's
+  own transaction calls `creditReferralInTx`: it re-reads the program, the
+  settings and both balances, flips the row `pending` to `credited` with one
+  conditional UPDATE, and posts one `referral` ledger row per side with the keys
+  `referral:<id>:referrer` and `referral:<id>:referee`. A second event, a replay
+  or a racing transaction pays nothing more. A side whose balance would pass the
+  account limit is paid 0 (the limit is enforced by the posting itself, not an
+  earlier read) and never blocks the earn or the other side; if neither side can
+  be paid the row stays `pending` for a later earn. Referrals switched off at
+  that moment leave the row `pending`; it pays on a later earn once they are on
+  again. A manual adjustment or welcome bonus does not count as an earn.
+  Referral points count toward `lifetime_earned` (so toward tiers), like the
+  welcome bonus, but are not multiplied by a tier.
+- **Known limits**: any first earn, however small, pays the bonus, and there is
+  no hold period, so a customer with a second phone number could refer
+  themselves. The per-referrer cap (100), the claim limits and phone OTP only
+  slow that down; an operator-set minimum qualifying earn or a hold is the
+  intended follow-up. The per-customer claim limit is in memory per isolate,
+  like the other customer limits.
+- **No leakage**: a customer's card (`GET /loyalty/referral`) holds their own
+  code, the offer and counts of friends by state, never a name, phone or id of
+  the other person. A friend learns only that they have a referrer.
+- **Erasure**: a referral row is deleted with either customer, and the code with
+  its owner. `person-erasure-pii-columns.test.ts` covers both tables.
+
+Sites shows the card on `/profile/rewards`: the code, a copy-link button
+(`/profile/rewards?ref=CODE`; a valid code in the link is kept in
+`sessionStorage` for the tab so it survives signing in) and the form to enter a
+friend's code.
+
 ## Access
 
 - Flag: `loyalty.enabled` (`@repo/common/loyalty`), checked by the page loader.
@@ -354,27 +408,29 @@ customer call); Sites SSR and the App never see a balance. The customer app
 
 ## API (tenant-api, `/operator/loyalty`)
 
-| Route                                   | Needs     | Purpose                                   |
-| --------------------------------------- | --------- | ----------------------------------------- |
-| `GET /program`                          | token     | State and currency label                  |
-| `PUT /program`                          | canUpdate | Save state, label, earning rule, welcome  |
-| `GET /members?search=&page=`            | token     | Customers with balances and tier, 25/page |
-| `GET /members/:customerId`              | token     | One customer, balance and last 50 changes |
-| `GET /tiers`                            | token     | The tier list, lowest threshold first     |
-| `PUT /tiers`                            | canUpdate | Replace the tier list (at most four)      |
-| `GET /expiry`                           | token     | The expiry period in months, or null      |
-| `PUT /expiry`                           | canUpdate | Set or clear it (`{months}`)              |
-| `POST /members/:customerId/adjust`      | canUpdate | Add or remove points (idempotent)         |
-| `POST /members/:customerId/welcome`     | canUpdate | Give the welcome bonus, once              |
-| `GET /earn/sources`                     | token     | Registered source types                   |
-| `POST /earn`                            | canUpdate | Re-check one event `{source, sourceRef}`  |
-| `GET /rewards`                          | token     | The catalog (active first, then archived) |
-| `POST /rewards`                         | canUpdate | Add a reward                              |
-| `PUT /rewards/:rewardId`                | canUpdate | Edit or archive a reward                  |
-| `GET /redemptions?state=&page=`         | token     | Redemptions, newest first, 25 per page    |
-| `POST /members/:customerId/redemptions` | canUpdate | Hold the points of a reward (idempotent)  |
-| `POST /redemptions/:id/confirm`         | canUpdate | Confirm a held redemption                 |
-| `POST /redemptions/:id/cancel`          | canUpdate | Cancel it and return the points           |
+| Route                                   | Needs     | Purpose                                       |
+| --------------------------------------- | --------- | --------------------------------------------- |
+| `GET /program`                          | token     | State and currency label                      |
+| `PUT /program`                          | canUpdate | Save state, label, earning rule, welcome      |
+| `GET /members?search=&page=`            | token     | Customers with balances and tier, 25/page     |
+| `GET /members/:customerId`              | token     | One customer, balance and last 50 changes     |
+| `GET /tiers`                            | token     | The tier list, lowest threshold first         |
+| `PUT /tiers`                            | canUpdate | Replace the tier list (at most four)          |
+| `GET /expiry`                           | token     | The expiry period in months, or null          |
+| `PUT /expiry`                           | canUpdate | Set or clear it (`{months}`)                  |
+| `GET /referrals`                        | token     | Referral points per side and totals           |
+| `PUT /referrals`                        | canUpdate | Save them (`{referrerPoints, refereePoints}`) |
+| `POST /members/:customerId/adjust`      | canUpdate | Add or remove points (idempotent)             |
+| `POST /members/:customerId/welcome`     | canUpdate | Give the welcome bonus, once                  |
+| `GET /earn/sources`                     | token     | Registered source types                       |
+| `POST /earn`                            | canUpdate | Re-check one event `{source, sourceRef}`      |
+| `GET /rewards`                          | token     | The catalog (active first, then archived)     |
+| `POST /rewards`                         | canUpdate | Add a reward                                  |
+| `PUT /rewards/:rewardId`                | canUpdate | Edit or archive a reward                      |
+| `GET /redemptions?state=&page=`         | token     | Redemptions, newest first, 25 per page        |
+| `POST /members/:customerId/redemptions` | canUpdate | Hold the points of a reward (idempotent)      |
+| `POST /redemptions/:id/confirm`         | canUpdate | Confirm a held redemption                     |
+| `POST /redemptions/:id/cancel`          | canUpdate | Cancel it and return the points               |
 
 Search matches name or phone as a literal substring (`%` and `_` are escaped).
 Nothing here uses `inArray` over data-sized input (bound-parameter guard).
@@ -392,7 +448,12 @@ Nothing here uses `inArray` over data-sized input (bound-parameter guard).
 5. Tiers (lifetime thresholds, earn multiplier) and points expiry (tick-driven,
    first in first out, advance notice) (done). Rolling-window tiers with grace
    and downgrades were not backported.
-6. Referrals (code, hold window, reversal) and bonus-point promotions.
+6. Referrals (share code, bonus for both sides on the friend's first earn, abuse
+   guards) (done). The source project holds a referral until an order's refund
+   window passes and can reverse it; this template has no orders, so the bonus
+   is paid once at the first earn and refund reversal is not backported.
+   **Bonus-point promotions** (a time-boxed multiplier or bonus applied at earn
+   time, operator managed) are the remainder of this slice and are not done.
 7. Marketing hooks: journey triggers and audience filters from loyalty state.
 
 Deliberately not backported: anything tied to orders, menus, kitchens or

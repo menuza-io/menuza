@@ -2,7 +2,14 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
 	cancelClaim,
+	captureReferralCode,
+	claimReferral,
 	claimReward,
+	cleanReferralCode,
+	forgetReferralCode,
+	referralCodeIsStored,
+	loadReferral,
+	referralErrorKey,
 	createClaimKeys,
 	fillTemplate,
 	formatDay,
@@ -226,5 +233,108 @@ describe('wallet text helpers', () => {
 		expect(formatMultiplier(22_500, 'en')).toBe('2.25')
 		expect(formatMultiplier(20_000, 'en')).toBe('2')
 		expect(formatDay(Date.UTC(2026, 5, 5, 12), 'en')).toMatch(/2026/)
+	})
+})
+
+describe('referral client', () => {
+	it('loads the card and enters a code with the customer token, straight to the region', async () => {
+		using ignoredPage = signedInPage()
+		fetchMock.mockResolvedValueOnce(
+			json(200, { referral: { enabled: true, code: 'ABCD2345' } }),
+		)
+		expect(await loadReferral()).toMatchObject({
+			kind: 'ok',
+			data: { code: 'ABCD2345' },
+		})
+		expect(fetchMock.mock.calls[0]![0]).toBe(
+			'https://tenant.test/loyalty/referral',
+		)
+		fetchMock.mockResolvedValueOnce(
+			json(201, { claimed: true, refereePoints: 20 }),
+		)
+		expect(await claimReferral('ABCD2345')).toEqual({
+			kind: 'ok',
+			data: { refereePoints: 20 },
+		})
+		const [url, init] = fetchMock.mock.calls[1]!
+		expect(url).toBe('https://tenant.test/loyalty/referral/claim')
+		expect(init.method).toBe('POST')
+		expect(JSON.parse(init.body)).toEqual({ code: 'ABCD2345' })
+		expect(new Headers(init.headers).get('Authorization')).toBe(
+			'Bearer h.e30.s',
+		)
+	})
+
+	it('reports refusals with their code and treats a missing body as an error', async () => {
+		using ignoredPage = signedInPage()
+		fetchMock.mockResolvedValueOnce(
+			json(409, { error: 'referral_already_claimed' }),
+		)
+		expect(await claimReferral('ABCD2345')).toEqual({
+			kind: 'error',
+			status: 409,
+			code: 'referral_already_claimed',
+		})
+		fetchMock.mockResolvedValueOnce(json(200, { claimed: false }))
+		expect(await claimReferral('ABCD2345')).toMatchObject({ kind: 'error' })
+		fetchMock.mockResolvedValueOnce(json(404, { error: 'loyalty_unavailable' }))
+		expect(await loadReferral()).toEqual({ kind: 'unavailable', status: 404 })
+	})
+
+	it('maps server codes to message keys', () => {
+		expect(referralErrorKey(404, 'referral_code_invalid')).toBe('invalid')
+		expect(referralErrorKey(400, 'invalid_request')).toBe('invalid')
+		expect(referralErrorKey(409, 'referral_self')).toBe('self')
+		expect(referralErrorKey(409, 'referral_already_claimed')).toBe('already')
+		expect(referralErrorKey(409, 'referral_not_new')).toBe('notNew')
+		expect(referralErrorKey(409, 'referral_off')).toBe('off')
+		expect(referralErrorKey(429, 'rate_limited')).toBe('limited')
+		expect(referralErrorKey(500, null)).toBe('generic')
+	})
+
+	it('cleans a typed code like the server does', () => {
+		expect(cleanReferralCode(' abcd-2345 ')).toBe('ABCD2345')
+		expect(cleanReferralCode('abcd23ß')).toBe('abcd23ß')
+	})
+
+	it('keeps a code from a share link for this tab only when it looks right', () => {
+		const data = new Map<string, string>()
+		const store = {
+			getItem: (key: string) => data.get(key) ?? null,
+			setItem: (key: string, value: string) => void data.set(key, value),
+			removeItem: (key: string) => void data.delete(key),
+		}
+		expect(captureReferralCode('?ref=abcd-2345', store)).toBe('ABCD2345')
+		expect(referralCodeIsStored(store, 'ABCD2345')).toBe(true)
+		// A later visit without the link still finds it.
+		expect(captureReferralCode('', store)).toBe('ABCD2345')
+		forgetReferralCode(store)
+		expect(captureReferralCode('', store)).toBeNull()
+		for (const bad of [
+			'?ref=short',
+			'?ref=ABCD234O',
+			'?ref=<script>',
+			'?x=1',
+		]) {
+			expect(captureReferralCode(bad, store)).toBeNull()
+		}
+		expect(data.size).toBe(0)
+		// Storage that throws never breaks the page.
+		const broken = {
+			getItem: () => {
+				throw new Error('blocked')
+			},
+			setItem: () => {
+				throw new Error('blocked')
+			},
+		}
+		expect(captureReferralCode('?ref=ABCD2345', broken)).toBe('ABCD2345')
+		expect(captureReferralCode('', broken)).toBeNull()
+		// So the page can tell it must keep the code in the address bar.
+		expect(referralCodeIsStored(broken, 'ABCD2345')).toBe(false)
+		const silent = { getItem: () => null, setItem: () => {} }
+		expect(captureReferralCode('?ref=ABCD2345', silent)).toBe('ABCD2345')
+		expect(referralCodeIsStored(silent, 'ABCD2345')).toBe(false)
+		expect(referralCodeIsStored(null, 'ABCD2345')).toBe(false)
 	})
 })

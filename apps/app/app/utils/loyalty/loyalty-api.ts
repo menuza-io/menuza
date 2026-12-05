@@ -101,6 +101,20 @@ export const expirySchema = z.object({
 })
 export type TierRow = z.infer<typeof tierRow>
 
+export const referralsSchema = z.object({
+	referrals: z.object({
+		settings: z.object({
+			referrerPoints: z.number(),
+			refereePoints: z.number(),
+		}),
+		pending: z.number(),
+		credited: z.number(),
+		referrerPointsGranted: z.number(),
+		refereePointsGranted: z.number(),
+	}),
+})
+export type ReferralSummary = z.infer<typeof referralsSchema>['referrals']
+
 export const memberDetailSchema = z.object({
 	member: memberRow.extend({
 		tierStanding: z.object({

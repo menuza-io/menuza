@@ -1,10 +1,15 @@
 import {
 	LOYALTY_WALLET_PAGE_SIZE,
+	loyaltyReferralClaimSchema,
 	loyaltyRedeemSchema,
 } from '@repo/common/loyalty'
 import { Hono } from 'hono'
 import { isLoyaltyEnabled } from '../lib/loyalty-flag.ts'
 import { rateLimit, rateLimitByKey } from '../lib/rate-limit.ts'
+import {
+	claimReferral,
+	readReferralCard,
+} from '../services/loyalty-referral-service.ts'
 import {
 	decideRedemption,
 	redeemReward,
@@ -46,6 +51,14 @@ const writeLimit = rateLimit('customer-loyalty-write', {
 	windowMs: 60 * 1000,
 	maxRequests: 120,
 })
+
+// Entering a share code is the one guessable action: a handful per hour per
+// customer, and a bounded number per address before the token is even read.
+const claimLimit = rateLimit('customer-loyalty-referral-claim', {
+	windowMs: 60 * 60 * 1000,
+	maxRequests: 60,
+})
+const CUSTOMER_CLAIM = { windowMs: 60 * 60 * 1000, maxRequests: 10 }
 
 // The per-address limits above are a generous pre-auth guard (shared store
 // Wi-Fi puts many customers behind one address); these are the real per-customer
@@ -175,3 +188,53 @@ loyaltyCustomerRoutes.post(
 		)
 	},
 )
+
+/**
+ * The customer's own referral card: their share code (made on first use), the
+ * bonus on offer and counts of friends. Nothing names the friends.
+ */
+loyaltyCustomerRoutes.get('/referral', readLimit, async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const result = await readReferralCard(auth.db, auth.customerId, Date.now())
+	if (!result.ok) return c.json({ error: result.code }, result.status, NO_STORE)
+	return c.json({ referral: result.value }, 200, NO_STORE)
+})
+
+/**
+ * Enters a friend's share code, once. The bonus is not paid here: it is paid
+ * when this customer first earns points. The answer says nothing about who
+ * owns the code.
+ */
+loyaltyCustomerRoutes.post('/referral/claim', claimLimit, async (c) => {
+	const auth = await authenticate(c, 'write')
+	if (auth instanceof Response) return auth
+	const limited = rateLimitByKey(
+		'customer-loyalty-referral-claim',
+		auth.customerId,
+		CUSTOMER_CLAIM,
+	)
+	if (limited.limited) {
+		return c.json({ error: 'rate_limited' }, 429, {
+			...NO_STORE,
+			'Retry-After': String(limited.retryAfter),
+		})
+	}
+	const parsed = loyaltyReferralClaimSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const result = await claimReferral(auth.db, {
+		customerId: auth.customerId,
+		code: parsed.data.code,
+		now: Date.now(),
+	})
+	if (!result.ok) return c.json({ error: result.code }, result.status, NO_STORE)
+	return c.json(
+		{ claimed: true, refereePoints: result.value.refereePoints },
+		result.value.replayed ? 200 : 201,
+		NO_STORE,
+	)
+})

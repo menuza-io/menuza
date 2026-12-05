@@ -37,6 +37,11 @@ const unavailableHint = i18n._(
 const tier = '{tier}'
 const count = '{count}'
 const unit = '{unit}'
+const referrer = '{referrer}'
+const referee = '{referee}'
+const credited = '{credited}'
+const pending = '{pending}'
+const points = '{points}'
 const multiplier = '{multiplier}'
 const months = '{months}'
 const date = '{date}'
@@ -75,7 +80,41 @@ const labels = {
 	entryHold: i18n._(msg`Reward claimed`),
 	entryRelease: i18n._(msg`Claim cancelled, points returned`),
 	entryOther: i18n._(msg`Points changed`),
+	entryReferral: i18n._(msg`Referral bonus`),
+	referralBoth: i18n._(
+		msg`Share your code. When a friend earns ${unit} for the first time, you get ${referrer} and they get ${referee}.`,
+	),
+	referralYouOnly: i18n._(
+		msg`Share your code. When a friend earns ${unit} for the first time, you get ${referrer}.`,
+	),
+	referralFriendOnly: i18n._(
+		msg`Share your code. When a friend earns ${unit} for the first time, they get ${referee}.`,
+	),
+	referralStats: i18n._(
+		msg`Friends rewarded: ${credited}. Waiting for their first purchase or visit: ${pending}.`,
+	),
+	referralCopy: i18n._(msg`Copy link`),
+	referralCopied: i18n._(msg`Link copied.`),
+	referralCopyFailed: i18n._(msg`Could not copy. Share the code instead.`),
+	referralApplied: i18n._(
+		msg`Code applied. You will get ${points} ${unit} when you first earn.`,
+	),
+	referralAppliedNoBonus: i18n._(
+		msg`Code applied. Your friend gets a bonus when you first earn.`,
+	),
+	referralAlready: i18n._(msg`You have used a friend's code.`),
+	referral_invalid: i18n._(msg`That code is not valid. Check it and try again.`),
+	referral_self: i18n._(msg`You cannot use your own code.`),
+	referral_already: i18n._(msg`You have already used a friend's code.`),
+	referral_notNew: i18n._(msg`A code can only be used before you first earn.`),
+	referral_off: i18n._(msg`Referrals are not available right now.`),
+	referral_limited: i18n._(msg`Too many tries. Please wait and try again later.`),
+	referral_generic: i18n._(msg`The code could not be applied. Please try again.`),
 }
+const referralTitle = i18n._(msg`Refer a friend`)
+const referralCodeLabel = i18n._(msg`Your code`)
+const referralApply = i18n._(msg`Apply code`)
+const referralHaveCode = i18n._(msg`Have a friend's code?`)
 
 if (!organization) {
 	return new Response('Not Found', { status: 404, statusText: 'Not Found' })
@@ -126,6 +165,53 @@ if (!organization) {
 						<p class="text-sm text-muted-foreground">{availableRewardsHint}</p>
 					</div>
 					<ul id="loyalty-rewards" class={siteListClass}></ul>
+				</section>
+
+				<section id="loyalty-referral-section" class={`hidden ${siteCardClass}`} aria-labelledby="loyalty-referral-title">
+					<div class={siteSectionHeaderClass}>
+						<h2 id="loyalty-referral-title" class="font-heading text-lg text-foreground">{referralTitle}</h2>
+						<p id="loyalty-referral-offer" class="text-sm text-muted-foreground"></p>
+					</div>
+					<div class="space-y-3">
+						<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+							<div class="min-w-0">
+								<p class="text-xs text-muted-foreground">{referralCodeLabel}</p>
+								<p id="loyalty-referral-code" class="font-mono text-xl tracking-widest text-foreground"></p>
+							</div>
+							<button
+								id="loyalty-referral-copy"
+								type="button"
+								class="focus-ring inline-flex min-h-11 items-center justify-center rounded-[var(--radius)] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50"
+							>
+								{labels.referralCopy}
+							</button>
+						</div>
+						<p id="loyalty-referral-stats" class="text-sm text-muted-foreground"></p>
+						<form id="loyalty-referral-claim" class="hidden space-y-2" novalidate>
+							<label for="loyalty-referral-input" class="text-sm font-medium text-foreground">{referralHaveCode}</label>
+							<div class="flex flex-col gap-2 sm:flex-row">
+								<input
+									id="loyalty-referral-input"
+									type="text"
+									inputmode="text"
+									autocomplete="off"
+									autocapitalize="characters"
+									maxlength="20"
+									aria-describedby="loyalty-referral-error"
+									class="focus-ring min-h-11 flex-1 rounded-[var(--radius)] border border-border bg-background px-3 font-mono text-sm uppercase tracking-widest text-foreground"
+								/>
+								<button
+									id="loyalty-referral-apply"
+									type="submit"
+									class="focus-ring inline-flex min-h-11 items-center justify-center rounded-[var(--radius)] border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50"
+								>
+									{referralApply}
+								</button>
+							</div>
+							<p id="loyalty-referral-error" class="hidden text-sm text-destructive" role="alert"></p>
+						</form>
+						<p id="loyalty-referral-claimed" class="hidden text-sm text-muted-foreground"></p>
+					</div>
 				</section>
 
 				<section class={siteCardClass} aria-labelledby="loyalty-history-title">

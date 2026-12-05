@@ -3060,7 +3060,9 @@ export const LOYALTY_LEDGER_TYPE_VALUES = [
 	'redeem_hold',
 	'redeem_release',
 	'expire',
+	'referral',
 ] as const
+export const LOYALTY_REFERRAL_STATUS_VALUES = ['pending', 'credited'] as const
 export const LOYALTY_REWARD_STATUS_VALUES = ['active', 'archived'] as const
 export const LOYALTY_REDEMPTION_STATE_VALUES = [
 	'held',
@@ -3208,7 +3210,7 @@ export const loyaltyLedger = sqliteTable(
 		check('chk_loyalty_ledger_balance_after', sql`${table.balanceAfter} >= 0`),
 		check(
 			'chk_loyalty_ledger_type',
-			sql`${table.type} IN ('adjustment', 'earn', 'welcome', 'redeem_hold', 'redeem_release', 'expire')`,
+			sql`${table.type} IN ('adjustment', 'earn', 'welcome', 'redeem_hold', 'redeem_release', 'expire', 'referral')`,
 		),
 		uniqueIndex('uq_loyalty_ledger_idempotency').on(table.idempotencyKey),
 		uniqueIndex('uq_loyalty_ledger_visit_day')
@@ -3366,6 +3368,95 @@ export const loyaltyExpiryNotices = sqliteTable(
 	(table) => [primaryKey({ columns: [table.customerId, table.noticeKey] })],
 )
 
+// Referrals (slice 6). `loyalty_referral_settings` is a singleton: the points
+// each side gets (0 is none; both 0 is off). A customer's share code is one row
+// in `loyalty_referral_codes`. `loyalty_referrals` is one row per friend who
+// entered a code: the friend column is unique (one referrer per customer) and a
+// CHECK refuses a customer referring themselves. `pending` becomes `credited`
+// once, in the transaction of the friend's first earn, with the points paid
+// recorded. All rows are keyed by customer, so person erasure deletes them.
+export const loyaltyReferralSettings = sqliteTable(
+	'loyalty_referral_settings',
+	{
+		id: text('id').primaryKey().default('default'),
+		referrerPoints: integer('referrer_points').notNull().default(0),
+		refereePoints: integer('referee_points').notNull().default(0),
+		updatedAt: integer('updated_at').notNull().default(nowMs),
+		updatedBy: text('updated_by'),
+	},
+	(table) => [
+		check(
+			'chk_loyalty_referral_settings_singleton',
+			sql`${table.id} = 'default'`,
+		),
+		check(
+			'chk_loyalty_referral_settings_referrer',
+			sql`typeof(${table.referrerPoints}) = 'integer' AND ${table.referrerPoints} BETWEEN 0 AND 100000`,
+		),
+		check(
+			'chk_loyalty_referral_settings_referee',
+			sql`typeof(${table.refereePoints}) = 'integer' AND ${table.refereePoints} BETWEEN 0 AND 100000`,
+		),
+	],
+)
+
+export const loyaltyReferralCodes = sqliteTable(
+	'loyalty_referral_codes',
+	{
+		customerId: text('customer_id')
+			.primaryKey()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		code: text('code').notNull(),
+		createdAt: integer('created_at').notNull().default(nowMs),
+	},
+	(table) => [
+		check('chk_loyalty_referral_codes_code', sql`length(${table.code}) = 8`),
+		uniqueIndex('uq_loyalty_referral_codes_code').on(table.code),
+	],
+)
+
+export const loyaltyReferrals = sqliteTable(
+	'loyalty_referrals',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		referrerCustomerId: text('referrer_customer_id')
+			.notNull()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		refereeCustomerId: text('referee_customer_id')
+			.notNull()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		status: text('status', { enum: [...LOYALTY_REFERRAL_STATUS_VALUES] })
+			.notNull()
+			.default('pending'),
+		// Points actually paid, set when credited (0 when a side was off or at the limit).
+		referrerPoints: integer('referrer_points').notNull().default(0),
+		refereePoints: integer('referee_points').notNull().default(0),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		creditedAt: integer('credited_at'),
+	},
+	(table) => [
+		check(
+			'chk_loyalty_referrals_not_self',
+			sql`${table.referrerCustomerId} <> ${table.refereeCustomerId}`,
+		),
+		check(
+			'chk_loyalty_referrals_status',
+			sql`${table.status} IN ('pending', 'credited')`,
+		),
+		check(
+			'chk_loyalty_referrals_points',
+			sql`${table.referrerPoints} >= 0 AND ${table.refereePoints} >= 0`,
+		),
+		uniqueIndex('uq_loyalty_referrals_referee').on(table.refereeCustomerId),
+		index('idx_loyalty_referrals_referrer').on(
+			table.referrerCustomerId,
+			table.status,
+		),
+	],
+)
+
 // Person erasure is the only way a ledger row is ever deleted. It inserts one
 // marker row here, deletes the person's ledger rows, and removes the marker, all
 // in one transaction; the `loyalty_ledger_no_delete` trigger lets a delete
@@ -3384,6 +3475,7 @@ export type LoyaltyLedgerEntry = typeof loyaltyLedger.$inferSelect
 export type LoyaltyReward = typeof loyaltyRewards.$inferSelect
 export type LoyaltyTier = typeof loyaltyTiers.$inferSelect
 export type LoyaltyRedemption = typeof loyaltyRedemptions.$inferSelect
+export type LoyaltyReferral = typeof loyaltyReferrals.$inferSelect
 export type NewCustomer = typeof customers.$inferInsert
 
 export type MarketingJourney = typeof marketingJourneys.$inferSelect
