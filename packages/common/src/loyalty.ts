@@ -32,6 +32,7 @@ export const LOYALTY_LEDGER_TYPES = [
 	'redeem_release',
 	'expire',
 	'referral',
+	'promotion',
 ] as const
 export const LOYALTY_REWARD_STATUSES = ['active', 'archived'] as const
 /** held: points reserved. confirmed: handed over. cancelled: points returned. */
@@ -583,6 +584,8 @@ export const LOYALTY_ERROR_CODES = [
 	'referral_self',
 	'referral_already_claimed',
 	'referral_not_new',
+	'promotion_not_found',
+	'promotion_limit',
 ] as const
 export type LoyaltyErrorCode = (typeof LOYALTY_ERROR_CODES)[number]
 
@@ -738,4 +741,196 @@ export type LoyaltyWalletReferral = {
 	hasReferrer: boolean
 	/** A code may still be entered: none yet and no earned points so far. */
 	canClaim: boolean
+}
+
+/**
+ * Bonus-point promotions (slice 6b). A promotion is a time-boxed rule applied
+ * when an earn event is recorded, paid as its own `promotion` ledger row next
+ * to the `earn` row.
+ *
+ * - `multiplier`: `value` is the total multiplier in basis points (20000 is
+ *   2x, above 1x and at most 10x). The bonus is the extra points over what the
+ *   event earned, rounded down.
+ * - `bonus`: `value` is a flat number of extra points, once per earn event.
+ *
+ * Stacking: the promotions that are live at the event's time do not add up.
+ * The largest bonus wins (the one created first wins a tie), so two
+ * overlapping offers never compound. The bonus is worked out from the points
+ * the event earned after the tier multiplier, so promotions stack on top of
+ * tiers, never inside them. It never applies to the welcome bonus, referral
+ * bonuses or manual adjustments.
+ */
+export const LOYALTY_PROMOTION_KINDS = ['multiplier', 'bonus'] as const
+export type LoyaltyPromotionKind = (typeof LOYALTY_PROMOTION_KINDS)[number]
+/** Most promotions a program may hold (ended and disabled ones included). */
+export const LOYALTY_MAX_PROMOTIONS = 25
+export const LOYALTY_PROMOTION_MAX_MULTIPLIER_BP = 100_000
+export const LOYALTY_PROMOTION_MAX_FLAT_POINTS = 100_000
+/** Latest instant a promotion window may name (year 9999, safe in SQLite). */
+export const LOYALTY_PROMOTION_MAX_TIME = 253_402_300_799_000
+
+const promotionTime = z
+	.number({ error: 'Enter a valid date and time.' })
+	.int('Enter a valid date and time.')
+	.min(0, 'Enter a valid date and time.')
+	.max(LOYALTY_PROMOTION_MAX_TIME, 'Enter a valid date and time.')
+	.nullable()
+
+export const loyaltyPromotionInputSchema = z
+	.object({
+		/** On create only: a client-chosen id, so a retried create is one promotion. */
+		id: z
+			.string()
+			.regex(/^[A-Za-z0-9_-]{8,64}$/)
+			.optional(),
+		name: z
+			.string()
+			.trim()
+			.min(1, 'Enter a name.')
+			.max(80, 'At most 80 characters.'),
+		kind: z.enum(LOYALTY_PROMOTION_KINDS),
+		value: z
+			.number({ error: 'Enter a whole number.' })
+			.int('Enter a whole number.')
+			.min(1, 'Enter at least 1.'),
+		startsAt: promotionTime,
+		endsAt: promotionTime,
+		enabled: z.boolean(),
+		maxPoints: z
+			.number({ error: 'Enter a whole number of points.' })
+			.int('Enter a whole number of points.')
+			.min(1, 'Enter at least 1 point.')
+			.max(
+				LOYALTY_MAX_RULE_POINTS,
+				`At most ${LOYALTY_MAX_RULE_POINTS} points.`,
+			)
+			.nullable(),
+	})
+	.superRefine((promotion, ctx) => {
+		if (promotion.kind === 'multiplier') {
+			if (
+				promotion.value <= LOYALTY_MULTIPLIER_ONE_BP ||
+				promotion.value > LOYALTY_PROMOTION_MAX_MULTIPLIER_BP
+			) {
+				ctx.addIssue({
+					code: 'custom',
+					path: ['value'],
+					message: 'A multiplier must be above 1x and at most 10x.',
+				})
+			}
+		} else if (promotion.value > LOYALTY_PROMOTION_MAX_FLAT_POINTS) {
+			ctx.addIssue({
+				code: 'custom',
+				path: ['value'],
+				message: `At most ${LOYALTY_PROMOTION_MAX_FLAT_POINTS} points.`,
+			})
+		}
+		if (
+			promotion.startsAt !== null &&
+			promotion.endsAt !== null &&
+			promotion.endsAt <= promotion.startsAt
+		) {
+			ctx.addIssue({
+				code: 'custom',
+				path: ['endsAt'],
+				message: 'The promotion must end after it starts.',
+			})
+		}
+	})
+export type LoyaltyPromotionInput = z.infer<typeof loyaltyPromotionInputSchema>
+
+export type LoyaltyPromotionView = {
+	id: string
+	name: string
+	kind: LoyaltyPromotionKind
+	value: number
+	startsAt: number | null
+	endsAt: number | null
+	enabled: boolean
+	maxPoints: number | null
+	createdAt: number
+	updatedAt: number
+}
+
+/** What an earn paid from a promotion: an id, a name and a point count. */
+export type LoyaltyAppliedPromotion = {
+	id: string
+	/** Null on a replay when the promotion has been deleted since. */
+	name: string | null
+	points: number
+}
+
+type PromotionRule = Pick<
+	LoyaltyPromotionView,
+	| 'id'
+	| 'name'
+	| 'kind'
+	| 'value'
+	| 'startsAt'
+	| 'endsAt'
+	| 'enabled'
+	| 'maxPoints'
+	| 'createdAt'
+>
+
+/** Whether a promotion is running for an event that happened at `at`. */
+export function promotionIsLive(promotion: PromotionRule, at: number): boolean {
+	if (!promotion.enabled || !Number.isFinite(at)) return false
+	if (promotion.startsAt !== null && at < promotion.startsAt) return false
+	if (promotion.endsAt !== null && at >= promotion.endsAt) return false
+	return true
+}
+
+/**
+ * The bonus one earn gets: the largest bonus among the promotions live at
+ * `occurredAt` (first created wins a tie), on top of the `earned` points
+ * (already scaled by the tier). `room` is the most points that may still be
+ * added (the per-entry limit and the balance limit); 0 or less means none.
+ * Returns null when nothing applies.
+ */
+export function computePromotionBonus(input: {
+	promotions: readonly PromotionRule[]
+	earned: number
+	occurredAt: number
+	room: number
+}): LoyaltyAppliedPromotion | null {
+	if (!Number.isSafeInteger(input.earned) || input.earned <= 0) return null
+	const room = Math.min(
+		Number.isSafeInteger(input.room) ? input.room : 0,
+		LOYALTY_MAX_RULE_POINTS,
+	)
+	if (room <= 0) return null
+	let best: LoyaltyAppliedPromotion | null = null
+	let bestRank = ''
+	for (const promotion of input.promotions) {
+		if (!promotionIsLive(promotion, input.occurredAt)) continue
+		if (!Number.isSafeInteger(promotion.value) || promotion.value <= 0) continue
+		let points = 0
+		if (promotion.kind === 'bonus') {
+			points = promotion.value
+		} else if (promotion.value > LOYALTY_MULTIPLIER_ONE_BP) {
+			const extraBp =
+				Math.min(promotion.value, LOYALTY_PROMOTION_MAX_MULTIPLIER_BP) -
+				LOYALTY_MULTIPLIER_ONE_BP
+			points = Number(
+				(BigInt(input.earned) * BigInt(extraBp)) /
+					BigInt(LOYALTY_MULTIPLIER_ONE_BP),
+			)
+		}
+		if (promotion.maxPoints !== null) {
+			points = Math.min(points, promotion.maxPoints)
+		}
+		points = Math.min(points, room)
+		if (points <= 0) continue
+		const rank = `${String(promotion.createdAt).padStart(16, '0')}:${promotion.id}`
+		if (
+			!best ||
+			points > best.points ||
+			(points === best.points && rank < bestRank)
+		) {
+			best = { id: promotion.id, name: promotion.name, points }
+			bestRank = rank
+		}
+	}
+	return best
 }

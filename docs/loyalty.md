@@ -1,13 +1,13 @@
 # Loyalty (points)
 
-Status: slices 1 to 5 of a staged backport. Behind the `loyalty.enabled` flag
+Status: slices 1 to 6 of a staged backport. Behind the `loyalty.enabled` flag
 (default off). What exists today is the points ledger with manual adjustments,
 earning rules, a generic earn-event source registry, a welcome bonus, and a
 rewards catalog with redemption (hold, confirm, cancel), and the customer wallet
 (balance, history, rewards, claim, cancel own hold) on Sites, tiers (a level
 from lifetime earned points, with an optional earn multiplier), and points
-expiry (tick-driven, with advance notice). Referrals and promotions are later
-slices (see [Slices](#slices)).
+expiry (tick-driven, with advance notice), referrals, and bonus-point
+promotions. Marketing hooks are a later slice (see [Slices](#slices)).
 
 ## What it does
 
@@ -29,11 +29,11 @@ slices (see [Slices](#slices)).
 Balances belong to a customer, so they follow customer data
 ([tenant-data-residency.md](./tenant-data-residency.md)):
 
-| Where         | What                                                                                                                                                                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger`, `loyalty_rewards`, `loyalty_redemptions`, `loyalty_tiers`, `loyalty_expiry_notices` (`packages/tenant-db/src/schema.ts`, migrations `0029`, `0031`, `0032`, `0033`) |
-| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                                                                                                                             |
-| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them                                                                                                           |
+| Where         | What                                                                                                                                                                                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger`, `loyalty_rewards`, `loyalty_redemptions`, `loyalty_tiers`, `loyalty_expiry_notices`, `loyalty_promotions` (`packages/tenant-db/src/schema.ts`, migrations `0029`, `0031` to `0035`) |
+| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                                                                                                                                             |
+| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them                                                                                                                           |
 
 The ledger holds a customer id, a signed integer, the balance after, a reason
 **code** (never free text), an idempotency key and the operator's control-plane
@@ -83,10 +83,11 @@ amounts are integers; money is in minor units.
 - **Ledger types**: `adjustment`, `earn`, `welcome`, plus `redeem_hold` and
   `redeem_release` from slice 3 (migration `0032` widened the CHECK the same way
   `0031` did and recreated the triggers) and `expire` from slice 5 (migration
-  `0033`, same rebuild). An earn row carries the source type and an opaque
-  `source_ref` (ids only, never a name); the actor is `system`. Migration `0031`
-  rebuilt the table to widen the type CHECK and recreated the append-only
-  triggers (`loyalty-schema.test.ts` migrates slice 1 data through it).
+  `0033`, same rebuild), `referral` (`0034`) and `promotion` (`0035`). An earn
+  row carries the source type and an opaque `source_ref` (ids only, never a
+  name); the actor is `system`. Migration `0031` rebuilt the table to widen the
+  type CHECK and recreated the append-only triggers (`loyalty-schema.test.ts`
+  migrates slice 1 data through it).
 
 ### Source registry
 
@@ -393,6 +394,73 @@ Sites shows the card on `/profile/rewards`: the code, a copy-link button
 `sessionStorage` for the tab so it survives signing in) and the form to enter a
 friend's code.
 
+## Promotions
+
+Operator-managed, time-boxed bonus points applied when an earn event is recorded
+(migration `0035_loyalty_promotions`, ledger type `promotion`, rebuilt the same
+way as `0031` to `0034`). The table has no customer id and holds nothing about a
+person, so person erasure leaves it alone. Up to 25 promotions per program
+(`409 promotion_limit`).
+
+- **Kinds.** `multiplier`: `value` is the total multiplier in basis points
+  (above 10000 and at most 100000, so 20000 is 2x); the bonus is the extra over
+  what the event earned, rounded down. `bonus`: `value` is a flat number of
+  points (1 to 100,000), once per earn event. An optional `max_points` caps what
+  one earn can get from the promotion.
+- **Window.** Optional `starts_at` (inclusive) and `ends_at` (exclusive), both
+  UTC instants in epoch milliseconds, judged against the **event's time**
+  (`occurredAt` from the source), not the moment the earn is recorded. The App
+  dialog reads and shows them in the operator's browser time zone. The program
+  time zone is not involved, so there is no zone to fall back from. A paused
+  (`enabled = 0`) promotion never applies.
+- **Stacking rule.** Promotions never add up. Among those live at the event's
+  time, the one with the **largest bonus wins**; the one created first wins a
+  tie. The bonus is worked out from the points the event earned **after** the
+  tier multiplier, so a promotion stacks on top of a tier, never inside it. It
+  never applies to the welcome bonus, referral bonuses, expiry or manual
+  adjustments, and an event that earned nothing (skipped) gets no bonus.
+- **Its own ledger line.** The bonus is a separate `promotion` row next to the
+  `earn` row, in the same transaction: `source = 'promotion'`, `source_ref` =
+  the promotion id (ids only, never the name), idempotency key
+  `promo:<earn key>` (`promo:earn:<source>:<ref>`), actor `system`. It counts in
+  `lifetime_earned` (so toward tiers) like any credit. Earn results carry
+  `promotion: {id, name, points} | null` and `balance` includes the bonus. The
+  wallet history lists it as "Promotion bonus".
+- **Re-read and idempotent.** `promotionBonusInTx` reads the promotion list
+  inside every transaction attempt, so a promotion edited, paused or deleted
+  while the source was being read is seen. A replay of an earn answers from the
+  ledger (the first bonus, with the promotion's current name, or a null name if
+  it was deleted since; clients show the type label, never a blank name) and
+  writes nothing; the unique key makes a second bonus impossible. Editing or
+  deleting a promotion never changes a past award.
+- **Limits.** The bonus line is at most 100,000 points and is cut to the room
+  left under the 10,000,000 balance limit; a full account gets a smaller (or no)
+  bonus and the earn still stands. All arithmetic uses safe integers and
+  `BigInt`; `computePromotionBonus` in `@repo/common/loyalty` is a pure function
+  with its own tests.
+- **Flag and access.** The routes below sit under `/operator/loyalty`, so they
+  need the `loyalty: true` token claim that only the loyalty page loader signs
+  after it checks `loyalty.enabled`; writes need `canUpdate`. With the flag off
+  nobody can reach them, and the customer wallet routes answer 404.
+- **Screen.** The Promotions panel on the loyalty page lists them with a Live,
+  Scheduled, Ended or Off badge, and the dialog adds, edits and deletes (a
+  second click confirms a delete). Field errors name the field and move focus,
+  and the form is rewritten from what the server stored.
+- **Audit.** `updated_by` and `updated_at` hold only the last editor. Editing a
+  window back into the future makes the promotion live for new earns at once;
+  past awards are never rewritten (their rows keep the promotion id). There is
+  no per-edit history; the ledger rows are the record of what was paid.
+- **Which offer wins.** A flat +50 next to a 2x does not add: whichever is
+  larger for that event applies (on a 20-point earn the 2x gives 20, so +50
+  wins; on a 100-point earn the 2x gives 100 and wins). The panel text says so.
+- **Migration cost.** `0035` rebuilds `loyalty_ledger` like `0031` to `0034`
+  did. No table references the ledger as a foreign-key parent
+  (`loyalty-schema.test.ts` asserts it), so the copy is safe; it holds the write
+  lock for the copy, which is proportional to the ledger's rows and runs once
+  per tenant database when it is opened.
+- Not here (kept out of the generic core): per-item or per-category scope,
+  weekly recurring windows and per-place lists.
+
 ## Access
 
 - Flag: `loyalty.enabled` (`@repo/common/loyalty`), checked by the page loader.
@@ -418,6 +486,10 @@ friend's code.
 | `PUT /tiers`                            | canUpdate | Replace the tier list (at most four)          |
 | `GET /expiry`                           | token     | The expiry period in months, or null          |
 | `PUT /expiry`                           | canUpdate | Set or clear it (`{months}`)                  |
+| `GET /promotions`                       | token     | The promotions, newest first                  |
+| `POST /promotions`                      | canUpdate | Add one (optional client `id`, idempotent)    |
+| `PUT /promotions/:promotionId`          | canUpdate | Edit, pause or resume one                     |
+| `DELETE /promotions/:promotionId`       | canUpdate | Delete one (past awards keep only its id)     |
 | `GET /referrals`                        | token     | Referral points per side and totals           |
 | `PUT /referrals`                        | canUpdate | Save them (`{referrerPoints, refereePoints}`) |
 | `POST /members/:customerId/adjust`      | canUpdate | Add or remove points (idempotent)             |
@@ -452,8 +524,10 @@ Nothing here uses `inArray` over data-sized input (bound-parameter guard).
    guards) (done). The source project holds a referral until an order's refund
    window passes and can reverse it; this template has no orders, so the bonus
    is paid once at the first earn and refund reversal is not backported.
-   **Bonus-point promotions** (a time-boxed multiplier or bonus applied at earn
-   time, operator managed) are the remainder of this slice and are not done.
+   Bonus-point promotions (a time-boxed multiplier or flat bonus applied at earn
+   time, operator managed, largest bonus wins) are done; see
+   [Promotions](#promotions). Scope by item, category or place, and weekly
+   recurring windows were not backported.
 7. Marketing hooks: journey triggers and audience filters from loyalty state.
 
 Deliberately not backported: anything tied to orders, menus, kitchens or

@@ -67,6 +67,7 @@ const ALLOWED_COLUMNS: Record<string, string> = {
 	'website_forms.name': 'form title written by the operator',
 	'loyalty_rewards.name': 'reward title written by the operator',
 	'loyalty_tiers.name': 'tier title written by the operator',
+	'loyalty_promotions.name': 'promotion title written by the operator',
 	'voice_line_verifications.to_phone':
 		"the organization's own phone line being verified, not a customer",
 }

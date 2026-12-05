@@ -35,6 +35,8 @@ export const ERROR_MESSAGES = {
 	referral_self: msg`A customer cannot use their own referral code.`,
 	referral_already_claimed: msg`This customer already used a referral code.`,
 	referral_not_new: msg`Referral codes only work before a customer first earns.`,
+	promotion_not_found: msg`That promotion no longer exists.`,
+	promotion_limit: msg`The promotion list is full. Delete one you no longer need first.`,
 } as const satisfies Record<LoyaltyErrorCode, unknown>
 
 export const TYPE_LABELS = {
@@ -45,6 +47,7 @@ export const TYPE_LABELS = {
 	redeem_release: msg`Reward cancelled`,
 	expire: msg`Expired`,
 	referral: msg`Referral bonus`,
+	promotion: msg`Promotion bonus`,
 } as const satisfies Record<LoyaltyLedgerType, unknown>
 
 export const REDEMPTION_STATE_LABELS = {

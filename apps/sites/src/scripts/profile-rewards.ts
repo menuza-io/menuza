@@ -314,6 +314,8 @@ export function initProfileRewardsPage() {
 				return t('entryExpire')
 			case 'referral':
 				return t('entryReferral')
+			case 'promotion':
+				return t('entryPromotion')
 			default:
 				return t('entryOther')
 		}

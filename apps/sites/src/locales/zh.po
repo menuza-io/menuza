@@ -512,6 +512,10 @@ msgstr "个人资料"
 msgid "Profile updated successfully!"
 msgstr "资料已更新。"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Promotion bonus"
+msgstr "促销奖励"
+
 #: src/pages/profile/orders.astro.ts:3
 msgid "Purchases from the shop while signed in to this account."
 msgstr "登录此账户后在商店的购买记录。"

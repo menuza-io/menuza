@@ -4,6 +4,7 @@ import {
 	LOYALTY_ERROR_CODES,
 	LOYALTY_LEDGER_TYPES,
 	LOYALTY_PROGRAM_STATUSES,
+	LOYALTY_PROMOTION_KINDS,
 	LOYALTY_REDEMPTION_INITIATORS,
 	LOYALTY_REDEMPTION_STATES,
 	LOYALTY_REWARD_STATUSES,
@@ -114,6 +115,24 @@ export const referralsSchema = z.object({
 	}),
 })
 export type ReferralSummary = z.infer<typeof referralsSchema>['referrals']
+
+export const promotionSchema = z.object({
+	id: z.string(),
+	name: z.string(),
+	kind: z.enum(LOYALTY_PROMOTION_KINDS),
+	value: z.number(),
+	startsAt: z.number().nullable(),
+	endsAt: z.number().nullable(),
+	enabled: z.boolean(),
+	maxPoints: z.number().nullable(),
+	createdAt: z.number(),
+	updatedAt: z.number(),
+})
+export const promotionsSchema = z.object({
+	promotions: z.array(promotionSchema),
+})
+export const promotionResultSchema = z.object({ promotion: promotionSchema })
+export type PromotionRow = z.infer<typeof promotionSchema>
 
 export const memberDetailSchema = z.object({
 	member: memberRow.extend({

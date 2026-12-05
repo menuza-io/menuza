@@ -10,10 +10,17 @@ import {
 	loyaltyTiersUpdateSchema,
 	loyaltyExpiryUpdateSchema,
 	loyaltyReferralSettingsSchema,
+	loyaltyPromotionInputSchema,
 } from '@repo/common/loyalty'
 import { getTenantDb } from '@repo/tenant-db'
 import { Hono } from 'hono'
 import { listLoyaltyEarnSourceTypes } from '../services/loyalty-earn-sources.ts'
+import {
+	createPromotion,
+	deletePromotion,
+	listPromotions,
+	updatePromotion,
+} from '../services/loyalty-promotions-service.ts'
 import {
 	readReferralSummary,
 	saveReferralSettings,
@@ -154,6 +161,84 @@ loyaltyOperatorRoutes.put('/referrals', async (c) => {
 		Date.now(),
 	)
 	return c.json({ referrals: await readReferralSummary(db) }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.get('/promotions', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const db = await getTenantDb(auth.orgId)
+	return c.json({ promotions: await listPromotions(db) }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.post('/promotions', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const parsed = loyaltyPromotionInputSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await createPromotion(
+		db,
+		parsed.data,
+		auth.sub ?? 'operator',
+		Date.now(),
+	)
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	return c.json(
+		{ promotion: result.value.promotion },
+		result.value.replayed ? 200 : 201,
+		NO_STORE,
+	)
+})
+
+loyaltyOperatorRoutes.put('/promotions/:promotionId', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const promotionId = c.req.param('promotionId')
+	const parsed = loyaltyPromotionInputSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!ID.test(promotionId) || !parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await updatePromotion(
+		db,
+		promotionId,
+		parsed.data,
+		auth.sub ?? 'operator',
+		Date.now(),
+	)
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	return c.json({ promotion: result.value }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.delete('/promotions/:promotionId', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const promotionId = c.req.param('promotionId')
+	if (!ID.test(promotionId)) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const result = await deletePromotion(db, promotionId)
+	if (!result.ok) {
+		return c.json({ error: result.code }, result.status, NO_STORE)
+	}
+	return c.json(result.value, 200, NO_STORE)
 })
 
 loyaltyOperatorRoutes.get('/expiry', async (c) => {

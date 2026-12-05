@@ -42,11 +42,12 @@ import {
 	REASON_LABELS,
 	TYPE_LABELS,
 } from '#app/components/loyalty/loyalty-messages.ts'
+import { PromotionsPanel } from '#app/components/loyalty/promotions-panel.tsx'
+import { ReferralsPanel } from '#app/components/loyalty/referrals-panel.tsx'
 import {
 	RewardsPanel,
 	MemberRewards,
 } from '#app/components/loyalty/rewards-panel.tsx'
-import { ReferralsPanel } from '#app/components/loyalty/referrals-panel.tsx'
 import { TiersPanel } from '#app/components/loyalty/tiers-panel.tsx'
 import { SelectField, TextField } from '#app/components/staff/controls.tsx'
 import {
@@ -484,6 +485,12 @@ export function LoyaltyPage(props: Props) {
 				canUpdate={canUpdate}
 				unitName={unitName}
 				onTiersChanged={() => void loadMembers()}
+			/>
+
+			<PromotionsPanel
+				request={request}
+				canUpdate={canUpdate}
+				unitName={unitName}
 			/>
 
 			<ReferralsPanel

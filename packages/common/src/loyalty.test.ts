@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
 	addCalendarMonths,
 	applyTierMultiplier,
+	computePromotionBonus,
+	loyaltyPromotionInputSchema,
+	promotionIsLive,
 	computeExpiry,
 	earnedPoints,
 	loyaltyExpiryUpdateSchema,
@@ -443,5 +446,86 @@ describe('referrals', () => {
 		expect(referralsOn({ referrerPoints: 0, refereePoints: 0 })).toBe(false)
 		expect(referralsOn({ referrerPoints: 1, refereePoints: 0 })).toBe(true)
 		expect(referralsOn({ referrerPoints: 0, refereePoints: 1 })).toBe(true)
+	})
+})
+
+describe('promotions', () => {
+	const base = {
+		id: 'p1',
+		name: 'Promo',
+		kind: 'multiplier' as const,
+		value: 20000,
+		startsAt: null,
+		endsAt: null,
+		enabled: true,
+		maxPoints: null,
+		createdAt: 1,
+	}
+	const bonus = (promotions: (typeof base)[], earned = 25, room = 100_000) =>
+		computePromotionBonus({ promotions, earned, occurredAt: 1000, room })
+
+	it('works out a multiplier extra rounded down, and a flat bonus', () => {
+		expect(bonus([base])).toMatchObject({ points: 25 })
+		expect(bonus([{ ...base, value: 15000 }], 25)).toMatchObject({ points: 12 })
+		expect(bonus([{ ...base, kind: 'bonus', value: 7 }])).toMatchObject({
+			points: 7,
+		})
+	})
+
+	it('honours the window (start inclusive, end exclusive) and the enabled flag', () => {
+		const at = (p: Partial<typeof base>, t: number) =>
+			promotionIsLive({ ...base, ...p }, t)
+		expect(at({ startsAt: 1000 }, 999)).toBe(false)
+		expect(at({ startsAt: 1000 }, 1000)).toBe(true)
+		expect(at({ endsAt: 1000 }, 999)).toBe(true)
+		expect(at({ endsAt: 1000 }, 1000)).toBe(false)
+		expect(at({ enabled: false }, 1000)).toBe(false)
+		expect(promotionIsLive(base, Number.NaN)).toBe(false)
+	})
+
+	it('picks the largest bonus, never adds, and breaks a tie by creation', () => {
+		const small = { ...base, id: 'a', kind: 'bonus' as const, value: 5 }
+		const big = { ...base, id: 'b', kind: 'bonus' as const, value: 40 }
+		const tie = { ...big, id: 'c', createdAt: 0 }
+		expect(bonus([small, big])).toMatchObject({ id: 'b', points: 40 })
+		expect(bonus([big, tie])).toMatchObject({ id: 'c' })
+	})
+
+	it('applies the per-event cap and the room, and never goes unsafe', () => {
+		expect(bonus([{ ...base, maxPoints: 10 }])).toMatchObject({ points: 10 })
+		expect(bonus([base], 25, 3)).toMatchObject({ points: 3 })
+		expect(bonus([base], 25, 0)).toBeNull()
+		expect(bonus([base], 0)).toBeNull()
+		expect(bonus([base], Number.MAX_SAFE_INTEGER, 100_000)).toMatchObject({
+			points: 100_000,
+		})
+		expect(bonus([{ ...base, value: 10000 }])).toBeNull()
+		expect(bonus([base], 25, Number.NaN)).toBeNull()
+	})
+
+	it('validates the input schema', () => {
+		const ok = {
+			name: 'x',
+			kind: 'multiplier',
+			value: 20000,
+			startsAt: null,
+			endsAt: null,
+			enabled: true,
+			maxPoints: null,
+		}
+		expect(loyaltyPromotionInputSchema.safeParse(ok).success).toBe(true)
+		for (const bad of [
+			{ value: 10000 },
+			{ value: 100001 },
+			{ kind: 'bonus', value: 100001 },
+			{ value: 1.5 },
+			{ startsAt: 10, endsAt: 10 },
+			{ endsAt: Number.POSITIVE_INFINITY },
+			{ name: ' ' },
+		]) {
+			expect(
+				loyaltyPromotionInputSchema.safeParse({ ...ok, ...bad }).success,
+			).toBe(false)
+		}
 	})
 })

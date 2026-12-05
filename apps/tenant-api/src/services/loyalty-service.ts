@@ -8,6 +8,7 @@ import {
 	type LoyaltyLedgerType,
 	type LoyaltySkipReason,
 	type LoyaltyAdjustmentReason,
+	type LoyaltyAppliedPromotion,
 	type LoyaltyErrorCode,
 	type LoyaltyLedgerRow,
 	type LoyaltyMemberRow,
@@ -21,6 +22,7 @@ import {
 	loyaltyAccounts,
 	loyaltyLedger,
 	loyaltyProgram,
+	loyaltyPromotions,
 	runTenantTransaction,
 	type TenantDatabase,
 } from '@repo/tenant-db'
@@ -28,6 +30,10 @@ import { and, count, desc, eq, or, sql } from 'drizzle-orm'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import { getLoyaltyEarnSource } from './loyalty-earn-sources.ts'
 import { readMemberRedemptionViews } from './loyalty-redemption-views.ts'
+import {
+	promotionBonusInTx,
+	promotionKeyFor,
+} from './loyalty-promotions-service.ts'
 import { creditReferralInTx } from './loyalty-referral-service.ts'
 import { listTiers, readStandingInTx } from './loyalty-tiers-service.ts'
 
@@ -447,6 +453,8 @@ export type EarnOutcome =
 			outcome: 'earned'
 			points: number
 			welcomePoints: number
+			/** The promotion bonus paid as its own ledger row, or null. */
+			promotion: LoyaltyAppliedPromotion | null
 			balance: number
 			entry: LoyaltyLedgerRow
 			replayed: boolean
@@ -577,6 +585,16 @@ export async function earnFromSource(
 							actor: SYSTEM_ACTOR,
 							now: input.now,
 						})
+						// A live promotion pays its bonus as its own ledger row, from the
+						// points this event earned (promotions are read here, again).
+						const promotion = await promotionBonusInTx(tx, postToLedger, {
+							customerId,
+							earnKey: key,
+							earned: points,
+							balance: posted.balance,
+							occurredAt: facts.occurredAt,
+							now: input.now,
+						})
 						// A friend's first earn pays the referral bonus to both sides, in
 						// this same transaction (settings and balances read here again).
 						const referralBonus = await creditReferralInTx(tx, postToLedger, {
@@ -587,9 +605,11 @@ export async function earnFromSource(
 							outcome: 'earned',
 							points,
 							welcomePoints: welcome,
-							// The friend's referral bonus is already in the account, so the
-							// balance reported is the one a replay would read.
-							balance: posted.balance + referralBonus,
+							promotion,
+							// The promotion and the friend's referral bonus are already in
+							// the account, so the balance reported is the one a replay reads.
+							balance:
+								posted.balance + (promotion?.points ?? 0) + referralBonus,
 							entry: posted.entry,
 							replayed: false,
 						})
@@ -638,10 +658,38 @@ async function replayedEarn(
 			),
 		)
 		.limit(1)
+	// The promotion bonus is its own row with a key derived from the earn's.
+	const [bonus] = await db
+		.select({
+			points: loyaltyLedger.points,
+			promotionId: loyaltyLedger.sourceRef,
+		})
+		.from(loyaltyLedger)
+		.where(
+			eq(
+				loyaltyLedger.idempotencyKey,
+				promotionKeyFor(previous.idempotencyKey),
+			),
+		)
+		.limit(1)
+	let promotion: LoyaltyAppliedPromotion | null = null
+	if (bonus?.promotionId) {
+		// The name is today's; null when the promotion was deleted since.
+		const [named] = await db
+			.select({ name: loyaltyPromotions.name })
+			.from(loyaltyPromotions)
+			.where(eq(loyaltyPromotions.id, bonus.promotionId))
+		promotion = {
+			id: bonus.promotionId,
+			name: named?.name ?? null,
+			points: bonus.points,
+		}
+	}
 	return {
 		outcome: 'earned',
 		points: previous.points,
 		welcomePoints: welcome?.points ?? 0,
+		promotion,
 		balance: account?.balance ?? previous.balanceAfter,
 		entry: toRow(previous),
 		replayed: true,

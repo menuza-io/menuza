@@ -3061,7 +3061,9 @@ export const LOYALTY_LEDGER_TYPE_VALUES = [
 	'redeem_release',
 	'expire',
 	'referral',
+	'promotion',
 ] as const
+export const LOYALTY_PROMOTION_KIND_VALUES = ['multiplier', 'bonus'] as const
 export const LOYALTY_REFERRAL_STATUS_VALUES = ['pending', 'credited'] as const
 export const LOYALTY_REWARD_STATUS_VALUES = ['active', 'archived'] as const
 export const LOYALTY_REDEMPTION_STATE_VALUES = [
@@ -3210,7 +3212,7 @@ export const loyaltyLedger = sqliteTable(
 		check('chk_loyalty_ledger_balance_after', sql`${table.balanceAfter} >= 0`),
 		check(
 			'chk_loyalty_ledger_type',
-			sql`${table.type} IN ('adjustment', 'earn', 'welcome', 'redeem_hold', 'redeem_release', 'expire', 'referral')`,
+			sql`${table.type} IN ('adjustment', 'earn', 'welcome', 'redeem_hold', 'redeem_release', 'expire', 'referral', 'promotion')`,
 		),
 		uniqueIndex('uq_loyalty_ledger_idempotency').on(table.idempotencyKey),
 		uniqueIndex('uq_loyalty_ledger_visit_day')
@@ -3368,6 +3370,55 @@ export const loyaltyExpiryNotices = sqliteTable(
 	(table) => [primaryKey({ columns: [table.customerId, table.noticeKey] })],
 )
 
+// Bonus-point promotions (slice 6b). A promotion is operator data with no
+// customer id: a time-boxed `multiplier` (`value` is the total multiplier in
+// basis points, 20000 is 2x) or a flat `bonus` (`value` is points), applied at
+// earn time as its own `promotion` ledger row. `max_points` caps what one earn
+// can get from it. Nothing here names a person, so erasure leaves it alone.
+export const loyaltyPromotions = sqliteTable(
+	'loyalty_promotions',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		name: text('name').notNull(),
+		kind: text('kind', { enum: LOYALTY_PROMOTION_KIND_VALUES }).notNull(),
+		value: integer('value').notNull(),
+		// Epoch ms. A sale qualifies from `starts_at` (inclusive) until `ends_at`
+		// (exclusive); null is no start or no end.
+		startsAt: integer('starts_at'),
+		endsAt: integer('ends_at'),
+		enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
+		maxPoints: integer('max_points'),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		updatedAt: integer('updated_at').notNull().default(nowMs),
+		updatedBy: text('updated_by'),
+	},
+	(table) => [
+		check(
+			'chk_loyalty_promotions_kind',
+			sql`${table.kind} IN ('multiplier', 'bonus')`,
+		),
+		check(
+			'chk_loyalty_promotions_value',
+			sql`typeof(${table.value}) = 'integer' AND ((${table.kind} = 'multiplier' AND ${table.value} BETWEEN 10001 AND 100000) OR (${table.kind} = 'bonus' AND ${table.value} BETWEEN 1 AND 100000))`,
+		),
+		check(
+			'chk_loyalty_promotions_window',
+			sql`(${table.startsAt} IS NULL OR typeof(${table.startsAt}) = 'integer') AND (${table.endsAt} IS NULL OR typeof(${table.endsAt}) = 'integer') AND (${table.startsAt} IS NULL OR ${table.endsAt} IS NULL OR ${table.endsAt} > ${table.startsAt})`,
+		),
+		check(
+			'chk_loyalty_promotions_max',
+			sql`${table.maxPoints} IS NULL OR (typeof(${table.maxPoints}) = 'integer' AND ${table.maxPoints} BETWEEN 1 AND 100000)`,
+		),
+		index('idx_loyalty_promotions_enabled').on(
+			table.enabled,
+			table.startsAt,
+			table.endsAt,
+		),
+	],
+)
+
 // Referrals (slice 6). `loyalty_referral_settings` is a singleton: the points
 // each side gets (0 is none; both 0 is off). A customer's share code is one row
 // in `loyalty_referral_codes`. `loyalty_referrals` is one row per friend who
@@ -3473,6 +3524,7 @@ export type LoyaltyProgram = typeof loyaltyProgram.$inferSelect
 export type LoyaltyAccount = typeof loyaltyAccounts.$inferSelect
 export type LoyaltyLedgerEntry = typeof loyaltyLedger.$inferSelect
 export type LoyaltyReward = typeof loyaltyRewards.$inferSelect
+export type LoyaltyPromotionRow = typeof loyaltyPromotions.$inferSelect
 export type LoyaltyTier = typeof loyaltyTiers.$inferSelect
 export type LoyaltyRedemption = typeof loyaltyRedemptions.$inferSelect
 export type LoyaltyReferral = typeof loyaltyReferrals.$inferSelect

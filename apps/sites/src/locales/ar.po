@@ -512,6 +512,10 @@ msgstr "الملف الشخصي"
 msgid "Profile updated successfully!"
 msgstr "تم تحديث الملف الشخصي بنجاح."
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Promotion bonus"
+msgstr "مكافأة العرض"
+
 #: src/pages/profile/orders.astro.ts:3
 msgid "Purchases from the shop while signed in to this account."
 msgstr "المشتريات من المتجر أثناء تسجيل الدخول إلى هذا الحساب."

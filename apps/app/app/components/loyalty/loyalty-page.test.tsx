@@ -30,9 +30,10 @@ const PROGRAM = {
 	updatedAt: 1,
 }
 
-/** The rewards, tiers and referrals panels' reads, for tests that stub fetch by hand. */
+/** The rewards, tiers, promotions and referrals panels' reads, for tests that stub fetch by hand. */
 function catalogRoutes(url: string): Response | null {
 	if (url.endsWith('/tiers')) return Response.json({ tiers: [] })
+	if (url.endsWith('/promotions')) return Response.json({ promotions: [] })
 	if (url.endsWith('/referrals'))
 		return Response.json({
 			referrals: {
@@ -78,6 +79,9 @@ function stub(
 				auth: headers?.Authorization ?? null,
 			})
 			if (url.endsWith('/tiers')) return Response.json({ tiers: [] })
+			if (url.endsWith('/promotions')) {
+				return Response.json({ promotions: [] })
+			}
 			if (url.endsWith('/referrals'))
 				return Response.json({
 					referrals: {
@@ -353,8 +357,9 @@ describe('LoyaltyPage', () => {
 		expect(
 			await screen.findByText('Customers could not be loaded.'),
 		).toBeTruthy()
-		// Program, rewards, tiers, expiry, referrals and customers each offer a retry.
-		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(6)
+		// Program, rewards, tiers, expiry, promotions, referrals and customers each
+		// offer a retry.
+		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(7)
 	})
 
 	it('does not let the form save defaults when the program failed to load', async () => {

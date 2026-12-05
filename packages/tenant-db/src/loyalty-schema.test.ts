@@ -74,6 +74,7 @@ describe('loyalty schema', () => {
 			'loyalty_expiry_notices',
 			'loyalty_ledger',
 			'loyalty_program',
+			'loyalty_promotions',
 			'loyalty_redemptions',
 			'loyalty_referral_codes',
 			'loyalty_referral_settings',
@@ -785,6 +786,114 @@ describe('loyalty schema', () => {
 				/append-only/,
 			)
 			await rejectsWith(old.run(sql`DELETE FROM loyalty_ledger`), /append-only/)
+		} finally {
+			upgraded.close()
+			fs.rmSync(dir, { recursive: true, force: true })
+		}
+	})
+})
+
+describe('loyalty ledger rebuilds', () => {
+	it('has no table that references loyalty_ledger as a foreign-key parent', async () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tenant-db-loyalty-fk-'))
+		const client = createClient({ url: `file:${path.join(dir, 'fk.db')}` })
+		try {
+			const pkgRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+			const db = drizzle(client)
+			await migrate(db, { migrationsFolder: path.join(pkgRoot, 'drizzle') })
+			const tables = await db.all<{ name: string }>(
+				sql`SELECT name FROM sqlite_master WHERE type = 'table'`,
+			)
+			const parents: string[] = []
+			for (const { name } of tables) {
+				const fks = await db.all<{ table: string }>(
+					sql.raw(`PRAGMA foreign_key_list('${name}')`),
+				)
+				if (fks.some((fk) => fk.table === 'loyalty_ledger')) parents.push(name)
+			}
+			// The ledger is rebuilt by copy in several migrations; that is safe only
+			// while nothing points at it.
+			expect(parents).toEqual([])
+		} finally {
+			client.close()
+			fs.rmSync(dir, { recursive: true, force: true })
+		}
+	})
+})
+
+describe('loyalty promotions (migration 0035)', () => {
+	it('widens the ledger type, keeps the append-only triggers and holds the promotion checks', async () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tenant-db-loyalty-35-'))
+		const upgraded = createClient({ url: `file:${path.join(dir, 'up.db')}` })
+		try {
+			const pkgRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+			const copy = path.join(dir, 'drizzle')
+			fs.cpSync(path.join(pkgRoot, 'drizzle'), copy, { recursive: true })
+			const journalPath = path.join(copy, 'meta', '_journal.json')
+			const journal = JSON.parse(fs.readFileSync(journalPath, 'utf8'))
+			const entries = journal.entries as { tag: string }[]
+			fs.writeFileSync(
+				journalPath,
+				JSON.stringify({
+					...journal,
+					entries: entries.filter((e) => e.tag < '0035_loyalty_promotions'),
+				}),
+			)
+			const old = drizzle(upgraded)
+			await migrate(old, { migrationsFolder: copy })
+			await old.run(sql`PRAGMA foreign_keys = ON`)
+			await old.run(
+				sql`INSERT INTO customers (id, name, phone) VALUES ('c1', 'A', '+1555')`,
+			)
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l1', 'c1', 'referral', 5, 5, 'k1', 'system')`,
+			)
+			await rejectsWith(
+				old.run(
+					sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l0', 'c1', 'promotion', 5, 10, 'k0', 'system')`,
+				),
+				/CHECK|constraint/i,
+			)
+			fs.writeFileSync(journalPath, JSON.stringify(journal))
+			await migrate(old, { migrationsFolder: copy })
+			expect(await old.all(sql`SELECT * FROM loyalty_ledger`)).toMatchObject([
+				{ id: 'l1', type: 'referral', points: 5 },
+			])
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l2', 'c1', 'promotion', 5, 10, 'k2', 'system')`,
+			)
+			await rejectsWith(
+				old.run(sql`UPDATE loyalty_ledger SET points = 9`),
+				/append-only/,
+			)
+			await rejectsWith(old.run(sql`DELETE FROM loyalty_ledger`), /append-only/)
+
+			const insert = (kind: string, value: unknown, extra = '') =>
+				old.run(
+					sql.raw(
+						`INSERT INTO loyalty_promotions (id, name, kind, value${extra ? ', ' + extra.split('=')[0] : ''}) VALUES ('${Math.random()}', 'P', '${kind}', ${value}${extra ? ', ' + extra.split('=')[1] : ''})`,
+					),
+				)
+			await insert('multiplier', 20000)
+			await insert('bonus', 5)
+			await rejectsWith(insert('multiplier', 10000), /CHECK|constraint/i)
+			await rejectsWith(insert('multiplier', 100001), /CHECK|constraint/i)
+			await rejectsWith(insert('bonus', 0), /CHECK|constraint/i)
+			await rejectsWith(insert('bonus', 100001), /CHECK|constraint/i)
+			await rejectsWith(insert('bonus', 5.5), /CHECK|constraint/i)
+			await rejectsWith(insert('other', 5), /CHECK|constraint/i)
+			await rejectsWith(
+				old.run(
+					sql`INSERT INTO loyalty_promotions (id, name, kind, value, starts_at, ends_at) VALUES ('w1', 'P', 'bonus', 5, 10, 10)`,
+				),
+				/CHECK|constraint/i,
+			)
+			await rejectsWith(
+				old.run(
+					sql`INSERT INTO loyalty_promotions (id, name, kind, value, max_points) VALUES ('m1', 'P', 'bonus', 5, 0)`,
+				),
+				/CHECK|constraint/i,
+			)
 		} finally {
 			upgraded.close()
 			fs.rmSync(dir, { recursive: true, force: true })

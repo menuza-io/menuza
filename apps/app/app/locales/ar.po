@@ -981,7 +981,7 @@ msgstr "{people, plural, one {شخص واحد} two {شخصان} few {# أشخا�
 msgid "{platformName} connected"
 msgstr "تم ربط {platformName}"
 
-#: app/components/loyalty/loyalty-page.tsx:795
+#: app/components/loyalty/loyalty-page.tsx:802
 msgid "{pointsToGo} more to reach {nextTier}."
 msgstr "{pointsToGo} إضافية للوصول إلى {nextTier}."
 
@@ -1327,7 +1327,7 @@ msgstr "✓ تم المطالبة بنقاط Discord"
 msgid "${basePriceValue} billed annually"
 msgstr "${basePriceValue} يُفوتر سنوياً"
 
-#: app/components/loyalty/loyalty-page.tsx:439
+#: app/components/loyalty/loyalty-page.tsx:440
 msgid "0 turns it off."
 msgstr "القيمة 0 توقف الميزة."
 
@@ -1386,6 +1386,10 @@ msgstr "القيمة 1.5 تعني ساعة ونصف الساعة."
 #: app/components/settings/cards/organization/team-size-card.tsx:66
 msgid "11-50 people"
 msgstr "11-50 شخص"
+
+#: app/components/loyalty/promotions-panel.tsx:568
+msgid "2 means double: the customer gets the extra on top of the earn."
+msgstr "2 تعني الضعف: يحصل العميل على الزيادة فوق ما يكسبه."
 
 #: app/components/settings/cards/organization/team-size-card.tsx:68
 msgid "201-500 people"
@@ -1671,6 +1675,10 @@ msgstr "تحتوي صفحة في هذا الملف على أقسام كثيرة 
 msgid "A page on your website"
 msgstr "صفحة على موقعك"
 
+#: app/components/loyalty/promotions-panel.tsx:608
+msgid "A paused promotion pays nothing."
+msgstr "العرض الموقوف لا يمنح شيئاً."
+
 #: app/routes/_app+/$orgSlug_+/media.tsx:2995
 msgid "A photo can have at most 20 tags."
 msgstr "يمكن أن تحمل الصورة 20 وسمًا كحد أقصى."
@@ -1932,7 +1940,8 @@ msgid "Across your organization"
 msgstr "على مستوى مؤسستك"
 
 #: app/components/command-menu.tsx:299
-#: app/components/loyalty/loyalty-page.tsx:556
+#: app/components/loyalty/loyalty-page.tsx:563
+#: app/components/loyalty/promotions-panel.tsx:260
 #: app/components/loyalty/rewards-panel.tsx:279
 #: app/components/phone-agent/flow-editor/node-palette.tsx:106
 #: app/components/reports/report-schedules-screen.tsx:324
@@ -1962,6 +1971,7 @@ msgstr "تفعيل التحويلات"
 msgid "active"
 msgstr "نشط"
 
+#: app/components/loyalty/promotions-panel.tsx:612
 #: app/components/loyalty/rewards-panel.tsx:307
 #: app/components/loyalty/rewards-panel.tsx:560
 #: app/components/reports/report-schedules-screen.tsx:380
@@ -2414,6 +2424,11 @@ msgstr "إضافة منصب"
 msgid "Add positions on the Team page first."
 msgstr "أضف الوظائف أولًا من صفحة الفريق."
 
+#: app/components/loyalty/promotions-panel.tsx:209
+#: app/components/loyalty/promotions-panel.tsx:525
+msgid "Add promotion"
+msgstr "إضافة عرض"
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:775
 msgid "Add pronunciation"
 msgstr "إضافة نطق"
@@ -2686,7 +2701,7 @@ msgstr "تمت إزالة العنوان"
 msgid "Adds a noindex tag so this page stays off Google and Bing."
 msgstr "يضيف علامة noindex لإبقاء هذه الصفحة بعيدة عن نتائج بحث Google وBing."
 
-#: app/components/loyalty/loyalty-page.tsx:581
+#: app/components/loyalty/loyalty-page.tsx:588
 msgid "Adjust"
 msgstr "تعديل"
 
@@ -2694,7 +2709,7 @@ msgstr "تعديل"
 msgid "Adjust your search query to show more."
 msgstr "اضبط استعلام البحث لعرض المزيد."
 
-#: app/components/loyalty/loyalty-messages.ts:41
+#: app/components/loyalty/loyalty-messages.ts:43
 msgid "Adjustment"
 msgstr "تعديل"
 
@@ -3044,6 +3059,10 @@ msgstr "النص البديل"
 #: app/routes/_app+/$orgSlug_+/media.tsx:2280
 msgid "Alt Text"
 msgstr "النص البديل"
+
+#: app/components/loyalty/promotions-panel.tsx:286
+msgid "Always"
+msgstr "دائماً"
 
 #: app/components/staff/position-color-field.tsx:29
 msgid "Amber"
@@ -3881,11 +3900,11 @@ msgstr "رموز احتياطية"
 msgid "Backup downloaded."
 msgstr "تم تنزيل النسخة الاحتياطية."
 
-#: app/components/loyalty/loyalty-page.tsx:729
+#: app/components/loyalty/loyalty-page.tsx:736
 msgid "Balance updated."
 msgstr "تم تحديث الرصيد."
 
-#: app/components/loyalty/loyalty-page.tsx:782
+#: app/components/loyalty/loyalty-page.tsx:789
 msgid "Balance: <0>{balance}</0> {unitName}"
 msgstr "الرصيد: <0>{balance}</0> {unitName}"
 
@@ -3989,6 +4008,14 @@ msgstr "غامق"
 #: app/utils/media/photo-studio.ts:83
 msgid "Bold color"
 msgstr "ألوان جريئة"
+
+#: app/components/loyalty/promotions-panel.tsx:250
+msgid "Bonus"
+msgstr "المكافأة"
+
+#: app/components/loyalty/promotions-panel.tsx:563
+msgid "Bonus {unitName} per event"
+msgstr "مكافأة {unitName} لكل عملية"
 
 #: app/components/loyalty/referrals-panel.tsx:185
 msgid "Bonus for the customer who shares"
@@ -4281,7 +4308,7 @@ msgstr "بواسطة {createdByName}"
 msgid "by a manager"
 msgstr "بواسطة مدير"
 
-#: app/components/loyalty/loyalty-page.tsx:365
+#: app/components/loyalty/loyalty-page.tsx:366
 msgid "By amount spent"
 msgstr "حسب المبلغ المنفق"
 
@@ -4667,7 +4694,7 @@ msgstr "إلغاء الإجازة"
 
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:11
 #: app/components/hiring/applicant-labels.ts:42
-#: app/components/loyalty/loyalty-messages.ts:53
+#: app/components/loyalty/loyalty-messages.ts:56
 #: app/components/my-schedule/status-badge.tsx:17
 #: app/components/print/print-order-labels.ts:20
 #: app/components/staff/schedule/time-off-page.tsx:315
@@ -5292,7 +5319,7 @@ msgstr "اختر وقتًا بعد دقيقة واحدة على الأقل من 
 msgid "Choose a time within the next year."
 msgstr "اختر وقتًا خلال العام القادم."
 
-#: app/components/loyalty/loyalty-page.tsx:92
+#: app/components/loyalty/loyalty-page.tsx:93
 msgid "Choose a time zone."
 msgstr "اختر منطقة زمنية."
 
@@ -5699,7 +5726,8 @@ msgstr "تم تسجيل انصرافك، {firstName}"
 #: app/components/chat/chat-group-settings-dialog.tsx:181
 #: app/components/hiring/job-editor.tsx:923
 #: app/components/kiosk/kiosk-chrome.tsx:255
-#: app/components/loyalty/loyalty-page.tsx:845
+#: app/components/loyalty/loyalty-page.tsx:852
+#: app/components/loyalty/promotions-panel.tsx:655
 #: app/components/loyalty/rewards-panel.tsx:576
 #: app/components/onboarding-checklist.tsx:177
 #: app/components/phone-agent/voice-picker.tsx:559
@@ -5996,6 +6024,10 @@ msgstr "تأكيد {rewardName} للعميل {customerName}"
 msgid "Confirm contact details"
 msgstr "تأكيد بيانات التواصل"
 
+#: app/components/loyalty/promotions-panel.tsx:643
+msgid "Confirm delete"
+msgstr "تأكيد الحذف"
+
 #: app/components/settings/cards/danger-card.tsx:108
 msgid "Confirm deletion request"
 msgstr "تأكيد طلب الحذف"
@@ -6062,7 +6094,7 @@ msgstr "يستغرق التأكيد وقتًا أطول من المعتاد. ح�
 msgid "confirmed"
 msgstr "مؤكّد"
 
-#: app/components/loyalty/loyalty-messages.ts:52
+#: app/components/loyalty/loyalty-messages.ts:55
 msgid "Confirmed"
 msgstr "تم التأكيد"
 
@@ -6977,7 +7009,7 @@ msgid "Ctrl or Cmd with C copies the shift. With V it pastes on the focused shif
 msgstr "Ctrl أو Cmd مع C ينسخ الوردية. ومع V يلصقها في يوم الوردية المحددة وشخصها."
 
 #: app/components/hiring/job-editor.tsx:717
-#: app/components/loyalty/loyalty-page.tsx:396
+#: app/components/loyalty/loyalty-page.tsx:397
 #: app/components/staff/timesheets/payroll-summary.tsx:176
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:432
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:246
@@ -7118,11 +7150,11 @@ msgstr "معرّف العميل مطلوب"
 msgid "Customers"
 msgstr "العملاء"
 
-#: app/components/loyalty/loyalty-page.tsx:531
+#: app/components/loyalty/loyalty-page.tsx:538
 msgid "Customers appear here after they sign up on your site."
 msgstr "يظهر العملاء هنا بعد تسجيلهم في موقعك."
 
-#: app/components/loyalty/loyalty-page.tsx:521
+#: app/components/loyalty/loyalty-page.tsx:528
 msgid "Customers could not be loaded."
 msgstr "تعذّر تحميل العملاء."
 
@@ -7292,7 +7324,7 @@ msgstr "الأيام التي تُضاف إليها هذه الوردية"
 msgid "Dealbreaker"
 msgstr "شرط أساسي"
 
-#: app/components/loyalty/loyalty-page.tsx:423
+#: app/components/loyalty/loyalty-page.tsx:424
 msgid "Decides which calendar day a visit counts for."
 msgstr "تحدد اليوم الذي تُحتسب له الزيارة."
 
@@ -7435,6 +7467,7 @@ msgstr "وحدة التأخير مطلوبة."
 #: app/components/dashboard/dashboard-options-menu.tsx:140
 #: app/components/hiring/erase-dialog.tsx:89
 #: app/components/hiring/job-editor.tsx:921
+#: app/components/loyalty/promotions-panel.tsx:645
 #: app/components/marketing/campaign-actions.tsx:164
 #: app/components/marketing/campaign-actions.tsx:205
 #: app/components/note/comment-item.tsx:239
@@ -8411,7 +8444,7 @@ msgstr "انصراف مبكر"
 msgid "Earn multiplier"
 msgstr "مضاعِف الكسب"
 
-#: app/components/loyalty/loyalty-messages.ts:42
+#: app/components/loyalty/loyalty-messages.ts:44
 msgid "Earned"
 msgstr "مكتسبة"
 
@@ -8423,13 +8456,14 @@ msgstr "مكتسبة"
 msgid "Earned {unitName} expire this many months after they were earned, oldest first. Customers with a device registered get a notice 30 and 7 days before. Turning expiry on gives {unitName} earned until now a full period from today. Expiry only runs while the program is on. Shortening the period never expires points within 30 days of the change."
 msgstr "تنتهي صلاحية {unitName} المكتسبة بعد هذا العدد من الأشهر من كسبها، الأقدم أولاً. يتلقى العملاء الذين سجّلوا جهازًا إشعارًا قبل 30 يومًا و7 أيام. عند تفعيل انتهاء الصلاحية تحصل {unitName} المكتسبة حتى الآن على مدة كاملة تبدأ من اليوم. لا يعمل انتهاء الصلاحية إلا أثناء تشغيل البرنامج. تقصير المدة لا يُنهي صلاحية أي نقاط خلال 30 يومًا من التغيير."
 
-#: app/components/loyalty/loyalty-page.tsx:354
+#: app/components/loyalty/loyalty-page.tsx:355
 msgid "Earning rule"
 msgstr "قاعدة الكسب"
 
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:146
 #: app/components/dashboard/access-labels.ts:20
 #: app/components/favorite-notes.tsx:116
+#: app/components/loyalty/promotions-panel.tsx:312
 #: app/components/loyalty/rewards-panel.tsx:321
 #: app/components/marketing/campaign-actions.tsx:104
 #: app/components/note/comment-item.tsx:232
@@ -8457,6 +8491,10 @@ msgstr "تعديل"
 #: app/components/phone-agent/training-rules-section.tsx:387
 msgid "Edit \"{ruleTitle}\""
 msgstr "تعديل \"{ruleTitle}\""
+
+#: app/components/loyalty/promotions-panel.tsx:309
+msgid "Edit {promotionName}"
+msgstr "تعديل {promotionName}"
 
 #: app/components/loyalty/rewards-panel.tsx:318
 msgid "Edit {rewardName}"
@@ -8548,6 +8586,10 @@ msgstr "تعديل المنشور"
 #: app/components/roles/tenant-role-access-manager.tsx:331
 msgid "Edit private details"
 msgstr "تعديل التفاصيل الخاصة"
+
+#: app/components/loyalty/promotions-panel.tsx:523
+msgid "Edit promotion"
+msgstr "تعديل العرض"
 
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1208
 msgid "Edit redirect"
@@ -8844,13 +8886,19 @@ msgid "End without choosing"
 msgstr "إنهاء دون اختيار"
 
 #: app/components/hiring/job-labels.ts:52
+#: app/components/loyalty/promotions-panel.tsx:192
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:414
 msgid "Ended"
 msgstr "انتهت"
 
+#: app/components/loyalty/promotions-panel.tsx:591
 #: app/components/staff/schedule/shift-editor-sheet.tsx:471
 msgid "Ends"
 msgstr "تنتهي"
+
+#: app/components/loyalty/promotions-panel.tsx:591
+msgid "Ends ({zone})"
+msgstr "النهاية ({zone})"
 
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:401
 msgid "ends {endsOn} at the latest"
@@ -8944,6 +8992,10 @@ msgstr "أدخل رقم الهاتف كاملًا مع رمز الدولة، م�
 msgid "Enter a last name."
 msgstr "أدخل اسم العائلة."
 
+#: app/components/loyalty/promotions-panel.tsx:395
+msgid "Enter a multiplier above 1 and up to 10, such as 2 or 1.5."
+msgstr "أدخل مضاعفاً أكبر من 1 وحتى 10، مثل 2 أو 1.5."
+
 #: app/components/loyalty/tiers-panel.tsx:34
 msgid "Enter a multiplier from 1 to 5, such as 1.5."
 msgstr "أدخل مضاعِفًا من 1 إلى 5، مثل 1.5."
@@ -8952,6 +9004,7 @@ msgstr "أدخل مضاعِفًا من 1 إلى 5، مثل 1.5."
 msgid "Enter a name"
 msgstr "أدخل اسمًا"
 
+#: app/components/loyalty/promotions-panel.tsx:392
 #: app/components/loyalty/rewards-panel.tsx:447
 msgid "Enter a name of 1 to 80 characters."
 msgstr "أدخل اسماً من 1 إلى 80 حرفاً."
@@ -8998,7 +9051,15 @@ msgstr "أدخل عنوان الشارع"
 msgid "Enter a valid email address."
 msgstr "أدخل عنوان بريد إلكتروني صالحًا."
 
-#: app/components/loyalty/loyalty-page.tsx:93
+#: app/components/loyalty/promotions-panel.tsx:400
+msgid "Enter a valid end that is after the start."
+msgstr "أدخل نهاية صحيحة بعد البداية."
+
+#: app/components/loyalty/promotions-panel.tsx:399
+msgid "Enter a valid start date and time."
+msgstr "أدخل تاريخ ووقت بداية صحيحين."
+
+#: app/components/loyalty/loyalty-page.tsx:94
 msgid "Enter a whole number from 0 to 100000."
 msgstr "أدخل عدداً صحيحاً من 0 إلى 100000."
 
@@ -9010,11 +9071,19 @@ msgstr "أدخل عددًا صحيحًا من 0 إلى 90."
 msgid "Enter a whole number from 1 to {LOYALTY_MAX_BALANCE}."
 msgstr "أدخل عدداً صحيحاً من 1 إلى {LOYALTY_MAX_BALANCE}."
 
-#: app/components/loyalty/loyalty-page.tsx:88
+#: app/components/loyalty/promotions-panel.tsx:401
+msgid "Enter a whole number from 1 to {LOYALTY_MAX_RULE_POINTS}."
+msgstr "أدخل عدداً صحيحاً من 1 إلى {LOYALTY_MAX_RULE_POINTS}."
+
+#: app/components/loyalty/promotions-panel.tsx:397
+msgid "Enter a whole number from 1 to {LOYALTY_PROMOTION_MAX_FLAT_POINTS}."
+msgstr "أدخل عدداً صحيحاً من 1 إلى {LOYALTY_PROMOTION_MAX_FLAT_POINTS}."
+
+#: app/components/loyalty/loyalty-page.tsx:89
 msgid "Enter a whole number from 1 to 100000."
 msgstr "أدخل عدداً صحيحاً من 1 إلى 100000."
 
-#: app/components/loyalty/loyalty-page.tsx:89
+#: app/components/loyalty/loyalty-page.tsx:90
 msgid "Enter a whole number of at least 1."
 msgstr "أدخل عدداً صحيحاً لا يقل عن 1."
 
@@ -9035,7 +9104,7 @@ msgstr "أدخل عدداً صحيحاً من النقاط بين 0 و100000."
 msgid "Enter a whole number of points. Each tier needs its own number."
 msgstr "أدخل عددًا صحيحًا من النقاط. لكل مستوى رقمه الخاص."
 
-#: app/components/loyalty/loyalty-page.tsx:91
+#: app/components/loyalty/loyalty-page.tsx:92
 msgid "Enter a whole number, 0 or more."
 msgstr "أدخل عدداً صحيحاً، 0 أو أكثر."
 
@@ -9454,7 +9523,7 @@ msgstr "التجارب"
 msgid "Expiration Date"
 msgstr "تاريخ انتهاء الصلاحية"
 
-#: app/components/loyalty/loyalty-messages.ts:46
+#: app/components/loyalty/loyalty-messages.ts:48
 #: app/components/settings/cards/sessions-card.tsx:195
 #: app/components/settings/cards/sessions-card.tsx:253
 #: app/components/staff/announcements/announcements-page.tsx:93
@@ -9552,6 +9621,10 @@ msgstr "تم تصدير {count} صفًا."
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:258
 msgid "Exported {exportedCount} people."
 msgstr "تم تصدير {exportedCount} شخصًا."
+
+#: app/components/loyalty/promotions-panel.tsx:529
+msgid "Extra {unitName} on top of what a purchase or visit earns. Up to {LOYALTY_MAX_PROMOTIONS} promotions. Past awards never change."
+msgstr "{unitName} إضافية فوق ما تكسبه عملية الشراء أو الزيارة. حتى {LOYALTY_MAX_PROMOTIONS} عرضاً. المكافآت السابقة لا تتغير أبداً."
 
 #: app/components/media-library/photo-studio-dialog.tsx:737
 msgid "Extra direction (optional)"
@@ -9919,7 +9992,8 @@ msgstr "خمس مهام للأسبوع الأول: تأكيد بيانات ال�
 msgid "Fix before publishing"
 msgstr "أصلح قبل النشر"
 
-#: app/components/loyalty/loyalty-page.tsx:275
+#: app/components/loyalty/loyalty-page.tsx:276
+#: app/components/loyalty/promotions-panel.tsx:440
 #: app/components/loyalty/referrals-panel.tsx:115
 #: app/components/loyalty/rewards-panel.tsx:470
 #: app/components/loyalty/tiers-panel.tsx:176
@@ -9962,6 +10036,10 @@ msgstr "تمييز الورديات الطويلة للمراجعة"
 #: app/components/staff/labor-core-rules.tsx:313
 msgid "Flag shifts longer than"
 msgstr "تعليم الورديات الأطول من"
+
+#: app/components/loyalty/promotions-panel.tsx:554
+msgid "Flat bonus"
+msgstr "مكافأة ثابتة"
 
 #: app/routes/_app+/$orgSlug_+/media.tsx:2733
 msgid "Flip horizontally"
@@ -10017,11 +10095,11 @@ msgstr "لمطبعة (مع هامش القص)"
 msgid "For a shift that was never punched, or a punch that went missing. It is marked as added by a manager."
 msgstr "لوردية لم تُسجَّل أبدًا أو تسجيل مفقود. تُعلَّم على أنها أضافها مدير."
 
-#: app/components/loyalty/loyalty-page.tsx:385
+#: app/components/loyalty/loyalty-page.tsx:386
 msgid "For every (smallest unit)"
 msgstr "لكل (أصغر وحدة)"
 
-#: app/components/loyalty/loyalty-page.tsx:386
+#: app/components/loyalty/loyalty-page.tsx:387
 msgid "For example 100 cents is 1.00."
 msgstr "مثلاً 100 سنت تساوي 1.00."
 
@@ -10316,9 +10394,21 @@ msgstr "اجعل وكيلك يرد على المكالمات"
 msgid "Give away {when}"
 msgstr "التخلي عن {when}"
 
-#: app/components/loyalty/loyalty-page.tsx:314
+#: app/components/loyalty/loyalty-page.tsx:315
 msgid "Give customers points and see their balances. Balances stay in your customer data region."
 msgstr "امنح العملاء نقاطًا واطّلع على أرصدتهم. تبقى الأرصدة في منطقة بيانات عملائك."
+
+#: app/components/loyalty/promotions-panel.tsx:196
+#~ msgid "Give extra {unitName} for a limited time: a multiplier on what a purchase or visit earns, or a flat bonus. The bonus appears as its own line in the customer's history. When several promotions are running, the one with the largest bonus applies; they never add up. A promotion works from the {unitName} an event earned (after the tier multiplier) and never changes the welcome bonus, referral bonuses or manual changes. Example: a flat +50 next to a 2x does not add up; whichever gives more for that event applies. Times use your browser's time zone ({zone})."
+#~ msgstr "امنح {unitName} إضافية لفترة محدودة: مضاعف لما تكسبه عملية الشراء أو الزيارة، أو مكافأة ثابتة. تظهر المكافأة في سطر مستقل في سجل العميل. عند تشغيل عدة عروض يُطبَّق العرض ذو المكافأة الأكبر فقط، ولا تُجمع العروض. يعمل العرض على {unitName} التي كسبتها العملية (بعد مضاعف المستوى) ولا يغيّر مكافأة الترحيب أو مكافآت الدعوة أو التعديلات اليدوية. مثال: مكافأة ثابتة +50 بجانب مضاعف 2x لا تُجمعان؛ يُطبَّق الأكبر لتلك العملية. تستخدم الأوقات المنطقة الزمنية لمتصفحك ({zone})."
+
+#: app/components/loyalty/promotions-panel.tsx:214
+msgid "Give extra {unitName} for a limited time: a multiplier on what a purchase or visit earns, or a flat bonus. The bonus appears as its own line in the customer's history. When several promotions are running, the one with the largest bonus applies; they never add up. A promotion works from the {unitName} an event earned (after the tier multiplier) and never changes the welcome bonus, referral bonuses or manual changes. Example: a flat +50 next to a 2x does not add up; whichever gives more for that event applies. Times use your browser's time zone."
+msgstr "امنح {unitName} إضافية لفترة محدودة: مضاعف لما تكسبه عملية الشراء أو الزيارة، أو مكافأة ثابتة. تظهر المكافأة في سطر مستقل في سجل العميل. عند تشغيل عدة عروض يُطبَّق العرض ذو المكافأة الأكبر فقط، ولا تُجمع العروض. يعمل العرض على {unitName} التي كسبتها العملية (بعد مضاعف المستوى) ولا يغيّر مكافأة الترحيب أو مكافآت الدعوة أو التعديلات اليدوية. مثال: مكافأة ثابتة +50 بجانب مضاعف 2x لا تُجمعان؛ يُطبَّق الأكبر لتلك العملية. تستخدم الأوقات المنطقة الزمنية لمتصفحك."
+
+#: app/components/loyalty/promotions-panel.tsx:186
+#~ msgid "Give extra {unitName} for a limited time: a multiplier on what a purchase or visit earns, or a flat bonus. The bonus appears as its own line in the customer's history. When several promotions are running, the one with the largest bonus applies; they never add up. A promotion works from the {unitName} an event earned (after the tier multiplier) and never changes the welcome bonus, referral bonuses or manual changes. Times use your browser's time zone."
+#~ msgstr "امنح {unitName} إضافية لفترة محدودة: مضاعف لما تكسبه عملية الشراء أو الزيارة، أو مكافأة ثابتة. تظهر المكافأة في سطر مستقل في سجل العميل. عند تشغيل عدة عروض يُطبَّق العرض ذو المكافأة الأكبر فقط، ولا تُجمع العروض. يعمل العرض على {unitName} التي كسبتها العملية (بعد مضاعف المستوى) ولا يغيّر مكافأة الترحيب أو مكافآت الدعوة أو التعديلات اليدوية. تستخدم الأوقات المنطقة الزمنية لمتصفحك."
 
 #: app/components/app-sidebar.tsx:175
 #: app/components/app-sidebar.tsx:673
@@ -10351,7 +10441,7 @@ msgstr "أدخل اسمًا للقالب لا يزيد عن 80 حرفًا."
 msgid "Give the template a name."
 msgstr "أعطِ القالب اسمًا."
 
-#: app/components/loyalty/loyalty-page.tsx:840
+#: app/components/loyalty/loyalty-page.tsx:847
 msgid "Give the welcome bonus ({welcomePoints})"
 msgstr "منح مكافأة الترحيب ({welcomePoints})"
 
@@ -10591,7 +10681,7 @@ msgstr "البطاقة الصحية"
 msgid "Height in pixels"
 msgstr "الارتفاع بالبكسل"
 
-#: app/components/loyalty/loyalty-messages.ts:51
+#: app/components/loyalty/loyalty-messages.ts:54
 msgid "Held"
 msgstr "محجوزة"
 
@@ -10787,12 +10877,12 @@ msgstr "جارٍ التوظيف…"
 
 #: app/components/billing/past-due-card.tsx:166
 #: app/components/hiring/candidate-sheet.tsx:361
-#: app/components/loyalty/loyalty-page.tsx:583
+#: app/components/loyalty/loyalty-page.tsx:590
 #: app/components/staff/timesheets/card-history.tsx:133
 msgid "History"
 msgstr "السجل"
 
-#: app/components/loyalty/loyalty-page.tsx:877
+#: app/components/loyalty/loyalty-page.tsx:884
 msgid "History could not be loaded."
 msgstr "تعذّر تحميل السجل."
 
@@ -10998,7 +11088,7 @@ msgstr "عدد مرات تسجيل الحضور في الوقت المحدد ل�
 msgid "How people sign in"
 msgstr "طريقة تسجيل الدخول"
 
-#: app/components/loyalty/loyalty-page.tsx:358
+#: app/components/loyalty/loyalty-page.tsx:359
 msgid "How points are earned"
 msgstr "طريقة كسب النقاط"
 
@@ -12428,6 +12518,7 @@ msgid "Listening"
 msgstr "يستمع"
 
 #: app/components/hiring/job-labels.ts:50
+#: app/components/loyalty/promotions-panel.tsx:190
 #: app/components/website/domain/site-domains-card.tsx:129
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:624
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:911
@@ -12760,7 +12851,7 @@ msgstr "تقييم منخفض"
 msgid "Low ratings"
 msgstr "التقييمات المنخفضة"
 
-#: app/components/loyalty/loyalty-page.tsx:312
+#: app/components/loyalty/loyalty-page.tsx:313
 #: app/routes/_app+/$orgSlug_+/customers.tsx:588
 msgid "Loyalty"
 msgstr "الولاء"
@@ -13338,7 +13429,7 @@ msgstr "ترحيل وسائط المؤسسة الحالية بعد الحفظ"
 msgid "Minimal"
 msgstr "بسيط"
 
-#: app/components/loyalty/loyalty-page.tsx:409
+#: app/components/loyalty/loyalty-page.tsx:410
 msgid "Minimum spend (smallest unit)"
 msgstr "الحد الأدنى للإنفاق (أصغر وحدة)"
 
@@ -13503,6 +13594,10 @@ msgstr "المزيد من إجراءات الجدول"
 msgid "More team actions"
 msgstr "مزيد من إجراءات الفريق"
 
+#: app/components/loyalty/promotions-panel.tsx:599
+msgid "Most {unitName} per event"
+msgstr "أقصى {unitName} لكل عملية"
+
 #: app/components/staff/hour-limits-section.tsx:129
 #: app/components/staff/labor-core-rules.tsx:486
 msgid "Most hours in a day"
@@ -13595,6 +13690,11 @@ msgstr "المصادقة متعددة العوامل"
 msgid "Multiple choice"
 msgstr "اختيار متعدد"
 
+#: app/components/loyalty/promotions-panel.tsx:553
+#: app/components/loyalty/promotions-panel.tsx:561
+msgid "Multiplier"
+msgstr "المضاعف"
+
 #: app/components/phone-agent/test-call-phone.tsx:233
 msgid "Mute"
 msgstr "كتم الصوت"
@@ -13627,7 +13727,8 @@ msgstr "طلبات الدعم الخاصة بي"
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:480
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:312
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
-#: app/components/loyalty/loyalty-page.tsx:543
+#: app/components/loyalty/loyalty-page.tsx:550
+#: app/components/loyalty/promotions-panel.tsx:538
 #: app/components/loyalty/rewards-panel.tsx:527
 #: app/components/settings/cards/organization/email-sending-card.tsx:321
 #: app/components/settings/cards/organization/general-settings-card.tsx:89
@@ -13661,7 +13762,7 @@ msgstr "الاسم"
 msgid "Name (only you see it)"
 msgstr "الاسم (تراه أنت فقط)"
 
-#: app/components/loyalty/loyalty-page.tsx:342
+#: app/components/loyalty/loyalty-page.tsx:343
 msgid "Name for the currency"
 msgstr "اسم العملة"
 
@@ -13979,7 +14080,7 @@ msgstr "يتوفر قالب أحدث"
 
 #: app/components/hiring/job-editor.tsx:417
 #: app/components/kiosk/kiosk-screens.tsx:276
-#: app/components/loyalty/loyalty-page.tsx:615
+#: app/components/loyalty/loyalty-page.tsx:622
 #: app/components/website/create-page-dialog.tsx:131
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:518
 msgid "Next"
@@ -14160,7 +14261,7 @@ msgstr "لا توجد شهادات بعد"
 msgid "No changes recorded yet."
 msgstr "لم تُسجَّل أي تغييرات بعد."
 
-#: app/components/loyalty/loyalty-page.tsx:883
+#: app/components/loyalty/loyalty-page.tsx:890
 msgid "No changes yet."
 msgstr "لا توجد تغييرات بعد."
 
@@ -14225,7 +14326,7 @@ msgstr "بدون قسيمة"
 msgid "No custom roles created yet."
 msgstr "لم يتم إنشاء أدوار مخصصة بعد."
 
-#: app/components/loyalty/loyalty-page.tsx:529
+#: app/components/loyalty/loyalty-page.tsx:536
 msgid "No customers found"
 msgstr "لم يتم العثور على عملاء"
 
@@ -14268,6 +14369,10 @@ msgstr "لا يوجد بريد إلكتروني مسجّل، لذا لم يُر�
 #: app/components/note/emoji-list.tsx:34
 msgid "No emojis found"
 msgstr "لم يتم العثور على رموز تعبيرية"
+
+#: app/components/loyalty/promotions-panel.tsx:295
+msgid "No end"
+msgstr "بلا نهاية"
 
 #: app/routes/mock-payments+/dashboard.tsx:145
 msgid "No events yet."
@@ -14612,6 +14717,10 @@ msgstr "لا توجد طلبات طباعة بعد"
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:90
 msgid "No prints yet"
 msgstr "لا توجد مطبوعات بعد"
+
+#: app/components/loyalty/promotions-panel.tsx:240
+msgid "No promotions yet."
+msgstr "لا توجد عروض بعد."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:702
 msgid "No pronunciations yet."
@@ -15359,6 +15468,10 @@ msgstr "إشعارات عندما يعلق شخص ما على ملاحظاتك"
 msgid "Notifications when you are mentioned in a comment"
 msgstr "إشعارات عندما يتم ذكرك في تعليق"
 
+#: app/components/loyalty/promotions-panel.tsx:291
+msgid "Now"
+msgstr "الآن"
+
 #: app/components/website/domain/site-domains-card.tsx:38
 msgid "Now: {list}"
 msgstr "الحالي: {list}"
@@ -15395,6 +15508,7 @@ msgstr "من {sourceName}"
 msgid "of {totalUsers} people"
 msgstr "من {totalUsers} شخص"
 
+#: app/components/loyalty/promotions-panel.tsx:193
 #: app/components/phone-agent/settings-nav.tsx:82
 #: app/components/settings/cards/organization/consent-banner-card.tsx:128
 msgid "Off"
@@ -15429,7 +15543,7 @@ msgstr "المسار القديم (المصدر)"
 msgid "Old URL (Source)"
 msgstr "عنوان URL القديم (المصدر)"
 
-#: app/components/loyalty/loyalty-page.tsx:337
+#: app/components/loyalty/loyalty-page.tsx:338
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:361
 msgid "On"
 msgstr "تشغيل"
@@ -16354,7 +16468,7 @@ msgstr "الملكية: {ownership}"
 msgid "Page"
 msgstr "صفحة"
 
-#: app/components/loyalty/loyalty-page.tsx:605
+#: app/components/loyalty/loyalty-page.tsx:612
 msgid "Page {page} of {lastPage}"
 msgstr "الصفحة {page} من {lastPage}"
 
@@ -16581,7 +16695,8 @@ msgstr "إيقاف مؤقت"
 msgid "paused"
 msgstr "متوقف مؤقتاً"
 
-#: app/components/loyalty/loyalty-page.tsx:336
+#: app/components/loyalty/loyalty-page.tsx:337
+#: app/components/loyalty/promotions-panel.tsx:613
 #: app/components/phone-agent/phone-number-dialogs.tsx:136
 #: app/components/reports/report-schedules-screen.tsx:376
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:61
@@ -16811,7 +16926,7 @@ msgstr "شهرياً"
 msgid "Per month"
 msgstr "في الشهر"
 
-#: app/components/loyalty/loyalty-page.tsx:366
+#: app/components/loyalty/loyalty-page.tsx:367
 msgid "Per visit (once a day)"
 msgstr "لكل زيارة (مرة في اليوم)"
 
@@ -16889,7 +17004,7 @@ msgid "Personal invite link"
 msgstr "رابط الدعوة الشخصي"
 
 #: app/components/hiring/candidate-parts.tsx:70
-#: app/components/loyalty/loyalty-page.tsx:546
+#: app/components/loyalty/loyalty-page.tsx:553
 #: app/components/staff/details-tab.tsx:208
 #: app/components/staff/review-rows.tsx:96
 #: app/components/staff/review-rows.tsx:104
@@ -17380,11 +17495,11 @@ msgstr "PNG، حتى 5 ميجابايت. يُستخدم كشعار وأيقون�
 msgid "Point your own domain at Sites with a CNAME record. SSL is provisioned automatically when Cloudflare for SaaS is configured."
 msgstr "وجّه نطاقك الخاص إلى Sites باستخدام سجل CNAME. يتم توفير SSL تلقائياً عند تكوين Cloudflare for SaaS."
 
-#: app/components/loyalty/loyalty-page.tsx:306
+#: app/components/loyalty/loyalty-page.tsx:307
 msgid "points"
 msgstr "نقاط"
 
-#: app/components/loyalty/loyalty-page.tsx:347
+#: app/components/loyalty/loyalty-page.tsx:348
 msgid "Points"
 msgstr "النقاط"
 
@@ -17392,7 +17507,7 @@ msgstr "النقاط"
 msgid "Points are on hold for this reward."
 msgstr "تم حجز النقاط لهذه المكافأة."
 
-#: app/components/loyalty/loyalty-page.tsx:373
+#: app/components/loyalty/loyalty-page.tsx:374
 msgid "Points earned"
 msgstr "النقاط المكتسبة"
 
@@ -17400,11 +17515,11 @@ msgstr "النقاط المكتسبة"
 msgid "Points elsewhere"
 msgstr "يشير إلى جهة أخرى"
 
-#: app/components/loyalty/loyalty-page.tsx:447
+#: app/components/loyalty/loyalty-page.tsx:448
 msgid "Points from purchases arrive only when your business connects a source of events. Until then, add points by hand."
 msgstr "تصل نقاط المشتريات فقط عندما يربط نشاطك التجاري مصدراً للأحداث. وإلى ذلك الحين، أضف النقاط يدوياً."
 
-#: app/components/loyalty/loyalty-page.tsx:815
+#: app/components/loyalty/loyalty-page.tsx:822
 msgid "Points to add or remove"
 msgstr "النقاط المراد إضافتها أو إزالتها"
 
@@ -17586,6 +17701,10 @@ msgstr "اضغط {key}"
 msgid "Press 0 to reach staff"
 msgstr "اضغط 0 للتحدث مع الموظفين"
 
+#: app/components/loyalty/promotions-panel.tsx:623
+msgid "Press Confirm delete to remove {promotionLabel}."
+msgstr "اضغط تأكيد الحذف لإزالة {promotionLabel}."
+
 #: app/components/phone-agent/voice-picker.tsx:358
 msgid "Press play to hear each voice read your greeting, then pick the one you like."
 msgstr "اضغط تشغيل لتسمع كل صوت يقرأ تحيتك، ثم اختر الصوت الذي يعجبك."
@@ -17616,7 +17735,7 @@ msgstr "معاينة"
 msgid "Preview of the first days"
 msgstr "معاينة الأيام الأولى"
 
-#: app/components/loyalty/loyalty-page.tsx:602
+#: app/components/loyalty/loyalty-page.tsx:609
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:507
 msgid "Previous"
 msgstr "السابق"
@@ -17810,11 +17929,11 @@ msgstr "اكتمل الملف الشخصي (الاسم/البريد)"
 msgid "Profile Settings"
 msgstr "إعدادات الملف الشخصي"
 
-#: app/components/loyalty/loyalty-page.tsx:329
+#: app/components/loyalty/loyalty-page.tsx:330
 msgid "Program"
 msgstr "البرنامج"
 
-#: app/components/loyalty/loyalty-page.tsx:298
+#: app/components/loyalty/loyalty-page.tsx:299
 msgid "Program saved."
 msgstr "تم حفظ البرنامج."
 
@@ -17827,8 +17946,30 @@ msgid "Project management"
 msgstr "إدارة المشاريع"
 
 #: app/components/loyalty/loyalty-messages.ts:12
+#: app/components/loyalty/promotions-panel.tsx:247
 msgid "Promotion"
 msgstr "ترويج"
+
+#: app/components/loyalty/loyalty-messages.ts:50
+msgid "Promotion bonus"
+msgstr "مكافأة العرض"
+
+#: app/components/loyalty/promotions-panel.tsx:507
+msgid "Promotion deleted."
+msgstr "تم حذف العرض."
+
+#: app/components/loyalty/promotions-panel.tsx:471
+msgid "Promotion saved."
+msgstr "تم حفظ العرض."
+
+#: app/components/loyalty/promotions-panel.tsx:197
+#: app/components/loyalty/promotions-panel.tsx:201
+msgid "Promotions"
+msgstr "العروض"
+
+#: app/components/loyalty/promotions-panel.tsx:230
+msgid "Promotions could not be loaded."
+msgstr "تعذّر تحميل العروض."
 
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:427
 #: app/components/phone-agent/flow-editor/node-inspector.tsx:570
@@ -18184,7 +18325,7 @@ msgstr "قراءة تفاصيل الصفحة"
 msgid "Ready"
 msgstr "جاهز"
 
-#: app/components/loyalty/loyalty-page.tsx:823
+#: app/components/loyalty/loyalty-page.tsx:830
 #: app/components/staff/positions-tab.tsx:848
 #: app/components/staff/timesheets/reason-field.tsx:36
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.rehire.tsx:96
@@ -18217,8 +18358,8 @@ msgstr "الأخيرة"
 msgid "Recent campaigns"
 msgstr "الحملات الأخيرة"
 
-#: app/components/loyalty/loyalty-page.tsx:869
-#: app/components/loyalty/loyalty-page.tsx:873
+#: app/components/loyalty/loyalty-page.tsx:876
+#: app/components/loyalty/loyalty-page.tsx:880
 msgid "Recent changes"
 msgstr "التغييرات الأخيرة"
 
@@ -18390,7 +18531,7 @@ msgstr "سجل عمليات إعادة التوجيه وأخطاء 404"
 msgid "Redirects to {primary}"
 msgstr "يُحوَّل إلى {primary}"
 
-#: app/components/loyalty/loyalty-messages.ts:47
+#: app/components/loyalty/loyalty-messages.ts:49
 msgid "Referral bonus"
 msgstr "مكافأة الدعوة"
 
@@ -19336,11 +19477,11 @@ msgstr "جاري الإلغاء..."
 msgid "Reward"
 msgstr "المكافأة"
 
-#: app/components/loyalty/loyalty-messages.ts:44
+#: app/components/loyalty/loyalty-messages.ts:46
 msgid "Reward (held)"
 msgstr "مكافأة (محجوزة)"
 
-#: app/components/loyalty/loyalty-messages.ts:45
+#: app/components/loyalty/loyalty-messages.ts:47
 msgid "Reward cancelled"
 msgstr "تم إلغاء المكافأة"
 
@@ -19632,7 +19773,7 @@ msgstr "المملكة العربية السعودية (KSA)"
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/components/chat/chat-message.tsx:222
 #: app/components/dashboard/dashboard-options-menu.tsx:153
-#: app/components/loyalty/loyalty-page.tsx:455
+#: app/components/loyalty/loyalty-page.tsx:456
 #: app/components/note/comment-input.tsx:192
 #: app/components/organization-members.tsx:134
 #: app/components/save-bar.tsx:346
@@ -19708,7 +19849,7 @@ msgstr "حفظ البطاقة"
 msgid "Save card for later charges"
 msgstr "حفظ البطاقة للمعاملات اللاحقة"
 
-#: app/components/loyalty/loyalty-page.tsx:848
+#: app/components/loyalty/loyalty-page.tsx:855
 msgid "Save change"
 msgstr "حفظ التغيير"
 
@@ -19768,6 +19909,10 @@ msgstr "احفظ أولًا لتظهر تغييراتك في البروفة قب
 #: app/components/settings/cards/organization/shop-card.tsx:329
 #~ msgid "Save product"
 #~ msgstr "حفظ المنتج"
+
+#: app/components/loyalty/promotions-panel.tsx:658
+msgid "Save promotion"
+msgstr "حفظ العرض"
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/knowledge.tsx:859
 #~ msgid "Save pronunciations and key terms"
@@ -20061,6 +20206,7 @@ msgstr "الجدول: نُشر أسبوع"
 
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:7
 #: app/components/hiring/applicant-labels.ts:40
+#: app/components/loyalty/promotions-panel.tsx:191
 #: app/components/social/social-labels.ts:23
 #: app/components/staff/announcements/announcements-page.tsx:92
 msgid "Scheduled"
@@ -20108,7 +20254,7 @@ msgid "Seamless white backdrop, soft even light"
 msgstr "خلفية بيضاء سلسة وإضاءة ناعمة متساوية"
 
 #: app/components/app-sidebar.tsx:232
-#: app/components/loyalty/loyalty-page.tsx:512
+#: app/components/loyalty/loyalty-page.tsx:519
 #: app/components/website/domain/buy-card.tsx:317
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:305
 msgid "Search"
@@ -20134,7 +20280,7 @@ msgstr "البحث بالاسم"
 msgid "Search by name or email..."
 msgstr "البحث بالاسم أو البريد الإلكتروني..."
 
-#: app/components/loyalty/loyalty-page.tsx:506
+#: app/components/loyalty/loyalty-page.tsx:513
 msgid "Search by name or phone"
 msgstr "ابحث بالاسم أو الهاتف"
 
@@ -20158,7 +20304,7 @@ msgstr "Search Console غير مرتبط."
 msgid "Search Console reported warnings for your sitemap."
 msgstr "أبلغ Search Console عن تحذيرات في خريطة موقعك."
 
-#: app/components/loyalty/loyalty-page.tsx:505
+#: app/components/loyalty/loyalty-page.tsx:512
 msgid "Search customers"
 msgstr "البحث عن العملاء"
 
@@ -21811,11 +21957,11 @@ msgstr "طلب توظيف دائم"
 msgid "Star"
 msgstr "تمييز بنجمة"
 
-#: app/components/loyalty/loyalty-page.tsx:306
+#: app/components/loyalty/loyalty-page.tsx:307
 msgid "stars"
 msgstr "نجوم"
 
-#: app/components/loyalty/loyalty-page.tsx:348
+#: app/components/loyalty/loyalty-page.tsx:349
 msgid "Stars"
 msgstr "النجوم"
 
@@ -21948,9 +22094,14 @@ msgstr "نقطة البداية"
 msgid "Starting…"
 msgstr "جارٍ البدء…"
 
+#: app/components/loyalty/promotions-panel.tsx:582
 #: app/components/staff/schedule/shift-editor-sheet.tsx:465
 msgid "Starts"
 msgstr "تبدأ"
+
+#: app/components/loyalty/promotions-panel.tsx:582
+msgid "Starts ({zone})"
+msgstr "البداية ({zone})"
 
 #: app/components/staff/positions-tab.tsx:266
 msgid "Starts {startedOn}"
@@ -21978,6 +22129,8 @@ msgstr "Station"
 msgid "Stats"
 msgstr "الإحصائيات"
 
+#: app/components/loyalty/promotions-panel.tsx:256
+#: app/components/loyalty/promotions-panel.tsx:607
 #: app/components/loyalty/rewards-panel.tsx:275
 #: app/components/loyalty/rewards-panel.tsx:551
 #: app/components/reports/report-schedules-screen.tsx:321
@@ -23014,6 +23167,10 @@ msgstr "هذا المنصب مؤرشف. اختر منصبًا آخر."
 msgid "That position no longer exists. Pick another."
 msgstr "هذا المنصب لم يعد موجودًا. اختر منصبًا آخر."
 
+#: app/components/loyalty/loyalty-messages.ts:38
+msgid "That promotion no longer exists."
+msgstr "هذا العرض لم يعد موجوداً."
+
 #: app/utils/staffing/timesheet-errors.ts:35
 msgid "That range has too many cards. Narrow the filters."
 msgstr "هذا النطاق فيه بطاقات كثيرة جدًا. ضيّق عوامل التصفية."
@@ -23244,8 +23401,8 @@ msgstr "تعذّر إنشاء النسخة الاحتياطية. فعّل ميز
 msgid "The banner is switched off for this site by the platform; tags load as they did before."
 msgstr "أوقفت المنصة الشريط لهذا الموقع؛ وتُحمَّل العلامات كما كانت من قبل."
 
-#: app/components/loyalty/loyalty-page.tsx:757
-#: app/components/loyalty/loyalty-page.tsx:770
+#: app/components/loyalty/loyalty-page.tsx:764
+#: app/components/loyalty/loyalty-page.tsx:777
 msgid "The bonus could not be given. Try again."
 msgstr "تعذر منح المكافأة. حاول مرة أخرى."
 
@@ -23297,8 +23454,8 @@ msgstr "تم رفض البطاقة. حدّث طريقة الدفع ثم حاول
 msgid "The catalog is full. Archived rewards still count toward the limit."
 msgstr "الكتالوج ممتلئ. المكافآت المؤرشفة ما زالت تُحتسب ضمن الحد."
 
-#: app/components/loyalty/loyalty-page.tsx:725
-#: app/components/loyalty/loyalty-page.tsx:737
+#: app/components/loyalty/loyalty-page.tsx:732
+#: app/components/loyalty/loyalty-page.tsx:744
 msgid "The change could not be saved. Try again."
 msgstr "تعذّر حفظ التغيير. حاول مرة أخرى."
 
@@ -23759,11 +23916,11 @@ msgstr "السعر مرتفع جدًا بالنسبة لنا"
 msgid "The print file could not be made. Try again shortly."
 msgstr "تعذّر إنشاء ملف الطباعة. حاول مرة أخرى بعد قليل."
 
-#: app/components/loyalty/loyalty-page.tsx:194
+#: app/components/loyalty/loyalty-page.tsx:195
 msgid "The program could not be loaded."
 msgstr "تعذّر تحميل البرنامج."
 
-#: app/components/loyalty/loyalty-page.tsx:300
+#: app/components/loyalty/loyalty-page.tsx:301
 msgid "The program could not be saved. Try again."
 msgstr "تعذّر حفظ البرنامج. حاول مرة أخرى."
 
@@ -23775,9 +23932,23 @@ msgstr "البرنامج متوقف مؤقتاً، لذا لا يمكن حجز �
 msgid "The program is paused. Turn it on before changing balances."
 msgstr "البرنامج متوقف مؤقتًا. شغّله قبل تغيير الأرصدة."
 
-#: app/components/loyalty/loyalty-page.tsx:808
+#: app/components/loyalty/loyalty-page.tsx:815
 msgid "The program is paused. Turn it on to change balances."
 msgstr "البرنامج متوقف مؤقتًا. شغّله لتغيير الأرصدة."
+
+#: app/components/loyalty/promotions-panel.tsx:501
+#: app/components/loyalty/promotions-panel.tsx:511
+msgid "The promotion could not be deleted. Try again."
+msgstr "تعذّر حذف العرض. حاول مرة أخرى."
+
+#: app/components/loyalty/promotions-panel.tsx:464
+#: app/components/loyalty/promotions-panel.tsx:475
+msgid "The promotion could not be saved. Try again."
+msgstr "تعذّر حفظ العرض. حاول مرة أخرى."
+
+#: app/components/loyalty/loyalty-messages.ts:39
+msgid "The promotion list is full. Delete one you no longer need first."
+msgstr "قائمة العروض ممتلئة. احذف عرضاً لم تعد بحاجة إليه أولاً."
 
 #: app/components/print/print-order-labels.ts:50
 msgid "The QR codes could not be checked right now. Try again in a minute."
@@ -24423,7 +24594,7 @@ msgid "this customer"
 msgstr "هذا العميل"
 
 #: app/components/loyalty/loyalty-messages.ts:25
-#: app/components/loyalty/loyalty-page.tsx:763
+#: app/components/loyalty/loyalty-page.tsx:770
 msgid "This customer already received the welcome bonus."
 msgstr "حصل هذا العميل على مكافأة الترحيب بالفعل."
 
@@ -24780,6 +24951,10 @@ msgstr "هذه المطبوعة تصميم جاهز: تُطبع تمامًا ك�
 msgid "This print or size cannot be shipped right now."
 msgstr "لا يمكن شحن هذه المطبوعة أو هذا المقاس الآن."
 
+#: app/components/loyalty/promotions-panel.tsx:481
+msgid "this promotion"
+msgstr "هذا العرض"
+
 #: app/utils/kiosk/kiosk-messages.ts:101
 msgid "This punch could not be saved. Ask a manager to add it."
 msgstr "تعذّر حفظ هذه البصمة. اطلب من مدير إضافتها."
@@ -25006,7 +25181,7 @@ msgstr "سلسلة الردود"
 msgid "Three"
 msgstr "ثلاثة"
 
-#: app/components/loyalty/loyalty-page.tsx:397
+#: app/components/loyalty/loyalty-page.tsx:398
 msgid "Three letters, such as USD."
 msgstr "ثلاثة أحرف، مثل USD."
 
@@ -25014,7 +25189,7 @@ msgstr "ثلاثة أحرف، مثل USD."
 msgid "Thursday"
 msgstr "الخميس"
 
-#: app/components/loyalty/loyalty-page.tsx:549
+#: app/components/loyalty/loyalty-page.tsx:556
 msgid "Tier"
 msgstr "المستوى"
 
@@ -25026,7 +25201,7 @@ msgstr "المستوى {position}"
 msgid "Tier {position} name"
 msgstr "اسم المستوى {position}"
 
-#: app/components/loyalty/loyalty-page.tsx:789
+#: app/components/loyalty/loyalty-page.tsx:796
 msgid "Tier: {currentTier}."
 msgstr "المستوى: {currentTier}."
 
@@ -25169,7 +25344,7 @@ msgstr "تتبّع الوقت متوقف في مكان العمل هذا."
 msgid "Time zone"
 msgstr "المنطقة الزمنية"
 
-#: app/components/loyalty/loyalty-page.tsx:421
+#: app/components/loyalty/loyalty-page.tsx:422
 msgid "Time zone for a visit day"
 msgstr "المنطقة الزمنية ليوم الزيارة"
 
@@ -25641,8 +25816,9 @@ msgstr "جرّب تعديل البحث أو الفلتر."
 #: app/components/chat/chat-view.tsx:680
 #: app/components/hiring/applicants-page.tsx:406
 #: app/components/hiring/candidate-sheet.tsx:113
-#: app/components/loyalty/loyalty-page.tsx:466
-#: app/components/loyalty/loyalty-page.tsx:523
+#: app/components/loyalty/loyalty-page.tsx:467
+#: app/components/loyalty/loyalty-page.tsx:530
+#: app/components/loyalty/promotions-panel.tsx:232
 #: app/components/loyalty/referrals-panel.tsx:243
 #: app/components/loyalty/rewards-panel.tsx:252
 #: app/components/loyalty/tiers-panel.tsx:382
@@ -25830,6 +26006,7 @@ msgstr "المصادقة الثنائية مفعّلة حالياً. تعطيل�
 
 #: app/components/hiring/job-editor.tsx:612
 #: app/components/hiring/job-summary.tsx:41
+#: app/components/loyalty/promotions-panel.tsx:545
 #: app/components/my-schedule/time-off-sheet.tsx:153
 #: app/components/settings/cards/organization/announcement-sheet.tsx:398
 #: app/components/staff/schedule/time-off-sheet.tsx:194
@@ -26131,6 +26308,14 @@ msgstr "غير المترجم فقط"
 msgid "Up"
 msgstr "للأعلى"
 
+#: app/components/loyalty/promotions-panel.tsx:247
+#~ msgid "Up to {0} per event"
+#~ msgstr ""
+
+#: app/components/loyalty/promotions-panel.tsx:279
+msgid "Up to {maxPerEvent} per event"
+msgstr "حتى {maxPerEvent} لكل عملية"
+
 #: app/components/loyalty/referrals-panel.tsx:187
 #: app/components/loyalty/referrals-panel.tsx:207
 msgid "Up to {maxPoints} {unitName}."
@@ -26413,7 +26598,7 @@ msgstr "استخدم رابطًا كاملًا يبدأ بـ https://"
 msgid "Use a JPEG, PNG, or WebP photo up to 10 MB."
 msgstr "استخدم صورة بصيغة JPEG أو PNG أو WebP بحجم يصل إلى 10 ميغابايت."
 
-#: app/components/loyalty/loyalty-page.tsx:816
+#: app/components/loyalty/loyalty-page.tsx:823
 msgid "Use a minus sign to remove, for example -10."
 msgstr "استخدم علامة الناقص للإزالة، مثل -10."
 
@@ -26430,7 +26615,7 @@ msgstr "استخدم رقمًا نخصصه لك، أو حوّل خط نشاطك 
 msgid "Use a template"
 msgstr "استخدام قالب"
 
-#: app/components/loyalty/loyalty-page.tsx:90
+#: app/components/loyalty/loyalty-page.tsx:91
 msgid "Use a three-letter code such as USD."
 msgstr "استخدم رمزاً من ثلاثة أحرف مثل USD."
 
@@ -27582,12 +27767,12 @@ msgstr "مرحباً بعودتك"
 msgid "Welcome back, {firstName}"
 msgstr "أهلًا بعودتك، {firstName}"
 
-#: app/components/loyalty/loyalty-messages.ts:43
-#: app/components/loyalty/loyalty-page.tsx:438
+#: app/components/loyalty/loyalty-messages.ts:45
+#: app/components/loyalty/loyalty-page.tsx:439
 msgid "Welcome bonus"
 msgstr "مكافأة الترحيب"
 
-#: app/components/loyalty/loyalty-page.tsx:764
+#: app/components/loyalty/loyalty-page.tsx:771
 msgid "Welcome bonus given."
 msgstr "تم منح مكافأة الترحيب."
 
@@ -27732,12 +27917,17 @@ msgstr "كم تكلّفك ساعات العمل مقابل مبيعاتك، وا
 msgid "What's missing?"
 msgstr "ما الذي ينقص؟"
 
+#: app/components/loyalty/promotions-panel.tsx:253
 #: app/components/reports/report-schedules-screen.tsx:312
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:927
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:263
 #: app/routes/_app+/$orgSlug_+/website+/popups._index.tsx:97
 msgid "When"
 msgstr "عندما"
+
+#: app/components/loyalty/promotions-panel.tsx:253
+msgid "When ({zone})"
+msgstr "الوقت ({zone})"
 
 #: app/components/phone-agent/flow-editor/flow-nodes.tsx:50
 msgid "When a call connects"
