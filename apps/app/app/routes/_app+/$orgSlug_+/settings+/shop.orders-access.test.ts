@@ -35,4 +35,9 @@ describe('shop settings orders', () => {
 		const data = await load('admin')
 		expect(data.ordersHidden).toBe(false)
 	})
+
+	it('offers the payouts link only to those with update:settings:any', async () => {
+		expect((await load('admin')).canViewPayouts).toBe(true)
+		expect((await load('member')).canViewPayouts).toBe(false)
+	})
 })

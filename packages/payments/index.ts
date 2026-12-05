@@ -96,6 +96,15 @@ export {
 	type PolarShopProduct,
 } from './src/connect/polar-shop'
 
+// Stripe Connect balance and payouts (read-only)
+export {
+	buildMockPayoutsSnapshot,
+	fetchStripeConnectPayoutsSnapshot,
+	type ProviderBalanceBreakdown,
+	type ProviderPayoutSummary,
+	type ProviderPayoutsSnapshot,
+} from './src/connect/payouts'
+
 // Tenant shop commerce (platform-agnostic facade)
 export {
 	SHOP_PROCESSOR_CATALOG,

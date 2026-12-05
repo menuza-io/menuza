@@ -12,7 +12,7 @@ import { Input } from '@repo/ui/input'
 import { Label } from '@repo/ui/label'
 import { Textarea } from '@repo/ui/textarea'
 import { useRef } from 'react'
-import { Form, useFetcher } from 'react-router'
+import { Form, Link, useFetcher } from 'react-router'
 import {
 	MockPaymentsPanel,
 	type PaymentsMockUiState,
@@ -34,6 +34,8 @@ type ShopCardProps = {
 	ordersUnavailable?: boolean
 	/** The viewer may not see customer details, so orders were not loaded. */
 	ordersHidden?: boolean
+	/** The viewer holds update:settings:any, which the payouts page needs. */
+	canViewPayouts?: boolean
 	configuredProcessors?: ShopProcessorId[]
 	/** Dev and CI only; always off in a production build. */
 	paymentsMock?: PaymentsMockUiState
@@ -68,6 +70,7 @@ export function ShopCard({
 	orders,
 	ordersUnavailable = false,
 	ordersHidden = false,
+	canViewPayouts = false,
 	configuredProcessors = [],
 	paymentsMock,
 }: ShopCardProps) {
@@ -193,6 +196,19 @@ export function ShopCard({
 											<Trans>Open payout dashboard</Trans>
 										</Button>
 									</Form>
+								) : null}
+								{canViewPayouts &&
+								connectReady &&
+								processor === 'connect' &&
+								isUsRegion ? (
+									<Button
+										variant="outline"
+										render={
+											<Link to={`/${organization.slug}/settings/payouts`} />
+										}
+									>
+										<Trans>View balance and payouts</Trans>
+									</Button>
 								) : null}
 								{configuredProcessors.includes('checkout') ? (
 									<>

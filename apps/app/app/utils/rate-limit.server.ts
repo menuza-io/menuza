@@ -97,6 +97,13 @@ export const VERIFICATION_CODE_ATTEMPT_RATE_LIMIT: RateLimitConfig = {
 	windowMs: 15 * 60 * 1000,
 }
 
+// Each load of the payouts page calls Stripe twice, so cap it per organization.
+export const PAYOUTS_VIEW_RATE_LIMIT: RateLimitConfig = {
+	scope: 'payouts-view',
+	maxRequests: isDev ? 1000 : 20,
+	windowMs: 60 * 1000,
+}
+
 export const SHOP_CONNECT_ONBOARDING_RATE_LIMIT: RateLimitConfig = {
 	scope: 'shop-connect-onboarding',
 	maxRequests: isDev ? 10 : 1,

@@ -140,6 +140,11 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		orders,
 		ordersUnavailable,
 		ordersHidden: !canViewOrders,
+		canViewPayouts: await userHasOrganizationPermission(
+			await requireUserId(request),
+			organization.id,
+			ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
+		),
 		configuredProcessors: listConfiguredShopProcessors(),
 		// Dev and CI only: always `enabled: false` in a production build.
 		paymentsMock: getPaymentsMockStatus(request),
@@ -477,6 +482,7 @@ export default function ShopSettingsRoute() {
 		orders,
 		ordersUnavailable,
 		ordersHidden,
+		canViewPayouts,
 		configuredProcessors,
 		paymentsMock,
 	} = useLoaderData<typeof loader>()
@@ -489,6 +495,7 @@ export default function ShopSettingsRoute() {
 					orders={orders}
 					ordersUnavailable={ordersUnavailable}
 					ordersHidden={ordersHidden}
+					canViewPayouts={canViewPayouts}
 					configuredProcessors={configuredProcessors}
 					paymentsMock={paymentsMock}
 				/>

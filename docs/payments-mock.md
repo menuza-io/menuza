@@ -146,3 +146,13 @@ Vitest: `cd packages/payments && npx vitest run src/mocks src/shop`;
 Playwright: `apps/app/tests/e2e/payment-mocks.test.ts` with the page objects in
 `apps/app/tests/playwright-payments-mock.ts` (needs the spec and the App to
 share a database: the CI Node server).
+
+## Balance and payouts page
+
+Settings, Payouts (`/:orgSlug/settings/payouts`) is a read-only view of the
+Stripe Connect balance (available, on its way, pending, held in reserve) and
+recent payouts. It needs `update:settings:any`, is rate limited per organization
+(`PAYOUTS_VIEW_RATE_LIMIT`), and is US plus Stripe Connect only; Checkout.com,
+Polar and KSA organizations see an explanation instead. With payment mocks on it
+shows the deterministic fixture from `buildMockPayoutsSnapshot`. Provider errors
+never reach the browser. Code: `apps/app/app/utils/payments/payouts.server.ts`.
