@@ -316,12 +316,14 @@ describe('broadcast actions: edit, cancel, delete, duplicate', () => {
 			'content',
 			'contentBlocks',
 			'id',
+			'loyalty',
 			'name',
 			'scheduledAt',
 			'status',
 			'subject',
 		])
 		expect(body.campaign.audience).toBe('all')
+		expect(body.campaign.loyalty).toBeNull()
 	})
 
 	it('refuses a partial email message update, so parts never disagree', async () => {

@@ -23,15 +23,20 @@ import {
 	type ActionFunctionArgs,
 	type LoaderFunctionArgs,
 } from 'react-router'
+import { LoyaltyAudienceField } from '#app/components/loyalty/loyalty-audience-field.tsx'
 import {
 	MediaLibraryPicker,
 	type MediaLibraryAsset,
 } from '#app/components/media-library/media-library-picker.tsx'
-import { resolveEmailBrandingForOrg } from '#app/utils/email-branding.server.ts'
 import {
 	previewEmail,
 	resolveBlockImageUrls,
 } from '#app/utils/email/designer.server.ts'
+import { resolveEmailBrandingForOrg } from '#app/utils/email-branding.server.ts'
+import {
+	loadLoyaltyAudienceOptions,
+	readLoyaltyAudienceForm,
+} from '#app/utils/loyalty/audience.server.ts'
 import {
 	sendTestBroadcast,
 	testSendClientFor,
@@ -111,7 +116,10 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		ORG_PERMISSIONS.UPDATE_CAMPAIGN_ANY,
 	)
 
-	return { orgSlug }
+	return {
+		orgSlug,
+		loyalty: await loadLoyaltyAudienceOptions(request, orgSlug, orgId),
+	}
 }
 
 export async function action({ request, params }: ActionFunctionArgs) {
@@ -194,6 +202,13 @@ export async function action({ request, params }: ActionFunctionArgs) {
 		return { testResult }
 	}
 
+	const loyalty = readLoyaltyAudienceForm(formData)
+	if (loyalty.status === 'invalid') {
+		return {
+			error: i18n._(t`Check the loyalty audience numbers and try again.`),
+		}
+	}
+
 	const createRes = await fetchTenant('/operator/marketing/campaigns', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
@@ -204,6 +219,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			content: resolvedContent,
 			contentHtml,
 			contentBlocks,
+			...(loyalty.status === 'set' && loyalty.filter
+				? { loyalty: loyalty.filter }
+				: {}),
 		}),
 	})
 
@@ -228,7 +246,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 
 export default function NewCampaignRoute() {
 	const { _ } = useLingui()
-	const { orgSlug } = useLoaderData<typeof loader>()
+	const { orgSlug, loyalty } = useLoaderData<typeof loader>()
 	const actionData = useActionData<typeof action>()
 	const navigation = useNavigation()
 	const isSubmitting = navigation.state === 'submitting'
@@ -250,6 +268,11 @@ export default function NewCampaignRoute() {
 						actionData && 'testResult' in actionData
 							? actionData.testResult
 							: null
+					}
+					audienceField={
+						loyalty.enabled ? (
+							<LoyaltyAudienceField tiers={loyalty.tiers} />
+						) : undefined
 					}
 					emailDesigner={<EmailDesignerField orgSlug={orgSlug} />}
 				/>

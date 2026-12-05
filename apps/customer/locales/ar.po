@@ -13,6 +13,14 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: components/loyalty/loyalty-card.tsx:47
+msgid "{expiringPoints} {unit} expire on {expiryDate}"
+msgstr "{expiringPoints} {unit} تنتهي صلاحيتها في {expiryDate}"
+
+#: components/loyalty/loyalty-card.tsx:41
+msgid "{pointsToGo} more to reach {nextName}"
+msgstr "بقي {pointsToGo} للوصول إلى {nextName}"
+
 #: components/auth/login-screen.tsx:25
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
@@ -25,11 +33,11 @@ msgstr "يتوفر إصدار جديد من التطبيق."
 msgid "acme or acme.example.com"
 msgstr "acme أو acme.example.com"
 
-#: components/profile/profile-screen.tsx:145
+#: components/profile/profile-screen.tsx:146
 msgid "Birthday day"
 msgstr "يوم الميلاد"
 
-#: components/profile/profile-screen.tsx:135
+#: components/profile/profile-screen.tsx:136
 msgid "Birthday month"
 msgstr "شهر الميلاد"
 
@@ -45,7 +53,7 @@ msgstr "اتصل بموقعك"
 msgid "Continue"
 msgstr "متابعة"
 
-#: components/profile/profile-screen.tsx:146
+#: components/profile/profile-screen.tsx:147
 msgid "DD"
 msgstr "يي"
 
@@ -53,7 +61,7 @@ msgstr "يي"
 msgid "Dismiss"
 msgstr "إغلاق"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:122
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
@@ -69,7 +77,7 @@ msgstr "أدخل عنوان بريد إلكتروني صالحًا."
 msgid "Enter a valid phone number."
 msgstr "أدخل رقم هاتف صالحًا."
 
-#: components/profile/profile-screen.tsx:156
+#: components/profile/profile-screen.tsx:157
 msgid "Enter both a month and a day, or leave both empty."
 msgstr "أدخل الشهر واليوم معًا، أو اتركهما فارغين."
 
@@ -94,11 +102,11 @@ msgid "Get updates from this business on this phone."
 msgstr "احصل على تحديثات من هذه الشركة على هذا الهاتف."
 
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:113
+#: components/profile/profile-screen.tsx:114
 msgid "Jane Doe"
 msgstr "سارة أحمد"
 
-#: components/profile/profile-screen.tsx:210
+#: components/profile/profile-screen.tsx:213
 msgid "Language"
 msgstr "اللغة"
 
@@ -106,7 +114,7 @@ msgstr "اللغة"
 msgid "Learn more"
 msgstr "اعرف المزيد"
 
-#: components/profile/profile-screen.tsx:79
+#: components/profile/profile-screen.tsx:80
 msgid "Loading your profile…"
 msgstr "جارٍ تحميل ملفك الشخصي…"
 
@@ -114,12 +122,12 @@ msgstr "جارٍ تحميل ملفك الشخصي…"
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
-#: components/profile/profile-screen.tsx:136
+#: components/profile/profile-screen.tsx:137
 msgid "MM"
 msgstr "شش"
 
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:112
+#: components/profile/profile-screen.tsx:113
 msgid "Name"
 msgstr "الاسم"
 
@@ -136,16 +144,20 @@ msgstr "الإشعارات"
 msgid "Notifications are off for this app. Turn them on in your phone's settings."
 msgstr "الإشعارات متوقفة لهذا التطبيق. فعّلها من إعدادات هاتفك."
 
+#: components/loyalty/loyalty-card.tsx:52
+msgid "On hold"
+msgstr "قيد الحجز"
+
 #: components/shell/update-gate.tsx:104
 msgid "Open the App Store or Google Play and update the app."
 msgstr "افتح App Store أو Google Play وحدّث التطبيق."
 
-#: components/profile/profile-screen.tsx:157
+#: components/profile/profile-screen.tsx:158
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "اختياري. نحتفظ بالشهر واليوم فقط، وليس السنة أبدًا."
 
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:161
+#: components/profile/profile-screen.tsx:162
 msgid "Phone number"
 msgstr "رقم الهاتف"
 
@@ -153,15 +165,23 @@ msgstr "رقم الهاتف"
 msgid "Please update the app"
 msgstr "يرجى تحديث التطبيق"
 
+#: components/loyalty/loyalty-card.tsx:18
+msgid "points"
+msgstr "نقاط"
+
 #: app/(tabs)/_layout.tsx:42
 msgid "Profile"
 msgstr "الملف الشخصي"
 
-#: components/profile/profile-screen.tsx:169
+#: components/profile/profile-screen.tsx:170
 msgid "Profile saved."
 msgstr "تم حفظ الملف الشخصي."
 
-#: components/profile/profile-screen.tsx:173
+#: components/loyalty/loyalty-card.tsx:34
+msgid "Rewards"
+msgstr "المكافآت"
+
+#: components/profile/profile-screen.tsx:174
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
@@ -181,7 +201,7 @@ msgstr "أرسل لي العروض والأخبار"
 msgid "Sign in"
 msgstr "تسجيل الدخول"
 
-#: components/profile/profile-screen.tsx:182
+#: components/profile/profile-screen.tsx:185
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
@@ -193,7 +213,11 @@ msgstr "عنوان الموقع"
 msgid "Something went wrong. Please try again."
 msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 
-#: components/profile/profile-screen.tsx:200
+#: components/loyalty/loyalty-card.tsx:18
+msgid "stars"
+msgstr "نجوم"
+
+#: components/profile/profile-screen.tsx:203
 msgid "System default"
 msgstr "افتراضي النظام"
 
@@ -221,6 +245,10 @@ msgstr "هذا الموقع غير متاح في هذا التطبيق بعد."
 msgid "This version is no longer supported. Update to keep using the app."
 msgstr "لم يعد هذا الإصدار مدعومًا. حدّث التطبيق لمواصلة استخدامه."
 
+#: components/loyalty/loyalty-card.tsx:38
+msgid "Tier: {tierName}"
+msgstr "المستوى: {tierName}"
+
 #: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقًا."
@@ -240,7 +268,7 @@ msgstr "تفعيل الإشعارات"
 msgid "Update"
 msgstr "تحديث"
 
-#: components/profile/profile-screen.tsx:109
+#: components/profile/profile-screen.tsx:110
 msgid "Update your basic details below."
 msgstr "حدّث بياناتك الأساسية أدناه."
 
@@ -249,7 +277,7 @@ msgid "Use a different number"
 msgstr "استخدم رقمًا آخر"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:186
+#: components/profile/profile-screen.tsx:189
 msgid "Use a different site"
 msgstr "استخدم موقعًا آخر"
 
@@ -281,11 +309,11 @@ msgstr "أرسلنا إليك رمزًا جديدًا."
 msgid "Your name"
 msgstr "اسمك"
 
-#: components/profile/profile-screen.tsx:164
+#: components/profile/profile-screen.tsx:165
 msgid "Your phone number can't be changed here."
 msgstr "لا يمكن تغيير رقم هاتفك هنا."
 
-#: components/profile/profile-screen.tsx:107
+#: components/profile/profile-screen.tsx:108
 msgid "Your profile"
 msgstr "ملفك الشخصي"
 

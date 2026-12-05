@@ -58,8 +58,8 @@ describe('NotificationPreferencesCard time clock alerts', () => {
 		renderCard(true)
 		expect(await screen.findByText(ATTENDANCE)).toBeTruthy()
 		expect(screen.getByText(OVERTIME)).toBeTruthy()
-		// Two existing workflows + two time clock ones, two switches each.
-		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(10))
+		// Two existing workflows + two time clock ones, three switches each (email, in-app, push).
+		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(12))
 	})
 
 	it('shows nothing about the time clock when it is not offered', async () => {
@@ -100,7 +100,7 @@ describe('NotificationPreferencesCard schedule alerts', () => {
 		renderCard(false, [], true)
 		expect(await screen.findByText(PUBLISHED)).toBeTruthy()
 		expect(screen.queryByText(ATTENDANCE)).toBeNull()
-		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(8))
+		await waitFor(() => expect(screen.getAllByRole('switch')).toHaveLength(9))
 	})
 
 	it('does not offer it unless asked', async () => {

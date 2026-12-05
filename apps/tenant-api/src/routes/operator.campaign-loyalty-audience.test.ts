@@ -174,6 +174,43 @@ describe('broadcast loyalty audience rule', () => {
 		})
 	})
 
+	it('the message read returns the stored rule: a filter, null, or invalid', async () => {
+		const read = async (id: string) =>
+			(
+				(await (
+					await app.request(`/operator/marketing/campaigns/${id}/message`, {
+						headers: { Authorization: `Bearer ${await mint()}` },
+					})
+				).json()) as any
+			).campaign.loyalty
+		const plain = await draft()
+		expect(await read(plain)).toBeNull()
+		await patch(plain, { loyalty: { minBalance: 3 } })
+		expect(await read(plain)).toEqual({ minBalance: 3 })
+		const damaged = randomUUID()
+		await db.insert(marketingCampaigns).values({
+			id: damaged,
+			name: 'Promo',
+			channel: 'email',
+			subject: 'Hi',
+			content: 'Hello',
+			status: 'Draft',
+			segmentationRules: JSON.stringify({ audience: 'all', loyalty: false }),
+		})
+		expect(await read(damaged)).toBe('invalid')
+		const unparseable = randomUUID()
+		await db.insert(marketingCampaigns).values({
+			id: unparseable,
+			name: 'Promo',
+			channel: 'email',
+			subject: 'Hi',
+			content: 'Hello',
+			status: 'Draft',
+			segmentationRules: '{not json' as never,
+		})
+		expect(await read(unparseable)).toBe('invalid')
+	})
+
 	it('an unchanged rule can be saved after the flag goes off', async () => {
 		const id = await draft()
 		await patch(id, { loyalty: { minBalance: 1 } })

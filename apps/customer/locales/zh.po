@@ -13,6 +13,14 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: components/loyalty/loyalty-card.tsx:47
+msgid "{expiringPoints} {unit} expire on {expiryDate}"
+msgstr "{expiringPoints} {unit}将于 {expiryDate} 到期"
+
+#: components/loyalty/loyalty-card.tsx:41
+msgid "{pointsToGo} more to reach {nextName}"
+msgstr "再获得 {pointsToGo} 即可达到 {nextName}"
+
 #: components/auth/login-screen.tsx:25
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
@@ -25,11 +33,11 @@ msgstr "应用有新版本可用。"
 msgid "acme or acme.example.com"
 msgstr "acme 或 acme.example.com"
 
-#: components/profile/profile-screen.tsx:145
+#: components/profile/profile-screen.tsx:146
 msgid "Birthday day"
 msgstr "生日日期"
 
-#: components/profile/profile-screen.tsx:135
+#: components/profile/profile-screen.tsx:136
 msgid "Birthday month"
 msgstr "生日月份"
 
@@ -45,7 +53,7 @@ msgstr "连接到您的网站"
 msgid "Continue"
 msgstr "继续"
 
-#: components/profile/profile-screen.tsx:146
+#: components/profile/profile-screen.tsx:147
 msgid "DD"
 msgstr "日"
 
@@ -53,7 +61,7 @@ msgstr "日"
 msgid "Dismiss"
 msgstr "关闭"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:122
 msgid "Email"
 msgstr "电子邮件"
 
@@ -69,7 +77,7 @@ msgstr "请输入有效的电子邮件地址。"
 msgid "Enter a valid phone number."
 msgstr "请输入有效的电话号码。"
 
-#: components/profile/profile-screen.tsx:156
+#: components/profile/profile-screen.tsx:157
 msgid "Enter both a month and a day, or leave both empty."
 msgstr "请同时填写月份和日期，或都留空。"
 
@@ -94,11 +102,11 @@ msgid "Get updates from this business on this phone."
 msgstr "在这部手机上接收该商家的通知。"
 
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:113
+#: components/profile/profile-screen.tsx:114
 msgid "Jane Doe"
 msgstr "张三"
 
-#: components/profile/profile-screen.tsx:210
+#: components/profile/profile-screen.tsx:213
 msgid "Language"
 msgstr "语言"
 
@@ -106,7 +114,7 @@ msgstr "语言"
 msgid "Learn more"
 msgstr "了解更多"
 
-#: components/profile/profile-screen.tsx:79
+#: components/profile/profile-screen.tsx:80
 msgid "Loading your profile…"
 msgstr "正在加载您的个人资料…"
 
@@ -114,12 +122,12 @@ msgstr "正在加载您的个人资料…"
 msgid "Loading…"
 msgstr "加载中…"
 
-#: components/profile/profile-screen.tsx:136
+#: components/profile/profile-screen.tsx:137
 msgid "MM"
 msgstr "月"
 
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:112
+#: components/profile/profile-screen.tsx:113
 msgid "Name"
 msgstr "姓名"
 
@@ -136,16 +144,20 @@ msgstr "通知"
 msgid "Notifications are off for this app. Turn them on in your phone's settings."
 msgstr "此应用的通知已关闭。请在手机设置中开启。"
 
+#: components/loyalty/loyalty-card.tsx:52
+msgid "On hold"
+msgstr "已预留"
+
 #: components/shell/update-gate.tsx:104
 msgid "Open the App Store or Google Play and update the app."
 msgstr "请打开 App Store 或 Google Play 更新应用。"
 
-#: components/profile/profile-screen.tsx:157
+#: components/profile/profile-screen.tsx:158
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "选填。我们只保存月份和日期，从不保存年份。"
 
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:161
+#: components/profile/profile-screen.tsx:162
 msgid "Phone number"
 msgstr "手机号码"
 
@@ -153,15 +165,23 @@ msgstr "手机号码"
 msgid "Please update the app"
 msgstr "请更新应用"
 
+#: components/loyalty/loyalty-card.tsx:18
+msgid "points"
+msgstr "积分"
+
 #: app/(tabs)/_layout.tsx:42
 msgid "Profile"
 msgstr "个人资料"
 
-#: components/profile/profile-screen.tsx:169
+#: components/profile/profile-screen.tsx:170
 msgid "Profile saved."
 msgstr "个人资料已保存。"
 
-#: components/profile/profile-screen.tsx:173
+#: components/loyalty/loyalty-card.tsx:34
+msgid "Rewards"
+msgstr "奖励"
+
+#: components/profile/profile-screen.tsx:174
 msgid "Save changes"
 msgstr "保存更改"
 
@@ -181,7 +201,7 @@ msgstr "向我发送优惠和资讯"
 msgid "Sign in"
 msgstr "登录"
 
-#: components/profile/profile-screen.tsx:182
+#: components/profile/profile-screen.tsx:185
 msgid "Sign out"
 msgstr "退出登录"
 
@@ -193,7 +213,11 @@ msgstr "网站地址"
 msgid "Something went wrong. Please try again."
 msgstr "出了点问题，请重试。"
 
-#: components/profile/profile-screen.tsx:200
+#: components/loyalty/loyalty-card.tsx:18
+msgid "stars"
+msgstr "星星"
+
+#: components/profile/profile-screen.tsx:203
 msgid "System default"
 msgstr "系统默认"
 
@@ -221,6 +245,10 @@ msgstr "此网站暂不支持在本应用中使用。"
 msgid "This version is no longer supported. Update to keep using the app."
 msgstr "此版本已不再受支持。请更新以继续使用应用。"
 
+#: components/loyalty/loyalty-card.tsx:38
+msgid "Tier: {tierName}"
+msgstr "等级：{tierName}"
+
 #: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "尝试次数过多，请稍后重试。"
@@ -240,7 +268,7 @@ msgstr "开启通知"
 msgid "Update"
 msgstr "更新"
 
-#: components/profile/profile-screen.tsx:109
+#: components/profile/profile-screen.tsx:110
 msgid "Update your basic details below."
 msgstr "在下方更新您的基本信息。"
 
@@ -249,7 +277,7 @@ msgid "Use a different number"
 msgstr "使用其他号码"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:186
+#: components/profile/profile-screen.tsx:189
 msgid "Use a different site"
 msgstr "使用其他网站"
 
@@ -281,11 +309,11 @@ msgstr "我们已向您发送了新验证码。"
 msgid "Your name"
 msgstr "您的姓名"
 
-#: components/profile/profile-screen.tsx:164
+#: components/profile/profile-screen.tsx:165
 msgid "Your phone number can't be changed here."
 msgstr "无法在此更改您的电话号码。"
 
-#: components/profile/profile-screen.tsx:107
+#: components/profile/profile-screen.tsx:108
 msgid "Your profile"
 msgstr "您的个人资料"
 

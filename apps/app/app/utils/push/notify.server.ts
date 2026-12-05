@@ -74,6 +74,58 @@ const PUSH_KINDS = {
 			},
 		},
 	},
+	'staffing-attendance': {
+		workflow: 'staffing-attendance-workflow',
+		copy: {
+			en: {
+				title: 'Time clock alert',
+				body: 'A time clock event needs your attention.',
+			},
+			ar: {
+				title: 'تنبيه ساعة الدوام',
+				body: 'هناك حدث في ساعة الدوام يحتاج إلى انتباهك.',
+			},
+		},
+	},
+	'staffing-overtime': {
+		workflow: 'staffing-overtime-workflow',
+		copy: {
+			en: {
+				title: 'Overtime alert',
+				body: 'Someone is close to overtime or has reached it.',
+			},
+			ar: {
+				title: 'تنبيه العمل الإضافي',
+				body: 'اقترب أحدهم من العمل الإضافي أو بلغه.',
+			},
+		},
+	},
+	'staffing-schedule': {
+		workflow: 'staffing-schedule-workflow',
+		copy: {
+			en: {
+				title: 'Schedule published',
+				body: 'A new schedule is ready to view.',
+			},
+			ar: {
+				title: 'تم نشر الجدول',
+				body: 'جدول جديد جاهز للعرض.',
+			},
+		},
+	},
+	'staffing-hiring': {
+		workflow: 'staffing-hiring-workflow',
+		copy: {
+			en: {
+				title: 'Hiring update',
+				body: 'A hiring item needs your attention.',
+			},
+			ar: {
+				title: 'تحديث التوظيف',
+				body: 'هناك عنصر توظيف يحتاج إلى انتباهك.',
+			},
+		},
+	},
 } satisfies Record<
 	string,
 	{ workflow: string; copy: Record<'en' | 'ar', PushCopy> }

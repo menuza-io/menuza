@@ -65,6 +65,10 @@ const PUSH_WORKFLOWS = new Set([
 	'note-comment-workflow',
 	'form-response-workflow',
 	'sso-failure-workflow',
+	'staffing-attendance-workflow',
+	'staffing-overtime-workflow',
+	'staffing-schedule-workflow',
+	'staffing-hiring-workflow',
 ])
 
 // Workflows configuration

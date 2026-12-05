@@ -9,7 +9,9 @@ import {
 } from '@repo/common/broadcast-checks'
 import { emailBlocksSchema, parseEmailBlocks } from '@repo/common/email-blocks'
 import {
+	classifyStoredRules,
 	loyaltyAudienceSchema,
+	readLoyaltyAudience,
 	type LoyaltyAudienceFilter,
 } from '@repo/common/loyalty'
 import {
@@ -445,6 +447,18 @@ operatorRoutes.get('/marketing/campaigns/:campaignId/summary', async (c) => {
 	}
 })
 
+/** The stored loyalty rule as the editor sees it (the shared absent/damaged rule). */
+function storedLoyaltyView(
+	rules: unknown,
+): LoyaltyAudienceFilter | 'invalid' | null {
+	const stored = classifyStoredRules(rules)
+	if (stored.status === 'absent') return null
+	if (stored.status === 'damaged') return 'invalid'
+	const read = readLoyaltyAudience(stored.rules.loyalty)
+	if (read.status === 'filter') return read.filter
+	return read.status === 'invalid' ? 'invalid' : null
+}
+
 /**
  * The message and its settings, never a recipient: what the App reads to
  * prefill the edit page, so no customer data crosses to the control plane.
@@ -480,6 +494,12 @@ operatorRoutes.get('/marketing/campaigns/:campaignId/message', async (c) => {
 				content: campaign.content,
 				contentBlocks: campaign.contentBlocks,
 				audience: (rules as { audience?: string } | null)?.audience ?? 'all',
+				// The stored narrowing, so the editor can prefill it: a filter, null
+				// when there is none, or 'invalid' when what is stored cannot be read
+				// (the editor must keep it as it is, never show it as empty).
+				// The raw stored value: parsing it first would turn damaged text into
+				// null, which reads as no rule.
+				loyalty: storedLoyaltyView(campaign.segmentationRules),
 				scheduledAt: campaign.scheduledAt,
 			},
 		})

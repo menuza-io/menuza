@@ -1,20 +1,14 @@
 /**
  * Read-only provider payout & balance queries (#168).
  *
- * Stripe destination-charge expansion decision & rate-limit cost:
- * On a Stripe Connect Express account, `balanceTransactions.list({ payout,
- * expand: ['data.source'] }, { stripeAccount })` returns `transfer` rows whose
- * `source` is a Transfer (`tr_...`) carrying `source_transaction` (the platform
- * Charge `ch_...`). Because Stripe caps expansion depth and cannot expand a
- * platform Charge across the connected-account boundary in the same call, we:
- *   1. List balance transactions with `expand: ['data.source']` (1 call / 100 rows).
- *   2. Read `metadata.{type, orgId, orderId}` from the Transfer first.
- *   3. Only when metadata is missing on the Transfer, fetch the platform Charge
- *      (`stripe.charges.retrieve(sourceTransaction)`) — deduplicated per charge
- *      and capped by the 10-minute `PaymentPayoutCache` in App.
- * Worst-case rate-limit cost is 1 + K calls per uncached payout view (where K
- * is the count of distinct charges lacking transfer metadata), amortized to ~0
- * across the 10-minute cache window.
+ * On a Stripe Connect Express account, balance transactions are listed with
+ * `expand: ['data.source']` (1 call per 100 rows). Stripe caps expansion depth
+ * and cannot expand a platform Charge across the connected-account boundary in
+ * the same call, so when the expanded source carries no `orderId` metadata we
+ * fall back to retrieving the charge (`source_transaction`) or the transfer
+ * and its charge. This module does not cache or deduplicate those retrieves
+ * (callers may), so the worst case per page is 1 + K calls, where K is the
+ * number of rows whose expanded source lacks the metadata.
  *
  * Never moves money. Returns opaque provider ids and minor-unit amounts only.
  */

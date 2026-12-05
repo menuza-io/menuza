@@ -41,6 +41,10 @@ vi.mock('@repo/email', async (importOriginal) => ({
 	...(await importOriginal<typeof EmailModule>()),
 	sendEmail: sendEmailMock,
 }))
+const pushMock = vi.hoisted(() => vi.fn())
+vi.mock('#app/utils/push/notify.server.ts', () => ({
+	pushNotification: pushMock,
+}))
 vi.mock('#app/utils/staffing/email-switch.server.ts', () => ({
 	isStaffingEmailEnabled: () => emailSwitch.on,
 }))
@@ -161,6 +165,7 @@ async function notificationsFor(userId: string) {
 beforeEach(() => {
 	sendEmailMock.mockReset().mockResolvedValue({ status: 'success', data: {} })
 	emailSwitch.on = true
+	pushMock.mockReset().mockResolvedValue({ sent: 1 })
 })
 
 afterEach(async () => {
@@ -815,5 +820,55 @@ describe('a new applicant', () => {
 			applicantName: 'Sara Ali',
 		})
 		expect(response.status).toBe(400)
+	})
+})
+
+describe('phone push', () => {
+	it('is decided apart from the in-app and email choices', async () => {
+		const { organization } = await setupTestOrgWithUser('admin')
+		await turnOn(organization.id)
+		const quiet = await memberWith(organization.id, [READ_TIMESHEET])
+		await db.insert(NotificationPreference).values({
+			userId: quiet.id,
+			organizationId: organization.id,
+			workflow: 'staffing-attendance-workflow',
+			inApp: false,
+			email: false,
+		})
+		await call(eventFor(organization.id, null))
+		const pushed = pushMock.mock.calls.map(([input]) => input.userId)
+		expect(pushed).toContain(quiet.id)
+		expect(await notificationsFor(quiet.id)).toHaveLength(0)
+		expect(pushMock.mock.calls[0]![0].kind).toBe('staffing-attendance')
+	})
+
+	it('maps overtime alerts to the overtime push kind', async () => {
+		const { organization } = await setupTestOrgWithUser('admin')
+		await turnOn(organization.id)
+		await call(eventFor(organization.id, null, { kind: 'overtime_reached' }))
+		expect(pushMock.mock.calls[0]![0].kind).toBe('staffing-overtime')
+	})
+
+	it('pushes once per member when the same event is delivered twice', async () => {
+		const { organization } = await setupTestOrgWithUser('admin')
+		await turnOn(organization.id)
+		const event = eventFor(organization.id, null)
+		await call(event)
+		const first = pushMock.mock.calls.length
+		await call(event)
+		expect(first).toBeGreaterThan(0)
+		expect(pushMock.mock.calls).toHaveLength(first)
+	})
+
+	it('does not push again after an attempt, even when nothing was accepted', async () => {
+		const { organization } = await setupTestOrgWithUser('admin')
+		await turnOn(organization.id)
+		pushMock.mockResolvedValue({ sent: 0 })
+		const event = eventFor(organization.id, null)
+		await call(event)
+		const first = pushMock.mock.calls.length
+		await call(event)
+		expect(first).toBeGreaterThan(0)
+		expect(pushMock.mock.calls).toHaveLength(first)
 	})
 })

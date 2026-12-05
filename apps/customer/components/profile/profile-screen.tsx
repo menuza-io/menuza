@@ -10,6 +10,7 @@ import {
 } from '../../lib/support/birthday-fields'
 import { displayPhone } from '../../lib/support/phone-number'
 import { isAcceptableName } from '../auth/complete-name-screen'
+import { LoyaltyCard } from '../loyalty/loyalty-card'
 import {
 	Button,
 	Card,
@@ -173,6 +174,8 @@ export function ProfileScreen() {
 						{t`Save changes`}
 					</Button>
 				</Card>
+
+				<LoyaltyCard />
 
 				<LanguagePicker />
 

@@ -13,6 +13,14 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: components/loyalty/loyalty-card.tsx:47
+msgid "{expiringPoints} {unit} expire on {expiryDate}"
+msgstr "{expiringPoints} {unit} expirent le {expiryDate}"
+
+#: components/loyalty/loyalty-card.tsx:41
+msgid "{pointsToGo} more to reach {nextName}"
+msgstr "Encore {pointsToGo} pour atteindre {nextName}"
+
 #: components/auth/login-screen.tsx:25
 msgid "+1 555 000 0000"
 msgstr "+1 555 000 0000"
@@ -25,11 +33,11 @@ msgstr "Une nouvelle version de l'application est disponible."
 msgid "acme or acme.example.com"
 msgstr "acme ou acme.example.com"
 
-#: components/profile/profile-screen.tsx:145
+#: components/profile/profile-screen.tsx:146
 msgid "Birthday day"
 msgstr "Jour de naissance"
 
-#: components/profile/profile-screen.tsx:135
+#: components/profile/profile-screen.tsx:136
 msgid "Birthday month"
 msgstr "Mois de naissance"
 
@@ -45,7 +53,7 @@ msgstr "Connectez-vous à votre site"
 msgid "Continue"
 msgstr "Continuer"
 
-#: components/profile/profile-screen.tsx:146
+#: components/profile/profile-screen.tsx:147
 msgid "DD"
 msgstr "JJ"
 
@@ -53,7 +61,7 @@ msgstr "JJ"
 msgid "Dismiss"
 msgstr "Fermer"
 
-#: components/profile/profile-screen.tsx:121
+#: components/profile/profile-screen.tsx:122
 msgid "Email"
 msgstr "E-mail"
 
@@ -69,7 +77,7 @@ msgstr "Saisissez une adresse e-mail valide."
 msgid "Enter a valid phone number."
 msgstr "Saisissez un numéro de téléphone valide."
 
-#: components/profile/profile-screen.tsx:156
+#: components/profile/profile-screen.tsx:157
 msgid "Enter both a month and a day, or leave both empty."
 msgstr "Saisissez le mois et le jour, ou laissez les deux vides."
 
@@ -94,11 +102,11 @@ msgid "Get updates from this business on this phone."
 msgstr "Recevez les actualités de cette entreprise sur ce téléphone."
 
 #: components/auth/complete-name-screen.tsx:26
-#: components/profile/profile-screen.tsx:113
+#: components/profile/profile-screen.tsx:114
 msgid "Jane Doe"
 msgstr "Marie Dupont"
 
-#: components/profile/profile-screen.tsx:210
+#: components/profile/profile-screen.tsx:213
 msgid "Language"
 msgstr "Langue"
 
@@ -106,7 +114,7 @@ msgstr "Langue"
 msgid "Learn more"
 msgstr "En savoir plus"
 
-#: components/profile/profile-screen.tsx:79
+#: components/profile/profile-screen.tsx:80
 msgid "Loading your profile…"
 msgstr "Chargement de votre profil…"
 
@@ -114,12 +122,12 @@ msgstr "Chargement de votre profil…"
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: components/profile/profile-screen.tsx:136
+#: components/profile/profile-screen.tsx:137
 msgid "MM"
 msgstr "MM"
 
 #: components/auth/complete-name-screen.tsx:25
-#: components/profile/profile-screen.tsx:112
+#: components/profile/profile-screen.tsx:113
 msgid "Name"
 msgstr "Nom"
 
@@ -136,16 +144,20 @@ msgstr "Notifications"
 msgid "Notifications are off for this app. Turn them on in your phone's settings."
 msgstr "Les notifications sont désactivées pour cette application. Activez-les dans les réglages de votre téléphone."
 
+#: components/loyalty/loyalty-card.tsx:52
+msgid "On hold"
+msgstr "En attente"
+
 #: components/shell/update-gate.tsx:104
 msgid "Open the App Store or Google Play and update the app."
 msgstr "Ouvrez l'App Store ou Google Play et mettez l'application à jour."
 
-#: components/profile/profile-screen.tsx:157
+#: components/profile/profile-screen.tsx:158
 msgid "Optional. We only keep the month and day, never the year."
 msgstr "Facultatif. Nous ne gardons que le mois et le jour, jamais l’année."
 
 #: components/auth/login-screen.tsx:24
-#: components/profile/profile-screen.tsx:161
+#: components/profile/profile-screen.tsx:162
 msgid "Phone number"
 msgstr "Numéro de téléphone"
 
@@ -153,15 +165,23 @@ msgstr "Numéro de téléphone"
 msgid "Please update the app"
 msgstr "Veuillez mettre à jour l'application"
 
+#: components/loyalty/loyalty-card.tsx:18
+msgid "points"
+msgstr "points"
+
 #: app/(tabs)/_layout.tsx:42
 msgid "Profile"
 msgstr "Profil"
 
-#: components/profile/profile-screen.tsx:169
+#: components/profile/profile-screen.tsx:170
 msgid "Profile saved."
 msgstr "Profil enregistré."
 
-#: components/profile/profile-screen.tsx:173
+#: components/loyalty/loyalty-card.tsx:34
+msgid "Rewards"
+msgstr "Récompenses"
+
+#: components/profile/profile-screen.tsx:174
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
@@ -181,7 +201,7 @@ msgstr "Envoyez-moi des offres et des actualités"
 msgid "Sign in"
 msgstr "Connexion"
 
-#: components/profile/profile-screen.tsx:182
+#: components/profile/profile-screen.tsx:185
 msgid "Sign out"
 msgstr "Se déconnecter"
 
@@ -193,7 +213,11 @@ msgstr "Adresse du site"
 msgid "Something went wrong. Please try again."
 msgstr "Une erreur s'est produite. Veuillez réessayer."
 
-#: components/profile/profile-screen.tsx:200
+#: components/loyalty/loyalty-card.tsx:18
+msgid "stars"
+msgstr "étoiles"
+
+#: components/profile/profile-screen.tsx:203
 msgid "System default"
 msgstr "Par défaut du système"
 
@@ -221,6 +245,10 @@ msgstr "Ce site n'est pas encore disponible dans cette application."
 msgid "This version is no longer supported. Update to keep using the app."
 msgstr "Cette version n'est plus prise en charge. Mettez à jour pour continuer à utiliser l'application."
 
+#: components/loyalty/loyalty-card.tsx:38
+msgid "Tier: {tierName}"
+msgstr "Niveau : {tierName}"
+
 #: lib/i18n/app-error-message.ts:33
 msgid "Too many attempts. Please try again later."
 msgstr "Trop de tentatives. Veuillez réessayer plus tard."
@@ -240,7 +268,7 @@ msgstr "Activer les notifications"
 msgid "Update"
 msgstr "Mettre à jour"
 
-#: components/profile/profile-screen.tsx:109
+#: components/profile/profile-screen.tsx:110
 msgid "Update your basic details below."
 msgstr "Mettez à jour vos informations ci-dessous."
 
@@ -249,7 +277,7 @@ msgid "Use a different number"
 msgstr "Utiliser un autre numéro"
 
 #: components/auth/site-unavailable-screen.tsx:34
-#: components/profile/profile-screen.tsx:186
+#: components/profile/profile-screen.tsx:189
 msgid "Use a different site"
 msgstr "Utiliser un autre site"
 
@@ -281,11 +309,11 @@ msgstr "Nous vous avons envoyé un nouveau code."
 msgid "Your name"
 msgstr "Votre nom"
 
-#: components/profile/profile-screen.tsx:164
+#: components/profile/profile-screen.tsx:165
 msgid "Your phone number can't be changed here."
 msgstr "Votre numéro de téléphone ne peut pas être modifié ici."
 
-#: components/profile/profile-screen.tsx:107
+#: components/profile/profile-screen.tsx:108
 msgid "Your profile"
 msgstr "Votre profil"
 
