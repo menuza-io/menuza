@@ -644,6 +644,10 @@ git commit --no-verify -m "fix: resolve ESLint warnings (verified manually)"
   unless `BASE_URL` is local. Page tokens are encrypted with
   `INTEGRATION_ENCRYPTION_KEY`. Scheduled posts are woken by jobs-cron's
   `SocialPostWorkflow`. See `docs/social-media.md`.
+- `SMS_INBOUND_ENABLED` - Tenant-api US node only, default off. Enables
+  `POST /webhooks/sms/twilio` (STOP/START/HELP replies, signed with
+  `TWILIO_AUTH_TOKEN`). KSA never serves it. See
+  `docs/platform-marketing-email.md#inbound-text-replies-stop-start-help`.
 - `STAFFING_EMAIL_ENABLED` - Tenant-api and App, optional (unset or `true` is
   on). Kill switch for staffing email: on tenant-api it drops staff reminders
   and notices (dropped, not held, so re-enabling sends no backlog); in the App

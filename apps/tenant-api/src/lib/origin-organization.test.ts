@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { bindAppService } from './app-service.ts'
 import {
 	findActiveOrganizationById,
+	lookupActiveOrganizationById,
 	resetLookupLogThrottleForTests,
 } from './origin.ts'
 
@@ -233,5 +234,52 @@ describe('organization lookup failure logs', () => {
 		)
 		// The public URL is never used, so a same-zone Worker cannot hang on it.
 		expect(fetch).not.toHaveBeenCalled()
+	})
+})
+
+describe('typed active organization lookup (database path)', () => {
+	const chain = (result: () => Promise<unknown[]>) => ({
+		from: () => ({ where: () => ({ limit: result }) }),
+	})
+
+	beforeEach(() => {
+		vi.stubEnv('APP_URL', '')
+		vi.stubEnv('BASE_URL', '')
+		vi.stubEnv('TENANT_API_RUNTIME', 'node')
+	})
+
+	it('a found row is active', async () => {
+		select.mockReturnValueOnce(chain(async () => [organization]))
+		expect(await lookupActiveOrganizationById(organization.id)).toEqual({
+			status: 'active',
+			organization,
+		})
+	})
+
+	it('a missing row is gone', async () => {
+		select.mockReturnValueOnce(chain(async () => []))
+		expect(await lookupActiveOrganizationById(organization.id)).toEqual({
+			status: 'gone',
+		})
+	})
+
+	it('a query that throws is an error, not gone', async () => {
+		vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+		select.mockReturnValueOnce(
+			chain(async () => {
+				throw new Error('db down')
+			}),
+		)
+		expect(await lookupActiveOrganizationById(organization.id)).toEqual({
+			status: 'error',
+		})
+	})
+
+	it('the Workers runtime has no database, so it is an error', async () => {
+		vi.stubEnv('TENANT_API_RUNTIME', 'workers')
+		expect(await lookupActiveOrganizationById(organization.id)).toEqual({
+			status: 'error',
+		})
+		expect(select).not.toHaveBeenCalled()
 	})
 })

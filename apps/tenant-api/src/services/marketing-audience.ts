@@ -8,6 +8,7 @@ import {
 	type CustomerSubscriptionSource,
 	type CustomerSubscriptionTopic,
 	type TenantDatabase,
+	type TenantTransaction,
 } from '@repo/tenant-db'
 import { type LoyaltyAudienceFilter } from '@repo/common/loyalty'
 import { hmacHash } from '../lib/secrets.ts'
@@ -199,7 +200,7 @@ export async function hasMarketingConsent(
  * from a previous mailing list); only import addresses whose owners agreed.
  */
 export async function setCustomerSubscription(
-	db: TenantDatabase,
+	db: TenantDatabase | TenantTransaction,
 	params: {
 		customerId: string
 		topic: CustomerSubscriptionTopic
@@ -269,12 +270,22 @@ export async function setCustomerSubscription(
 	}
 	await db
 		.update(customerSubscriptions)
-		.set({ unsubscribedAt: now, updatedAt: now })
+		.set({
+			unsubscribedAt: now,
+			updatedAt: now,
+			// `sms_reply` means "ended by STOP and untouched since": every opt-out
+			// writer records its own source, so a later profile or operator
+			// opt-out takes the row away from STOP and START leaves it out.
+			source: params.source,
+		})
 		.where(
 			and(
 				eq(customerSubscriptions.customerId, params.customerId),
 				eq(customerSubscriptions.topic, params.topic),
 				eq(customerSubscriptions.channel, params.channel),
+				params.source === 'sms_reply'
+					? isNull(customerSubscriptions.unsubscribedAt)
+					: undefined,
 			),
 		)
 		.run()

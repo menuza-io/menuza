@@ -33,7 +33,11 @@ import {
 import { getBroadcastHourlyCap } from '../lib/rate-limit.ts'
 import { sendTenantEmail } from '../lib/tenant-email.ts'
 import { syncEmailEngagementForOrg } from './email-engagement-sync.ts'
-import { BROADCAST_TOPIC, loadBroadcastAudience } from './marketing-audience.ts'
+import {
+	BROADCAST_TOPIC,
+	hasMarketingConsent,
+	loadBroadcastAudience,
+} from './marketing-audience.ts'
 
 /**
  * Broadcast dispatch, resumable and safe to drive from more than one place.
@@ -346,6 +350,7 @@ export async function dispatchBroadcast(
 			const results = await Promise.allSettled(
 				items.map(({ messageId, customer }) =>
 					sendOne({
+						db: db!,
 						orgId,
 						campaignId,
 						campaign,
@@ -359,10 +364,13 @@ export async function dispatchBroadcast(
 
 			const sentIds: string[] = []
 			const failedIds: string[] = []
+			const skippedIds: string[] = []
 			results.forEach((res, idx) => {
 				const id = items[idx]!.messageId
 				if (res.status === 'fulfilled') {
 					sentIds.push(id)
+				} else if (res.reason instanceof ConsentWithdrawnError) {
+					skippedIds.push(id)
 				} else {
 					console.error('Broadcast send failed', {
 						orgId,
@@ -384,6 +392,19 @@ export async function dispatchBroadcast(
 					.where(
 						and(
 							inJsonList(marketingMessages.id, sentIds),
+							eq(marketingMessages.status, 'Processing'),
+						),
+					)
+			}
+			if (skippedIds.length > 0) {
+				// Consent was withdrawn after the batch was claimed and before the
+				// provider was called: never sent, and not counted as a send.
+				await db
+					.update(marketingMessages)
+					.set({ status: 'Cancelled' })
+					.where(
+						and(
+							inJsonList(marketingMessages.id, skippedIds),
 							eq(marketingMessages.status, 'Processing'),
 						),
 					)
@@ -458,7 +479,11 @@ export async function dispatchBroadcast(
 	}
 }
 
+/** A customer withdrew consent between claiming the batch and the send. */
+class ConsentWithdrawnError extends Error {}
+
 async function sendOne(params: {
+	db: Db
 	orgId: string
 	campaignId: string
 	campaign: typeof marketingCampaigns.$inferSelect
@@ -501,6 +526,12 @@ async function sendOne(params: {
 		return
 	}
 	if (!customer.phone) throw new Error('No phone number')
+	// Re-check right before the provider call: a STOP that committed after the
+	// batch's consent read must still win. (A STOP landing during the provider
+	// call itself cannot be undone; it ends all later texts.)
+	if (!(await hasMarketingConsent(params.db, customer.id, 'sms'))) {
+		throw new ConsentWithdrawnError('consent withdrawn')
+	}
 	await sendSms({ to: customer.phone, message: parsedContent })
 }
 

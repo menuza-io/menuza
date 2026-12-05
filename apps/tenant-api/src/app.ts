@@ -28,6 +28,10 @@ import { careersRoutes } from './routes/careers.ts'
 import { hiringOperatorRoutes } from './routes/hiring.ts'
 import { staffInternalRoutes } from './routes/staff-internal.ts'
 import { staffTickRoutes } from './routes/staff-tick.ts'
+import {
+	smsInboundInternalRoutes,
+	smsWebhookRoutes,
+} from './routes/sms-webhook.ts'
 import { scheduleLinkRoutes } from './routes/schedule-link.ts'
 import { scheduleOperatorRoutes } from './routes/schedule.ts'
 import { timeclockOperatorRoutes } from './routes/timeclock.ts'
@@ -89,10 +93,18 @@ export function createTenantApiApp() {
 		maxSize: 8 * 1024 * 1024,
 		onError: (c) => c.json({ error: 'Payload too large' }, 413),
 	})
+	// A text reply is a few hundred bytes: cap it at 16 KiB here, before any
+	// middleware buffers a chunked body, instead of the 1 MiB public limit.
+	const smsWebhookBodyLimit = bodyLimit({
+		maxSize: 16 * 1024,
+		onError: (c) => c.json({ error: 'too_large' }, 413),
+	})
 	app.use('*', (c, next) =>
 		c.req.path.startsWith('/api/')
 			? serviceBodyLimit(c, next)
-			: publicBodyLimit(c, next),
+			: c.req.path.startsWith('/webhooks/sms/')
+				? smsWebhookBodyLimit(c, next)
+				: publicBodyLimit(c, next),
 	)
 
 	app.use('*', async (c, next) => {
@@ -205,6 +217,8 @@ export function createTenantApiApp() {
 	app.route('/api/forms', formSystemRoutes)
 	app.route('/api/marketing', engagementSyncRoutes)
 	app.route('/api/staff', staffTickRoutes)
+	app.route('/api/sms-inbound', smsInboundInternalRoutes)
+	app.route('/webhooks/sms', smsWebhookRoutes)
 	app.route('/api/journeys', journeySystemRoutes)
 	app.route('/api/voice', voiceSystemRoutes)
 	app.route('/voice', publicVoiceRoutes)

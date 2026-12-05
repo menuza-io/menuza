@@ -46,6 +46,8 @@ const COVERED: Record<string, string> = {
 	'voice_sms_sends.to_phone': 'deleted by phone',
 	'voice_link_handoffs.sent_to_phone': 'nulled by phone',
 	'voice_link_handoffs.token_hash': 'handoff deleted with its call',
+	'sms_inbound_events.phone_hash':
+		'keyed HMAC of the sender of a STOP/START reply; deleted by phone, and pruned after 90 days',
 	'sms_send_events.phone_hash':
 		'keyed HMAC used to count send-code requests; deleted by phone, and by the regional tick after 24 hours',
 }

@@ -271,6 +271,58 @@ once its lease goes stale. After `BROADCAST_MAX_FAILURES` (6) failed attempts in
 a row, about an hour, the campaign is marked `Failed`; a batch that goes out
 resets the count (`dispatch_failures`, tenant migration 0020).
 
+## Inbound text replies (STOP, START, HELP)
+
+Texts go out from one shared platform number, so a guest replies to that number
+and not to an organization. `POST /webhooks/sms/twilio` on the tenant-api US
+node receives those replies. It is **off** until `SMS_INBOUND_ENABLED=true`
+(default `false`; 404 otherwise) and the KSA node never serves it: Twilio is
+blocked for KSA customer data, and a `+966` sender is ignored on the US node.
+
+- **Signature first.** `X-Twilio-Signature` is verified (HMAC-SHA1 with
+  `TWILIO_AUTH_TOKEN`, against `TENANT_API_URL` + path) before any field is
+  read. The body is capped at 16 KB while streaming. A `mock` provider
+  (HMAC-SHA256 of the raw body) works only when `NODE_ENV` is `development` or
+  `test`.
+- **No pre-signature rate limit, and a scaling limit.** A limiter in front of
+  the signature check could 429 a real STOP, so none is applied. Each verified
+  keyword fans out to every organization on the node (O(orgs)); organizations
+  that are gone or inactive are skipped, not retried. If a node grows past a few
+  hundred organizations, add a phone-hash to organizations index. The signed URL
+  is `TENANT_API_URL` + `/webhooks/sms/<provider>`: the provider console URL
+  must match it exactly, or every request is refused (logged as a signature
+  mismatch).
+- **Keywords.** Only a whole trimmed body matches (`matchSmsKeyword` in
+  `@repo/common/sms-compliance`); "please stop" is not a keyword.
+- **Matching.** Each organization on the node checks its own regional database.
+  STOP and HELP act only for an organization that sent that phone a marketing
+  text in the last 90 days; the rest write nothing, not even an event row. STOP
+  ends every SMS topic for every customer on that phone and records the source
+  `sms_reply` on the subscription. START restores only subscriptions that a STOP
+  reply ended: an opt-out made on the profile page or from an operator stays.
+- **Same writer.** It is the same consent write as the unsubscribe link
+  (`setCustomerSubscription`), so broadcasts and journeys already respect it.
+- **Replay and consent log.** `sms_inbound_events` (migration `0036`) keeps one
+  row per applied reply: provider message id (unique, so a retry changes nothing
+  twice), keyword, time and a keyed HMAC of the phone. Never the number or the
+  body. Rows are pruned after 90 days (by the hourly tick and opportunistically;
+  a prune failure never fails the webhook) and deleted by person erasure.
+  `source = sms_reply` on a subscription means "ended by STOP and untouched
+  since": every opt-out writer records its own source, and START restores a row
+  only by compare-and-set inside its transaction. Only sent messages (not failed
+  or still processing) count as "texted lately".
+- **Reply.** One TwiML text naming the organizations that acted. A retry gets an
+  empty answer so the guest never sees two confirmations. If an organization
+  fails, the webhook answers 500 and the provider retries; organizations that
+  already acted answer `duplicate`.
+- **Workers runtime.** The edge verifies the signature and asks each
+  organization's Durable Object to apply the keyword through
+  `/api/sms-inbound/apply` (internal token, as the staff tick).
+
+Not part of this slice: a per-organization text allowance, quiet-hour changes,
+and a KSA in-kingdom provider. Point the Twilio number's incoming-message
+webhook at `<TENANT_API_URL>/webhooks/sms/twilio` before enabling the switch.
+
 ## Journey consent
 
 Journeys (App > Marketing > Automations) are marketing, so every email and SMS

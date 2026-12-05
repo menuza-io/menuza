@@ -25,6 +25,11 @@ import {
 	assertOrgOnUsNode,
 	resolveOrgId,
 } from './org-router.ts'
+import { handleInboundSmsWebhook } from '../src/services/sms-inbound-webhook.ts'
+import type {
+	InboundSmsInput,
+	OrgSmsOutcome,
+} from '../src/services/sms-inbound.ts'
 import { fanOutStaffTick } from '../src/services/staff-tick-fanout.ts'
 import type { TickResult } from '../src/services/staff-tick-service.ts'
 import { TENANT_ORG_HEADER, TenantOrg } from './tenant-org.ts'
@@ -224,6 +229,47 @@ async function handleStaffTickFanOut(
 	return Response.json({ success: totals.errors === 0, ...totals })
 }
 
+/**
+ * Inbound text replies on the Workers runtime. The edge verifies the provider's
+ * signature itself, then asks each organization's Durable Object to apply the
+ * keyword to its own database through `/api/sms-inbound/apply` (the same
+ * internal token check as the staff tick), and sends back one combined reply.
+ */
+async function handleSmsWebhook(
+	request: Request,
+	env: TenantApiWorkerEnv,
+	provider: string,
+) {
+	const internalToken = env.INTERNAL_COMMAND_TOKEN || ''
+	return handleInboundSmsWebhook(request, provider, async () => ({
+		orgIds: await registryStub(env).list(),
+		applyToOrg: async (
+			orgId: string,
+			input: InboundSmsInput,
+		): Promise<OrgSmsOutcome> => {
+			const forwarded = new Request(
+				new URL('/api/sms-inbound/apply', request.url),
+				{
+					method: 'POST',
+					headers: {
+						Authorization: `Bearer ${internalToken}`,
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify({
+						orgId,
+						providerMessageId: input.providerMessageId,
+						from: input.from,
+						keyword: input.keyword,
+					}),
+				},
+			)
+			const response = await forwardToOrg(forwarded, env, orgId)
+			if (!response.ok) throw new Error(`org answered ${response.status}`)
+			return (await response.json()) as OrgSmsOutcome
+		},
+	}))
+}
+
 const worker = {
 	async fetch(
 		request: Request,
@@ -268,6 +314,11 @@ const worker = {
 				return forwardToOrg(request, env, orgId)
 			}
 			return edgeApp.fetch(request, env)
+		}
+
+		const smsWebhook = /^\/webhooks\/sms\/([a-z]+)$/.exec(url.pathname)
+		if (smsWebhook && request.method === 'POST') {
+			return handleSmsWebhook(request, env, smsWebhook[1]!)
 		}
 
 		if (url.pathname === '/api/staff/tick' && request.method === 'POST') {

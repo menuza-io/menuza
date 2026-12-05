@@ -94,6 +94,8 @@ export const CUSTOMER_SUBSCRIPTION_SOURCES = [
 	'form',
 	'operator',
 	'import',
+	// A STOP / START text reply to the platform number.
+	'sms_reply',
 ] as const
 
 export type CustomerSubscriptionTopic =
@@ -255,6 +257,32 @@ export const smsSendEvents = sqliteTable(
 		index('idx_sms_send_events_ip_at').on(table.ipHash, table.at),
 		// The retention prune deletes by `at` alone.
 		index('idx_sms_send_events_at').on(table.at),
+	],
+)
+
+/**
+ * One row per inbound STOP / START / HELP text an organization acted on: the
+ * consent log for text replies and the replay guard (the provider message id
+ * is unique, so a retried webhook changes nothing twice). The sender is stored
+ * only as a purpose-prefixed HMAC (so person erasure can find it), never the
+ * number or the reply body. Rows older than 90 days are pruned.
+ */
+export const smsInboundEvents = sqliteTable(
+	'sms_inbound_events',
+	{
+		id: integer('id').primaryKey({ autoIncrement: true }),
+		providerMessageId: text('provider_message_id').notNull(),
+		phoneHash: text('phone_hash').notNull(),
+		keyword: text('keyword', { enum: ['stop', 'start', 'help'] }).notNull(),
+		// False for a reply that changed nothing (a START with nothing to
+		// restore): kept so a retry is a duplicate, left out of confirmations.
+		applied: integer('applied', { mode: 'boolean' }).notNull().default(true),
+		receivedAt: integer('received_at', { mode: 'timestamp_ms' }).notNull(),
+	},
+	(table) => [
+		uniqueIndex('uniq_sms_inbound_events_message').on(table.providerMessageId),
+		index('idx_sms_inbound_events_phone').on(table.phoneHash),
+		index('idx_sms_inbound_events_received').on(table.receivedAt),
 	],
 )
 

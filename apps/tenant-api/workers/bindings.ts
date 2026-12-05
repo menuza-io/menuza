@@ -17,6 +17,7 @@ export interface TenantApiWorkerEnv {
 	STAFFING_KIOSK_ENABLED?: string
 	STAFFING_EMAIL_ENABLED?: string
 	REPORT_EMAIL_ENABLED?: string
+	SMS_INBOUND_ENABLED?: string
 	PUSH_ENABLED?: string
 	PUSH_KSA_APPROVED?: string
 	EXPO_ACCESS_TOKEN?: string

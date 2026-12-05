@@ -36,6 +36,7 @@ import {
 } from './broadcast-dispatch.ts'
 import {
 	emailConsentHash,
+	loadBroadcastAudience,
 	setCustomerSubscription,
 } from './marketing-audience.ts'
 
@@ -44,6 +45,14 @@ vi.mock('@repo/email', () => ({
 	isOciEngagementLoggingConfigured: vi.fn().mockReturnValue(false),
 	fetchOciEngagementEvents: vi.fn().mockResolvedValue([]),
 }))
+vi.mock('./marketing-audience.ts', async (importOriginal) => {
+	const actual =
+		await importOriginal<typeof import('./marketing-audience.ts')>()
+	return {
+		...actual,
+		loadBroadcastAudience: vi.fn(actual.loadBroadcastAudience),
+	}
+})
 vi.mock('@repo/sms', () => ({
 	sendSms: vi.fn().mockResolvedValue({ success: true }),
 }))
@@ -590,6 +599,43 @@ describe('broadcast dispatch', () => {
 		expect(emailedTo()).toHaveLength(29)
 		expect(emailedTo()).not.toContain(last.email)
 		expect((await getCampaign(db, id))?.status).toBe('Completed')
+	})
+
+	it('skips a text whose customer opted out after the batch consent read', async () => {
+		const db = await getTenantDb(orgId)
+		const people = await smsCustomers(db, 2)
+		const real = vi.mocked(loadBroadcastAudience).getMockImplementation()!
+		let calls = 0
+		vi.mocked(loadBroadcastAudience).mockImplementation(async (...args) => {
+			const audience = await real(...args)
+			// The first read picks recipients; the second is the batch's own.
+			// A STOP commits after the batch read, before the provider call.
+			if (++calls !== 2) return audience
+			await setCustomerSubscription(db, {
+				customerId: people[1]!.id,
+				topic: 'marketing',
+				channel: 'sms',
+				subscribed: false,
+				source: 'sms_reply',
+			})
+			return audience
+		})
+		const now = Date.now()
+		const id = await campaign(db, {
+			channel: 'sms',
+			updatedAt: broadcastLease(now),
+		})
+
+		await dispatchBroadcast(orgId, id, broadcastLease(now))
+
+		expect(vi.mocked(sendSms)).toHaveBeenCalledTimes(1)
+		const byCustomer = Object.fromEntries(
+			(await messagesOf(db, id)).map((m) => [m.customerId, m.status]),
+		)
+		expect(byCustomer[people[0]!.id]).toBe('Sent')
+		expect(byCustomer[people[1]!.id]).toBe('Cancelled')
+		vi.mocked(loadBroadcastAudience).mockImplementation(real)
+		vi.mocked(loadBroadcastAudience).mockImplementation(real)
 	})
 
 	it('does not overwrite an engagement status recorded during the send', async () => {
