@@ -46,6 +46,7 @@ import {
 	RewardsPanel,
 	MemberRewards,
 } from '#app/components/loyalty/rewards-panel.tsx'
+import { TiersPanel } from '#app/components/loyalty/tiers-panel.tsx'
 import { SelectField, TextField } from '#app/components/staff/controls.tsx'
 import {
 	adjustResultSchema,
@@ -477,6 +478,13 @@ export function LoyaltyPage(props: Props) {
 				onChanged={() => void loadMembers()}
 			/>
 
+			<TiersPanel
+				request={request}
+				canUpdate={canUpdate}
+				unitName={unitName}
+				onTiersChanged={() => void loadMembers()}
+			/>
+
 			<form
 				className="flex max-w-sm gap-2"
 				role="search"
@@ -530,6 +538,9 @@ export function LoyaltyPage(props: Props) {
 								<TableHead className="hidden sm:table-cell">
 									<Trans>Phone</Trans>
 								</TableHead>
+								<TableHead className="hidden md:table-cell">
+									<Trans>Tier</Trans>
+								</TableHead>
 								<TableHead className="text-right">
 									<span className="capitalize">{unitName}</span>
 								</TableHead>
@@ -546,6 +557,9 @@ export function LoyaltyPage(props: Props) {
 									<TableCell className="font-medium">{member.name}</TableCell>
 									<TableCell className="text-muted-foreground hidden sm:table-cell">
 										{member.phone ?? '—'}
+									</TableCell>
+									<TableCell className="text-muted-foreground hidden md:table-cell">
+										{member.tier ?? '—'}
 									</TableCell>
 									<TableCell className="text-right tabular-nums">
 										{member.balance}
@@ -640,6 +654,9 @@ function AdjustDialog({
 	const [history, setHistory] = useState<LedgerRow[] | null>(null)
 	const [redemptions, setRedemptions] = useState<RedemptionRow[]>([])
 	const [historyError, setHistoryError] = useState(false)
+	const [standing, setStanding] = useState<
+		(typeof memberDetailSchema)['_output']['member']['tierStanding'] | null
+	>(null)
 	const [points, setPoints] = useState('')
 	const [reason, setReason] = useState<LoyaltyAdjustmentReason>('goodwill')
 	// One key per dialog open: a retry after a lost answer is the same change.
@@ -649,6 +666,9 @@ function AdjustDialog({
 	const [error, setError] = useState<string | null>(null)
 	const [saving, setSaving] = useState(false)
 	const historyRequest = useRef(0)
+	const currentTier = standing?.current?.name
+	const nextTier = standing?.next?.name
+	const pointsToGo = standing?.next?.pointsToGo
 
 	const loadHistory = useCallback(async () => {
 		const mine = ++historyRequest.current
@@ -660,6 +680,7 @@ function AdjustDialog({
 			setHistory(parsed.data.member.history)
 			setRedemptions(parsed.data.member.redemptions)
 			setBalance(parsed.data.member.balance)
+			setStanding(parsed.data.member.tierStanding)
 			setHistoryError(false)
 		} catch {
 			if (mine === historyRequest.current) setHistoryError(true)
@@ -755,6 +776,20 @@ function AdjustDialog({
 							Balance: <span className="tabular-nums">{balance}</span>{' '}
 							{unitName}
 						</Trans>
+						{currentTier ? (
+							<>
+								{' '}
+								<Trans>Tier: {currentTier}.</Trans>
+							</>
+						) : null}
+						{nextTier ? (
+							<>
+								{' '}
+								<Trans>
+									{pointsToGo} more to reach {nextTier}.
+								</Trans>
+							</>
+						) : null}
 					</DialogDescription>
 				</DialogHeader>
 

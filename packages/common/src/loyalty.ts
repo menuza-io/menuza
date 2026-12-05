@@ -5,7 +5,8 @@ import { z } from 'zod'
  * and tenant-api (the regional service). Slice 1 is the points ledger with
  * manual adjustments; slice 2 adds earning rules, a generic earn-event source
  * registry and a welcome bonus; slice 3 adds a rewards catalog and redemption
- * (hold, confirm, cancel); tiers and expiry come later.
+ * (hold, confirm, cancel); slice 5 adds tiers (a level from lifetime earned
+ * points, with an optional earn multiplier) and points expiry.
  * Points are whole numbers. Nothing here names a person.
  */
 
@@ -28,6 +29,7 @@ export const LOYALTY_LEDGER_TYPES = [
 	'welcome',
 	'redeem_hold',
 	'redeem_release',
+	'expire',
 ] as const
 export const LOYALTY_REWARD_STATUSES = ['active', 'archived'] as const
 /** held: points reserved. confirmed: handed over. cancelled: points returned. */
@@ -231,6 +233,297 @@ export type LoyaltyRedemptionView = {
 	decidedAt: number | null
 }
 
+/** Most tiers a program may define. */
+export const LOYALTY_MAX_TIERS = 4
+export const LOYALTY_TIER_MAX_THRESHOLD = 1_000_000_000
+/** Earn multiplier in basis points: 10000 is x1, 50000 is x5. */
+export const LOYALTY_MULTIPLIER_ONE_BP = 10_000
+export const LOYALTY_MULTIPLIER_MAX_BP = 50_000
+export const LOYALTY_EXPIRY_MIN_MONTHS = 3
+export const LOYALTY_EXPIRY_MAX_MONTHS = 60
+/** Days of advance notice before points expire (a notice at each). */
+export const LOYALTY_EXPIRY_NOTICE_DAYS = [30, 7] as const
+
+export const loyaltyTierInputSchema = z.object({
+	name: z
+		.string()
+		.trim()
+		.min(1, 'Enter a name.')
+		.max(40, 'At most 40 characters.'),
+	threshold: z
+		.number({ error: 'Enter a whole number of points.' })
+		.int('Enter a whole number of points.')
+		.min(1, 'Enter at least 1 point.')
+		.max(
+			LOYALTY_TIER_MAX_THRESHOLD,
+			`At most ${LOYALTY_TIER_MAX_THRESHOLD} points.`,
+		),
+	multiplierBp: z
+		.number({ error: 'Enter a multiplier from 1 to 5.' })
+		.int('Enter a multiplier from 1 to 5.')
+		.min(LOYALTY_MULTIPLIER_ONE_BP, 'Enter a multiplier from 1 to 5.')
+		.max(LOYALTY_MULTIPLIER_MAX_BP, 'Enter a multiplier from 1 to 5.'),
+})
+
+/** The whole tier list, replaced in one save. Names and thresholds are unique. */
+export const loyaltyTiersUpdateSchema = z
+	.object({
+		tiers: z.array(loyaltyTierInputSchema).max(LOYALTY_MAX_TIERS),
+	})
+	.superRefine((value, ctx) => {
+		const names = new Set<string>()
+		const thresholds = new Set<number>()
+		value.tiers.forEach((tier, index) => {
+			const name = tier.name.toLowerCase()
+			if (names.has(name)) {
+				ctx.addIssue({
+					code: 'custom',
+					path: ['tiers', index, 'name'],
+					message: 'Each tier needs its own name.',
+				})
+			}
+			names.add(name)
+			if (thresholds.has(tier.threshold)) {
+				ctx.addIssue({
+					code: 'custom',
+					path: ['tiers', index, 'threshold'],
+					message: 'Each tier needs its own threshold.',
+				})
+			}
+			thresholds.add(tier.threshold)
+		})
+	})
+
+/** Points expire after this many months; null turns expiry off. */
+export const loyaltyExpiryUpdateSchema = z.object({
+	months: z
+		.number({ error: 'Enter a whole number of months.' })
+		.int('Enter a whole number of months.')
+		.min(LOYALTY_EXPIRY_MIN_MONTHS, `At least ${LOYALTY_EXPIRY_MIN_MONTHS}.`)
+		.max(LOYALTY_EXPIRY_MAX_MONTHS, `At most ${LOYALTY_EXPIRY_MAX_MONTHS}.`)
+		.nullable(),
+})
+
+export type LoyaltyTierView = {
+	id: string
+	name: string
+	threshold: number
+	multiplierBp: number
+}
+
+/** A customer's standing: the tier reached and the next one to reach. */
+export type LoyaltyTierStanding = {
+	current: { name: string; multiplierBp: number } | null
+	next: { name: string; threshold: number; pointsToGo: number } | null
+}
+
+/**
+ * The tier a lifetime-earned total reaches. `tiers` need not be sorted. A
+ * total below every threshold has no current tier. Pure.
+ */
+export function tierStanding(
+	tiers: readonly { name: string; threshold: number; multiplierBp: number }[],
+	lifetimeEarned: number,
+): LoyaltyTierStanding {
+	const sorted = [...tiers].sort((a, b) => a.threshold - b.threshold)
+	let current: (typeof sorted)[number] | null = null
+	let next: (typeof sorted)[number] | null = null
+	for (const tier of sorted) {
+		if (lifetimeEarned >= tier.threshold) current = tier
+		else {
+			next = tier
+			break
+		}
+	}
+	return {
+		current: current
+			? { name: current.name, multiplierBp: current.multiplierBp }
+			: null,
+		next: next
+			? {
+					name: next.name,
+					threshold: next.threshold,
+					pointsToGo: next.threshold - lifetimeEarned,
+				}
+			: null,
+	}
+}
+
+/**
+ * Scales the points of one earn event by a tier multiplier, rounding down and
+ * never above the per-event limit. A multiplier below x1 (or not an integer)
+ * counts as x1: a tier never takes points away.
+ */
+export function applyTierMultiplier(points: number, multiplierBp: number) {
+	if (!Number.isSafeInteger(points) || points <= 0) return 0
+	const bp =
+		Number.isSafeInteger(multiplierBp) &&
+		multiplierBp > LOYALTY_MULTIPLIER_ONE_BP
+			? Math.min(multiplierBp, LOYALTY_MULTIPLIER_MAX_BP)
+			: LOYALTY_MULTIPLIER_ONE_BP
+	const scaled = Number(
+		(BigInt(points) * BigInt(bp)) / BigInt(LOYALTY_MULTIPLIER_ONE_BP),
+	)
+	return Math.min(scaled, LOYALTY_MAX_RULE_POINTS)
+}
+
+/**
+ * Adds whole UTC calendar months, clamping the day when the target month is
+ * shorter (31 January plus one month is 28 or 29 February).
+ */
+export function addCalendarMonths(atMs: number, months: number): number {
+	const d = new Date(atMs)
+	const target = new Date(
+		Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + months, 1),
+	)
+	const lastDay = new Date(
+		Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0),
+	).getUTCDate()
+	return Date.UTC(
+		target.getUTCFullYear(),
+		target.getUTCMonth(),
+		Math.min(d.getUTCDate(), lastDay),
+		d.getUTCHours(),
+		d.getUTCMinutes(),
+		d.getUTCSeconds(),
+		d.getUTCMilliseconds(),
+	)
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export type ExpiryEntry = {
+	id: string
+	type: LoyaltyLedgerType
+	points: number
+	createdAt: number
+}
+
+export type ExpiryLot = {
+	earnedAt: number
+	expiresAt: number
+	remaining: number
+}
+
+export type ExpiryResult = {
+	/** Points whose lot is past its expiry now. */
+	expiredDue: number
+	/** The newest `expiresAt` among the due lots (the period of this expiry). */
+	dueThrough: number | null
+	nextExpiryAt: number | null
+	nextExpiryPoints: number
+	expiringWithin30d: number
+	expiringWithin7d: number
+}
+
+const NO_EXPIRY: ExpiryResult = {
+	expiredDue: 0,
+	dueThrough: null,
+	nextExpiryAt: null,
+	nextExpiryPoints: 0,
+	expiringWithin30d: 0,
+	expiringWithin7d: 0,
+}
+
+/**
+ * First in, first out expiry from the ledger. Every credit (earn, welcome,
+ * a positive adjustment, a returned hold) is a lot that expires `months` after
+ * it was earned, but never before `months` after `enabledAt` (so switching
+ * expiry on gives existing points a full period). Every debit (a hold, a
+ * negative adjustment, an earlier expiry) uses up the oldest lots first. The
+ * lots left are the points that can still expire; they are clamped to the
+ * balance so the result never exceeds what the customer holds. Pure: the same
+ * ledger always gives the same answer, which is what makes a replayed tick
+ * harmless.
+ */
+export function computeExpiry(input: {
+	months: number
+	enabledAt: number | null
+	entries: readonly ExpiryEntry[]
+	balance: number
+	now: number
+}): ExpiryResult {
+	const balance = Math.max(0, Math.floor(input.balance))
+	if (balance === 0) return NO_EXPIRY
+	const entries = [...input.entries].sort(
+		(a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id),
+	)
+	// Lots are kept in the order they lapse (soonest first, then earliest
+	// credited). That is the order debits use them up in, so what an `expire`
+	// debit removes is always exactly the lots that were due. It differs from
+	// credit order only when month-end clamping makes a later credit lapse
+	// earlier, so a new lot is inserted from the end, almost always at the end.
+	const lots: ExpiryLot[] = []
+	// Index of the first lot that may still have points: lots before it are
+	// spent, so a debit never rescans them.
+	let head = 0
+	for (const entry of entries) {
+		if (entry.points > 0) {
+			const earnedAt =
+				input.enabledAt === null
+					? entry.createdAt
+					: Math.max(entry.createdAt, input.enabledAt)
+			const lot: ExpiryLot = {
+				earnedAt,
+				expiresAt: addCalendarMonths(earnedAt, input.months),
+				remaining: entry.points,
+			}
+			let at = lots.length
+			while (
+				at > 0 &&
+				(lots[at - 1]!.expiresAt > lot.expiresAt ||
+					(lots[at - 1]!.expiresAt === lot.expiresAt &&
+						lots[at - 1]!.earnedAt > lot.earnedAt))
+			) {
+				at -= 1
+			}
+			lots.splice(at, 0, lot)
+			head = Math.min(head, at)
+		} else if (entry.points < 0) {
+			let left = -entry.points
+			for (let i = head; i < lots.length && left > 0; i++) {
+				const lot = lots[i]!
+				const take = Math.min(lot.remaining, left)
+				lot.remaining -= take
+				left -= take
+				if (lot.remaining === 0 && i === head) head = i + 1
+			}
+			while (head < lots.length && lots[head]!.remaining === 0) head += 1
+		}
+	}
+	let live = lots.filter((lot) => lot.remaining > 0)
+	let excess = live.reduce((sum, lot) => sum + lot.remaining, 0) - balance
+	for (const lot of live) {
+		if (excess <= 0) break
+		const drop = Math.min(lot.remaining, excess)
+		lot.remaining -= drop
+		excess -= drop
+	}
+	live = live.filter((lot) => lot.remaining > 0)
+	live.sort((a, b) => a.expiresAt - b.expiresAt)
+
+	const result: ExpiryResult = { ...NO_EXPIRY }
+	for (const lot of live) {
+		if (lot.expiresAt <= input.now) {
+			result.expiredDue += lot.remaining
+			result.dueThrough = Math.max(result.dueThrough ?? 0, lot.expiresAt)
+			continue
+		}
+		result.nextExpiryAt ??= lot.expiresAt
+		if (lot.expiresAt === result.nextExpiryAt) {
+			result.nextExpiryPoints += lot.remaining
+		}
+		const left = lot.expiresAt - input.now
+		if (left <= LOYALTY_EXPIRY_NOTICE_DAYS[0] * DAY_MS) {
+			result.expiringWithin30d += lot.remaining
+		}
+		if (left <= LOYALTY_EXPIRY_NOTICE_DAYS[1] * DAY_MS) {
+			result.expiringWithin7d += lot.remaining
+		}
+	}
+	return result
+}
+
 export type LoyaltyProgramView = {
 	status: LoyaltyProgramStatus
 	unitLabel: LoyaltyUnitLabel
@@ -241,6 +534,8 @@ export type LoyaltyProgramView = {
 	minimumSpendMinor: number
 	timeZone: string
 	welcomePoints: number
+	/** Points expire after this many months; null is off. */
+	expiryMonths: number | null
 	updatedAt: number | null
 }
 
@@ -250,6 +545,8 @@ export type LoyaltyMemberRow = {
 	phone: string | null
 	balance: number
 	lifetimeEarned: number
+	/** The tier reached, by name; null when none (or none are defined). */
+	tier: string | null
 }
 
 export type LoyaltyLedgerRow = {
@@ -334,4 +631,17 @@ export type LoyaltyWallet = {
 	balance: number
 	lifetimeEarned: number
 	redemptions: LoyaltyWalletRedemption[]
+	/** Null when the program has no tiers. */
+	tier: LoyaltyTierStanding | null
+	/**
+	 * Null when expiry is off. When it is on, `nextExpiryAt` is null while the
+	 * customer has nothing that can expire (for example a zero balance), so
+	 * check it before showing a date.
+	 */
+	expiry: {
+		months: number
+		nextExpiryAt: number | null
+		nextExpiryPoints: number
+		expiringWithin30d: number
+	} | null
 }

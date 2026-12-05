@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
+	addCalendarMonths,
+	applyTierMultiplier,
+	computeExpiry,
 	earnedPoints,
+	loyaltyExpiryUpdateSchema,
+	loyaltyTiersUpdateSchema,
+	tierStanding,
 	isValidTimeZone,
 	loyaltyProgramUpdateSchema,
 	loyaltyRedeemSchema,
@@ -149,6 +155,247 @@ describe('loyaltyRedeemSchema', () => {
 			{ rewardId: '', idempotencyKey: 'key-00001' },
 		]) {
 			expect(loyaltyRedeemSchema.safeParse(bad).success).toBe(false)
+		}
+	})
+})
+
+describe('tiers', () => {
+	const tiers = [
+		{ name: 'Gold', threshold: 500, multiplierBp: 20_000 },
+		{ name: 'Silver', threshold: 100, multiplierBp: 15_000 },
+	]
+
+	it('finds the tier reached and the next one, whatever the list order', () => {
+		expect(tierStanding(tiers, 99)).toEqual({
+			current: null,
+			next: { name: 'Silver', threshold: 100, pointsToGo: 1 },
+		})
+		expect(tierStanding(tiers, 100).current).toEqual({
+			name: 'Silver',
+			multiplierBp: 15_000,
+		})
+		expect(tierStanding(tiers, 499).next).toMatchObject({ pointsToGo: 1 })
+		expect(tierStanding(tiers, 500)).toEqual({
+			current: { name: 'Gold', multiplierBp: 20_000 },
+			next: null,
+		})
+		expect(tierStanding([], 1_000)).toEqual({ current: null, next: null })
+	})
+
+	it('multiplies an earn, rounds down, and never takes points away', () => {
+		expect(applyTierMultiplier(10, 15_000)).toBe(15)
+		expect(applyTierMultiplier(7, 15_000)).toBe(10)
+		expect(applyTierMultiplier(10, 10_000)).toBe(10)
+		expect(applyTierMultiplier(10, 0)).toBe(10)
+		expect(applyTierMultiplier(10, 5_000)).toBe(10)
+		expect(applyTierMultiplier(10, 1.5)).toBe(10)
+		expect(applyTierMultiplier(100_000, 50_000)).toBe(100_000)
+		expect(applyTierMultiplier(0, 20_000)).toBe(0)
+		expect(applyTierMultiplier(Number.NaN, 20_000)).toBe(0)
+		expect(applyTierMultiplier(1.5, 20_000)).toBe(0)
+	})
+
+	it('validates a tier list', () => {
+		const ok = loyaltyTiersUpdateSchema.safeParse({
+			tiers: [{ name: ' Silver ', threshold: 100, multiplierBp: 15_000 }],
+		})
+		expect(ok.success && ok.data.tiers[0]?.name).toBe('Silver')
+		expect(loyaltyTiersUpdateSchema.safeParse({ tiers: [] }).success).toBe(true)
+		const bad = (tiers: unknown[]) =>
+			loyaltyTiersUpdateSchema.safeParse({ tiers }).success
+		const t = (name: string, threshold: number, multiplierBp = 10_000) => ({
+			name,
+			threshold,
+			multiplierBp,
+		})
+		expect(bad([t('A', 1), t('a', 2)])).toBe(false)
+		expect(bad([t('A', 1), t('B', 1)])).toBe(false)
+		expect(bad([t('', 1)])).toBe(false)
+		expect(bad([t('A', 0)])).toBe(false)
+		expect(bad([t('A', 1.5)])).toBe(false)
+		expect(bad([t('A', 1, 9_999)])).toBe(false)
+		expect(bad([t('A', 1, 50_001)])).toBe(false)
+		expect(bad([t('A', 1), t('B', 2), t('C', 3), t('D', 4), t('E', 5)])).toBe(
+			false,
+		)
+	})
+})
+
+describe('expiry', () => {
+	const DAY = 24 * 60 * 60 * 1000
+	const at = (y: number, m: number, d: number) => Date.UTC(y, m - 1, d, 12)
+	const entry = (
+		id: string,
+		points: number,
+		createdAt: number,
+		type: 'earn' | 'redeem_hold' | 'adjustment' | 'expire' = 'earn',
+	) => ({ id, type, points, createdAt })
+
+	it('adds calendar months and clamps the day', () => {
+		expect(addCalendarMonths(at(2026, 1, 31), 1)).toBe(at(2026, 2, 28))
+		expect(addCalendarMonths(at(2028, 1, 31), 1)).toBe(at(2028, 2, 29))
+		expect(addCalendarMonths(at(2026, 11, 15), 3)).toBe(at(2027, 2, 15))
+		expect(addCalendarMonths(at(2026, 3, 15), -3)).toBe(at(2025, 12, 15))
+	})
+
+	it('expires the lots past their date, oldest first', () => {
+		const result = computeExpiry({
+			months: 6,
+			enabledAt: null,
+			entries: [entry('a', 10, at(2026, 1, 1)), entry('b', 5, at(2026, 4, 1))],
+			balance: 15,
+			now: at(2026, 7, 2),
+		})
+		expect(result.expiredDue).toBe(10)
+		expect(result.dueThrough).toBe(at(2026, 7, 1))
+		expect(result.nextExpiryAt).toBe(at(2026, 10, 1))
+		expect(result.nextExpiryPoints).toBe(5)
+	})
+
+	it('lets spending use the oldest points first', () => {
+		const entries = [
+			entry('a', 10, at(2026, 1, 1)),
+			entry('b', 5, at(2026, 4, 1)),
+			entry('h', -12, at(2026, 5, 1), 'redeem_hold'),
+		]
+		const result = computeExpiry({
+			months: 6,
+			enabledAt: null,
+			entries,
+			balance: 3,
+			now: at(2026, 7, 2),
+		})
+		// 12 spent from a (10) then b (2): nothing of lot a is left to expire.
+		expect(result.expiredDue).toBe(0)
+		expect(result.nextExpiryPoints).toBe(3)
+	})
+
+	it('finds nothing due after an expiry row has been posted (a replay)', () => {
+		const entries = [
+			entry('a', 10, at(2026, 1, 1)),
+			entry('b', 5, at(2026, 4, 1)),
+		]
+		const first = computeExpiry({
+			months: 6,
+			enabledAt: null,
+			entries,
+			balance: 15,
+			now: at(2026, 7, 2),
+		})
+		const again = computeExpiry({
+			months: 6,
+			enabledAt: null,
+			entries: [
+				...entries,
+				entry('x', -first.expiredDue, at(2026, 7, 2), 'expire'),
+			],
+			balance: 15 - first.expiredDue,
+			now: at(2026, 7, 2),
+		})
+		expect(again.expiredDue).toBe(0)
+	})
+
+	it('gives points earned before expiry was switched on a full period', () => {
+		const result = computeExpiry({
+			months: 6,
+			enabledAt: at(2026, 6, 1),
+			entries: [entry('a', 10, at(2025, 1, 1))],
+			balance: 10,
+			now: at(2026, 7, 2),
+		})
+		expect(result.expiredDue).toBe(0)
+		expect(result.nextExpiryAt).toBe(at(2026, 12, 1))
+	})
+
+	it('reports what expires within 30 and 7 days, and never more than the balance', () => {
+		const now = at(2026, 7, 1)
+		const result = computeExpiry({
+			months: 6,
+			enabledAt: null,
+			entries: [
+				entry('a', 4, now - 6 * 30 * DAY + 3 * DAY),
+				entry('b', 6, now - 6 * 30 * DAY + 20 * DAY),
+			],
+			balance: 10,
+			now,
+		})
+		expect(result.expiringWithin7d).toBe(4)
+		expect(result.expiringWithin30d).toBe(10)
+		const capped = computeExpiry({
+			months: 6,
+			enabledAt: null,
+			entries: [entry('a', 10, at(2026, 1, 1))],
+			balance: 4,
+			now: at(2026, 7, 2),
+		})
+		expect(capped.expiredDue).toBe(4)
+	})
+
+	it('removes exactly the due lots when month-end clamping reorders them', () => {
+		// 30 Jan 23:00 lapses 30 Apr 23:00; 31 Jan 01:00 lapses 30 Apr 01:00.
+		const first = Date.UTC(2026, 0, 30, 23)
+		const second = Date.UTC(2026, 0, 31, 1)
+		const entries = [entry('a', 5, first), entry('b', 10, second)]
+		const now = Date.UTC(2026, 3, 30, 12)
+		const due = computeExpiry({
+			months: 3,
+			enabledAt: null,
+			entries,
+			balance: 15,
+			now,
+		})
+		expect(due.expiredDue).toBe(10)
+		const after = computeExpiry({
+			months: 3,
+			enabledAt: null,
+			entries: [...entries, entry('x', -due.expiredDue, now, 'expire')],
+			balance: 5,
+			now,
+		})
+		// Nothing more is due at the same tick: the 5 points lapse at 23:00.
+		expect(after.expiredDue).toBe(0)
+		expect(after.nextExpiryAt).toBe(Date.UTC(2026, 3, 30, 23))
+		expect(after.nextExpiryPoints).toBe(5)
+	})
+
+	it('replays a long ledger quickly', () => {
+		const entries = []
+		for (let i = 0; i < 5000; i++) {
+			entries.push(entry(`e${i}`, 2, at(2026, 1, 1) + i * 2000))
+			entries.push(
+				entry(`s${i}`, -2, at(2026, 1, 1) + i * 2000 + 1000, 'redeem_hold'),
+			)
+		}
+		entries.push(entry('last', 3, at(2026, 2, 1)))
+		const started = Date.now()
+		const result = computeExpiry({
+			months: 3,
+			enabledAt: null,
+			entries,
+			balance: 3,
+			now: at(2026, 6, 1),
+		})
+		expect(result.expiredDue).toBe(3)
+		expect(Date.now() - started).toBeLessThan(1000)
+	})
+
+	it('returns nothing for a zero balance and validates the setting', () => {
+		expect(
+			computeExpiry({
+				months: 6,
+				enabledAt: null,
+				entries: [entry('a', 10, at(2020, 1, 1))],
+				balance: 0,
+				now: at(2026, 1, 1),
+			}).expiredDue,
+		).toBe(0)
+		for (const months of [null, 3, 60]) {
+			expect(loyaltyExpiryUpdateSchema.safeParse({ months }).success).toBe(true)
+		}
+		for (const months of [2, 61, 6.5, '6', undefined]) {
+			expect(loyaltyExpiryUpdateSchema.safeParse({ months }).success).toBe(
+				false,
+			)
 		}
 	})
 })

@@ -66,6 +66,7 @@ const ALLOWED_COLUMNS: Record<string, string> = {
 	'marketing_journeys.name': 'journey title written by the operator',
 	'website_forms.name': 'form title written by the operator',
 	'loyalty_rewards.name': 'reward title written by the operator',
+	'loyalty_tiers.name': 'tier title written by the operator',
 	'voice_line_verifications.to_phone':
 		"the organization's own phone line being verified, not a customer",
 }
@@ -126,6 +127,7 @@ describe('person erasure covers every PII column of the tenant schema', () => {
 			'journey_runs',
 			'journey_step_executions',
 			'loyalty_accounts',
+			'loyalty_expiry_notices',
 			'loyalty_ledger',
 			'loyalty_redemptions',
 			'marketing_messages',

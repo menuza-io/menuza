@@ -1,4 +1,5 @@
 import {
+	applyTierMultiplier,
 	earnedPoints,
 	localDay,
 	LOYALTY_HISTORY_LIMIT,
@@ -12,6 +13,8 @@ import {
 	type LoyaltyMemberRow,
 	type LoyaltyProgramView,
 	type LoyaltyRedemptionView,
+	type LoyaltyTierStanding,
+	tierStanding,
 } from '@repo/common/loyalty'
 import {
 	customers,
@@ -25,6 +28,7 @@ import { and, count, desc, eq, or, sql } from 'drizzle-orm'
 import { retryOnSqliteBusy } from '../lib/sqlite-retry.ts'
 import { getLoyaltyEarnSource } from './loyalty-earn-sources.ts'
 import { readMemberRedemptionViews } from './loyalty-redemption-views.ts'
+import { listTiers, readStandingInTx } from './loyalty-tiers-service.ts'
 
 /**
  * Loyalty points, slices 1 and 2: one program per organization, a points
@@ -63,6 +67,7 @@ const DEFAULT_PROGRAM: LoyaltyProgramView = {
 	minimumSpendMinor: 0,
 	timeZone: 'UTC',
 	welcomePoints: 0,
+	expiryMonths: null,
 	updatedAt: null,
 }
 
@@ -85,11 +90,16 @@ export async function readProgram(
 		minimumSpendMinor: row.minimumSpendMinor,
 		timeZone: row.timeZone,
 		welcomePoints: row.welcomePoints,
+		expiryMonths: row.expiryMonths,
 		updatedAt: row.updatedAt,
 	}
 }
 
-export type LoyaltyProgramInput = Omit<LoyaltyProgramView, 'updatedAt'>
+/** What the program form saves. Expiry has its own route and is never touched here. */
+export type LoyaltyProgramInput = Omit<
+	LoyaltyProgramView,
+	'updatedAt' | 'expiryMonths'
+>
 
 export async function saveProgram(
 	db: TenantDatabase,
@@ -144,12 +154,20 @@ export async function listMembers(
 		.orderBy(desc(balance), customers.name, customers.id)
 		.limit(opts.limit)
 		.offset((opts.page - 1) * opts.limit)
-	return { members: rows, total: totalRow?.value ?? 0 }
+	const tiers = await listTiers(db)
+	return {
+		members: rows.map((row) => ({
+			...row,
+			tier: tierStanding(tiers, row.lifetimeEarned).current?.name ?? null,
+		})),
+		total: totalRow?.value ?? 0,
+	}
 }
 
 export type LoyaltyMemberDetail = LoyaltyMemberRow & {
 	history: LoyaltyLedgerRow[]
 	redemptions: LoyaltyRedemptionView[]
+	tierStanding: LoyaltyTierStanding
 }
 
 export async function readMember(
@@ -188,7 +206,14 @@ export async function readMember(
 		customerId,
 		LOYALTY_HISTORY_LIMIT,
 	)
-	return ok({ ...row, history, redemptions })
+	const standing = tierStanding(await listTiers(db), row.lifetimeEarned)
+	return ok({
+		...row,
+		tier: standing.current?.name ?? null,
+		history,
+		redemptions,
+		tierStanding: standing,
+	})
 }
 
 export type AdjustResult = {
@@ -504,7 +529,14 @@ export async function earnFromSource(
 						const program = await readProgram(tx)
 						const verdict = evaluate(program)
 						if ('ok' in verdict) return verdict as LoyaltyResult<EarnOutcome>
-						const { points, earnDay } = verdict
+						const { points: basePoints, earnDay } = verdict
+						// The tier is read here, inside the attempt: a tier list saved or
+						// lifetime points earned meanwhile are seen, never a stale copy.
+						const standing = await readStandingInTx(tx, customerId)
+						const points = applyTierMultiplier(
+							basePoints,
+							standing.current?.multiplierBp ?? 0,
+						)
 						const [customer] = await tx
 							.select({ id: customers.id })
 							.from(customers)

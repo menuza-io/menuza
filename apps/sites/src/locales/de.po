@@ -21,6 +21,14 @@ msgstr "(optional)"
 msgid "{amount} per {unit}"
 msgstr "{amount} pro {unit}"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "{count} {unit} expire on {date}."
+msgstr "{count} {unit} verfallen am {date}."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "{count} more {unit} to reach {tier}."
+msgstr "Noch {count} {unit} bis {tier}."
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Accept all"
 msgstr "Alle akzeptieren"
@@ -436,6 +444,10 @@ msgid "Points earned"
 msgstr "Punkte gesammelt"
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "Points expired"
+msgstr "Punkte verfallen"
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "Points removed"
 msgstr "Punkte abgezogen"
 
@@ -772,8 +784,16 @@ msgid "You do not have enough points for this reward."
 msgstr "Sie haben nicht genug Punkte für diese Prämie."
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "You earn {multiplier}x {unit} on every purchase or visit."
+msgstr "Du erhältst {multiplier}x {unit} bei jedem Einkauf oder Besuch."
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "You have too many claims waiting. Cancel one or wait for the team to decide."
 msgstr "Zu viele Einlösungen warten. Stornieren Sie eine oder warten Sie auf die Entscheidung des Teams."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your {unit} expire {months} months after you earn them."
+msgstr "Deine {unit} verfallen {months} Monate nach dem Sammeln."
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your balance"
@@ -790,3 +810,7 @@ msgstr "Ihre Datenschutzauswahl"
 #: src/pages/profile.astro.ts:3
 msgid "Your Profile"
 msgstr "Ihr Profil"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your tier: {tier}"
+msgstr "Dein Status: {tier}"

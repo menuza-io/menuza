@@ -7,6 +7,8 @@ import {
 	loyaltyEarnRequestSchema,
 	loyaltyAdjustmentSchema,
 	loyaltyProgramUpdateSchema,
+	loyaltyTiersUpdateSchema,
+	loyaltyExpiryUpdateSchema,
 } from '@repo/common/loyalty'
 import { getTenantDb } from '@repo/tenant-db'
 import { Hono } from 'hono'
@@ -28,6 +30,12 @@ import {
 	readProgram,
 	saveProgram,
 } from '../services/loyalty-service.ts'
+import {
+	listTiers,
+	readExpirySetting,
+	replaceTiers,
+	saveExpiry,
+} from '../services/loyalty-tiers-service.ts'
 import { authenticateOperator, requireOperatorClaim } from './operator.ts'
 
 /**
@@ -85,6 +93,63 @@ loyaltyOperatorRoutes.put('/program', async (c) => {
 		Date.now(),
 	)
 	return c.json({ program }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.get('/tiers', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const db = await getTenantDb(auth.orgId)
+	return c.json({ tiers: await listTiers(db) }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.put('/tiers', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const parsed = loyaltyTiersUpdateSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const tiers = await replaceTiers(
+		db,
+		parsed.data.tiers,
+		auth.sub ?? 'operator',
+		Date.now(),
+	)
+	return c.json({ tiers }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.get('/expiry', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const db = await getTenantDb(auth.orgId)
+	const { months } = await readExpirySetting(db)
+	return c.json({ expiry: { months } }, 200, NO_STORE)
+})
+
+loyaltyOperatorRoutes.put('/expiry', async (c) => {
+	const auth = await authenticate(c)
+	if (auth instanceof Response) return auth
+	const denied = requireOperatorClaim(c, auth, 'canUpdate')
+	if (denied) return denied
+	const parsed = loyaltyExpiryUpdateSchema.safeParse(
+		await c.req.json().catch(() => null),
+	)
+	if (!parsed.success) {
+		return c.json({ error: 'invalid_request' }, 400, NO_STORE)
+	}
+	const db = await getTenantDb(auth.orgId)
+	const { months } = await saveExpiry(
+		db,
+		parsed.data.months,
+		auth.sub ?? 'operator',
+		Date.now(),
+	)
+	return c.json({ expiry: { months } }, 200, NO_STORE)
 })
 
 loyaltyOperatorRoutes.get('/members', async (c) => {

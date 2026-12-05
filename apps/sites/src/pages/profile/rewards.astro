@@ -32,7 +32,22 @@ const unavailableHint = i18n._(
 	msg`This business does not offer rewards right now.`,
 )
 
+// Placeholders in braces are filled in by the page script (the values come
+// from the visitor's wallet in the browser).
+const tier = '{tier}'
+const count = '{count}'
+const unit = '{unit}'
+const multiplier = '{multiplier}'
+const months = '{months}'
+const date = '{date}'
+
 const labels = {
+	tierCurrent: i18n._(msg`Your tier: ${tier}`),
+	tierBonus: i18n._(msg`You earn ${multiplier}x ${unit} on every purchase or visit.`),
+	tierNext: i18n._(msg`${count} more ${unit} to reach ${tier}.`),
+	expiryRule: i18n._(msg`Your ${unit} expire ${months} months after you earn them.`),
+	expiryNext: i18n._(msg`${count} ${unit} expire on ${date}.`),
+	entryExpire: i18n._(msg`Points expired`),
 	unitPoints: i18n._(msg`points`),
 	unitStars: i18n._(msg`stars`),
 	claim: i18n._(msg`Claim`),
@@ -94,6 +109,7 @@ if (!organization) {
 						{yourBalance}
 					</h2>
 					<p id="loyalty-balance" class="mt-1 font-heading text-3xl tabular-nums text-foreground"></p>
+					<div id="loyalty-standing" class="mt-3 space-y-1 text-sm text-muted-foreground"></div>
 				</section>
 
 				<section id="loyalty-held-section" class={`hidden ${siteCardClass}`} aria-labelledby="loyalty-held-title">

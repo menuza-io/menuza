@@ -12,10 +12,12 @@ import {
 	customers,
 	loyaltyAccounts,
 	loyaltyErasureWindow,
+	loyaltyExpiryNotices,
 	loyaltyLedger,
 	loyaltyProgram,
 	loyaltyRedemptions,
 	loyaltyRewards,
+	loyaltyTiers,
 } from './schema.ts'
 
 async function rejectsWith(promise: PromiseLike<unknown>, pattern: RegExp) {
@@ -66,10 +68,12 @@ describe('loyalty schema', () => {
 		expect(tables.map((t) => t.name)).toEqual([
 			'loyalty_accounts',
 			'loyalty_erasure_window',
+			'loyalty_expiry_notices',
 			'loyalty_ledger',
 			'loyalty_program',
 			'loyalty_redemptions',
 			'loyalty_rewards',
+			'loyalty_tiers',
 		])
 	})
 
@@ -483,6 +487,144 @@ describe('loyalty schema', () => {
 				),
 				/UNIQUE|constraint/i,
 			)
+		} finally {
+			upgraded.close()
+			fs.rmSync(dir, { recursive: true, force: true })
+		}
+	})
+	it('accepts the expire ledger type and keeps the ledger append-only', async () => {
+		await db.insert(loyaltyLedger).values({
+			customerId: 'c1',
+			type: 'expire',
+			points: -3,
+			balanceAfter: 2,
+			idempotencyKey: 'expire:c1:1',
+			actor: 'system',
+		})
+		await rejectsWith(
+			db.update(loyaltyLedger).set({ points: -1 }),
+			/append-only/,
+		)
+		await rejectsWith(db.delete(loyaltyLedger), /append-only/)
+	})
+
+	it('bounds the expiry period', async () => {
+		for (const bad of [2, 61, 6.5]) {
+			await rejectsWith(
+				db.insert(loyaltyProgram).values({ id: 'default', expiryMonths: bad }),
+				/CHECK|constraint/i,
+			)
+		}
+		await db
+			.insert(loyaltyProgram)
+			.values({ id: 'default', expiryMonths: 12, expiryEnabledAt: 5 })
+		const [row] = await db.select().from(loyaltyProgram)
+		expect(row).toMatchObject({ expiryMonths: 12, expiryEnabledAt: 5 })
+	})
+
+	it('bounds tiers: thresholds, multipliers, unique names, at most four', async () => {
+		const tier = (name: string, threshold: number, multiplierBp = 10_000) => ({
+			name,
+			threshold,
+			multiplierBp,
+		})
+		for (const bad of [
+			tier('A', 0),
+			tier('A', 1.5),
+			tier('A', 1_000_000_001),
+			tier('A', 1, 9_999),
+			tier('A', 1, 50_001),
+			tier('', 1),
+			tier('x'.repeat(41), 1),
+		]) {
+			await rejectsWith(
+				db.insert(loyaltyTiers).values(bad),
+				/CHECK|constraint/i,
+			)
+		}
+		await db.insert(loyaltyTiers).values(tier('Silver', 100, 15_000))
+		await rejectsWith(
+			db.insert(loyaltyTiers).values(tier('SILVER', 200)),
+			/UNIQUE|constraint/i,
+		)
+		await rejectsWith(
+			db.insert(loyaltyTiers).values(tier('Other', 100)),
+			/UNIQUE|constraint/i,
+		)
+		await db.insert(loyaltyTiers).values(tier('B', 200))
+		await db.insert(loyaltyTiers).values(tier('C', 300))
+		await db.insert(loyaltyTiers).values(tier('D', 400))
+		await rejectsWith(
+			db.insert(loyaltyTiers).values(tier('E', 500)),
+			/at most 4 tiers/,
+		)
+	})
+
+	it('deletes expiry notices with the customer', async () => {
+		await db
+			.insert(loyaltyExpiryNotices)
+			.values({ customerId: 'c1', noticeKey: '7d:1' })
+		await rejectsWith(
+			db
+				.insert(loyaltyExpiryNotices)
+				.values({ customerId: 'c1', noticeKey: '7d:1' }),
+			/UNIQUE|constraint|PRIMARY/i,
+		)
+		await db.delete(customers).where(eq(customers.id, 'c1'))
+		expect(await db.select().from(loyaltyExpiryNotices)).toHaveLength(0)
+	})
+
+	it('keeps program and ledger rows and the append-only triggers across migration 0033', async () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tenant-db-loyalty-33-'))
+		const upgraded = createClient({ url: `file:${path.join(dir, 'up.db')}` })
+		try {
+			const pkgRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+			const copy = path.join(dir, 'drizzle')
+			fs.cpSync(path.join(pkgRoot, 'drizzle'), copy, { recursive: true })
+			const journalPath = path.join(copy, 'meta', '_journal.json')
+			const journal = JSON.parse(fs.readFileSync(journalPath, 'utf8'))
+			const entries = journal.entries as { tag: string }[]
+			fs.writeFileSync(
+				journalPath,
+				JSON.stringify({
+					...journal,
+					entries: entries.filter((e) => e.tag < '0033_loyalty_tiers_expiry'),
+				}),
+			)
+			const old = drizzle(upgraded)
+			await migrate(old, { migrationsFolder: copy })
+			await old.run(sql`PRAGMA foreign_keys = ON`)
+			await old.run(
+				sql`INSERT INTO customers (id, name, phone) VALUES ('c1', 'A', '+1555')`,
+			)
+			await old.run(
+				sql`INSERT INTO loyalty_program (id, status, unit_label, welcome_points) VALUES ('default', 'active', 'stars', 7)`,
+			)
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l1', 'c1', 'redeem_hold', -5, 0, 'k1', 'u1')`,
+			)
+			fs.writeFileSync(journalPath, JSON.stringify(journal))
+			await migrate(old, { migrationsFolder: copy })
+			expect(await old.all(sql`SELECT * FROM loyalty_program`)).toMatchObject([
+				{
+					status: 'active',
+					unit_label: 'stars',
+					welcome_points: 7,
+					expiry_months: null,
+					expiry_enabled_at: null,
+				},
+			])
+			expect(await old.all(sql`SELECT * FROM loyalty_ledger`)).toMatchObject([
+				{ id: 'l1', type: 'redeem_hold', points: -5 },
+			])
+			await old.run(
+				sql`INSERT INTO loyalty_ledger (id, customer_id, type, points, balance_after, idempotency_key, actor) VALUES ('l2', 'c1', 'expire', -1, 0, 'k2', 'system')`,
+			)
+			await rejectsWith(
+				old.run(sql`UPDATE loyalty_ledger SET points = 9`),
+				/append-only/,
+			)
+			await rejectsWith(old.run(sql`DELETE FROM loyalty_ledger`), /append-only/)
 		} finally {
 			upgraded.close()
 			fs.rmSync(dir, { recursive: true, force: true })

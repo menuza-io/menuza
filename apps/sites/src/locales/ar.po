@@ -21,6 +21,14 @@ msgstr "(اختياري)"
 msgid "{amount} per {unit}"
 msgstr "{amount} لكل {unit}"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "{count} {unit} expire on {date}."
+msgstr "تنتهي صلاحية {count} {unit} في {date}."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "{count} more {unit} to reach {tier}."
+msgstr "{count} {unit} إضافية للوصول إلى {tier}."
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Accept all"
 msgstr "قبول الكل"
@@ -436,6 +444,10 @@ msgid "Points earned"
 msgstr "نقاط مكتسبة"
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "Points expired"
+msgstr "انتهت صلاحية النقاط"
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "Points removed"
 msgstr "تمت إزالة نقاط"
 
@@ -772,8 +784,16 @@ msgid "You do not have enough points for this reward."
 msgstr "ليس لديك نقاط كافية لهذه المكافأة."
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "You earn {multiplier}x {unit} on every purchase or visit."
+msgstr "تكسب {multiplier}x من {unit} على كل عملية شراء أو زيارة."
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "You have too many claims waiting. Cancel one or wait for the team to decide."
 msgstr "لديك طلبات كثيرة قيد الانتظار. ألغِ أحدها أو انتظر قرار الفريق."
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your {unit} expire {months} months after you earn them."
+msgstr "تنتهي صلاحية {unit} لديك بعد {months} أشهر من كسبها."
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your balance"
@@ -790,3 +810,7 @@ msgstr "خياراتك للخصوصية"
 #: src/pages/profile.astro.ts:3
 msgid "Your Profile"
 msgstr "ملفك الشخصي"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your tier: {tier}"
+msgstr "مستواك: {tier}"

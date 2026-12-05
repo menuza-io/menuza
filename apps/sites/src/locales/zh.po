@@ -21,6 +21,14 @@ msgstr "（选填）"
 msgid "{amount} per {unit}"
 msgstr "每{unit} {amount}"
 
+#: src/pages/profile/rewards.astro.ts:3
+msgid "{count} {unit} expire on {date}."
+msgstr "{count} {unit} 将于 {date} 到期。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "{count} more {unit} to reach {tier}."
+msgstr "再获得 {count} {unit} 即可达到 {tier}。"
+
 #: src/components/ConsentBanner.astro.ts:3
 msgid "Accept all"
 msgstr "全部接受"
@@ -436,6 +444,10 @@ msgid "Points earned"
 msgstr "获得积分"
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "Points expired"
+msgstr "积分已过期"
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "Points removed"
 msgstr "已扣除积分"
 
@@ -772,8 +784,16 @@ msgid "You do not have enough points for this reward."
 msgstr "您的积分不足以兑换此奖励。"
 
 #: src/pages/profile/rewards.astro.ts:3
+msgid "You earn {multiplier}x {unit} on every purchase or visit."
+msgstr "每次购买或到访可获得 {multiplier} 倍{unit}。"
+
+#: src/pages/profile/rewards.astro.ts:3
 msgid "You have too many claims waiting. Cancel one or wait for the team to decide."
 msgstr "待处理的兑换过多。请取消一项或等待团队处理。"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your {unit} expire {months} months after you earn them."
+msgstr "您的{unit}在获得 {months} 个月后到期。"
 
 #: src/pages/profile/rewards.astro.ts:3
 msgid "Your balance"
@@ -790,3 +810,7 @@ msgstr "您的隐私选择"
 #: src/pages/profile.astro.ts:3
 msgid "Your Profile"
 msgstr "您的资料"
+
+#: src/pages/profile/rewards.astro.ts:3
+msgid "Your tier: {tier}"
+msgstr "您的等级：{tier}"

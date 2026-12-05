@@ -1,11 +1,13 @@
 # Loyalty (points)
 
-Status: slices 1 to 4 of a staged backport. Behind the `loyalty.enabled` flag
+Status: slices 1 to 5 of a staged backport. Behind the `loyalty.enabled` flag
 (default off). What exists today is the points ledger with manual adjustments,
 earning rules, a generic earn-event source registry, a welcome bonus, and a
 rewards catalog with redemption (hold, confirm, cancel), and the customer wallet
-(balance, history, rewards, claim, cancel own hold) on Sites. Tiers, expiry,
-referrals and promotions are later slices (see [Slices](#slices)).
+(balance, history, rewards, claim, cancel own hold) on Sites, tiers (a level
+from lifetime earned points, with an optional earn multiplier), and points
+expiry (tick-driven, with advance notice). Referrals and promotions are later
+slices (see [Slices](#slices)).
 
 ## What it does
 
@@ -27,19 +29,19 @@ referrals and promotions are later slices (see [Slices](#slices)).
 Balances belong to a customer, so they follow customer data
 ([tenant-data-residency.md](./tenant-data-residency.md)):
 
-| Where         | What                                                                                                                                                                                |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger`, `loyalty_rewards`, `loyalty_redemptions` (`packages/tenant-db/src/schema.ts`, migrations `0029`, `0031`, `0032`) |
-| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                                                                          |
-| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them                                                        |
+| Where         | What                                                                                                                                                                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Regional DB   | `loyalty_program` (one row), `loyalty_accounts`, `loyalty_ledger`, `loyalty_rewards`, `loyalty_redemptions`, `loyalty_tiers`, `loyalty_expiry_notices` (`packages/tenant-db/src/schema.ts`, migrations `0029`, `0031`, `0032`, `0033`) |
+| Control plane | Only the `loyalty.enabled` flag. No balance, name or phone                                                                                                                                                                             |
+| Browser       | Reads and writes go straight to the regional tenant-api with a short-lived operator token. The App server never proxies them                                                                                                           |
 
 The ledger holds a customer id, a signed integer, the balance after, a reason
 **code** (never free text), an idempotency key and the operator's control-plane
 user id. Nothing in it names a person.
 
-**Person erasure.** `loyalty_accounts`, `loyalty_ledger` and
-`loyalty_redemptions` are keyed by `customer_id`. `erasePerson` deletes all
-three inside its regional transaction (the same erasure marker lets the
+**Person erasure.** `loyalty_accounts`, `loyalty_ledger`, `loyalty_redemptions`
+and `loyalty_expiry_notices` are keyed by `customer_id`. `erasePerson` deletes
+all four inside its regional transaction (the same erasure marker lets the
 append-only and never-delete triggers pass), and
 `person-erasure-pii-columns.test.ts` fails if a new `customer_id` table is not
 handled.
@@ -80,11 +82,11 @@ amounts are integers; money is in minor units.
   window). Neither pays twice.
 - **Ledger types**: `adjustment`, `earn`, `welcome`, plus `redeem_hold` and
   `redeem_release` from slice 3 (migration `0032` widened the CHECK the same way
-  `0031` did and recreated the triggers). An earn row carries the source type
-  and an opaque `source_ref` (ids only, never a name); the actor is `system`.
-  Migration `0031` rebuilt the table to widen the type CHECK and recreated the
-  append-only triggers (`loyalty-schema.test.ts` migrates slice 1 data through
-  it).
+  `0031` did and recreated the triggers) and `expire` from slice 5 (migration
+  `0033`, same rebuild). An earn row carries the source type and an opaque
+  `source_ref` (ids only, never a name); the actor is `system`. Migration `0031`
+  rebuilt the table to widen the type CHECK and recreated the append-only
+  triggers (`loyalty-schema.test.ts` migrates slice 1 data through it).
 
 ### Source registry
 
@@ -132,6 +134,97 @@ event finishes; an operator can re-check one event with `POST /earn`.
   `409 balance_limit`, like an adjustment.
 - Keep business-type words out of the core: `loyalty-vocabulary.test.ts` scans
   the loyalty service files and the operator route.
+
+## Tiers
+
+Up to four tiers per program, each with a name (1 to 40 characters, unique
+ignoring case), a **threshold** in lifetime earned points (1 to 1,000,000,000,
+unique) and an **earn multiplier** from 1x to 5x (stored as basis points, 10000
+to 50000, so 1.5x is 15000). The operator edits the whole list on the page
+("Tiers", `PUT /operator/loyalty/tiers` replaces it in one transaction; a
+trigger caps the table at four rows).
+
+- **A tier is computed, never stored.** A customer's tier is the highest tier
+  whose threshold is at or below `loyalty_accounts.lifetime_earned`. That total
+  only grows (spending, holds, releases and expiry never change it), so
+  spending, holds and expiry never lower a tier, and there is no per-customer
+  tier row to go stale or to erase. Only editing the tier list changes who
+  qualifies (raising a threshold can drop a customer below it). Changing the
+  list changes everyone's tier at once.
+- **The multiplier applies to earn events only** (`earnFromSource`): the points
+  of a spend or visit event are scaled by the tier the customer has reached
+  _before_ the event, rounded down, never above the 100,000 per-event limit, and
+  never below the base amount. It does not apply to the welcome bonus or manual
+  adjustments. The tier list and the customer's lifetime total are read inside
+  the transaction attempt, so a list saved or points earned meanwhile are seen.
+  A replayed event keeps its first answer whatever the tiers are now.
+- **Where it shows.** The operator page lists each customer's tier and the
+  customer window shows the tier and how far the next one is. The wallet
+  (`GET /loyalty/wallet`) carries `tier: {current, next}` (null when the program
+  has no tiers) with the multiplier, the next tier's name and the points to go;
+  Sites shows it under the balance.
+- Deliberately not here: rolling windows, grace periods and downgrades. With a
+  lifetime threshold nothing is ever lost, so there is nothing to warn about.
+
+## Points expiry
+
+One setting for the program: **months** (3 to 60) or off (the default). Earned
+points older than that many calendar months expire, oldest first.
+
+- **Lots, first in, first out.** `computeExpiry` (`@repo/common/loyalty`) is a
+  pure function of the ledger. Every credit (earn, welcome, positive adjustment,
+  a released hold) is a lot that expires `months` after it was credited; every
+  debit (a hold, a negative adjustment, an earlier expiry) uses up the oldest
+  lots first. The lots left, clamped to the balance, are what can still expire.
+  A released hold counts as a fresh credit from the day it is released (the
+  customer is not punished for a hold that was cancelled).
+- **Switching on.** Turning expiry on from off stamps `expiry_enabled_at`;
+  points earned before that moment count from it, so nothing expires at once and
+  existing balances get a full period. Changing the length while on keeps the
+  stamp. Turning it off clears it. Shortening the period while on also moves the
+  stamp (to 30 days from now minus the new period, stepped forward where
+  month-end clamping would land it early), so a shorter period never expires
+  points within 30 days of the change, leaving time for the notices.
+- **The tick.** `runLoyaltyTickForOrg` (`loyalty-expiry-service.ts`) runs from
+  the regional tick, the same hourly cron fan-out and Node interval as the staff
+  tick and birthday journeys, at most once an hour per organization. It does
+  nothing unless `loyalty.enabled` is on (asked of the App and cached, like the
+  wallet; unknown counts as off), the program is `active` and expiry is on. It
+  never throws, so it cannot hold up the rest of the tick. Candidates are the
+  accounts with a balance and a credit old enough to be due or within the notice
+  window; each customer is processed in its own transaction.
+- **Ledger-correct and replay-safe.** Inside the transaction (program, balance
+  and ledger re-read on every attempt) the tick posts one negative `expire` row
+  for everything due. The ledger stays append-only: expiry only adds rows. The
+  idempotency key is `expire:<customerId>:<dueThrough>`, where `dueThrough` is
+  the newest expiry date among the lapsed lots, so a re-run, a retry or two
+  overlapping ticks never expire a period twice (and because the `expire` row
+  uses up the oldest lots, a re-run finds nothing due anyway). It does not count
+  in `lifetime_earned`. A balance is never taken below zero.
+- **Advance notice.** After expiring what is due, the tick tells a customer
+  whose points lapse within 30 days, and again within 7 days (the count is what
+  lapses on the date shown, the earliest lot date), through the existing
+  customer push (`sendCustomerPush`, kind `service`, path `/profile/rewards`).
+  The text is a title and one line with a count and a date, in Arabic when the
+  customer's most recently seen device is Arabic, English otherwise: no name,
+  phone or customer id, and nothing is sent to the control plane (there is no
+  cross-plane event). `loyalty_expiry_notices` claims each notice
+  (`<stage>d:<expiresAt>`) before sending, so a replay never sends it twice; a
+  notice that could not be delivered (no registered device, pushes switched off)
+  is not claimed at all (a customer with no device is skipped before any write).
+  Customers without the customer app get no notice, but the wallet always shows
+  what expires and when.
+- **Wallet.** `GET /loyalty/wallet` carries
+  `expiry: {months, nextExpiryAt, nextExpiryPoints, expiringWithin30d}` (null
+  when expiry is off), computed with the same function.
+- **Large organizations.** A pass handles at most 500 customers and stores a
+  cursor (`loyalty_program.expiry_cursor`), so the next tick continues after it,
+  also after a restart. The hourly throttle starts only when a sweep finishes;
+  saving the expiry setting starts a new sweep.
+- **Known limits.** Notice dates use the program's time zone. A refund reversal
+  does not exist yet, so a clawback is a manual adjustment that takes the oldest
+  lots. A customer with no registered device is skipped before any write (no
+  notice is claimed), and the newest device sets the notice language.
 
 ## Rewards and redemption
 
@@ -265,8 +358,12 @@ customer call); Sites SSR and the App never see a balance. The customer app
 | --------------------------------------- | --------- | ----------------------------------------- |
 | `GET /program`                          | token     | State and currency label                  |
 | `PUT /program`                          | canUpdate | Save state, label, earning rule, welcome  |
-| `GET /members?search=&page=`            | token     | Customers with balances, 25 per page      |
+| `GET /members?search=&page=`            | token     | Customers with balances and tier, 25/page |
 | `GET /members/:customerId`              | token     | One customer, balance and last 50 changes |
+| `GET /tiers`                            | token     | The tier list, lowest threshold first     |
+| `PUT /tiers`                            | canUpdate | Replace the tier list (at most four)      |
+| `GET /expiry`                           | token     | The expiry period in months, or null      |
+| `PUT /expiry`                           | canUpdate | Set or clear it (`{months}`)              |
 | `POST /members/:customerId/adjust`      | canUpdate | Add or remove points (idempotent)         |
 | `POST /members/:customerId/welcome`     | canUpdate | Give the welcome bonus, once              |
 | `GET /earn/sources`                     | token     | Registered source types                   |
@@ -286,15 +383,15 @@ Nothing here uses `inArray` over data-sized input (bound-parameter guard).
 
 1. **Points ledger and manual adjustments** (done).
 2. **Earning rules, a generic earn-event source registry and a welcome bonus**
-   (done). Refund reversal, tier multipliers and promotions come with the slices
-   that need them.
+   (done). Refund reversal and promotions come with the slices that need them.
 3. Rewards catalog and redemption (hold, confirm, cancel) with operator approval
    (done). The member-initiated path arrives with the wallet.
 4. Customer-facing wallet: tenant-api customer routes and the Sites Rewards page
    (done). The customer app (`apps/customer`, Expo) screen is a follow-up that
    calls the same routes.
-5. Tiers (rolling window, multipliers) and points expiry (tick-driven, advance
-   notice).
+5. Tiers (lifetime thresholds, earn multiplier) and points expiry (tick-driven,
+   first in first out, advance notice) (done). Rolling-window tiers with grace
+   and downgrades were not backported.
 6. Referrals (code, hold window, reversal) and bonus-point promotions.
 7. Marketing hooks: journey triggers and audience filters from loyalty state.
 

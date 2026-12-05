@@ -23,6 +23,7 @@ export const programSchema = z.object({
 		minimumSpendMinor: z.number(),
 		timeZone: z.string(),
 		welcomePoints: z.number(),
+		expiryMonths: z.number().nullable(),
 		updatedAt: z.number().nullable(),
 	}),
 })
@@ -33,6 +34,7 @@ const memberRow = z.object({
 	phone: z.string().nullable(),
 	balance: z.number(),
 	lifetimeEarned: z.number(),
+	tier: z.string().nullable(),
 })
 
 export const membersSchema = z.object({
@@ -87,8 +89,32 @@ export const redemptionResultSchema = z.object({
 	replayed: z.boolean(),
 })
 
+const tierRow = z.object({
+	id: z.string(),
+	name: z.string(),
+	threshold: z.number(),
+	multiplierBp: z.number(),
+})
+export const tiersSchema = z.object({ tiers: z.array(tierRow) })
+export const expirySchema = z.object({
+	expiry: z.object({ months: z.number().nullable() }),
+})
+export type TierRow = z.infer<typeof tierRow>
+
 export const memberDetailSchema = z.object({
 	member: memberRow.extend({
+		tierStanding: z.object({
+			current: z
+				.object({ name: z.string(), multiplierBp: z.number() })
+				.nullable(),
+			next: z
+				.object({
+					name: z.string(),
+					threshold: z.number(),
+					pointsToGo: z.number(),
+				})
+				.nullable(),
+		}),
 		history: z.array(ledgerRow),
 		redemptions: z.array(redemptionSchema),
 	}),

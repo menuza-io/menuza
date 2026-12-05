@@ -16,6 +16,7 @@ import { SignJWT } from 'jose'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { syncEnvFromProcess } from '../lib/secrets.ts'
 import { adjustPoints, saveProgram } from '../services/loyalty-service.ts'
+import { replaceTiers, saveExpiry } from '../services/loyalty-tiers-service.ts'
 import {
 	createReward,
 	decideRedemption,
@@ -192,6 +193,8 @@ describe('customer loyalty wallet routes', () => {
 			balance: 120,
 			lifetimeEarned: 120,
 			redemptions: [],
+			tier: null,
+			expiry: null,
 		})
 		const text = JSON.stringify(body)
 		for (const secret of ['Sam Private', 'Alex Private', '+1555', sam, alex]) {
@@ -201,6 +204,38 @@ describe('customer loyalty wallet routes', () => {
 			await call('GET', '/wallet', undefined, alexToken)
 		).json()
 		expect(other.wallet.balance).toBe(7)
+	})
+
+	it('shows the tier reached and the next one, and when points expire', async () => {
+		const db = await getTenantDb(ORG)
+		await replaceTiers(
+			db,
+			[
+				{ name: 'Silver', threshold: 100, multiplierBp: 15_000 },
+				{ name: 'Gold', threshold: 500, multiplierBp: 20_000 },
+			],
+			'op',
+			Date.now(),
+		)
+		await give(sam, 120, 'seed-key-1')
+		await saveExpiry(db, 12, 'op', Date.now())
+		const body = await (await call('GET', '/wallet')).json()
+		expect(body.wallet.tier).toEqual({
+			current: { name: 'Silver', multiplierBp: 15_000 },
+			next: { name: 'Gold', threshold: 500, pointsToGo: 380 },
+		})
+		expect(body.wallet.expiry).toMatchObject({
+			months: 12,
+			nextExpiryPoints: 120,
+			expiringWithin30d: 0,
+		})
+		expect(body.wallet.expiry.nextExpiryAt).toBeGreaterThan(Date.now())
+		// Another customer's wallet starts with no tier reached.
+		const other = await (
+			await call('GET', '/wallet', undefined, alexToken)
+		).json()
+		expect(other.wallet.tier.current).toBeNull()
+		expect(other.wallet.expiry.nextExpiryAt).toBeNull()
 	})
 
 	it('shows a zero balance before any activity and 404 for an erased customer', async () => {

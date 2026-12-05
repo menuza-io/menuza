@@ -10,6 +10,7 @@ import {
 	journeyStepExecutions,
 	loyaltyAccounts,
 	loyaltyErasureWindow,
+	loyaltyExpiryNotices,
 	loyaltyLedger,
 	loyaltyRedemptions,
 	marketingMessages,
@@ -390,6 +391,9 @@ export async function erasePerson(
 				await tx
 					.delete(loyaltyRedemptions)
 					.where(inArray(loyaltyRedemptions.customerId, chunk))
+				await tx
+					.delete(loyaltyExpiryNotices)
+					.where(inArray(loyaltyExpiryNotices.customerId, chunk))
 				await tx
 					.delete(loyaltyAccounts)
 					.where(inArray(loyaltyAccounts.customerId, chunk))

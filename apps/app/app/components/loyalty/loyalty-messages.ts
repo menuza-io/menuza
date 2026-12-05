@@ -38,6 +38,7 @@ export const TYPE_LABELS = {
 	welcome: msg`Welcome bonus`,
 	redeem_hold: msg`Reward (held)`,
 	redeem_release: msg`Reward cancelled`,
+	expire: msg`Expired`,
 } as const satisfies Record<LoyaltyLedgerType, unknown>
 
 export const REDEMPTION_STATE_LABELS = {

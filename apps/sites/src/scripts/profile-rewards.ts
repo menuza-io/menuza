@@ -17,6 +17,9 @@ import {
 	loadHistory,
 	loadRewards,
 	loadWallet,
+	fillTemplate,
+	formatDay,
+	formatMultiplier,
 	mergeEntries,
 	walletErrorKey,
 	type WalletResult,
@@ -59,6 +62,7 @@ export function initProfileRewardsPage() {
 	const unavailable = document.getElementById('loyalty-unavailable')
 	const status = document.getElementById('loyalty-status')
 	const balanceEl = document.getElementById('loyalty-balance')
+	const standingEl = document.getElementById('loyalty-standing')
 	const heldSection = document.getElementById('loyalty-held-section')
 	const heldList = document.getElementById('loyalty-held')
 	const rewardsList = document.getElementById('loyalty-rewards')
@@ -134,9 +138,56 @@ export function initProfileRewardsPage() {
 		return t(`error_${walletErrorKey(code)}`)
 	}
 
+	function renderStanding() {
+		const box = standingEl
+		if (!box || !wallet) return
+		const lines: string[] = []
+		const tier = wallet.tier
+		if (tier?.current) {
+			lines.push(fillTemplate(t('tierCurrent'), { tier: tier.current.name }))
+			if (tier.current.multiplierBp > 10_000) {
+				lines.push(
+					fillTemplate(t('tierBonus'), {
+						multiplier: formatMultiplier(tier.current.multiplierBp, locale),
+						unit: unit(),
+					}),
+				)
+			}
+		}
+		if (tier?.next) {
+			lines.push(
+				fillTemplate(t('tierNext'), {
+					count: num(tier.next.pointsToGo),
+					unit: unit(),
+					tier: tier.next.name,
+				}),
+			)
+		}
+		const expiry = wallet.expiry
+		if (expiry) {
+			lines.push(
+				fillTemplate(t('expiryRule'), {
+					unit: unit(),
+					months: num(expiry.months),
+				}),
+			)
+			if (expiry.nextExpiryAt !== null && expiry.nextExpiryPoints > 0) {
+				lines.push(
+					fillTemplate(t('expiryNext'), {
+						count: num(expiry.nextExpiryPoints),
+						unit: unit(),
+						date: formatDay(expiry.nextExpiryAt, locale),
+					}),
+				)
+			}
+		}
+		box.replaceChildren(...lines.map((line) => el('p', '', line)))
+	}
+
 	function renderBalance() {
 		if (!wallet) return
 		balanceEl!.textContent = `${num(wallet.balance)} ${unit()}`
+		renderStanding()
 	}
 
 	function renderHeld() {
@@ -230,6 +281,8 @@ export function initProfileRewardsPage() {
 				return t('entryHold')
 			case 'redeem_release':
 				return t('entryRelease')
+			case 'expire':
+				return t('entryExpire')
 			default:
 				return t('entryOther')
 		}
@@ -306,19 +359,30 @@ export function initProfileRewardsPage() {
 	}
 
 	/** Never throws: a failed reload must not replace the result of the claim or cancel that already succeeded. */
+	/**
+	 * The balance changed but the wallet could not be reloaded: what was about to
+	 * expire may no longer be there (a hold uses the oldest points first), so
+	 * drop the expiry figures instead of showing a count above the balance.
+	 */
+	function applySettledBalance(balance: number) {
+		if (!wallet) return
+		wallet.balance = balance
+		wallet.expiry = null
+	}
+
 	async function refreshAfterChange(settled: { balance: number } | null) {
 		let complete = false
 		try {
 			const [w, h] = await Promise.all([loadWallet(), loadHistory(1)])
 			if (w.kind === 'ok') wallet = w.data
-			else if (wallet && settled) wallet.balance = settled.balance
+			else if (wallet && settled) applySettledBalance(settled.balance)
 			if (h.kind === 'ok') {
 				entries = mergeEntries(entries, h.data.entries)
 				historyTotal = h.data.total
 			}
 			complete = w.kind === 'ok' && h.kind === 'ok'
 		} catch {
-			if (wallet && settled) wallet.balance = settled.balance
+			if (wallet && settled) applySettledBalance(settled.balance)
 		}
 		renderAllKeepingFocus()
 		if (!complete) {

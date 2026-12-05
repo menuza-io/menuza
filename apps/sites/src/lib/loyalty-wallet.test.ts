@@ -4,6 +4,9 @@ import {
 	cancelClaim,
 	claimReward,
 	createClaimKeys,
+	fillTemplate,
+	formatDay,
+	formatMultiplier,
 	formatPoints,
 	isDefinitive,
 	loadHistory,
@@ -201,5 +204,27 @@ describe('helpers', () => {
 	it('formats in the page locale and survives a bad one', () => {
 		expect(formatPoints(1234567, 'en')).toBe('1,234,567')
 		expect(formatPoints(12, 'not a locale!!')).toBe('12')
+	})
+})
+
+describe('wallet text helpers', () => {
+	it('fills known tokens and leaves unknown ones, without touching values', () => {
+		expect(
+			fillTemplate('{count} more {unit} to reach {tier}.', {
+				count: '1,200',
+				unit: 'points',
+				tier: 'Gold {count}',
+			}),
+		).toBe('1,200 more points to reach Gold {count}.')
+		expect(fillTemplate('Hi {other} {constructor}', { a: 'b' })).toBe(
+			'Hi {other} {constructor}',
+		)
+	})
+
+	it('formats a multiplier and a day', () => {
+		expect(formatMultiplier(15_000, 'en')).toBe('1.5')
+		expect(formatMultiplier(22_500, 'en')).toBe('2.25')
+		expect(formatMultiplier(20_000, 'en')).toBe('2')
+		expect(formatDay(Date.UTC(2026, 5, 5, 12), 'en')).toMatch(/2026/)
 	})
 })

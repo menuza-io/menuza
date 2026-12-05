@@ -3059,6 +3059,7 @@ export const LOYALTY_LEDGER_TYPE_VALUES = [
 	'welcome',
 	'redeem_hold',
 	'redeem_release',
+	'expire',
 ] as const
 export const LOYALTY_REWARD_STATUS_VALUES = ['active', 'archived'] as const
 export const LOYALTY_REDEMPTION_STATE_VALUES = [
@@ -3105,6 +3106,15 @@ export const loyaltyProgram = sqliteTable(
 		timeZone: text('time_zone').notNull().default('UTC'),
 		// One-time grant for a new member; 0 is off.
 		welcomePoints: integer('welcome_points').notNull().default(0),
+		// Points expiry (slice 5). Null is off. Otherwise earned points that are
+		// older than this many calendar months expire, oldest first.
+		expiryMonths: integer('expiry_months'),
+		// When expiry was last turned on: points earned before it count from
+		// this moment, so switching it on never expires anything at once.
+		expiryEnabledAt: integer('expiry_enabled_at'),
+		// Where the last capped expiry pass stopped (a customer id); null when the
+		// sweep is complete. Kept here so a restart resumes instead of starting over.
+		expiryCursor: text('expiry_cursor'),
 		updatedAt: integer('updated_at').notNull().default(nowMs),
 		// Control-plane user id of the operator who last changed it.
 		updatedBy: text('updated_by'),
@@ -3129,6 +3139,10 @@ export const loyaltyProgram = sqliteTable(
 		check(
 			'chk_loyalty_program_welcome',
 			sql`${table.welcomePoints} BETWEEN 0 AND 100000`,
+		),
+		check(
+			'chk_loyalty_program_expiry',
+			sql`${table.expiryMonths} IS NULL OR (typeof(${table.expiryMonths}) = 'integer' AND ${table.expiryMonths} BETWEEN 3 AND 60)`,
 		),
 		check('chk_loyalty_program_singleton', sql`${table.id} = 'default'`),
 		check(
@@ -3194,7 +3208,7 @@ export const loyaltyLedger = sqliteTable(
 		check('chk_loyalty_ledger_balance_after', sql`${table.balanceAfter} >= 0`),
 		check(
 			'chk_loyalty_ledger_type',
-			sql`${table.type} IN ('adjustment', 'earn', 'welcome', 'redeem_hold', 'redeem_release')`,
+			sql`${table.type} IN ('adjustment', 'earn', 'welcome', 'redeem_hold', 'redeem_release', 'expire')`,
 		),
 		uniqueIndex('uq_loyalty_ledger_idempotency').on(table.idempotencyKey),
 		uniqueIndex('uq_loyalty_ledger_visit_day')
@@ -3297,6 +3311,61 @@ export const loyaltyRedemptions = sqliteTable(
 	],
 )
 
+// Tiers (slice 5). A tier is a level a customer reaches when their lifetime
+// earned points pass its threshold; there is no per-customer tier row, so a
+// customer's tier is always computed from `loyalty_accounts.lifetime_earned`
+// (which only grows: spending, holds and expiry never lower it, though an
+// operator editing the tier list can change who qualifies). The multiplier scales points
+// from earn events only. At most four tiers, enforced by a trigger. Operator
+// catalog data, not customer data.
+export const LOYALTY_MAX_TIER_COUNT = 4
+export const loyaltyTiers = sqliteTable(
+	'loyalty_tiers',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => randomUUID()),
+		name: text('name').notNull(),
+		// Lifetime earned points needed to be in this tier.
+		threshold: integer('threshold').notNull(),
+		// Earn multiplier in basis points: 10000 is x1, 15000 is x1.5.
+		multiplierBp: integer('multiplier_bp').notNull().default(10000),
+		createdAt: integer('created_at').notNull().default(nowMs),
+		updatedBy: text('updated_by'),
+	},
+	(table) => [
+		check(
+			'chk_loyalty_tiers_threshold',
+			sql`typeof(${table.threshold}) = 'integer' AND ${table.threshold} BETWEEN 1 AND 1000000000`,
+		),
+		check(
+			'chk_loyalty_tiers_multiplier',
+			sql`typeof(${table.multiplierBp}) = 'integer' AND ${table.multiplierBp} BETWEEN 10000 AND 50000`,
+		),
+		check(
+			'chk_loyalty_tiers_name',
+			sql`length(${table.name}) BETWEEN 1 AND 40`,
+		),
+		uniqueIndex('uq_loyalty_tiers_threshold').on(table.threshold),
+		uniqueIndex('uq_loyalty_tiers_name').on(sql`lower(${table.name})`),
+	],
+)
+
+// One row per expiry notice already claimed for a customer, so a re-run of the
+// tick never sends the same notice twice. `noticeKey` is `<stage>:<expiresAt>`.
+// Keyed by customer, so person erasure deletes it.
+export const loyaltyExpiryNotices = sqliteTable(
+	'loyalty_expiry_notices',
+	{
+		customerId: text('customer_id')
+			.notNull()
+			.references(() => customers.id, { onDelete: 'cascade' }),
+		noticeKey: text('notice_key').notNull(),
+		createdAt: integer('created_at').notNull().default(nowMs),
+	},
+	(table) => [primaryKey({ columns: [table.customerId, table.noticeKey] })],
+)
+
 // Person erasure is the only way a ledger row is ever deleted. It inserts one
 // marker row here, deletes the person's ledger rows, and removes the marker, all
 // in one transaction; the `loyalty_ledger_no_delete` trigger lets a delete
@@ -3313,6 +3382,7 @@ export type LoyaltyProgram = typeof loyaltyProgram.$inferSelect
 export type LoyaltyAccount = typeof loyaltyAccounts.$inferSelect
 export type LoyaltyLedgerEntry = typeof loyaltyLedger.$inferSelect
 export type LoyaltyReward = typeof loyaltyRewards.$inferSelect
+export type LoyaltyTier = typeof loyaltyTiers.$inferSelect
 export type LoyaltyRedemption = typeof loyaltyRedemptions.$inferSelect
 export type NewCustomer = typeof customers.$inferInsert
 

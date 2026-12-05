@@ -206,6 +206,37 @@ export function isDefinitive(result: WalletResult<unknown>): boolean {
 	)
 }
 
+/** Replaces `{name}` tokens in a translated template. Unknown tokens stay as written. */
+export function fillTemplate(
+	template: string,
+	values: Record<string, string>,
+): string {
+	return template.replace(/\{([A-Za-z]+)\}/g, (token, name: string) =>
+		Object.prototype.hasOwnProperty.call(values, name) ? values[name]! : token,
+	)
+}
+
+/** 15000 basis points shown as "1.5". */
+export function formatMultiplier(bp: number, locale: string): string {
+	try {
+		return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(
+			bp / 10_000,
+		)
+	} catch {
+		return String(bp / 10_000)
+	}
+}
+
+export function formatDay(atMs: number, locale: string): string {
+	try {
+		return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(
+			new Date(atMs),
+		)
+	} catch {
+		return new Date(atMs).toISOString().slice(0, 10)
+	}
+}
+
 export function formatPoints(value: number, locale: string): string {
 	try {
 		return new Intl.NumberFormat(locale).format(value)

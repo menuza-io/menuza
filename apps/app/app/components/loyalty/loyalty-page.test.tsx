@@ -26,11 +26,15 @@ const PROGRAM = {
 	minimumSpendMinor: 0,
 	timeZone: 'UTC',
 	welcomePoints: 0,
+	expiryMonths: null,
 	updatedAt: 1,
 }
 
-/** The rewards panel's two reads, for tests that stub fetch by hand. */
+/** The rewards and tiers panels' reads, for tests that stub fetch by hand. */
 function catalogRoutes(url: string): Response | null {
+	if (url.endsWith('/tiers')) return Response.json({ tiers: [] })
+	if (url.endsWith('/expiry'))
+		return Response.json({ expiry: { months: null } })
 	if (url.endsWith('/rewards')) return Response.json({ rewards: [] })
 	if (url.includes('/redemptions?')) {
 		return Response.json({ redemptions: [], total: 0, page: 1, limit: 25 })
@@ -63,6 +67,10 @@ function stub(
 				body: init?.body ? JSON.parse(String(init.body)) : undefined,
 				auth: headers?.Authorization ?? null,
 			})
+			if (url.endsWith('/tiers')) return Response.json({ tiers: [] })
+			if (url.endsWith('/expiry')) {
+				return Response.json({ expiry: { months: null } })
+			}
 			if (url.endsWith('/rewards')) {
 				return Response.json({ rewards: options.rewards ?? [] })
 			}
@@ -109,6 +117,11 @@ function stub(
 						phone: '+15550001',
 						balance: 20,
 						lifetimeEarned: 20,
+						tier: 'Silver',
+						tierStanding: {
+							current: { name: 'Silver', multiplierBp: 15000 },
+							next: { name: 'Gold', threshold: 500, pointsToGo: 480 },
+						},
 						history: [ENTRY],
 						redemptions: [],
 					},
@@ -123,6 +136,7 @@ function stub(
 							phone: '+15550001',
 							balance: 20,
 							lifetimeEarned: 20,
+							tier: 'Silver',
 						},
 					],
 					total: options.total ?? 1,
@@ -319,8 +333,8 @@ describe('LoyaltyPage', () => {
 		expect(
 			await screen.findByText('Customers could not be loaded.'),
 		).toBeTruthy()
-		// Program, rewards and customers each offer a retry.
-		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(3)
+		// Program, rewards, tiers, expiry and customers each offer a retry.
+		expect(screen.getAllByRole('button', { name: 'Try again' })).toHaveLength(5)
 	})
 
 	it('does not let the form save defaults when the program failed to load', async () => {
@@ -349,6 +363,7 @@ describe('LoyaltyPage', () => {
 			phone: null,
 			balance: 0,
 			lifetimeEarned: 0,
+			tier: null,
 		})
 		let releaseSlow: () => void = () => {}
 		const slow = new Promise<void>((resolve) => {

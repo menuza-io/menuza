@@ -983,6 +983,10 @@ msgstr "{people, plural, one {# person} other {# people}}"
 msgid "{platformName} connected"
 msgstr "{platformName} connected"
 
+#: app/components/loyalty/loyalty-page.tsx:783
+msgid "{pointsToGo} more to reach {nextTier}."
+msgstr "{pointsToGo} more to reach {nextTier}."
+
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:98
 msgid "{positionName} archived."
 msgstr "{positionName} archived."
@@ -1325,7 +1329,7 @@ msgstr ""
 msgid "${basePriceValue} billed annually"
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:437
+#: app/components/loyalty/loyalty-page.tsx:438
 msgid "0 turns it off."
 msgstr "0 turns it off."
 
@@ -1364,6 +1368,14 @@ msgstr "1 page"
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1063
 msgid "1 redirect"
 msgstr "1 redirect"
+
+#: app/components/loyalty/tiers-panel.tsx:337
+#~ msgid "1 to {0}; 1 is the base rate."
+#~ msgstr "1 to {0}; 1 is the base rate."
+
+#: app/components/loyalty/tiers-panel.tsx:337
+msgid "1 to {maxMultiplier}; 1 is the base rate."
+msgstr "1 to {maxMultiplier}; 1 is the base rate."
 
 #: app/components/settings/cards/organization/team-size-card.tsx:65
 msgid "1-10 people"
@@ -1477,6 +1489,10 @@ msgstr "A CNAME cannot share its name with other records."
 #: app/components/website/domain/domain-ui.tsx:88
 msgid "A code was just sent. Wait a minute before asking for another."
 msgstr "A code was just sent. Wait a minute before asking for another."
+
+#: app/components/loyalty/tiers-panel.tsx:282
+msgid "A customer reaches a tier when the {unitName} they have ever earned pass its threshold, and keeps it. The multiplier applies to {unitName} from purchases and visits, not to the welcome bonus or adjustments."
+msgstr "A customer reaches a tier when the {unitName} they have ever earned pass its threshold, and keeps it. The multiplier applies to {unitName} from purchases and visits, not to the welcome bonus or adjustments."
 
 #: app/components/dashboard/use-dashboard-editor.ts:36
 msgid "A dashboard can have at most {MAX_DASHBOARD_BLOCKS} blocks."
@@ -1914,7 +1930,7 @@ msgid "Across your organization"
 msgstr "Across your organization"
 
 #: app/components/command-menu.tsx:299
-#: app/components/loyalty/loyalty-page.tsx:538
+#: app/components/loyalty/loyalty-page.tsx:544
 #: app/components/loyalty/rewards-panel.tsx:279
 #: app/components/phone-agent/flow-editor/node-palette.tsx:106
 #: app/components/reports/report-schedules-screen.tsx:324
@@ -2516,6 +2532,10 @@ msgstr "Add these shifts"
 msgid "Add this configuration to your .kiro/settings/mcp.json:"
 msgstr ""
 
+#: app/components/loyalty/tiers-panel.tsx:277
+msgid "Add tier"
+msgstr "Add tier"
+
 #: app/components/staff/timesheets/card-sheet.tsx:567
 #: app/components/staff/timesheets/timesheets-page.tsx:618
 #: app/components/staff/timesheets/timesheets-page.tsx:835
@@ -2664,7 +2684,7 @@ msgstr "Address removed"
 msgid "Adds a noindex tag so this page stays off Google and Bing."
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:560
+#: app/components/loyalty/loyalty-page.tsx:569
 msgid "Adjust"
 msgstr "Adjust"
 
@@ -3859,11 +3879,11 @@ msgstr ""
 msgid "Backup downloaded."
 msgstr "Backup downloaded."
 
-#: app/components/loyalty/loyalty-page.tsx:701
+#: app/components/loyalty/loyalty-page.tsx:717
 msgid "Balance updated."
 msgstr "Balance updated."
 
-#: app/components/loyalty/loyalty-page.tsx:754
+#: app/components/loyalty/loyalty-page.tsx:770
 msgid "Balance: <0>{balance}</0> {unitName}"
 msgstr "Balance: <0>{balance}</0> {unitName}"
 
@@ -4251,7 +4271,7 @@ msgstr ""
 msgid "by a manager"
 msgstr "by a manager"
 
-#: app/components/loyalty/loyalty-page.tsx:363
+#: app/components/loyalty/loyalty-page.tsx:364
 msgid "By amount spent"
 msgstr "By amount spent"
 
@@ -4637,7 +4657,7 @@ msgstr "Cancel time off"
 
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:11
 #: app/components/hiring/applicant-labels.ts:42
-#: app/components/loyalty/loyalty-messages.ts:46
+#: app/components/loyalty/loyalty-messages.ts:47
 #: app/components/my-schedule/status-badge.tsx:17
 #: app/components/print/print-order-labels.ts:20
 #: app/components/staff/schedule/time-off-page.tsx:315
@@ -5262,7 +5282,7 @@ msgstr "Choose a time at least a minute from now."
 msgid "Choose a time within the next year."
 msgstr "Choose a time within the next year."
 
-#: app/components/loyalty/loyalty-page.tsx:90
+#: app/components/loyalty/loyalty-page.tsx:91
 msgid "Choose a time zone."
 msgstr "Choose a time zone."
 
@@ -5669,7 +5689,7 @@ msgstr "Clocked out, {firstName}"
 #: app/components/chat/chat-group-settings-dialog.tsx:181
 #: app/components/hiring/job-editor.tsx:923
 #: app/components/kiosk/kiosk-chrome.tsx:255
-#: app/components/loyalty/loyalty-page.tsx:803
+#: app/components/loyalty/loyalty-page.tsx:833
 #: app/components/loyalty/rewards-panel.tsx:576
 #: app/components/onboarding-checklist.tsx:177
 #: app/components/phone-agent/voice-picker.tsx:559
@@ -6032,7 +6052,7 @@ msgstr "Confirmation is taking longer than usual. Refresh in a minute."
 msgid "confirmed"
 msgstr "confirmed"
 
-#: app/components/loyalty/loyalty-messages.ts:45
+#: app/components/loyalty/loyalty-messages.ts:46
 msgid "Confirmed"
 msgstr "Confirmed"
 
@@ -6947,7 +6967,7 @@ msgid "Ctrl or Cmd with C copies the shift. With V it pastes on the focused shif
 msgstr "Ctrl or Cmd with C copies the shift. With V it pastes on the focused shift's day and person."
 
 #: app/components/hiring/job-editor.tsx:717
-#: app/components/loyalty/loyalty-page.tsx:394
+#: app/components/loyalty/loyalty-page.tsx:395
 #: app/components/staff/timesheets/payroll-summary.tsx:176
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:432
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:246
@@ -7088,11 +7108,11 @@ msgstr ""
 msgid "Customers"
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:516
+#: app/components/loyalty/loyalty-page.tsx:519
 msgid "Customers appear here after they sign up on your site."
 msgstr "Customers appear here after they sign up on your site."
 
-#: app/components/loyalty/loyalty-page.tsx:506
+#: app/components/loyalty/loyalty-page.tsx:509
 msgid "Customers could not be loaded."
 msgstr "Customers could not be loaded."
 
@@ -7262,7 +7282,7 @@ msgstr "Days to add this shift on"
 msgid "Dealbreaker"
 msgstr "Dealbreaker"
 
-#: app/components/loyalty/loyalty-page.tsx:421
+#: app/components/loyalty/loyalty-page.tsx:422
 msgid "Decides which calendar day a visit counts for."
 msgstr "Decides which calendar day a visit counts for."
 
@@ -8377,11 +8397,23 @@ msgstr "Early in"
 msgid "Early out"
 msgstr "Early out"
 
+#: app/components/loyalty/tiers-panel.tsx:334
+msgid "Earn multiplier"
+msgstr "Earn multiplier"
+
 #: app/components/loyalty/loyalty-messages.ts:37
 msgid "Earned"
 msgstr "Earned"
 
-#: app/components/loyalty/loyalty-page.tsx:352
+#: app/components/loyalty/tiers-panel.tsx:403
+#~ msgid "Earned {unitName} expire this many months after they were earned, oldest first. Customers with a device registered get a notice 30 and 7 days before. Turning expiry on gives {unitName} earned until now a full period from today. Expiry only runs while the program is on."
+#~ msgstr "Earned {unitName} expire this many months after they were earned, oldest first. Customers with a device registered get a notice 30 and 7 days before. Turning expiry on gives {unitName} earned until now a full period from today. Expiry only runs while the program is on."
+
+#: app/components/loyalty/tiers-panel.tsx:403
+msgid "Earned {unitName} expire this many months after they were earned, oldest first. Customers with a device registered get a notice 30 and 7 days before. Turning expiry on gives {unitName} earned until now a full period from today. Expiry only runs while the program is on. Shortening the period never expires points within 30 days of the change."
+msgstr "Earned {unitName} expire this many months after they were earned, oldest first. Customers with a device registered get a notice 30 and 7 days before. Turning expiry on gives {unitName} earned until now a full period from today. Expiry only runs while the program is on. Shortening the period never expires points within 30 days of the change."
+
+#: app/components/loyalty/loyalty-page.tsx:353
 msgid "Earning rule"
 msgstr "Earning rule"
 
@@ -8902,6 +8934,10 @@ msgstr "Enter a full phone number with the country code, like +14155550123."
 msgid "Enter a last name."
 msgstr "Enter a last name."
 
+#: app/components/loyalty/tiers-panel.tsx:34
+msgid "Enter a multiplier from 1 to 5, such as 1.5."
+msgstr "Enter a multiplier from 1 to 5, such as 1.5."
+
 #: app/components/print/print-form-errors.ts:23
 msgid "Enter a name"
 msgstr "Enter a name"
@@ -8909,6 +8945,10 @@ msgstr "Enter a name"
 #: app/components/loyalty/rewards-panel.tsx:447
 msgid "Enter a name of 1 to 80 characters."
 msgstr "Enter a name of 1 to 80 characters."
+
+#: app/components/loyalty/tiers-panel.tsx:32
+msgid "Enter a name of up to 40 characters. Each tier needs its own name."
+msgstr "Enter a name of up to 40 characters. Each tier needs its own name."
 
 #: app/utils/staffing/staff-validation.ts:72
 msgid "Enter a name."
@@ -8948,7 +8988,7 @@ msgstr "Enter a street address"
 msgid "Enter a valid email address."
 msgstr "Enter a valid email address."
 
-#: app/components/loyalty/loyalty-page.tsx:91
+#: app/components/loyalty/loyalty-page.tsx:92
 msgid "Enter a whole number from 0 to 100000."
 msgstr "Enter a whole number from 0 to 100000."
 
@@ -8960,11 +9000,11 @@ msgstr "Enter a whole number from 0 to 90."
 msgid "Enter a whole number from 1 to {LOYALTY_MAX_BALANCE}."
 msgstr "Enter a whole number from 1 to {LOYALTY_MAX_BALANCE}."
 
-#: app/components/loyalty/loyalty-page.tsx:86
+#: app/components/loyalty/loyalty-page.tsx:87
 msgid "Enter a whole number from 1 to 100000."
 msgstr "Enter a whole number from 1 to 100000."
 
-#: app/components/loyalty/loyalty-page.tsx:87
+#: app/components/loyalty/loyalty-page.tsx:88
 msgid "Enter a whole number of at least 1."
 msgstr "Enter a whole number of at least 1."
 
@@ -8972,7 +9012,15 @@ msgstr "Enter a whole number of at least 1."
 msgid "Enter a whole number of copies"
 msgstr "Enter a whole number of copies"
 
-#: app/components/loyalty/loyalty-page.tsx:89
+#: app/components/loyalty/tiers-panel.tsx:210
+msgid "Enter a whole number of months from {minMonths} to {maxMonths}, or leave it empty."
+msgstr "Enter a whole number of months from {minMonths} to {maxMonths}, or leave it empty."
+
+#: app/components/loyalty/tiers-panel.tsx:33
+msgid "Enter a whole number of points. Each tier needs its own number."
+msgstr "Enter a whole number of points. Each tier needs its own number."
+
+#: app/components/loyalty/loyalty-page.tsx:90
 msgid "Enter a whole number, 0 or more."
 msgstr "Enter a whole number, 0 or more."
 
@@ -9387,6 +9435,7 @@ msgstr "Experiments"
 msgid "Expiration Date"
 msgstr ""
 
+#: app/components/loyalty/loyalty-messages.ts:41
 #: app/components/settings/cards/sessions-card.tsx:195
 #: app/components/settings/cards/sessions-card.tsx:253
 #: app/components/staff/announcements/announcements-page.tsx:93
@@ -9418,9 +9467,18 @@ msgstr "Expires in {left}"
 msgid "Expires today"
 msgstr "Expires today"
 
+#: app/components/loyalty/tiers-panel.tsx:393
+#: app/components/loyalty/tiers-panel.tsx:400
+msgid "Expiry"
+msgstr "Expiry"
+
 #: app/routes/mock-payments+/__card-form.tsx:60
 msgid "Expiry (MM/YY)"
 msgstr "Expiry (MM/YY)"
+
+#: app/components/loyalty/tiers-panel.tsx:232
+msgid "Expiry saved."
+msgstr "Expiry saved."
 
 #: app/components/staff/timesheets/timesheets-page.tsx:627
 msgid "Export"
@@ -9842,8 +9900,10 @@ msgstr "Five tasks for the first week: confirm contact details, add an emergency
 msgid "Fix before publishing"
 msgstr "Fix before publishing"
 
-#: app/components/loyalty/loyalty-page.tsx:273
+#: app/components/loyalty/loyalty-page.tsx:274
 #: app/components/loyalty/rewards-panel.tsx:470
+#: app/components/loyalty/tiers-panel.tsx:173
+#: app/components/loyalty/tiers-panel.tsx:213
 msgid "Fix the highlighted fields, then save again."
 msgstr "Fix the highlighted fields, then save again."
 
@@ -9937,11 +9997,11 @@ msgstr "For a print shop (with bleed)"
 msgid "For a shift that was never punched, or a punch that went missing. It is marked as added by a manager."
 msgstr "For a shift that was never punched, or a punch that went missing. It is marked as added by a manager."
 
-#: app/components/loyalty/loyalty-page.tsx:383
+#: app/components/loyalty/loyalty-page.tsx:384
 msgid "For every (smallest unit)"
 msgstr "For every (smallest unit)"
 
-#: app/components/loyalty/loyalty-page.tsx:384
+#: app/components/loyalty/loyalty-page.tsx:385
 msgid "For example 100 cents is 1.00."
 msgstr "For example 100 cents is 1.00."
 
@@ -10232,7 +10292,7 @@ msgstr "Get your agent answering calls"
 msgid "Give away {when}"
 msgstr "Give away {when}"
 
-#: app/components/loyalty/loyalty-page.tsx:312
+#: app/components/loyalty/loyalty-page.tsx:313
 msgid "Give customers points and see their balances. Balances stay in your customer data region."
 msgstr "Give customers points and see their balances. Balances stay in your customer data region."
 
@@ -10267,7 +10327,7 @@ msgstr "Give the template a name of up to 80 characters."
 msgid "Give the template a name."
 msgstr "Give the template a name."
 
-#: app/components/loyalty/loyalty-page.tsx:798
+#: app/components/loyalty/loyalty-page.tsx:828
 msgid "Give the welcome bonus ({welcomePoints})"
 msgstr "Give the welcome bonus ({welcomePoints})"
 
@@ -10507,7 +10567,7 @@ msgstr "Health card"
 msgid "Height in pixels"
 msgstr "Height in pixels"
 
-#: app/components/loyalty/loyalty-messages.ts:44
+#: app/components/loyalty/loyalty-messages.ts:45
 msgid "Held"
 msgstr "Held"
 
@@ -10703,12 +10763,12 @@ msgstr "Hiring…"
 
 #: app/components/billing/past-due-card.tsx:166
 #: app/components/hiring/candidate-sheet.tsx:361
-#: app/components/loyalty/loyalty-page.tsx:562
+#: app/components/loyalty/loyalty-page.tsx:571
 #: app/components/staff/timesheets/card-history.tsx:133
 msgid "History"
 msgstr "History"
 
-#: app/components/loyalty/loyalty-page.tsx:835
+#: app/components/loyalty/loyalty-page.tsx:865
 msgid "History could not be loaded."
 msgstr "History could not be loaded."
 
@@ -10914,7 +10974,7 @@ msgstr "How often people clock in on time for the shifts they were scheduled on.
 msgid "How people sign in"
 msgstr "How people sign in"
 
-#: app/components/loyalty/loyalty-page.tsx:356
+#: app/components/loyalty/loyalty-page.tsx:357
 msgid "How points are earned"
 msgstr "How points are earned"
 
@@ -12103,6 +12163,10 @@ msgstr "Leave empty for one rate."
 msgid "Leave empty if it never expires."
 msgstr "Leave empty if it never expires."
 
+#: app/components/loyalty/tiers-panel.tsx:416
+msgid "Leave empty so they never expire."
+msgstr "Leave empty so they never expire."
+
 #: app/components/settings/cards/organization/s3-storage-card.tsx:310
 msgid "Leave empty to keep existing secret key, or enter a new one to update."
 msgstr ""
@@ -12247,6 +12311,10 @@ msgstr "Licences and cards, and when they expire."
 #: app/utils/media/photo-studio.ts:59
 msgid "Lifestyle"
 msgstr "Lifestyle"
+
+#: app/components/loyalty/tiers-panel.tsx:321
+msgid "Lifetime {unitName} needed"
+msgstr "Lifetime {unitName} needed"
 
 #: app/components/settings/cards/organization/site-theme-card.tsx:935
 msgid "Light"
@@ -12668,7 +12736,7 @@ msgstr "Low rating"
 msgid "Low ratings"
 msgstr "Low ratings"
 
-#: app/components/loyalty/loyalty-page.tsx:310
+#: app/components/loyalty/loyalty-page.tsx:311
 #: app/routes/_app+/$orgSlug_+/customers.tsx:588
 msgid "Loyalty"
 msgstr "Loyalty"
@@ -13246,7 +13314,7 @@ msgstr ""
 msgid "Minimal"
 msgstr "Minimal"
 
-#: app/components/loyalty/loyalty-page.tsx:407
+#: app/components/loyalty/loyalty-page.tsx:408
 msgid "Minimum spend (smallest unit)"
 msgstr "Minimum spend (smallest unit)"
 
@@ -13374,6 +13442,10 @@ msgstr "monthly"
 #: app/routes/organizations+/create.tsx:933
 msgid "Monthly"
 msgstr ""
+
+#: app/components/loyalty/tiers-panel.tsx:415
+msgid "Months until {unitName} expire"
+msgstr "Months until {unitName} expire"
 
 #: app/components/favorite-notes.tsx:89
 #: app/components/staff/schedule/schedule-toolbar.tsx:214
@@ -13531,7 +13603,7 @@ msgstr "My support requests"
 #: ../../packages/marketing-workflow/src/node-inspector.tsx:480
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:312
 #: app/components/dashboard/dashboard-name-dialog.tsx:124
-#: app/components/loyalty/loyalty-page.tsx:528
+#: app/components/loyalty/loyalty-page.tsx:531
 #: app/components/loyalty/rewards-panel.tsx:527
 #: app/components/settings/cards/organization/email-sending-card.tsx:321
 #: app/components/settings/cards/organization/general-settings-card.tsx:89
@@ -13565,7 +13637,7 @@ msgstr ""
 msgid "Name (only you see it)"
 msgstr "Name (only you see it)"
 
-#: app/components/loyalty/loyalty-page.tsx:340
+#: app/components/loyalty/loyalty-page.tsx:341
 msgid "Name for the currency"
 msgstr "Name for the currency"
 
@@ -13883,7 +13955,7 @@ msgstr "Newer template available"
 
 #: app/components/hiring/job-editor.tsx:417
 #: app/components/kiosk/kiosk-screens.tsx:276
-#: app/components/loyalty/loyalty-page.tsx:594
+#: app/components/loyalty/loyalty-page.tsx:603
 #: app/components/website/create-page-dialog.tsx:131
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:518
 msgid "Next"
@@ -14064,7 +14136,7 @@ msgstr "No certificates yet"
 msgid "No changes recorded yet."
 msgstr "No changes recorded yet."
 
-#: app/components/loyalty/loyalty-page.tsx:841
+#: app/components/loyalty/loyalty-page.tsx:871
 msgid "No changes yet."
 msgstr "No changes yet."
 
@@ -14129,7 +14201,7 @@ msgstr "No coupon"
 msgid "No custom roles created yet."
 msgstr "No custom roles created yet."
 
-#: app/components/loyalty/loyalty-page.tsx:514
+#: app/components/loyalty/loyalty-page.tsx:517
 msgid "No customers found"
 msgstr "No customers found"
 
@@ -14653,6 +14725,10 @@ msgstr "No templates yet. Save a week you like and it will show up here."
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:380
 msgid "No tests yet"
 msgstr "No tests yet"
+
+#: app/components/loyalty/tiers-panel.tsx:293
+msgid "No tiers yet. Every customer earns at the base rate."
+msgstr "No tiers yet. Every customer earns at the base rate."
 
 #: app/components/my-schedule/time-cards-view.tsx:77
 msgid "No time cards in these weeks."
@@ -15329,7 +15405,7 @@ msgstr "Old path (Source)"
 msgid "Old URL (Source)"
 msgstr "Old URL (Source)"
 
-#: app/components/loyalty/loyalty-page.tsx:335
+#: app/components/loyalty/loyalty-page.tsx:336
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:361
 msgid "On"
 msgstr "On"
@@ -16254,7 +16330,7 @@ msgstr "Ownership: {ownership}"
 msgid "Page"
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:584
+#: app/components/loyalty/loyalty-page.tsx:593
 msgid "Page {page} of {lastPage}"
 msgstr "Page {page} of {lastPage}"
 
@@ -16481,7 +16557,7 @@ msgstr ""
 msgid "paused"
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:334
+#: app/components/loyalty/loyalty-page.tsx:335
 #: app/components/phone-agent/phone-number-dialogs.tsx:136
 #: app/components/reports/report-schedules-screen.tsx:376
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:61
@@ -16711,7 +16787,7 @@ msgstr ""
 msgid "Per month"
 msgstr "Per month"
 
-#: app/components/loyalty/loyalty-page.tsx:364
+#: app/components/loyalty/loyalty-page.tsx:365
 msgid "Per visit (once a day)"
 msgstr "Per visit (once a day)"
 
@@ -16789,7 +16865,7 @@ msgid "Personal invite link"
 msgstr ""
 
 #: app/components/hiring/candidate-parts.tsx:70
-#: app/components/loyalty/loyalty-page.tsx:531
+#: app/components/loyalty/loyalty-page.tsx:534
 #: app/components/staff/details-tab.tsx:208
 #: app/components/staff/review-rows.tsx:96
 #: app/components/staff/review-rows.tsx:104
@@ -17280,11 +17356,11 @@ msgstr ""
 msgid "Point your own domain at Sites with a CNAME record. SSL is provisioned automatically when Cloudflare for SaaS is configured."
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:304
+#: app/components/loyalty/loyalty-page.tsx:305
 msgid "points"
 msgstr "points"
 
-#: app/components/loyalty/loyalty-page.tsx:345
+#: app/components/loyalty/loyalty-page.tsx:346
 msgid "Points"
 msgstr "Points"
 
@@ -17292,7 +17368,7 @@ msgstr "Points"
 msgid "Points are on hold for this reward."
 msgstr "Points are on hold for this reward."
 
-#: app/components/loyalty/loyalty-page.tsx:371
+#: app/components/loyalty/loyalty-page.tsx:372
 msgid "Points earned"
 msgstr "Points earned"
 
@@ -17300,11 +17376,11 @@ msgstr "Points earned"
 msgid "Points elsewhere"
 msgstr "Points elsewhere"
 
-#: app/components/loyalty/loyalty-page.tsx:445
+#: app/components/loyalty/loyalty-page.tsx:446
 msgid "Points from purchases arrive only when your business connects a source of events. Until then, add points by hand."
 msgstr "Points from purchases arrive only when your business connects a source of events. Until then, add points by hand."
 
-#: app/components/loyalty/loyalty-page.tsx:773
+#: app/components/loyalty/loyalty-page.tsx:803
 msgid "Points to add or remove"
 msgstr "Points to add or remove"
 
@@ -17516,7 +17592,7 @@ msgstr ""
 msgid "Preview of the first days"
 msgstr "Preview of the first days"
 
-#: app/components/loyalty/loyalty-page.tsx:581
+#: app/components/loyalty/loyalty-page.tsx:590
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:507
 msgid "Previous"
 msgstr "Previous"
@@ -17710,11 +17786,11 @@ msgstr ""
 msgid "Profile Settings"
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:327
+#: app/components/loyalty/loyalty-page.tsx:328
 msgid "Program"
 msgstr "Program"
 
-#: app/components/loyalty/loyalty-page.tsx:296
+#: app/components/loyalty/loyalty-page.tsx:297
 msgid "Program saved."
 msgstr "Program saved."
 
@@ -18084,7 +18160,7 @@ msgstr "Reading page details"
 msgid "Ready"
 msgstr "Ready"
 
-#: app/components/loyalty/loyalty-page.tsx:781
+#: app/components/loyalty/loyalty-page.tsx:811
 #: app/components/staff/positions-tab.tsx:848
 #: app/components/staff/timesheets/reason-field.tsx:36
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.rehire.tsx:96
@@ -18117,8 +18193,8 @@ msgstr "Recent"
 msgid "Recent campaigns"
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:827
-#: app/components/loyalty/loyalty-page.tsx:831
+#: app/components/loyalty/loyalty-page.tsx:857
+#: app/components/loyalty/loyalty-page.tsx:861
 msgid "Recent changes"
 msgstr "Recent changes"
 
@@ -18465,6 +18541,7 @@ msgstr "Reminders, not hard blocks. No overtime until you turn it on."
 msgid "Removal not published"
 msgstr "Removal not published"
 
+#: app/components/loyalty/tiers-panel.tsx:358
 #: app/components/note/share-note-button.tsx:265
 #: app/components/phone-agent/phone-number-dialogs.tsx:178
 #: app/components/settings/cards/organization/email-sending-card.tsx:154
@@ -19507,7 +19584,7 @@ msgstr ""
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
 #: app/components/chat/chat-message.tsx:222
 #: app/components/dashboard/dashboard-options-menu.tsx:153
-#: app/components/loyalty/loyalty-page.tsx:453
+#: app/components/loyalty/loyalty-page.tsx:454
 #: app/components/note/comment-input.tsx:192
 #: app/components/organization-members.tsx:134
 #: app/components/save-bar.tsx:346
@@ -19583,7 +19660,7 @@ msgstr "Save card"
 msgid "Save card for later charges"
 msgstr "Save card for later charges"
 
-#: app/components/loyalty/loyalty-page.tsx:806
+#: app/components/loyalty/loyalty-page.tsx:836
 msgid "Save change"
 msgstr "Save change"
 
@@ -19611,6 +19688,10 @@ msgstr "Save details"
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:616
 msgid "Save draft"
 msgstr ""
+
+#: app/components/loyalty/tiers-panel.tsx:438
+msgid "Save expiry"
+msgstr "Save expiry"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:886
 msgid "Save first, so the proof shows your changes before you approve it."
@@ -19697,6 +19778,10 @@ msgstr "Save this design as a template"
 #: app/components/staff/schedule/templates-dialog.tsx:191
 msgid "Save this week"
 msgstr "Save this week"
+
+#: app/components/loyalty/tiers-panel.tsx:385
+msgid "Save tiers"
+msgstr "Save tiers"
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1019
 #~ msgid "Save transfers"
@@ -19971,7 +20056,7 @@ msgid "Seamless white backdrop, soft even light"
 msgstr "Seamless white backdrop, soft even light"
 
 #: app/components/app-sidebar.tsx:232
-#: app/components/loyalty/loyalty-page.tsx:497
+#: app/components/loyalty/loyalty-page.tsx:500
 #: app/components/website/domain/buy-card.tsx:317
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:305
 msgid "Search"
@@ -19997,7 +20082,7 @@ msgstr "Search by name"
 msgid "Search by name or email..."
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:491
+#: app/components/loyalty/loyalty-page.tsx:494
 msgid "Search by name or phone"
 msgstr "Search by name or phone"
 
@@ -20021,7 +20106,7 @@ msgstr "Search Console is not connected."
 msgid "Search Console reported warnings for your sitemap."
 msgstr "Search Console reported warnings for your sitemap."
 
-#: app/components/loyalty/loyalty-page.tsx:490
+#: app/components/loyalty/loyalty-page.tsx:493
 msgid "Search customers"
 msgstr "Search customers"
 
@@ -21674,11 +21759,11 @@ msgstr "Standing application"
 msgid "Star"
 msgstr "Star"
 
-#: app/components/loyalty/loyalty-page.tsx:304
+#: app/components/loyalty/loyalty-page.tsx:305
 msgid "stars"
 msgstr "stars"
 
-#: app/components/loyalty/loyalty-page.tsx:346
+#: app/components/loyalty/loyalty-page.tsx:347
 msgid "Stars"
 msgstr "Stars"
 
@@ -23103,8 +23188,8 @@ msgstr "The backup could not be created. Turn on Staff and check that you can vi
 msgid "The banner is switched off for this site by the platform; tags load as they did before."
 msgstr "The banner is switched off for this site by the platform; tags load as they did before."
 
-#: app/components/loyalty/loyalty-page.tsx:729
-#: app/components/loyalty/loyalty-page.tsx:742
+#: app/components/loyalty/loyalty-page.tsx:745
+#: app/components/loyalty/loyalty-page.tsx:758
 msgid "The bonus could not be given. Try again."
 msgstr "The bonus could not be given. Try again."
 
@@ -23156,8 +23241,8 @@ msgstr "The card was declined. Update your payment method, then try again."
 msgid "The catalog is full. Archived rewards still count toward the limit."
 msgstr "The catalog is full. Archived rewards still count toward the limit."
 
-#: app/components/loyalty/loyalty-page.tsx:697
-#: app/components/loyalty/loyalty-page.tsx:709
+#: app/components/loyalty/loyalty-page.tsx:713
+#: app/components/loyalty/loyalty-page.tsx:725
 msgid "The change could not be saved. Try again."
 msgstr "The change could not be saved. Try again."
 
@@ -23338,6 +23423,14 @@ msgstr ""
 #: app/utils/staffing/onboarding-view.ts:420
 msgid "The expiry date cannot be before the issue date."
 msgstr "The expiry date cannot be before the issue date."
+
+#: app/components/loyalty/tiers-panel.tsx:126
+msgid "The expiry setting could not be loaded."
+msgstr "The expiry setting could not be loaded."
+
+#: app/components/loyalty/tiers-panel.tsx:234
+msgid "The expiry setting could not be saved. Try again."
+msgstr "The expiry setting could not be saved. Try again."
 
 #: app/utils/staffing/labor-errors.ts:44
 msgid "The file has more than a year of days. Split it up."
@@ -23610,11 +23703,11 @@ msgstr "The price is too high for us"
 msgid "The print file could not be made. Try again shortly."
 msgstr "The print file could not be made. Try again shortly."
 
-#: app/components/loyalty/loyalty-page.tsx:192
+#: app/components/loyalty/loyalty-page.tsx:193
 msgid "The program could not be loaded."
 msgstr "The program could not be loaded."
 
-#: app/components/loyalty/loyalty-page.tsx:298
+#: app/components/loyalty/loyalty-page.tsx:299
 msgid "The program could not be saved. Try again."
 msgstr "The program could not be saved. Try again."
 
@@ -23626,7 +23719,7 @@ msgstr "The program is paused, so points cannot be held."
 msgid "The program is paused. Turn it on before changing balances."
 msgstr "The program is paused. Turn it on before changing balances."
 
-#: app/components/loyalty/loyalty-page.tsx:766
+#: app/components/loyalty/loyalty-page.tsx:796
 msgid "The program is paused. Turn it on to change balances."
 msgstr "The program is paused. Turn it on to change balances."
 
@@ -23788,6 +23881,10 @@ msgstr "The text is too long for Facebook."
 #: app/components/social/social-labels.ts:92
 msgid "The text is too long."
 msgstr "The text is too long."
+
+#: app/components/loyalty/tiers-panel.tsx:191
+msgid "The tiers could not be saved. Try again."
+msgstr "The tiers could not be saved. Try again."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/phrases.tsx:190
 #~ msgid "The time-limit notice, the rating question, and the goodbye."
@@ -24266,7 +24363,7 @@ msgid "this customer"
 msgstr "this customer"
 
 #: app/components/loyalty/loyalty-messages.ts:25
-#: app/components/loyalty/loyalty-page.tsx:735
+#: app/components/loyalty/loyalty-page.tsx:751
 msgid "This customer already received the welcome bonus."
 msgstr "This customer already received the welcome bonus."
 
@@ -24845,13 +24942,46 @@ msgstr "Thread"
 msgid "Three"
 msgstr ""
 
-#: app/components/loyalty/loyalty-page.tsx:395
+#: app/components/loyalty/loyalty-page.tsx:396
 msgid "Three letters, such as USD."
 msgstr "Three letters, such as USD."
 
 #: app/components/phone-agent/business-details-section.tsx:27
 msgid "Thursday"
 msgstr "Thursday"
+
+#: app/components/loyalty/loyalty-page.tsx:537
+msgid "Tier"
+msgstr "Tier"
+
+#: app/components/loyalty/tiers-panel.tsx:361
+msgid "tier {position}"
+msgstr "tier {position}"
+
+#: app/components/loyalty/tiers-panel.tsx:309
+msgid "Tier {position} name"
+msgstr "Tier {position} name"
+
+#: app/components/loyalty/loyalty-page.tsx:777
+msgid "Tier: {currentTier}."
+msgstr "Tier: {currentTier}."
+
+#: app/components/loyalty/tiers-panel.tsx:250
+#: app/components/loyalty/tiers-panel.tsx:258
+msgid "Tiers"
+msgstr "Tiers"
+
+#: app/components/loyalty/tiers-panel.tsx:246
+#~ msgid "Tiers and expiry"
+#~ msgstr "Tiers and expiry"
+
+#: app/components/loyalty/tiers-panel.tsx:104
+msgid "Tiers could not be loaded."
+msgstr "Tiers could not be loaded."
+
+#: app/components/loyalty/tiers-panel.tsx:189
+msgid "Tiers saved."
+msgstr "Tiers saved."
 
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4050
 msgid "Tight"
@@ -24975,7 +25105,7 @@ msgstr "Time tracking is turned off at this workplace."
 msgid "Time zone"
 msgstr "Time zone"
 
-#: app/components/loyalty/loyalty-page.tsx:419
+#: app/components/loyalty/loyalty-page.tsx:420
 msgid "Time zone for a visit day"
 msgstr "Time zone for a visit day"
 
@@ -25447,9 +25577,11 @@ msgstr ""
 #: app/components/chat/chat-view.tsx:680
 #: app/components/hiring/applicants-page.tsx:406
 #: app/components/hiring/candidate-sheet.tsx:113
-#: app/components/loyalty/loyalty-page.tsx:464
-#: app/components/loyalty/loyalty-page.tsx:508
+#: app/components/loyalty/loyalty-page.tsx:465
+#: app/components/loyalty/loyalty-page.tsx:511
 #: app/components/loyalty/rewards-panel.tsx:252
+#: app/components/loyalty/tiers-panel.tsx:376
+#: app/components/loyalty/tiers-panel.tsx:429
 #: app/components/mailbox/calls-tab.tsx:289
 #: app/components/media-library/photo-studio-dialog.tsx:946
 #: app/components/my-schedule/my-schedule-page.tsx:197
@@ -25934,6 +26066,10 @@ msgstr ""
 msgid "Up"
 msgstr "Up"
 
+#: app/components/loyalty/tiers-panel.tsx:323
+msgid "Up to {maxThreshold} in all."
+msgstr "Up to {maxThreshold} in all."
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1308
 msgid "Up to 4 mobile numbers, like +15551234567."
 msgstr "Up to 4 mobile numbers, like +15551234567."
@@ -26207,7 +26343,7 @@ msgstr "Use a full link that starts with https://"
 msgid "Use a JPEG, PNG, or WebP photo up to 10 MB."
 msgstr "Use a JPEG, PNG, or WebP photo up to 10 MB."
 
-#: app/components/loyalty/loyalty-page.tsx:774
+#: app/components/loyalty/loyalty-page.tsx:804
 msgid "Use a minus sign to remove, for example -10."
 msgstr "Use a minus sign to remove, for example -10."
 
@@ -26224,7 +26360,7 @@ msgstr "Use a number we assign, or forward your business line."
 msgid "Use a template"
 msgstr "Use a template"
 
-#: app/components/loyalty/loyalty-page.tsx:88
+#: app/components/loyalty/loyalty-page.tsx:89
 msgid "Use a three-letter code such as USD."
 msgstr "Use a three-letter code such as USD."
 
@@ -27377,11 +27513,11 @@ msgid "Welcome back, {firstName}"
 msgstr "Welcome back, {firstName}"
 
 #: app/components/loyalty/loyalty-messages.ts:38
-#: app/components/loyalty/loyalty-page.tsx:436
+#: app/components/loyalty/loyalty-page.tsx:437
 msgid "Welcome bonus"
 msgstr "Welcome bonus"
 
-#: app/components/loyalty/loyalty-page.tsx:736
+#: app/components/loyalty/loyalty-page.tsx:752
 msgid "Welcome bonus given."
 msgstr "Welcome bonus given."
 

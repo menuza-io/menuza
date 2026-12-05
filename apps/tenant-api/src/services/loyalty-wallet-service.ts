@@ -1,6 +1,7 @@
 import {
 	LOYALTY_MAX_REWARDS,
 	LOYALTY_WALLET_REDEMPTIONS_LIMIT,
+	tierStanding,
 	type LoyaltyRedemptionView,
 	type LoyaltyWallet,
 	type LoyaltyWalletEntry,
@@ -15,8 +16,10 @@ import {
 	type TenantDatabase,
 } from '@repo/tenant-db'
 import { asc, count, desc, eq } from 'drizzle-orm'
+import { readWalletExpiry } from './loyalty-expiry-service.ts'
 import { readMemberRedemptionViews } from './loyalty-redemption-views.ts'
 import { fail, ok, type LoyaltyResult, readProgram } from './loyalty-service.ts'
+import { listTiers } from './loyalty-tiers-service.ts'
 
 /**
  * The customer-facing wallet (slice 4): what a signed-in customer may read of
@@ -68,11 +71,15 @@ export async function readWallet(
 		customerId,
 		LOYALTY_WALLET_REDEMPTIONS_LIMIT,
 	)
+	const lifetimeEarned = account?.lifetimeEarned ?? 0
+	const tiers = await listTiers(db)
 	return ok({
 		program: { status: program.status, unitLabel: program.unitLabel },
 		balance: account?.balance ?? 0,
-		lifetimeEarned: account?.lifetimeEarned ?? 0,
+		lifetimeEarned,
 		redemptions: redemptions.map(toWalletRedemption),
+		tier: tiers.length > 0 ? tierStanding(tiers, lifetimeEarned) : null,
+		expiry: await readWalletExpiry(db, customerId, Date.now()),
 	})
 }
 
