@@ -19,6 +19,7 @@ import {
 	TableRow,
 } from '@repo/ui/table'
 import { formatDistanceToNow } from 'date-fns'
+import { ar } from 'date-fns/locale/ar'
 import { type LoaderFunctionArgs, useLoaderData } from 'react-router'
 import { EmptyState } from '#app/components/empty-state.tsx'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
@@ -64,7 +65,7 @@ const ACTION_LABELS: Record<string, MessageDescriptor> = {
 
 export default function WebsiteActivityRoute() {
 	const { entries } = useLoaderData<typeof loader>()
-	const { _ } = useLingui()
+	const { _, i18n } = useLingui()
 	return (
 		<div className="space-y-8">
 			<PageHeader
@@ -112,6 +113,11 @@ export default function WebsiteActivityRoute() {
 									<TableRow key={entry.id}>
 										<TableCell className="font-medium">
 											{label ? _(label) : entry.details}
+											{label && !entry.pageTitle ? (
+												<span className="text-muted-foreground block text-xs font-normal wrap-anywhere">
+													{entry.details}
+												</span>
+											) : null}
 										</TableCell>
 										<TableCell className="text-muted-foreground wrap-anywhere">
 											{entry.pageTitle ?? '—'}
@@ -123,6 +129,7 @@ export default function WebsiteActivityRoute() {
 										>
 											{formatDistanceToNow(new Date(entry.at), {
 												addSuffix: true,
+												locale: i18n.locale.startsWith('ar') ? ar : undefined,
 											})}
 										</TableCell>
 									</TableRow>

@@ -609,6 +609,14 @@ export function AnnouncementSheet({
 								</FieldLabel>
 								<Input
 									id={`${form.id}-from`}
+									aria-invalid={
+										fields.startsAtLocal.errors?.length ? true : undefined
+									}
+									aria-describedby={
+										fields.startsAtLocal.errors?.length
+											? `${form.id}-from-error`
+											: undefined
+									}
 									type="datetime-local"
 									value={startsAtLocal}
 									onChange={(event) =>
@@ -620,6 +628,7 @@ export function AnnouncementSheet({
 									<Trans>Leave empty to show it right away.</Trans>
 								</p>
 								<FieldError
+									id={`${form.id}-from-error`}
 									errors={convertErrorsToFieldFormat(
 										fields.startsAtLocal.errors,
 									)}
@@ -642,6 +651,14 @@ export function AnnouncementSheet({
 									</FieldLabel>
 									<Input
 										id={`${form.id}-until`}
+										aria-invalid={
+											fields.endsAtLocal.errors?.length ? true : undefined
+										}
+										aria-describedby={
+											fields.endsAtLocal.errors?.length
+												? `${form.id}-until-error`
+												: undefined
+										}
 										type="datetime-local"
 										value={endsAtLocal}
 										onChange={(event) =>
@@ -650,6 +667,7 @@ export function AnnouncementSheet({
 										disabled={isSubmitting}
 									/>
 									<FieldError
+										id={`${form.id}-until-error`}
 										errors={convertErrorsToFieldFormat(
 											fields.endsAtLocal.errors,
 										)}

@@ -140,13 +140,15 @@ export function VersionHistorySheet({
 	}, [restore.data])
 
 	useEffect(() => {
-		if (loader.data?.preview) onPreview(loader.data.preview)
+		// A load that finishes after History closed must not bring the old
+		// version back into the preview.
+		if (open && loader.data?.preview) onPreview(loader.data.preview)
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [loader.data?.preview?.id])
 
 	const data = loader.data
 	const missing =
-		restore.data?.missingMedia ?? data?.preview?.missingMedia ?? []
+		data?.preview?.missingMedia ?? restore.data?.missingMedia ?? []
 
 	return (
 		<Sheet
@@ -363,6 +365,14 @@ export function SchedulePublishDialog({
 			setError(_(msg`Choose a time between 5 minutes and 90 days from now.`))
 		} else if (fetcher.data.error === 'nothing_to_publish') {
 			setError(_(msg`There are no unpublished design changes to schedule.`))
+		} else if (fetcher.data.error === 'publish_in_progress') {
+			setError(
+				_(
+					msg`A scheduled publish is running right now. Try again in a minute.`,
+				),
+			)
+		} else if (fetcher.data.status === 'error') {
+			setError(_(msg`The schedule could not be saved. Try again.`))
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [fetcher.state, fetcher.data])
@@ -459,11 +469,14 @@ export function ScheduledNotice({
 	runAt,
 	timeZone,
 	scope,
+	running = false,
 	className,
 }: {
 	runAt: string
 	timeZone: string
 	scope: 'page' | 'site'
+	/** The publish has started: it can no longer be cancelled. */
+	running?: boolean
 	className?: string
 }) {
 	const { i18n } = useLingui()
@@ -478,22 +491,28 @@ export function ScheduledNotice({
 		>
 			<Icon name="clock" className="size-3.5" />
 			<span>
-				<Trans>Goes live {when}</Trans>
+				{running ? (
+					<Trans>Publishing now</Trans>
+				) : (
+					<Trans>Goes live {when}</Trans>
+				)}
 			</span>
-			<Button
-				type="button"
-				size="xs"
-				variant="ghost"
-				disabled={fetcher.state !== 'idle'}
-				onClick={() => {
-					void fetcher.submit(
-						{ intent: 'cancel-schedule', scope },
-						{ method: 'POST' },
-					)
-				}}
-			>
-				<Trans>Cancel schedule</Trans>
-			</Button>
+			{running ? null : (
+				<Button
+					type="button"
+					size="xs"
+					variant="ghost"
+					disabled={fetcher.state !== 'idle'}
+					onClick={() => {
+						void fetcher.submit(
+							{ intent: 'cancel-schedule', scope },
+							{ method: 'POST' },
+						)
+					}}
+				>
+					<Trans>Cancel schedule</Trans>
+				</Button>
+			)}
 			<span className="text-muted-foreground w-full">
 				<Trans>Your later edits are not part of the scheduled publish.</Trans>
 			</span>

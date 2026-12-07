@@ -667,14 +667,16 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		getSiteTimeZone(organization.id),
 		listActiveSchedules(organization.id),
 	])
-	const pageSchedule =
-		activeSchedules.find((schedule) => schedule.pageId === page.id)?.runAt ??
-		null
+	const activeSchedule =
+		activeSchedules.find((schedule) => schedule.pageId === page.id) ?? null
+	const pageSchedule = activeSchedule?.runAt ?? null
+	const pageScheduleRunning = activeSchedule?.status === 'running'
 
 	return {
 		organization,
 		siteTimeZone,
 		pageSchedule,
+		pageScheduleRunning,
 		fontLicence,
 		heroVideoOn,
 		previewToken: signSitePreviewToken(organization.id),
@@ -1645,6 +1647,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			pageId: page.id,
 			versionId,
 			expectedDraftHash,
+			onlyKind: 'page',
 		})
 		if (!result.ok) {
 			return Response.json(
@@ -5683,6 +5686,7 @@ export default function PageBuilderRoute() {
 		sitePages,
 		siteTimeZone,
 		pageSchedule,
+		pageScheduleRunning,
 	} = useLoaderData<typeof loader>()
 	const [scheduleOpen, setScheduleOpen] = useState(false)
 	const [historyOpen, setHistoryOpen] = useState(false)
@@ -6582,6 +6586,7 @@ export default function PageBuilderRoute() {
 								runAt={pageSchedule}
 								timeZone={siteTimeZone}
 								scope="page"
+								running={pageScheduleRunning}
 								className="mx-2 mt-2 sm:mx-3"
 							/>
 						) : null}
@@ -6619,7 +6624,13 @@ export default function PageBuilderRoute() {
 							pageId={page.id}
 							timeZone={siteTimeZone}
 							onPreview={setVersionPreview}
-							onRestored={handlePreviewRefresh}
+							onRestored={() => {
+								// The saved sections were replaced: drop the unsaved
+								// preview copies so the editor loads the restored ones.
+								document.cookie = `epic_preview_sections=; path=/; max-age=0; SameSite=Lax${getSharedCookieDomain()}`
+								document.cookie = `epic_preview_theme=; path=/; max-age=0; SameSite=Lax${getSharedCookieDomain()}`
+								handlePreviewRefresh()
+							}}
 						/>
 						<CreatePageDialog
 							open={createPageOpen}

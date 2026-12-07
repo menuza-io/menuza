@@ -503,7 +503,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		}
 
-		await db
+		const updated = await db
 			.update(WebsiteRedirect)
 			.set({
 				fromPath,
@@ -518,14 +518,17 @@ export async function action({ request, params }: ActionFunctionArgs) {
 					eq(WebsiteRedirect.organizationId, organization.id),
 				),
 			)
-		await logWebsiteActivity({
-			action: AuditAction.WEBSITE_REDIRECT_UPDATED,
-			organizationId: organization.id,
-			userId,
-			details: `Changed the redirect from ${fromPath} to ${toPath}.`,
-			metadata: { fromPath, toPath, statusCode: parsed.data.statusCode },
-			request,
-		})
+			.returning({ id: WebsiteRedirect.id })
+		if (updated.length > 0) {
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_REDIRECT_UPDATED,
+				organizationId: organization.id,
+				userId,
+				details: `Changed the redirect from ${fromPath} to ${toPath}.`,
+				metadata: { fromPath, toPath, statusCode: parsed.data.statusCode },
+				request,
+			})
+		}
 
 		await purgeOrganizationSiteCache(
 			organization.id,

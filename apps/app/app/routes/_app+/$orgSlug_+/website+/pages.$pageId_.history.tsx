@@ -45,7 +45,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		ORG_PERMISSIONS.READ_WEBSITE_ANY,
 	)
 	const [page] = await db
-		.select({ id: WebsitePage.id })
+		.select({ id: WebsitePage.id, status: WebsitePage.status })
 		.from(WebsitePage)
 		.where(
 			and(
@@ -83,7 +83,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		summary: parseVersionSummary(row.summary),
 		restoredFromId: row.restoredFromId,
 		// The newest version is what the public site serves.
-		isLive: index === 0,
+		isLive: index === 0 && page.status === 'published',
 	}))
 
 	let preview: {
