@@ -528,7 +528,6 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 
 		if (intent === publishPageIntent) {
 			await publishWebsitePage(pageId, db, { publishedById: userId })
-			await cancelSchedule(organization.id, pageId, 'published_now')
 			await logWebsiteActivity({
 				action: AuditAction.WEBSITE_PAGE_PUBLISHED,
 				organizationId: organization.id,
@@ -538,6 +537,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				request,
 			})
 			await purgeSiteCache()
+			await cancelSchedule(organization.id, pageId, 'published_now')
 			runAfterResponse(context, () =>
 				notifyIndexNowForPages(organization.id, [pageId]),
 			)
@@ -555,7 +555,6 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				.update(WebsitePage)
 				.set({ status: 'draft' })
 				.where(eq(WebsitePage.id, pageId))
-			await cancelSchedule(organization.id, pageId, 'unpublished')
 			await logWebsiteActivity({
 				action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
 				organizationId: organization.id,
@@ -565,6 +564,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				request,
 			})
 			await purgeSiteCache()
+			await cancelSchedule(organization.id, pageId, 'unpublished')
 			return Response.json({ status: 'success' as const })
 		}
 

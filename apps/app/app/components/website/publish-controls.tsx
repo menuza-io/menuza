@@ -32,7 +32,7 @@ import {
 import { Spinner } from '@repo/ui/spinner'
 import { formatDistanceToNow } from 'date-fns'
 import { ar } from 'date-fns/locale/ar'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFetcher, useRevalidator } from 'react-router'
 import {
 	formatSiteDateTime,
@@ -121,6 +121,9 @@ export function VersionHistorySheet({
 	}>()
 	const revalidator = useRevalidator()
 	const base = `/${orgSlug}/website/pages/${pageId}`
+	// A loaded preview is applied only after the person asked for it, so a
+	// late or repeated load can never bring a dismissed version back.
+	const wantsPreview = useRef(false)
 
 	useEffect(() => {
 		if (open) void loader.load(`${base}/history?kind=${kind}`)
@@ -146,7 +149,10 @@ export function VersionHistorySheet({
 	useEffect(() => {
 		// A load that finishes after History closed must not bring the old
 		// version back into the preview.
-		if (open && loader.data?.preview) onPreview(loader.data.preview)
+		if (open && wantsPreview.current && loader.data?.preview) {
+			wantsPreview.current = false
+			onPreview(loader.data.preview)
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [loader.data])
 
@@ -158,7 +164,10 @@ export function VersionHistorySheet({
 		<Sheet
 			open={open}
 			onOpenChange={(next) => {
-				if (!next) onPreview(null)
+				if (!next) {
+					wantsPreview.current = false
+					onPreview(null)
+				}
 				onOpenChange(next)
 			}}
 		>
@@ -272,6 +281,7 @@ export function VersionHistorySheet({
 											size="xs"
 											variant="outline"
 											onClick={() => {
+												wantsPreview.current = true
 												void loader.load(
 													`${base}/history?kind=${kind}&version=${version.id}`,
 												)

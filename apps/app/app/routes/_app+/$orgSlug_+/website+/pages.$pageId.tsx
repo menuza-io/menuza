@@ -1763,7 +1763,6 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		} else {
 			await publishWebsitePage(page.id, db, { publishedById: userId })
 		}
-		await cancelSchedule(organization.id, page.id, 'published_now')
 		await logWebsiteActivity({
 			action: AuditAction.WEBSITE_PAGE_PUBLISHED,
 			organizationId: organization.id,
@@ -1777,6 +1776,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			organization.slug,
 			organization.customDomain,
 		)
+		await cancelSchedule(organization.id, page.id, 'published_now')
 		runAfterResponse(context, () =>
 			notifyIndexNowForPages(organization.id, [page.id]),
 		)
@@ -1794,7 +1794,6 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			.update(WebsitePage)
 			.set({ status: 'draft' })
 			.where(eq(WebsitePage.id, page.id))
-		await cancelSchedule(organization.id, page.id, 'unpublished')
 		await logWebsiteActivity({
 			action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
 			organizationId: organization.id,
@@ -1808,6 +1807,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			organization.slug,
 			organization.customDomain,
 		)
+		await cancelSchedule(organization.id, page.id, 'unpublished')
 		return Response.json({ status: 'success' })
 	}
 
@@ -6629,9 +6629,9 @@ export default function PageBuilderRoute() {
 							onPreview={setVersionPreview}
 							onRestored={() => {
 								// The saved sections were replaced: drop the unsaved
-								// preview copies so the editor loads the restored ones.
+								// section preview so the editor loads the restored ones.
+								// The theme cookie stays: a restore only touches sections.
 								document.cookie = `epic_preview_sections=; path=/; max-age=0; SameSite=Lax${getSharedCookieDomain()}`
-								document.cookie = `epic_preview_theme=; path=/; max-age=0; SameSite=Lax${getSharedCookieDomain()}`
 								handlePreviewRefresh()
 							}}
 						/>
