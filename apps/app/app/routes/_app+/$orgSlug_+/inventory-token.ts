@@ -5,7 +5,6 @@ import {
 	type InventoryScope,
 } from '@repo/inventory'
 import { data, type LoaderFunctionArgs } from 'react-router'
-import { grantsForModuleState } from '#app/utils/modules/guard.server.ts'
 import { requireInventoryAccess } from '#app/utils/inventory/access.server.ts'
 import { mintInventoryToken } from '#app/utils/inventory/token.server.ts'
 
@@ -42,11 +41,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		userId: access.userId,
 		dataRegion: access.dataRegion,
 		scope,
-		grants: await grantsForModuleState(
-			access.organizationId,
-			'inventory',
-			access.grants,
-		),
+		grants: access.grants,
 		locationIds: access.locationIds,
 		features: access.features,
 		impersonated: access.impersonated,

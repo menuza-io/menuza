@@ -45,7 +45,12 @@ and the daily job), so resolving a flag never calls the provider.
   (`OrganizationModule.readOnlyUntil`) for each module the plan no longer
   includes. Loaders keep working; every action answers 403 `module_read_only`
   (`requireModuleWritable`, called by each module's access guard) and tokens for
-  the region carry read grants only. The daily job
+  the region carry read grants only. A token is a GET, so the window is enforced
+  where it is signed: every `mint*Token` (discounts, staff, inventory on the web
+  and the phone, loyalty, reservations) filters its grants with
+  `grantsForModuleState`, so a new route cannot forget it, and the QR token
+  guard refuses a write credential (`requireQrOrderingAccess` with `write`).
+  `guard.server.test.ts` covers every mint. The daily job
   (`/resources/jobs/module-downgrades`, the existing 03:00 slot) switches the
   module off when the window ends, starts windows the webhook missed (a trial
   that ended), and refreshes plan modules from the product metadata. Nothing is
@@ -86,10 +91,13 @@ preview come from an approved list with a source and no number
 the page (what it is, why it is not open, Tell me when it's ready, or Upgrade
 when the plan is the reason) only for an announced feature that is not open for
 the organization; every other key is a 404. One `FeatureRequest` per
-organization per feature, withdrawable, grants nothing. Admin, Previews and
-requests: demand per feature (by plan and region, `account.test` organizations
-left out) and **Notify requesters**; turning a flag on in Admin tells the
-organizations that asked. The notice is one email and one in-app notice, once
+organization per feature, withdrawable, grants nothing. Any member can ask (it
+is interest, not a setting, and the row is unique per organization, so it cannot
+be repeated into spam); withdrawing is the asker or an admin. Nothing notifies
+Menuza when someone asks: Admin reads the demand. Admin, Previews and requests:
+demand per feature (by plan and region, `account.test` organizations left out)
+and **Notify requesters**; turning a flag on in Admin tells the organizations
+that asked. The notice is one email and one in-app notice, once
 (`notifyFeatureRequesters`, claimed by `FeatureRequest.notifiedAt`).
 
 ## Labs (#322)
@@ -144,10 +152,20 @@ and owners are told.
   back on <date>" and offers no ordering or booking. Everything else about the
   location is kept. Walk-in sales at the till are not online orders and are not
   blocked.
+- Known limit: `pauseSeason` counts the future bookings and then writes the
+  pause, so a booking placed between the two lands in a paused location. The
+  region closes the gap once it reads the new context (reservation writes at a
+  paused location answer 409 `location_paused`); the window is the time to
+  `notifyReservationsContextChanged`, and nothing already booked is cancelled.
 - The daily job `/resources/jobs/season-resume` (the 03:00 slot) emails the
   owners seven days before an automatic resume (once per pause) and resumes
   locations whose date has come; ordering and billing return on the date itself
   because everything reads the dates, and the job only cleans up and notifies.
+  It reads only pauses that can be near their end (a fixed date inside the
+  notice window, or an open-ended pause old enough to reach its cap), ordered by
+  id, up to 2000 a run; reopened locations are billed with one quantity write
+  per organization, and a failed write shows as `billingFailed` in the job
+  result.
 
 ## Jobs and flags
 

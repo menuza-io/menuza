@@ -8,8 +8,10 @@ import {
 import { effectivePlanFor } from '@repo/common/modules-server'
 import {
 	and,
+	asc,
 	db,
 	eq,
+	gt,
 	inArray,
 	isNotNull,
 	isNull,
@@ -26,7 +28,8 @@ import {
 
 const DAY_MS = 86_400_000
 const MAX_SYNCS_PER_RUN = 200
-const MAX_ORGANIZATIONS_PER_RUN = 500
+/** Rows read per page. Every page is ordered by id and continues after the last. */
+const PAGE_SIZE = 500
 
 type ProductLike = {
 	id: string
@@ -52,98 +55,125 @@ type ProductLike = {
 export async function runModuleDowngrades({
 	products,
 	now = new Date(),
+	pageSize = PAGE_SIZE,
 }: {
 	products: readonly ProductLike[] | null
 	now?: Date
+	/** Rows per page (tests use a small one to cross page boundaries). */
+	pageSize?: number
 }) {
 	const result = { synced: 0, windowsStarted: 0, switchedOff: 0 }
 
 	// 1. Refresh plan modules.
 	if (products) {
-		const stale = await db
-			.select({
-				id: Organization.id,
-				stripeProductId: Organization.stripeProductId,
-			})
-			.from(Organization)
-			.where(
-				and(
-					isNotNull(Organization.stripeSubscriptionId),
-					isNotNull(Organization.stripeProductId),
-					or(
-						isNull(Organization.planModules),
-						isNull(Organization.planModulesSyncedAt),
-						lte(
-							Organization.planModulesSyncedAt,
-							new Date(now.getTime() - DAY_MS),
+		// Paged by id: an organization whose product is gone stays stale, so a
+		// plain `limit` would hand it the same slot every night and starve the rest.
+		let after = ''
+		while (result.synced < MAX_SYNCS_PER_RUN) {
+			const stale = await db
+				.select({
+					id: Organization.id,
+					stripeProductId: Organization.stripeProductId,
+				})
+				.from(Organization)
+				.where(
+					and(
+						gt(Organization.id, after),
+						isNotNull(Organization.stripeSubscriptionId),
+						isNotNull(Organization.stripeProductId),
+						or(
+							isNull(Organization.planModules),
+							isNull(Organization.planModulesSyncedAt),
+							lte(
+								Organization.planModulesSyncedAt,
+								new Date(now.getTime() - DAY_MS),
+							),
 						),
 					),
-				),
-			)
-			.limit(MAX_SYNCS_PER_RUN)
-		for (const org of stale) {
-			const product = products.find((p) => p.id === org.stripeProductId)
-			if (!product) continue
-			await recordOrganizationPlanModules({
-				organizationId: org.id,
-				modules: parsePlanModules({
-					metadata: product.metadata ?? null,
-					name: product.name,
-				}),
-				now,
-			})
-			result.synced += 1
+				)
+				.orderBy(asc(Organization.id))
+				.limit(pageSize)
+			if (stale.length === 0) break
+			after = stale[stale.length - 1]!.id
+			for (const org of stale) {
+				if (result.synced >= MAX_SYNCS_PER_RUN) break
+				const product = products.find((p) => p.id === org.stripeProductId)
+				if (!product) continue
+				await recordOrganizationPlanModules({
+					organizationId: org.id,
+					modules: parsePlanModules({
+						metadata: product.metadata ?? null,
+						name: product.name,
+					}),
+					now,
+				})
+				result.synced += 1
+			}
 		}
 	}
 
-	// 2. Start windows.
-	const candidates = await db
-		.select({
-			organizationId: OrganizationModule.organizationId,
-			module: OrganizationModule.module,
-			planName: Organization.planName,
-			planModules: Organization.planModules,
-			subscriptionStatus: Organization.subscriptionStatus,
-			stripeSubscriptionId: Organization.stripeSubscriptionId,
-			createdAt: Organization.createdAt,
-		})
-		.from(OrganizationModule)
-		.innerJoin(
-			Organization,
-			eq(Organization.id, OrganizationModule.organizationId),
-		)
-		.where(
-			and(
-				eq(OrganizationModule.enabled, true),
-				isNull(OrganizationModule.readOnlyUntil),
-			),
-		)
-		.limit(MAX_ORGANIZATIONS_PER_RUN * 10)
-	const byOrganization = new Map<string, typeof candidates>()
-	for (const row of candidates) {
-		const list = byOrganization.get(row.organizationId) ?? []
-		list.push(row)
-		byOrganization.set(row.organizationId, list)
-	}
-	for (const [organizationId, rows] of byOrganization) {
-		const first = rows[0]!
-		const plan = effectivePlanFor(first, now)
-		// A live subscription whose plan was never synced says nothing yet.
-		if (plan.hasSubscription && first.planModules === null) continue
-		const lost = new Set<ModuleKey>()
-		for (const row of rows) {
-			const info = moduleForFlag(row.module)
-			if (!info || plan.modules.includes(info.module.key)) continue
-			const override = await getModuleOverride(row.module, { organizationId })
-			if (override !== null) continue
-			lost.add(info.module.key)
-		}
-		if (lost.size > 0) {
-			result.windowsStarted += await startReadOnlyWindows(
-				organizationId,
-				[...lost],
-				now,
+	// 2. Start windows. Paged by id over every switched-on module: rows of a
+	// module the plan includes stay in this set for good, so a plain `limit`
+	// would look at the same first rows every night and never reach the rest.
+	let afterModule = ''
+	for (;;) {
+		const candidates = await db
+			.select({
+				rowId: OrganizationModule.id,
+				organizationId: OrganizationModule.organizationId,
+				module: OrganizationModule.module,
+				planName: Organization.planName,
+				planModules: Organization.planModules,
+				subscriptionStatus: Organization.subscriptionStatus,
+				stripeSubscriptionId: Organization.stripeSubscriptionId,
+				createdAt: Organization.createdAt,
+			})
+			.from(OrganizationModule)
+			.innerJoin(
+				Organization,
+				eq(Organization.id, OrganizationModule.organizationId),
 			)
+			.where(
+				and(
+					gt(OrganizationModule.id, afterModule),
+					eq(OrganizationModule.enabled, true),
+					isNull(OrganizationModule.readOnlyUntil),
+				),
+			)
+			.orderBy(asc(OrganizationModule.id))
+			.limit(pageSize)
+		if (candidates.length === 0) break
+		afterModule = candidates[candidates.length - 1]!.rowId
+		const byOrganization = new Map<string, typeof candidates>()
+		for (const row of candidates) {
+			const list = byOrganization.get(row.organizationId) ?? []
+			list.push(row)
+			byOrganization.set(row.organizationId, list)
+		}
+		// An organization's rows can continue on the next page: each module row is
+		// judged on its own against the same plan, and starting a window is idempotent.
+		for (const [organizationId, rows] of byOrganization) {
+			const first = rows[0]!
+			const plan = effectivePlanFor(first, now)
+			// A live subscription whose plan was never synced says nothing yet.
+			if (plan.hasSubscription && first.planModules === null) continue
+			const lost = new Set<ModuleKey>()
+			for (const row of rows) {
+				const info = moduleForFlag(row.module)
+				if (!info || plan.modules.includes(info.module.key)) continue
+				const override = await getModuleOverride(row.module, {
+					organizationId,
+				})
+				if (override !== null) continue
+				lost.add(info.module.key)
+			}
+			if (lost.size > 0) {
+				result.windowsStarted += await startReadOnlyWindows(
+					organizationId,
+					[...lost],
+					now,
+				)
+			}
 		}
 	}
 
@@ -171,8 +201,8 @@ export async function runModuleDowngrades({
 				lte(OrganizationModule.readOnlyUntil, now),
 			),
 		)
-		.limit(MAX_ORGANIZATIONS_PER_RUN * 10)
-	const finished: string[] = []
+		.limit(pageSize * 10)
+	const finished = new Map<string, (typeof due)[number]>()
 	const stillIncluded: string[] = []
 	for (const row of due) {
 		const info = moduleForFlag(row.module)
@@ -181,33 +211,54 @@ export async function runModuleDowngrades({
 			stillIncluded.push(row.id)
 			continue
 		}
-		finished.push(row.id)
-		if (info?.master) {
-			await recordOrganizationEvent({
-				organizationId: row.organizationId,
-				kind: 'module_changed',
-				payload: {
-					module: getModuleDefinition(info.module.key).key,
-					state: 'off',
-					source: 'plan_ended',
-				},
-				dedupeKey: `module-off:${row.module}:${row.readOnlyUntil?.toISOString().slice(0, 10)}`,
-				at: now,
-			})
-		}
+		finished.set(row.id, row)
 	}
-	for (let i = 0; i < finished.length; i += 50) {
-		await db
+	// Each write repeats the window predicate: an organization that switched the
+	// module back on after an upgrade between the read above and now cleared its
+	// `readOnlyUntil`, and must not be switched off by this stale read. Only rows
+	// that really changed are counted and announced.
+	const windowEnded = and(
+		isNotNull(OrganizationModule.readOnlyUntil),
+		lte(OrganizationModule.readOnlyUntil, now),
+	)
+	const ids = [...finished.keys()]
+	for (let i = 0; i < ids.length; i += 50) {
+		const switched = await db
 			.update(OrganizationModule)
 			.set({ enabled: false, readOnlyUntil: null, updatedAt: now })
-			.where(inArray(OrganizationModule.id, finished.slice(i, i + 50)))
+			.where(
+				and(inArray(OrganizationModule.id, ids.slice(i, i + 50)), windowEnded),
+			)
+			.returning({ id: OrganizationModule.id })
+		for (const { id } of switched) {
+			const row = finished.get(id)!
+			result.switchedOff += 1
+			const info = moduleForFlag(row.module)
+			if (info?.master) {
+				await recordOrganizationEvent({
+					organizationId: row.organizationId,
+					kind: 'module_changed',
+					payload: {
+						module: getModuleDefinition(info.module.key).key,
+						state: 'off',
+						source: 'plan_ended',
+					},
+					dedupeKey: `module-off:${row.module}:${row.readOnlyUntil?.toISOString().slice(0, 10)}`,
+					at: now,
+				})
+			}
+		}
 	}
 	for (let i = 0; i < stillIncluded.length; i += 50) {
 		await db
 			.update(OrganizationModule)
 			.set({ readOnlyUntil: null, updatedAt: now })
-			.where(inArray(OrganizationModule.id, stillIncluded.slice(i, i + 50)))
+			.where(
+				and(
+					inArray(OrganizationModule.id, stillIncluded.slice(i, i + 50)),
+					windowEnded,
+				),
+			)
 	}
-	result.switchedOff = finished.length
 	return result
 }

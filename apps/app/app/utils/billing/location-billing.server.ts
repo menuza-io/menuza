@@ -119,22 +119,26 @@ export async function loadBillingLocations(
  * alone. The count is re-read each time and the write is the absolute
  * quantity, so concurrent changes and retries settle on the same number and
  * never change it twice. Never throws: the daily reconcile is the backstop.
+ * Answers `false` when the write failed (a job can report it), `true`
+ * otherwise (also when there was nothing to do).
  */
 export async function syncLocationBilling(
 	organizationId: string,
 	now: Date = new Date(),
-): Promise<void> {
+): Promise<boolean> {
 	try {
-		if ((await getBillingModel(organizationId)) !== 'location') return
+		if ((await getBillingModel(organizationId)) !== 'location') return true
 		await ensureLocationsLaunched(organizationId, now)
 		// Lazy: payments.server needs the Stripe key and many modules, and
 		// imports this one.
 		const { updateSeatQuantity } = await import('#app/utils/payments.server.ts')
 		await updateSeatQuantity(organizationId)
+		return true
 	} catch (error) {
 		console.error('Could not update the billed locations', {
 			organizationId,
 			error: error instanceof Error ? error.name : 'unknown',
 		})
+		return false
 	}
 }

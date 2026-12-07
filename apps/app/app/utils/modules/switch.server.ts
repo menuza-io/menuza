@@ -8,7 +8,7 @@ import {
 	type ModuleKey,
 } from '@repo/common/modules'
 import { loadModuleContext } from '@repo/common/modules-server'
-import { db, OrganizationModule } from '@repo/database'
+import { and, db, eq, isNull, OrganizationModule } from '@repo/database'
 import { recordOrganizationEvent } from '#app/utils/organization-events.server.ts'
 
 export type ModuleSwitchRefusal =
@@ -100,7 +100,10 @@ export async function setModuleEnabled({
 	}
 
 	const changed = (existing?.enabled ?? false) !== enabled
-	await db
+	// Turning on repeats the read-only rule in the write itself: a row that
+	// entered its window after the checks above (a webhook or the daily job)
+	// is not updated, so a switch cannot reopen it.
+	const written = await db
 		.insert(OrganizationModule)
 		.values({
 			organizationId,
@@ -119,7 +122,30 @@ export async function setModuleEnabled({
 				readOnlyUntil: null,
 				updatedAt: now,
 			},
+			...(enabled
+				? { setWhere: isNull(OrganizationModule.readOnlyUntil) }
+				: {}),
 		})
+		.returning({ id: OrganizationModule.id })
+	if (written.length === 0) return { ok: false, refusal: 'module_read_only' }
+	if (enabled) {
+		// A plan change between the check and the write: the module just left the
+		// plan, so the switch must not stay on (it would skip the read-only window
+		// the daily job starts from the plan).
+		const after = await loadModuleContext(organizationId, now)
+		if (!after.plan.modules.includes(moduleKey)) {
+			await db
+				.update(OrganizationModule)
+				.set({ enabled: existing?.enabled ?? false, updatedAt: now })
+				.where(
+					and(
+						eq(OrganizationModule.organizationId, organizationId),
+						eq(OrganizationModule.module, flag),
+					),
+				)
+			return { ok: false, refusal: 'not_in_plan' }
+		}
+	}
 
 	if (changed) {
 		await auditService.log({

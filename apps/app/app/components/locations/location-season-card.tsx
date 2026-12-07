@@ -164,6 +164,8 @@ export function LocationSeasonCard({
 										min={view.earliestResumeDate}
 										value={date}
 										disabled={!canChange || saving}
+										aria-invalid={errorText ? true : undefined}
+										aria-describedby={errorText ? `${baseId}-error` : undefined}
 										onChange={(event) => setDate(event.target.value)}
 									/>
 								</div>
@@ -201,6 +203,7 @@ export function LocationSeasonCard({
 				) : null}
 				{errorText ? (
 					<p
+						id={`${baseId}-error`}
 						role="alert"
 						className="text-destructive text-sm"
 						data-testid="season-error"

@@ -7,7 +7,6 @@ import {
 	type ReservationsScope,
 } from '@repo/reservations'
 import { data, type LoaderFunctionArgs } from 'react-router'
-import { grantsForModuleState } from '#app/utils/modules/guard.server.ts'
 import { requireReservationsAccess } from '#app/utils/reservations/access.server.ts'
 import { mintReservationsToken } from '#app/utils/reservations/token.server.ts'
 
@@ -67,11 +66,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		userId: access.userId,
 		dataRegion: access.dataRegion,
 		scope,
-		grants: await grantsForModuleState(
-			access.organizationId,
-			'reservations',
-			access.grants,
-		),
+		grants: access.grants,
 		locationIds: access.locationIds,
 		features: access.features,
 		impersonated,

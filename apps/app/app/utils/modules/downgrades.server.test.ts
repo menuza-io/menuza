@@ -338,4 +338,42 @@ describe('the daily module job (#127)', () => {
 			enabled: true,
 		})
 	})
+
+	it('reaches every organization when there are more rows than one page', async () => {
+		const orgs: string[] = []
+		for (let i = 0; i < 4; i++) {
+			const owner = await createTestUser()
+			const org = await createTestOrganization(owner.id, 'admin')
+			await db
+				.update(Organization)
+				.set({ createdAt: new Date(Date.now() - 30 * DAY) })
+				.where(eq(Organization.id, org.id))
+			await switchOn(org.id, 'inventory.enabled')
+			orgs.push(org.id)
+		}
+		await runModuleDowngrades({ products: [PLUS, BASE], pageSize: 1 })
+		for (const id of orgs) {
+			expect((await row(id, 'inventory.enabled'))!.readOnlyUntil).not.toBeNull()
+		}
+	})
+
+	it('does not switch off a module that was switched back on after the job read it', async () => {
+		const { org } = await subscribedOrg('prod_base')
+		await db.insert(OrganizationModule).values({
+			organizationId: org.id,
+			module: 'loyalty.enabled',
+			enabled: true,
+			readOnlyUntil: new Date(Date.now() - DAY),
+		})
+		// The organization upgraded and switched it on again: no window any more.
+		await db
+			.update(OrganizationModule)
+			.set({ readOnlyUntil: null })
+			.where(eq(OrganizationModule.organizationId, org.id))
+		const result = await runModuleDowngrades({ products: [PLUS, BASE] })
+		expect(result.switchedOff).toBe(0)
+		expect(await row(org.id, 'loyalty.enabled')).toMatchObject({
+			enabled: true,
+		})
+	})
 })

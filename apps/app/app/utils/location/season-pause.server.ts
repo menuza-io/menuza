@@ -4,15 +4,19 @@ import {
 	isResumeNoticeDue,
 	isSeasonPaused,
 	localMidnightUtc,
+	SEASON_RESUME_NOTICE_DAYS,
 	seasonPauseEndsAt,
 	validateSeasonPauseLength,
 } from '@repo/common/season-pause'
 import {
 	and,
+	asc,
 	db,
 	eq,
 	isNotNull,
 	isNull,
+	lte,
+	or,
 	Organization,
 	OrganizationLocation,
 } from '@repo/database'
@@ -31,6 +35,12 @@ import {
 } from '#app/utils/reservations/access.server.ts'
 import { mintReservationsToken } from '#app/utils/reservations/token.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
+
+const DAY_MS = 86_400_000
+/** Nine months is at least 273 days; less the notice window and a margin. */
+const OPEN_ENDED_DUE_AFTER_DAYS = 250
+/** Most pauses one daily run looks at; the next run takes the rest. */
+const SEASON_RESUME_BATCH = 2000
 
 export type SeasonPauseError =
 	| 'location_not_found'
@@ -260,6 +270,7 @@ export async function resumeSeason(
 		automatic,
 		request,
 		now = new Date(),
+		syncBilling = true,
 	}: {
 		organization: Organization_
 		locationId: string
@@ -267,6 +278,8 @@ export async function resumeSeason(
 		automatic: boolean
 		request?: Request
 		now?: Date
+		/** The daily job syncs once per organization after its loop instead. */
+		syncBilling?: boolean
 	},
 	deps?: NoticeDeps,
 ): Promise<SeasonPauseResult> {
@@ -320,7 +333,7 @@ export async function resumeSeason(
 		at: now,
 	})
 	await refreshPublicCaches(organization)
-	await syncLocationBilling(organization.id, now)
+	if (syncBilling) await syncLocationBilling(organization.id, now)
 	if (first) {
 		await sendPlanNotice(
 			{
@@ -347,7 +360,19 @@ export async function runSeasonResume(
 	{ now = new Date() }: { now?: Date } = {},
 	deps?: NoticeDeps,
 ) {
-	const result = { noticed: 0, resumed: 0 }
+	const result = { noticed: 0, resumed: 0, billingFailed: 0 }
+	// Only pauses that can be near their end: a fixed resume date inside the
+	// notice window, or an open-ended pause old enough to reach its nine-month
+	// cap (the margin covers the time zone and month lengths). Without this the
+	// set would be every paused location and a long season would starve the
+	// ones that are due. Ordered, so a capped run continues where it stopped.
+	const horizon = new Date(
+		now.getTime() + (SEASON_RESUME_NOTICE_DAYS + 1) * DAY_MS,
+	)
+	const cappedBefore = new Date(
+		now.getTime() - OPEN_ENDED_DUE_AFTER_DAYS * DAY_MS,
+	)
+	const resumedOrganizations = new Map<string, Organization_>()
 	const rows = await db
 		.select({
 			id: OrganizationLocation.id,
@@ -364,8 +389,20 @@ export async function runSeasonResume(
 			Organization,
 			eq(Organization.id, OrganizationLocation.organizationId),
 		)
-		.where(isNotNull(OrganizationLocation.seasonPausedAt))
-		.limit(2000)
+		.where(
+			and(
+				isNotNull(OrganizationLocation.seasonPausedAt),
+				or(
+					lte(OrganizationLocation.seasonResumesAt, horizon),
+					and(
+						isNull(OrganizationLocation.seasonResumesAt),
+						lte(OrganizationLocation.seasonPausedAt, cappedBefore),
+					),
+				),
+			),
+		)
+		.orderBy(asc(OrganizationLocation.id))
+		.limit(SEASON_RESUME_BATCH)
 	for (const row of rows) {
 		const timeZone = row.timezone || 'UTC'
 		const organization = {
@@ -381,10 +418,14 @@ export async function runSeasonResume(
 					actorId: null,
 					automatic: true,
 					now,
+					syncBilling: false,
 				},
 				deps,
 			)
-			if (resumed.ok) result.resumed += 1
+			if (resumed.ok) {
+				result.resumed += 1
+				resumedOrganizations.set(organization.id, organization)
+			}
 			continue
 		}
 		if (isResumeNoticeDue(row, timeZone, now)) {
@@ -412,6 +453,14 @@ export async function runSeasonResume(
 				deps,
 			)
 			result.noticed += 1
+		}
+	}
+	// Billing: one absolute quantity write per organization, whatever number of
+	// its locations reopened. A failed write is counted so the job result shows it
+	// (the daily reconcile settles it either way).
+	for (const organization of resumedOrganizations.values()) {
+		if (!(await syncLocationBilling(organization.id, now))) {
+			result.billingFailed += 1
 		}
 	}
 	return result

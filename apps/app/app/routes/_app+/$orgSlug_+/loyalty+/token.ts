@@ -6,7 +6,6 @@ import {
 	type LoyaltyScope,
 } from '@repo/loyalty'
 import { data, type LoaderFunctionArgs } from 'react-router'
-import { grantsForModuleState } from '#app/utils/modules/guard.server.ts'
 import { requireLoyaltyAccess } from '#app/utils/loyalty/access.server.ts'
 import { mintLoyaltyToken } from '#app/utils/loyalty/token.server.ts'
 
@@ -58,11 +57,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		userId: access.userId,
 		dataRegion: access.dataRegion,
 		scope,
-		grants: await grantsForModuleState(
-			access.organizationId,
-			'loyalty',
-			access.grants,
-		),
+		grants: access.grants,
 		locationIds: access.locationIds,
 		features: access.features,
 		impersonated,

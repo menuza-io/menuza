@@ -22,7 +22,7 @@ import {
 import { createTestOrganization, createTestUser } from '#tests/test-utils.ts'
 
 const spies = vi.hoisted(() => ({
-	sync: vi.fn(async () => undefined),
+	sync: vi.fn(async (..._args: [string, Date]) => true),
 	purge: vi.fn(async () => undefined),
 	contextChanged: vi.fn(async () => undefined),
 	features: vi.fn(async () => ({ enabled: true })),
@@ -523,6 +523,50 @@ describe('resuming a location (#128)', () => {
 		await runSeasonResume({ now: new Date('2027-10-11T10:00:00Z') }, deps)
 		expect((await row(s.ids[0]!)).seasonPausedAt).toBeNull()
 		expect(mailsTo(s.owner.email!)).toHaveLength(2)
+	})
+
+	it('several locations of one organization reopening together are one billing write', async () => {
+		const s = await setup(3)
+		for (const id of s.ids.slice(0, 2)) {
+			await pauseSeason(
+				{
+					organization: s.org,
+					actorId: s.owner.id,
+					locationId: id,
+					resumeDate: '2027-03-01',
+					now: NOW,
+				},
+				noBookings,
+			)
+		}
+		spies.sync.mockClear()
+		const onTheDay = new Date('2027-03-01T08:00:00Z')
+		await runSeasonResume({ now: onTheDay }, deps)
+		for (const id of s.ids) expect((await row(id)).seasonPausedAt).toBeNull()
+		const forOrg = spies.sync.mock.calls.filter(([id]) => id === s.org.id)
+		expect(forOrg).toHaveLength(1)
+	})
+
+	it('reports a failed billing write in the job result', async () => {
+		const s = await paused('2027-03-01')
+		spies.sync.mockResolvedValueOnce(false)
+		const result = await runSeasonResume(
+			{ now: new Date('2027-03-01T08:00:00Z') },
+			deps,
+		)
+		expect(result.billingFailed).toBeGreaterThanOrEqual(1)
+		// The location is open again whatever the billing write did.
+		expect((await row(s.ids[0]!)).seasonPausedAt).toBeNull()
+	})
+
+	it('does not even read a pause that is months from its end', async () => {
+		const s = await paused('2027-09-01')
+		const far = await runSeasonResume(
+			{ now: new Date('2027-03-01T08:00:00Z') },
+			deps,
+		)
+		expect(far.resumed + far.noticed).toBe(0)
+		expect((await row(s.ids[0]!)).seasonPausedAt).not.toBeNull()
 	})
 })
 
