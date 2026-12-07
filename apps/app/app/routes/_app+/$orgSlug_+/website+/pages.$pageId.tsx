@@ -19,6 +19,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { parseFormData } from '@mjackson/form-data-parser'
+import { AuditAction } from '@repo/audit'
 import { requireUserId } from '@repo/auth'
 import { invalidateUserOrganizationsCache } from '@repo/cache'
 import {
@@ -158,16 +159,20 @@ import {
 	LocalizedTextarea,
 } from '#app/components/website/locale-fields.tsx'
 import {
+	ScheduledNotice,
+	SchedulePublishDialog,
+} from '#app/components/website/publish-controls.tsx'
+import {
 	TranslateAllButton,
 	TranslateProvider,
 	useSectionTranslator,
 } from '#app/components/website/translate-provider.tsx'
+import { runAfterResponse } from '#app/utils/after-response.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	requireUserWithOrganizationPermission,
 	ORG_PERMISSIONS,
 } from '#app/utils/organization/permissions.server.ts'
-import { runAfterResponse } from '#app/utils/after-response.server.ts'
 import { notifyIndexNowForPages } from '#app/utils/seo/indexnow.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 import { signSitePreviewToken } from '#app/utils/sites/preview-token.server.ts'
@@ -179,6 +184,7 @@ import {
 	uploadWebsiteSeoImage,
 } from '#app/utils/storage.server.ts'
 import { getOperatorTenantClient } from '#app/utils/tenant-api.server.ts'
+import { logWebsiteActivity } from '#app/utils/website/activity.server.ts'
 import {
 	ADDABLE_BLOCK_TYPES,
 	BLOCK_TYPES,
@@ -214,9 +220,15 @@ import {
 	websitePagePath,
 } from '#app/utils/website/redirects.server.ts'
 import {
+	cancelSchedule,
+	listActiveSchedules,
+	scheduleWebsitePublish,
+} from '#app/utils/website/scheduled-publish.server.ts'
+import {
 	SiteThemeConflictError,
 	updateSiteTheme,
 } from '#app/utils/website/site-theme.server.ts'
+import { getSiteTimeZone } from '#app/utils/website/site-time-zone.server.ts'
 import { BULK_UPDATE_SECTIONS_INTENT } from '#app/utils/website/translation.ts'
 
 // --- Action Intents ---
@@ -233,6 +245,8 @@ const removeSectionIntent = 'remove-section'
 const moveSectionIntent = 'move-section'
 const reorderSectionsIntent = 'reorder-sections'
 const publishIntent = 'publish'
+const schedulePublishIntent = 'schedule-publish'
+const cancelScheduleIntent = 'cancel-schedule'
 const unpublishIntent = 'unpublish'
 
 function extensionForImageMime(mimeType: string): string {
@@ -645,8 +659,18 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		}),
 	])
 
+	const [siteTimeZone, activeSchedules] = await Promise.all([
+		getSiteTimeZone(organization.id),
+		listActiveSchedules(organization.id),
+	])
+	const pageSchedule =
+		activeSchedules.find((schedule) => schedule.pageId === page.id)?.runAt ??
+		null
+
 	return {
 		organization,
+		siteTimeZone,
+		pageSchedule,
 		fontLicence,
 		heroVideoOn,
 		previewToken: signSitePreviewToken(organization.id),
@@ -1593,6 +1617,55 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		return Response.json({ status: 'success' })
 	}
 
+	if (intent === schedulePublishIntent) {
+		const runAtRaw = formData.get('runAt')
+		const runAt = new Date(typeof runAtRaw === 'string' ? runAtRaw : '')
+		const result = await scheduleWebsitePublish({
+			organizationId: organization.id,
+			userId,
+			pageId: page.id,
+			runAt,
+		})
+		if (!result.ok) {
+			return Response.json(
+				{ status: 'error', error: result.error },
+				{ status: 400 },
+			)
+		}
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_PUBLISH_SCHEDULED,
+			organizationId: organization.id,
+			userId,
+			details: `Scheduled the page ${page.slug} to go live at ${result.runAt.toISOString()}.`,
+			metadata: {
+				pageId: page.id,
+				pageTitle: page.slug,
+				runAt: result.runAt.toISOString(),
+			},
+			request,
+		})
+		return Response.json({
+			status: 'success',
+			scheduleId: result.id,
+			runAt: result.runAt.toISOString(),
+		})
+	}
+
+	if (intent === cancelScheduleIntent) {
+		const cancelled = await cancelSchedule(organization.id, page.id)
+		if (cancelled) {
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_SCHEDULE_CANCELLED,
+				organizationId: organization.id,
+				userId,
+				details: `Cancelled the scheduled publish of the page ${page.slug}.`,
+				metadata: { pageId: page.id, pageTitle: page.slug },
+				request,
+			})
+		}
+		return Response.json({ status: 'success', cancelled })
+	}
+
 	if (intent === publishIntent) {
 		const themeData = formData.get('theme') as string | null
 		let theme: Partial<ReturnType<typeof parseSiteThemeConfig>> | null = null
@@ -1630,6 +1703,15 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		} else {
 			await publishWebsitePage(page.id, db, { publishedById: userId })
 		}
+		await cancelSchedule(organization.id, page.id, 'published_now')
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_PAGE_PUBLISHED,
+			organizationId: organization.id,
+			userId,
+			details: `Published the page ${page.slug}.`,
+			metadata: { pageId: page.id, pageTitle: page.slug },
+			request,
+		})
 		await purgeOrganizationSiteCache(
 			organization.id,
 			organization.slug,
@@ -1652,6 +1734,15 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			.update(WebsitePage)
 			.set({ status: 'draft' })
 			.where(eq(WebsitePage.id, page.id))
+		await cancelSchedule(organization.id, page.id, 'unpublished')
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
+			organizationId: organization.id,
+			userId,
+			details: `Unpublished the page ${page.slug}.`,
+			metadata: { pageId: page.id, pageTitle: page.slug },
+			request,
+		})
 		await purgeOrganizationSiteCache(
 			organization.id,
 			organization.slug,
@@ -5535,7 +5626,10 @@ export default function PageBuilderRoute() {
 		previewToken,
 		themeConfig: initialTheme,
 		sitePages,
+		siteTimeZone,
+		pageSchedule,
 	} = useLoaderData<typeof loader>()
+	const [scheduleOpen, setScheduleOpen] = useState(false)
 	const [themeConfig, setThemeConfig] = useState(initialTheme)
 
 	useAIPanelHotkey()
@@ -6191,6 +6285,18 @@ export default function PageBuilderRoute() {
 								>
 									<Icon name="arrow-left" className="size-4" />
 								</Button>
+								<Button
+									variant="ghost"
+									size="icon-xs"
+									render={
+										<Link
+											to={`/${params.orgSlug}/website/pages/${page.id}/history`}
+										/>
+									}
+									aria-label="Version history"
+								>
+									<Icon name="history" className="size-4" />
+								</Button>
 
 								<div
 									className="bg-border hidden h-5 w-px sm:block"
@@ -6377,6 +6483,10 @@ export default function PageBuilderRoute() {
 											<Trans>Refresh preview</Trans>
 										</DropdownMenuItem>
 										<DropdownMenuSeparator />
+										<DropdownMenuItem onClick={() => setScheduleOpen(true)}>
+											<Icon name="clock" className="size-4" />
+											<Trans>Publish later</Trans>
+										</DropdownMenuItem>
 										<DropdownMenuItem
 											onClick={() => {
 												if (previewUrl) window.open(previewUrl, '_blank')
@@ -6411,6 +6521,21 @@ export default function PageBuilderRoute() {
 								</DropdownMenu>
 							</div>
 						</header>
+						{pageSchedule ? (
+							<ScheduledNotice
+								runAt={pageSchedule}
+								timeZone={siteTimeZone}
+								scope="page"
+								className="mx-2 mt-2 sm:mx-3"
+							/>
+						) : null}
+						<SchedulePublishDialog
+							open={scheduleOpen}
+							onOpenChange={setScheduleOpen}
+							timeZone={siteTimeZone}
+							scope="page"
+							existingRunAt={pageSchedule}
+						/>
 						<CreatePageDialog
 							open={createPageOpen}
 							onOpenChange={setCreatePageOpen}

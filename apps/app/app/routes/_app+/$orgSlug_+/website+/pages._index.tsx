@@ -100,6 +100,7 @@ import {
 	planAutomaticRedirect,
 	websitePagePath,
 } from '#app/utils/website/redirects.server.ts'
+import { cancelSchedule } from '#app/utils/website/scheduled-publish.server.ts'
 
 // --- Action Intents ---
 const createPageIntent = 'create-page'
@@ -520,6 +521,15 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 
 		if (intent === publishPageIntent) {
 			await publishWebsitePage(pageId, db, { publishedById: userId })
+			await cancelSchedule(organization.id, pageId, 'published_now')
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_PAGE_PUBLISHED,
+				organizationId: organization.id,
+				userId,
+				details: `Published the page ${page.slug}.`,
+				metadata: { pageId, pageTitle: page.slug },
+				request,
+			})
 			await purgeSiteCache()
 			runAfterResponse(context, () =>
 				notifyIndexNowForPages(organization.id, [pageId]),
@@ -538,6 +548,15 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				.update(WebsitePage)
 				.set({ status: 'draft' })
 				.where(eq(WebsitePage.id, pageId))
+			await cancelSchedule(organization.id, pageId, 'unpublished')
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
+				organizationId: organization.id,
+				userId,
+				details: `Unpublished the page ${page.slug}.`,
+				metadata: { pageId, pageTitle: page.slug },
+				request,
+			})
 			await purgeSiteCache()
 			return Response.json({ status: 'success' as const })
 		}
@@ -556,6 +575,14 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				page.status === 'published' || page.publishedData !== null
 			if (!wasEverPublished) {
 				await deletePage
+				await logWebsiteActivity({
+					action: AuditAction.WEBSITE_PAGE_DELETED,
+					organizationId: organization.id,
+					userId,
+					details: `Deleted the page ${page.slug}.`,
+					metadata: { pageId, pageTitle: page.slug },
+					request,
+				})
 				await purgeSiteCache()
 				return Response.json({ status: 'success' as const })
 			}
@@ -601,6 +628,14 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				plan,
 			)
 			await db.batch([deletePage, ...statements])
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_PAGE_DELETED,
+				organizationId: organization.id,
+				userId,
+				details: `Deleted the page ${page.slug}.`,
+				metadata: { pageId, pageTitle: page.slug },
+				request,
+			})
 			await purgeSiteCache()
 			return Response.json({
 				status: 'success' as const,

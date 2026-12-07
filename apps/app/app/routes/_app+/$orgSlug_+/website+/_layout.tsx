@@ -120,6 +120,13 @@ export default function WebsiteLayout() {
 						href: `/${orgSlug}/website/legal`,
 						isActive: location.pathname.includes(`/${orgSlug}/website/legal`),
 					},
+					{
+						label: _(t`Activity`),
+						href: `/${orgSlug}/website/activity`,
+						isActive: location.pathname.includes(
+							`/${orgSlug}/website/activity`,
+						),
+					},
 				]
 			: []),
 	]

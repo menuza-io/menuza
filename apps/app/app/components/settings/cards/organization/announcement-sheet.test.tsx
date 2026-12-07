@@ -35,6 +35,7 @@ function renderSheet(locales: SiteContentLocale[]) {
 							open
 							onOpenChange={() => {}}
 							organizationId="org-1"
+							timeZone="UTC"
 							localesConfig={{ locales, defaultLocale: 'en' }}
 						/>
 					</TranslateProvider>
