@@ -83,6 +83,8 @@ export async function restoreVersion(input: {
 	pageId: string
 	versionId: string
 	expectedDraftHash: string
+	/** Refuse versions of any other kind (the page editor passes `page`). */
+	onlyKind?: 'page' | 'chrome' | 'theme'
 }): Promise<RestoreResult> {
 	const [version] = await db
 		.select()
@@ -96,6 +98,9 @@ export async function restoreVersion(input: {
 		)
 		.limit(1)
 	if (!version) return { ok: false, error: 'version_not_found' }
+	if (input.onlyKind && version.kind !== input.onlyKind) {
+		return { ok: false, error: 'version_not_found' }
+	}
 
 	if (version.kind === 'page') {
 		if (version.pageId !== input.pageId) {

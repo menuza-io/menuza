@@ -100,6 +100,7 @@ import {
 	planAutomaticRedirect,
 	websitePagePath,
 } from '#app/utils/website/redirects.server.ts'
+import { cancelSchedule } from '#app/utils/website/scheduled-publish.server.ts'
 
 // --- Action Intents ---
 const createPageIntent = 'create-page'
@@ -247,6 +248,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		id: true,
 		slug: true,
 		customDomain: true,
+		siteDefaultLocale: true,
 	})
 
 	await requireUserWithOrganizationPermission(
@@ -488,6 +490,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		const [page] = await db
 			.select({
 				id: WebsitePage.id,
+				title: WebsitePage.title,
 				isHomePage: WebsitePage.isHomePage,
 				slug: WebsitePage.slug,
 				status: WebsitePage.status,
@@ -509,6 +512,11 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			)
 		}
 
+		const siteLocale = organization.siteDefaultLocale ?? 'en'
+		const pageName =
+			pickLocalized(page.title, siteLocale, siteLocale) || page.slug
+		const pageLabel = `"${pageName}"`
+
 		// Sites serve cached page payloads for up to 24 hours, so every change to
 		// what is public drops the organization's cache, as the editor does.
 		const purgeSiteCache = () =>
@@ -520,7 +528,16 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 
 		if (intent === publishPageIntent) {
 			await publishWebsitePage(pageId, db, { publishedById: userId })
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_PAGE_PUBLISHED,
+				organizationId: organization.id,
+				userId,
+				details: `Published ${pageLabel}.`,
+				metadata: { pageId, pageTitle: pageName },
+				request,
+			})
 			await purgeSiteCache()
+			await cancelSchedule(organization.id, pageId, 'published_now')
 			runAfterResponse(context, () =>
 				notifyIndexNowForPages(organization.id, [pageId]),
 			)
@@ -538,7 +555,16 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				.update(WebsitePage)
 				.set({ status: 'draft' })
 				.where(eq(WebsitePage.id, pageId))
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
+				organizationId: organization.id,
+				userId,
+				details: `Unpublished ${pageLabel}.`,
+				metadata: { pageId, pageTitle: pageName },
+				request,
+			})
 			await purgeSiteCache()
+			await cancelSchedule(organization.id, pageId, 'unpublished')
 			return Response.json({ status: 'success' as const })
 		}
 
@@ -556,6 +582,14 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				page.status === 'published' || page.publishedData !== null
 			if (!wasEverPublished) {
 				await deletePage
+				await logWebsiteActivity({
+					action: AuditAction.WEBSITE_PAGE_DELETED,
+					organizationId: organization.id,
+					userId,
+					details: `Deleted ${pageLabel}.`,
+					metadata: { pageId, pageTitle: pageName },
+					request,
+				})
 				await purgeSiteCache()
 				return Response.json({ status: 'success' as const })
 			}
@@ -601,6 +635,14 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				plan,
 			)
 			await db.batch([deletePage, ...statements])
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_PAGE_DELETED,
+				organizationId: organization.id,
+				userId,
+				details: `Deleted ${pageLabel}.`,
+				metadata: { pageId, pageTitle: pageName },
+				request,
+			})
 			await purgeSiteCache()
 			return Response.json({
 				status: 'success' as const,

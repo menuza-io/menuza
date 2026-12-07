@@ -1,5 +1,6 @@
 import { Trans, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import { AuditAction } from '@repo/audit'
 import { requireUserId } from '@repo/auth'
 import { redirectWithToast } from '@repo/common/toast'
 import {
@@ -79,6 +80,7 @@ import {
 } from '#app/utils/organization/permissions.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 import { resolveSitesOrigin } from '#app/utils/sites/sites-origin.server.ts'
+import { logWebsiteActivity } from '#app/utils/website/activity.server.ts'
 import {
 	checkRedirectDestination,
 	isValidRedirectDestination,
@@ -251,7 +253,7 @@ const UpdateRedirectSchema = z.object({
 })
 
 export async function action({ request, params }: ActionFunctionArgs) {
-	await requireUserId(request)
+	const userId = await requireUserId(request)
 
 	const organization = await requireUserOrganization(request, params.orgSlug, {
 		id: true,
@@ -377,6 +379,14 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			createdAt: new Date(),
 			updatedAt: new Date(),
 		})
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_REDIRECT_CREATED,
+			organizationId: organization.id,
+			userId,
+			details: `Added a redirect from ${fromPath} to ${toPath}.`,
+			metadata: { fromPath, toPath, statusCode: parsed.data.statusCode },
+			request,
+		})
 
 		await purgeOrganizationSiteCache(
 			organization.id,
@@ -493,7 +503,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			)
 		}
 
-		await db
+		const updated = await db
 			.update(WebsiteRedirect)
 			.set({
 				fromPath,
@@ -508,6 +518,17 @@ export async function action({ request, params }: ActionFunctionArgs) {
 					eq(WebsiteRedirect.organizationId, organization.id),
 				),
 			)
+			.returning({ id: WebsiteRedirect.id })
+		if (updated.length > 0) {
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_REDIRECT_UPDATED,
+				organizationId: organization.id,
+				userId,
+				details: `Changed the redirect from ${fromPath} to ${toPath}.`,
+				metadata: { fromPath, toPath, statusCode: parsed.data.statusCode },
+				request,
+			})
+		}
 
 		await purgeOrganizationSiteCache(
 			organization.id,
@@ -564,7 +585,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 			return Response.json({ status: 'error' }, { status: 400 })
 		}
 
-		await db
+		const [removed] = await db
 			.delete(WebsiteRedirect)
 			.where(
 				and(
@@ -572,6 +593,20 @@ export async function action({ request, params }: ActionFunctionArgs) {
 					eq(WebsiteRedirect.organizationId, organization.id),
 				),
 			)
+			.returning({
+				fromPath: WebsiteRedirect.fromPath,
+				toPath: WebsiteRedirect.toPath,
+			})
+		if (removed) {
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_REDIRECT_DELETED,
+				organizationId: organization.id,
+				userId,
+				details: `Removed the redirect from ${removed.fromPath} to ${removed.toPath}.`,
+				metadata: { fromPath: removed.fromPath, toPath: removed.toPath },
+				request,
+			})
+		}
 
 		await purgeOrganizationSiteCache(
 			organization.id,

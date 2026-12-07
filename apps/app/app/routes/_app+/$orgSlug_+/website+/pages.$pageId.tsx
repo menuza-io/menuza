@@ -19,6 +19,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { parseFormData } from '@mjackson/form-data-parser'
+import { AuditAction } from '@repo/audit'
 import { requireUserId } from '@repo/auth'
 import { invalidateUserOrganizationsCache } from '@repo/cache'
 import {
@@ -158,16 +159,22 @@ import {
 	LocalizedTextarea,
 } from '#app/components/website/locale-fields.tsx'
 import {
+	ScheduledNotice,
+	SchedulePublishDialog,
+	type VersionPreview,
+	VersionHistorySheet,
+} from '#app/components/website/publish-controls.tsx'
+import {
 	TranslateAllButton,
 	TranslateProvider,
 	useSectionTranslator,
 } from '#app/components/website/translate-provider.tsx'
+import { runAfterResponse } from '#app/utils/after-response.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	requireUserWithOrganizationPermission,
 	ORG_PERMISSIONS,
 } from '#app/utils/organization/permissions.server.ts'
-import { runAfterResponse } from '#app/utils/after-response.server.ts'
 import { notifyIndexNowForPages } from '#app/utils/seo/indexnow.server.ts'
 import { purgeOrganizationSiteCache } from '#app/utils/sites/kv-cache.server.ts'
 import { signSitePreviewToken } from '#app/utils/sites/preview-token.server.ts'
@@ -179,6 +186,7 @@ import {
 	uploadWebsiteSeoImage,
 } from '#app/utils/storage.server.ts'
 import { getOperatorTenantClient } from '#app/utils/tenant-api.server.ts'
+import { logWebsiteActivity } from '#app/utils/website/activity.server.ts'
 import {
 	ADDABLE_BLOCK_TYPES,
 	BLOCK_TYPES,
@@ -214,10 +222,17 @@ import {
 	websitePagePath,
 } from '#app/utils/website/redirects.server.ts'
 import {
+	cancelSchedule,
+	listActiveSchedules,
+	scheduleWebsitePublish,
+} from '#app/utils/website/scheduled-publish.server.ts'
+import {
 	SiteThemeConflictError,
 	updateSiteTheme,
 } from '#app/utils/website/site-theme.server.ts'
+import { getSiteTimeZone } from '#app/utils/website/site-time-zone.server.ts'
 import { BULK_UPDATE_SECTIONS_INTENT } from '#app/utils/website/translation.ts'
+import { restoreVersion } from '#app/utils/website/version-actions.server.ts'
 
 // --- Action Intents ---
 const updateTitleIntent = 'update-title'
@@ -233,6 +248,9 @@ const removeSectionIntent = 'remove-section'
 const moveSectionIntent = 'move-section'
 const reorderSectionsIntent = 'reorder-sections'
 const publishIntent = 'publish'
+const schedulePublishIntent = 'schedule-publish'
+const restoreVersionIntent = 'restore-version'
+const cancelScheduleIntent = 'cancel-schedule'
 const unpublishIntent = 'unpublish'
 
 function extensionForImageMime(mimeType: string): string {
@@ -645,8 +663,20 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		}),
 	])
 
+	const [siteTimeZone, activeSchedules] = await Promise.all([
+		getSiteTimeZone(organization.id),
+		listActiveSchedules(organization.id),
+	])
+	const activeSchedule =
+		activeSchedules.find((schedule) => schedule.pageId === page.id) ?? null
+	const pageSchedule = activeSchedule?.runAt ?? null
+	const pageScheduleRunning = activeSchedule?.status === 'running'
+
 	return {
 		organization,
+		siteTimeZone,
+		pageSchedule,
+		pageScheduleRunning,
 		fontLicence,
 		heroVideoOn,
 		previewToken: signSitePreviewToken(organization.id),
@@ -680,6 +710,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		id: true,
 		slug: true,
 		customDomain: true,
+		siteDefaultLocale: true,
 	})
 
 	await requireUserWithOrganizationPermission(
@@ -691,6 +722,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 	const [page] = await db
 		.select({
 			id: WebsitePage.id,
+			title: WebsitePage.title,
 			isHomePage: WebsitePage.isHomePage,
 			slug: WebsitePage.slug,
 			status: WebsitePage.status,
@@ -711,6 +743,11 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			{ status: 404 },
 		)
 	}
+
+	const siteLocale = organization.siteDefaultLocale ?? 'en'
+	const pageName =
+		pickLocalized(page.title, siteLocale, siteLocale) || page.slug
+	const pageLabel = `"${pageName}"`
 
 	const contentType = request.headers.get('content-type')
 	if (contentType?.includes('multipart/form-data')) {
@@ -1593,6 +1630,102 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		return Response.json({ status: 'success' })
 	}
 
+	if (intent === restoreVersionIntent) {
+		const versionId = formData.get('versionId')
+		const expectedDraftHash = formData.get('expectedDraftHash')
+		if (
+			typeof versionId !== 'string' ||
+			!versionId ||
+			typeof expectedDraftHash !== 'string' ||
+			!expectedDraftHash
+		) {
+			return Response.json(
+				{ status: 'error', error: 'invalid_request' },
+				{ status: 400 },
+			)
+		}
+		const result = await restoreVersion({
+			organizationId: organization.id,
+			pageId: page.id,
+			versionId,
+			expectedDraftHash,
+			onlyKind: 'page',
+		})
+		if (!result.ok) {
+			return Response.json(
+				{ status: 'error', error: result.error },
+				{ status: result.error === 'stale_version' ? 409 : 404 },
+			)
+		}
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_VERSION_RESTORED,
+			organizationId: organization.id,
+			userId,
+			details: `Restored an earlier version of ${pageLabel} into the draft.`,
+			metadata: {
+				pageId: page.id,
+				pageTitle: pageName,
+				versionId,
+				kind: result.kind,
+			},
+			request,
+		})
+		return Response.json({
+			status: 'success',
+			kind: result.kind,
+			missingMedia: result.missingMedia,
+		})
+	}
+
+	if (intent === schedulePublishIntent) {
+		const runAtRaw = formData.get('runAt')
+		const runAt = new Date(typeof runAtRaw === 'string' ? runAtRaw : '')
+		const result = await scheduleWebsitePublish({
+			organizationId: organization.id,
+			userId,
+			pageId: page.id,
+			runAt,
+		})
+		if (!result.ok) {
+			return Response.json(
+				{ status: 'error', error: result.error },
+				{ status: 400 },
+			)
+		}
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_PUBLISH_SCHEDULED,
+			organizationId: organization.id,
+			userId,
+			details: `Scheduled ${pageLabel} to go live at ${result.runAt.toISOString()}.`,
+			metadata: {
+				pageId: page.id,
+				pageTitle: pageName,
+				runAt: result.runAt.toISOString(),
+			},
+			request,
+		})
+		return Response.json({
+			status: 'success',
+			scheduleId: result.id,
+			runAt: result.runAt.toISOString(),
+		})
+	}
+
+	if (intent === cancelScheduleIntent) {
+		const cancelled = await cancelSchedule(organization.id, page.id)
+		if (cancelled) {
+			await logWebsiteActivity({
+				action: AuditAction.WEBSITE_SCHEDULE_CANCELLED,
+				organizationId: organization.id,
+				userId,
+				details: `Cancelled the scheduled publish of ${pageLabel}.`,
+				metadata: { pageId: page.id, pageTitle: pageName },
+				request,
+			})
+		}
+		return Response.json({ status: 'success', cancelled })
+	}
+
 	if (intent === publishIntent) {
 		const themeData = formData.get('theme') as string | null
 		let theme: Partial<ReturnType<typeof parseSiteThemeConfig>> | null = null
@@ -1630,11 +1763,20 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		} else {
 			await publishWebsitePage(page.id, db, { publishedById: userId })
 		}
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_PAGE_PUBLISHED,
+			organizationId: organization.id,
+			userId,
+			details: `Published ${pageLabel}.`,
+			metadata: { pageId: page.id, pageTitle: pageName },
+			request,
+		})
 		await purgeOrganizationSiteCache(
 			organization.id,
 			organization.slug,
 			organization.customDomain,
 		)
+		await cancelSchedule(organization.id, page.id, 'published_now')
 		runAfterResponse(context, () =>
 			notifyIndexNowForPages(organization.id, [page.id]),
 		)
@@ -1652,11 +1794,20 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			.update(WebsitePage)
 			.set({ status: 'draft' })
 			.where(eq(WebsitePage.id, page.id))
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
+			organizationId: organization.id,
+			userId,
+			details: `Unpublished ${pageLabel}.`,
+			metadata: { pageId: page.id, pageTitle: pageName },
+			request,
+		})
 		await purgeOrganizationSiteCache(
 			organization.id,
 			organization.slug,
 			organization.customDomain,
 		)
+		await cancelSchedule(organization.id, page.id, 'unpublished')
 		return Response.json({ status: 'success' })
 	}
 
@@ -5535,7 +5686,16 @@ export default function PageBuilderRoute() {
 		previewToken,
 		themeConfig: initialTheme,
 		sitePages,
+		siteTimeZone,
+		pageSchedule,
+		pageScheduleRunning,
 	} = useLoaderData<typeof loader>()
+	const [scheduleOpen, setScheduleOpen] = useState(false)
+	const [historyOpen, setHistoryOpen] = useState(false)
+	const [versionPreview, setVersionPreview] = useState<VersionPreview | null>(
+		null,
+	)
+	const { _ } = useLingui()
 	const [themeConfig, setThemeConfig] = useState(initialTheme)
 
 	useAIPanelHotkey()
@@ -5657,13 +5817,13 @@ export default function PageBuilderRoute() {
 			frame.contentWindow.postMessage(
 				{
 					type: 'epic-preview-update',
-					sections: page.sections,
-					theme: themeConfig,
+					sections: versionPreview?.sections ?? page.sections,
+					theme: versionPreview?.theme ?? themeConfig,
 				},
 				new URL(previewUrl).origin,
 			)
 		},
-		[page.sections, themeConfig, previewUrl],
+		[page.sections, themeConfig, previewUrl, versionPreview],
 	)
 
 	useEffect(() => {
@@ -6191,6 +6351,14 @@ export default function PageBuilderRoute() {
 								>
 									<Icon name="arrow-left" className="size-4" />
 								</Button>
+								<Button
+									variant="ghost"
+									size="icon-xs"
+									onClick={() => setHistoryOpen(true)}
+									aria-label={_(msg`Version history`)}
+								>
+									<Icon name="history" className="size-4" />
+								</Button>
 
 								<div
 									className="bg-border hidden h-5 w-px sm:block"
@@ -6377,6 +6545,10 @@ export default function PageBuilderRoute() {
 											<Trans>Refresh preview</Trans>
 										</DropdownMenuItem>
 										<DropdownMenuSeparator />
+										<DropdownMenuItem onClick={() => setScheduleOpen(true)}>
+											<Icon name="clock" className="size-4" />
+											<Trans>Publish later</Trans>
+										</DropdownMenuItem>
 										<DropdownMenuItem
 											onClick={() => {
 												if (previewUrl) window.open(previewUrl, '_blank')
@@ -6411,6 +6583,58 @@ export default function PageBuilderRoute() {
 								</DropdownMenu>
 							</div>
 						</header>
+						{pageSchedule ? (
+							<ScheduledNotice
+								runAt={pageSchedule}
+								timeZone={siteTimeZone}
+								scope="page"
+								running={pageScheduleRunning}
+								className="mx-2 mt-2 sm:mx-3"
+							/>
+						) : null}
+						<SchedulePublishDialog
+							open={scheduleOpen}
+							onOpenChange={setScheduleOpen}
+							timeZone={siteTimeZone}
+							scope="page"
+							existingRunAt={pageSchedule}
+						/>
+						{versionPreview ? (
+							<div
+								role="status"
+								className="bg-muted text-foreground flex items-center justify-between gap-2 px-4 py-1.5 text-xs"
+							>
+								<span>
+									<Trans>
+										Previewing an earlier version. Nothing has changed yet.
+									</Trans>
+								</span>
+								<Button
+									type="button"
+									size="xs"
+									variant="outline"
+									onClick={() => setVersionPreview(null)}
+								>
+									<Trans>Back to your draft</Trans>
+								</Button>
+							</div>
+						) : null}
+						<VersionHistorySheet
+							open={historyOpen}
+							onOpenChange={setHistoryOpen}
+							orgSlug={organization.slug}
+							pageId={page.id}
+							timeZone={siteTimeZone}
+							activePreviewId={versionPreview?.id ?? null}
+							onPreview={setVersionPreview}
+							onRestored={() => {
+								// The saved sections were replaced: drop the unsaved
+								// section preview so the editor loads the restored ones.
+								// The theme cookie stays: a restore only touches sections.
+								document.cookie = `epic_preview_sections=; path=/; max-age=0; SameSite=Lax${getSharedCookieDomain()}`
+								handlePreviewRefresh()
+							}}
+						/>
 						<CreatePageDialog
 							open={createPageOpen}
 							onOpenChange={setCreatePageOpen}
