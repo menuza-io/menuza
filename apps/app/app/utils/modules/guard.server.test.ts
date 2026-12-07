@@ -240,7 +240,7 @@ describe('every token mint honours the read-only window (#127)', () => {
 						...base,
 						organizationId,
 						scope: 'setup',
-						grants: ['read:loyalty:any', 'update:loyalty:any'],
+						grants: ['read:loyalty:any', 'update:loyalty_program:any'],
 						locationIds: null,
 						features: {
 							enabled: true,
