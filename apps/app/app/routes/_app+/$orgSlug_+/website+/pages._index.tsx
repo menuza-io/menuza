@@ -513,7 +513,9 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		}
 
 		const siteLocale = organization.siteDefaultLocale ?? 'en'
-		const pageLabel = `"${pickLocalized(page.title, siteLocale, siteLocale) || page.slug}"`
+		const pageName =
+			pickLocalized(page.title, siteLocale, siteLocale) || page.slug
+		const pageLabel = `"${pageName}"`
 
 		// Sites serve cached page payloads for up to 24 hours, so every change to
 		// what is public drops the organization's cache, as the editor does.
@@ -532,7 +534,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				organizationId: organization.id,
 				userId,
 				details: `Published ${pageLabel}.`,
-				metadata: { pageId, pageTitle: pageLabel },
+				metadata: { pageId, pageTitle: pageName },
 				request,
 			})
 			await purgeSiteCache()
@@ -559,7 +561,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				organizationId: organization.id,
 				userId,
 				details: `Unpublished ${pageLabel}.`,
-				metadata: { pageId, pageTitle: pageLabel },
+				metadata: { pageId, pageTitle: pageName },
 				request,
 			})
 			await purgeSiteCache()
@@ -585,7 +587,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 					organizationId: organization.id,
 					userId,
 					details: `Deleted ${pageLabel}.`,
-					metadata: { pageId, pageTitle: pageLabel },
+					metadata: { pageId, pageTitle: pageName },
 					request,
 				})
 				await purgeSiteCache()
@@ -638,7 +640,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				organizationId: organization.id,
 				userId,
 				details: `Deleted ${pageLabel}.`,
-				metadata: { pageId, pageTitle: pageLabel },
+				metadata: { pageId, pageTitle: pageName },
 				request,
 			})
 			await purgeSiteCache()

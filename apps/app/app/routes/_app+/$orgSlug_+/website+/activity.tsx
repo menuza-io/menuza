@@ -113,7 +113,7 @@ export default function WebsiteActivityRoute() {
 									<TableRow key={entry.id}>
 										<TableCell className="font-medium">
 											{label ? _(label) : entry.details}
-											{label && !entry.pageTitle ? (
+											{label ? (
 												<span className="text-muted-foreground block text-xs font-normal wrap-anywhere">
 													{entry.details}
 												</span>

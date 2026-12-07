@@ -745,7 +745,9 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 	}
 
 	const siteLocale = organization.siteDefaultLocale ?? 'en'
-	const pageLabel = `"${pickLocalized(page.title, siteLocale, siteLocale) || page.slug}"`
+	const pageName =
+		pickLocalized(page.title, siteLocale, siteLocale) || page.slug
+	const pageLabel = `"${pageName}"`
 
 	const contentType = request.headers.get('content-type')
 	if (contentType?.includes('multipart/form-data')) {
@@ -1662,7 +1664,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			details: `Restored an earlier version of ${pageLabel} into the draft.`,
 			metadata: {
 				pageId: page.id,
-				pageTitle: pageLabel,
+				pageTitle: pageName,
 				versionId,
 				kind: result.kind,
 			},
@@ -1697,7 +1699,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			details: `Scheduled ${pageLabel} to go live at ${result.runAt.toISOString()}.`,
 			metadata: {
 				pageId: page.id,
-				pageTitle: pageLabel,
+				pageTitle: pageName,
 				runAt: result.runAt.toISOString(),
 			},
 			request,
@@ -1717,7 +1719,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				organizationId: organization.id,
 				userId,
 				details: `Cancelled the scheduled publish of ${pageLabel}.`,
-				metadata: { pageId: page.id, pageTitle: pageLabel },
+				metadata: { pageId: page.id, pageTitle: pageName },
 				request,
 			})
 		}
@@ -1767,7 +1769,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			organizationId: organization.id,
 			userId,
 			details: `Published ${pageLabel}.`,
-			metadata: { pageId: page.id, pageTitle: pageLabel },
+			metadata: { pageId: page.id, pageTitle: pageName },
 			request,
 		})
 		await purgeOrganizationSiteCache(
@@ -1798,7 +1800,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			organizationId: organization.id,
 			userId,
 			details: `Unpublished ${pageLabel}.`,
-			metadata: { pageId: page.id, pageTitle: pageLabel },
+			metadata: { pageId: page.id, pageTitle: pageName },
 			request,
 		})
 		await purgeOrganizationSiteCache(
@@ -6623,6 +6625,7 @@ export default function PageBuilderRoute() {
 							orgSlug={organization.slug}
 							pageId={page.id}
 							timeZone={siteTimeZone}
+							activePreviewId={versionPreview?.id ?? null}
 							onPreview={setVersionPreview}
 							onRestored={() => {
 								// The saved sections were replaced: drop the unsaved

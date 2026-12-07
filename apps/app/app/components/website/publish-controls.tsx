@@ -31,6 +31,7 @@ import {
 } from '@repo/ui/sheet'
 import { Spinner } from '@repo/ui/spinner'
 import { formatDistanceToNow } from 'date-fns'
+import { ar } from 'date-fns/locale/ar'
 import { useEffect, useMemo, useState } from 'react'
 import { useFetcher, useRevalidator } from 'react-router'
 import {
@@ -93,6 +94,7 @@ export function VersionHistorySheet({
 	orgSlug,
 	pageId,
 	timeZone,
+	activePreviewId,
 	onPreview,
 	onRestored,
 }: {
@@ -101,6 +103,8 @@ export function VersionHistorySheet({
 	orgSlug: string
 	pageId: string
 	timeZone: string
+	/** The version the editor is previewing now, if any. */
+	activePreviewId: string | null
 	/** Shows a version in the editor preview; null returns to the draft. */
 	onPreview: (preview: VersionPreview | null) => void
 	onRestored: () => void
@@ -144,7 +148,7 @@ export function VersionHistorySheet({
 		// version back into the preview.
 		if (open && loader.data?.preview) onPreview(loader.data.preview)
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [loader.data?.preview?.id])
+	}, [loader.data])
 
 	const data = loader.data
 	const missing =
@@ -225,7 +229,7 @@ export function VersionHistorySheet({
 							if (changed) parts.push(_(msg`${changed} changed`))
 							if (added) parts.push(_(msg`${added} added`))
 							if (removed) parts.push(_(msg`${removed} removed`))
-							const previewing = data.preview?.id === version.id
+							const previewing = activePreviewId === version.id
 							return (
 								<li
 									key={version.id}
@@ -246,6 +250,7 @@ export function VersionHistorySheet({
 											<p className="text-muted-foreground text-xs">
 												{formatDistanceToNow(new Date(version.publishedAt), {
 													addSuffix: true,
+													locale: i18n.locale.startsWith('ar') ? ar : undefined,
 												})}
 												{version.publishedBy ? ` · ${version.publishedBy}` : ''}
 											</p>
@@ -513,6 +518,14 @@ export function ScheduledNotice({
 					<Trans>Cancel schedule</Trans>
 				</Button>
 			)}
+			{(fetcher.data as { cancelled?: boolean } | undefined)?.cancelled ===
+			false ? (
+				<span role="alert" className="text-destructive w-full">
+					<Trans>
+						It could not be cancelled: the publish has already started.
+					</Trans>
+				</span>
+			) : null}
 			<span className="text-muted-foreground w-full">
 				<Trans>Your later edits are not part of the scheduled publish.</Trans>
 			</span>
