@@ -248,6 +248,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		id: true,
 		slug: true,
 		customDomain: true,
+		siteDefaultLocale: true,
 	})
 
 	await requireUserWithOrganizationPermission(
@@ -489,6 +490,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		const [page] = await db
 			.select({
 				id: WebsitePage.id,
+				title: WebsitePage.title,
 				isHomePage: WebsitePage.isHomePage,
 				slug: WebsitePage.slug,
 				status: WebsitePage.status,
@@ -510,6 +512,9 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			)
 		}
 
+		const siteLocale = organization.siteDefaultLocale ?? 'en'
+		const pageLabel = `"${pickLocalized(page.title, siteLocale, siteLocale) || page.slug}"`
+
 		// Sites serve cached page payloads for up to 24 hours, so every change to
 		// what is public drops the organization's cache, as the editor does.
 		const purgeSiteCache = () =>
@@ -526,8 +531,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				action: AuditAction.WEBSITE_PAGE_PUBLISHED,
 				organizationId: organization.id,
 				userId,
-				details: `Published the page ${page.slug}.`,
-				metadata: { pageId, pageTitle: page.slug },
+				details: `Published ${pageLabel}.`,
+				metadata: { pageId, pageTitle: pageLabel },
 				request,
 			})
 			await purgeSiteCache()
@@ -553,8 +558,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
 				organizationId: organization.id,
 				userId,
-				details: `Unpublished the page ${page.slug}.`,
-				metadata: { pageId, pageTitle: page.slug },
+				details: `Unpublished ${pageLabel}.`,
+				metadata: { pageId, pageTitle: pageLabel },
 				request,
 			})
 			await purgeSiteCache()
@@ -579,8 +584,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 					action: AuditAction.WEBSITE_PAGE_DELETED,
 					organizationId: organization.id,
 					userId,
-					details: `Deleted the page ${page.slug}.`,
-					metadata: { pageId, pageTitle: page.slug },
+					details: `Deleted ${pageLabel}.`,
+					metadata: { pageId, pageTitle: pageLabel },
 					request,
 				})
 				await purgeSiteCache()
@@ -632,8 +637,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				action: AuditAction.WEBSITE_PAGE_DELETED,
 				organizationId: organization.id,
 				userId,
-				details: `Deleted the page ${page.slug}.`,
-				metadata: { pageId, pageTitle: page.slug },
+				details: `Deleted ${pageLabel}.`,
+				metadata: { pageId, pageTitle: pageLabel },
 				request,
 			})
 			await purgeSiteCache()

@@ -7,16 +7,6 @@
 import { Trans, msg } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { cn } from '@repo/ui'
-import {
-	AlertDialog,
-	AlertDialogAction,
-	AlertDialogCancel,
-	AlertDialogContent,
-	AlertDialogDescription,
-	AlertDialogFooter,
-	AlertDialogHeader,
-	AlertDialogTitle,
-} from '@repo/ui/alert-dialog'
 import { Badge } from '@repo/ui/badge'
 import { Button } from '@repo/ui/button'
 import {
@@ -58,7 +48,7 @@ export function UnpublishedChangesBadge({ className }: { className?: string }) {
 	)
 }
 
-type HistoryKind = 'page' | 'chrome' | 'theme'
+type HistoryKind = 'page'
 
 export type VersionPreview = {
 	id: string
@@ -102,7 +92,7 @@ export function VersionHistorySheet({
 	onOpenChange,
 	orgSlug,
 	pageId,
-	initialKind = 'page',
+	timeZone,
 	onPreview,
 	onRestored,
 }: {
@@ -110,13 +100,13 @@ export function VersionHistorySheet({
 	onOpenChange: (open: boolean) => void
 	orgSlug: string
 	pageId: string
-	initialKind?: HistoryKind
+	timeZone: string
 	/** Shows a version in the editor preview; null returns to the draft. */
 	onPreview: (preview: VersionPreview | null) => void
 	onRestored: () => void
 }) {
-	const { _ } = useLingui()
-	const [kind, setKind] = useState<HistoryKind>(initialKind)
+	const { _, i18n } = useLingui()
+	const kind: HistoryKind = 'page'
 	const [confirming, setConfirming] = useState<string | null>(null)
 	const [stale, setStale] = useState(false)
 	const loader = useFetcher<HistoryData>()
@@ -127,10 +117,6 @@ export function VersionHistorySheet({
 	}>()
 	const revalidator = useRevalidator()
 	const base = `/${orgSlug}/website/pages/${pageId}`
-
-	useEffect(() => {
-		if (open) setKind(initialKind)
-	}, [open, initialKind])
 
 	useEffect(() => {
 		if (open) void loader.load(`${base}/history?kind=${kind}`)
@@ -159,11 +145,6 @@ export function VersionHistorySheet({
 	}, [loader.data?.preview?.id])
 
 	const data = loader.data
-	const kinds: Array<{ id: HistoryKind; label: string }> = [
-		{ id: 'page', label: _(msg`This page`) },
-		{ id: 'chrome', label: _(msg`Header and footer`) },
-		{ id: 'theme', label: _(msg`Theme`) },
-	]
 	const missing =
 		restore.data?.missingMedia ?? data?.preview?.missingMedia ?? []
 
@@ -187,22 +168,6 @@ export function VersionHistorySheet({
 						</Trans>
 					</SheetDescription>
 				</SheetHeader>
-				<div className="flex flex-wrap gap-1.5 px-4">
-					{kinds.map((item) => (
-						<Button
-							key={item.id}
-							type="button"
-							size="xs"
-							variant={kind === item.id ? 'secondary' : 'outline'}
-							onClick={() => {
-								onPreview(null)
-								setKind(item.id)
-							}}
-						>
-							{item.label}
-						</Button>
-					))}
-				</div>
 				{stale ? (
 					<div
 						role="alert"
@@ -270,7 +235,11 @@ export function VersionHistorySheet({
 									<div className="flex items-start justify-between gap-2">
 										<div className="min-w-0">
 											<p className="text-sm font-medium">
-												{new Date(version.publishedAt).toLocaleString()}
+												{formatSiteDateTime(
+													version.publishedAt,
+													timeZone,
+													i18n.locale,
+												)}
 											</p>
 											<p className="text-muted-foreground text-xs">
 												{formatDistanceToNow(new Date(version.publishedAt), {
@@ -348,61 +317,6 @@ export function VersionHistorySheet({
 				</ScrollArea>
 			</SheetContent>
 		</Sheet>
-	)
-}
-
-/**
- * Discard changes: drops every unpublished edit (page and site design) and
- * goes back to what is live. Never offered for a page that was never published.
- */
-export function DiscardChangesDialog({
-	open,
-	onOpenChange,
-	onConfirm,
-	site = false,
-}: {
-	open: boolean
-	onOpenChange: (open: boolean) => void
-	onConfirm: () => void
-	/** Branding: only the header, footer and theme. */
-	site?: boolean
-}) {
-	return (
-		<AlertDialog open={open} onOpenChange={onOpenChange}>
-			<AlertDialogContent>
-				<AlertDialogHeader>
-					<AlertDialogTitle>
-						<Trans>Discard unpublished changes?</Trans>
-					</AlertDialogTitle>
-					<AlertDialogDescription>
-						{site ? (
-							<Trans>
-								The header, footer and theme go back to what is live. This
-								cannot be undone.
-							</Trans>
-						) : (
-							<Trans>
-								This page and the header, footer and theme go back to what is
-								live. This cannot be undone.
-							</Trans>
-						)}
-					</AlertDialogDescription>
-				</AlertDialogHeader>
-				<AlertDialogFooter>
-					<AlertDialogCancel>
-						<Trans>Keep editing</Trans>
-					</AlertDialogCancel>
-					<AlertDialogAction
-						onClick={() => {
-							onConfirm()
-							onOpenChange(false)
-						}}
-					>
-						<Trans>Discard changes</Trans>
-					</AlertDialogAction>
-				</AlertDialogFooter>
-			</AlertDialogContent>
-		</AlertDialog>
 	)
 }
 
@@ -487,10 +401,12 @@ export function SchedulePublishDialog({
 						id="schedule-publish-at"
 						type="datetime-local"
 						value={value}
+						aria-invalid={error ? true : undefined}
+						aria-describedby={error ? 'schedule-publish-error' : undefined}
 						onChange={(event) => setValue(event.currentTarget.value)}
 					/>
 					{preview ? (
-						<p className="text-muted-foreground text-xs">
+						<p aria-live="polite" className="text-muted-foreground text-xs">
 							<Trans>Goes live {preview}</Trans>
 						</p>
 					) : null}
@@ -501,7 +417,11 @@ export function SchedulePublishDialog({
 						</Trans>
 					</p>
 					{error ? (
-						<p role="alert" className="text-destructive text-xs">
+						<p
+							id="schedule-publish-error"
+							role="alert"
+							className="text-destructive text-xs"
+						>
 							{error}
 						</p>
 					) : null}
@@ -578,60 +498,5 @@ export function ScheduledNotice({
 				<Trans>Your later edits are not part of the scheduled publish.</Trans>
 			</span>
 		</div>
-	)
-}
-
-/** Unpublishing a page that redirects point to: says how many, once (#248). */
-export function UnpublishWarningDialog({
-	open,
-	onOpenChange,
-	count,
-	title,
-	onConfirm,
-}: {
-	open: boolean
-	onOpenChange: (open: boolean) => void
-	count: number
-	title: string
-	onConfirm: () => void
-}) {
-	return (
-		<AlertDialog open={open} onOpenChange={onOpenChange}>
-			<AlertDialogContent>
-				<AlertDialogHeader>
-					<AlertDialogTitle>
-						<Trans>Unpublish a page that redirects point to?</Trans>
-					</AlertDialogTitle>
-					<AlertDialogDescription>
-						{count === 1 ? (
-							<Trans>
-								1 redirect sends visitors to "{title}". While it is unpublished,
-								they go to the home page instead, and return to this page when
-								you publish it again.
-							</Trans>
-						) : (
-							<Trans>
-								{count} redirects send visitors to "{title}". While it is
-								unpublished, they go to the home page instead, and return to
-								this page when you publish it again.
-							</Trans>
-						)}
-					</AlertDialogDescription>
-				</AlertDialogHeader>
-				<AlertDialogFooter>
-					<AlertDialogCancel>
-						<Trans>Cancel</Trans>
-					</AlertDialogCancel>
-					<AlertDialogAction
-						onClick={() => {
-							onConfirm()
-							onOpenChange(false)
-						}}
-					>
-						<Trans>Unpublish</Trans>
-					</AlertDialogAction>
-				</AlertDialogFooter>
-			</AlertDialogContent>
-		</AlertDialog>
 	)
 }

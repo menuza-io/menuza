@@ -161,6 +161,8 @@ import {
 import {
 	ScheduledNotice,
 	SchedulePublishDialog,
+	type VersionPreview,
+	VersionHistorySheet,
 } from '#app/components/website/publish-controls.tsx'
 import {
 	TranslateAllButton,
@@ -230,6 +232,7 @@ import {
 } from '#app/utils/website/site-theme.server.ts'
 import { getSiteTimeZone } from '#app/utils/website/site-time-zone.server.ts'
 import { BULK_UPDATE_SECTIONS_INTENT } from '#app/utils/website/translation.ts'
+import { restoreVersion } from '#app/utils/website/version-actions.server.ts'
 
 // --- Action Intents ---
 const updateTitleIntent = 'update-title'
@@ -246,6 +249,7 @@ const moveSectionIntent = 'move-section'
 const reorderSectionsIntent = 'reorder-sections'
 const publishIntent = 'publish'
 const schedulePublishIntent = 'schedule-publish'
+const restoreVersionIntent = 'restore-version'
 const cancelScheduleIntent = 'cancel-schedule'
 const unpublishIntent = 'unpublish'
 
@@ -704,6 +708,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		id: true,
 		slug: true,
 		customDomain: true,
+		siteDefaultLocale: true,
 	})
 
 	await requireUserWithOrganizationPermission(
@@ -715,6 +720,7 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 	const [page] = await db
 		.select({
 			id: WebsitePage.id,
+			title: WebsitePage.title,
 			isHomePage: WebsitePage.isHomePage,
 			slug: WebsitePage.slug,
 			status: WebsitePage.status,
@@ -735,6 +741,9 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			{ status: 404 },
 		)
 	}
+
+	const siteLocale = organization.siteDefaultLocale ?? 'en'
+	const pageLabel = `"${pickLocalized(page.title, siteLocale, siteLocale) || page.slug}"`
 
 	const contentType = request.headers.get('content-type')
 	if (contentType?.includes('multipart/form-data')) {
@@ -1617,6 +1626,52 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		return Response.json({ status: 'success' })
 	}
 
+	if (intent === restoreVersionIntent) {
+		const versionId = formData.get('versionId')
+		const expectedDraftHash = formData.get('expectedDraftHash')
+		if (
+			typeof versionId !== 'string' ||
+			!versionId ||
+			typeof expectedDraftHash !== 'string' ||
+			!expectedDraftHash
+		) {
+			return Response.json(
+				{ status: 'error', error: 'invalid_request' },
+				{ status: 400 },
+			)
+		}
+		const result = await restoreVersion({
+			organizationId: organization.id,
+			pageId: page.id,
+			versionId,
+			expectedDraftHash,
+		})
+		if (!result.ok) {
+			return Response.json(
+				{ status: 'error', error: result.error },
+				{ status: result.error === 'stale_version' ? 409 : 404 },
+			)
+		}
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_VERSION_RESTORED,
+			organizationId: organization.id,
+			userId,
+			details: `Restored an earlier version of ${pageLabel} into the draft.`,
+			metadata: {
+				pageId: page.id,
+				pageTitle: pageLabel,
+				versionId,
+				kind: result.kind,
+			},
+			request,
+		})
+		return Response.json({
+			status: 'success',
+			kind: result.kind,
+			missingMedia: result.missingMedia,
+		})
+	}
+
 	if (intent === schedulePublishIntent) {
 		const runAtRaw = formData.get('runAt')
 		const runAt = new Date(typeof runAtRaw === 'string' ? runAtRaw : '')
@@ -1636,10 +1691,10 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			action: AuditAction.WEBSITE_PUBLISH_SCHEDULED,
 			organizationId: organization.id,
 			userId,
-			details: `Scheduled the page ${page.slug} to go live at ${result.runAt.toISOString()}.`,
+			details: `Scheduled ${pageLabel} to go live at ${result.runAt.toISOString()}.`,
 			metadata: {
 				pageId: page.id,
-				pageTitle: page.slug,
+				pageTitle: pageLabel,
 				runAt: result.runAt.toISOString(),
 			},
 			request,
@@ -1658,8 +1713,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 				action: AuditAction.WEBSITE_SCHEDULE_CANCELLED,
 				organizationId: organization.id,
 				userId,
-				details: `Cancelled the scheduled publish of the page ${page.slug}.`,
-				metadata: { pageId: page.id, pageTitle: page.slug },
+				details: `Cancelled the scheduled publish of ${pageLabel}.`,
+				metadata: { pageId: page.id, pageTitle: pageLabel },
 				request,
 			})
 		}
@@ -1708,8 +1763,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			action: AuditAction.WEBSITE_PAGE_PUBLISHED,
 			organizationId: organization.id,
 			userId,
-			details: `Published the page ${page.slug}.`,
-			metadata: { pageId: page.id, pageTitle: page.slug },
+			details: `Published ${pageLabel}.`,
+			metadata: { pageId: page.id, pageTitle: pageLabel },
 			request,
 		})
 		await purgeOrganizationSiteCache(
@@ -1739,8 +1794,8 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			action: AuditAction.WEBSITE_PAGE_UNPUBLISHED,
 			organizationId: organization.id,
 			userId,
-			details: `Unpublished the page ${page.slug}.`,
-			metadata: { pageId: page.id, pageTitle: page.slug },
+			details: `Unpublished ${pageLabel}.`,
+			metadata: { pageId: page.id, pageTitle: pageLabel },
 			request,
 		})
 		await purgeOrganizationSiteCache(
@@ -5630,6 +5685,11 @@ export default function PageBuilderRoute() {
 		pageSchedule,
 	} = useLoaderData<typeof loader>()
 	const [scheduleOpen, setScheduleOpen] = useState(false)
+	const [historyOpen, setHistoryOpen] = useState(false)
+	const [versionPreview, setVersionPreview] = useState<VersionPreview | null>(
+		null,
+	)
+	const { _ } = useLingui()
 	const [themeConfig, setThemeConfig] = useState(initialTheme)
 
 	useAIPanelHotkey()
@@ -5751,13 +5811,13 @@ export default function PageBuilderRoute() {
 			frame.contentWindow.postMessage(
 				{
 					type: 'epic-preview-update',
-					sections: page.sections,
-					theme: themeConfig,
+					sections: versionPreview?.sections ?? page.sections,
+					theme: versionPreview?.theme ?? themeConfig,
 				},
 				new URL(previewUrl).origin,
 			)
 		},
-		[page.sections, themeConfig, previewUrl],
+		[page.sections, themeConfig, previewUrl, versionPreview],
 	)
 
 	useEffect(() => {
@@ -6288,12 +6348,8 @@ export default function PageBuilderRoute() {
 								<Button
 									variant="ghost"
 									size="icon-xs"
-									render={
-										<Link
-											to={`/${params.orgSlug}/website/pages/${page.id}/history`}
-										/>
-									}
-									aria-label="Version history"
+									onClick={() => setHistoryOpen(true)}
+									aria-label={_(msg`Version history`)}
 								>
 									<Icon name="history" className="size-4" />
 								</Button>
@@ -6535,6 +6591,35 @@ export default function PageBuilderRoute() {
 							timeZone={siteTimeZone}
 							scope="page"
 							existingRunAt={pageSchedule}
+						/>
+						{versionPreview ? (
+							<div
+								role="status"
+								className="bg-muted text-foreground flex items-center justify-between gap-2 px-4 py-1.5 text-xs"
+							>
+								<span>
+									<Trans>
+										Previewing an earlier version. Nothing has changed yet.
+									</Trans>
+								</span>
+								<Button
+									type="button"
+									size="xs"
+									variant="outline"
+									onClick={() => setVersionPreview(null)}
+								>
+									<Trans>Back to your draft</Trans>
+								</Button>
+							</div>
+						) : null}
+						<VersionHistorySheet
+							open={historyOpen}
+							onOpenChange={setHistoryOpen}
+							orgSlug={organization.slug}
+							pageId={page.id}
+							timeZone={siteTimeZone}
+							onPreview={setVersionPreview}
+							onRestored={handlePreviewRefresh}
 						/>
 						<CreatePageDialog
 							open={createPageOpen}

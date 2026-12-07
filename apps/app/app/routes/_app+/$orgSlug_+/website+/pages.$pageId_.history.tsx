@@ -27,10 +27,6 @@ import {
 	type WebsiteVersionKind,
 } from '#app/utils/website/versions.ts'
 
-function isKind(value: string | null): value is WebsiteVersionKind {
-	return value === 'page' || value === 'chrome' || value === 'theme'
-}
-
 /**
  * History of a page, or of the site header and footer (`kind=chrome`) or
  * theme (`kind=theme`) (#85): every published version with who published it
@@ -61,8 +57,9 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	if (!page) throw new Response('Page not found', { status: 404 })
 
 	const url = new URL(request.url)
-	const kindParam = url.searchParams.get('kind')
-	const kind: WebsiteVersionKind = isKind(kindParam) ? kindParam : 'page'
+	// Header, footer and theme history belong to the site-wide draft model,
+	// which is not part of this app yet: only page history is served.
+	const kind: WebsiteVersionKind = 'page'
 	const pageId = kind === 'page' ? page.id : null
 
 	const [rows, design, draftSections] = await Promise.all([
