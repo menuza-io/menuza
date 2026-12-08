@@ -23,6 +23,7 @@ describe('hasActiveSession', () => {
 	afterEach(() => vi.useRealTimers())
 
 	it('trusts a cached session only for a short time after it is revoked', async () => {
+		expect(POSITIVE_CACHE_MS).toBeLessThanOrEqual(60_000)
 		vi.useFakeTimers({ toFake: ['Date'] })
 		const user = await insertTestUser()
 		const { session, cookie } = await createTestSession(user.id)

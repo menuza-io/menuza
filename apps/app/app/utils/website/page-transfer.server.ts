@@ -1,4 +1,5 @@
 import { isReservedSiteLocaleSlug } from '@repo/common/site-locales'
+import { brand } from '@repo/config/brand'
 import { z } from 'zod'
 import { sanitizeWebsiteContent } from '#app/utils/content-sanitization.server.ts'
 import { BLOCK_TYPES, isLockedBlockType } from './block-types.ts'
@@ -13,7 +14,7 @@ import { sanitizeEmbedSectionConfig } from './embeds.server.ts'
  * section is reshaped to its block's default shape, URLs are limited to safe
  * schemes and markup is stripped (body keeps a safe HTML subset).
  */
-export const PAGE_TRANSFER_FORMAT = 'epic-startup.pages'
+export const PAGE_TRANSFER_FORMAT = `${brand.slug}.pages`
 export const PAGE_TRANSFER_VERSION = 1
 export const PAGE_TRANSFER_MAX_BYTES = 5 * 1024 * 1024
 export const PAGE_TRANSFER_MAX_PAGES = 200
@@ -44,7 +45,10 @@ const ExportedPageSchema = z.object({
 })
 
 export const PageTransferSchema = z.object({
-	format: z.literal(PAGE_TRANSFER_FORMAT),
+	format: z.union([
+		z.literal(PAGE_TRANSFER_FORMAT),
+		z.literal('epic-startup.pages'),
+	]),
 	version: z.literal(PAGE_TRANSFER_VERSION),
 	pages: z.array(ExportedPageSchema).min(1),
 })
@@ -130,9 +134,23 @@ function parseObject(raw: string): Record<string, unknown> | null {
  * "JavaScript tutorials" are untouched.
  */
 const SCRIPT_SCHEME = /^(javascript|vbscript):/i
+// Only match URI-shaped data/blob/file values (no space after the colon, and a
+// valid RFC 2397 data / blob / file prefix) so ordinary prose like
+// "Data: Q1, Q2 results" or "File: /docs/guide" is preserved.
+const UNSAFE_URI_SCHEME =
+	/^(?:data:(?:[a-z0-9.+-]+\/[a-z0-9.+-]+)?(?:;[a-z0-9.+-]+(?:=[^,;]*)?)*,|blob:(?:https?:\/\/|null\/)|file:\/)/i
 
 export function hasScriptScheme(value: string) {
 	return SCRIPT_SCHEME.test(value.replace(/[\u0000- ]/g, ''))
+}
+
+function hasUnsafeUriScheme(value: string) {
+	if (hasScriptScheme(value)) return true
+	// Strip ASCII control chars (which browsers ignore inside URIs) and outer
+	// whitespace, but keep internal spaces so prose like "Data: Q1, Q2" does not
+	// collapse into a URI.
+	const normalized = value.replace(/[\u0000-\u001f\u007f]/g, '').trim()
+	return UNSAFE_URI_SCHEME.test(normalized)
 }
 
 const SAFE_URL_SCHEMES = new Set(['http', 'https', 'mailto', 'tel'])
@@ -145,12 +163,12 @@ export function safeUrl(value: string): string {
 	return SAFE_URL_SCHEMES.has(scheme[1]!.toLowerCase()) ? value : ''
 }
 
-const URL_KEY = /(url|href|src|link)$/i
+const URL_KEY = /(url|href|src|link|videoPoster)$/i
 const TAG_LIKE = /<\/?[a-z!]/i
 
 function cleanText(key: string, value: string): string {
 	if (URL_KEY.test(key)) return safeUrl(value)
-	if (hasScriptScheme(value)) return ''
+	if (hasUnsafeUriScheme(value)) return ''
 	if (!TAG_LIKE.test(value)) return value
 	if (key === 'body') return sanitizeWebsiteContent(value, true)
 	// Plain-text fields lose their markup. Only ampersands are restored: the
