@@ -1,4 +1,5 @@
 import {
+	asc,
 	ConfigFlag,
 	db,
 	eq,
@@ -144,9 +145,17 @@ describe('telling the organizations that asked (#323)', () => {
 		const ready = await requester()
 		await open(failing.organization.id)
 		await open(ready.organization.id)
-		// The first request in id order fails to send; the other must still be told.
-		const [first, second] = [failing, ready].sort((x, y) =>
-			x.organization.id.localeCompare(y.organization.id),
+		// The run walks requests in FeatureRequest id order: the first of them is
+		// the one that fails to send, the other must still be told.
+		const requests = await db
+			.select({
+				organizationId: FeatureRequest.organizationId,
+			})
+			.from(FeatureRequest)
+			.where(eq(FeatureRequest.featureKey, KEY))
+			.orderBy(asc(FeatureRequest.id))
+		const [first, second] = requests.map((r) =>
+			[failing, ready].find((x) => x.organization.id === r.organizationId),
 		)
 		sendPlanNotice.mockRejectedValueOnce(new Error('db down'))
 		await expect(
