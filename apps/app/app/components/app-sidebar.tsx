@@ -756,7 +756,7 @@ function OrganizationSidebar({
 				<NavMain items={visibleNavMain} />
 
 				{/* Modules the next plan up includes (#127), loaded after the page. */}
-				{orgSlug ? <ModuleLocks orgSlug={orgSlug} /> : null}
+				{orgSlug ? <ModuleLocks key={orgSlug} orgSlug={orgSlug} /> : null}
 
 				{/* Favorite Notes */}
 				{favoriteNotes && orgSlug && (

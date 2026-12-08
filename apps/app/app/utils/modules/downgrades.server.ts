@@ -195,6 +195,7 @@ export async function runModuleDowngrades({
 					organizationId,
 					[...lost],
 					now,
+					{ unlessPlanIncludes: true },
 				)
 			}
 		}
@@ -213,6 +214,7 @@ export async function runModuleDowngrades({
 		planModules: string | null
 		subscriptionStatus: string | null
 		stripeSubscriptionId: string | null
+		stripeProductId: string | null
 		createdAt: Date
 	}
 	const finished = new Map<string, DueRow>()
@@ -229,6 +231,7 @@ export async function runModuleDowngrades({
 				planModules: Organization.planModules,
 				subscriptionStatus: Organization.subscriptionStatus,
 				stripeSubscriptionId: Organization.stripeSubscriptionId,
+				stripeProductId: Organization.stripeProductId,
 				createdAt: Organization.createdAt,
 			})
 			.from(OrganizationModule)
@@ -254,6 +257,18 @@ export async function runModuleDowngrades({
 			// may be out of date (a module restored since): decide nothing for it.
 			// A trial that ended has no subscription and is still processed.
 			if (!products && plan.hasSubscription) continue
+			// A subscribed organization is judged by its product as read in this
+			// run, not by a cache the refresh may not have reached yet (the cap).
+			// A product that is gone or still includes the module decides nothing.
+			if (plan.hasSubscription && info) {
+				const product = products?.find((p) => p.id === row.stripeProductId)
+				if (!product) continue
+				const included = parsePlanModules({
+					metadata: product.metadata ?? null,
+					name: product.name,
+				})
+				if (included.includes(info.module.key)) continue
+			}
 			if (info && plan.modules.includes(info.module.key)) {
 				stillIncluded.push(row.id)
 				continue

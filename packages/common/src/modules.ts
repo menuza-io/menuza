@@ -301,6 +301,8 @@ export type PlanModuleSet = {
 	/** The product's own name, for display. */
 	name: string
 	modules: readonly ModuleKey[]
+	/** The payment provider's product id, when the set came from a product. */
+	productId?: string
 }
 
 /** The plan with the fewest modules above the current rank that includes `key`. */

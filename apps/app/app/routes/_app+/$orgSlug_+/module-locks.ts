@@ -28,7 +28,16 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	const plans = await loadPlanModuleSets()
 	// A subscriber whose plan was never recorded would otherwise be shown
 	// locks for modules the plan includes: record it first, as the Apps page does.
-	await syncPlanModulesIfUnknown(organization, plans)
+	// A failed write must not fail the sidebar request (it would replace the page
+	// with an error screen): carry on with no locks while the plan is unknown, and
+	// the write is tried again on the next load.
+	let planKnown = true
+	try {
+		await syncPlanModulesIfUnknown(organization, plans)
+	} catch (error) {
+		planKnown = false
+		console.error('Failed to record plan modules:', error)
+	}
 	const [view, canManageBilling, announced] = await Promise.all([
 		loadAppsView({
 			organizationId: organization.id,
@@ -48,7 +57,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	])
 	return Response.json(
 		{
-			locks: view.locks,
+			locks: planKnown ? view.locks : [],
 			comparison: view.comparison,
 			currentSlug: view.planSlug,
 			canManageBilling,

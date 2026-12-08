@@ -116,28 +116,23 @@ describe('telling the organizations that asked (#323)', () => {
 		expect(result).toMatchObject({ notified: 1, stillClosed: 2 })
 	})
 
-	it('gives the claim back when sending fails, so the next run tells the organization', async () => {
+	it('keeps the claim and the notice when only the email fails', async () => {
 		const { organization } = await requester()
 		await open(organization.id)
 		sendEmail.mockRejectedValueOnce(new Error('mail down'))
-		const failing = {
-			sendEmail: sendEmail as never,
-		}
-		await notifyFeatureRequesters({ featureKey: KEY }, failing).catch(
-			() => null,
-		)
+		// The email failure is logged and swallowed per recipient.
+		const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+		const result = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		logged.mockRestore()
+		expect(result.notified).toBe(1)
+		expect(await noticesFor(organization.id)).toHaveLength(1)
 		const [request] = await db
 			.select()
 			.from(FeatureRequest)
 			.where(eq(FeatureRequest.organizationId, organization.id))
-		// Either the send was swallowed per recipient (claim kept, notice written)
-		// or it threw and the claim was released: never claimed with no notice.
-		const notices = await noticesFor(organization.id)
-		expect(request!.notifiedAt === null || notices.length === 1).toBe(true)
-		const retry = await notifyFeatureRequesters({ featureKey: KEY }, deps)
-		const after = await noticesFor(organization.id)
-		expect(after).toHaveLength(1)
-		expect(retry.notified + (request!.notifiedAt === null ? 0 : 1)).toBe(1)
+		expect(request!.notifiedAt).not.toBeNull()
+		const again = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(again.notified).toBe(0)
 	})
 
 	it('one organization that cannot be told does not hold back the others', async () => {

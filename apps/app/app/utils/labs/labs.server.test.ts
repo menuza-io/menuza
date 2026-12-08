@@ -369,6 +369,31 @@ describe('Labs (#322)', () => {
 		).not.toContain(FLAG)
 	})
 
+	it('an old opt-in cannot turn off a flag once Admin removed the Labs marker', async () => {
+		const s = await setup()
+		const organization = await s.org()
+		await setLabsPreview({
+			organization,
+			userId: s.ownerId,
+			flag: FLAG,
+			enabled: true,
+			canManageOrganization: true,
+		})
+		await db
+			.update(FeatureDefinition)
+			.set({ labs: false, labsRegions: JSON.stringify(['xx']) })
+			.where(eq(FeatureDefinition.key, FLAG))
+		expect(
+			await setLabsPreview({
+				organization,
+				userId: s.ownerId,
+				flag: FLAG,
+				enabled: false,
+				canManageOrganization: true,
+			}),
+		).toEqual({ ok: false, refusal: 'not_in_labs' })
+	})
+
 	it('lists the state and what the member may switch', async () => {
 		const s = await setup()
 		await setLabsPreview({

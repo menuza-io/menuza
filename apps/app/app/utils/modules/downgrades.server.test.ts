@@ -513,4 +513,74 @@ describe('the daily module job (#127)', () => {
 			enabled: false,
 		})
 	})
+
+	it('does not switch off a subscribed module its product, read in this run, includes', async () => {
+		// The cache still excludes loyalty (the refresh has not reached this
+		// organization), but Menuza added it to the product.
+		const { org } = await subscribedOrg('prod_base')
+		await db
+			.update(Organization)
+			.set({ planModulesSyncedAt: new Date() })
+			.where(eq(Organization.id, org.id))
+		await db.insert(OrganizationModule).values({
+			organizationId: org.id,
+			module: 'loyalty.enabled',
+			enabled: true,
+			readOnlyUntil: new Date(Date.now() - DAY),
+		})
+		const result = await runModuleDowngrades({
+			products: [
+				PLUS,
+				{ ...BASE, metadata: { modules: 'print_shop,loyalty' } },
+			],
+		})
+		expect(result.switchedOff).toBe(0)
+		expect(await row(org.id, 'loyalty.enabled')).toMatchObject({
+			enabled: true,
+		})
+	})
+
+	it('initializes an unknown cache from the subscribed product id, not the plan name', async () => {
+		const { syncPlanModulesIfUnknown } = await import('./org-plan.server.ts')
+		const { org } = await subscribedOrg('prod_base')
+		await db
+			.update(Organization)
+			.set({ planModules: null, planModulesSyncedAt: null })
+			.where(eq(Organization.id, org.id))
+		const facts = {
+			id: org.id,
+			planName: 'Base',
+			planModules: null,
+			stripeProductId: 'prod_base',
+			stripeSubscriptionId: `sub_${org.id}`,
+			subscriptionStatus: 'active',
+		}
+		// A catalog whose "Base" is another product leaves the cache unknown.
+		await syncPlanModulesIfUnknown(facts, [
+			{
+				slug: 'base',
+				name: 'Base',
+				productId: 'prod_base_other',
+				modules: ['staffing', 'loyalty', 'print_shop'],
+			},
+		])
+		const [unknown] = await db
+			.select({ planModules: Organization.planModules })
+			.from(Organization)
+			.where(eq(Organization.id, org.id))
+		expect(unknown!.planModules).toBeNull()
+		await syncPlanModulesIfUnknown(facts, [
+			{
+				slug: 'base',
+				name: 'Base',
+				productId: 'prod_base',
+				modules: ['print_shop'],
+			},
+		])
+		const [known] = await db
+			.select({ planModules: Organization.planModules })
+			.from(Organization)
+			.where(eq(Organization.id, org.id))
+		expect(JSON.parse(known!.planModules!)).toEqual(['print_shop'])
+	})
 })

@@ -51,7 +51,14 @@ export async function syncPlanModulesIfUnknown(
 		now,
 	)
 	if (!plan.hasSubscription) return
-	const modules = modulesOfOrganizationPlan(organization, plans)
+	// By the subscribed product itself: two products can share a plan name and
+	// differ in `modules`, and the slug catalog keeps only one of them. A product
+	// the catalog does not know leaves the cache unknown (the daily job reads
+	// every product and fills it).
+	const modules = organization.stripeProductId
+		? (plans?.find((plan) => plan.productId === organization.stripeProductId)
+				?.modules ?? null)
+		: null
 	if (!modules) return
 	await recordOrganizationPlanModules({
 		organizationId: organization.id,

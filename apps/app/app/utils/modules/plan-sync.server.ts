@@ -39,6 +39,7 @@ export function planModuleSetsFromProducts(
 		if (!slug) continue
 		sets.push({
 			slug,
+			productId: product.id,
 			name: product.name,
 			modules: parsePlanModules({
 				metadata: product.metadata ?? null,
@@ -129,11 +130,18 @@ export async function recordOrganizationPlanModules({
 	modules,
 	now = new Date(),
 	expect,
+	alsoSet,
 }: {
 	organizationId: string
 	modules: readonly ModuleKey[]
 	now?: Date
 	expect?: PlanSyncExpectation
+	/**
+	 * Organization columns written by the same atomic statement as the cache
+	 * (the subscription a webhook is recording), so the subscription and its
+	 * modules can never be seen apart or half applied.
+	 */
+	alsoSet?: Partial<typeof Organization.$inferInsert>
 }): Promise<PlanModulesChange | null> {
 	const [org] = await db
 		.select({ planModules: Organization.planModules })
@@ -165,7 +173,11 @@ export async function recordOrganizationPlanModules({
 			),
 		db
 			.update(Organization)
-			.set({ planModules: JSON.stringify(next), planModulesSyncedAt: now })
+			.set({
+				...alsoSet,
+				planModules: JSON.stringify(next),
+				planModulesSyncedAt: now,
+			})
 			.where(and(eq(Organization.id, organizationId), ...conditions))
 			.returning({ id: Organization.id }),
 	])
@@ -224,9 +236,23 @@ export async function startReadOnlyWindows(
 	organizationId: string,
 	lost: readonly ModuleKey[],
 	now: Date,
+	{ unlessPlanIncludes = false }: { unlessPlanIncludes?: boolean } = {},
 ): Promise<number> {
 	const until = new Date(now.getTime() + MODULE_READ_ONLY_MS)
-	const started = await startWindowsQuery(organizationId, lost, until)
-	await recordWindowEvents(organizationId, lost, started, until, now)
-	return started.length
+	// The daily job decided from a read: with `unlessPlanIncludes` each start
+	// repeats "the cached plan still excludes this module" in the statement, so
+	// an upgrade that committed in between starts no window and no event.
+	const groups = unlessPlanIncludes
+		? lost.map((key) => [key] as const)
+		: ([lost] as const)
+	let total = 0
+	for (const group of groups) {
+		const guard = unlessPlanIncludes
+			? sql`not exists (select 1 from ${Organization} where ${Organization.id} = ${organizationId} and ${Organization.planModules} like ${`%"${group[0]}"%`})`
+			: undefined
+		const started = await startWindowsQuery(organizationId, group, until, guard)
+		await recordWindowEvents(organizationId, group, started, until, now)
+		total += started.length
+	}
+	return total
 }

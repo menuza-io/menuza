@@ -235,7 +235,7 @@ export async function setLabsPreview({
 		planSlug: labsPlanSlug(organization, now),
 		dataRegion: organization.dataRegion,
 	})
-	if (!offered && !(ours && !enabled)) {
+	if (!offered && !(definition.labs && ours && !enabled)) {
 		return { ok: false, refusal: 'not_in_labs' }
 	}
 	if (!memberScope && !canManageOrganization) {
