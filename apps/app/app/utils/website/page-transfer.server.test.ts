@@ -198,10 +198,12 @@ describe('page transfer', () => {
 			image: 'data:text/html,<script>alert(1)</script>',
 			poster: 'blob:https://evil.test/abc',
 			video: 'DaTa:text/html,<b>x</b>',
+			videoPoster: 'data:;charset=utf-8,<b>x</b>',
 			icon: 'star:solid',
 			logo: 'Acme: Inc',
-			background: 'file:///etc/passwd',
+			background: 'file:/etc/passwd',
 			extraData: 'data:,<b>bad</b>',
+			extraDataParam: 'data:;charset=utf-8;base64,PHN2Zz4=',
 			extraScript: 'java\nscript:alert(1)',
 			extraBlob: 'blob:https://evil.test/123',
 			note: 'Note: open daily',
@@ -213,10 +215,12 @@ describe('page transfer', () => {
 		expect(config.image).toBe('')
 		expect(config.poster).toBe('')
 		expect(config.video).toBe('')
+		expect(config.videoPoster).toBe('')
 		expect(config.icon).toBe('star:solid')
 		expect(config.logo).toBe('Acme: Inc')
 		expect(config.background).toBe('')
 		expect(config.extraData).toBe('')
+		expect(config.extraDataParam).toBe('')
 		expect(config.extraScript).toBe('')
 		expect(config.extraBlob).toBe('')
 		expect(config.note).toBe('Note: open daily')
