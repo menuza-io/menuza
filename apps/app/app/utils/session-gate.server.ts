@@ -208,7 +208,7 @@ async function lookupSessionStatus(
 	return 'active'
 }
 
-export const POSITIVE_CACHE_MS = 5 * 60_000
+export const POSITIVE_CACHE_MS = 30_000
 export const IN_FLIGHT_TIMEOUT_MS = 3_000
 const MAX_CACHE_ENTRIES = 1_000
 const positiveCache = new Map<string, number>()

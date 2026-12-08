@@ -1,4 +1,5 @@
 import { isReservedSiteLocaleSlug } from '@repo/common/site-locales'
+import { brand } from '@repo/config/brand'
 import { z } from 'zod'
 import { sanitizeWebsiteContent } from '#app/utils/content-sanitization.server.ts'
 import { BLOCK_TYPES, isLockedBlockType } from './block-types.ts'
@@ -13,7 +14,11 @@ import { sanitizeEmbedSectionConfig } from './embeds.server.ts'
  * section is reshaped to its block's default shape, URLs are limited to safe
  * schemes and markup is stripped (body keeps a safe HTML subset).
  */
-export const PAGE_TRANSFER_FORMAT = 'epic-startup.pages'
+export const PAGE_TRANSFER_FORMAT = `${brand.slug}.pages`
+const ACCEPTED_PAGE_TRANSFER_FORMATS = new Set([
+	PAGE_TRANSFER_FORMAT,
+	'epic-startup.pages',
+])
 export const PAGE_TRANSFER_VERSION = 1
 export const PAGE_TRANSFER_MAX_BYTES = 5 * 1024 * 1024
 export const PAGE_TRANSFER_MAX_PAGES = 200
@@ -44,7 +49,9 @@ const ExportedPageSchema = z.object({
 })
 
 export const PageTransferSchema = z.object({
-	format: z.literal(PAGE_TRANSFER_FORMAT),
+	format: z
+		.string()
+		.refine((value) => ACCEPTED_PAGE_TRANSFER_FORMATS.has(value)),
 	version: z.literal(PAGE_TRANSFER_VERSION),
 	pages: z.array(ExportedPageSchema).min(1),
 })
@@ -130,9 +137,15 @@ function parseObject(raw: string): Record<string, unknown> | null {
  * "JavaScript tutorials" are untouched.
  */
 const SCRIPT_SCHEME = /^(javascript|vbscript):/i
+const UNSAFE_URI_SCHEME =
+	/^(?:(?:javascript|vbscript):|data:[^,]*,|blob:(?:https?:|null\/)|file:\/)/i
 
 export function hasScriptScheme(value: string) {
 	return SCRIPT_SCHEME.test(value.replace(/[\u0000- ]/g, ''))
+}
+
+function hasUnsafeUriScheme(value: string) {
+	return UNSAFE_URI_SCHEME.test(value.replace(/[\u0000- ]/g, ''))
 }
 
 const SAFE_URL_SCHEMES = new Set(['http', 'https', 'mailto', 'tel'])
@@ -145,12 +158,13 @@ export function safeUrl(value: string): string {
 	return SAFE_URL_SCHEMES.has(scheme[1]!.toLowerCase()) ? value : ''
 }
 
-const URL_KEY = /(url|href|src|link)$/i
+const URL_KEY =
+	/(url|href|src|link|image|poster|video|audio|icon|avatar|logo|background|banner|thumbnail|photo)$/i
 const TAG_LIKE = /<\/?[a-z!]/i
 
 function cleanText(key: string, value: string): string {
 	if (URL_KEY.test(key)) return safeUrl(value)
-	if (hasScriptScheme(value)) return ''
+	if (hasUnsafeUriScheme(value)) return ''
 	if (!TAG_LIKE.test(value)) return value
 	if (key === 'body') return sanitizeWebsiteContent(value, true)
 	// Plain-text fields lose their markup. Only ampersands are restored: the
