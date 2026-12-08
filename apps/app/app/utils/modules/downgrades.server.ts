@@ -16,9 +16,11 @@ import {
 	isNotNull,
 	isNull,
 	lte,
+	not,
 	Organization,
 	OrganizationModule,
 	or,
+	sql,
 } from '@repo/database'
 import { recordOrganizationEvent } from '#app/utils/organization-events.server.ts'
 import {
@@ -66,19 +68,33 @@ export async function runModuleDowngrades({
 
 	// 1. Refresh plan modules.
 	if (products) {
-		// Paged by id: an organization whose product is gone stays stale, so a
-		// plain `limit` would hand it the same slot every night and starve the rest.
-		let after = ''
+		// Oldest cache first (never synced counts as oldest), then id, with a
+		// keyset cursor on both: the organizations synced tonight sort last
+		// tomorrow, so with more than MAX_SYNCS_PER_RUN stale ones every
+		// organization is reached within a few nights, and one whose product is
+		// gone (never updated) cannot hold the front of the line.
+		const sortKey = sql<number>`coalesce(${Organization.planModulesSyncedAt}, 0)`
+		let after: { key: number; id: string } | null = null
 		while (result.synced < MAX_SYNCS_PER_RUN) {
-			const stale = await db
+			const stale: Array<{
+				id: string
+				stripeProductId: string | null
+				key: number
+			}> = await db
 				.select({
 					id: Organization.id,
 					stripeProductId: Organization.stripeProductId,
+					key: sortKey,
 				})
 				.from(Organization)
 				.where(
 					and(
-						gt(Organization.id, after),
+						after
+							? or(
+									gt(sortKey, after.key),
+									and(eq(sortKey, after.key), gt(Organization.id, after.id)),
+								)
+							: undefined,
 						isNotNull(Organization.stripeSubscriptionId),
 						isNotNull(Organization.stripeProductId),
 						or(
@@ -91,23 +107,27 @@ export async function runModuleDowngrades({
 						),
 					),
 				)
-				.orderBy(asc(Organization.id))
+				.orderBy(asc(sortKey), asc(Organization.id))
 				.limit(pageSize)
 			if (stale.length === 0) break
-			after = stale[stale.length - 1]!.id
+			const last = stale[stale.length - 1]!
+			after = { key: last.key, id: last.id }
 			for (const org of stale) {
 				if (result.synced >= MAX_SYNCS_PER_RUN) break
 				const product = products.find((p) => p.id === org.stripeProductId)
 				if (!product) continue
-				await recordOrganizationPlanModules({
+				// Only while the organization is still on the product read above: a
+				// webhook that moved it since wins (null: nothing written).
+				const changed = await recordOrganizationPlanModules({
 					organizationId: org.id,
 					modules: parsePlanModules({
 						metadata: product.metadata ?? null,
 						name: product.name,
 					}),
 					now,
+					expect: { stripeProductId: org.stripeProductId },
 				})
-				result.synced += 1
+				if (changed) result.synced += 1
 			}
 		}
 	}
@@ -207,6 +227,10 @@ export async function runModuleDowngrades({
 	for (const row of due) {
 		const info = moduleForFlag(row.module)
 		const plan = effectivePlanFor(row, now)
+		// Without the products the cached modules of a subscribed organization
+		// may be out of date (a module restored since): decide nothing for it.
+		// A trial that ended has no subscription and is still processed.
+		if (!products && plan.hasSubscription) continue
 		if (info && plan.modules.includes(info.module.key)) {
 			stillIncluded.push(row.id)
 			continue
@@ -221,13 +245,38 @@ export async function runModuleDowngrades({
 		isNotNull(OrganizationModule.readOnlyUntil),
 		lte(OrganizationModule.readOnlyUntil, now),
 	)
-	const ids = [...finished.keys()]
-	for (let i = 0; i < ids.length; i += 50) {
+	// Grouped by module: the write also checks the organization's cached plan
+	// right now, in the same statement. An upgrade writes `planModules` before it
+	// clears the window, and a disable landing between those two writes would
+	// otherwise switch off a module the plan includes again.
+	const idsByModule = new Map<string, string[]>()
+	for (const [id, row] of finished) {
+		const list = idsByModule.get(row.module) ?? []
+		list.push(id)
+		idsByModule.set(row.module, list)
+	}
+	for (const [flag, moduleIds] of idsByModule) {
+		const info = moduleForFlag(flag)
+		const planIncludes = info
+			? sql`exists (select 1 from ${Organization} where ${Organization.id} = ${OrganizationModule.organizationId} and ${Organization.planModules} like ${`%"${info.module.key}"%`})`
+			: undefined
+		for (let i = 0; i < moduleIds.length; i += 50) {
+			await switchOff(moduleIds.slice(i, i + 50), planIncludes)
+		}
+	}
+	async function switchOff(
+		batchIds: string[],
+		planIncludes: ReturnType<typeof sql> | undefined,
+	) {
 		const switched = await db
 			.update(OrganizationModule)
 			.set({ enabled: false, readOnlyUntil: null, updatedAt: now })
 			.where(
-				and(inArray(OrganizationModule.id, ids.slice(i, i + 50)), windowEnded),
+				and(
+					inArray(OrganizationModule.id, batchIds),
+					windowEnded,
+					planIncludes ? not(planIncludes) : undefined,
+				),
 			)
 			.returning({ id: OrganizationModule.id })
 		for (const { id } of switched) {

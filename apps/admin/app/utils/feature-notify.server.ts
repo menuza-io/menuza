@@ -1,5 +1,8 @@
 import { postToApp } from '#app/utils/app-service.server.ts'
 
+/** The App's limit on ids in one `labs_withdrawn` request. */
+const NOTIFY_BATCH = 1000
+
 export type NotifyAnswer =
 	| { status: 'unavailable' }
 	| {
@@ -32,11 +35,21 @@ export async function notifyLabsWithdrawn(
 	organizationIds: readonly string[],
 ): Promise<NotifyAnswer> {
 	if (organizationIds.length === 0) return { status: 'answered', notified: 0 }
-	return callApp({
-		intent: 'labs_withdrawn',
-		flagKey,
-		organizationIds: [...organizationIds],
-	})
+	// The App takes at most NOTIFY_BATCH ids a request; every batch is tried,
+	// so one failing batch does not hide the others. The notices are keyed per
+	// organization, so repeating the call tells nobody twice.
+	let notified = 0
+	let failed = false
+	for (let i = 0; i < organizationIds.length; i += NOTIFY_BATCH) {
+		const answer = await callApp({
+			intent: 'labs_withdrawn',
+			flagKey,
+			organizationIds: organizationIds.slice(i, i + NOTIFY_BATCH),
+		})
+		if (answer.status === 'answered') notified += answer.notified
+		else failed = true
+	}
+	return failed ? { status: 'unavailable' } : { status: 'answered', notified }
 }
 
 async function callApp(body: Record<string, unknown>): Promise<NotifyAnswer> {

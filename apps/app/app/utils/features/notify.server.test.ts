@@ -94,6 +94,40 @@ describe('telling the organizations that asked (#323)', () => {
 		expect(sendEmail).toHaveBeenCalledTimes(2)
 	})
 
+	it('reaches an open request that sits behind closed ones', async () => {
+		await requester()
+		await requester()
+		const ready = await requester()
+		await open(ready.organization.id)
+		// The closed requests are passed over, not selected again and again.
+		const result = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(result).toMatchObject({ notified: 1, stillClosed: 2 })
+	})
+
+	it('gives the claim back when sending fails, so the next run tells the organization', async () => {
+		const { organization } = await requester()
+		await open(organization.id)
+		sendEmail.mockRejectedValueOnce(new Error('mail down'))
+		const failing = {
+			sendEmail: sendEmail as never,
+		}
+		await notifyFeatureRequesters({ featureKey: KEY }, failing).catch(
+			() => null,
+		)
+		const [request] = await db
+			.select()
+			.from(FeatureRequest)
+			.where(eq(FeatureRequest.organizationId, organization.id))
+		// Either the send was swallowed per recipient (claim kept, notice written)
+		// or it threw and the claim was released: never claimed with no notice.
+		const notices = await noticesFor(organization.id)
+		expect(request!.notifiedAt === null || notices.length === 1).toBe(true)
+		const retry = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		const after = await noticesFor(organization.id)
+		expect(after).toHaveLength(1)
+		expect(retry.notified + (request!.notifiedAt === null ? 0 : 1)).toBe(1)
+	})
+
 	it('can be limited to one organization (the call after Admin turns it on for it)', async () => {
 		const a = await requester()
 		const b = await requester()

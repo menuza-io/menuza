@@ -10,6 +10,7 @@ type OrgPlanFacts = {
 	id: string
 	planName: string | null
 	planModules: string | null
+	stripeProductId?: string | null
 	stripeSubscriptionId: string | null
 	subscriptionStatus: string | null
 }
@@ -56,5 +57,15 @@ export async function syncPlanModulesIfUnknown(
 		organizationId: organization.id,
 		modules,
 		now,
+		// A webhook that moved the plan since this read wins: write only while
+		// the cache is still unknown and the subscription is the one captured.
+		expect: {
+			onlyIfUnknown: true,
+			planName: organization.planName,
+			stripeSubscriptionId: organization.stripeSubscriptionId,
+			...(organization.stripeProductId !== undefined
+				? { stripeProductId: organization.stripeProductId }
+				: {}),
+		},
 	})
 }

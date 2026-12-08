@@ -2,10 +2,12 @@ import { TEST_ACCOUNT_FLAG } from '@repo/common/feature-definitions'
 import { getFeatureFlag } from '@repo/common/feature-flags'
 import {
 	and,
+	asc,
 	db,
 	eq,
 	FeatureDefinition,
 	FeatureRequest,
+	gt,
 	isNull,
 	Organization,
 } from '@repo/database'
@@ -17,6 +19,9 @@ import {
 } from '#app/utils/plan-notices/notify.server.ts'
 
 const MAX_REQUESTS_PER_RUN = 1000
+/** Rows read per page, and the most rows one run looks at. */
+const PAGE_SIZE = 500
+const MAX_SCANNED = 20_000
 
 export type NotifyResult = {
 	/** Organizations told (one email and one notice each). */
@@ -52,64 +57,93 @@ export async function notifyFeatureRequesters(
 		.where(eq(FeatureDefinition.key, featureKey))
 		.limit(1)
 	const title = definition?.title ?? featureKey
-	const requests = await db
-		.select({
-			id: FeatureRequest.id,
-			organizationId: FeatureRequest.organizationId,
-			userId: FeatureRequest.userId,
-		})
-		.from(FeatureRequest)
-		.where(
-			and(
-				eq(FeatureRequest.featureKey, featureKey),
-				isNull(FeatureRequest.notifiedAt),
-				organizationId
-					? eq(FeatureRequest.organizationId, organizationId)
-					: undefined,
-			),
-		)
-		.limit(MAX_REQUESTS_PER_RUN)
-	for (const request of requests) {
-		const open =
-			(await getFeatureFlag(featureKey, {
-				organizationId: request.organizationId,
-			})) === true
-		if (!open) {
-			result.stillClosed += 1
-			continue
-		}
-		const claimed = await db
-			.update(FeatureRequest)
-			.set({ notifiedAt: now })
+	// Paged by id: requests of an organization that does not have the feature
+	// yet stay unmodified, so a plain `limit` would hand the same first rows to
+	// every run and never reach an open request behind them.
+	let after = ''
+	let scanned = 0
+	while (result.notified < MAX_REQUESTS_PER_RUN && scanned < MAX_SCANNED) {
+		const requests = await db
+			.select({
+				id: FeatureRequest.id,
+				organizationId: FeatureRequest.organizationId,
+				userId: FeatureRequest.userId,
+			})
+			.from(FeatureRequest)
 			.where(
 				and(
-					eq(FeatureRequest.id, request.id),
+					gt(FeatureRequest.id, after),
+					eq(FeatureRequest.featureKey, featureKey),
 					isNull(FeatureRequest.notifiedAt),
+					organizationId
+						? eq(FeatureRequest.organizationId, organizationId)
+						: undefined,
 				),
 			)
-			.returning({ id: FeatureRequest.id })
-		if (claimed.length === 0) continue
-		const asker = request.userId
-			? await resolveActiveMember(request.organizationId, request.userId)
-			: null
-		const recipients = asker
-			? [asker]
-			: await resolveOrganizationOwners(request.organizationId, now)
-		if (recipients.length === 0) {
-			result.nobodyToTell += 1
-			continue
+			.orderBy(asc(FeatureRequest.id))
+			.limit(PAGE_SIZE)
+		if (requests.length === 0) break
+		after = requests[requests.length - 1]!.id
+		scanned += requests.length
+		for (const request of requests) {
+			if (result.notified >= MAX_REQUESTS_PER_RUN) break
+			const open =
+				(await getFeatureFlag(featureKey, {
+					organizationId: request.organizationId,
+				})) === true
+			if (!open) {
+				result.stillClosed += 1
+				continue
+			}
+			const claimed = await db
+				.update(FeatureRequest)
+				.set({ notifiedAt: now })
+				.where(
+					and(
+						eq(FeatureRequest.id, request.id),
+						isNull(FeatureRequest.notifiedAt),
+					),
+				)
+				.returning({ id: FeatureRequest.id })
+			if (claimed.length === 0) continue
+			try {
+				const asker = request.userId
+					? await resolveActiveMember(request.organizationId, request.userId)
+					: null
+				const recipients = asker
+					? [asker]
+					: await resolveOrganizationOwners(request.organizationId, now)
+				if (recipients.length === 0) {
+					result.nobodyToTell += 1
+					continue
+				}
+				await sendPlanNotice(
+					{
+						organizationId: request.organizationId,
+						kind: 'feature_ready',
+						entityId: `feature-ready:${featureKey}`,
+						recipients,
+						params: { title },
+					},
+					deps,
+				)
+				result.notified += 1
+			} catch (error) {
+				// Give the claim back so the next run tells this organization. A
+				// recipient already told keeps their notice: the notice key is per
+				// recipient, so the retry does not send it twice.
+				await db
+					.update(FeatureRequest)
+					.set({ notifiedAt: null })
+					.where(
+						and(
+							eq(FeatureRequest.id, request.id),
+							eq(FeatureRequest.notifiedAt, now),
+						),
+					)
+				throw error
+			}
 		}
-		await sendPlanNotice(
-			{
-				organizationId: request.organizationId,
-				kind: 'feature_ready',
-				entityId: `feature-ready:${featureKey}`,
-				recipients,
-				params: { title },
-			},
-			deps,
-		)
-		result.notified += 1
 	}
 	return result
 }

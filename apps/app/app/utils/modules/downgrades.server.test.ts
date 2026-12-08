@@ -372,4 +372,109 @@ describe('the daily module job (#127)', () => {
 			enabled: true,
 		})
 	})
+
+	it('does not switch off a module the plan includes again, even when the window already ended', async () => {
+		// An upgrade writes planModules before it clears the window: the disable
+		// must look at the plan in the same statement.
+		const { org } = await subscribedOrg('prod_base')
+		await db.insert(OrganizationModule).values({
+			organizationId: org.id,
+			module: 'loyalty.enabled',
+			enabled: true,
+			readOnlyUntil: new Date(Date.now() - DAY),
+		})
+		await db
+			.update(Organization)
+			.set({
+				planModules: JSON.stringify(['print_shop', 'loyalty']),
+				planModulesSyncedAt: new Date(),
+			})
+			.where(eq(Organization.id, org.id))
+		const result = await runModuleDowngrades({
+			products: [{ ...BASE, metadata: { modules: 'print_shop' } }],
+		})
+		expect(result.switchedOff).toBe(0)
+		expect(await row(org.id, 'loyalty.enabled')).toMatchObject({
+			enabled: true,
+		})
+	})
+
+	it('does not finish a subscribed downgrade when the products could not be read', async () => {
+		const { org } = await subscribedOrg('prod_base')
+		await db.insert(OrganizationModule).values({
+			organizationId: org.id,
+			module: 'loyalty.enabled',
+			enabled: true,
+			readOnlyUntil: new Date(Date.now() - DAY),
+		})
+		const result = await runModuleDowngrades({ products: null })
+		expect(result.switchedOff).toBe(0)
+		expect(await row(org.id, 'loyalty.enabled')).toMatchObject({
+			enabled: true,
+		})
+	})
+
+	it('writes nothing for an organization a webhook moved to another product meanwhile', async () => {
+		const { org } = await subscribedOrg('prod_plus')
+		await switchOn(org.id, 'loyalty.enabled')
+		const { recordOrganizationPlanModules } =
+			await import('./plan-sync.server.ts')
+		// The job read prod_plus, but the organization is on prod_base now.
+		await db
+			.update(Organization)
+			.set({ stripeProductId: 'prod_base', planName: 'Base' })
+			.where(eq(Organization.id, org.id))
+		const changed = await recordOrganizationPlanModules({
+			organizationId: org.id,
+			modules: ['staffing', 'loyalty', 'print_shop'],
+			expect: { stripeProductId: 'prod_plus' },
+		})
+		expect(changed).toBeNull()
+		expect((await row(org.id, 'loyalty.enabled'))!.readOnlyUntil).toBeNull()
+		const [updated] = await db
+			.select({ planModules: Organization.planModules })
+			.from(Organization)
+			.where(eq(Organization.id, org.id))
+		expect(JSON.parse(updated!.planModules!)).toEqual([
+			'staffing',
+			'loyalty',
+			'print_shop',
+		])
+	})
+
+	it('syncs an unknown cache only while it is still unknown', async () => {
+		const { org } = await subscribedOrg('prod_plus')
+		const { recordOrganizationPlanModules } =
+			await import('./plan-sync.server.ts')
+		const changed = await recordOrganizationPlanModules({
+			organizationId: org.id,
+			modules: ['print_shop'],
+			expect: { onlyIfUnknown: true },
+		})
+		expect(changed).toBeNull()
+	})
+
+	it('reaches organizations behind the per-run cap on the next night', async () => {
+		const ids: string[] = []
+		for (let i = 0; i < 3; i++) {
+			const { org } = await subscribedOrg('prod_plus')
+			await db
+				.update(Organization)
+				.set({
+					planModules: null,
+					planModulesSyncedAt: new Date(Date.now() - (10 - i) * DAY),
+				})
+				.where(eq(Organization.id, org.id))
+			ids.push(org.id)
+		}
+		// Oldest first: the one waiting longest is synced before newer ones.
+		await runModuleDowngrades({ products: [PLUS, BASE], pageSize: 1 })
+		for (const id of ids) {
+			const [o] = await db
+				.select({ planModules: Organization.planModules })
+				.from(Organization)
+				.where(eq(Organization.id, id))
+			expect(o!.planModules).not.toBeNull()
+		}
+	})
 })

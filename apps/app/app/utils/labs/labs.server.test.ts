@@ -325,6 +325,50 @@ describe('Labs (#322)', () => {
 		).toContain(FLAG)
 	})
 
+	it('an opt-in stays visible and can be turned off after the plan or region stops offering it', async () => {
+		const s = await setup()
+		await define(FLAG, { labsRegions: JSON.stringify(['us']) })
+		const organization = await s.org()
+		await setLabsPreview({
+			organization,
+			userId: s.ownerId,
+			flag: FLAG,
+			enabled: true,
+			canManageOrganization: true,
+		})
+		// The organization moves to a region the preview is not offered in.
+		await db
+			.update(Organization)
+			.set({ dataRegion: 'ksa' })
+			.where(eq(Organization.id, s.organizationId))
+		const moved = await s.org()
+		const items = await listLabs({
+			organization: moved,
+			userId: s.ownerId,
+			canManageOrganization: true,
+		})
+		expect(items.find((i) => i.key === FLAG)).toMatchObject({ on: true })
+		// Turning it on afresh stays refused; turning it off works.
+		expect(
+			await setLabsPreview({
+				organization: moved,
+				userId: s.ownerId,
+				flag: FLAG,
+				enabled: false,
+				canManageOrganization: true,
+			}),
+		).toMatchObject({ ok: true })
+		expect(
+			(
+				await listLabs({
+					organization: moved,
+					userId: s.ownerId,
+					canManageOrganization: true,
+				})
+			).map((i) => i.key),
+		).not.toContain(FLAG)
+	})
+
 	it('lists the state and what the member may switch', async () => {
 		const s = await setup()
 		await setLabsPreview({

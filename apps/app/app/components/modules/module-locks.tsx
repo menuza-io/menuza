@@ -88,7 +88,10 @@ export function ModuleLocks({ orgSlug }: { orgSlug: string }) {
 							{announced.map((item) => (
 								<SidebarMenuItem key={item.key}>
 									<SidebarMenuButton
-										tooltip={item.title}
+										// No `tooltip`: the button swaps `render` for its tooltip
+										// trigger, which would drop the Link. The native title keeps
+										// the label when the menu is collapsed.
+										title={item.title}
 										render={<Link to={`/${orgSlug}/features/${item.key}`} />}
 										data-testid={`announced-${item.key}`}
 									>

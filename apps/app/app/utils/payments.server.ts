@@ -478,17 +478,19 @@ export async function handleSubscriptionChange(subscription: {
 	} else if (SUBSCRIPTION_ENDED_STATUSES.includes(status)) {
 		// Only update to null if this is the current subscription
 		if (organization.stripeSubscriptionId === subscriptionId) {
+			// The plan ended: every module it included starts its read-only
+			// window (#127). Data is kept. Recorded before the subscription is
+			// cleared: the check above no longer passes once it is, so a failure
+			// after the clear would never be retried.
+			await recordOrganizationPlanModules({
+				organizationId: organization.id,
+				modules: [],
+			})
 			await updateOrganizationSubscription(organization.id, {
 				stripeSubscriptionId: null,
 				stripeProductId: null,
 				planName: null,
 				subscriptionStatus: status,
-			})
-			// The plan ended: every module it included starts its read-only
-			// window (#127). Data is kept.
-			await recordOrganizationPlanModules({
-				organizationId: organization.id,
-				modules: [],
 			})
 		}
 	} else if (organization.stripeSubscriptionId === subscriptionId) {

@@ -2,6 +2,7 @@ import { requireUserId, userHasOrganizationPermission } from '@repo/auth'
 import { type LoaderFunctionArgs } from 'react-router'
 import { listAnnouncedFor } from '#app/utils/features/requests.server.ts'
 import { loadAppsView } from '#app/utils/modules/apps-view.server.ts'
+import { syncPlanModulesIfUnknown } from '#app/utils/modules/org-plan.server.ts'
 import { loadPlanModuleSets } from '#app/utils/modules/plans.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import { ORG_PERMISSIONS } from '#app/utils/organization/permissions.server.ts'
@@ -19,8 +20,15 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		id: true,
 		planName: true,
 		dataRegion: true,
+		stripeProductId: true,
+		stripeSubscriptionId: true,
+		subscriptionStatus: true,
+		planModules: true,
 	})
 	const plans = await loadPlanModuleSets()
+	// A subscriber whose plan was never recorded would otherwise be shown
+	// locks for modules the plan includes: record it first, as the Apps page does.
+	await syncPlanModulesIfUnknown(organization, plans)
 	const [view, canManageBilling, announced] = await Promise.all([
 		loadAppsView({
 			organizationId: organization.id,

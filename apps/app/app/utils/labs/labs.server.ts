@@ -142,17 +142,21 @@ export async function listLabs({
 		if (withdrawn) {
 			// Only an organization that had opted in is told it ended.
 			if (!ours) continue
-		} else if (
+		}
+		const row = memberScope
+			? await userFlagRow(userId, definition.key)
+			: await orgFlagRow(organization.id, definition.key)
+		if (
+			!withdrawn &&
 			!isLabsOfferedTo(definition, {
 				planSlug,
 				dataRegion: organization.dataRegion,
 			})
 		) {
-			continue
+			// No longer offered (the plan or region changed): an opt-in that is
+			// still on stays listed so it can be turned off; nothing else shows.
+			if (!(ours && row?.value === true)) continue
 		}
-		const row = memberScope
-			? await userFlagRow(userId, definition.key)
-			: await orgFlagRow(organization.id, definition.key)
 		const on = !withdrawn && row?.value === true
 		items.push({
 			key: definition.key,
@@ -219,23 +223,24 @@ export async function setLabsPreview({
 		.from(FeatureDefinition)
 		.where(eq(FeatureDefinition.key, flag))
 		.limit(1)
-	if (
-		!definition ||
-		!isLabsOfferedTo(definition, {
-			planSlug: labsPlanSlug(organization, now),
-			dataRegion: organization.dataRegion,
-		})
-	) {
-		return { ok: false, refusal: 'not_in_labs' }
-	}
+	if (!definition) return { ok: false, refusal: 'not_in_labs' }
 	const scope: LabsScope = isLabsScope(definition.labsScope)
 		? definition.labsScope
 		: 'organization'
 	const memberScope = scope === 'member'
+	const ours = await optIn(organization.id, flag, memberScope ? userId : null)
+	// The plan and region offer decide who can turn a preview ON. An opt-in that
+	// is already ours can always be turned off, whatever the plan is now.
+	const offered = isLabsOfferedTo(definition, {
+		planSlug: labsPlanSlug(organization, now),
+		dataRegion: organization.dataRegion,
+	})
+	if (!offered && !(ours && !enabled)) {
+		return { ok: false, refusal: 'not_in_labs' }
+	}
 	if (!memberScope && !canManageOrganization) {
 		return { ok: false, refusal: 'forbidden' }
 	}
-	const ours = await optIn(organization.id, flag, memberScope ? userId : null)
 	const row = memberScope
 		? await userFlagRow(userId, flag)
 		: await orgFlagRow(organization.id, flag)

@@ -130,3 +130,10 @@ and owners are told.
 The App with control-plane migration `0047`, then jobs-cron, then Admin. Set the
 `modules` metadata on the Stripe products before relying on it; until then the
 default registry applies to Base and Plus.
+
+The webhook and the daily job find a subscriber's product in the list of active
+products the payment provider returns (the first page only). A product that is
+archived or past that page is not found, and the organization keeps its previous
+`planModules` until it is. Before relying on the metadata, check that every
+product a customer is subscribed to is active and returned by that list (the
+job's result counts the organizations it synced).
