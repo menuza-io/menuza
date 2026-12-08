@@ -486,7 +486,8 @@ describe('the daily module job (#127)', () => {
 	})
 
 	it('finishes an ended trial even when skipped subscribed rows fill the pages', async () => {
-		for (let i = 0; i < 3; i++) {
+		// More skipped rows than the old single read (ten pages of one row) held.
+		for (let i = 0; i < 12; i++) {
 			const { org } = await subscribedOrg('prod_base')
 			await db.insert(OrganizationModule).values({
 				organizationId: org.id,
