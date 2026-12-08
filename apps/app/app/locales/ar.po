@@ -3616,7 +3616,7 @@ msgid "Ask an owner to upgrade"
 msgstr "اطلب من المالك الترقية"
 
 #: app/components/modules/upgrade-sheet.tsx:85
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:161
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:163
 msgid "Ask an owner to upgrade."
 msgstr "اطلب من المالك الترقية."
 
@@ -5999,7 +5999,7 @@ msgid "Columns"
 msgstr "الأعمدة"
 
 #: app/components/modules/module-locks.tsx:84
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:122
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:124
 msgid "Coming soon"
 msgstr "قريبًا"
 
@@ -15439,7 +15439,7 @@ msgstr "غير مذكور"
 msgid "Not in your plan"
 msgstr "ليس في خطتك"
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:118
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:120
 msgid "Not in your region yet"
 msgstr "غير متاح في منطقتك بعد"
 
@@ -15462,7 +15462,7 @@ msgid "Not now"
 msgstr "ليس الآن"
 
 #: app/components/modules/module-locks.tsx:60
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:120
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:122
 msgid "Not on your plan"
 msgstr "ليس في خطتك"
 
@@ -23247,7 +23247,7 @@ msgstr "إبلاغ المديرين عندما لا يسجّل أحدهم حضو
 msgid "Tell me more"
 msgstr "أخبرني المزيد"
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:181
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:185
 msgid "Tell me when it's ready"
 msgstr "أخبروني عندما يصبح جاهزًا"
 
@@ -23516,7 +23516,7 @@ msgstr "شكراً لتسجيلك! تمت إضافتك تلقائياً إلى {
 msgid "Thanks them and says you may get in touch if something suitable opens up."
 msgstr "تشكرهم وتخبرهم بأنك قد تتواصل معهم إذا توفرت وظيفة مناسبة."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:168
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:170
 msgid "Thanks. We will email you when it is ready. Asking does not turn it on."
 msgstr "شكرًا لك. سنراسلك عندما يصبح جاهزًا. الطلب لا يفعّله."
 
@@ -25291,7 +25291,7 @@ msgstr "هذا تقرير لمساعدتك على تقسيم الإكراميا�
 msgid "This is not available for your account yet."
 msgstr "هذه الميزة غير متاحة لحسابك بعد."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:131
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:133
 msgid "This is not available in your data region yet. Tell us you want it and we will email you when it opens."
 msgstr "هذا غير متاح في منطقة بياناتك بعد. أخبرنا أنك تريده وسنراسلك عندما يتوفر."
 
@@ -25299,11 +25299,11 @@ msgstr "هذا غير متاح في منطقة بياناتك بعد. أخبرن
 msgid "This is not available on this tablet."
 msgstr "هذا غير متاح على هذا الجهاز اللوحي."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:136
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:138
 msgid "This is not included in your plan."
 msgstr "هذا غير مشمول في خطتك."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:138
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:140
 msgid "This is still rolling out. Tell us you want it and we will email you when it is ready for your restaurant."
 msgstr "ما زال هذا قيد الإطلاق. أخبرنا أنك تريده وسنراسلك عندما يصبح جاهزًا لمطعمك."
 
@@ -27090,7 +27090,7 @@ msgid "Upgrade to {planName}"
 msgstr "الترقية إلى {planName}"
 
 #: app/components/modules/module-card.tsx:131
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:154
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:156
 msgid "Upgrade to {upgradeName}"
 msgstr "الترقية إلى {upgradeName}"
 
@@ -28913,7 +28913,7 @@ msgstr "بإحدى هذه الإجابات"
 msgid "Withdraw it on the billing page if you want to send a new one."
 msgstr "اسحبه من صفحة الفوترة إن أردت إرسال طلب جديد."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:174
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:177
 msgid "Withdraw my request"
 msgstr "سحب طلبي"
 

@@ -55,7 +55,7 @@ msgstr ""
 msgid "{activeSessions} active sessions"
 msgstr "{activeSessions} active sessions"
 
-#: app/components/admin/feature-definitions.tsx:325
+#: app/components/admin/feature-definitions.tsx:331
 msgid "{asked} asked"
 msgstr "{asked} asked"
 
@@ -100,7 +100,7 @@ msgstr "{fileName} is taken off the site of {organizationName} at once, and the 
 msgid "{numberCount} numbers"
 msgstr "{numberCount} numbers"
 
-#: app/components/admin/feature-definitions.tsx:395
+#: app/components/admin/feature-definitions.tsx:401
 msgid "{organizationCount} organization(s)"
 msgstr "{organizationCount} organization(s)"
 
@@ -120,7 +120,7 @@ msgstr ""
 msgid "{status}"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:337
+#: app/components/admin/feature-definitions.tsx:343
 msgid "{told} told"
 msgstr "{told} told"
 
@@ -389,7 +389,7 @@ msgstr "Add {label}"
 msgid "Add a block to see your email come to life."
 msgstr "Add a block to see your email come to life."
 
-#: app/components/admin/feature-definitions.tsx:412
+#: app/components/admin/feature-definitions.tsx:418
 msgid "Add a flag"
 msgstr "Add a flag"
 
@@ -605,7 +605,7 @@ msgstr "Answering"
 msgid "any - Any resources"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:117
+#: app/components/admin/feature-definitions.tsx:123
 msgid "Any member (just them)"
 msgstr "Any member (just them)"
 
@@ -1039,7 +1039,7 @@ msgstr "Check code"
 msgid "Check out our new summer menu"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:206
+#: app/components/admin/feature-definitions.tsx:212
 msgid "Check the fields and try again."
 msgstr "Check the fields and try again."
 
@@ -1498,7 +1498,7 @@ msgstr ""
 msgid "Delivered"
 msgstr "Delivered"
 
-#: app/components/admin/feature-definitions.tsx:302
+#: app/components/admin/feature-definitions.tsx:308
 msgid "Demand"
 msgstr "Demand"
 
@@ -2006,7 +2006,7 @@ msgstr ""
 msgid "Feedback"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:141
+#: app/components/admin/feature-definitions.tsx:147
 msgid "Feedback link (https)"
 msgstr "Feedback link (https)"
 
@@ -2489,15 +2489,15 @@ msgstr "Labor cost percent by day"
 msgid "Labor cost percent by workplace"
 msgstr "Labor cost percent by workplace"
 
-#: app/components/admin/feature-definitions.tsx:237
+#: app/components/admin/feature-definitions.tsx:243
 msgid "Labs"
 msgstr "Labs"
 
-#: app/components/admin/feature-definitions.tsx:374
+#: app/components/admin/feature-definitions.tsx:380
 msgid "Labs adoption"
 msgstr "Labs adoption"
 
-#: app/components/admin/feature-definitions.tsx:235
+#: app/components/admin/feature-definitions.tsx:241
 msgid "Labs: ended"
 msgstr "Labs: ended"
 
@@ -2779,7 +2779,7 @@ msgstr ""
 msgid "Modify the override value."
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:183
+#: app/components/admin/feature-definitions.tsx:189
 msgid "Module (when the plan is the reason)"
 msgstr "Module (when the plan is the reason)"
 
@@ -3006,7 +3006,7 @@ msgstr "No organizations match"
 msgid "No organizations yet"
 msgstr "No organizations yet"
 
-#: app/components/admin/feature-definitions.tsx:380
+#: app/components/admin/feature-definitions.tsx:386
 msgid "No preview is offered in Labs."
 msgstr "No preview is offered in Labs."
 
@@ -3079,7 +3079,7 @@ msgstr "No users yet"
 msgid "No waitlist entries found"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:308
+#: app/components/admin/feature-definitions.tsx:314
 msgid "Nobody has asked for a feature yet."
 msgstr "Nobody has asked for a feature yet."
 
@@ -3111,11 +3111,11 @@ msgstr "Not accepted: {missingKey} version {missingVersion}"
 msgid "Not in the plan"
 msgstr "Not in the plan"
 
-#: app/components/admin/feature-definitions.tsx:170
+#: app/components/admin/feature-definitions.tsx:176
 msgid "Not in the region yet"
 msgstr "Not in the region yet"
 
-#: app/components/admin/feature-definitions.tsx:171
+#: app/components/admin/feature-definitions.tsx:177
 msgid "Not on the plan"
 msgstr "Not on the plan"
 
@@ -3147,7 +3147,7 @@ msgstr "Nothing is broken, but you may want to look at this first."
 msgid "Nothing to show for these filters."
 msgstr "Nothing to show for these filters."
 
-#: app/components/admin/feature-definitions.tsx:348
+#: app/components/admin/feature-definitions.tsx:354
 msgid "Notify requesters"
 msgstr "Notify requesters"
 
@@ -3172,7 +3172,7 @@ msgstr ""
 msgid "Off"
 msgstr "Off"
 
-#: app/components/admin/feature-definitions.tsx:295
+#: app/components/admin/feature-definitions.tsx:301
 msgid "Offer a flag in Labs, or show a \"tell me when it's ready\" page for a feature that is not open yet."
 msgstr "Offer a flag in Labs, or show a \"tell me when it's ready\" page for a feature that is not open yet."
 
@@ -3381,7 +3381,7 @@ msgstr ""
 msgid "Owner"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:115
+#: app/components/admin/feature-definitions.tsx:121
 msgid "Owner or admin (whole restaurant)"
 msgstr "Owner or admin (whole restaurant)"
 
@@ -3580,7 +3580,7 @@ msgstr "Plan ended: readable until the date"
 msgid "Plan Name"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:121
+#: app/components/admin/feature-definitions.tsx:127
 msgid "Plans (none: everyone)"
 msgstr "Plans (none: everyone)"
 
@@ -3630,12 +3630,12 @@ msgstr "Points to add"
 msgid "Poster"
 msgstr "Poster"
 
-#: app/components/admin/feature-definitions.tsx:187
+#: app/components/admin/feature-definitions.tsx:193
 msgid "Preview picture"
 msgstr "Preview picture"
 
 #: app/components/admin-sidebar.tsx:159
-#: app/components/admin/feature-definitions.tsx:293
+#: app/components/admin/feature-definitions.tsx:299
 msgid "Previews and requests"
 msgstr "Previews and requests"
 
@@ -3931,7 +3931,7 @@ msgstr "Refunded by an admin"
 msgid "Refuse sign-in unless the identity provider marks the email as verified (email_verified). Some providers, such as Microsoft Entra ID, do not send it."
 msgstr "Refuse sign-in unless the identity provider marks the email as verified (email_verified). Some providers, such as Microsoft Entra ID, do not send it."
 
-#: app/components/admin/feature-definitions.tsx:129
+#: app/components/admin/feature-definitions.tsx:135
 msgid "Regions (none: everyone)"
 msgstr "Regions (none: everyone)"
 
@@ -3965,7 +3965,7 @@ msgstr "Remove font {fileName} from {organizationName}"
 msgid "Remove Override"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:272
+#: app/components/admin/feature-definitions.tsx:278
 msgid "Remove the markers"
 msgstr "Remove the markers"
 
@@ -4011,8 +4011,8 @@ msgstr "Request lookup"
 msgid "Request lookup results"
 msgstr "Request lookup results"
 
-#: app/components/admin/feature-definitions.tsx:150
-#: app/components/admin/feature-definitions.tsx:243
+#: app/components/admin/feature-definitions.tsx:156
+#: app/components/admin/feature-definitions.tsx:249
 msgid "Request page"
 msgstr "Request page"
 
@@ -4296,7 +4296,7 @@ msgstr "Sales per labor hour"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
-#: app/components/admin/feature-definitions.tsx:196
+#: app/components/admin/feature-definitions.tsx:202
 #: app/routes/_admin+/app-versions.tsx:122
 #: app/routes/_admin+/print-shop.tsx:330
 msgid "Save"
@@ -4627,11 +4627,11 @@ msgstr "Shorter retention periods permanently remove older messages on the next 
 msgid "Show"
 msgstr "Show"
 
-#: app/components/admin/feature-definitions.tsx:158
+#: app/components/admin/feature-definitions.tsx:164
 msgid "Show a \"tell me when it's ready\" page when it is not open"
 msgstr "Show a \"tell me when it's ready\" page when it is not open"
 
-#: app/components/admin/feature-definitions.tsx:175
+#: app/components/admin/feature-definitions.tsx:181
 msgid "Show only in regions (none: all)"
 msgstr "Show only in regions (none: all)"
 
@@ -4854,7 +4854,7 @@ msgstr ""
 msgid "steps"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:169
+#: app/components/admin/feature-definitions.tsx:175
 msgid "Still rolling out"
 msgstr "Still rolling out"
 
@@ -5110,7 +5110,7 @@ msgstr "the {amount} order of {organization} placed {placed}"
 msgid "The admin page you're looking for doesn't exist."
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:364
+#: app/components/admin/feature-definitions.tsx:370
 msgid "The App could not be reached. Nobody was told."
 msgstr "The App could not be reached. Nobody was told."
 
@@ -5304,7 +5304,7 @@ msgstr "This button has no link."
 msgid "This coupon block needs a coupon. Choose one, or remove the block."
 msgstr "This coupon block needs a coupon. Choose one, or remove the block."
 
-#: app/components/admin/feature-definitions.tsx:201
+#: app/components/admin/feature-definitions.tsx:207
 msgid "This flag can never be offered in Labs (payments, billing, data residency, secrets, accounts and modules are not self-service)."
 msgstr "This flag can never be offered in Labs (payments, billing, data residency, secrets, accounts and modules are not self-service)."
 
@@ -5339,6 +5339,10 @@ msgstr "This order is changing right now. Refresh and try again."
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:64
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
+
+#: app/components/admin/feature-definitions.tsx:110
+msgid "This preview ended: offer it again when saving"
+msgstr "This preview ended: offer it again when saving"
 
 #: ../../packages/marketing/src/components/email/email-templates.tsx:260
 msgid "This replaces the blocks you have now with a copy of the template."
@@ -5402,7 +5406,7 @@ msgstr ""
 msgid "Token URL"
 msgstr ""
 
-#: app/components/admin/feature-definitions.tsx:359
+#: app/components/admin/feature-definitions.tsx:365
 msgid "Told {toldCount} organization(s). {waitingCount} still waiting for it to open."
 msgstr "Told {toldCount} organization(s). {waitingCount} still waiting for it to open."
 
@@ -5876,7 +5880,7 @@ msgstr "When"
 msgid "Where applicants found the job."
 msgstr "Where applicants found the job."
 
-#: app/components/admin/feature-definitions.tsx:137
+#: app/components/admin/feature-definitions.tsx:143
 msgid "Where it appears (for example staff/schedule)"
 msgstr "Where it appears (for example staff/schedule)"
 
@@ -5888,7 +5892,7 @@ msgstr "Who has not accepted"
 msgid "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
 msgstr "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
 
-#: app/components/admin/feature-definitions.tsx:108
+#: app/components/admin/feature-definitions.tsx:114
 msgid "Who switches it"
 msgstr "Who switches it"
 
@@ -5904,7 +5908,7 @@ msgstr "Wholesale"
 msgid "Wholesale price rose past the drift limit"
 msgstr "Wholesale price rose past the drift limit"
 
-#: app/components/admin/feature-definitions.tsx:163
+#: app/components/admin/feature-definitions.tsx:169
 msgid "Why it is not open"
 msgstr "Why it is not open"
 
@@ -5918,7 +5922,7 @@ msgstr "Width"
 msgid "Window sticker"
 msgstr "Window sticker"
 
-#: app/components/admin/feature-definitions.tsx:264
+#: app/components/admin/feature-definitions.tsx:270
 msgid "Withdraw this preview"
 msgstr "Withdraw this preview"
 

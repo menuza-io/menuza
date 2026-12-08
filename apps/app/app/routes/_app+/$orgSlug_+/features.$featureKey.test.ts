@@ -134,6 +134,12 @@ describe('feature request page (#323)', () => {
 		const refused = (await action(
 			args(organization.slug, otherCookie, KEY, form('withdraw')),
 		)) as any
+		// The page only offers Withdraw to the asker and to people who manage settings.
+		const asView = async (cookie: string) =>
+			((await loader(args(organization.slug, cookie, KEY))) as any).view
+		expect((await asView(askerCookie)).canWithdraw).toBe(true)
+		expect((await asView(otherCookie)).canWithdraw).toBe(false)
+		expect((await asView(ownerCookie)).canWithdraw).toBe(true)
 		expect(refused.init?.status).toBe(403)
 		expect(await requests(organization.id)).toHaveLength(1)
 		await action(args(organization.slug, ownerCookie, KEY, form('withdraw')))

@@ -248,4 +248,16 @@ describe('adoption and withdrawal (#322)', () => {
 		})
 		expect(definition!.labsWithdrawnAt).not.toBeNull()
 	})
+
+	it('saving a withdrawn preview keeps it ended unless it is offered again', async () => {
+		await saveDefinition({ ...base, labs: true })
+		await withdrawPreview(KEY, 'We ended it.')
+		await saveDefinition({ ...base, labs: true, description: 'New text' })
+		let [definition] = (await listDefinitions()).filter((d) => d.key === KEY)
+		expect(definition!.labsWithdrawnAt).not.toBeNull()
+		await saveDefinition({ ...base, labs: true, reoffer: true })
+		;[definition] = (await listDefinitions()).filter((d) => d.key === KEY)
+		expect(definition!.labsWithdrawnAt).toBeNull()
+		expect(definition!.labsWithdrawnNotice).toBeNull()
+	})
 })

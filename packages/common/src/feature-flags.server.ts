@@ -27,6 +27,11 @@ export async function getFeatureFlag(
 		return stored?.value ?? null
 	}
 	if (isModuleOverride(stored)) return stored!.value
-	const resolved = await resolveModuleFlag(key, organizationId)
+	const resolved = await resolveModuleFlag(
+		key,
+		organizationId,
+		new Date(),
+		userId,
+	)
 	return resolved ?? stored?.value ?? null
 }

@@ -37,6 +37,8 @@ export type FeaturePageView = {
 	previewKind: PreviewKind | null
 	requested: boolean
 	requestedAt: string | null
+	/** Only the member who asked, or someone who manages settings, can withdraw. */
+	canWithdraw: boolean
 }
 
 type OrganizationFacts = { id: string; dataRegion: string }
@@ -68,11 +70,15 @@ export async function loadFeaturePage({
 	featureKey,
 	plans,
 	currentSlug,
+	viewerId = null,
+	viewerCanManage = false,
 }: {
 	organization: OrganizationFacts
 	featureKey: string
 	plans: readonly PlanModuleSet[] | null
 	currentSlug: PlanSlug | null
+	viewerId?: string | null
+	viewerCanManage?: boolean
 }): Promise<FeaturePageView | null> {
 	const definition = await definitionFor(featureKey)
 	if (!definition) return null
@@ -86,7 +92,10 @@ export async function loadFeaturePage({
 		return null
 	}
 	const [request] = await db
-		.select({ createdAt: FeatureRequest.createdAt })
+		.select({
+			createdAt: FeatureRequest.createdAt,
+			userId: FeatureRequest.userId,
+		})
 		.from(FeatureRequest)
 		.where(
 			and(
@@ -119,6 +128,9 @@ export async function loadFeaturePage({
 				: null,
 		requested: Boolean(request),
 		requestedAt: request?.createdAt.toISOString() ?? null,
+		canWithdraw:
+			Boolean(request) &&
+			(viewerCanManage || (viewerId !== null && request!.userId === viewerId)),
 	}
 }
 

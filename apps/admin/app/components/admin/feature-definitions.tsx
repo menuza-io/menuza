@@ -104,6 +104,12 @@ function DefinitionForm({ definition }: { definition?: Definition }) {
 					/>
 					<Trans>Offer this flag in Labs</Trans>
 				</label>
+				{definition?.labsWithdrawnAt ? (
+					<label className="flex items-center gap-2 text-sm">
+						<input type="checkbox" name="reoffer" />
+						<Trans>This preview ended: offer it again when saving</Trans>
+					</label>
+				) : null}
 				<label className="flex items-center gap-2 text-sm">
 					<Trans>Who switches it</Trans>
 					<select

@@ -53,18 +53,20 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 	const currentSlug: PlanSlug | null = org
 		? effectivePlanFor(org).planSlug
 		: null
-	const view = await loadFeaturePage({
-		organization,
-		featureKey: params.featureKey ?? '',
-		plans,
-		currentSlug,
-	})
-	if (!view) throw new Response('Not Found', { status: 404 })
 	const canManageBilling = await userHasOrganizationPermission(
 		userId,
 		organization.id,
 		ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
 	)
+	const view = await loadFeaturePage({
+		organization,
+		featureKey: params.featureKey ?? '',
+		plans,
+		currentSlug,
+		viewerId: userId,
+		viewerCanManage: canManageBilling,
+	})
+	if (!view) throw new Response('Not Found', { status: 404 })
 	return { orgSlug: organization.slug, view, canManageBilling }
 }
 
@@ -170,9 +172,11 @@ export default function FeatureRequestPage() {
 									turn it on.
 								</Trans>
 							</p>
-							<Button type="submit" variant="outline" size="sm">
-								<Trans>Withdraw my request</Trans>
-							</Button>
+							{view.canWithdraw ? (
+								<Button type="submit" variant="outline" size="sm">
+									<Trans>Withdraw my request</Trans>
+								</Button>
+							) : null}
 						</Form>
 					) : (
 						<Form method="post">

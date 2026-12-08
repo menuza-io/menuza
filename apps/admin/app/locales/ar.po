@@ -55,7 +55,7 @@ msgstr "{activeCount} نشط"
 msgid "{activeSessions} active sessions"
 msgstr "{activeSessions} جلسات نشطة"
 
-#: app/components/admin/feature-definitions.tsx:325
+#: app/components/admin/feature-definitions.tsx:331
 msgid "{asked} asked"
 msgstr "{asked} طلبوا"
 
@@ -100,7 +100,7 @@ msgstr "تتم إزالة {fileName} من موقع {organizationName} فورًا
 msgid "{numberCount} numbers"
 msgstr "{numberCount} أرقام"
 
-#: app/components/admin/feature-definitions.tsx:395
+#: app/components/admin/feature-definitions.tsx:401
 msgid "{organizationCount} organization(s)"
 msgstr "{organizationCount} من المؤسسات"
 
@@ -120,7 +120,7 @@ msgstr "{selectedCount} محدد"
 msgid "{status}"
 msgstr "{status}"
 
-#: app/components/admin/feature-definitions.tsx:337
+#: app/components/admin/feature-definitions.tsx:343
 msgid "{told} told"
 msgstr "{told} تم إبلاغهم"
 
@@ -389,7 +389,7 @@ msgstr "إضافة {label}"
 msgid "Add a block to see your email come to life."
 msgstr "أضف كتلة لترى بريدك الإلكتروني يتشكّل."
 
-#: app/components/admin/feature-definitions.tsx:412
+#: app/components/admin/feature-definitions.tsx:418
 msgid "Add a flag"
 msgstr "إضافة علامة"
 
@@ -605,7 +605,7 @@ msgstr "يرد على المكالمات"
 msgid "any - Any resources"
 msgstr "أي - أي موارد"
 
-#: app/components/admin/feature-definitions.tsx:117
+#: app/components/admin/feature-definitions.tsx:123
 msgid "Any member (just them)"
 msgstr "أي عضو (لنفسه فقط)"
 
@@ -1039,7 +1039,7 @@ msgstr "التحقق من الرمز"
 msgid "Check out our new summer menu"
 msgstr "اطّلع على قائمة الصيف الجديدة"
 
-#: app/components/admin/feature-definitions.tsx:206
+#: app/components/admin/feature-definitions.tsx:212
 msgid "Check the fields and try again."
 msgstr "تحقق من الحقول وحاول مرة أخرى."
 
@@ -1498,7 +1498,7 @@ msgstr "حذف الدور"
 msgid "Delivered"
 msgstr "تم التسليم"
 
-#: app/components/admin/feature-definitions.tsx:302
+#: app/components/admin/feature-definitions.tsx:308
 msgid "Demand"
 msgstr "الطلب"
 
@@ -2006,7 +2006,7 @@ msgstr "الميزة: {selectedEntity}"
 msgid "Feedback"
 msgstr "التعليقات"
 
-#: app/components/admin/feature-definitions.tsx:141
+#: app/components/admin/feature-definitions.tsx:147
 msgid "Feedback link (https)"
 msgstr "رابط الملاحظات (https)"
 
@@ -2489,15 +2489,15 @@ msgstr "نسبة تكلفة العمالة حسب اليوم"
 msgid "Labor cost percent by workplace"
 msgstr "نسبة تكلفة العمالة حسب مكان العمل"
 
-#: app/components/admin/feature-definitions.tsx:237
+#: app/components/admin/feature-definitions.tsx:243
 msgid "Labs"
 msgstr "المختبر"
 
-#: app/components/admin/feature-definitions.tsx:374
+#: app/components/admin/feature-definitions.tsx:380
 msgid "Labs adoption"
 msgstr "اعتماد المختبر"
 
-#: app/components/admin/feature-definitions.tsx:235
+#: app/components/admin/feature-definitions.tsx:241
 msgid "Labs: ended"
 msgstr "المختبر: انتهى"
 
@@ -2779,7 +2779,7 @@ msgstr "دقائق"
 msgid "Modify the override value."
 msgstr "تعديل قيمة التجاوز."
 
-#: app/components/admin/feature-definitions.tsx:183
+#: app/components/admin/feature-definitions.tsx:189
 msgid "Module (when the plan is the reason)"
 msgstr "الوحدة (عندما تكون الخطة هي السبب)"
 
@@ -3006,7 +3006,7 @@ msgstr "لا توجد مؤسسات مطابقة"
 msgid "No organizations yet"
 msgstr "لا توجد مؤسسات بعد"
 
-#: app/components/admin/feature-definitions.tsx:380
+#: app/components/admin/feature-definitions.tsx:386
 msgid "No preview is offered in Labs."
 msgstr "لا توجد معاينة متاحة في المختبر."
 
@@ -3079,7 +3079,7 @@ msgstr "لا يوجد مستخدمون بعد"
 msgid "No waitlist entries found"
 msgstr "لم يتم العثور على إدخالات قائمة الانتظار"
 
-#: app/components/admin/feature-definitions.tsx:308
+#: app/components/admin/feature-definitions.tsx:314
 msgid "Nobody has asked for a feature yet."
 msgstr "لم يطلب أحد ميزة بعد."
 
@@ -3111,11 +3111,11 @@ msgstr "غير مقبولة: {missingKey} الإصدار {missingVersion}"
 msgid "Not in the plan"
 msgstr "ليس في الخطة"
 
-#: app/components/admin/feature-definitions.tsx:170
+#: app/components/admin/feature-definitions.tsx:176
 msgid "Not in the region yet"
 msgstr "غير متاح في المنطقة بعد"
 
-#: app/components/admin/feature-definitions.tsx:171
+#: app/components/admin/feature-definitions.tsx:177
 msgid "Not on the plan"
 msgstr "ليس في الخطة"
 
@@ -3147,7 +3147,7 @@ msgstr "لا شيء معطّل، لكن قد ترغب في مراجعة هذا �
 msgid "Nothing to show for these filters."
 msgstr "لا شيء لعرضه بهذه المرشحات."
 
-#: app/components/admin/feature-definitions.tsx:348
+#: app/components/admin/feature-definitions.tsx:354
 msgid "Notify requesters"
 msgstr "إبلاغ الطالبين"
 
@@ -3172,7 +3172,7 @@ msgstr "إعداد OAuth2"
 msgid "Off"
 msgstr "متوقف"
 
-#: app/components/admin/feature-definitions.tsx:295
+#: app/components/admin/feature-definitions.tsx:301
 msgid "Offer a flag in Labs, or show a \"tell me when it's ready\" page for a feature that is not open yet."
 msgstr "اعرض علامة في المختبر، أو اعرض صفحة \"أخبروني عندما يصبح جاهزًا\" لميزة لم تُفتح بعد."
 
@@ -3381,7 +3381,7 @@ msgstr "own - موارد المستخدم الخاصة"
 msgid "Owner"
 msgstr "المالك"
 
-#: app/components/admin/feature-definitions.tsx:115
+#: app/components/admin/feature-definitions.tsx:121
 msgid "Owner or admin (whole restaurant)"
 msgstr "المالك أو المسؤول (المطعم كله)"
 
@@ -3580,7 +3580,7 @@ msgstr "انتهت الخطة: للقراءة حتى التاريخ"
 msgid "Plan Name"
 msgstr "اسم الخطة"
 
-#: app/components/admin/feature-definitions.tsx:121
+#: app/components/admin/feature-definitions.tsx:127
 msgid "Plans (none: everyone)"
 msgstr "الخطط (بلا تحديد: الجميع)"
 
@@ -3630,12 +3630,12 @@ msgstr "النقاط المُضافة"
 msgid "Poster"
 msgstr "ملصق"
 
-#: app/components/admin/feature-definitions.tsx:187
+#: app/components/admin/feature-definitions.tsx:193
 msgid "Preview picture"
 msgstr "صورة المعاينة"
 
 #: app/components/admin-sidebar.tsx:159
-#: app/components/admin/feature-definitions.tsx:293
+#: app/components/admin/feature-definitions.tsx:299
 msgid "Previews and requests"
 msgstr "المعاينات والطلبات"
 
@@ -3931,7 +3931,7 @@ msgstr "استرده أحد المسؤولين"
 msgid "Refuse sign-in unless the identity provider marks the email as verified (email_verified). Some providers, such as Microsoft Entra ID, do not send it."
 msgstr "رفض تسجيل الدخول ما لم يحدد موفّر الهوية أن البريد الإلكتروني موثّق (email_verified). بعض الموفّرين، مثل Microsoft Entra ID، لا يرسلونه."
 
-#: app/components/admin/feature-definitions.tsx:129
+#: app/components/admin/feature-definitions.tsx:135
 msgid "Regions (none: everyone)"
 msgstr "المناطق (بلا تحديد: الجميع)"
 
@@ -3965,7 +3965,7 @@ msgstr "إزالة الخط {fileName} من {organizationName}"
 msgid "Remove Override"
 msgstr "إزالة التجاوز"
 
-#: app/components/admin/feature-definitions.tsx:272
+#: app/components/admin/feature-definitions.tsx:278
 msgid "Remove the markers"
 msgstr "إزالة العلامات"
 
@@ -4011,8 +4011,8 @@ msgstr "البحث عن طلب"
 msgid "Request lookup results"
 msgstr "نتائج البحث عن الطلب"
 
-#: app/components/admin/feature-definitions.tsx:150
-#: app/components/admin/feature-definitions.tsx:243
+#: app/components/admin/feature-definitions.tsx:156
+#: app/components/admin/feature-definitions.tsx:249
 msgid "Request page"
 msgstr "صفحة الطلب"
 
@@ -4296,7 +4296,7 @@ msgstr "المبيعات لكل ساعة عمل"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:179
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:347
-#: app/components/admin/feature-definitions.tsx:196
+#: app/components/admin/feature-definitions.tsx:202
 #: app/routes/_admin+/app-versions.tsx:122
 #: app/routes/_admin+/print-shop.tsx:330
 msgid "Save"
@@ -4627,11 +4627,11 @@ msgstr "تؤدي فترات الاحتفاظ الأقصر إلى حذف الرس
 msgid "Show"
 msgstr "عرض"
 
-#: app/components/admin/feature-definitions.tsx:158
+#: app/components/admin/feature-definitions.tsx:164
 msgid "Show a \"tell me when it's ready\" page when it is not open"
 msgstr "اعرض صفحة \"أخبروني عندما يصبح جاهزًا\" عندما لا تكون الميزة مفتوحة"
 
-#: app/components/admin/feature-definitions.tsx:175
+#: app/components/admin/feature-definitions.tsx:181
 msgid "Show only in regions (none: all)"
 msgstr "اعرض في مناطق محددة فقط (بلا تحديد: الكل)"
 
@@ -4854,7 +4854,7 @@ msgstr "الحالة:"
 msgid "steps"
 msgstr "خطوات"
 
-#: app/components/admin/feature-definitions.tsx:169
+#: app/components/admin/feature-definitions.tsx:175
 msgid "Still rolling out"
 msgstr "ما زال قيد الإطلاق"
 
@@ -5110,7 +5110,7 @@ msgstr "طلب {organization} بقيمة {amount} المقدَّم في {placed}
 msgid "The admin page you're looking for doesn't exist."
 msgstr "صفحة المدير التي تبحث عنها غير موجودة."
 
-#: app/components/admin/feature-definitions.tsx:364
+#: app/components/admin/feature-definitions.tsx:370
 msgid "The App could not be reached. Nobody was told."
 msgstr "تعذّر الوصول إلى التطبيق. لم يُبلَّغ أحد."
 
@@ -5304,7 +5304,7 @@ msgstr "هذا الزر بلا رابط."
 msgid "This coupon block needs a coupon. Choose one, or remove the block."
 msgstr "تحتاج كتلة القسيمة هذه إلى قسيمة. اختر واحدة أو أزل الكتلة."
 
-#: app/components/admin/feature-definitions.tsx:201
+#: app/components/admin/feature-definitions.tsx:207
 msgid "This flag can never be offered in Labs (payments, billing, data residency, secrets, accounts and modules are not self-service)."
 msgstr "لا يمكن عرض هذه العلامة في المختبر أبدًا (المدفوعات والفوترة وإقامة البيانات والأسرار والحسابات والوحدات ليست للخدمة الذاتية)."
 
@@ -5339,6 +5339,10 @@ msgstr "يجري تغيير هذا الطلب الآن. حدّث الصفحة و
 #: app/routes/_admin+/organizations+/$organizationId_+/chat-retention.tsx:64
 msgid "This policy applies to all channels, direct messages, and group chats in this organization. Only platform admins can change it."
 msgstr "تنطبق هذه السياسة على جميع القنوات والرسائل المباشرة والمحادثات الجماعية في هذه المؤسسة. يمكن لمسؤولي المنصة فقط تغييرها."
+
+#: app/components/admin/feature-definitions.tsx:110
+msgid "This preview ended: offer it again when saving"
+msgstr "انتهت هذه المعاينة: اعرضها من جديد عند الحفظ"
 
 #: ../../packages/marketing/src/components/email/email-templates.tsx:260
 msgid "This replaces the blocks you have now with a copy of the template."
@@ -5402,7 +5406,7 @@ msgstr "تبديل المظهر"
 msgid "Token URL"
 msgstr "رابط الرمز"
 
-#: app/components/admin/feature-definitions.tsx:359
+#: app/components/admin/feature-definitions.tsx:365
 msgid "Told {toldCount} organization(s). {waitingCount} still waiting for it to open."
 msgstr "تم إبلاغ {toldCount} من المؤسسات. {waitingCount} ما زالت تنتظر فتحها."
 
@@ -5876,7 +5880,7 @@ msgstr "الموعد"
 msgid "Where applicants found the job."
 msgstr "أين عثر المتقدمون على الوظيفة."
 
-#: app/components/admin/feature-definitions.tsx:137
+#: app/components/admin/feature-definitions.tsx:143
 msgid "Where it appears (for example staff/schedule)"
 msgstr "مكان ظهوره (مثل staff/schedule)"
 
@@ -5888,7 +5892,7 @@ msgstr "من لم يقبل"
 msgid "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
 msgstr "من يتولى هذا المطعم. يرى المطعم الاسم الأول فقط، وتذهب الطلبات الجديدة إلى جهة الدعم أولًا. التعيين لا يمنح صلاحيات إضافية."
 
-#: app/components/admin/feature-definitions.tsx:108
+#: app/components/admin/feature-definitions.tsx:114
 msgid "Who switches it"
 msgstr "من يشغّله"
 
@@ -5904,7 +5908,7 @@ msgstr "سعر الجملة"
 msgid "Wholesale price rose past the drift limit"
 msgstr "ارتفع سعر الجملة فوق حد التغيّر"
 
-#: app/components/admin/feature-definitions.tsx:163
+#: app/components/admin/feature-definitions.tsx:169
 msgid "Why it is not open"
 msgstr "سبب عدم فتحه"
 
@@ -5918,7 +5922,7 @@ msgstr "العرض"
 msgid "Window sticker"
 msgstr "ملصق نافذة"
 
-#: app/components/admin/feature-definitions.tsx:264
+#: app/components/admin/feature-definitions.tsx:270
 msgid "Withdraw this preview"
 msgstr "سحب هذه المعاينة"
 

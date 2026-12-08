@@ -222,6 +222,37 @@ describe('module resolution through getFeatureFlag (#127)', () => {
 		).toBeNull()
 	})
 
+	it('a master forced off for one user turns its sub-features off for that user only', async () => {
+		const org = await makeOrg({
+			planName: 'Plus',
+			planModules: ['staffing'],
+			subscribed: true,
+			subscriptionStatus: 'active',
+		})
+		await setRow(org.id, 'staffing.enabled', { enabled: true })
+		await setRow(org.id, 'staffing.timeclock', { enabled: true })
+		const blocked = await createTestUser()
+		const other = await createTestUser()
+		await db.insert(ConfigFlag).values({
+			key: 'staffing.enabled',
+			value: false,
+			level: 'user',
+			userId: blocked.id,
+		})
+		expect(
+			await getFeatureFlag('staffing.timeclock', {
+				organizationId: org.id,
+				userId: blocked.id,
+			}),
+		).not.toBe(true)
+		expect(
+			await getFeatureFlag('staffing.timeclock', {
+				organizationId: org.id,
+				userId: other.id,
+			}),
+		).toBe(true)
+	})
+
 	it('an Admin override on a sub-feature is returned as set', async () => {
 		const org = await makeOrg()
 		await setOverride(org.id, 'staffing.hiring', true)

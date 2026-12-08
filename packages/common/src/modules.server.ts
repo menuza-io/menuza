@@ -154,10 +154,12 @@ async function resolveMasterWith(
 	organizationId: string,
 	context: ModuleContext,
 	now: Date,
+	userId?: string,
 ): Promise<ModuleResolution> {
 	const definition = getModuleDefinition(moduleKey)
 	const override = await getModuleOverride(definition.masterFlag, {
 		organizationId,
+		userId,
 	})
 	return resolveModule({
 		override,
@@ -171,12 +173,15 @@ async function resolveMasterWith(
  * The value `getFeatureFlag` returns for a module flag that has no row of its
  * own: `true` while the organization's switch counts (the plan includes the
  * module, or it is still readable after a downgrade), `null` otherwise. A
- * sub-feature also needs its master to be in use.
+ * sub-feature also needs its master to be in use. When a user is given, an
+ * Admin override of the master set for that user counts too, so a master forced
+ * off for a person also turns its sub-features off for them.
  */
 export async function resolveModuleFlag(
 	flagKey: string,
 	organizationId: string,
 	now: Date = new Date(),
+	userId?: string,
 ): Promise<true | null> {
 	const info = moduleForFlag(flagKey)
 	if (!info) return null
@@ -186,6 +191,7 @@ export async function resolveModuleFlag(
 		organizationId,
 		context,
 		now,
+		userId,
 	)
 	if (info.master) return isModuleInUse(master) ? true : null
 	if (!isModuleInUse(master)) return null

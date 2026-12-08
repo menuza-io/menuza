@@ -54,6 +54,7 @@ export async function action({ request }: ActionFunctionArgs) {
 			description: form.get('description') ?? '',
 			unfinished: form.get('unfinished') ?? '',
 			labs: form.get('labs') === 'on',
+			reoffer: form.get('reoffer') === 'on',
 			labsScope: form.get('labsScope') ?? 'organization',
 			labsPlans: listField(form, 'labsPlans'),
 			labsRegions: listField(form, 'labsRegions'),

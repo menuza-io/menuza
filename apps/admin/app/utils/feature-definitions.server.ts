@@ -43,6 +43,8 @@ export const definitionSchema = z.object({
 	description: z.string().trim().max(400).default(''),
 	unfinished: z.string().trim().max(400).default(''),
 	labs: z.boolean().default(false),
+	/** Offer an ended preview again: clears the withdrawal and its note. */
+	reoffer: z.boolean().default(false),
 	labsScope: z.string().default('organization'),
 	labsPlans: z.array(z.string()).default([]),
 	labsRegions: z.array(z.string()).default([]),
@@ -122,7 +124,13 @@ export async function saveDefinition(
 		.values(values)
 		.onConflictDoUpdate({
 			target: FeatureDefinition.key,
-			set: { ...update, updatedAt: new Date() },
+			set: {
+				...update,
+				...(input.labs && input.reoffer
+					? { labsWithdrawnAt: null, labsWithdrawnNotice: null }
+					: {}),
+				updatedAt: new Date(),
+			},
 		})
 	return { ok: true }
 }

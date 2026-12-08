@@ -3618,7 +3618,7 @@ msgid "Ask an owner to upgrade"
 msgstr "Ask an owner to upgrade"
 
 #: app/components/modules/upgrade-sheet.tsx:85
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:161
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:163
 msgid "Ask an owner to upgrade."
 msgstr "Ask an owner to upgrade."
 
@@ -6001,7 +6001,7 @@ msgid "Columns"
 msgstr ""
 
 #: app/components/modules/module-locks.tsx:84
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:122
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:124
 msgid "Coming soon"
 msgstr "Coming soon"
 
@@ -15441,7 +15441,7 @@ msgstr "Not given"
 msgid "Not in your plan"
 msgstr "Not in your plan"
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:118
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:120
 msgid "Not in your region yet"
 msgstr "Not in your region yet"
 
@@ -15464,7 +15464,7 @@ msgid "Not now"
 msgstr "Not now"
 
 #: app/components/modules/module-locks.tsx:60
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:120
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:122
 msgid "Not on your plan"
 msgstr "Not on your plan"
 
@@ -23249,7 +23249,7 @@ msgstr "Tell managers when someone has not clocked in"
 msgid "Tell me more"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:181
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:185
 msgid "Tell me when it's ready"
 msgstr "Tell me when it's ready"
 
@@ -23518,7 +23518,7 @@ msgstr ""
 msgid "Thanks them and says you may get in touch if something suitable opens up."
 msgstr "Thanks them and says you may get in touch if something suitable opens up."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:168
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:170
 msgid "Thanks. We will email you when it is ready. Asking does not turn it on."
 msgstr "Thanks. We will email you when it is ready. Asking does not turn it on."
 
@@ -25293,7 +25293,7 @@ msgstr "This is a report to help you divide tips. It does not pay anyone, and wh
 msgid "This is not available for your account yet."
 msgstr "This is not available for your account yet."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:131
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:133
 msgid "This is not available in your data region yet. Tell us you want it and we will email you when it opens."
 msgstr "This is not available in your data region yet. Tell us you want it and we will email you when it opens."
 
@@ -25301,11 +25301,11 @@ msgstr "This is not available in your data region yet. Tell us you want it and w
 msgid "This is not available on this tablet."
 msgstr "This is not available on this tablet."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:136
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:138
 msgid "This is not included in your plan."
 msgstr "This is not included in your plan."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:138
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:140
 msgid "This is still rolling out. Tell us you want it and we will email you when it is ready for your restaurant."
 msgstr "This is still rolling out. Tell us you want it and we will email you when it is ready for your restaurant."
 
@@ -27092,7 +27092,7 @@ msgid "Upgrade to {planName}"
 msgstr "Upgrade to {planName}"
 
 #: app/components/modules/module-card.tsx:131
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:154
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:156
 msgid "Upgrade to {upgradeName}"
 msgstr "Upgrade to {upgradeName}"
 
@@ -28915,7 +28915,7 @@ msgstr "With one of these answers"
 msgid "Withdraw it on the billing page if you want to send a new one."
 msgstr "Withdraw it on the billing page if you want to send a new one."
 
-#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:174
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:177
 msgid "Withdraw my request"
 msgstr "Withdraw my request"
 
