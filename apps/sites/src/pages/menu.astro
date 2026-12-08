@@ -26,6 +26,7 @@ import TableTab from '~/components/ordering/TableTab.astro'
 import { buildFavoritesLabels } from '~/lib/guest-account-labels'
 import { resolveMediaUrl, siteContainer } from '~/lib/media'
 import { formatOrderingResume, summarizeHours } from '~/lib/menu-hours'
+import { formatResumeDate, seasonClosureView } from '~/lib/season-closure'
 import {
 	buildGroupOrderLabels,
 	buildOrderDetailsLabels,
@@ -173,7 +174,19 @@ const pausedReason = resumesAt
 const pausedStatus = resumesAt
 	? translate(i18n, msg`Ordering paused · back {time}`, { time: resumesAt })
 	: i18n._(msg`Ordering paused`)
-const statusText = availability.paused
+// A season pause (#128): the location is closed for the season and says when it
+// is back. It offers no ordering at all, so this wins over a short pause.
+const season = seasonClosureView(activeLocation)
+const seasonText = season
+	? season.resumesOn
+		? translate(i18n, msg`Closed for the season, back on {date}`, {
+				date: formatResumeDate(season.resumesOn, requestedLocale),
+			})
+		: i18n._(msg`Closed for the season`)
+	: undefined
+const statusText = seasonText
+	? seasonText
+	: availability.paused
 	? pausedStatus
 	: availability.isOpen
 	? hours.closesAt
@@ -182,7 +195,7 @@ const statusText = availability.paused
 	: hours.opensAt
 		? closedOpens
 		: closedLabel
-const closedReason = availability.paused ? pausedReason : scheduleClosedReason
+const closedReason = seasonText ?? (availability.paused ? pausedReason : scheduleClosedReason)
 const pickupLabel = i18n._(msg`Pickup`)
 const deliveryLabel = i18n._(msg`Delivery`)
 const fulfillmentLabel = i18n._(msg`Fulfillment`)

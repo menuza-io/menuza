@@ -63,6 +63,8 @@ export enum AuditAction {
 	LOCATION_ORDERING_PAUSED = 'location_ordering_paused',
 	LOCATION_ORDERING_RESUMED = 'location_ordering_resumed',
 	LOCATION_BUSY_MODE_CHANGED = 'location_busy_mode_changed',
+	LOCATION_SEASON_PAUSED = 'location_season_paused',
+	LOCATION_SEASON_RESUMED = 'location_season_resumed',
 	LOCATION_SLOT_LIMITS_RESET = 'location_slot_limits_reset',
 	LOCATION_SETTING_COPIED = 'location_setting_copied',
 	LOCATION_SETTING_CHANGED = 'location_setting_changed',

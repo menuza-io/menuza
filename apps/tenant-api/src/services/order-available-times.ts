@@ -42,6 +42,8 @@ export async function buildAvailableTimes(
 	const hours = buildOnlineHours({
 		timezone: location.timezone,
 		isActive: true,
+		// A season pause closes the dates in it (#128).
+		seasonClosure: location.seasonClosure,
 		storeHours: location.storeHours,
 		onlineHours: location.onlineHours,
 		specialHours: location.specialHours,

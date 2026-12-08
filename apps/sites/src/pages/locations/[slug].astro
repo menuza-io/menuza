@@ -22,6 +22,7 @@ import {
 } from '~/lib/org'
 import { locationRestaurantStructuredData } from '~/lib/restaurant-jsonld'
 import { formatAddress } from '~/lib/seo-files'
+import { formatResumeDate, seasonClosureView } from '~/lib/season-closure'
 import { translate } from '~/lib/translate'
 
 /**
@@ -93,8 +94,18 @@ const hours = location ? weeklyHoursRows(location, locale, closed) : []
 const directions = location ? directionsUrl(location.address) : null
 const cuisines = location ? location.cuisines.map((key) => cuisineLabel(key, locale)) : []
 const priceRange = location ? formatPriceRange(location.priceRange, currency) : ''
-const canOrder = Boolean(menuLocation && (menu?.menus?.length ?? 0) > 0)
-const canReserve = reservations?.online === true
+// Closed for the season (#128): say so and when it reopens, and offer neither
+// ordering nor booking while it lasts.
+const season = seasonClosureView(menuLocation)
+const seasonText = season
+	? season.resumesOn
+		? translate(i18n, msg`Closed for the season, back on {date}`, {
+				date: formatResumeDate(season.resumesOn, locale),
+			})
+		: i18n._(msg`Closed for the season`)
+	: ''
+const canOrder = !season && Boolean(menuLocation && (menu?.menus?.length ?? 0) > 0)
+const canReserve = !season && reservations?.online === true
 
 const popular = (() => {
 	if (!menuLocation || !menu) return []
@@ -184,6 +195,9 @@ const labels = {
 					</p>
 				) : null}
 				{address ? <p class="mt-2 text-base text-foreground" dir="auto">{address}</p> : null}
+				{seasonText ? (
+					<p class="mt-3 text-sm font-medium text-foreground" data-season-closed role="status" dir="auto">{seasonText}</p>
+				) : null}
 			</header>
 			<div class="mt-6 flex flex-wrap gap-3">
 				{canOrder || orderAnchor.external ? (

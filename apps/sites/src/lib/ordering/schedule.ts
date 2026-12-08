@@ -39,6 +39,8 @@ export type ScheduleLocation = {
 	onlineOrderingSettings?: unknown
 	slotLimitSettings?: unknown
 	isActive?: boolean | null
+	/** A season pause (#128): closed from `from` to `until` (local dates). */
+	seasonClosure?: { from: string; until: string | null } | null
 	prepTime?: number | null
 	scheduling?: unknown
 	/** Operator pause: no slots before it ends (none at all when open-ended). */
@@ -252,6 +254,8 @@ export function buildScheduleDays(
 	const hours = buildOnlineHours({
 		timezone,
 		isActive: location.isActive,
+		// A season pause closes the dates in it (#128).
+		seasonClosure: location.seasonClosure,
 		// `locationOpenIntervals` only runs when store hours exist; mirror online hours.
 		storeHours: location.storeHours ?? location.onlineHours,
 		onlineHours: location.onlineHours,

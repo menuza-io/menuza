@@ -13,6 +13,7 @@ import {
 } from '@repo/reservations'
 import { SignJWT } from 'jose'
 import { ENV } from 'varlock/env'
+import { grantsForModuleState } from '#app/utils/modules/guard.server.ts'
 import { resolveRegionalTenantApiUrls } from '#app/utils/tenant-api.server.ts'
 
 export type MintReservationsTokenInput = {
@@ -42,8 +43,19 @@ export type MintedReservationsToken = {
 }
 
 export async function mintReservationsToken(
-	input: MintReservationsTokenInput,
+	rawInput: MintReservationsTokenInput,
 ): Promise<MintedReservationsToken> {
+	// A module in its read-only window mints read grants only: the region trusts
+	// the grants in the token, so this is where the window is enforced for
+	// every caller (web, mobile, server-side).
+	const input = {
+		...rawInput,
+		grants: await grantsForModuleState(
+			rawInput.organizationId,
+			'reservations',
+			rawInput.grants,
+		),
+	}
 	const operatorSecret = input.secret ?? ENV.TENANT_OPERATOR_TOKEN
 	if (!operatorSecret || operatorSecret.length < 16) {
 		throw new Response(

@@ -75,6 +75,12 @@ export interface LocationOrderingAvailability {
 	paused?: { until: string | null; resumesAt: string | null }
 	/** Extra minutes busy mode adds to `estimatedPrepTime` right now. */
 	busyExtraPrepMinutes?: number
+	/**
+	 * Set while the location is closed for the season (#128): `resumesOn` is the
+	 * `YYYY-MM-DD` it reopens, null when it stays closed until someone resumes it.
+	 * Sites says "Closed for the season, back on <date>".
+	 */
+	seasonClosed?: { resumesOn: string | null }
 }
 
 /**
@@ -246,6 +252,8 @@ type ScheduleSource = {
 	storeHours?: WeeklySchedule | null
 	specialHours?: SpecialHour[] | null
 	isActive?: boolean | null
+	/** A season pause (#128): the location is closed from `from` to `until`. */
+	seasonClosure?: { from: string; until: string | null } | null
 	onlineOrderingSettings?: unknown
 	prayerPauseSettings?: unknown
 	prepSchedule?: unknown
@@ -259,6 +267,7 @@ function hoursForOrdering(location: ScheduleSource) {
 	return buildOnlineLocationHours({
 		timeZone: location.timezone || 'UTC',
 		isActive: location.isActive,
+		seasonClosure: location.seasonClosure,
 		storeHours: location.storeHours,
 		onlineHours: location.onlineHours,
 		specialHours: location.specialHours,
@@ -329,7 +338,11 @@ export function nextOrderingOpenAt(
 ): Date | null {
 	if (location.isActive === false) return null
 	const hours = hoursForOrdering(location)
-	if (!hasConfiguredHours(hours) && !(hours.specialHours?.length ?? 0)) {
+	if (
+		!hasConfiguredHours(hours) &&
+		!(hours.specialHours?.length ?? 0) &&
+		!hours.seasonClosure
+	) {
 		return from
 	}
 	const next = nextOpening(hours, from.getTime(), 'online')
@@ -423,7 +436,11 @@ export function isLocationOpenForOrdering(
 		location,
 		currentTime,
 	)
-	if (location.isActive === false || !isOrderingPaused(location, currentTime)) {
+	if (
+		location.isActive === false ||
+		result.seasonClosed ||
+		!isOrderingPaused(location, currentTime)
+	) {
 		return result
 	}
 	const timezone = location.timezone || 'UTC'
@@ -485,6 +502,7 @@ function scheduleAvailability(
 		{
 			timeZone: timezone,
 			isActive: location.isActive,
+			seasonClosure: location.seasonClosure,
 			storeHours: location.storeHours,
 			onlineHours: location.onlineHours,
 			specialHours: location.specialHours,
@@ -501,6 +519,18 @@ function scheduleAvailability(
 			isOpen: false,
 			status: 'closed',
 			reason: prayerReason,
+		}
+	}
+
+	if (!avail.open && avail.reason === 'season_closed') {
+		const resumesOn = location.seasonClosure?.until ?? null
+		return {
+			...baseResult,
+			isOpen: false,
+			status: 'closed',
+			reason: 'Closed for the season',
+			nextOpen: resumesOn ? `Back on ${resumesOn}` : undefined,
+			seasonClosed: { resumesOn },
 		}
 	}
 

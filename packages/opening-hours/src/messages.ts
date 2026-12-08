@@ -7,6 +7,7 @@ export const OPENING_HOURS_MESSAGE_KEYS = [
 	'opens_tomorrow',
 	'opens_on_date',
 	'closed_special',
+	'closed_season',
 	'closed_weekday',
 	'outside_online_hours',
 	'inactive',

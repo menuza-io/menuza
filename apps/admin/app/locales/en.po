@@ -82,6 +82,10 @@ msgstr ""
 msgid "{activeSessions} active sessions"
 msgstr "{activeSessions} active sessions"
 
+#: app/components/admin/feature-definitions.tsx:325
+msgid "{asked} asked"
+msgstr "{asked} asked"
+
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:58
 msgid "{count} guests in this audience would also get \"{name}\", which goes out {when}. They may get two messages close together."
 msgstr "{count} guests in this audience would also get \"{name}\", which goes out {when}. They may get two messages close together."
@@ -151,6 +155,10 @@ msgstr "{name}: the price changed."
 msgid "{numberCount} numbers"
 msgstr "{numberCount} numbers"
 
+#: app/components/admin/feature-definitions.tsx:395
+msgid "{organizationCount} organization(s)"
+msgstr "{organizationCount} organization(s)"
+
 #: app/components/admin-organizations-table.tsx:258
 msgid "{overdue, plural, one {# day overdue} other {# days overdue}}"
 msgstr "{overdue, plural, one {# day overdue} other {# days overdue}}"
@@ -174,6 +182,10 @@ msgstr ""
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:415
 msgid "{status}"
 msgstr ""
+
+#: app/components/admin/feature-definitions.tsx:337
+msgid "{told} told"
+msgstr "{told} told"
 
 #: app/routes/_admin+/waitlist.tsx:540
 msgid "{totalCount} entries"
@@ -505,6 +517,10 @@ msgstr "Add a block to see your email come to life."
 msgid "Add a dish"
 msgstr "Add a dish"
 
+#: app/components/admin/feature-definitions.tsx:412
+msgid "Add a flag"
+msgstr "Add a flag"
+
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:205
 msgid "Add a heading"
 msgstr "Add a heading"
@@ -592,8 +608,8 @@ msgstr "Add waitlist points"
 msgid "Address, phone and opening hours"
 msgstr "Address, phone and opening hours"
 
-#: app/components/admin-sidebar.tsx:215
-#: app/components/admin-sidebar.tsx:223
+#: app/components/admin-sidebar.tsx:221
+#: app/components/admin-sidebar.tsx:229
 #: app/components/sso-configuration-form.tsx:438
 #: app/components/sso-user-management.tsx:101
 #: app/routes/_admin+/roles+/$roleId.tsx:504
@@ -601,7 +617,7 @@ msgstr "Address, phone and opening hours"
 msgid "Admin"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:241
+#: app/components/admin-sidebar.tsx:247
 #: app/routes/_admin+/index.tsx:129
 msgid "Admin Dashboard"
 msgstr ""
@@ -779,6 +795,10 @@ msgstr "Answering"
 msgid "any - Any resources"
 msgstr ""
 
+#: app/components/admin/feature-definitions.tsx:117
+msgid "Any member (just them)"
+msgstr "Any member (just them)"
+
 #: app/routes/_admin+/feedback.tsx:132
 msgid "Anyone"
 msgstr "Anyone"
@@ -800,7 +820,7 @@ msgstr "App Store"
 msgid "App Store link"
 msgstr "App Store link"
 
-#: app/components/admin-sidebar.tsx:191
+#: app/components/admin-sidebar.tsx:197
 #: app/routes/_admin+/app-versions.tsx:137
 msgid "App versions"
 msgstr "App versions"
@@ -1296,7 +1316,7 @@ msgstr ""
 msgid "Cancel and downgrade requests"
 msgstr "Cancel and downgrade requests"
 
-#: app/components/admin-sidebar.tsx:185
+#: app/components/admin-sidebar.tsx:191
 msgid "Cancel requests"
 msgstr "Cancel requests"
 
@@ -1377,6 +1397,10 @@ msgstr "Check it still works"
 #: ../../packages/marketing/src/components/campaign-form.tsx:385
 msgid "Check out our new summer menu"
 msgstr ""
+
+#: app/components/admin/feature-definitions.tsx:206
+msgid "Check the fields and try again."
+msgstr "Check the fields and try again."
 
 #: app/routes/_admin+/print-shop.tsx:207
 #: app/routes/_admin+/print-shop.tsx:208
@@ -1838,7 +1862,7 @@ msgstr ""
 msgid "Customer app"
 msgstr "Customer app"
 
-#: app/components/admin-sidebar.tsx:173
+#: app/components/admin-sidebar.tsx:179
 #: app/routes/_admin+/customer-apps.tsx:258
 msgid "Customer apps"
 msgstr "Customer apps"
@@ -1984,6 +2008,10 @@ msgstr "Delete this app?"
 #: app/routes/_admin+/print-shop.tsx:67
 msgid "Delivered"
 msgstr "Delivered"
+
+#: app/components/admin/feature-definitions.tsx:302
+msgid "Demand"
+msgstr "Demand"
 
 #: ../../packages/marketing/src/components/ai/ai-draft-dialog.tsx:206
 msgid "Describe the email you want. You will review it before it fills your design. Nothing is sent."
@@ -2600,6 +2628,7 @@ msgstr "Fallback"
 msgid "False"
 msgstr "False"
 
+#: app/components/admin-modules-card.tsx:40
 #: app/components/admin/feature-flags.tsx:770
 msgid "Feature flags"
 msgstr "Feature flags"
@@ -2633,6 +2662,10 @@ msgstr ""
 #: app/routes/_admin+/feedback.tsx:82
 msgid "Feedback and support"
 msgstr "Feedback and support"
+
+#: app/components/admin/feature-definitions.tsx:141
+msgid "Feedback link (https)"
+msgstr "Feedback link (https)"
 
 #: app/routes/_admin+/assistant-feedback.tsx:180
 #: app/routes/_admin+/feedback.tsx:151
@@ -2700,6 +2733,10 @@ msgstr "Fix this before it goes out"
 msgid "Fix validation errors before publishing"
 msgstr ""
 
+#: app/components/admin/feature-definitions.tsx:71
+msgid "Flag key"
+msgstr "Flag key"
+
 #: app/components/admin/feature-flags.tsx:152
 msgid "Flag Key"
 msgstr ""
@@ -2729,7 +2766,7 @@ msgstr "Flyer"
 msgid "Font file"
 msgstr "Font file"
 
-#: app/components/admin-sidebar.tsx:197
+#: app/components/admin-sidebar.tsx:203
 #: app/routes/_admin+/font-licences.tsx:106
 msgid "Font licences"
 msgstr "Font licences"
@@ -3080,6 +3117,10 @@ msgstr ""
 msgid "In setup"
 msgstr "In setup"
 
+#: app/components/admin-modules-card.tsx:21
+msgid "In the plan, switched off"
+msgstr "In the plan, switched off"
+
 #: app/routes/_admin+/font-licences.tsx:178
 msgid "In use"
 msgstr "In use"
@@ -3292,6 +3333,18 @@ msgstr "Labor cost percent by day"
 msgid "Labor cost percent by workplace"
 msgstr "Labor cost percent by workplace"
 
+#: app/components/admin/feature-definitions.tsx:237
+msgid "Labs"
+msgstr "Labs"
+
+#: app/components/admin/feature-definitions.tsx:374
+msgid "Labs adoption"
+msgstr "Labs adoption"
+
+#: app/components/admin/feature-definitions.tsx:235
+msgid "Labs: ended"
+msgstr "Labs: ended"
+
 #: ../../packages/marketing/src/components/ai/ai-draft-dialog.tsx:274
 msgid "Language"
 msgstr "Language"
@@ -3395,7 +3448,7 @@ msgstr ""
 msgid "Left"
 msgstr "Left"
 
-#: app/components/admin-sidebar.tsx:179
+#: app/components/admin-sidebar.tsx:185
 #: app/routes/_admin+/legal-agreements.tsx:42
 msgid "Legal agreements"
 msgstr "Legal agreements"
@@ -3670,6 +3723,14 @@ msgstr ""
 msgid "Modify the override value."
 msgstr ""
 
+#: app/components/admin/feature-definitions.tsx:183
+msgid "Module (when the plan is the reason)"
+msgstr "Module (when the plan is the reason)"
+
+#: app/components/admin-modules-card.tsx:37
+msgid "Modules"
+msgstr "Modules"
+
 #: app/routes/_admin+/ip-addresses+/index.tsx:156
 msgid "Monitor and manage IP addresses accessing your website"
 msgstr ""
@@ -3923,6 +3984,10 @@ msgstr "No organizations match"
 msgid "No organizations yet"
 msgstr "No organizations yet"
 
+#: app/components/admin/feature-definitions.tsx:380
+msgid "No preview is offered in Labs."
+msgstr "No preview is offered in Labs."
+
 #: app/components/admin-user-detail.tsx:641
 msgid "No recent activity"
 msgstr ""
@@ -4024,6 +4089,10 @@ msgstr "No-shows & cancellations"
 msgid "Nobody"
 msgstr "Nobody"
 
+#: app/components/admin/feature-definitions.tsx:308
+msgid "Nobody has asked for a feature yet."
+msgstr "Nobody has asked for a feature yet."
+
 #: app/components/admin-contacts-card.tsx:65
 msgid "Nobody is assigned yet."
 msgstr "Nobody is assigned yet."
@@ -4064,6 +4133,14 @@ msgstr "Not checked"
 msgid "Not checked yet"
 msgstr "Not checked yet"
 
+#: app/components/admin-modules-card.tsx:20
+msgid "Not in the plan"
+msgstr "Not in the plan"
+
+#: app/components/admin/feature-definitions.tsx:170
+msgid "Not in the region yet"
+msgstr "Not in the region yet"
+
 #: app/routes/_admin+/customer-apps.tsx:354
 msgid "Not live"
 msgstr "Not live"
@@ -4071,6 +4148,10 @@ msgstr "Not live"
 #: app/routes/_admin+/customer-apps_.$appId.tsx:609
 msgid "Not live yet"
 msgstr "Not live yet"
+
+#: app/components/admin/feature-definitions.tsx:171
+msgid "Not on the plan"
+msgstr "Not on the plan"
 
 #: ../../packages/marketing/src/components/campaign-detail.tsx:77
 #: ../../packages/marketing/src/i18n/campaign-labels.ts:12
@@ -4126,6 +4207,10 @@ msgstr "Nothing to show for these filters."
 msgid "Notify guests who opted in to offers in the app"
 msgstr "Notify guests who opted in to offers in the app"
 
+#: app/components/admin/feature-definitions.tsx:348
+msgid "Notify requesters"
+msgstr "Notify requesters"
+
 #: app/components/admin/feature-flags.tsx:172
 #: app/routes/_admin+/phone-numbers.tsx:355
 msgid "Number"
@@ -4144,8 +4229,21 @@ msgid "OAuth2 Configuration"
 msgstr ""
 
 #: app/components/admin-launch-card.tsx:116
+#: app/components/admin-modules-card.tsx:26
 msgid "Off"
 msgstr "Off"
+
+#: app/components/admin/feature-definitions.tsx:295
+msgid "Offer a flag in Labs, or show a \"tell me when it's ready\" page for a feature that is not open yet."
+msgstr "Offer a flag in Labs, or show a \"tell me when it's ready\" page for a feature that is not open yet."
+
+#: app/components/admin/feature-definitions.tsx:97
+msgid "Offer in Labs"
+msgstr "Offer in Labs"
+
+#: app/components/admin/feature-definitions.tsx:105
+msgid "Offer this flag in Labs"
+msgstr "Offer this flag in Labs"
 
 #: app/routes/_admin+/app-versions.tsx:69
 msgid "Older builds are blocked until they update. Leave blank to block nothing."
@@ -4164,8 +4262,13 @@ msgid "Oldest Log"
 msgstr ""
 
 #: app/components/admin-launch-card.tsx:114
+#: app/components/admin-modules-card.tsx:24
 msgid "On"
 msgstr "On"
+
+#: app/components/admin-modules-card.tsx:47
+msgid "On a trial: every module of the trial plan can be used."
+msgstr "On a trial: every module of the trial plan can be used."
 
 #: app/routes/_admin+/print-shop.tsx:68
 msgid "On hold"
@@ -4451,6 +4554,10 @@ msgstr ""
 msgid "Owner"
 msgstr ""
 
+#: app/components/admin/feature-definitions.tsx:115
+msgid "Owner or admin (whole restaurant)"
+msgstr "Owner or admin (whole restaurant)"
+
 #: app/routes/_admin+/legal-agreements.tsx:138
 msgid "Owners"
 msgstr "Owners"
@@ -4667,9 +4774,21 @@ msgstr ""
 msgid "Plan"
 msgstr "Plan"
 
+#: app/components/admin-modules-card.tsx:18
+msgid "Plan and the restaurant's switch"
+msgstr "Plan and the restaurant's switch"
+
+#: app/components/admin-modules-card.tsx:19
+msgid "Plan ended: readable until the date"
+msgstr "Plan ended: readable until the date"
+
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:399
 msgid "Plan Name"
 msgstr ""
+
+#: app/components/admin/feature-definitions.tsx:121
+msgid "Plans (none: everyone)"
+msgstr "Plans (none: everyone)"
 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:491
 msgid "Platform"
@@ -4728,9 +4847,18 @@ msgstr "Poster"
 msgid "Prefix (optional)"
 msgstr "Prefix (optional)"
 
+#: app/components/admin/feature-definitions.tsx:187
+msgid "Preview picture"
+msgstr "Preview picture"
+
 #: app/components/admin-setup-reminder-card.tsx:137
 msgid "Preview reminder"
 msgstr "Preview reminder"
+
+#: app/components/admin-sidebar.tsx:167
+#: app/components/admin/feature-definitions.tsx:293
+msgid "Previews and requests"
+msgstr "Previews and requests"
 
 #: app/routes/_admin+/audit-logs.tsx:437
 #: app/routes/_admin+/gdpr-requests.tsx:716
@@ -4750,7 +4878,7 @@ msgstr "Prices at"
 msgid "Pricing rules"
 msgstr "Pricing rules"
 
-#: app/components/admin-sidebar.tsx:167
+#: app/components/admin-sidebar.tsx:173
 #: app/routes/_admin+/print-shop.tsx:771
 msgid "Print shop"
 msgstr "Print shop"
@@ -4946,6 +5074,10 @@ msgstr "Reached: clicked orders plus orders from guests who were sent a message 
 #: app/routes/_admin+/customer-apps_.$appId.tsx:586
 msgid "Read from the stores once a day. A store that cannot be reached keeps its last known state."
 msgstr "Read from the stores once a day. A store that cannot be reached keeps its last known state."
+
+#: app/components/admin-modules-card.tsx:25
+msgid "Read only"
+msgstr "Read only"
 
 #: app/components/privacy-banner.tsx:32
 msgid "Read our Cookie Policy"
@@ -5159,6 +5291,10 @@ msgstr "Refunded by an admin"
 msgid "Refuse sign-in unless the identity provider marks the email as verified (email_verified). Some providers, such as Microsoft Entra ID, do not send it."
 msgstr "Refuse sign-in unless the identity provider marks the email as verified (email_verified). Some providers, such as Microsoft Entra ID, do not send it."
 
+#: app/components/admin/feature-definitions.tsx:129
+msgid "Regions (none: everyone)"
+msgstr "Regions (none: everyone)"
+
 #: app/components/privacy-banner.tsx:48
 msgid "Reject"
 msgstr ""
@@ -5207,6 +5343,10 @@ msgstr "Remove font {fileName} from {organizationName}"
 #: app/components/admin/feature-flags.tsx:371
 msgid "Remove Override"
 msgstr ""
+
+#: app/components/admin/feature-definitions.tsx:272
+msgid "Remove the markers"
+msgstr "Remove the markers"
 
 #: app/routes/_admin+/font-licences.tsx:69
 msgid "Remove this font?"
@@ -5267,6 +5407,11 @@ msgstr "Request lookup"
 #: app/routes/_admin+/request-lookup.tsx:174
 msgid "Request lookup results"
 msgstr "Request lookup results"
+
+#: app/components/admin/feature-definitions.tsx:150
+#: app/components/admin/feature-definitions.tsx:243
+msgid "Request page"
+msgstr "Request page"
 
 #: app/routes/_admin+/gdpr-requests.tsx:406
 msgid "Request type"
@@ -5342,7 +5487,7 @@ msgstr "Reservation No-Show"
 msgid "Reservations"
 msgstr "Reservations"
 
-#: app/components/admin-sidebar.tsx:203
+#: app/components/admin-sidebar.tsx:209
 msgid "Reservations fees"
 msgstr "Reservations fees"
 
@@ -5658,6 +5803,7 @@ msgstr "Sales per labor hour"
 
 #: ../../packages/marketing/src/components/email/email-design-overlay.tsx:188
 #: ../../packages/marketing/src/components/email/merge-tag-field.tsx:350
+#: app/components/admin/feature-definitions.tsx:196
 #: app/routes/_admin+/app-versions.tsx:116
 #: app/routes/_admin+/customer-apps_.$appId.tsx:248
 #: app/routes/_admin+/print-shop.tsx:324
@@ -6012,6 +6158,18 @@ msgstr ""
 msgid "Set"
 msgstr ""
 
+#: app/components/admin-modules-card.tsx:71
+msgid "Set by Menuza: {setByMenuza}"
+msgstr "Set by Menuza: {setByMenuza}"
+
+#: app/components/admin-modules-card.tsx:17
+msgid "Set by Menuza: off"
+msgstr "Set by Menuza: off"
+
+#: app/components/admin-modules-card.tsx:16
+msgid "Set by Menuza: on"
+msgstr "Set by Menuza: on"
+
 #: app/components/admin-ban-user-dialog.tsx:128
 msgid "Set expiration date (optional)"
 msgstr ""
@@ -6054,9 +6212,17 @@ msgstr "Shorter retention periods permanently remove older messages on the next 
 msgid "Show"
 msgstr "Show"
 
+#: app/components/admin/feature-definitions.tsx:158
+msgid "Show a \"tell me when it's ready\" page when it is not open"
+msgstr "Show a \"tell me when it's ready\" page when it is not open"
+
 #: ../../packages/marketing/src/components/email/menu-item-inspector.tsx:271
 msgid "Show description"
 msgstr "Show description"
+
+#: app/components/admin/feature-definitions.tsx:175
+msgid "Show only in regions (none: all)"
+msgstr "Show only in regions (none: all)"
 
 #: ../../packages/marketing/src/components/email/menu-item-inspector.tsx:259
 msgid "Show price"
@@ -6323,6 +6489,10 @@ msgstr ""
 msgid "steps"
 msgstr ""
 
+#: app/components/admin/feature-definitions.tsx:169
+msgid "Still rolling out"
+msgstr "Still rolling out"
+
 #: app/components/impersonation-banner.tsx:57
 msgid "Stop Impersonation"
 msgstr ""
@@ -6495,7 +6665,7 @@ msgstr ""
 msgid "System Flags"
 msgstr ""
 
-#: app/components/admin-sidebar.tsx:244
+#: app/components/admin-sidebar.tsx:250
 msgid "System Management"
 msgstr ""
 
@@ -6675,6 +6845,10 @@ msgstr ""
 #: app/routes/_admin+/organizations+/$organizationId_+/text-sends.tsx:66
 msgid "The allowance comes back on {resets}."
 msgstr "The allowance comes back on {resets}."
+
+#: app/components/admin/feature-definitions.tsx:364
+msgid "The App could not be reached. Nobody was told."
+msgstr "The App could not be reached. Nobody was told."
 
 #: app/components/admin-setup-reminder-card.tsx:97
 msgid "The App could not be reached. Try again in a moment."
@@ -6998,6 +7172,10 @@ msgstr "This coupon block needs a coupon. Choose one under the message, or remov
 msgid "This dish block has no dish."
 msgstr "This dish block has no dish."
 
+#: app/components/admin/feature-definitions.tsx:201
+msgid "This flag can never be offered in Labs (payments, billing, data residency, secrets, accounts and modules are not self-service)."
+msgstr "This flag can never be offered in Labs (payments, billing, data residency, secrets, accounts and modules are not self-service)."
+
 #: ../../packages/marketing/src/components/broadcast-check-dialog.tsx:26
 msgid "This image block has no picture."
 msgstr "This image block has no picture."
@@ -7127,6 +7305,7 @@ msgid "Tips on online orders that count toward sales, by business day. How a poo
 msgstr "Tips on online orders that count toward sales, by business day. How a pool is split between people is set on the Labor page."
 
 #: ../../packages/marketing/src/components/campaign-form.tsx:353
+#: app/components/admin/feature-definitions.tsx:81
 msgid "Title"
 msgstr "Title"
 
@@ -7161,6 +7340,10 @@ msgstr ""
 #: app/components/sso-configuration-form.tsx:282
 msgid "Token URL"
 msgstr ""
+
+#: app/components/admin/feature-definitions.tsx:359
+msgid "Told {toldCount} organization(s). {waitingCount} still waiting for it to open."
+msgstr "Told {toldCount} organization(s). {waitingCount} still waiting for it to open."
 
 #: ../../packages/marketing/src/components/ai/ai-draft-dialog.tsx:252
 msgid "Tone"
@@ -7725,6 +7908,14 @@ msgstr "What changed (English)"
 msgid "What is this message for?"
 msgstr "What is this message for?"
 
+#: app/components/admin/feature-definitions.tsx:92
+msgid "What is unfinished"
+msgstr "What is unfinished"
+
+#: app/components/admin/feature-definitions.tsx:85
+msgid "What it does"
+msgstr "What it does"
+
 #: ../../packages/marketing/src/components/campaign-form.tsx:546
 #: app/routes/_admin+/sign-in-help.tsx:289
 msgid "When"
@@ -7742,6 +7933,10 @@ msgstr "Where applicants found the job."
 msgid "Where bookings come from over the last 30 days: online, phone, host, walk-in and more."
 msgstr "Where bookings come from over the last 30 days: online, phone, host, walk-in and more."
 
+#: app/components/admin/feature-definitions.tsx:137
+msgid "Where it appears (for example inventory/prep)"
+msgstr "Where it appears (for example inventory/prep)"
+
 #: ../../packages/reports/src/ui/report-labels.ts:97
 msgid "Who cancelled over the last 30 days: the guest, the restaurant or the system."
 msgstr "Who cancelled over the last 30 days: the guest, the restaurant or the system."
@@ -7754,6 +7949,10 @@ msgstr "Who has not accepted"
 msgid "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
 msgstr "Who looks after this restaurant. The restaurant sees a first name only, and new requests go to the support contact first. Assigning gives no extra access."
 
+#: app/components/admin/feature-definitions.tsx:108
+msgid "Who switches it"
+msgstr "Who switches it"
+
 #: ../../packages/reports/src/ui/report-labels.ts:49
 msgid "Who worked overtime over the last 30 days, and how much."
 msgstr "Who worked overtime over the last 30 days, and how much."
@@ -7765,6 +7964,10 @@ msgstr "Wholesale"
 #: app/routes/_admin+/print-shop.tsx:76
 msgid "Wholesale price rose past the drift limit"
 msgstr "Wholesale price rose past the drift limit"
+
+#: app/components/admin/feature-definitions.tsx:163
+msgid "Why it is not open"
+msgstr "Why it is not open"
 
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:309
 #: ../../packages/marketing/src/components/email/email-block-inspector.tsx:373
@@ -7783,6 +7986,10 @@ msgstr "Win back guests who have not ordered in a while"
 #: app/routes/_admin+/print-shop.tsx:51
 msgid "Window sticker"
 msgstr "Window sticker"
+
+#: app/components/admin/feature-definitions.tsx:264
+msgid "Withdraw this preview"
+msgstr "Withdraw this preview"
 
 #: app/routes/_admin+/subscription-requests.tsx:35
 #: app/routes/_admin+/subscription-requests.tsx:157

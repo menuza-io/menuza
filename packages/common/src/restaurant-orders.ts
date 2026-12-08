@@ -1417,6 +1417,20 @@ export const publicLocationContextSchema = z
 			})
 			.nullable()
 			.optional(),
+		/**
+		 * Season pause (#128): closed from `from` to `until` (local dates; `until`
+		 * null: until someone resumes it). Optional so older contexts parse.
+		 */
+		seasonClosure: z
+			.object({
+				from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+				until: z
+					.string()
+					.regex(/^\d{4}-\d{2}-\d{2}$/)
+					.nullable(),
+			})
+			.nullable()
+			.optional(),
 		onlineOrderingSettings: z.unknown().optional(),
 		slotLimitSettings: z.unknown().optional(),
 		prepSchedule: z.unknown().optional(),
@@ -2307,6 +2321,7 @@ export function validateScheduledFor(
 		| 'onlineHours'
 		| 'storeHours'
 		| 'specialHours'
+		| 'seasonClosure'
 		| 'orderingPause'
 		| 'busyMode'
 		| 'prepSchedule'

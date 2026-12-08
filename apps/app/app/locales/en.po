@@ -75,7 +75,7 @@ msgstr "({selectedCount} chosen)"
 msgid "({upcomingCount} upcoming)"
 msgstr "({upcomingCount} upcoming)"
 
-#: app/components/settings/cards/organization/billing-card.tsx:484
+#: app/components/settings/cards/organization/billing-card.tsx:504
 msgid "(${annualPrice} billed annually per user)"
 msgstr ""
 
@@ -160,7 +160,7 @@ msgid "(you)"
 msgstr "(you)"
 
 #. placeholder {0}: organization._count.users
-#: app/components/settings/cards/organization/billing-card.tsx:189
+#: app/components/settings/cards/organization/billing-card.tsx:198
 msgid "{0, plural, one {# active member} other {# active members}}"
 msgstr ""
 
@@ -511,7 +511,7 @@ msgid "{0, plural, one {# location or tag} other {# locations or tags}}"
 msgstr "{0, plural, one {# location or tag} other {# locations or tags}}"
 
 #. placeholder {0}: selectedIds.length
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:864
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:874
 msgid "{0, plural, one {# location selected} other {# locations selected}}"
 msgstr "{0, plural, one {# location selected} other {# locations selected}}"
 
@@ -1280,6 +1280,10 @@ msgstr "{addedName} added."
 msgid "{amount, plural, one {piece} other {pieces}}"
 msgstr "{amount, plural, one {piece} other {pieces}}"
 
+#: app/components/billing/billing-locations-card.tsx:128
+msgid "{amount} / month"
+msgstr "{amount} / month"
+
 #: app/components/inventory/count-review-screen.tsx:903
 msgid "{amount} added by adjustments"
 msgstr "{amount} added by adjustments"
@@ -1398,7 +1402,7 @@ msgstr "{baseAriaLabel}, {statusLabel}"
 msgid "{baseAriaLabel}, {statusLabel}, {attention}"
 msgstr "{baseAriaLabel}, {statusLabel}, {attention}"
 
-#: app/routes/organizations+/create.tsx:1881
+#: app/routes/organizations+/create.tsx:1890
 msgid "{basePriceLabel} billed annually"
 msgstr ""
 
@@ -1714,7 +1718,7 @@ msgstr "{count} guests in this audience would also get \"{name}\", which goes ou
 msgid "{count} guests in this audience would also get \"{name}\", which is going out now. They may get two messages close together."
 msgstr "{count} guests in this audience would also get \"{name}\", which is going out now. They may get two messages close together."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1180
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1190
 msgid "{count} locations"
 msgstr "{count} locations"
 
@@ -1883,7 +1887,7 @@ msgstr "{days} days"
 msgid "{days}, {from} to {to}"
 msgstr "{days}, {from} to {to}"
 
-#: app/components/ui/notification-bell.tsx:173
+#: app/components/ui/notification-bell.tsx:178
 msgid "{days}d ago"
 msgstr ""
 
@@ -2163,7 +2167,7 @@ msgstr "{hours}h"
 msgid "{hours}h {rest}m"
 msgstr "{hours}h {rest}m"
 
-#: app/components/ui/notification-bell.tsx:169
+#: app/components/ui/notification-bell.tsx:174
 msgid "{hours}h ago"
 msgstr ""
 
@@ -2341,7 +2345,7 @@ msgstr "{m, plural, one {# minute} other {# minutes}}"
 msgid "{made, plural, one {# single-use code added.} other {# single-use codes added.}}"
 msgstr "{made, plural, one {# single-use code added.} other {# single-use codes added.}}"
 
-#: app/components/app-sidebar.tsx:482
+#: app/components/app-sidebar.tsx:483
 msgid "{mailboxUnreadLabelCount} unread"
 msgstr "{mailboxUnreadLabelCount} unread"
 
@@ -2387,7 +2391,7 @@ msgstr "{minutes} minutes, {locationCalls} calls"
 msgid "{minutes}m {remainingSec}s"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:165
+#: app/components/ui/notification-bell.tsx:170
 msgid "{minutes}m ago"
 msgstr ""
 
@@ -2976,6 +2980,10 @@ msgstr "{positionName} archived."
 msgid "{positionName} restored."
 msgstr "{positionName} restored."
 
+#: app/components/labs/preview-banner.tsx:44
+msgid "{previewTitle} is a preview. Some parts are unfinished."
+msgstr "{previewTitle} is a preview. Some parts are unfinished."
+
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:873
 msgid "{problemCount} redirects have a destination that is not allowed"
 msgstr "{problemCount} redirects have a destination that is not allowed"
@@ -3201,7 +3209,7 @@ msgstr "{seconds, plural, one {Closing in # second} other {Closing in # seconds}
 msgid "{seconds} seconds"
 msgstr "{seconds} seconds"
 
-#: app/components/ui/notification-bell.tsx:161
+#: app/components/ui/notification-bell.tsx:166
 msgid "{seconds}s ago"
 msgstr ""
 
@@ -3585,9 +3593,17 @@ msgstr "{windowCapacityPreview} orders max in this window"
 msgid "{withPhoto} dishes with a photo, {withoutPhoto} without (skipped)"
 msgstr "{withPhoto} dishes with a photo, {withoutPhoto} without (skipped)"
 
-#: app/routes/organizations+/create.tsx:985
+#: app/routes/organizations+/create.tsx:989
 msgid "*.png, *.jpeg files up to 5 MB"
 msgstr ""
+
+#: app/utils/plan-notices/bell.ts:49
+msgid "**{locationName}** is open again"
+msgstr "**{locationName}** is open again"
+
+#: app/utils/plan-notices/bell.ts:42
+msgid "**{locationName}** reopens on {date}"
+msgstr "**{locationName}** reopens on {date}"
 
 #: app/utils/domains/domain-alerts.ts:120
 msgid "**{name}** could not be registered"
@@ -3622,6 +3638,10 @@ msgstr "**{name}** renews soon"
 msgid "**{name}** was disconnected"
 msgstr "**{name}** was disconnected"
 
+#: app/utils/plan-notices/bell.ts:28
+msgid "**{title}** is ready"
+msgstr "**{title}** is ready"
+
 #: app/utils/marketing/occasion-alerts.ts:37
 msgid "**{title}** is scheduled"
 msgstr "**{title}** is scheduled"
@@ -3638,7 +3658,7 @@ msgstr "**A discount reached its weekly budget**"
 msgid "**New form response**"
 msgstr "**New form response**"
 
-#: app/components/ui/notification-bell.tsx:281
+#: app/components/ui/notification-bell.tsx:310
 msgid "**New response to {safeFormName}**"
 msgstr "**New response to {safeFormName}**"
 
@@ -3977,7 +3997,7 @@ msgstr "<p>Hi {NAME_TAG},</p><p>Your organization {ORGANIZATION_NAME_TAG} is rea
 msgid "✓ Discord points claimed"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:469
+#: app/components/settings/cards/organization/billing-card.tsx:489
 msgid "${basePriceValue} billed annually"
 msgstr ""
 
@@ -4050,7 +4070,7 @@ msgstr "1 hour prior"
 msgid "1 item"
 msgstr "1 item"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1178
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1188
 msgid "1 location"
 msgstr "1 location"
 
@@ -4396,6 +4416,10 @@ msgstr "A credit cannot be more than the order total."
 #: app/utils/people/people-errors.ts:21
 msgid "A customer's phone number is managed through sign-in and cannot be changed here."
 msgstr "A customer's phone number is managed through sign-in and cannot be changed here."
+
+#: app/utils/modules/module-copy.ts:91
+msgid "A daily prep plan for the kitchen."
+msgstr "A daily prep plan for the kitchen."
 
 #: app/components/dashboard/use-dashboard-editor.ts:36
 msgid "A dashboard can have at most {MAX_DASHBOARD_BLOCKS} blocks."
@@ -4838,6 +4862,10 @@ msgstr "A position"
 msgid "A position with that name already exists."
 msgstr "A position with that name already exists."
 
+#: app/utils/modules/module-copy.ts:135
+msgid "A poster code that opens online ordering."
+msgstr "A poster code that opens online ordering."
+
 #: app/components/website/domain/buy-card.tsx:347
 msgid "A premium name; we do not sell those."
 msgstr "A premium name; we do not sell those."
@@ -4849,6 +4877,10 @@ msgstr "A prep-time change"
 #: app/components/reservations/experiences/experience-editor.tsx:741
 msgid "A prepayment or deposit policy makes guests pay to book. Its cancellation terms apply to this experience."
 msgstr "A prepayment or deposit policy makes guests pay to book. Its cancellation terms apply to this experience."
+
+#: app/components/modules/module-preview.tsx:44
+msgid "A preview of this feature with your restaurant's branding"
+msgstr "A preview of this feature with your restaurant's branding"
 
 #: app/components/website/domain/connect-card.tsx:211
 msgid "A previous provider left a record that can block our certificate. Remove it:"
@@ -4931,7 +4963,7 @@ msgstr "A reminder when a supplier's cut-off is near and no order is drafted."
 msgid "A required break was not taken or not recorded."
 msgstr "A required break was not taken or not recorded."
 
-#: app/routes/organizations+/create.tsx:909
+#: app/routes/organizations+/create.tsx:913
 msgid "A restaurant is your workspace to manage locations, menus, online ordering, and delivery."
 msgstr "A restaurant is your workspace to manage locations, menus, online ordering, and delivery."
 
@@ -4987,6 +5019,10 @@ msgstr "A scheduled publish failed"
 #: app/routes/_app+/$orgSlug_+/website+/activity.tsx:55
 msgid "A scheduled publish went live"
 msgstr "A scheduled publish went live"
+
+#: app/components/locations/location-season-card.tsx:34
+msgid "A season pause lasts at least 30 days and at most 9 months."
+msgstr "A season pause lasts at least 30 days and at most 9 months."
 
 #: app/utils/reservations/experiences-view.ts:559
 msgid "A seating time is missing."
@@ -5427,11 +5463,11 @@ msgstr "Acknowledge a policy"
 msgid "Acknowledges a request that needs a manager's decision."
 msgstr "Acknowledges a request that needs a manager's decision."
 
-#: app/routes/organizations+/create.tsx:1043
+#: app/routes/organizations+/create.tsx:1047
 msgid "acme"
 msgstr ""
 
-#: app/routes/organizations+/create.tsx:1008
+#: app/routes/organizations+/create.tsx:1012
 msgid "Acme Inc."
 msgstr ""
 
@@ -5488,8 +5524,8 @@ msgstr "Action needed by {deadlineFormatted}"
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:777
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:951
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:1097
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:984
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1118
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:994
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1128
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:754
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:227
 #: app/routes/_app+/$orgSlug_+/website+/pages._index.tsx:1025
@@ -5522,6 +5558,7 @@ msgstr "Activate program"
 msgid "active"
 msgstr ""
 
+#: app/components/billing/billing-locations-card.tsx:114
 #: app/components/inventory/repeat-orders-panel.tsx:64
 #: app/components/reports/report-schedules-screen.tsx:336
 #: app/components/reservations/experiences/experiences-screen.tsx:121
@@ -5539,7 +5576,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:379
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1006
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:983
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1091
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1101
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:248
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:268
 #: app/utils/discounts/labels.ts:26
@@ -5571,7 +5608,7 @@ msgstr "Active Location"
 msgid "Active must be yes or no."
 msgstr "Active must be yes or no."
 
-#: app/components/app-sidebar.tsx:644
+#: app/components/app-sidebar.tsx:645
 #: app/components/loyalty/loyalty-chrome.tsx:72
 #: app/components/orders/order-detail.tsx:1384
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:690
@@ -6126,7 +6163,7 @@ msgid "Add another domain"
 msgstr "Add another domain"
 
 #: app/components/organization-invitations.tsx:332
-#: app/routes/organizations+/create.tsx:1651
+#: app/routes/organizations+/create.tsx:1657
 msgid "Add another invitation"
 msgstr ""
 
@@ -6329,7 +6366,7 @@ msgid "Add holiday"
 msgstr "Add holiday"
 
 #: app/components/locations/copy-settings-dialog.tsx:307
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:788
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:798
 msgid "Add holiday to locations"
 msgstr "Add holiday to locations"
 
@@ -6388,9 +6425,9 @@ msgstr "Add keyword"
 msgid "Add link"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:835
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:930
-#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:289
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:845
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:940
+#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:312
 msgid "Add Location"
 msgstr "Add Location"
 
@@ -6405,7 +6442,7 @@ msgstr "Add many items"
 msgid "Add meal break"
 msgstr "Add meal break"
 
-#: app/components/app-sidebar.tsx:1039
+#: app/components/app-sidebar.tsx:1050
 msgid "Add members"
 msgstr ""
 
@@ -6924,11 +6961,11 @@ msgstr "Add your fridges, freezers and shelves so counts follow your walk."
 msgid "Add your items"
 msgstr "Add your items"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:927
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:937
 msgid "Add your restaurant's first location to configure operating hours, menu availability, and delivery zones."
 msgstr "Add your restaurant's first location to configure operating hours, menu availability, and delivery zones."
 
-#: app/routes/organizations+/create.tsx:1260
+#: app/routes/organizations+/create.tsx:1266
 msgid "Add your team members to get started. You can always invite more people later."
 msgstr ""
 
@@ -7040,15 +7077,15 @@ msgstr "Adding..."
 msgid "Adding…"
 msgstr "Adding…"
 
-#: app/routes/organizations+/create.tsx:1900
+#: app/routes/organizations+/create.tsx:1913
 msgid "Additional users: {monthlyPriceLabel}/user/month"
 msgstr ""
 
-#: app/routes/organizations+/create.tsx:1893
+#: app/routes/organizations+/create.tsx:1906
 msgid "Additional users: {monthlyPriceLabel}/user/month<0>({annualPriceLabel} billed annually per user)</0>"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:481
+#: app/components/settings/cards/organization/billing-card.tsx:501
 msgid "Additional users: ${monthlyPrice}/user/month"
 msgstr ""
 
@@ -7057,7 +7094,7 @@ msgstr ""
 #: app/components/pos/zatca-settings.tsx:318
 #: app/components/staff/details-tab.tsx:409
 #: app/components/website/domain/buy-card.tsx:61
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:971
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:981
 #: app/routes/_app+/$orgSlug_+/website+/legal.tsx:371
 #: app/utils/website/field-types.ts:79
 #: app/utils/website/field-types.ts:82
@@ -7479,7 +7516,7 @@ msgstr "All checks passed."
 msgid "All checks passed. This workflow is ready to publish."
 msgstr ""
 
-#: app/routes/organizations+/create.tsx:1905
+#: app/routes/organizations+/create.tsx:1918
 msgid "All core features included"
 msgstr ""
 
@@ -7548,7 +7585,7 @@ msgstr "All kitchen tickets"
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:174
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:265
 #: app/routes/_app+/$orgSlug_+/reports+/product-mix.tsx:218
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:770
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:780
 #: app/routes/_app+/$orgSlug_+/staff+/hiring._index.tsx:164
 #: app/routes/_app+/$orgSlug_+/website+/events._index.tsx:408
 #: app/utils/loyalty/promotions.ts:267
@@ -7567,8 +7604,8 @@ msgstr "All messages in this channel are permanently deleted for everyone. This 
 msgid "All none left"
 msgstr "All none left"
 
-#: app/components/ui/notification-bell.tsx:765
-#: app/components/ui/notification-bell.tsx:865
+#: app/components/ui/notification-bell.tsx:805
+#: app/components/ui/notification-bell.tsx:905
 msgid "All Notifications"
 msgstr ""
 
@@ -7889,7 +7926,7 @@ msgstr "Already on order"
 msgid "Already paid"
 msgstr "Already paid"
 
-#: app/components/ui/notification-bell.tsx:593
+#: app/components/ui/notification-bell.tsx:633
 msgid "Already read"
 msgstr ""
 
@@ -8253,7 +8290,7 @@ msgstr "An organization can have {maxSchedules} schedules. Delete one first."
 msgid "An unregistered application is requesting access to your organization data"
 msgstr "An unregistered application is requesting access to your organization data"
 
-#: app/components/app-sidebar.tsx:705
+#: app/components/app-sidebar.tsx:706
 #: app/components/workspace-breadcrumb.tsx:59
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:68
 msgid "Analytics"
@@ -8301,7 +8338,7 @@ msgstr "Announcement sent."
 msgid "Announcement taken down."
 msgstr "Announcement taken down."
 
-#: app/components/app-sidebar.tsx:721
+#: app/components/app-sidebar.tsx:722
 #: app/components/command-menu.tsx:165
 #: app/components/my-schedule/announcements-view.tsx:52
 #: app/components/staff/announcements/announcements-page.tsx:89
@@ -8541,7 +8578,7 @@ msgstr "App"
 msgid "App code caption"
 msgstr "App code caption"
 
-#: app/components/app-sidebar.tsx:1066
+#: app/components/app-sidebar.tsx:1077
 msgid "App header"
 msgstr "App header"
 
@@ -8836,6 +8873,11 @@ msgstr "Approved."
 msgid "Approving a swap or cover changes the schedule as a draft. Publish the week to tell your team."
 msgstr "Approving a swap or cover changes the schedule as a draft. Publish the week to tell your team."
 
+#: app/components/app-sidebar.tsx:779
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:141
+msgid "Apps"
+msgstr "Apps"
+
 #: ../../packages/marketing/src/components/ai/ai-draft-dialog.tsx:284
 #: ../../packages/marketing/src/components/ai/ai-draft-dialog.tsx:289
 #: app/components/hiring/candidate-sheet.tsx:391
@@ -8976,11 +9018,11 @@ msgstr "Are you open right now?"
 msgid "Are you sure you want to delete \"{journeyName}\"?"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1118
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1132
 msgid "Are you sure you want to delete \"{locationName}\"? This action cannot be undone and will remove operating hours and delivery zones."
 msgstr "Are you sure you want to delete \"{locationName}\"? This action cannot be undone and will remove operating hours and delivery zones."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1233
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1243
 msgid "Are you sure you want to delete \"{locToDeleteName}\"? This action cannot be undone and will remove operating hours and delivery zones."
 msgstr "Are you sure you want to delete \"{locToDeleteName}\"? This action cannot be undone and will remove operating hours and delivery zones."
 
@@ -9102,6 +9144,23 @@ msgstr "Ask an administrator to add training rules."
 msgid "Ask an administrator to approve suggestions."
 msgstr "Ask an administrator to approve suggestions."
 
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:158
+msgid "Ask an owner or admin to turn this on."
+msgstr "Ask an owner or admin to turn this on."
+
+#: app/components/locations/location-season-card.tsx:199
+msgid "Ask an owner to change this."
+msgstr "Ask an owner to change this."
+
+#: app/components/modules/module-card.tsx:138
+msgid "Ask an owner to upgrade"
+msgstr "Ask an owner to upgrade"
+
+#: app/components/modules/upgrade-sheet.tsx:85
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:161
+msgid "Ask an owner to upgrade."
+msgstr "Ask an owner to upgrade."
+
 #: app/components/inventory/transfer-dialogs.tsx:100
 msgid "Ask another place to send you stock. Nothing moves until they send it and you receive it."
 msgstr "Ask another place to send you stock. Nothing moves until they send it and you receive it."
@@ -9122,6 +9181,10 @@ msgstr "Ask for a change"
 #: app/components/website/domain/domain-ui.tsx:89
 msgid "Ask for a code first."
 msgstr "Ask for a code first."
+
+#: app/utils/modules/module-copy.ts:55
+msgid "Ask for a deposit or a card to hold a booking."
+msgstr "Ask for a deposit or a card to hold a booking."
 
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:1177
 msgid "Ask for a rating"
@@ -9441,7 +9504,7 @@ msgstr "Audience deleted"
 msgid "Audience saved"
 msgstr "Audience saved"
 
-#: app/components/app-sidebar.tsx:512
+#: app/components/app-sidebar.tsx:513
 #: app/routes/_app+/$orgSlug_+/marketing+/audiences._index.tsx:367
 msgid "Audiences"
 msgstr "Audiences"
@@ -9544,9 +9607,17 @@ msgstr ""
 msgid "Automatic"
 msgstr "Automatic"
 
+#: app/utils/modules/module-copy.ts:122
+msgid "Automatic discounts"
+msgstr "Automatic discounts"
+
 #: app/routes/_app+/$orgSlug_+/discounts+/_index.tsx:345
 msgid "Automatic discounts and coupon codes. Loyalty rewards apply after these, on what is left."
 msgstr "Automatic discounts and coupon codes. Loyalty rewards apply after these, on what is left."
+
+#: app/utils/modules/module-copy.ts:32
+msgid "Automatic discounts, coupon codes and till discounts."
+msgstr "Automatic discounts, coupon codes and till discounts."
 
 #: app/components/menu/auto-popular-settings.tsx:80
 msgid "Automatic Popular badges"
@@ -9597,7 +9668,7 @@ msgstr ""
 msgid "Automation saved successfully"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:505
+#: app/components/app-sidebar.tsx:506
 #: app/components/command-menu.tsx:116
 #: app/components/workspace-breadcrumb.tsx:45
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:112
@@ -9780,10 +9851,10 @@ msgstr "back"
 #: app/components/website/create-page-dialog.tsx:197
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.add-many.tsx:210
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.lists.tsx:332
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:902
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:909
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:254
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:141
-#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:284
+#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:307
 #: app/routes/_app+/$orgSlug_+/settings+/locations.tags.tsx:302
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.terminate.tsx:205
 #: app/routes/_app+/$orgSlug_+/staff+/team.bulk.tsx:192
@@ -9793,6 +9864,10 @@ msgstr "back"
 #: app/routes/mock-payments+/stripe.connect.onboard.$linkId.tsx:111
 msgid "Back"
 msgstr ""
+
+#: app/components/locations/location-season-card.tsx:158
+msgid "Back on"
+msgstr "Back on"
 
 #: app/components/staff/page-back.tsx:28
 msgid "Back to {label}"
@@ -10195,7 +10270,7 @@ msgstr "Benchmark: keep cancellations under {0}%."
 msgid "Best sellers of the last 30 days first. Add a recipe to see what each one costs and to take stock off when it sells."
 msgstr "Best sellers of the last 30 days first. Add a recipe to see what each one costs and to take stock off when it sells."
 
-#: app/components/settings/cards/organization/billing-card.tsx:118
+#: app/components/settings/cards/organization/billing-card.tsx:127
 msgid "Beta Access"
 msgstr ""
 
@@ -10215,17 +10290,33 @@ msgstr "Between two approved counts, from {fromText} to {toText}."
 msgid "Big rise"
 msgstr "Big rise"
 
-#: app/components/settings/cards/organization/billing-card.tsx:178
+#: app/components/billing/billing-locations-card.tsx:130
+msgid "Billed"
+msgstr "Billed"
+
+#: app/components/billing/billing-locations-card.tsx:145
+msgid "Billed for {billed} location(s): {totalAmount} / month."
+msgstr "Billed for {billed} location(s): {totalAmount} / month."
+
+#: app/components/billing/billing-locations-card.tsx:149
+msgid "Billed for {billed} location(s)."
+msgstr "Billed for {billed} location(s)."
+
+#: app/components/settings/cards/organization/billing-card.tsx:187
 msgid "Billed monthly"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:835
+#: app/routes/organizations+/create.tsx:1898
+msgid "Billed per live location"
+msgstr "Billed per live location"
+
+#: app/components/app-sidebar.tsx:846
 #: app/components/command-menu.tsx:473
 #: app/components/workspace-breadcrumb.tsx:68
 msgid "Billing"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:108
+#: app/components/settings/cards/organization/billing-card.tsx:117
 msgid "Billing & Subscription"
 msgstr ""
 
@@ -10587,7 +10678,7 @@ msgstr "Branches can request {itemName}"
 msgid "Branches can request this"
 msgstr "Branches can request this"
 
-#: app/components/app-sidebar.tsx:712
+#: app/components/app-sidebar.tsx:713
 #: app/components/website/branding-panel.tsx:414
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6208
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6209
@@ -10701,7 +10792,7 @@ msgstr ""
 msgid "Broadcast preview"
 msgstr "Broadcast preview"
 
-#: app/components/app-sidebar.tsx:498
+#: app/components/app-sidebar.tsx:499
 #: app/components/command-menu.tsx:115
 #: app/components/workspace-breadcrumb.tsx:44
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:102
@@ -10766,6 +10857,10 @@ msgstr "Build a branded HTML email with blocks."
 #: app/components/home-prompt.tsx:32
 msgid "Build a landing page"
 msgstr "Build a landing page"
+
+#: app/utils/modules/module-copy.ts:71
+msgid "Build weekly schedules and handle swaps."
+msgstr "Build weekly schedules and handle swaps."
 
 #: app/components/launch/launch-checklist.tsx:31
 msgid "Build your menu"
@@ -11145,8 +11240,8 @@ msgstr "Calculation method"
 msgid "Calculator"
 msgstr "Calculator"
 
-#: app/components/app-sidebar.tsx:526
-#: app/components/app-sidebar.tsx:593
+#: app/components/app-sidebar.tsx:527
+#: app/components/app-sidebar.tsx:594
 #: app/components/reservations/reservations-chrome.tsx:74
 #: app/components/reservations/reservations-chrome.tsx:127
 #: app/components/workspace-breadcrumb.tsx:80
@@ -11304,7 +11399,7 @@ msgstr "Calling you now with a sample order. Press 1 to hear what confirming sou
 msgid "Calling…"
 msgstr "Calling…"
 
-#: app/components/app-sidebar.tsx:563
+#: app/components/app-sidebar.tsx:564
 #: app/components/command-menu.tsx:138
 #: app/components/dashboard/blocks/google-performance-block.tsx:152
 #: app/components/workspace-breadcrumb.tsx:47
@@ -11662,8 +11757,8 @@ msgstr "Can't text that number"
 #: app/routes/_app+/$orgSlug_+/reservations+/timeline.tsx:904
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:428
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:486
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1244
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1129
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1254
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1143
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:614
 #: app/routes/_app+/$orgSlug_+/staff+/positions.tsx:484
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.rehire.tsx:130
@@ -11679,8 +11774,8 @@ msgstr "Can't text that number"
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1597
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1643
 #: app/routes/_app+/$orgSlug_+/website+/redirects.tsx:1681
-#: app/routes/organizations+/create.tsx:1105
-#: app/routes/organizations+/create.tsx:1240
+#: app/routes/organizations+/create.tsx:1109
+#: app/routes/organizations+/create.tsx:1246
 msgid "Cancel"
 msgstr ""
 
@@ -11912,6 +12007,7 @@ msgid "Cannot take payments"
 msgstr "Cannot take payments"
 
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:1054
+#: app/utils/modules/module-copy.ts:142
 msgid "Canva"
 msgstr "Canva"
 
@@ -12174,7 +12270,7 @@ msgstr "Casual dining"
 msgid "categories"
 msgstr "categories"
 
-#: app/components/app-sidebar.tsx:387
+#: app/components/app-sidebar.tsx:388
 #: app/components/command-menu-results.tsx:234
 #: app/components/command-menu-results.tsx:387
 #: app/components/discounts/deal-groups.tsx:137
@@ -12355,7 +12451,7 @@ msgstr "Chain default"
 msgid "Chain default:"
 msgstr "Chain default:"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:813
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:823
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:146
 msgid "Chain defaults and locks"
 msgstr "Chain defaults and locks"
@@ -12777,7 +12873,7 @@ msgstr "Charging"
 msgid "Chat"
 msgstr "Chat"
 
-#: app/components/app-sidebar.tsx:771
+#: app/components/app-sidebar.tsx:772
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:79
 msgid "Chat channels"
 msgstr "Chat channels"
@@ -14017,7 +14113,7 @@ msgstr "Choose why it was wasted."
 msgid "Choose why the order is rejected."
 msgstr "Choose why the order is rejected."
 
-#: app/routes/organizations+/create.tsx:1158
+#: app/routes/organizations+/create.tsx:1162
 msgid "Choose your plan"
 msgstr ""
 
@@ -14138,7 +14234,7 @@ msgstr "Clear recipe"
 msgid "Clear search"
 msgstr "Clear search"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:918
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:928
 msgid "Clear selection"
 msgstr "Clear selection"
 
@@ -14591,6 +14687,10 @@ msgstr "Code to print"
 msgid "Codes"
 msgstr "Codes"
 
+#: app/utils/modules/module-copy.ts:127
+msgid "Codes guests type at checkout."
+msgstr "Codes guests type at checkout."
+
 #: app/components/pos/ticket-settings.tsx:397
 msgid "Codes print small below the tax invoice code, with a caption. On a narrow roll that has no room for both, they are left off and the tax invoice code is kept. Refund and void slips never carry them."
 msgstr "Codes print small below the tax invoice code, with a caption. On a narrow roll that has no room for both, they are left off and the tax invoice code is kept. Refund and void slips never carry them."
@@ -14705,6 +14805,8 @@ msgid "Comfortable"
 msgstr "Comfortable"
 
 #: app/components/menu/drop-wizard/drop-preview.tsx:71
+#: app/components/modules/module-locks.tsx:84
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:122
 msgid "Coming soon"
 msgstr "Coming soon"
 
@@ -14772,11 +14874,11 @@ msgstr "Compact"
 msgid "Compare"
 msgstr "Compare"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:909
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:919
 msgid "Compare and edit"
 msgstr "Compare and edit"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:798
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:808
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:259
 msgid "Compare and edit a setting"
 msgstr "Compare and edit a setting"
@@ -14784,6 +14886,11 @@ msgstr "Compare and edit a setting"
 #: app/components/media-library/before-after-slider.tsx:80
 msgid "Compare before and after"
 msgstr "Compare before and after"
+
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:181
+#: app/routes/_app+/$orgSlug_+/settings+/billing.tsx:403
+msgid "Compare plans"
+msgstr "Compare plans"
 
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.tsx:393
 msgid "Compare prices"
@@ -14845,7 +14952,7 @@ msgstr "Complete authentication"
 msgid "Complete order"
 msgstr "Complete order"
 
-#: app/routes/organizations+/create.tsx:1399
+#: app/routes/organizations+/create.tsx:1405
 msgid "Complete Setup"
 msgstr ""
 
@@ -14939,7 +15046,7 @@ msgstr "Configure allowed and restricted areas via Radius, Zip Codes, or Drawn P
 msgid "Configure delivery rules, pricing, provider, and boundary areas."
 msgstr "Configure delivery rules, pricing, provider, and boundary areas."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:989
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:996
 msgid "Configure dining areas, floor plan tables, service periods, turn times, and online booking rules for this location."
 msgstr "Configure dining areas, floor plan tables, service periods, turn times, and online booking rules for this location."
 
@@ -14955,7 +15062,7 @@ msgstr "Configure the report"
 msgid "Configure weekly opening times for dine-in store hours and online ordering."
 msgstr "Configure weekly opening times for dine-in store hours and online ordering."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:292
+#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:315
 msgid "Configure your new restaurant location details, operating hours, and delivery settings."
 msgstr "Configure your new restaurant location details, operating hours, and delivery settings."
 
@@ -14987,7 +15094,7 @@ msgstr "Confirm close"
 msgid "Confirm contact details"
 msgstr "Confirm contact details"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1136
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1150
 msgid "Confirm Delete"
 msgstr "Confirm Delete"
 
@@ -15211,7 +15318,7 @@ msgstr "Connect a Facebook Page, Instagram professional account, or Google Busin
 msgid "Connect a phone number"
 msgstr "Connect a phone number"
 
-#: app/routes/organizations+/create.tsx:1531
+#: app/routes/organizations+/create.tsx:1537
 msgid "Connect a point of sale or delivery platform to keep your menu in sync. You can also do this later from Settings."
 msgstr "Connect a point of sale or delivery platform to keep your menu in sync. You can also do this later from Settings."
 
@@ -15312,7 +15419,7 @@ msgstr "Connect your main domain first."
 msgid "Connect your own domain, buy one, or set up email forwarding on the Domain tab."
 msgstr "Connect your own domain, buy one, or set up email forwarding on the Domain tab."
 
-#: app/routes/organizations+/create.tsx:1528
+#: app/routes/organizations+/create.tsx:1534
 msgid "Connect your POS"
 msgstr "Connect your POS"
 
@@ -15462,7 +15569,7 @@ msgstr "Contact person"
 msgid "Contact phone"
 msgstr "Contact phone"
 
-#: app/components/settings/cards/organization/billing-card.tsx:322
+#: app/components/settings/cards/organization/billing-card.tsx:335
 msgid "Contact sales"
 msgstr ""
 
@@ -15474,11 +15581,11 @@ msgstr "Contact status changed"
 #: app/components/help/help-dialog.tsx:83
 #: app/components/nav-user.tsx:258
 #: app/routes/_app+/$orgSlug_+/support.tsx:200
-#: app/routes/organizations+/create.tsx:1843
+#: app/routes/organizations+/create.tsx:1852
 msgid "Contact support"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:438
+#: app/components/settings/cards/organization/billing-card.tsx:455
 msgid "Contact support for pricing"
 msgstr ""
 
@@ -15526,7 +15633,7 @@ msgstr "Content editor"
 #: app/routes/_app+/$orgSlug_+/staff+/team_.$staffId.terminate.tsx:156
 #: app/routes/_auth+/login.tsx:730
 #: app/routes/mock-payments+/checkout-com.3ds.$attemptId.tsx:96
-#: app/routes/organizations+/create.tsx:1110
+#: app/routes/organizations+/create.tsx:1114
 msgid "Continue"
 msgstr ""
 
@@ -15543,7 +15650,7 @@ msgstr "Continue draft"
 msgid "Continue payout setup"
 msgstr "Continue payout setup"
 
-#: app/routes/organizations+/create.tsx:1243
+#: app/routes/organizations+/create.tsx:1249
 msgid "Continue to Payment"
 msgstr ""
 
@@ -15746,7 +15853,7 @@ msgid "Copy order number"
 msgstr "Copy order number"
 
 #: app/components/menu/copy-location-overrides-dialog.tsx:127
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1043
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1050
 msgid "Copy overrides"
 msgstr "Copy overrides"
 
@@ -15772,7 +15879,7 @@ msgstr "Copy reference"
 
 #: app/components/locations/copy-settings-dialog.tsx:304
 #: app/components/locations/copy-settings-dialog.tsx:502
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:784
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:794
 msgid "Copy settings"
 msgstr "Copy settings"
 
@@ -15780,7 +15887,7 @@ msgstr "Copy settings"
 msgid "Copy settings between locations"
 msgstr "Copy settings between locations"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:897
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:907
 msgid "Copy settings to these"
 msgstr "Copy settings to these"
 
@@ -15793,7 +15900,7 @@ msgstr "Copy shifts"
 msgid "Copy the text"
 msgstr "Copy the text"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1031
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1038
 msgid "Copy this location's menu prices and availability overrides to another location."
 msgstr "Copy this location's menu prices and availability overrides to another location."
 
@@ -15863,6 +15970,10 @@ msgstr "Cost (at least)"
 #: app/components/inventory/log-waste-dialog.tsx:462
 msgid "Cost <0>{costText}</0>"
 msgstr "Cost <0>{costText}</0>"
+
+#: app/utils/modules/module-copy.ts:87
+msgid "Cost every dish and use stock when you sell."
+msgstr "Cost every dish and use stock when you sell."
 
 #: app/components/loyalty/reward-dialog.tsx:526
 msgid "Cost in points"
@@ -16496,6 +16607,7 @@ msgid "Count by bottle"
 msgstr "Count by bottle"
 
 #: app/components/inventory/voice-count.tsx:193
+#: app/utils/modules/module-copy.ts:102
 msgid "Count by voice"
 msgstr "Count by voice"
 
@@ -16643,7 +16755,7 @@ msgstr "Country (two letters, for example US or SA)"
 msgid "Country code"
 msgstr "Country code"
 
-#: app/components/app-sidebar.tsx:448
+#: app/components/app-sidebar.tsx:449
 #: app/components/inventory/inventory-chrome.tsx:28
 #: app/components/inventory/inventory-chrome.tsx:47
 #: app/components/workspace-breadcrumb.tsx:93
@@ -16690,6 +16802,7 @@ msgid "Coupon code"
 msgstr "Coupon code"
 
 #: app/routes/_app+/$orgSlug_+/discounts+/_index.tsx:387
+#: app/utils/modules/module-copy.ts:126
 msgid "Coupon codes"
 msgstr "Coupon codes"
 
@@ -16877,7 +16990,7 @@ msgstr "Create a new choice"
 msgid "Create a new choice for this modifier group."
 msgstr "Create a new choice for this modifier group."
 
-#: app/routes/organizations+/create.tsx:904
+#: app/routes/organizations+/create.tsx:908
 msgid "Create a new restaurant"
 msgstr "Create a new restaurant"
 
@@ -17388,7 +17501,7 @@ msgstr "Cuisine and price range"
 msgid "Cuisines"
 msgstr "Cuisines"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1074
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1084
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:452
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:537
 msgid "Curbside"
@@ -17442,7 +17555,7 @@ msgstr ""
 msgid "Current photo of {dishName}"
 msgstr "Current photo of {dishName}"
 
-#: app/components/settings/cards/organization/billing-card.tsx:503
+#: app/components/settings/cards/organization/billing-card.tsx:524
 msgid "Current Plan"
 msgstr ""
 
@@ -17454,7 +17567,7 @@ msgstr "Current rates and the full history. Each time you view these, it is reco
 msgid "Current restaurant"
 msgstr "Current restaurant"
 
-#: app/components/settings/cards/organization/billing-card.tsx:147
+#: app/components/settings/cards/organization/billing-card.tsx:156
 msgid "Current Subscription"
 msgstr ""
 
@@ -17591,7 +17704,7 @@ msgstr "Customer account not found."
 msgid "Customer and business data"
 msgstr "Customer and business data"
 
-#: app/components/app-sidebar.tsx:548
+#: app/components/app-sidebar.tsx:549
 #: app/components/settings/cards/organization/customer-app-card.tsx:43
 #: app/routes/_app+/$orgSlug_+/marketing+/customer-app.tsx:134
 #: app/utils/discounts/labels.ts:174
@@ -17660,7 +17773,7 @@ msgstr ""
 msgid "customerId is required"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:363
+#: app/components/app-sidebar.tsx:364
 #: app/components/command-menu-results.tsx:297
 #: app/components/command-menu.tsx:103
 #: app/components/customers/people-list-screen.tsx:264
@@ -17823,8 +17936,8 @@ msgstr ""
 msgid "Dark, blurry or small photos hurt orders. Fix them in the photo studio."
 msgstr "Dark, blurry or small photos hurt orders. Fix them in the photo studio."
 
-#: app/components/app-sidebar.tsx:169
-#: app/components/app-sidebar.tsx:336
+#: app/components/app-sidebar.tsx:170
+#: app/components/app-sidebar.tsx:337
 #: app/components/command-menu.tsx:99
 #: app/components/user-dropdown.tsx:61
 #: app/components/workspace-breadcrumb.tsx:108
@@ -18025,6 +18138,10 @@ msgstr "Days without an order"
 msgid "Dealbreaker"
 msgstr "Dealbreaker"
 
+#: app/utils/modules/module-copy.ts:123
+msgid "Deals that apply on their own."
+msgstr "Deals that apply on their own."
+
 #: app/components/reports/accounting-screen.tsx:288
 msgid "Debit"
 msgstr "Debit"
@@ -18167,7 +18284,7 @@ msgstr "Deep black background, moody rim light"
 #: app/components/website/link-inspector.tsx:628
 #: app/routes/_app+/$orgSlug_+/menu+/translations.tsx:191
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.services.tsx:680
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1028
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1038
 msgid "Default"
 msgstr ""
 
@@ -18316,7 +18433,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:641
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tables.tsx:650
 #: app/routes/_app+/$orgSlug_+/settings+/chat.tsx:167
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1163
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1173
 #: app/routes/_app+/$orgSlug_+/settings+/locations.tags.tsx:427
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:592
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:629
@@ -18479,8 +18596,8 @@ msgstr "Delete layout"
 msgid "Delete link"
 msgstr ""
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1247
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:925
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1257
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:932
 msgid "Delete Location"
 msgstr "Delete Location"
 
@@ -18555,8 +18672,8 @@ msgstr "Delete redirect rule?"
 msgid "Delete restaurant"
 msgstr "Delete restaurant"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1227
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1112
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1237
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1126
 msgid "Delete restaurant location?"
 msgstr "Delete restaurant location?"
 
@@ -18768,7 +18885,7 @@ msgstr "Delivers orders"
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.deliveries.$deliveryId.tsx:164
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:1464
 #: app/routes/_app+/$orgSlug_+/orders.tsx:547
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1064
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1074
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:448
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:533
 #: app/routes/_app+/$orgSlug_+/settings+/payments-calculator.tsx:269
@@ -18975,6 +19092,10 @@ msgstr "Deposit paid {summaryAmount}"
 msgid "Deposit reports, charges & refunds"
 msgstr "Deposit reports, charges & refunds"
 
+#: app/utils/modules/module-copy.ts:54
+msgid "Deposits and card guarantees"
+msgstr "Deposits and card guarantees"
+
 #: ../../packages/marketing/src/components/ai/ai-draft-dialog.tsx:206
 msgid "Describe the email you want. You will review it before it fills your design. Nothing is sent."
 msgstr "Describe the email you want. You will review it before it fills your design. Nothing is sent."
@@ -19020,7 +19141,7 @@ msgstr "Describe when the agent should transfer to a specific contact. For examp
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4866
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:4986
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5014
-#: app/routes/organizations+/create.tsx:1082
+#: app/routes/organizations+/create.tsx:1086
 msgid "Description"
 msgstr ""
 
@@ -19341,7 +19462,7 @@ msgid "Dine in · Table 4"
 msgstr "Dine in · Table 4"
 
 #: app/components/orders/order-history-tab.tsx:259
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1069
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1079
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:450
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:535
 msgid "Dine-in"
@@ -19612,7 +19733,7 @@ msgstr "Discounted items"
 msgid "Discounted quantity"
 msgstr "Discounted quantity"
 
-#: app/components/app-sidebar.tsx:420
+#: app/components/app-sidebar.tsx:421
 #: app/components/menu/delete-effects.tsx:269
 #: app/components/menu/menu-review-card.tsx:107
 #: app/components/pos/ticket-settings.tsx:85
@@ -19620,6 +19741,10 @@ msgstr "Discounted quantity"
 #: app/routes/_app+/$orgSlug_+/discounts+/_index.tsx:343
 msgid "Discounts"
 msgstr "Discounts"
+
+#: app/utils/modules/module-copy.ts:31
+msgid "Discounts and coupons"
+msgstr "Discounts and coupons"
 
 #: app/components/discounts/discount-performance.tsx:208
 msgid "Discounts the cashier applies at the till"
@@ -20437,7 +20562,7 @@ msgstr "Dropped on {target}."
 msgid "Dropped. Nothing changed."
 msgstr "Dropped. Nothing changed."
 
-#: app/components/app-sidebar.tsx:407
+#: app/components/app-sidebar.tsx:408
 #: app/components/customers/person-marketing-card.tsx:49
 #: app/components/menu/delete-effects.tsx:270
 #: app/components/menu/menu-review-card.tsx:108
@@ -20996,7 +21121,7 @@ msgid "Edit details"
 msgstr "Edit details"
 
 #: app/routes/_app+/$orgSlug_+/menu+/options._index.tsx:703
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1130
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1140
 msgid "Edit Details"
 msgstr "Edit Details"
 
@@ -21044,7 +21169,7 @@ msgstr "Edit item"
 msgid "Edit layout"
 msgstr "Edit layout"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:907
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:914
 msgid "Edit Location"
 msgstr "Edit Location"
 
@@ -21470,6 +21595,10 @@ msgstr "Email the updated time"
 msgid "Email these addresses"
 msgstr "Email these addresses"
 
+#: app/utils/modules/module-copy.ts:106
+msgid "Emailed invoices"
+msgstr "Emailed invoices"
+
 #: app/components/inventory/invoice-inbox-panel.tsx:182
 msgid "Emailing invoices is not set up yet. You can still add them here."
 msgstr "Emailing invoices is not set up yet. You can still add them here."
@@ -21637,6 +21766,7 @@ msgstr "End without choosing"
 
 #: app/components/hiring/job-labels.ts:51
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:756
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:125
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:445
 #: app/routes/_app+/$orgSlug_+/website+/events._index.tsx:210
 #: app/routes/_app+/$orgSlug_+/website+/events._index.tsx:211
@@ -22321,7 +22451,7 @@ msgid "Enter each percentage as a number from 0 to 100."
 msgstr "Enter each percentage as a number from 0 to 100."
 
 #: app/components/organization-invitations.tsx:495
-#: app/routes/organizations+/create.tsx:1692
+#: app/routes/organizations+/create.tsx:1698
 msgid "Enter email address"
 msgstr ""
 
@@ -22600,7 +22730,7 @@ msgstr "Entered sales"
 msgid "Entered sales are only used when this workplace's sales source is \"Sales I enter\"."
 msgstr "Entered sales are only used when this workplace's sales source is \"Sales I enter\"."
 
-#: app/components/settings/cards/organization/billing-card.tsx:309
+#: app/components/settings/cards/organization/billing-card.tsx:322
 msgid "Enterprise Plan"
 msgstr ""
 
@@ -22943,6 +23073,11 @@ msgstr "Every matching choice"
 #: app/components/discounts/discount-form.tsx:232
 msgid "Every matching item gets the discount."
 msgstr "Every matching item gets the discount."
+
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:182
+#: app/routes/_app+/$orgSlug_+/settings+/billing.tsx:404
+msgid "Every module against every plan."
+msgstr "Every module against every plan."
 
 #: app/components/reports/accounting-screen.tsx:477
 msgid "Every Monday, last week's journal as a table with a link to the file. The address is only used for this email."
@@ -23308,12 +23443,13 @@ msgstr "Experience published."
 msgid "Experience saved."
 msgstr "Experience saved."
 
-#: app/components/app-sidebar.tsx:607
+#: app/components/app-sidebar.tsx:608
 #: app/components/reservations/experiences/experience-editor.tsx:236
 #: app/components/reservations/experiences/experience-editor.tsx:483
 #: app/components/reservations/reservations-chrome.tsx:86
 #: app/components/reservations/reservations-chrome.tsx:139
 #: app/components/workspace-breadcrumb.tsx:83
+#: app/utils/modules/module-copy.ts:58
 msgid "Experiences"
 msgstr "Experiences"
 
@@ -24308,7 +24444,7 @@ msgstr "Finish"
 msgid "Finish & clear table"
 msgstr "Finish & clear table"
 
-#: app/routes/organizations+/create.tsx:1573
+#: app/routes/organizations+/create.tsx:1579
 msgid "Finish onboarding"
 msgstr "Finish onboarding"
 
@@ -24690,6 +24826,10 @@ msgstr "For {name}"
 msgid "For <0>{expected}</0>"
 msgstr "For <0>{expected}</0>"
 
+#: app/components/locations/location-season-card.tsx:113
+msgid "For a place that closes for months. While paused it takes no orders or bookings, its site page says it is closed for the season, and it is not billed. Nothing is deleted."
+msgstr "For a place that closes for months. While paused it takes no orders or bookings, its site page says it is closed for the season, and it is not billed. Nothing is deleted."
+
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:1198
 msgid "For a print shop (with bleed)"
 msgstr "For a print shop (with bleed)"
@@ -24818,7 +24958,7 @@ msgstr "Formatting"
 msgid "Former member"
 msgstr "Former member"
 
-#: app/components/app-sidebar.tsx:700
+#: app/components/app-sidebar.tsx:701
 #: app/components/command-menu.tsx:164
 #: app/components/workspace-breadcrumb.tsx:58
 #: app/routes/_app+/$orgSlug_+/mailbox.tsx:49
@@ -25161,7 +25301,7 @@ msgstr "Frying oil"
 #: app/components/customers/person-orders-panel.tsx:162
 #: app/components/orders/order-detail.tsx:789
 #: app/routes/_app+/$orgSlug_+/orders_.disputes.$disputeId.tsx:302
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:977
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:987
 msgid "Fulfillment"
 msgstr "Fulfillment"
 
@@ -25252,7 +25392,7 @@ msgstr "Gap in money"
 msgid "Garlic sauce"
 msgstr "Garlic sauce"
 
-#: app/components/app-sidebar.tsx:743
+#: app/components/app-sidebar.tsx:744
 #: app/components/phone-agent/vertical-labels.ts:27
 #: app/components/phone-agent/vertical-labels.ts:39
 #: app/components/workspace-breadcrumb.tsx:63
@@ -25267,7 +25407,7 @@ msgstr "General manager"
 msgid "General reservation settings saved."
 msgstr "General reservation settings saved."
 
-#: app/components/app-sidebar.tsx:690
+#: app/components/app-sidebar.tsx:691
 #: app/components/settings/cards/organization/general-settings-card.tsx:65
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:46
 msgid "General Settings"
@@ -25343,19 +25483,19 @@ msgstr "Get a domain"
 msgid "Get a new price"
 msgstr "Get a new price"
 
-#: app/components/app-sidebar.tsx:1031
+#: app/components/app-sidebar.tsx:1042
 msgid "Get chrome extension"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:198
-#: app/components/app-sidebar.tsx:1046
+#: app/components/app-sidebar.tsx:199
+#: app/components/app-sidebar.tsx:1057
 #: app/components/error-boundary.tsx:70
 #: app/components/help/help-context.tsx:52
 msgid "Get help"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:141
-#: app/components/settings/cards/organization/billing-card.tsx:350
+#: app/components/app-sidebar.tsx:142
+#: app/components/settings/cards/organization/billing-card.tsx:363
 msgid "Get in touch"
 msgstr ""
 
@@ -25397,7 +25537,7 @@ msgstr "Get the app"
 msgid "Get your agent answering calls"
 msgstr "Get your agent answering calls"
 
-#: app/components/app-sidebar.tsx:426
+#: app/components/app-sidebar.tsx:427
 #: app/components/roles/tenant-role-access-manager.tsx:592
 #: app/components/website/action-targets-card.tsx:77
 #: app/routes/_app+/$orgSlug_+/gift-cards+/_layout.tsx:71
@@ -25428,8 +25568,8 @@ msgstr "Give every dish photo one consistent look. Menuza makes a new version of
 msgid "Give every option a name, or remove the empty row."
 msgstr "Give every option a name, or remove the empty row."
 
-#: app/components/app-sidebar.tsx:206
-#: app/components/app-sidebar.tsx:1054
+#: app/components/app-sidebar.tsx:207
+#: app/components/app-sidebar.tsx:1065
 #: app/components/core/feedback-modal.tsx:69
 msgid "Give feedback"
 msgstr ""
@@ -25560,7 +25700,7 @@ msgstr "Go to billing"
 msgid "Go to Home"
 msgstr "Go to Home"
 
-#: app/components/app-sidebar.tsx:262
+#: app/components/app-sidebar.tsx:263
 msgid "Go to homepage"
 msgstr ""
 
@@ -25643,7 +25783,7 @@ msgstr "Goodwill"
 
 #: app/components/mailbox/reviews-tab.tsx:71
 #: app/components/social/social-labels.ts:23
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:958
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:965
 msgid "Google"
 msgstr "Google"
 
@@ -26129,6 +26269,10 @@ msgstr "Guests ask for a quote first"
 msgid "Guests asked for these parties on your website. Approve a request to confirm the booking."
 msgstr "Guests asked for these parties on your website. Approve a request to confirm the booking."
 
+#: app/utils/modules/module-copy.ts:47
+msgid "Guests book a table from your website."
+msgstr "Guests book a table from your website."
+
 #: app/utils/reservations/policies-view.ts:26
 #: app/utils/reservations/policies-view.ts:323
 msgid "Guests book without paying or leaving a card."
@@ -26254,6 +26398,10 @@ msgstr "Guests of this location receive email only, because text messages are no
 msgid "Guests only get messages if they agreed to hear from you. The message is written in your website's language and uses your branding."
 msgstr "Guests only get messages if they agreed to hear from you. The message is written in your website's language and uses your branding."
 
+#: app/utils/modules/module-copy.ts:131
+msgid "Guests order and pay from the table."
+msgstr "Guests order and pay from the table."
+
 #: app/components/reservations/policies/policies-screen.tsx:357
 msgid "Guests pay"
 msgstr "Guests pay"
@@ -26318,6 +26466,10 @@ msgstr "Guests read these terms and accept them before they book. Write them in 
 msgid "Guests reading another language see a gap."
 msgstr "Guests reading another language see a gap."
 
+#: app/utils/modules/module-copy.ts:36
+msgid "Guests scan a table code to order, and order-ahead posters."
+msgstr "Guests scan a table code to order, and order-ahead posters."
+
 #: app/routes/_app+/$orgSlug_+/settings+/qr-tables.tsx:57
 msgid "Guests scan the code on their table to order rounds and pay once when they leave."
 msgstr "Guests scan the code on their table to order rounds and pay once when they leave."
@@ -26346,6 +26498,10 @@ msgstr "Guests see the same dish twice."
 msgid "Guests see these answers on the catering page and the phone agent gives the same ones. Notice, minimum order, delivery and deposit are filled in from the settings above. A question you leave empty is not shown."
 msgstr "Guests see these answers on the catering page and the phone agent gives the same ones. Notice, minimum order, delivery and deposit are filled in from the settings above. A question you leave empty is not shown."
 
+#: app/utils/modules/module-copy.ts:115
+msgid "Guests spend their points on rewards."
+msgstr "Guests spend their points on rewards."
+
 #: app/components/discounts/message-impact.tsx:200
 msgid "Guests who already got a message keep the code and amount they were sent. These messages have not finished going out and still carry the old ones."
 msgstr "Guests who already got a message keep the code and amount they were sent. These messages have not finished going out and still carry the old ones."
@@ -26365,6 +26521,10 @@ msgstr "Guests will no longer be able to book this service. Existing reservation
 #: app/components/settings/cards/organization/email-sending-card.tsx:287
 msgid "Guests will see mail from {sendingAddress} once verified."
 msgstr "Guests will see mail from {sendingAddress} once verified."
+
+#: app/components/modules/module-preview.tsx:13
+msgid "Guests with the app reorder more often."
+msgstr "Guests with the app reorder more often."
 
 #: app/components/reservations/region-reservations-guard.tsx:73
 msgid "Guests: {guestsCount}"
@@ -26806,11 +26966,12 @@ msgid "Hired."
 msgstr "Hired."
 
 #: ../../packages/reports/src/ui/report-labels.ts:159
-#: app/components/app-sidebar.tsx:677
+#: app/components/app-sidebar.tsx:678
 #: app/components/command-menu.tsx:153
 #: app/components/roles/tenant-role-access-manager.tsx:436
 #: app/components/workspace-breadcrumb.tsx:38
 #: app/routes/_app+/$orgSlug_+/staff+/hiring.tsx:42
+#: app/utils/modules/module-copy.ts:78
 msgid "Hiring"
 msgstr "Hiring"
 
@@ -26821,6 +26982,10 @@ msgstr "Hiring manager"
 #: app/routes/_app+/$orgSlug_+/staff+/hiring.tsx:48
 msgid "Hiring sections"
 msgstr "Hiring sections"
+
+#: app/utils/modules/module-copy.ts:20
+msgid "Hiring, schedules, the time clock and labor costs for your team."
+msgstr "Hiring, schedules, the time clock and labor costs for your team."
 
 #: app/components/settings/cards/notification-preferences-card.tsx:49
 msgid "Hiring: someone applied for a job"
@@ -27594,6 +27759,10 @@ msgstr "Import daily sales"
 msgid "Import design"
 msgstr "Import design"
 
+#: app/utils/modules/module-copy.ts:143
+msgid "Import designs from Canva and send prints to it."
+msgstr "Import designs from Canva and send prints to it."
+
 #: app/routes/_app+/$orgSlug_+/menu+/import.$importId.tsx:447
 msgid "Import failed"
 msgstr "Import failed"
@@ -27611,8 +27780,8 @@ msgstr "Import floor plan"
 msgid "Import from Canva"
 msgstr "Import from Canva"
 
-#: app/routes/organizations+/create.tsx:1446
-#: app/routes/organizations+/create.tsx:1461
+#: app/routes/organizations+/create.tsx:1452
+#: app/routes/organizations+/create.tsx:1467
 msgid "Import from website or file"
 msgstr "Import from website or file"
 
@@ -27847,7 +28016,7 @@ msgid "In-House Tips"
 msgstr "In-House Tips"
 
 #: app/components/locations/copy-settings-dialog.tsx:272
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1093
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1103
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:359
 msgid "Inactive"
 msgstr "Inactive"
@@ -27901,6 +28070,7 @@ msgstr "Include supplier {supplierName}"
 msgid "Include the country code, like +14155550123."
 msgstr "Include the country code, like +14155550123."
 
+#: app/components/modules/plan-comparison-table.tsx:69
 #: app/utils/discounts/summary.ts:447
 msgid "Included"
 msgstr "Included"
@@ -27917,11 +28087,11 @@ msgstr "Included in your plan"
 msgid "Included when tips are divided."
 msgstr "Included when tips are divided."
 
-#: app/components/settings/cards/organization/billing-card.tsx:477
+#: app/components/settings/cards/organization/billing-card.tsx:497
 msgid "Includes {includesSeatsValue} user seats"
 msgstr ""
 
-#: app/routes/organizations+/create.tsx:1888
+#: app/routes/organizations+/create.tsx:1900
 msgid "Includes {seats} user seats"
 msgstr ""
 
@@ -28050,7 +28220,7 @@ msgstr "Instantly enable Checkout.com (mock)"
 msgid "Instantly enable Stripe (mock)"
 msgstr "Instantly enable Stripe (mock)"
 
-#: app/components/app-sidebar.tsx:778
+#: app/components/app-sidebar.tsx:789
 #: app/components/settings/cards/organization/integrations-card.tsx:195
 #: app/components/workspace-breadcrumb.tsx:66
 #: app/routes/_app+/$orgSlug_+/notes.$noteId.tsx:1035
@@ -28145,12 +28315,13 @@ msgstr ""
 msgid "Invalid Verification Type"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:432
+#: app/components/app-sidebar.tsx:433
 #: app/components/inventory/inventory-chrome.tsx:39
 #: app/components/roles/tenant-role-access-manager.tsx:558
 #: app/components/settings/cards/alert-settings-card.tsx:46
 #: app/components/settings/cards/alert-settings-card.tsx:217
 #: app/components/workspace-breadcrumb.tsx:91
+#: app/utils/modules/module-copy.ts:23
 msgid "Inventory"
 msgstr "Inventory"
 
@@ -28264,7 +28435,7 @@ msgstr ""
 msgid "Invite our access user back to the developer account with the app manager role."
 msgstr "Invite our access user back to the developer account with the app manager role."
 
-#: app/routes/organizations+/create.tsx:1257
+#: app/routes/organizations+/create.tsx:1263
 msgid "Invite team members"
 msgstr ""
 
@@ -28514,6 +28685,10 @@ msgstr "It is too late to change this booking that way."
 msgid "It is too late to undo this entry."
 msgstr "It is too late to undo this entry."
 
+#: app/utils/plan-notices/bell.ts:38
+msgid "It is turned off. Everything you entered is kept."
+msgstr "It is turned off. Everything you entered is kept."
+
 #: app/routes/_app+/$orgSlug_+/inventory+/stock.$itemId.tsx:962
 msgid "It is used in these recipes:"
 msgstr "It is used in these recipes:"
@@ -28557,6 +28732,14 @@ msgstr "It stops serving your site at once and becomes free for others to connec
 #: app/components/website/domain/connect-card.tsx:170
 msgid "It stops working once this domain points at your Menuza site."
 msgstr "It stops working once this domain points at your Menuza site."
+
+#: app/utils/plan-notices/bell.ts:44
+msgid "It takes orders and bookings again and is billed again from that day."
+msgstr "It takes orders and bookings again and is billed again from that day."
+
+#: app/utils/plan-notices/bell.ts:51
+msgid "It takes orders and bookings again and is billed again from today."
+msgstr "It takes orders and bookings again and is billed again from today."
 
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:1090
 msgid "It was due an hour ago and nobody has started it."
@@ -28667,7 +28850,7 @@ msgstr "Item Photos"
 msgid "items"
 msgstr "items"
 
-#: app/components/app-sidebar.tsx:392
+#: app/components/app-sidebar.tsx:393
 #: app/components/customers/person-orders-panel.tsx:165
 #: app/components/discounts/deal-groups.tsx:126
 #: app/components/discounts/discount-form.tsx:1425
@@ -28915,6 +29098,10 @@ msgstr "Jump into an existing restaurant, accept pending invitations, or add a n
 msgid "Just Eat"
 msgstr "Just Eat"
 
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:111
+msgid "Just for you"
+msgstr "Just for you"
+
 #: app/components/inventory/count-controls-panels.tsx:60
 msgid "just now"
 msgstr "just now"
@@ -28944,6 +29131,10 @@ msgstr "Keep {subject}"
 #: app/components/menu/photo-test-panel.tsx:251
 msgid "Keep A"
 msgstr "Keep A"
+
+#: app/utils/modules/module-copy.ts:51
+msgid "Keep a walk-in waitlist and text guests when it is time."
+msgstr "Keep a walk-in waitlist and text guests when it is time."
 
 #: app/components/reservations/payment-panel.tsx:709
 msgid "Keep as is"
@@ -29336,6 +29527,10 @@ msgstr "Kitchen manager"
 msgid "Kitchen name (optional)"
 msgstr "Kitchen name (optional)"
 
+#: app/utils/modules/module-copy.ts:110
+msgid "Kitchen routines"
+msgstr "Kitchen routines"
+
 #: app/components/pos/terminal-profiles.tsx:74
 msgid "Kitchen station"
 msgstr "Kitchen station"
@@ -29420,7 +29615,7 @@ msgid "Label calls to find them later. With automatic tagging on, the agent appl
 msgstr "Label calls to find them later. With automatic tagging on, the agent applies the tag when the description fits the call."
 
 #: ../../packages/reports/src/ui/report-labels.ts:158
-#: app/components/app-sidebar.tsx:672
+#: app/components/app-sidebar.tsx:673
 #: app/components/command-menu.tsx:152
 #: app/components/reports/monthly-results-screen.tsx:59
 #: app/components/staff/labor/labor-page.tsx:211
@@ -29454,6 +29649,10 @@ msgstr "Labor cost percent by day"
 msgid "Labor cost percent by workplace"
 msgstr "Labor cost percent by workplace"
 
+#: app/utils/modules/module-copy.ts:74
+msgid "Labor costs"
+msgstr "Labor costs"
+
 #: app/components/workspace-breadcrumb.tsx:33
 #: app/routes/_app+/$orgSlug_+/staff+/timeclock.tsx:48
 msgid "Labor rules"
@@ -29479,6 +29678,11 @@ msgstr "Labor share of typical sales"
 #: app/components/staff/labor/labor-page.tsx:267
 msgid "Labor view"
 msgstr "Labor view"
+
+#: app/components/app-sidebar.tsx:784
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:178
+msgid "Labs"
+msgstr "Labs"
 
 #: app/utils/inventory/starter-lists.ts:68
 msgid "Lamb"
@@ -30246,7 +30450,7 @@ msgstr "Left to refund"
 msgid "Left to right"
 msgstr "Left to right"
 
-#: app/components/app-sidebar.tsx:826
+#: app/components/app-sidebar.tsx:837
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:172
 msgid "Legal"
 msgstr "Legal"
@@ -30354,6 +30558,10 @@ msgstr "Let the agent transfer calls"
 #: app/components/reservations/waitlist/waitlist-settings.tsx:290
 msgid "Let the host stand keep a live queue for this location."
 msgstr "Let the host stand keep a live queue for this location."
+
+#: app/utils/modules/module-copy.ts:63
+msgid "Let the phone assistant take bookings."
+msgstr "Let the phone assistant take bookings."
 
 #: app/components/website/domain/domain-ui.tsx:45
 msgid "Letting Menuza manage a domain needs the main domain (example.com), not a subdomain."
@@ -30601,7 +30809,7 @@ msgstr "Linked customer"
 msgid "Linked to a POS"
 msgstr "Linked to a POS"
 
-#: app/components/app-sidebar.tsx:538
+#: app/components/app-sidebar.tsx:539
 #: app/routes/_app+/$orgSlug_+/marketing+/links.tsx:155
 msgid "Links"
 msgstr "Links"
@@ -30648,6 +30856,7 @@ msgstr "Listening"
 msgid "Listing Sync"
 msgstr "Listing Sync"
 
+#: app/components/billing/billing-locations-card.tsx:103
 #: app/components/hiring/job-labels.ts:49
 #: app/components/settings/cards/organization/customer-app-card.tsx:33
 #: app/components/settings/cards/organization/pos-integrations-card.tsx:517
@@ -31146,7 +31355,7 @@ msgstr "Local search keywords"
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:167
 #: app/routes/_app+/$orgSlug_+/reports+/online-uptime.tsx:209
 #: app/routes/_app+/$orgSlug_+/reports+/product-mix.tsx:211
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:968
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:978
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:328
 #: app/routes/_app+/$orgSlug_+/settings+/payments-calculator.tsx:225
 #: app/routes/_app+/$orgSlug_+/website+/events._index.tsx:405
@@ -31234,7 +31443,7 @@ msgstr "Location tags and import"
 msgid "Location time zone changed"
 msgstr "Location time zone changed"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1012
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1019
 msgid "Location time zone is used to compute reservation seating slots. Changing the time zone will prompt you to re-derive future reservation times in Reservations Settings."
 msgstr "Location time zone is used to compute reservation seating slots. Changing the time zone will prompt you to re-derive future reservation times in Reservations Settings."
 
@@ -31251,14 +31460,15 @@ msgstr "Location: {locationName}"
 msgid "Location: {title}"
 msgstr "Location: {title}"
 
-#: app/components/app-sidebar.tsx:748
+#: app/components/app-sidebar.tsx:749
+#: app/components/billing/billing-locations-card.tsx:57
 #: app/components/discounts/discount-form.tsx:674
 #: app/components/discounts/discount-form.tsx:1884
 #: app/components/loyalty/promotion-dialog.tsx:812
 #: app/components/member-location-scope.tsx:137
 #: app/components/member-location-scope.tsx:231
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:486
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:757
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:767
 msgid "Locations"
 msgstr "Locations"
 
@@ -31417,7 +31627,7 @@ msgstr ""
 
 #: app/components/pos/ticket-settings.tsx:344
 #: app/components/website/branding-panel.tsx:432
-#: app/routes/organizations+/create.tsx:932
+#: app/routes/organizations+/create.tsx:936
 msgid "Logo"
 msgstr ""
 
@@ -31568,7 +31778,7 @@ msgstr "Lowest"
 msgid "Lowest total"
 msgstr "Lowest total"
 
-#: app/components/app-sidebar.tsx:623
+#: app/components/app-sidebar.tsx:624
 #: app/components/loyalty/customer-loyalty-panel.tsx:232
 #: app/components/loyalty/loyalty-chrome.tsx:90
 #: app/components/reports/monthly-results-screen.tsx:54
@@ -31615,6 +31825,7 @@ msgid "Loyalty reward"
 msgstr "Loyalty reward"
 
 #: app/components/loyalty/loyalty-chrome.tsx:102
+#: app/utils/modules/module-copy.ts:27
 msgid "Loyalty rewards"
 msgstr "Loyalty rewards"
 
@@ -31684,7 +31895,7 @@ msgstr "Made-in-house ingredients are nested too deeply. Simplify one of them."
 msgid "Mail to this domain may not be arriving. Open the domain to see which address."
 msgstr "Mail to this domain may not be arriving. Open the domain to see which address."
 
-#: app/components/app-sidebar.tsx:474
+#: app/components/app-sidebar.tsx:475
 #: app/components/command-menu.tsx:106
 #: app/components/workspace-breadcrumb.tsx:19
 msgid "Mailbox"
@@ -31960,11 +32171,11 @@ msgstr "Manage reservation book & waitlist"
 msgid "Manage reservation settings & experiences"
 msgstr "Manage reservation settings & experiences"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1007
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1014
 msgid "Manage reservations settings"
 msgstr "Manage reservations settings"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:760
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:770
 msgid "Manage restaurant locations, store hours, fulfillment methods, and delivery zones."
 msgstr "Manage restaurant locations, store hours, fulfillment methods, and delivery zones."
 
@@ -31981,7 +32192,7 @@ msgstr "Manage schedule"
 msgid "Manage staff"
 msgstr "Manage staff"
 
-#: app/components/settings/cards/organization/billing-card.tsx:202
+#: app/components/settings/cards/organization/billing-card.tsx:211
 msgid "Manage Subscription"
 msgstr ""
 
@@ -32045,7 +32256,7 @@ msgstr "Manage your restaurant's members."
 msgid "Manage your restaurant's name, slug, and profile image."
 msgstr "Manage your restaurant's name, slug, and profile image."
 
-#: app/components/settings/cards/organization/billing-card.tsx:111
+#: app/components/settings/cards/organization/billing-card.tsx:120
 msgid "Manage your restaurant's subscription"
 msgstr "Manage your restaurant's subscription"
 
@@ -32159,11 +32370,11 @@ msgstr "Mark {guestFirstName} as a no-show?"
 msgid "Mark {reviewableCount} as reviewed"
 msgstr "Mark {reviewableCount} as reviewed"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1152
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1162
 msgid "Mark Active"
 msgstr "Mark Active"
 
-#: app/components/ui/notification-bell.tsx:890
+#: app/components/ui/notification-bell.tsx:930
 msgid "Mark all as read"
 msgstr ""
 
@@ -32189,7 +32400,7 @@ msgstr "Mark as not done"
 msgid "Mark as preselected"
 msgstr "Mark as preselected"
 
-#: app/components/ui/notification-bell.tsx:595
+#: app/components/ui/notification-bell.tsx:635
 msgid "Mark as read"
 msgstr ""
 
@@ -32246,7 +32457,7 @@ msgstr "Mark done: {title}"
 msgid "Mark existing dishes that were not part of this import as unavailable."
 msgstr "Mark existing dishes that were not part of this import as unavailable."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1150
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1160
 msgid "Mark Inactive"
 msgstr "Mark Inactive"
 
@@ -32368,7 +32579,7 @@ msgstr "Marked available"
 msgid "Marked unavailable"
 msgstr "Marked unavailable"
 
-#: app/components/app-sidebar.tsx:485
+#: app/components/app-sidebar.tsx:486
 #: app/components/command-menu.tsx:111
 #: app/components/reports/monthly-results-screen.tsx:53
 #: app/components/reports/monthly-results-screen.tsx:62
@@ -32570,7 +32781,7 @@ msgstr ""
 msgid "MCP server"
 msgstr "MCP server"
 
-#: app/components/app-sidebar.tsx:816
+#: app/components/app-sidebar.tsx:827
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:1369
 msgid "MCP Server"
 msgstr ""
@@ -32618,7 +32829,7 @@ msgstr "Media details"
 msgid "Media details saved"
 msgstr "Media details saved"
 
-#: app/components/app-sidebar.tsx:357
+#: app/components/app-sidebar.tsx:358
 #: app/components/command-menu.tsx:102
 #: app/components/media-library/bulk-dish-photos.tsx:512
 #: app/components/media-library/bulk-dish-photos.tsx:843
@@ -32671,7 +32882,7 @@ msgstr "Member Went Quiet"
 msgid "members"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:755
+#: app/components/app-sidebar.tsx:756
 #: app/components/chat/chat-group-settings-dialog.tsx:83
 #: app/components/organization-members.tsx:199
 #: app/components/roles/tenant-role-access-manager.tsx:1517
@@ -32701,7 +32912,7 @@ msgstr "Members who created the most notes."
 msgid "Membership tiers"
 msgstr "Membership tiers"
 
-#: app/components/app-sidebar.tsx:369
+#: app/components/app-sidebar.tsx:370
 #: app/components/customers/person-marketing-card.tsx:57
 #: app/components/menu/drop-wizard/drop-form.tsx:738
 #: app/components/menu/drop-wizard/drop-form.tsx:754
@@ -32772,7 +32983,7 @@ msgstr "Menu Information"
 msgid "Menu item"
 msgstr "Menu item"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1028
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:1035
 msgid "Menu location overrides"
 msgstr "Menu location overrides"
 
@@ -32854,7 +33065,7 @@ msgstr "Menu Type & Capabilities"
 msgid "Menu updates have been failing for over 24 hours."
 msgstr "Menu updates have been failing for over 24 hours."
 
-#: app/components/app-sidebar.tsx:382
+#: app/components/app-sidebar.tsx:383
 #: app/components/command-menu-results.tsx:235
 #: app/components/command-menu-results.tsx:388
 #: app/routes/_app+/$orgSlug_+/menu+/_layout.tsx:77
@@ -32882,6 +33093,11 @@ msgstr "Menuza"
 msgid "Menuza already manages this domain."
 msgstr "Menuza already manages this domain."
 
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:110
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:192
+msgid "Menuza controls this one for your restaurant."
+msgstr "Menuza controls this one for your restaurant."
+
 #: app/components/website/domain/domain-ui.tsx:73
 msgid "Menuza does not manage this domain's DNS."
 msgstr "Menuza does not manage this domain's DNS."
@@ -32905,6 +33121,14 @@ msgstr "Menuza support asked to confirm it's you"
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:177
 msgid "Menuza Team"
 msgstr ""
+
+#: app/components/modules/module-card.tsx:110
+msgid "Menuza turned this off for your restaurant."
+msgstr "Menuza turned this off for your restaurant."
+
+#: app/components/modules/module-card.tsx:108
+msgid "Menuza turned this on for your restaurant."
+msgstr "Menuza turned this on for your restaurant."
 
 #: app/components/gbp/google-listing-tab.tsx:1087
 msgid "Menuza will stop syncing hours, links, and menu updates to this Google profile. Your Google listing itself will not be deleted."
@@ -33424,7 +33648,7 @@ msgstr "Modifier Group Name"
 msgid "Modifier groups"
 msgstr "Modifier groups"
 
-#: app/components/app-sidebar.tsx:397
+#: app/components/app-sidebar.tsx:398
 #: app/components/menu/item-form.tsx:963
 #: app/routes/_app+/$orgSlug_+/menu+/_layout.tsx:113
 #: app/routes/_app+/$orgSlug_+/menu+/modifiers._index.tsx:346
@@ -33455,6 +33679,14 @@ msgstr "Modify notes created by other team members."
 #: app/components/roles/tenant-role-access-manager.tsx:160
 msgid "Modify organization settings"
 msgstr "Modify organization settings"
+
+#: app/components/modules/plan-comparison-table.tsx:33
+msgid "Module"
+msgstr "Module"
+
+#: app/components/settings/cards/organization/billing-card.tsx:543
+msgid "Modules included"
+msgstr "Modules included"
 
 #: app/components/loyalty/promotion-dialog.tsx:552
 #: app/routes/_app+/$orgSlug_+/reservations+/calendar.tsx:217
@@ -33502,9 +33734,9 @@ msgstr "Month to date: {0} / {1}"
 msgid "monthly"
 msgstr "monthly"
 
-#: app/components/settings/cards/organization/billing-card.tsx:232
+#: app/components/settings/cards/organization/billing-card.tsx:241
 #: app/routes/_app+/$orgSlug_+/website+/events.$eventId.tsx:749
-#: app/routes/organizations+/create.tsx:1189
+#: app/routes/organizations+/create.tsx:1193
 msgid "Monthly"
 msgstr ""
 
@@ -33757,6 +33989,10 @@ msgstr "Move question {number} up"
 msgid "Move stock between your locations."
 msgstr "Move stock between your locations."
 
+#: app/utils/modules/module-copy.ts:95
+msgid "Move stock between your places."
+msgstr "Move stock between your places."
+
 #: app/components/staff/onboarding/template-editor.tsx:233
 msgid "Move task {position} down"
 msgstr "Move task {position} down"
@@ -33979,7 +34215,7 @@ msgstr "My support requests"
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:268
 #: app/routes/_app+/$orgSlug_+/website+/forms.tsx:211
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:5417
-#: app/routes/organizations+/create.tsx:999
+#: app/routes/organizations+/create.tsx:1003
 #: app/utils/people/people-view.ts:14
 #: app/utils/website/field-types.ts:25
 #: app/utils/website/field-types.ts:28
@@ -34955,7 +35191,7 @@ msgstr "No active rewards yet. Customers can earn but not redeem."
 msgid "No active sessions"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:184
+#: app/components/settings/cards/organization/billing-card.tsx:193
 msgid "No active subscription"
 msgstr ""
 
@@ -35484,6 +35720,10 @@ msgstr ""
 msgid "No experiences configured yet"
 msgstr "No experiences configured yet"
 
+#: app/components/settings/cards/organization/billing-card.tsx:547
+msgid "No extra modules"
+msgstr "No extra modules"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/social.accounts.tsx:232
 msgid "No Facebook Page found"
 msgstr "No Facebook Page found"
@@ -35696,7 +35936,7 @@ msgstr "No locations"
 msgid "No locations available."
 msgstr "No locations available."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:942
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:952
 msgid "No locations found."
 msgstr "No locations found."
 
@@ -35708,7 +35948,7 @@ msgstr "No locations to check"
 msgid "No locations to check."
 msgstr "No locations to check."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:925
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:935
 msgid "No locations yet"
 msgstr "No locations yet"
 
@@ -35765,7 +36005,7 @@ msgstr "No matching calls"
 msgid "No matching images"
 msgstr "No matching images"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:936
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:946
 msgid "No matching locations"
 msgstr "No matching locations"
 
@@ -36244,6 +36484,10 @@ msgstr "No posts this month."
 #: app/components/staff/schedule/availability-sheet.tsx:38
 msgid "No preference"
 msgstr "No preference"
+
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:203
+msgid "No previews are offered right now."
+msgstr "No previews are offered right now."
 
 #: app/components/inventory/transfer-terms-dialog.tsx:326
 msgid "No price (cost)"
@@ -37077,6 +37321,10 @@ msgstr "Not available for {fqdn} yet"
 msgid "Not available in your data region yet"
 msgstr "Not available in your data region yet"
 
+#: app/components/modules/module-card.tsx:143
+msgid "Not available on your plan"
+msgstr "Not available on your plan"
+
 #: app/components/hiring/applicant-labels.ts:55
 msgid "Not available when we need them"
 msgstr "Not available when we need them"
@@ -37099,6 +37347,10 @@ msgstr "Not available with tiers. Turn tiers off first."
 #: app/components/discounts/discount-form.tsx:1166
 msgid "Not available yet for <0>{currency}</0>. Use a percentage."
 msgstr "Not available yet for <0>{currency}</0>. Use a percentage."
+
+#: app/components/billing/billing-locations-card.tsx:132
+msgid "Not billed"
+msgstr "Not billed"
 
 #: app/components/media-library/bulk-dish-photos.tsx:817
 msgid "Not changed"
@@ -37220,13 +37472,33 @@ msgstr "Not given"
 msgid "Not in an area"
 msgstr "Not in an area"
 
+#: app/components/modules/module-card.tsx:81
+msgid "Not in your plan"
+msgstr "Not in your plan"
+
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:118
+msgid "Not in your region yet"
+msgstr "Not in your region yet"
+
 #: app/components/inventory/invoice-read-panel.tsx:155
 msgid "Not in your stock"
 msgstr "Not in your stock"
 
+#: app/components/modules/plan-comparison-table.tsx:69
+msgid "Not included"
+msgstr "Not included"
+
+#: app/components/billing/billing-locations-card.tsx:118
+msgid "Not launched"
+msgstr "Not launched"
+
 #: app/components/settings/cards/organization/customer-app-card.tsx:36
 msgid "Not live yet"
 msgstr "Not live yet"
+
+#: app/components/billing/billing-locations-card.tsx:99
+msgid "Not live yet: free"
+msgstr "Not live yet: free"
 
 #: app/components/inventory/invoice-warning-badges.tsx:10
 msgid "Not matched to stock"
@@ -37249,6 +37521,15 @@ msgstr "Not now"
 #: app/components/pos/terminal-profiles.tsx:861
 msgid "Not on a profile. Settings are this terminal's own."
 msgstr "Not on a profile. Settings are this terminal's own."
+
+#: app/components/modules/module-locks.tsx:60
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:120
+msgid "Not on your plan"
+msgstr "Not on your plan"
+
+#: app/components/modules/upgrade-sheet.tsx:70
+msgid "Not on your plan. Included in {planName}."
+msgstr "Not on your plan. Included in {planName}."
 
 #: app/components/locations/checkout-rules-cards.tsx:431
 msgid "Not online"
@@ -37532,7 +37813,7 @@ msgstr ""
 msgid "notes"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:351
+#: app/components/app-sidebar.tsx:352
 #: app/components/command-menu.tsx:101
 #: app/components/customers/person-notes-panel.tsx:61
 #: app/components/hiring/candidate-sheet.tsx:360
@@ -37664,7 +37945,7 @@ msgstr "Nothing has fired yet."
 msgid "Nothing has happened to this item yet."
 msgstr "Nothing has happened to this item yet."
 
-#: app/components/ui/notification-bell.tsx:648
+#: app/components/ui/notification-bell.tsx:688
 msgid "Nothing here yet!"
 msgstr ""
 
@@ -37962,7 +38243,7 @@ msgstr "Notification Message"
 msgid "Notification Preferences"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:821
+#: app/components/app-sidebar.tsx:832
 #: app/components/workspace-breadcrumb.tsx:67
 msgid "Notifications"
 msgstr ""
@@ -38117,10 +38398,12 @@ msgstr ""
 msgid "Of the actual cost, <0>{noRecipeMoney}</0> is items no recipe uses."
 msgstr "Of the actual cost, <0>{noRecipeMoney}</0> is items no recipe uses."
 
+#: app/components/billing/billing-locations-card.tsx:120
 #: app/components/inventory/routines-screen.tsx:256
 #: app/components/locations/order-policies-card.tsx:85
 #: app/components/marketing/programs-section.tsx:55
 #: app/components/marketing/short-links-screen.tsx:151
+#: app/components/modules/module-card.tsx:89
 #: app/components/phone-agent/settings-nav.tsx:92
 #: app/components/pos/station-register-settings.tsx:153
 #: app/components/pos/station-register-settings.tsx:330
@@ -38242,6 +38525,7 @@ msgstr "Olive oil"
 #: app/components/inventory/routines-screen.tsx:252
 #: app/components/marketing/programs-section.tsx:56
 #: app/components/marketing/short-links-screen.tsx:151
+#: app/components/modules/module-card.tsx:85
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:752
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:366
 msgid "On"
@@ -38609,6 +38893,10 @@ msgstr "Online & In-house"
 msgid "Online and automatic discounts"
 msgstr "Online and automatic discounts"
 
+#: app/utils/modules/module-copy.ts:46
+msgid "Online booking"
+msgstr "Online booking"
+
 #: app/routes/_app+/$orgSlug_+/reservations+/settings._index.tsx:337
 msgid "Online booking enabled"
 msgstr "Online booking enabled"
@@ -38845,6 +39133,10 @@ msgstr "Only an item made in house can have its own recipe."
 #: app/routes/_app+/$orgSlug_+/settings+/legal.tsx:228
 msgid "Only an owner can accept, and not from a support session."
 msgstr "Only an owner can accept, and not from a support session."
+
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:190
+msgid "Only an owner or admin can change this one."
+msgstr "Only an owner or admin can change this one."
 
 #: app/components/reservations/detail-sheet.tsx:546
 msgid "Only an upcoming booking can be re-sent."
@@ -39105,6 +39397,7 @@ msgstr "Only your team sees notes. The applicant never does."
 #: app/components/inventory/invoice-inbox-panel.tsx:287
 #: app/components/launch/launch-checklist.tsx:277
 #: app/components/marketing/programs-section.tsx:157
+#: app/components/modules/module-card.tsx:121
 #: app/components/orders/new-order-banner.tsx:65
 #: app/components/phone-agent/flow-editor/flow-meta.ts:97
 #: app/components/pos/pos-day-report.tsx:394
@@ -39262,7 +39555,7 @@ msgstr ""
 msgid "Open link"
 msgstr "Open link"
 
-#: app/components/ui/notification-bell.tsx:880
+#: app/components/ui/notification-bell.tsx:920
 msgid "Open menu"
 msgstr ""
 
@@ -39872,7 +40165,7 @@ msgstr "Optional. The most items discounted in one order."
 msgid "Optional. The most this discount gives in a week (Monday to Sunday), in <0>{currency}</0>. It pauses by itself when it is spent and starts again next week."
 msgstr "Optional. The most this discount gives in a week (Monday to Sunday), in <0>{currency}</0>. It pauses by itself when it is spent and starts again next week."
 
-#: app/components/app-sidebar.tsx:402
+#: app/components/app-sidebar.tsx:403
 #: app/components/command-menu-results.tsx:237
 #: app/components/command-menu-results.tsx:390
 #: app/components/discounts/discount-form.tsx:2122
@@ -40011,6 +40304,10 @@ msgstr "Order accepted."
 #: app/components/print/restaurant/vertical-ui.tsx:270
 msgid "Order ahead (menu)"
 msgstr "Order ahead (menu)"
+
+#: app/utils/modules/module-copy.ts:134
+msgid "Order ahead posters"
+msgstr "Order ahead posters"
 
 #: app/components/orders/orders-bell.tsx:56
 msgid "Order alert sound"
@@ -40192,6 +40489,10 @@ msgstr "Order online"
 msgid "Order Preparation Time"
 msgstr "Order Preparation Time"
 
+#: app/utils/modules/module-copy.ts:139
+msgid "Order printed pieces to your door."
+msgstr "Order printed pieces to your door."
+
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:1094
 #: app/routes/_app+/$orgSlug_+/marketing+/print.$designId.tsx:1097
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders._index.tsx:70
@@ -40314,7 +40615,7 @@ msgstr "Ordering now"
 msgid "Ordering options"
 msgstr "Ordering options"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1098
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1108
 msgid "Ordering paused"
 msgstr "Ordering paused"
 
@@ -40338,7 +40639,7 @@ msgstr "Ordering Window"
 msgid "orders"
 msgstr "orders"
 
-#: app/components/app-sidebar.tsx:414
+#: app/components/app-sidebar.tsx:415
 #: app/components/command-menu-results.tsx:252
 #: app/components/command-menu-results.tsx:267
 #: app/components/command-menu-results.tsx:384
@@ -40483,6 +40784,10 @@ msgstr "Orders Schedule"
 #: app/components/website/action-targets-card.tsx:208
 msgid "Orders through Menuza cost you nothing per order."
 msgstr "Orders through Menuza cost you nothing per order."
+
+#: app/utils/modules/module-copy.ts:83
+msgid "Orders to suppliers and deliveries."
+msgstr "Orders to suppliers and deliveries."
 
 #: app/components/settings/cards/alert-settings-card.tsx:40
 #: app/components/settings/cards/alert-settings-card.tsx:76
@@ -40951,9 +41256,9 @@ msgstr "Overtime moved after this card was approved. Reopen it to review the new
 msgid "Overtime rules used to estimate hours and cost. Leave them off if you do not use them."
 msgstr "Overtime rules used to estimate hours and cost. Leave them off if you do not use them."
 
-#: app/components/app-sidebar.tsx:375
-#: app/components/app-sidebar.tsx:491
-#: app/components/app-sidebar.tsx:629
+#: app/components/app-sidebar.tsx:376
+#: app/components/app-sidebar.tsx:492
+#: app/components/app-sidebar.tsx:630
 #: app/components/loyalty/loyalty-chrome.tsx:48
 #: app/components/reservations/detail-sheet.tsx:857
 #: app/components/reservations/host-subnav.tsx:129
@@ -41100,7 +41405,7 @@ msgstr ""
 msgid "Page URL"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:695
+#: app/components/app-sidebar.tsx:696
 #: app/components/command-menu.tsx:163
 #: app/components/workspace-breadcrumb.tsx:57
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:58
@@ -41529,7 +41834,7 @@ msgid "Pause online orders for"
 msgstr "Pause online orders for"
 
 #: app/components/locations/bulk-ordering-dialog.tsx:222
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:877
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:887
 msgid "Pause ordering"
 msgstr "Pause ordering"
 
@@ -41541,6 +41846,14 @@ msgstr "Pause orders"
 msgid "Pause program"
 msgstr "Pause program"
 
+#: app/components/locations/location-season-card.tsx:110
+msgid "Pause season"
+msgstr "Pause season"
+
+#: app/components/locations/location-season-card.tsx:193
+msgid "Pause this location"
+msgstr "Pause this location"
+
 #: app/components/orders/ordering-controls.tsx:85
 msgid "Pause web and QR orders when the kitchen is overwhelmed, or add prep time in busy mode. Counter sales are not affected."
 msgstr "Pause web and QR orders when the kitchen is overwhelmed, or add prep time in busy mode. Counter sales are not affected."
@@ -41549,6 +41862,7 @@ msgstr "Pause web and QR orders when the kitchen is overwhelmed, or add prep tim
 msgid "paused"
 msgstr ""
 
+#: app/components/billing/billing-locations-card.tsx:116
 #: app/components/discounts/discount-history.tsx:50
 #: app/components/inventory/repeat-orders-panel.tsx:70
 #: app/components/marketing/programs-section.tsx:58
@@ -41582,6 +41896,14 @@ msgstr "Paused after failures"
 msgid "Paused by staff"
 msgstr "Paused by staff"
 
+#: app/components/billing/billing-locations-card.tsx:96
+msgid "Paused for the season"
+msgstr "Paused for the season"
+
+#: app/components/billing/billing-locations-card.tsx:94
+msgid "Paused for the season, back {backOn}"
+msgstr "Paused for the season, back {backOn}"
+
 #: app/components/dashboard/blocks/attention-block.tsx:299
 msgid "Paused since {since}, until {until}."
 msgstr "Paused since {since}, until {until}."
@@ -41610,6 +41932,10 @@ msgstr "Paused until resumed"
 msgid "Paused until you resume"
 msgstr "Paused until you resume"
 
+#: app/components/locations/location-season-card.tsx:127
+msgid "Paused until you resume it (nine months at most)."
+msgstr "Paused until you resume it (nine months at most)."
+
 #: app/utils/discounts/labels.ts:53
 msgid "Paused: budget reached"
 msgstr "Paused: budget reached"
@@ -41621,6 +41947,10 @@ msgstr "Paused: daily limit reached, resumes <0/>"
 #: app/components/media-library/restyle-run-status.tsx:80
 msgid "Paused: restyling is switched off for now."
 msgstr "Paused: restyling is switched off for now."
+
+#: app/components/locations/location-season-card.tsx:125
+msgid "Paused. It reopens on {reopens}."
+msgstr "Paused. It reopens on {reopens}."
 
 #: app/utils/discounts/summary.ts:482
 msgid "Pauses after {amount} is given in a week"
@@ -41845,7 +42175,7 @@ msgstr "Payment under review"
 msgid "Payment window expired before it was paid."
 msgstr "Payment window expired before it was paid."
 
-#: app/components/app-sidebar.tsx:788
+#: app/components/app-sidebar.tsx:799
 #: app/components/reservations/payment-panel.tsx:452
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:126
 #: app/routes/mock-payments+/checkout-com.dashboard.tsx:207
@@ -42072,8 +42402,8 @@ msgstr "per kg"
 msgid "per litre"
 msgstr "per litre"
 
-#: app/components/settings/cards/organization/billing-card.tsx:464
-#: app/routes/organizations+/create.tsx:1876
+#: app/components/settings/cards/organization/billing-card.tsx:484
+#: app/routes/organizations+/create.tsx:1885
 msgid "per month"
 msgstr ""
 
@@ -42238,7 +42568,7 @@ msgstr ""
 #: app/routes/_app+/$orgSlug_+/inventory+/purchasing.suppliers.$supplierId.tsx:333
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:314
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:718
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:974
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:984
 #: app/routes/_app+/$orgSlug_+/staff+/team.new.tsx:173
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:238
 #: app/utils/reservations/labels.ts:48
@@ -42249,7 +42579,7 @@ msgstr ""
 msgid "Phone (with country code)"
 msgstr "Phone (with country code)"
 
-#: app/components/app-sidebar.tsx:557
+#: app/components/app-sidebar.tsx:558
 #: app/components/command-menu.tsx:131
 #: app/components/phone-agent/settings-nav.tsx:78
 #: app/components/reports/monthly-results-screen.tsx:52
@@ -42270,6 +42600,10 @@ msgstr "Phone agent usage"
 #: app/routes/_app+/$orgSlug_+/marketing+/customer-app.tsx:167
 msgid "Phone banner"
 msgstr "Phone banner"
+
+#: app/utils/modules/module-copy.ts:62
+msgid "Phone bookings"
+msgstr "Phone bookings"
 
 #: app/components/hiring/applicant-labels.ts:36
 #: app/components/inventory/supplier-form.tsx:39
@@ -42698,7 +43032,7 @@ msgstr "Pickles"
 #: app/components/orders/order-history-tab.tsx:257
 #: app/components/orders/slot-limits-panel.tsx:164
 #: app/routes/_app+/$orgSlug_+/orders.tsx:555
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1059
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1069
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:446
 #: app/routes/_app+/$orgSlug_+/settings+/locations.defaults.tsx:531
 #: app/routes/_app+/$orgSlug_+/settings+/payments-calculator.tsx:268
@@ -42893,7 +43227,7 @@ msgstr "Plan a customer email"
 msgid "Plan Name"
 msgstr ""
 
-#: app/routes/organizations+/create.tsx:1803
+#: app/routes/organizations+/create.tsx:1812
 msgid "Plan not available"
 msgstr ""
 
@@ -43058,15 +43392,15 @@ msgstr "Played while a transfer is ringing."
 msgid "Playful"
 msgstr "Playful"
 
-#: app/routes/organizations+/create.tsx:1806
+#: app/routes/organizations+/create.tsx:1815
 msgid "Please check configuration"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:396
+#: app/components/settings/cards/organization/billing-card.tsx:413
 msgid "Please check your Stripe configuration"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:294
+#: app/components/settings/cards/organization/billing-card.tsx:307
 msgid "Please check your Stripe configuration or try again later"
 msgstr ""
 
@@ -43137,6 +43471,10 @@ msgstr "Point of sale"
 #: app/utils/loyalty/loyalty-labels.ts:38
 msgid "Points"
 msgstr "Points"
+
+#: app/utils/modules/module-copy.ts:28
+msgid "Points and rewards that bring guests back."
+msgstr "Points and rewards that bring guests back."
 
 #: app/components/loyalty/program-form.tsx:602
 msgid "Points are called"
@@ -43360,6 +43698,10 @@ msgstr "Post deleted and removed from Google."
 msgid "Post deleted."
 msgstr "Post deleted."
 
+#: app/utils/modules/module-copy.ts:79
+msgid "Post jobs and manage applicants."
+msgstr "Post jobs and manage applicants."
+
 #: app/routes/_app+/$orgSlug_+/staff+/hiring.tsx:44
 msgid "Post jobs, review applicants and get new hires started."
 msgstr "Post jobs, review applicants and get new hires started."
@@ -43474,7 +43816,7 @@ msgstr "Prefix (optional)"
 msgid "Preload"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:462
+#: app/components/app-sidebar.tsx:463
 #: app/components/inventory/inventory-chrome.tsx:30
 #: app/components/inventory/inventory-chrome.tsx:55
 #: app/components/workspace-breadcrumb.tsx:95
@@ -43488,6 +43830,10 @@ msgstr "Prep filters"
 #: app/routes/_app+/$orgSlug_+/inventory+/prep.tsx:55
 msgid "Prep is not switched on for this organization."
 msgstr "Prep is not switched on for this organization."
+
+#: app/utils/modules/module-copy.ts:90
+msgid "Prep lists"
+msgstr "Prep lists"
 
 #: app/components/locations/location-setting-labels.ts:14
 msgid "Prep time"
@@ -43586,6 +43932,7 @@ msgstr "Pressing 0 won't reach anyone until you set a staff phone number above."
 msgid "Prev"
 msgstr "Prev"
 
+#: app/components/labs/preview-banner.tsx:41
 #: app/components/menu/menu-bulk-edit-sheet.tsx:792
 #: app/components/pos/ticket-settings.tsx:949
 #: app/components/reservations/messages/message-settings.tsx:175
@@ -43596,6 +43943,7 @@ msgstr "Prev"
 #: app/components/website/publish-controls.tsx:304
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:188
 #: app/routes/_app+/$orgSlug_+/menu+/spreadsheet.tsx:298
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:107
 #: app/routes/_app+/$orgSlug_+/website+/forms.$formId.tsx:697
 #: app/routes/_app+/$orgSlug_+/website+/generate.tsx:177
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:7112
@@ -43780,8 +44128,8 @@ msgstr "Price list applied."
 msgid "Price list date"
 msgstr "Price list date"
 
-#: app/components/settings/cards/organization/billing-card.tsx:435
-#: app/routes/organizations+/create.tsx:1840
+#: app/components/settings/cards/organization/billing-card.tsx:452
+#: app/routes/organizations+/create.tsx:1849
 msgid "Price not configured"
 msgstr ""
 
@@ -43891,7 +44239,7 @@ msgstr "Pricing"
 msgid "Pricing & Tax"
 msgstr "Pricing & Tax"
 
-#: app/components/settings/cards/organization/billing-card.tsx:393
+#: app/components/settings/cards/organization/billing-card.tsx:410
 msgid "Pricing not available"
 msgstr ""
 
@@ -43993,10 +44341,11 @@ msgstr "Print orders"
 msgid "Print proof"
 msgstr "Print proof"
 
-#: app/components/app-sidebar.tsx:543
+#: app/components/app-sidebar.tsx:544
 #: app/components/command-menu.tsx:117
 #: app/components/command-menu.tsx:126
 #: app/routes/_app+/$orgSlug_+/marketing+/print._index.tsx:46
+#: app/utils/modules/module-copy.ts:39
 #: app/utils/print/print-notifications.ts:59
 msgid "Print shop"
 msgstr "Print shop"
@@ -44062,7 +44411,7 @@ msgstr "Priority"
 msgid "Priority {position}"
 msgstr "Priority {position}"
 
-#: app/routes/organizations+/create.tsx:1909
+#: app/routes/organizations+/create.tsx:1922
 msgid "Priority support"
 msgstr ""
 
@@ -44167,7 +44516,7 @@ msgstr "Production has started, so this order can no longer be cancelled."
 msgid "Products that can replace each other, like two brands of olive oil. Sales use the first one, then the next when it runs out. Each keeps its own count, pack and price."
 msgstr "Products that can replace each other, like two brands of olive oil. Sales use the first one, then the next when it runs out. Each keeps its own count, pack and price."
 
-#: app/components/app-sidebar.tsx:175
+#: app/components/app-sidebar.tsx:176
 #: app/components/customers/person-marketing-card.tsx:61
 #: app/components/pos/terminal-profiles.tsx:852
 #: app/components/pos/terminals-manager.tsx:1727
@@ -44207,7 +44556,7 @@ msgstr "Profile saved."
 msgid "Profile Settings"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:634
+#: app/components/app-sidebar.tsx:635
 #: app/components/loyalty/loyalty-chrome.tsx:54
 msgid "Program"
 msgstr "Program"
@@ -44581,10 +44930,11 @@ msgstr "Purchases per payment card, email and device in 24 hours"
 msgid "Purchases the payment provider flags as higher risk wait here until you approve them or refund the buyer."
 msgstr "Purchases the payment provider flags as higher risk wait here until you approve them or refund the buyer."
 
-#: app/components/app-sidebar.tsx:455
+#: app/components/app-sidebar.tsx:456
 #: app/components/inventory/inventory-chrome.tsx:29
 #: app/components/inventory/inventory-chrome.tsx:51
 #: app/components/workspace-breadcrumb.tsx:94
+#: app/utils/modules/module-copy.ts:82
 msgid "Purchasing"
 msgstr "Purchasing"
 
@@ -44725,6 +45075,7 @@ msgstr "QR menu & table ordering"
 
 #: app/utils/discounts/labels.ts:172
 #: app/utils/loyalty/loyalty-labels.ts:110
+#: app/utils/modules/module-copy.ts:35
 msgid "QR ordering"
 msgstr "QR ordering"
 
@@ -44745,7 +45096,7 @@ msgstr "QR tab"
 msgid "QR table"
 msgstr "QR table"
 
-#: app/components/app-sidebar.tsx:807
+#: app/components/app-sidebar.tsx:818
 #: app/components/command-menu.tsx:121
 #: app/routes/_app+/$orgSlug_+/settings+/qr-ordering.tsx:109
 #: app/routes/_app+/$orgSlug_+/settings+/qr-tables.tsx:53
@@ -44838,7 +45189,7 @@ msgstr "Question {number}"
 msgid "Questions"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:335
+#: app/components/settings/cards/organization/billing-card.tsx:348
 msgid "Questions about billing?"
 msgstr ""
 
@@ -45065,6 +45416,10 @@ msgstr "Read from the photo by a computer, so it can be wrong. Check each line a
 msgid "Read invoices"
 msgstr "Read invoices"
 
+#: app/components/modules/module-card.tsx:77
+msgid "Read only"
+msgstr "Read only"
+
 #: app/components/roles/tenant-role-access-manager.tsx:156
 msgid "Read organization details, verified domain, and storage status."
 msgstr "Read organization details, verified domain, and storage status."
@@ -45227,6 +45582,10 @@ msgstr "Ready to take bookings"
 #: app/components/marketing/programs-section.tsx:95
 msgid "Ready-made automations. Turn one on and it starts for new guests only; you can change it any time."
 msgstr "Ready-made automations. Turn one on and it starts for new guests only; you can change it any time."
+
+#: app/utils/modules/module-copy.ts:111
+msgid "Ready-made back-of-house routines."
+msgstr "Ready-made back-of-house routines."
 
 #: app/routes/_app+/$orgSlug_+/inventory+/today.tsx:484
 msgid "Ready-made routines draft orders after a count, send you a Monday waste summary and a morning brief, and remind you before a supplier's cut-off."
@@ -45438,6 +45797,10 @@ msgstr "Recipe set"
 #: app/components/menu/delete-effects.tsx:372
 msgid "Recipes"
 msgstr "Recipes"
+
+#: app/utils/modules/module-copy.ts:86
+msgid "Recipes and food cost"
+msgstr "Recipes and food cost"
 
 #: app/utils/inventory/inventory-errors.ts:224
 #: app/utils/inventory/inventory-errors.ts:257
@@ -45705,6 +46068,10 @@ msgstr "Red"
 msgid "Redeem link"
 msgstr "Redeem link"
 
+#: app/utils/modules/module-copy.ts:114
+msgid "Redeem rewards"
+msgstr "Redeem rewards"
+
 #: app/utils/loyalty/loyalty-labels.ts:96
 msgid "Redeemed"
 msgstr "Redeemed"
@@ -45753,7 +46120,7 @@ msgstr "Redirect type"
 msgid "Redirected"
 msgstr "Redirected"
 
-#: app/components/app-sidebar.tsx:728
+#: app/components/app-sidebar.tsx:729
 #: app/components/command-menu.tsx:166
 #: app/components/workspace-breadcrumb.tsx:61
 #: app/routes/_app+/$orgSlug_+/website+/_layout.tsx:139
@@ -45789,6 +46156,7 @@ msgid "Referral reversed"
 msgstr "Referral reversed"
 
 #: app/routes/_app+/$orgSlug_+/loyalty+/overview.tsx:647
+#: app/utils/modules/module-copy.ts:118
 msgid "Referrals"
 msgstr "Referrals"
 
@@ -46567,7 +46935,7 @@ msgstr ""
 msgid "Remove ingredient {rowNumber}"
 msgstr "Remove ingredient {rowNumber}"
 
-#: app/routes/organizations+/create.tsx:1751
+#: app/routes/organizations+/create.tsx:1757
 msgid "Remove invite"
 msgstr ""
 
@@ -46930,6 +47298,10 @@ msgstr "Reopen card"
 msgid "Reopen job"
 msgstr "Reopen job"
 
+#: app/components/locations/location-season-card.tsx:153
+msgid "Reopen on a date"
+msgstr "Reopen on a date"
+
 #: app/utils/reservations/host-actions.ts:44
 msgid "Reopen table"
 msgstr "Reopen table"
@@ -47174,7 +47546,7 @@ msgstr "Report templates"
 msgid "Reported {reported}"
 msgstr "Reported {reported}"
 
-#: app/components/app-sidebar.tsx:344
+#: app/components/app-sidebar.tsx:345
 #: app/components/command-menu.tsx:100
 #: app/components/roles/tenant-role-access-manager.tsx:202
 #: app/components/workspace-breadcrumb.tsx:18
@@ -47414,7 +47786,7 @@ msgid "Reservation records will be deleted too"
 msgstr "Reservation records will be deleted too"
 
 #: ../../packages/reports/src/ui/report-labels.ts:160
-#: app/components/app-sidebar.tsx:577
+#: app/components/app-sidebar.tsx:578
 #: app/components/customers/person-marketing-card.tsx:50
 #: app/components/phone-agent/restaurant/vertical-ui.tsx:40
 #: app/components/pos/terminals-manager.tsx:1848
@@ -47425,7 +47797,8 @@ msgstr "Reservation records will be deleted too"
 #: app/components/settings/cards/organization/integrations-card.tsx:63
 #: app/components/website/action-targets-card.tsx:78
 #: app/components/workspace-breadcrumb.tsx:75
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:986
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:993
+#: app/utils/modules/module-copy.ts:15
 msgid "Reservations"
 msgstr "Reservations"
 
@@ -47568,7 +47941,7 @@ msgstr "Reset slot counters?"
 msgid "Reset this PIN?"
 msgstr "Reset this PIN?"
 
-#: app/routes/organizations+/create.tsx:1066
+#: app/routes/organizations+/create.tsx:1070
 msgid "Reset to auto-generated"
 msgstr ""
 
@@ -47674,11 +48047,11 @@ msgstr "Rest break"
 msgid "Rest of today"
 msgstr "Rest of today"
 
-#: app/routes/organizations+/create.tsx:940
+#: app/routes/organizations+/create.tsx:944
 msgid "Restaurant logo preview"
 msgstr "Restaurant logo preview"
 
-#: app/routes/organizations+/create.tsx:1325
+#: app/routes/organizations+/create.tsx:1331
 msgid "Restaurant size"
 msgstr "Restaurant size"
 
@@ -47686,7 +48059,7 @@ msgstr "Restaurant size"
 msgid "Restaurant Size"
 msgstr "Restaurant Size"
 
-#: app/components/app-sidebar.tsx:187
+#: app/components/app-sidebar.tsx:188
 #: app/components/nav-user.tsx:212
 #: app/components/team-switcher.tsx:143
 #: app/routes/_app+/organizations.tsx:192
@@ -47835,6 +48208,10 @@ msgstr "Resume {name}"
 msgid "Resume it"
 msgstr "Resume it"
 
+#: app/components/locations/location-season-card.tsx:136
+msgid "Resume now"
+msgstr "Resume now"
+
 #: app/components/locations/bulk-ordering-dialog.tsx:117
 msgid "Resume online ordering"
 msgstr "Resume online ordering"
@@ -47844,7 +48221,7 @@ msgid "Resume only the discount"
 msgstr "Resume only the discount"
 
 #: app/components/locations/bulk-ordering-dialog.tsx:224
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:885
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:895
 msgid "Resume ordering"
 msgstr "Resume ordering"
 
@@ -48170,6 +48547,10 @@ msgstr "Reward approved on another terminal"
 msgid "Reward Available"
 msgstr "Reward Available"
 
+#: app/utils/modules/module-copy.ts:119
+msgid "Reward guests who bring a friend."
+msgstr "Reward guests who bring a friend."
+
 #: app/components/loyalty/program-extension-cards.tsx:255
 msgid "Reward regulars with up to {LOYALTY_MAX_TIERS} tiers based on qualifying earnings. Spending points never lowers a member’s tier."
 msgstr "Reward regulars with up to {LOYALTY_MAX_TIERS} tiers based on qualifying earnings. Spending points never lowers a member’s tier."
@@ -48178,7 +48559,7 @@ msgstr "Reward regulars with up to {LOYALTY_MAX_TIERS} tiers based on qualifying
 msgid "Reward type"
 msgstr "Reward type"
 
-#: app/components/app-sidebar.tsx:639
+#: app/components/app-sidebar.tsx:640
 #: app/components/loyalty/loyalty-chrome.tsx:60
 msgid "Rewards"
 msgstr "Rewards"
@@ -48186,6 +48567,10 @@ msgstr "Rewards"
 #: app/routes/_app+/$orgSlug_+/loyalty+/rewards.tsx:250
 msgid "Rewards are what customers spend their points on: a discount or a free item."
 msgstr "Rewards are what customers spend their points on: a discount or a free item."
+
+#: app/components/modules/module-preview.tsx:14
+msgid "Rewards give guests a reason to come back."
+msgstr "Rewards give guests a reason to come back."
 
 #: ../../packages/marketing/src/components/ai/rewrite-with-ai.tsx:75
 msgid "Rewrite with AI"
@@ -48233,7 +48618,7 @@ msgstr "Role name"
 msgid "Roles"
 msgstr "Roles"
 
-#: app/components/app-sidebar.tsx:762
+#: app/components/app-sidebar.tsx:763
 #: app/components/workspace-breadcrumb.tsx:65
 msgid "Roles & access"
 msgstr "Roles & access"
@@ -48811,8 +49196,8 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:245
-#: app/routes/organizations+/create.tsx:1205
+#: app/components/settings/cards/organization/billing-card.tsx:254
+#: app/routes/organizations+/create.tsx:1209
 msgid "Save 20%"
 msgstr ""
 
@@ -49519,7 +49904,7 @@ msgid "Scans: {0} this month"
 msgstr "Scans: {0} this month"
 
 #: ../../packages/marketing/src/components/campaign-form.tsx:682
-#: app/components/app-sidebar.tsx:667
+#: app/components/app-sidebar.tsx:668
 #: app/components/command-menu.tsx:151
 #: app/components/hiring/interview-dialog.tsx:287
 #: app/components/my-schedule/my-schedule-page.tsx:216
@@ -49748,6 +50133,10 @@ msgstr "Scheduled vs actual hours and clock-ins"
 msgid "Schedules"
 msgstr "Schedules"
 
+#: app/utils/modules/module-copy.ts:70
+msgid "Scheduling"
+msgstr "Scheduling"
+
 #: app/components/menu/menu-bulk-edit-sheet.tsx:751
 msgid "Scope"
 msgstr "Scope"
@@ -49768,7 +50157,7 @@ msgstr "Seafood"
 msgid "Seamless white backdrop, soft even light"
 msgstr "Seamless white backdrop, soft even light"
 
-#: app/components/app-sidebar.tsx:263
+#: app/components/app-sidebar.tsx:264
 #: app/components/phone-agent/call-search.tsx:196
 #: app/components/website/domain/buy-card.tsx:313
 #: app/routes/_app+/$orgSlug_+/marketing+/print.canva.tsx:305
@@ -50062,7 +50451,7 @@ msgstr "Search your locations"
 msgid "Search..."
 msgstr ""
 
-#: app/components/app-sidebar.tsx:1106
+#: app/components/app-sidebar.tsx:1117
 msgid "Search…"
 msgstr "Search…"
 
@@ -50323,7 +50712,7 @@ msgstr ""
 msgid "Secure your account with an extra verification step"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:181
+#: app/components/app-sidebar.tsx:182
 #: app/routes/mcp+/authorize.tsx:459
 msgid "Security"
 msgstr ""
@@ -50434,6 +50823,10 @@ msgstr "See expired stock"
 msgid "See guestbook profiles, visit history, notes, and exports."
 msgstr "See guestbook profiles, visit history, notes, and exports."
 
+#: app/utils/modules/module-copy.ts:75
+msgid "See hours and labor against sales."
+msgstr "See hours and labor against sales."
+
 #: app/components/roles/tenant-role-access-manager.tsx:351
 msgid "See individual pay rates and wage history."
 msgstr "See individual pay rates and wage history."
@@ -50486,6 +50879,10 @@ msgstr "See teammate names, emails, and assigned roles."
 #: app/components/roles/tenant-role-access-manager.tsx:288
 msgid "See the agent's settings, call flow, numbers, and training rules."
 msgstr "See the agent's settings, call flow, numbers, and training rules."
+
+#: app/components/locations/location-season-card.tsx:215
+msgid "See the bookings"
+msgstr "See the bookings"
 
 #: app/components/settings/cards/organization/kept-by-direct-card.tsx:99
 msgid "See the monthly results"
@@ -50577,7 +50974,7 @@ msgstr "Select"
 #: app/routes/_app+/$orgSlug_+/media.tsx:1648
 #: app/routes/_app+/$orgSlug_+/menu+/items._index.tsx:780
 #: app/routes/_app+/$orgSlug_+/menu+/options._index.tsx:494
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:704
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:714
 #: app/routes/_app+/$orgSlug_+/settings+/locations.compare.tsx:188
 msgid "Select {name}"
 msgstr "Select {name}"
@@ -50643,7 +51040,7 @@ msgstr ""
 msgid "Select a submission to read the details and start a reply."
 msgstr "Select a submission to read the details and start a reply."
 
-#: app/routes/organizations+/create.tsx:1161
+#: app/routes/organizations+/create.tsx:1165
 msgid "Select a subscription plan to get started with your organization. Your trial will begin after payment setup."
 msgstr ""
 
@@ -50667,7 +51064,7 @@ msgstr ""
 msgid "Select all locations"
 msgstr "Select all locations"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:952
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:962
 msgid "Select all locations you can manage"
 msgstr "Select all locations you can manage"
 
@@ -50892,6 +51289,10 @@ msgstr "Sell one product on your public site. The platform keeps {SHOP_PLATFORM_
 msgid "Sell only inside an open cash drawer shift."
 msgstr "Sell only inside an open cash drawer shift."
 
+#: app/utils/modules/module-copy.ts:59
+msgid "Sell set events such as tastings and chef tables."
+msgstr "Sell set events such as tastings and chef tables."
+
 #: app/components/pos/zatca-settings.tsx:268
 #: app/components/pos/zatca-settings.tsx:272
 msgid "Seller details"
@@ -50994,6 +51395,7 @@ msgid "Send Email"
 msgstr ""
 
 #: ../../packages/ai/src/components/answer-feedback.tsx:265
+#: app/components/labs/preview-banner.tsx:47
 msgid "Send feedback"
 msgstr "Send feedback"
 
@@ -51011,7 +51413,7 @@ msgid "Send invitation"
 msgstr "Send invitation"
 
 #: app/components/organization-invitations.tsx:350
-#: app/routes/organizations+/create.tsx:1658
+#: app/routes/organizations+/create.tsx:1664
 msgid "Send Invitations"
 msgstr ""
 
@@ -51508,7 +51910,7 @@ msgstr "Set a value"
 msgid "Set amount left"
 msgstr "Set amount left"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1138
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:1148
 msgid "Set as Default"
 msgstr "Set as Default"
 
@@ -51527,6 +51929,12 @@ msgstr "Set baseline dish price and sales tax settings."
 #: app/components/menu/option-form.tsx:724
 msgid "Set baseline option price delta and sales tax settings."
 msgstr "Set baseline option price delta and sales tax settings."
+
+#: app/components/modules/module-card.tsx:72
+#: app/components/modules/module-card.tsx:181
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:120
+msgid "Set by Menuza"
+msgstr "Set by Menuza"
 
 #: app/components/menu/menu-bulk-edit-sheet.tsx:473
 msgid "Set channels"
@@ -51704,9 +52112,9 @@ msgstr "Setting up"
 msgid "Setting up DNS"
 msgstr "Setting up DNS"
 
-#: app/components/app-sidebar.tsx:568
-#: app/components/app-sidebar.tsx:614
-#: app/components/app-sidebar.tsx:735
+#: app/components/app-sidebar.tsx:569
+#: app/components/app-sidebar.tsx:615
+#: app/components/app-sidebar.tsx:736
 #: app/components/command-menu.tsx:452
 #: app/components/command-menu.tsx:485
 #: app/components/media-library/photo-studio-dialog.tsx:714
@@ -51719,7 +52127,7 @@ msgstr "Setting up DNS"
 #: app/routes/_app+/$orgSlug_+/marketing+/automations._index.tsx:395
 #: app/routes/_app+/$orgSlug_+/marketing+/calendar.tsx:174
 #: app/routes/_app+/$orgSlug_+/settings+/_layout.tsx:13
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:943
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:950
 #: app/routes/_app+/$orgSlug_+/website+/pages.$pageId.tsx:6214
 msgid "Settings"
 msgstr ""
@@ -51986,6 +52394,10 @@ msgstr "Ship to"
 msgid "Shipped"
 msgstr "Shipped"
 
+#: app/utils/modules/module-copy.ts:138
+msgid "Shipped prints"
+msgstr "Shipped prints"
+
 #: app/routes/_app+/$orgSlug_+/marketing+/print.orders.new.tsx:202
 msgid "Shipped prints are paused for a moment"
 msgstr "Shipped prints are paused for a moment"
@@ -52006,7 +52418,7 @@ msgstr "Shipped to a US address. You see the price with shipping before you pay;
 msgid "Shipping"
 msgstr "Shipping"
 
-#: app/components/app-sidebar.tsx:783
+#: app/components/app-sidebar.tsx:794
 #: app/components/workspace-breadcrumb.tsx:69
 #: app/utils/people/people-view.ts:96
 msgid "Shop"
@@ -52689,7 +53101,7 @@ msgstr "Single sign-on is not set up, so nobody can sign in with it."
 msgid "Single sign-on is switched off, so sign-ins through it are refused."
 msgstr "Single sign-on is switched off, so sign-ins through it are refused."
 
-#: app/components/settings/cards/organization/billing-card.tsx:312
+#: app/components/settings/cards/organization/billing-card.tsx:325
 msgid "Single sign-on, custom SLA, private support channel, and more."
 msgstr ""
 
@@ -52755,7 +53167,7 @@ msgstr "Sizes, portions, and how to describe your dishes."
 msgid "Skip"
 msgstr "Skip"
 
-#: app/routes/organizations+/create.tsx:1280
+#: app/routes/organizations+/create.tsx:1286
 msgid "Skip for now"
 msgstr ""
 
@@ -52878,7 +53290,7 @@ msgid "Slow zooms that fade softly, with a warm tone."
 msgstr "Slow zooms that fade softly, with a warm tone."
 
 #: app/components/settings/cards/organization/general-settings-card.tsx:99
-#: app/routes/organizations+/create.tsx:1020
+#: app/routes/organizations+/create.tsx:1024
 msgid "Slug"
 msgstr ""
 
@@ -52970,7 +53382,7 @@ msgstr "Social accounts"
 msgid "Social links"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:533
+#: app/components/app-sidebar.tsx:534
 #: app/routes/_app+/$orgSlug_+/marketing+/_index.tsx:122
 #: app/routes/_app+/$orgSlug_+/marketing+/social._index.tsx:145
 msgid "Social media"
@@ -53390,6 +53802,10 @@ msgstr ""
 msgid "Spanish"
 msgstr "Spanish"
 
+#: app/utils/modules/module-copy.ts:103
+msgid "Speak the numbers while you count."
+msgstr "Speak the numbers while you count."
+
 #: app/components/phone-agent/flow-editor/flow-canvas.tsx:153
 msgid "Speak with our team"
 msgstr "Speak with our team"
@@ -53575,7 +53991,7 @@ msgstr "Spreadsheet"
 msgid "Square"
 msgstr ""
 
-#: app/components/app-sidebar.tsx:651
+#: app/components/app-sidebar.tsx:652
 #: app/components/command-menu.tsx:145
 #: app/components/customers/person-marketing-card.tsx:67
 #: app/components/orders/refund-labels.ts:29
@@ -53584,6 +54000,7 @@ msgstr ""
 #: app/components/settings/cards/alert-settings-card.tsx:216
 #: app/components/workspace-breadcrumb.tsx:17
 #: app/routes/_app+/$orgSlug_+/staff+/_index.tsx:20
+#: app/utils/modules/module-copy.ts:19
 msgid "Staff"
 msgstr "Staff"
 
@@ -53598,6 +54015,10 @@ msgstr "Staff at a terminal"
 #: app/components/staff/pay-estimate-card.tsx:48
 msgid "Staff can now see an estimate of their pay."
 msgstr "Staff can now see an estimate of their pay."
+
+#: app/utils/modules/module-copy.ts:67
+msgid "Staff clock in and out on a shared tablet."
+msgstr "Staff clock in and out on a shared tablet."
 
 #: app/components/pos/terminals-manager.tsx:1820
 msgid "Staff clock in and out on this terminal with their PIN, even while it is locked."
@@ -54135,7 +54556,7 @@ msgstr "Stats"
 #: app/routes/_app+/$orgSlug_+/payments+/_index.tsx:214
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:568
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:469
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:980
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:990
 #: app/routes/_app+/$orgSlug_+/staff+/team.tsx:236
 #: app/routes/_app+/$orgSlug_+/status.tsx:58
 #: app/routes/_app+/$orgSlug_+/website+/announcements.tsx:741
@@ -54168,7 +54589,7 @@ msgstr "Status transition failed."
 msgid "Status: {0} · {1} sections · {2} dishes"
 msgstr "Status: {0} · {1} sections · {2} dishes"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:778
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:788
 msgid "Status: can each location take orders?"
 msgstr "Status: can each location take orders?"
 
@@ -54192,7 +54613,7 @@ msgstr "Stays in the library"
 msgid "Step"
 msgstr "Step"
 
-#: app/routes/organizations+/create.tsx:798
+#: app/routes/organizations+/create.tsx:802
 msgid "Step {currentStep} of {totalSteps}"
 msgstr ""
 
@@ -54229,11 +54650,15 @@ msgstr "Still needed: {missingList}"
 msgid "Still not connected. We release it in {daysLeft} days if the records stay missing."
 msgstr "Still not connected. We release it in {daysLeft} days if the records stay missing."
 
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:132
+msgid "Still unfinished: {unfinished}"
+msgstr "Still unfinished: {unfinished}"
+
 #: app/components/menu/menu-review-card.tsx:330
 msgid "Still used in"
 msgstr "Still used in"
 
-#: app/components/app-sidebar.tsx:443
+#: app/components/app-sidebar.tsx:444
 #: app/components/inventory/inventory-chrome.tsx:27
 #: app/components/inventory/inventory-chrome.tsx:43
 #: app/components/pos/terminals-manager.tsx:1877
@@ -54257,6 +54682,10 @@ msgstr "Stock becomes <0>{0}</0>"
 #: app/components/inventory/item-freshness-section.tsx:229
 msgid "Stock by date"
 msgstr "Stock by date"
+
+#: app/utils/modules/module-copy.ts:24
+msgid "Stock counts, waste, deliveries and recipe costs for the kitchen."
+msgstr "Stock counts, waste, deliveries and recipe costs for the kitchen."
 
 #: app/utils/inventory/alert-copy.ts:61
 msgid "Stock is back."
@@ -54636,7 +55065,7 @@ msgstr "Submitted on {submittedAtLabel}."
 msgid "Submitted orders will appear here."
 msgstr "Submitted orders will appear here."
 
-#: app/components/settings/cards/organization/billing-card.tsx:211
+#: app/components/settings/cards/organization/billing-card.tsx:220
 msgid "Subscribe"
 msgstr ""
 
@@ -54652,7 +55081,7 @@ msgstr "Subscribed on {subscribedOn} ({source})"
 msgid "Subscription Cancelled"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:182
+#: app/components/settings/cards/organization/billing-card.tsx:191
 msgid "Subscription inactive"
 msgstr ""
 
@@ -54859,6 +55288,10 @@ msgstr "Supplier paused"
 msgid "Suppliers"
 msgstr "Suppliers"
 
+#: app/utils/modules/module-copy.ts:107
+msgid "Suppliers email invoices straight in."
+msgstr "Suppliers email invoices straight in."
+
 #: app/components/command-menu.tsx:390
 #: app/components/command-menu.tsx:411
 msgid "support"
@@ -54958,6 +55391,10 @@ msgstr "Switch to pickup (removes delivery fee)"
 #: app/components/discounts/discount-form.tsx:1107
 msgid "Switched off for your organization."
 msgstr "Switched off for your organization."
+
+#: app/components/billing/billing-locations-card.tsx:101
+msgid "Switched off: not billed"
+msgstr "Switched off: not billed"
 
 #: app/components/discounts/discount-form.tsx:1069
 msgid "Switching away from Coupon code archives every code when you save, and the discount applies automatically to qualifying orders. Continue?"
@@ -55162,6 +55599,10 @@ msgstr "Table bookings"
 msgid "Table cards carry each table's ordering code, so only people who can edit the menu can see the proof and download it."
 msgstr "Table cards carry each table's ordering code, so only people who can edit the menu can see the proof and download it."
 
+#: app/utils/modules/module-copy.ts:40
+msgid "Table cards, menus and posters in your brand, as PDFs or shipped."
+msgstr "Table cards, menus and posters in your brand, as PDFs or shipped."
+
 #: app/utils/reservations/labels.ts:182
 msgid "Table changed"
 msgstr "Table changed"
@@ -55238,6 +55679,10 @@ msgstr "Table renamed"
 msgid "Table tab"
 msgstr "Table tab"
 
+#: app/utils/modules/module-copy.ts:130
+msgid "Table tabs"
+msgstr "Table tabs"
+
 #: app/components/print/restaurant/vertical-ui.tsx:245
 msgid "Table tent"
 msgstr "Table tent"
@@ -55277,6 +55722,10 @@ msgstr "Tables in this section"
 #: app/components/reservations/conflict-panel.tsx:363
 msgid "Tables moved automatically"
 msgstr "Tables moved automatically"
+
+#: app/utils/modules/module-copy.ts:16
+msgid "Tables, online booking, the waitlist and a guestbook for your restaurant."
+msgstr "Tables, online booking, the waitlist and a guestbook for your restaurant."
 
 #: app/components/reservations/region-reservations-guard.tsx:76
 msgid "Tables: {tablesCount}"
@@ -55319,7 +55768,7 @@ msgid "Tabs still open"
 msgstr "Tabs still open"
 
 #: app/routes/_app+/$orgSlug_+/reservations+/book.tsx:400
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:665
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:675
 msgid "Tag"
 msgstr "Tag"
 
@@ -55345,7 +55794,7 @@ msgstr ""
 msgid "Tags added to {count} items"
 msgstr "Tags added to {count} items"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:823
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:833
 msgid "Tags and import"
 msgstr "Tags and import"
 
@@ -55630,7 +56079,7 @@ msgid "Teal"
 msgstr "Teal"
 
 #: ../../packages/marketing-workflow/src/workflow-labels.ts:163
-#: app/components/app-sidebar.tsx:657
+#: app/components/app-sidebar.tsx:658
 #: app/components/command-menu.tsx:149
 #: app/components/staff/announcements/announcements-page.tsx:103
 #: app/components/staff/schedule/day-timeline.tsx:475
@@ -55727,6 +56176,10 @@ msgstr "Tell me at {percent}% of my included minutes"
 msgid "Tell me more"
 msgstr ""
 
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:181
+msgid "Tell me when it's ready"
+msgstr "Tell me when it's ready"
+
 #: app/routes/_app+/$orgSlug_+/website+/seo._index.tsx:353
 msgid "Tell search engines about new pages"
 msgstr "Tell search engines about new pages"
@@ -55743,11 +56196,11 @@ msgstr "Tell these members about catering"
 msgid "Tell these people about new orders"
 msgstr "Tell these people about new orders"
 
-#: app/routes/organizations+/create.tsx:1087
+#: app/routes/organizations+/create.tsx:1091
 msgid "Tell us about your restaurant..."
 msgstr "Tell us about your restaurant..."
 
-#: app/routes/organizations+/create.tsx:1304
+#: app/routes/organizations+/create.tsx:1310
 msgid "Tell us more about your restaurant"
 msgstr "Tell us more about your restaurant"
 
@@ -55816,7 +56269,7 @@ msgid "Template saved."
 msgstr "Template saved."
 
 #: ../../packages/marketing/src/components/email/email-block-editor.tsx:298
-#: app/components/app-sidebar.tsx:519
+#: app/components/app-sidebar.tsx:520
 #: app/components/staff/schedule/templates-dialog.tsx:80
 #: app/routes/_app+/$orgSlug_+/marketing+/templates._index.tsx:333
 msgid "Templates"
@@ -55871,7 +56324,7 @@ msgstr "Terminal paired"
 msgid "Terminal profiles"
 msgstr "Terminal profiles"
 
-#: app/components/app-sidebar.tsx:797
+#: app/components/app-sidebar.tsx:808
 #: app/components/workspace-breadcrumb.tsx:70
 msgid "Terminals"
 msgstr "Terminals"
@@ -56168,6 +56621,10 @@ msgstr "Thanks for your order. We have it and we are on it."
 msgid "Thanks them and says you may get in touch if something suitable opens up."
 msgstr "Thanks them and says you may get in touch if something suitable opens up."
 
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:168
+msgid "Thanks. We will email you when it is ready. Asking does not turn it on."
+msgstr "Thanks. We will email you when it is ready. Asking does not turn it on."
+
 #: app/components/inventory/counting-screen.tsx:406
 msgid "Thanks. Your count of the key items is in."
 msgstr "Thanks. Your count of the key items is in."
@@ -56346,6 +56803,7 @@ msgstr "That did not work"
 #: app/components/locations/location-catering-card.tsx:114
 #: app/components/locations/location-catering-card.tsx:184
 #: app/components/locations/location-order-alerts-card.tsx:128
+#: app/components/locations/location-season-card.tsx:96
 #: app/components/locations/location-unstarted-call-card.tsx:94
 #: app/components/orders/catering-details.tsx:74
 #: app/components/orders/catering-panel.tsx:642
@@ -56612,6 +57070,10 @@ msgstr "That position is archived. Pick another."
 msgid "That position no longer exists. Pick another."
 msgstr "That position no longer exists. Pick another."
 
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:194
+msgid "That preview is not available."
+msgstr "That preview is not available."
+
 #: app/utils/marketing/programs.server.ts:213
 msgid "That program does not exist."
 msgstr "That program does not exist."
@@ -56667,6 +57129,10 @@ msgstr "That seating area is not available at this location."
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:225
 msgid "That section cannot be tested."
 msgstr "That section cannot be tested."
+
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:118
+msgid "That setting is not available."
+msgstr "That setting is not available."
 
 #: app/utils/staffing/schedule-errors.ts:33
 msgid "That shift does not belong to this person."
@@ -56789,6 +57255,10 @@ msgstr "That would change email records, so we stopped."
 #: app/components/gift-cards/gift-card-dialogs.tsx:244
 msgid "The {0} left on the card is removed and it can no longer be spent. This cannot be undone."
 msgstr "The {0} left on the card is removed and it can no longer be spent. This cannot be undone."
+
+#: app/utils/plan-notices/bell.ts:35
+msgid "The **{title}** preview has ended"
+msgstr "The **{title}** preview has ended"
 
 #: app/components/dashboard/share-dashboard-dialog.tsx:264
 msgid "The access could not be changed. Please try again."
@@ -59121,7 +59591,7 @@ msgstr ""
 msgid "Then: {name}"
 msgstr "Then: {name}"
 
-#: app/components/app-sidebar.tsx:118
+#: app/components/app-sidebar.tsx:119
 msgid "There are <0>{daysRemaining} days</0> left in your trial. Get in touch with questions or feedback."
 msgstr ""
 
@@ -59148,6 +59618,10 @@ msgstr "There are no shifts to save. Add some shifts to this week first."
 #: app/components/website/publish-controls.tsx:451
 msgid "There are no unpublished design changes to schedule."
 msgstr "There are no unpublished design changes to schedule."
+
+#: app/components/locations/location-season-card.tsx:33
+msgid "There are still bookings at this location. Cancel or move them first, then pause it."
+msgstr "There are still bookings at this location. Cancel or move them first, then pause it."
 
 #: app/utils/location/hours-warnings.ts:165
 msgid "There are two special entries for {date}"
@@ -60083,7 +60557,7 @@ msgstr "This group is saved now and can be reused on other dishes."
 msgid "This guest is already on the waitlist."
 msgstr "This guest is already on the waitlist."
 
-#: app/routes/organizations+/create.tsx:1307
+#: app/routes/organizations+/create.tsx:1313
 msgid "This helps us customize your experience and provide better insights."
 msgstr ""
 
@@ -60115,13 +60589,25 @@ msgstr "This is not a price."
 msgid "This is not available for your account yet."
 msgstr "This is not available for your account yet."
 
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:131
+msgid "This is not available in your data region yet. Tell us you want it and we will email you when it opens."
+msgstr "This is not available in your data region yet. Tell us you want it and we will email you when it opens."
+
 #: app/utils/kiosk/kiosk-messages.ts:53
 msgid "This is not available on this tablet."
 msgstr "This is not available on this tablet."
 
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:136
+msgid "This is not included in your plan."
+msgstr "This is not included in your plan."
+
 #: app/utils/inventory/inventory-errors.ts:167
 msgid "This is not turned on for your business."
 msgstr "This is not turned on for your business."
+
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:138
+msgid "This is still rolling out. Tell us you want it and we will email you when it is ready for your restaurant."
+msgstr "This is still rolling out. Tell us you want it and we will email you when it is ready for your restaurant."
 
 #: app/components/reservations/waitlist/waitlist-screen.tsx:190
 msgid "This is taking longer than usual. Check your connection; the list keeps trying and appears as soon as it loads."
@@ -60150,6 +60636,10 @@ msgstr "This is your first month, so it covers a partial month: from <0>{partial
 #: ../../packages/marketing/src/components/campaign-form.tsx:132
 msgid "This is your last one this month. You get {limit} more on {resetDate}."
 msgstr "This is your last one this month. You get {limit} more on {resetDate}."
+
+#: app/components/locations/location-season-card.tsx:32
+msgid "This is your only active location, so it cannot be paused. To stop billing, pause the subscription from the billing portal instead."
+msgstr "This is your only active location, so it cannot be paused. To stop billing, pause the subscription from the billing portal instead."
 
 #: app/routes/_app+/$orgSlug_+/mcp.tsx:780
 msgid "This is your organization's unique MCP server endpoint. Use this URL when configuring your AI client."
@@ -60223,9 +60713,25 @@ msgstr "This location appears twice in the file."
 msgid "This location id does not exist."
 msgstr "This location id does not exist."
 
+#: app/components/locations/location-season-card.tsx:36
+msgid "This location is already paused."
+msgstr "This location is already paused."
+
+#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:329
+msgid "This location is free until it goes live."
+msgstr "This location is free until it goes live."
+
 #: app/utils/reservations/host-errors.ts:23
 msgid "This location is no longer available."
 msgstr "This location is no longer available."
+
+#: app/components/locations/location-season-card.tsx:37
+msgid "This location is not paused."
+msgstr "This location is not paused."
+
+#: app/components/locations/location-season-card.tsx:38
+msgid "This location is switched off. Switch it on to pause it for the season."
+msgstr "This location is switched off. Switch it on to pause it for the season."
 
 #: app/components/pos/ready-text-settings.tsx:93
 #: app/components/pos/station-register-settings.tsx:162
@@ -61293,11 +61799,12 @@ msgstr "Time cards (CSV)"
 msgid "Time cards: {timeCardCount} (not included in the backup)"
 msgstr "Time cards: {timeCardCount} (not included in the backup)"
 
-#: app/components/app-sidebar.tsx:662
+#: app/components/app-sidebar.tsx:663
 #: app/components/command-menu.tsx:150
 #: app/components/pos/terminals-manager.tsx:1816
 #: app/components/workspace-breadcrumb.tsx:30
 #: app/routes/_app+/$orgSlug_+/staff+/timeclock.tsx:54
+#: app/utils/modules/module-copy.ts:66
 msgid "Time clock"
 msgstr "Time clock"
 
@@ -61676,8 +62183,8 @@ msgstr "To verify {claimDomain}, add this TXT record at your DNS provider, then 
 msgid "To: {recipient}"
 msgstr "To: {recipient}"
 
-#: app/components/app-sidebar.tsx:438
-#: app/components/app-sidebar.tsx:585
+#: app/components/app-sidebar.tsx:439
+#: app/components/app-sidebar.tsx:586
 #: app/components/chat/chat-view.tsx:932
 #: app/components/dashboard/blocks/today-block.tsx:197
 #: app/components/inventory/inventory-chrome.tsx:26
@@ -61715,7 +62222,7 @@ msgstr "Today's reservations by status, covers by service, and the next arrivals
 msgid "Toggle announcement visibility"
 msgstr ""
 
-#: app/components/ui/notification-bell.tsx:821
+#: app/components/ui/notification-bell.tsx:861
 msgid "Toggle notifications"
 msgstr ""
 
@@ -61972,6 +62479,10 @@ msgstr "Totals for your locations"
 msgid "Track by use-by date"
 msgstr "Track by use-by date"
 
+#: app/utils/modules/module-copy.ts:99
+msgid "Track dates on stock and print prep labels."
+msgstr "Track dates on stock and print prep labels."
+
 #: app/components/staff/labor-core-rules.tsx:301
 msgid "Track time at this workplace"
 msgstr "Track time at this workplace"
@@ -62096,6 +62607,7 @@ msgstr "Transferred when it didn't need to"
 #: app/components/workspace-breadcrumb.tsx:51
 #: app/routes/_app+/$orgSlug_+/phone-agent+/handling.tsx:451
 #: app/routes/mock-payments+/stripe.connect.dashboard.$accountId.tsx:159
+#: app/utils/modules/module-copy.ts:94
 msgid "Transfers"
 msgstr "Transfers"
 
@@ -62176,7 +62688,7 @@ msgstr ""
 msgid "Trending up by {trend}% this period"
 msgstr ""
 
-#: app/components/settings/cards/organization/billing-card.tsx:180
+#: app/components/settings/cards/organization/billing-card.tsx:189
 msgid "Trial period active"
 msgstr ""
 
@@ -62291,7 +62803,7 @@ msgstr "Try adjusting your filters or clear them to see all modifier groups."
 msgid "Try adjusting your filters or clear them to see all options."
 msgstr "Try adjusting your filters or clear them to see all options."
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:940
+#: app/routes/_app+/$orgSlug_+/settings+/locations._index.tsx:950
 msgid "Try adjusting your filters or clear them to see all restaurant locations."
 msgstr "Try adjusting your filters or clear them to see all restaurant locations."
 
@@ -62436,6 +62948,10 @@ msgstr "Try another type or status."
 #: app/routes/_app+/$orgSlug_+/phone-agent+/calls.tsx:620
 msgid "Try different filters."
 msgstr "Try different filters."
+
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:180
+msgid "Try features we are still building. Turn one off any time: it hides and keeps what you entered."
+msgstr "Try features we are still building. Turn one off any time: it hides and keeps what you entered."
 
 #: app/routes/_app+/$orgSlug_+/website+/experiments.tsx:246
 msgid "Try two wordings of one section on a published page. Visitors are split evenly and keep their version. The winner is the one that gets more orders per visit."
@@ -62605,6 +63121,10 @@ msgstr "Turn on sound to hear new orders."
 msgid "Turn on the agent"
 msgstr "Turn on the agent"
 
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:143
+msgid "Turn on the parts of Menuza your plan includes. Turning one off hides it and keeps everything you entered."
+msgstr "Turn on the parts of Menuza your plan includes. Turning one off hides it and keeps everything you entered."
+
 #: app/components/pos/terminals-manager.tsx:1170
 msgid "Turn on the staff PIN to use Online orders."
 msgstr "Turn on the staff PIN to use Online orders."
@@ -62620,6 +63140,10 @@ msgstr "Turn on the staff PIN to use Stock."
 #: app/components/settings/cards/alert-settings-card.tsx:444
 msgid "Turn snooze off"
 msgstr "Turn snooze off"
+
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:114
+msgid "Turn the module on first."
+msgstr "Turn the module on first."
 
 #: app/components/staff/labor-core-rules.tsx:307
 msgid "Turn this off and tablets here will not accept punches."
@@ -62886,7 +63410,7 @@ msgstr "Unable to load order history. Try again."
 msgid "Unable to load orders. Try again."
 msgstr "Unable to load orders. Try again."
 
-#: app/components/settings/cards/organization/billing-card.tsx:291
+#: app/components/settings/cards/organization/billing-card.tsx:304
 msgid "Unable to load pricing information"
 msgstr ""
 
@@ -63337,8 +63861,8 @@ msgstr "Unpublished changes"
 msgid "Unread"
 msgstr "Unread"
 
-#: app/components/ui/notification-bell.tsx:766
-#: app/components/ui/notification-bell.tsx:870
+#: app/components/ui/notification-bell.tsx:806
+#: app/components/ui/notification-bell.tsx:910
 msgid "Unread Notifications"
 msgstr ""
 
@@ -63430,6 +63954,7 @@ msgid "Until {until}"
 msgstr "Until {until}"
 
 #: app/components/locations/bulk-ordering-dialog.tsx:46
+#: app/components/locations/location-season-card.tsx:179
 msgid "Until I resume it"
 msgstr "Until I resume it"
 
@@ -63591,7 +64116,7 @@ msgstr "Update from Canva"
 msgid "Update from menu"
 msgstr "Update from menu"
 
-#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:910
+#: app/routes/_app+/$orgSlug_+/settings+/locations.$locationId.tsx:917
 msgid "Update location details, hours, and fulfillment preferences."
 msgstr "Update location details, hours, and fulfillment preferences."
 
@@ -63727,10 +64252,19 @@ msgstr "Updating section"
 msgid "Updating…"
 msgstr "Updating…"
 
-#: app/components/app-sidebar.tsx:134
-#: app/components/settings/cards/organization/billing-card.tsx:506
+#: app/components/app-sidebar.tsx:135
+#: app/components/settings/cards/organization/billing-card.tsx:527
 msgid "Upgrade"
 msgstr ""
+
+#: app/components/modules/upgrade-sheet.tsx:78
+msgid "Upgrade to {planName}"
+msgstr "Upgrade to {planName}"
+
+#: app/components/modules/module-card.tsx:131
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:154
+msgid "Upgrade to {upgradeName}"
+msgstr "Upgrade to {upgradeName}"
 
 #: app/components/inventory/price-list-import-dialog.tsx:449
 msgid "Upload a CSV, Excel (XLSX), PDF, or photo from <0>{supplierName}</0>. Review every line before anything is saved."
@@ -63752,7 +64286,7 @@ msgstr ""
 msgid "Upload a logo and pick the site theme"
 msgstr "Upload a logo and pick the site theme"
 
-#: app/routes/organizations+/create.tsx:1449
+#: app/routes/organizations+/create.tsx:1455
 msgid "Upload a PDF, menu photo, spreadsheet, or paste your public menu URL to build your menu with AI."
 msgstr "Upload a PDF, menu photo, spreadsheet, or paste your public menu URL to build your menu with AI."
 
@@ -63836,7 +64370,7 @@ msgstr "Upload spreadsheet (CSV, TSV, or XLSX, max 10 MB)"
 msgid "Upload the edited file (CSV)"
 msgstr "Upload the edited file (CSV)"
 
-#: app/routes/organizations+/create.tsx:981
+#: app/routes/organizations+/create.tsx:985
 msgid "Upload your logo"
 msgstr ""
 
@@ -64391,6 +64925,7 @@ msgid "Use your own web address."
 msgstr "Use your own web address."
 
 #: app/components/inventory/item-freshness-section.tsx:112
+#: app/utils/modules/module-copy.ts:98
 msgid "Use-by dates"
 msgstr "Use-by dates"
 
@@ -65356,7 +65891,7 @@ msgstr "Waiting to send"
 msgid "Waiting to upload"
 msgstr "Waiting to upload"
 
-#: app/components/app-sidebar.tsx:600
+#: app/components/app-sidebar.tsx:601
 #: app/components/reservations/reservations-chrome.tsx:80
 #: app/components/reservations/reservations-chrome.tsx:135
 #: app/components/reservations/waitlist/floor-waitlist-panel.tsx:77
@@ -65365,6 +65900,7 @@ msgstr "Waiting to upload"
 #: app/components/workspace-breadcrumb.tsx:82
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:469
 #: app/routes/_app+/$orgSlug_+/reservations+/settings.tsx:473
+#: app/utils/modules/module-copy.ts:50
 #: app/utils/reservations/labels.ts:51
 msgid "Waitlist"
 msgstr "Waitlist"
@@ -65511,7 +66047,7 @@ msgstr ""
 msgid "Warnings do not stop you from saving or publishing."
 msgstr "Warnings do not stop you from saving or publishing."
 
-#: app/components/app-sidebar.tsx:467
+#: app/components/app-sidebar.tsx:468
 #: app/components/inventory/inventory-chrome.tsx:31
 #: app/components/inventory/inventory-chrome.tsx:59
 #: app/components/inventory/variance-screen.tsx:221
@@ -65617,6 +66153,10 @@ msgstr "We could not check how many reservation records there are, so assume the
 #: app/components/staff/region-staff-guard.tsx:130
 msgid "We could not check how many staff records there are, so assume there are some."
 msgstr "We could not check how many staff records there are, so assume there are some."
+
+#: app/components/locations/location-season-card.tsx:35
+msgid "We could not check this location's bookings right now. Nothing was paused. Try again in a moment."
+msgstr "We could not check this location's bookings right now. Nothing was paused. Try again in a moment."
 
 #: app/components/inventory/setup-checks-panel.tsx:311
 msgid "We could not check your setup. Try again."
@@ -65737,7 +66277,7 @@ msgstr "We could not load announcements. Try again."
 msgid "We could not load availability. Try again."
 msgstr "We could not load availability. Try again."
 
-#: app/components/settings/cards/organization/billing-card.tsx:137
+#: app/components/settings/cards/organization/billing-card.tsx:146
 msgid "We could not load plan pricing right now. You can still manage an existing subscription from the customer portal."
 msgstr "We could not load plan pricing right now. You can still manage an existing subscription from the customer portal."
 
@@ -65947,6 +66487,10 @@ msgstr "We email and notify the people who manage billing, once a month."
 msgid "We email you 30 and 7 days before. Cancelling your Menuza plan never takes the domain away."
 msgstr "We email you 30 and 7 days before. Cancelling your Menuza plan never takes the domain away."
 
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:138
+msgid "We ended this preview and turned it off. Everything you entered is kept."
+msgstr "We ended this preview and turned it off. Everything you entered is kept."
+
 #: app/components/website/domain/connect-card.tsx:377
 msgid "We found {recordCount} records and will copy them to the new zone."
 msgstr "We found {recordCount} records and will copy them to the new zone."
@@ -66079,7 +66623,7 @@ msgstr "Web address"
 msgid "Webhooks: {webhookMode}"
 msgstr "Webhooks: {webhookMode}"
 
-#: app/components/app-sidebar.tsx:684
+#: app/components/app-sidebar.tsx:685
 #: app/components/command-menu.tsx:157
 #: app/components/workspace-breadcrumb.tsx:14
 #: app/routes/_app+/$orgSlug_+/media.tsx:2136
@@ -66739,6 +67283,10 @@ msgstr "When and where customers pick up orders."
 msgid "When buying {quantity} or more"
 msgstr "When buying {quantity} or more"
 
+#: app/components/locations/location-season-card.tsx:143
+msgid "When does it reopen?"
+msgstr "When does it reopen?"
+
 #: app/components/loyalty/program-extension-cards.tsx:181
 msgid "When enabled, the bonus grants once the member completes their first paid order (and reverses on full refund)."
 msgstr "When enabled, the bonus grants once the member completes their first paid order (and reverses on full refund)."
@@ -66746,6 +67294,14 @@ msgstr "When enabled, the bonus grants once the member completes their first pai
 #: app/components/locations/location-setting-labels.ts:30
 msgid "When guests can place online orders."
 msgstr "When guests can place online orders."
+
+#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:339
+msgid "When it does, your subscription goes from {billedNow} to {billedAfter} billed locations, prorated by the payment provider."
+msgstr "When it does, your subscription goes from {billedNow} to {billedAfter} billed locations, prorated by the payment provider."
+
+#: app/routes/_app+/$orgSlug_+/settings+/locations.new.tsx:333
+msgid "When it does, your subscription goes from {billedNow} to {billedAfter} billed locations: {extraPerMonth} more per month, prorated by the payment provider."
+msgstr "When it does, your subscription goes from {billedNow} to {billedAfter} billed locations: {extraPerMonth} more per month, prorated by the payment provider."
 
 #: app/components/reservations/experiences/experience-editor.tsx:834
 msgid "When it runs. To change the seatings on certain dates, add a schedule limited to those dates."
@@ -66893,7 +67449,7 @@ msgstr "When visitors or search engines request a URL that doesn't exist, it wil
 msgid "When you close it"
 msgstr "When you close it"
 
-#: app/components/ui/notification-bell.tsx:651
+#: app/components/ui/notification-bell.tsx:691
 msgid "When you get notifications, they'll show up here."
 msgstr ""
 
@@ -67232,6 +67788,10 @@ msgstr "Whole pizza price ($)"
 msgid "Whole pizza, left half, or right half pricing."
 msgstr "Whole pizza, left half, or right half pricing."
 
+#: app/routes/_app+/$orgSlug_+/settings+/labs.tsx:115
+msgid "Whole restaurant"
+msgstr "Whole restaurant"
+
 #: app/routes/_app+/$orgSlug_+/menu+/pricing-rules.tsx:379
 msgid "Whole units (11.00)"
 msgstr "Whole units (11.00)"
@@ -67338,7 +67898,7 @@ msgstr "With Manual, new online orders wait for you to press Accept before the k
 msgid "With one of these answers"
 msgstr "With one of these answers"
 
-#: app/routes/organizations+/create.tsx:1578
+#: app/routes/organizations+/create.tsx:1584
 msgid "With platform credentials configured, OAuth connects your live store. Without them, only the local development sandbox is available."
 msgstr "With platform credentials configured, OAuth connects your live store. Without them, only the local development sandbox is available."
 
@@ -67361,6 +67921,10 @@ msgstr "With warnings {withWarnings}"
 #: app/components/billing/cancel-request-form.tsx:82
 msgid "Withdraw it on the billing page if you want to send a new one."
 msgstr "Withdraw it on the billing page if you want to send a new one."
+
+#: app/routes/_app+/$orgSlug_+/features.$featureKey.tsx:174
+msgid "Withdraw my request"
+msgstr "Withdraw my request"
 
 #: app/components/billing/change-request-card.tsx:100
 msgid "Withdraw request"
@@ -67742,8 +68306,8 @@ msgstr "Y (0–1200)"
 msgid "year"
 msgstr "year"
 
-#: app/components/settings/cards/organization/billing-card.tsx:243
-#: app/routes/organizations+/create.tsx:1203
+#: app/components/settings/cards/organization/billing-card.tsx:252
+#: app/routes/organizations+/create.tsx:1207
 msgid "Yearly"
 msgstr ""
 
@@ -67866,7 +68430,7 @@ msgstr "You are clocked out."
 msgid "You are counting the key items a second time. Only key items are listed and the first count is hidden."
 msgstr "You are counting the key items a second time. Only key items are listed and the first count is hidden."
 
-#: app/components/settings/cards/organization/billing-card.tsx:122
+#: app/components/settings/cards/organization/billing-card.tsx:131
 msgid "You are covered during our beta phase. No billing required at this time."
 msgstr ""
 
@@ -67897,6 +68461,10 @@ msgstr "You are viewing as another user. Staff data is read-only."
 #: app/components/inventory/transfers-panel.tsx:211
 msgid "You asked <0>{other}</0>"
 msgstr "You asked <0>{other}</0>"
+
+#: app/utils/plan-notices/bell.ts:30
+msgid "You asked us to tell you. It is turned on for your restaurant."
+msgstr "You asked us to tell you. It is turned on for your restaurant."
 
 #: app/components/phone-agent/test-call-panel.tsx:593
 msgid "You can also type keys on your keyboard."
@@ -68587,6 +69155,10 @@ msgstr "Your bank needs to confirm it is you."
 msgid "Your best dish and room photos, Featured ones first."
 msgstr "Your best dish and room photos, Featured ones first."
 
+#: app/utils/plan-notices/bell.ts:56
+msgid "Your billed locations changed"
+msgstr "Your billed locations changed"
+
 #: app/components/dashboard/dashboard-edit-toolbar.tsx:33
 msgid "Your blocks and their arrangement are replaced by the default blocks. This cannot be undone."
 msgstr "Your blocks and their arrangement are replaced by the default blocks. This cannot be undone."
@@ -68687,7 +69259,7 @@ msgstr "Your dashboard changes could not be saved."
 msgid "Your data region changed, so the app must be built again to reach the new region. Our team will take care of it."
 msgstr "Your data region changed, so the app must be built again to reach the new region. Our team will take care of it."
 
-#: app/routes/organizations+/create.tsx:1362
+#: app/routes/organizations+/create.tsx:1368
 msgid "Your department"
 msgstr ""
 
@@ -68900,6 +69472,26 @@ msgstr "Your payment setup does not support this kind of policy yet. Finish conn
 msgid "Your phones"
 msgstr "Your phones"
 
+#: app/components/modules/plan-comparison-table.tsx:40
+msgid "Your plan"
+msgstr "Your plan"
+
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:112
+msgid "Your plan does not include this. Upgrade to turn it on."
+msgstr "Your plan does not include this. Upgrade to turn it on."
+
+#: app/components/billing/billing-locations-card.tsx:60
+msgid "Your plan is billed for each live location. A location is billed from the day it goes live. A paused location, and one that has not gone live yet, is not billed."
+msgstr "Your plan is billed for each live location. A location is billed from the day it goes live. A paused location, and one that has not gone live yet, is not billed."
+
+#: app/routes/_app+/$orgSlug_+/settings+/apps.tsx:116
+msgid "Your plan no longer includes this, so it can only be turned off."
+msgstr "Your plan no longer includes this, so it can only be turned off."
+
+#: app/components/modules/module-card.tsx:98
+msgid "Your plan no longer includes this. You can still read everything until {readOnlyDate}, then it switches off. Nothing is deleted."
+msgstr "Your plan no longer includes this. You can still read everything until {readOnlyDate}, then it switches off. Nothing is deleted."
+
 #: app/routes/_app+/$orgSlug_+/phone-agent+/_index.tsx:426
 msgid "Your platform administrator sets the LiveKit credentials. Until then, calls and test calls won't connect."
 msgstr "Your platform administrator sets the LiveKit credentials. Until then, calls and test calls won't connect."
@@ -68987,7 +69579,7 @@ msgstr "Your request is with us"
 msgid "Your restaurant and the place you were working in"
 msgstr "Your restaurant and the place you were working in"
 
-#: app/components/settings/cards/organization/billing-card.tsx:150
+#: app/components/settings/cards/organization/billing-card.tsx:159
 msgid "Your restaurant's current plan and billing status"
 msgstr "Your restaurant's current plan and billing status"
 
@@ -69079,6 +69671,10 @@ msgstr "Your stock changes by the difference. The original entry stays on the lo
 #: app/components/inventory/count-review-screen.tsx:959
 msgid "Your stock now matches what was counted."
 msgstr "Your stock now matches what was counted."
+
+#: app/utils/plan-notices/bell.ts:57
+msgid "Your subscription now covers {quantity} live locations."
+msgstr "Your subscription now covers {quantity} live locations."
 
 #: app/components/staff/schedule/schedule-page.tsx:624
 msgid "Your team sees none of it until you publish."

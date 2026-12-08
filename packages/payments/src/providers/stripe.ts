@@ -89,6 +89,7 @@ export class StripeProvider implements PaymentProvider {
 				name: product.name,
 				description: product.description,
 				defaultPriceId: product.default_price as string | undefined,
+				metadata: product.metadata ?? {},
 			}))
 		} catch (error: unknown) {
 			const publicError = toPublicStripeError(

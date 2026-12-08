@@ -15,6 +15,7 @@ import {
 	type ReservationsPermission,
 } from '@repo/reservations'
 import { ENV } from 'varlock/env'
+import { requireModuleWritable } from '#app/utils/modules/guard.server.ts'
 import { resolveMemberLocationIds } from '#app/utils/location/member-scope.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
@@ -140,6 +141,7 @@ export async function requireReservationsAccess(
 		organizationId,
 		options.feature ?? 'enabled',
 	)
+	await requireModuleWritable(request, organizationId, 'reservations')
 
 	const userId = await getUserId(request)
 	if (!userId) {

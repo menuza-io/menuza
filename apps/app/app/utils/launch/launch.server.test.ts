@@ -25,6 +25,13 @@ import {
 	skipLaunchStep,
 } from './launch.server.ts'
 
+const billing = vi.hoisted(() => ({
+	sync: vi.fn(async (..._args: [string, ...unknown[]]) => undefined),
+}))
+vi.mock('#app/utils/billing/location-billing.server.ts', () => ({
+	syncLocationBilling: billing.sync,
+}))
+
 const health = vi.hoisted(() => ({ score: 75 }))
 vi.mock('#app/utils/menu/menu-health.server.ts', () => ({
 	loadMenuHealth: vi.fn(async () => ({
@@ -44,6 +51,7 @@ const NO_FACTS = { pairedLocationIds: [], firstOrderAt: null }
 
 beforeEach(() => {
 	health.score = 75
+	billing.sync.mockClear()
 })
 
 async function createLocation(
@@ -247,6 +255,35 @@ describe('loadLaunchChecklist', () => {
 		})
 		// The first time live is kept (set once).
 		expect(lost!.locations[0]!.liveAt).toBe(firstLiveAt)
+	})
+
+	it('bills a location from the moment it goes live: one change for every launch found, none on a later read (#128)', async () => {
+		const { user, organization } = await setupTestOrgWithUser('admin')
+		await createLocation(organization.id, { storeHours: WEEK })
+		await createLocation(organization.id, { name: 'Second', storeHours: WEEK })
+		await readyOrganization(organization.id)
+		const args = {
+			organizationId: organization.id,
+			userId: user.id,
+			facts: NO_FACTS,
+		}
+		const first = await loadLaunchChecklist(args)
+		expect(first!.locations.filter((l) => l.live)).toHaveLength(2)
+		expect(billing.sync).toHaveBeenCalledTimes(1)
+		expect(billing.sync.mock.calls[0]![0]).toBe(organization.id)
+		await loadLaunchChecklist(args)
+		expect(billing.sync).toHaveBeenCalledTimes(1)
+	})
+
+	it('does not touch billing while nothing new went live (#128)', async () => {
+		const { user, organization } = await setupTestOrgWithUser('admin')
+		await createLocation(organization.id)
+		await loadLaunchChecklist({
+			organizationId: organization.id,
+			userId: user.id,
+			facts: NO_FACTS,
+		})
+		expect(billing.sync).not.toHaveBeenCalled()
 	})
 
 	it('shows a location-scoped member only their locations', async () => {

@@ -56,6 +56,7 @@ import {
 } from '../services/rsv-day-feed-service.js'
 import { getGuestSummary, searchGuests } from '../services/rsv-guest-service.js'
 import { getBookingsToday } from '../services/rsv-today-service.ts'
+import { countUpcomingBookings } from '../services/rsv-upcoming-count.ts'
 import {
 	approveReservationRequest,
 	declineReservationRequest,
@@ -360,6 +361,56 @@ operatorReservationsBookRoutes.get(
 			})
 			c.header('Cache-Control', 'private, no-store')
 			return json({ ok: true, orgId: ctx.orgId, ...today })
+		} catch (error) {
+			return handleRouteError(error)
+		}
+	},
+)
+
+const upcomingCountQuerySchema = z.object({
+	locationId: z.string().trim().min(1).max(128),
+	from: z.string().regex(DATE_RE),
+	until: z.string().regex(DATE_RE).optional(),
+})
+
+/**
+ * `GET /book/upcoming-count?locationId=&from=YYYY-MM-DD[&until=YYYY-MM-DD]`:
+ * how many live bookings the location has from `from` up to (not including)
+ * `until`, as a count only (#128). The App asks before it lets an owner pause
+ * a location for the season. Needs the reservation read grant and a location
+ * the token may see; nothing about a guest, a time or a party is returned.
+ */
+operatorReservationsBookRoutes.get(
+	'/upcoming-count',
+	rsvGuard({
+		scope: 'book',
+		grant: RESERVATIONS_PERMISSIONS.READ_RESERVATION,
+	}),
+	async (c) => {
+		const ctx = getRsvAuth(c)
+		const orgErr = await ensureActiveOrgInNodeRegion(ctx)
+		if (orgErr) return orgErr
+
+		const q = parseQuery(c, upcomingCountQuerySchema)
+		if ('error' in q) return q.error
+
+		const locCheck = resolveLocation(ctx, q.data.locationId)
+		if (!locCheck.ok) return locCheck.response
+
+		try {
+			const db = await getTenantDb(ctx.orgId)
+			const bookings = await countUpcomingBookings(db, {
+				locationId: locCheck.locationId,
+				fromDate: q.data.from,
+				untilDate: q.data.until ?? null,
+			})
+			c.header('Cache-Control', 'private, no-store')
+			return json({
+				ok: true,
+				orgId: ctx.orgId,
+				locationId: locCheck.locationId,
+				count: bookings,
+			})
 		} catch (error) {
 			return handleRouteError(error)
 		}

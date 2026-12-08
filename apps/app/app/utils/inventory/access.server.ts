@@ -17,6 +17,7 @@ import {
 	isInventoryFlagOn,
 	isInventoryPermission,
 } from '@repo/inventory'
+import { requireModuleWritable } from '#app/utils/modules/guard.server.ts'
 import { resolveDiscountLocationIds } from '#app/utils/discounts/location-scope.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
@@ -198,6 +199,7 @@ export async function requireInventoryAccess(
 
 	const userId = await getUserId(request)
 	if (!userId) throw new Response('Unauthorized', { status: 401 })
+	await requireModuleWritable(request, organization.id, 'inventory')
 	return resolveInventoryAccess({
 		userId,
 		organization,

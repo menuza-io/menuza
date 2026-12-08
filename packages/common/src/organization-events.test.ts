@@ -55,6 +55,11 @@ describe('organization event payloads', () => {
 			  "billing_payment_recovered": [
 			    "invoiceId",
 			  ],
+			  "billing_quantity_changed": [
+			    "model",
+			    "previousQuantity",
+			    "quantity",
+			  ],
 			  "domain_failing": [
 			    "host",
 			    "state",
@@ -74,6 +79,20 @@ describe('organization event payloads', () => {
 			  "launch_live": [],
 			  "launch_step_completed": [
 			    "stepKey",
+			  ],
+			  "location_season_notice": [
+			    "resumesOn",
+			  ],
+			  "location_season_paused": [
+			    "resumesOn",
+			  ],
+			  "location_season_resumed": [
+			    "automatic",
+			  ],
+			  "module_changed": [
+			    "module",
+			    "source",
+			    "state",
 			  ],
 			  "payment_account_connected": [
 			    "accountId",

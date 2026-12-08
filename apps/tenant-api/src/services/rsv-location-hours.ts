@@ -10,13 +10,15 @@ import { type DbOrTx } from './rsv-guest-service.ts'
 export function locationHoursFromFacts(
 	facts: Pick<
 		ReservationsContext['locations'][number],
-		'timeZone' | 'isActive' | 'storeHours' | 'specialHours'
+		'timeZone' | 'isActive' | 'seasonClosure' | 'storeHours' | 'specialHours'
 	>,
 ): LocationHours {
 	return {
 		timeZone: facts.timeZone,
 		// Tolerant of older context payloads: only an explicit `false` closes.
 		isActive: facts.isActive !== false,
+		// A season pause closes every date in it (#128); an older context has none.
+		seasonClosure: facts.seasonClosure ?? null,
 		storeHours: facts.storeHours ?? null,
 		onlineHours: null,
 		specialHours: facts.specialHours ?? null,

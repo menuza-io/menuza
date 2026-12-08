@@ -32,7 +32,9 @@ as the Admin cache route).
 | `0 2 * * *`    | `/resources/jobs/audit-log-archival`                 | Archive old audit logs                                                                                                                |
 | `0 3 * * *`    | `/resources/jobs/mcp-token-cleanup`                  | Remove expired MCP tokens                                                                                                             |
 | `0 3 * * *`    | `/resources/jobs/job-postings-expiry`                | Mark job postings past their closing date                                                                                             |
-| `0 3 * * *`    | `/resources/jobs/seat-reconcile`                     | Sync Stripe seat counts with active members                                                                                           |
+| `0 3 * * *`    | `/resources/jobs/seat-reconcile`                     | Sync Stripe quantities: members, or live locations for a per-location subscription (#128)                                             |
+| `0 3 * * *`    | `/resources/jobs/module-downgrades`                  | Read-only window and switch-off for modules the plan dropped; refresh plan modules from product metadata (#127)                       |
+| `0 3 * * *`    | `/resources/jobs/season-resume`                      | Seven-day notice and automatic resume of season-paused locations (#128)                                                               |
 | `0 3 * * *`    | `/resources/jobs/seo-rank-check`                     | Weekly local rank check per keyword (#182)                                                                                            |
 | `0 3 * * *`    | `/resources/jobs/setup-reminders`                    | Setup reminders to owners who stalled before going live, at 1, 3 and 7 days (#271)                                                    |
 | `0 3 * * *`    | `/resources/jobs/search-console-sync`                | Search Console setup retry and 28-day fetch                                                                                           |

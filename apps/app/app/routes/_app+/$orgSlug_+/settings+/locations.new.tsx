@@ -1,6 +1,8 @@
 import { Trans } from '@lingui/macro'
+import { useLingui } from '@lingui/react'
 import { requireUserId } from '@repo/auth'
 import { courseSettingsJson } from '@repo/common/kitchen-ticket'
+import { formatMinor } from '@repo/common/money-format'
 import { parseStrictOrderNumberFormat } from '@repo/common/pos-orders'
 import { redirectWithToast } from '@repo/common/toast'
 import { and, count, db, eq, OrganizationLocation } from '@repo/database'
@@ -14,6 +16,7 @@ import {
 } from 'react-router'
 import { z } from 'zod'
 import { LocationForm } from '#app/components/locations/location-form.tsx'
+import { loadLocationPricePreview } from '#app/utils/billing/location-price.server.ts'
 import { applyChainDefaultsToNewLocation } from '#app/utils/location/chain-defaults.server.ts'
 import {
 	firstZoneTableProblem,
@@ -77,6 +80,8 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		slug: true,
 		siteLocales: true,
 		siteDefaultLocale: true,
+		billingModel: true,
+		stripeSubscriptionId: true,
 	})
 
 	await requireUserWithOrganizationPermission(
@@ -84,6 +89,10 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		organization.id,
 		ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
 	)
+
+	// The price change, shown before the location is saved (#128): only for a
+	// subscription priced per location. A location is free until it goes live.
+	const pricePreview = await loadLocationPricePreview(organization)
 
 	const [countResult] = await db
 		.select({ total: count() })
@@ -99,6 +108,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 
 	return {
 		organization,
+		pricePreview,
 		isFirstLocation,
 		orderingSettings: {
 			slotLimitsEnabled: slotLimitsFlag,
@@ -268,8 +278,21 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function NewLocationRoute() {
-	const { organization, isFirstLocation, orderingSettings } =
+	const { organization, isFirstLocation, orderingSettings, pricePreview } =
 		useLoaderData<typeof loader>()
+	const { i18n } = useLingui()
+	const billedNow = pricePreview?.billed ?? 0
+	const billedAfter = billedNow + 1
+	const extraPerMonth =
+		pricePreview &&
+		pricePreview.unitAmountMinor !== null &&
+		pricePreview.currency
+			? formatMinor(
+					pricePreview.unitAmountMinor,
+					pricePreview.currency,
+					i18n.locale,
+				)
+			: null
 
 	return (
 		<div className="flex flex-col gap-6">
@@ -296,6 +319,32 @@ export default function NewLocationRoute() {
 					</p>
 				</div>
 			</div>
+
+			{pricePreview ? (
+				<div
+					className="border-border bg-muted/40 rounded-lg border px-4 py-3 text-sm"
+					data-testid="location-price-preview"
+				>
+					<p className="font-medium">
+						<Trans>This location is free until it goes live.</Trans>
+					</p>
+					<p className="text-muted-foreground">
+						{extraPerMonth ? (
+							<Trans>
+								When it does, your subscription goes from {billedNow} to{' '}
+								{billedAfter} billed locations: {extraPerMonth} more per month,
+								prorated by the payment provider.
+							</Trans>
+						) : (
+							<Trans>
+								When it does, your subscription goes from {billedNow} to{' '}
+								{billedAfter} billed locations, prorated by the payment
+								provider.
+							</Trans>
+						)}
+					</p>
+				</div>
+			) : null}
 
 			<LocationForm
 				orgSlug={organization.slug}

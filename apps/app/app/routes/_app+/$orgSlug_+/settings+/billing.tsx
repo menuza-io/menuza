@@ -1,20 +1,33 @@
+import { Trans } from '@lingui/macro'
 import { AuditAction, auditService } from '@repo/audit'
 import { requireUserId, userHasOrganizationPermission } from '@repo/auth'
+import {
+	buildComparisonTable,
+	isModuleKey,
+	isPlanSlug,
+	planSlugForName,
+} from '@repo/common/modules'
 import { db, eq, Organization } from '@repo/database'
 import { smsUsageByLocation } from '@repo/marketing/server/sms-allowance'
 import { lastCompleteMonthKey } from '@repo/reports'
 import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
+import { Card, CardContent } from '@repo/ui/card'
 import {
 	type ActionFunctionArgs,
 	type LoaderFunctionArgs,
 	useLoaderData,
 } from 'react-router'
 
+import {
+	BillingLocationsCard,
+	type BillingLocationsView,
+} from '#app/components/billing/billing-locations-card.tsx'
 import { ChangeRequestCard } from '#app/components/billing/change-request-card.tsx'
 import {
 	PastDueCard,
 	type PastDueView,
 } from '#app/components/billing/past-due-card.tsx'
+import { PlanComparisonTable } from '#app/components/modules/plan-comparison-table.tsx'
 import { BillingCard } from '#app/components/settings/cards/organization/billing-card.tsx'
 import { InvoicesCard } from '#app/components/settings/cards/organization/invoices-card.tsx'
 import {
@@ -28,8 +41,10 @@ import {
 } from '#app/components/settings/cards/organization/phone-usage-card.tsx'
 
 import { loadOpenChangeRequest } from '#app/utils/billing/cancel-request.server.ts'
+import { loadBillingLocations } from '#app/utils/billing/location-billing.server.ts'
 import { daysOverdue, isPastDueStatus } from '#app/utils/billing/past-due.ts'
 import { getLaunchStatus } from '#app/utils/env.server.ts'
+import { loadPlanModuleSets } from '#app/utils/modules/plans.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	requireUserWithOrganizationPermission,
@@ -67,6 +82,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		dataRegion: true,
 		hasProvisionedDb: true,
 		deliveryCommissionBp: true,
+		billingModel: true,
 	})
 
 	// Block access to billing page for PUBLIC_BETA and CLOSED_BETA
@@ -95,6 +111,23 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 			plansUnavailable = true
 		}
 	}
+
+	// What each plan includes (#127): the same data the Apps page and the
+	// upgrade sheet use. Only when the plans loaded, so no half table shows.
+	const planSets = plansAndPrices ? await loadPlanModuleSets() : null
+	const url = new URL(request.url)
+	const planParam = url.searchParams.get('plan')
+	const moduleParam = url.searchParams.get('module')
+	const moduleBilling = planSets
+		? {
+				comparison: buildComparisonTable(planSets),
+				planModules: Object.fromEntries(
+					planSets.map((plan) => [plan.slug, plan.modules]),
+				),
+				selectedPlan: isPlanSlug(planParam) ? planParam : null,
+				selectedModule: isModuleKey(moduleParam) ? moduleParam : null,
+			}
+		: null
 
 	let invoices: Awaited<ReturnType<typeof getOrganizationInvoices>> = []
 	let invoicesUnavailable = false
@@ -198,8 +231,39 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		}
 	}
 
+	// Per-location billing (#128): each location with its state and amount. Only
+	// for a subscription priced per location; a seat subscription shows no list.
+	let billingLocations: BillingLocationsView | null = null
+	if (organization.billingModel === 'location') {
+		const { locations, billed } = await loadBillingLocations(organization.id)
+		const prices = plansAndPrices
+			? [
+					plansAndPrices.prices.base?.monthly,
+					plansAndPrices.prices.base?.yearly,
+					plansAndPrices.prices.plus?.monthly,
+					plansAndPrices.prices.plus?.yearly,
+				]
+			: []
+		const current = prices.find((price) => price?.id === currentPriceId)
+		// A flat per-location price only: a tiered price has no single amount. A
+		// yearly price is shown per month.
+		const flat = current && current.unitAmount ? current : null
+		billingLocations = {
+			orgSlug: organization.slug,
+			locations,
+			billed,
+			unitAmountMinor: flat
+				? Math.round(
+						flat.interval === 'year' ? flat.unitAmount! / 12 : flat.unitAmount!,
+					)
+				: null,
+			currency: flat?.currency ?? null,
+		}
+	}
+
 	return {
 		organization,
+		billingLocations,
 		pastDue,
 		changeRequest,
 		phoneUsage,
@@ -210,6 +274,8 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		currentPriceId,
 		smsUsage,
 		keptByDirect,
+		moduleBilling,
+		currentSlug: planSlugForName(organization.planName),
 	}
 }
 
@@ -298,6 +364,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 export default function BillingSettings() {
 	const {
 		organization,
+		billingLocations,
 		pastDue,
 		changeRequest,
 		plansAndPrices,
@@ -308,6 +375,8 @@ export default function BillingSettings() {
 		smsUsage,
 		keptByDirect,
 		phoneUsage,
+		moduleBilling,
+		currentSlug,
 	} = useLoaderData<typeof loader>()
 
 	return (
@@ -323,8 +392,33 @@ export default function BillingSettings() {
 					plansAndPrices={plansAndPrices}
 					plansUnavailable={plansUnavailable}
 					currentPriceId={currentPriceId}
+					planModules={moduleBilling?.planModules ?? null}
+					selectedPlan={moduleBilling?.selectedPlan ?? null}
 				/>
 			</AnnotatedSection>
+
+			{moduleBilling ? (
+				<AnnotatedSection
+					id="billing-modules"
+					title={<Trans>Compare plans</Trans>}
+					description={<Trans>Every module against every plan.</Trans>}
+				>
+					<Card>
+						<CardContent className="p-0">
+							<PlanComparisonTable
+								table={moduleBilling.comparison}
+								currentSlug={currentSlug}
+							/>
+						</CardContent>
+					</Card>
+				</AnnotatedSection>
+			) : null}
+
+			{billingLocations ? (
+				<AnnotatedSection>
+					<BillingLocationsCard view={billingLocations} />
+				</AnnotatedSection>
+			) : null}
 
 			{changeRequest ? (
 				<AnnotatedSection>
