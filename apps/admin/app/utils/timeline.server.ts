@@ -198,6 +198,8 @@ function eventDetail(
 			return pick('provider')
 		case 'reminder_sent':
 			return pick('reminderKind')
+		case 'module_changed':
+			return pick('module', 'state', 'source')
 		default:
 			return null
 	}

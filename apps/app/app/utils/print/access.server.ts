@@ -6,6 +6,7 @@ import {
 	type PrintShopFeatures,
 } from '@repo/common/print-shop'
 import { ENV } from 'varlock/env'
+import { requireModuleWritable } from '#app/utils/modules/guard.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import { ORG_PERMISSIONS } from '#app/utils/organization/permissions.server.ts'
 import { HIDDEN_PRINT_SHOP_NAV, type PrintShopNavAccess } from './nav.ts'
@@ -99,6 +100,7 @@ export async function requirePrintShopAccess(
 	})
 	const features = await getPrintShopFeatures(organization.id)
 	if (!features.enabled) throw new Response('Not Found', { status: 404 })
+	await requireModuleWritable(request, organization.id, 'print_shop')
 
 	const userId = await getUserId(request)
 	if (!userId) throw new Response('Unauthorized', { status: 401 })

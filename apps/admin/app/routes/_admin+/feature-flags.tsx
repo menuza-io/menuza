@@ -1,9 +1,18 @@
 import { auditService, AuditAction } from '@repo/audit'
 import { requireUserWithRole } from '@repo/auth'
-import { and, ConfigFlag, db, eq, isNull, ne } from '@repo/database'
+import {
+	and,
+	ConfigFlag,
+	db,
+	eq,
+	FeatureRequest,
+	isNull,
+	ne,
+} from '@repo/database'
 import { type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router'
 import { z } from 'zod'
 import { FeatureFlags } from '#app/components/admin/feature-flags.tsx'
+import { notifyFeatureRequesters } from '#app/utils/feature-notify.server.ts'
 
 export async function loader({ request }: LoaderFunctionArgs) {
 	// Layout loaders do not run for direct action requests; guard here too.
@@ -118,6 +127,35 @@ async function auditFlagChange(
 	)
 }
 
+/**
+ * After Admin turns a flag on: if any organization asked for that feature,
+ * the App tells the ones it is open for (one email and one notice each, once).
+ * Best effort: a failure is logged by kind only.
+ */
+async function tellRequestersOfOpenedFeature(
+	featureKey: string,
+	organizationId: string | null,
+) {
+	try {
+		const [asked] = await db
+			.select({ id: FeatureRequest.id })
+			.from(FeatureRequest)
+			.where(
+				organizationId
+					? and(
+							eq(FeatureRequest.featureKey, featureKey),
+							eq(FeatureRequest.organizationId, organizationId),
+						)
+					: eq(FeatureRequest.featureKey, featureKey),
+			)
+			.limit(1)
+		if (!asked) return
+		await notifyFeatureRequesters(featureKey, organizationId)
+	} catch {
+		console.error('Could not tell the requesters of an opened feature')
+	}
+}
+
 export async function action({ request }: ActionFunctionArgs) {
 	const adminUserId = await requireUserWithRole(request, 'admin')
 	const formData = await request.formData()
@@ -223,6 +261,16 @@ export async function action({ request }: ActionFunctionArgs) {
 				adminUserId,
 				`Updated feature flag ${scope.key}`,
 				{ action: 'update', flagId: result.data.id, ...scope, value },
+			)
+		}
+
+		// A feature turned on for an organization that asked for it (#323): tell
+		// them, once. A flag turned on for everyone tells every organization that
+		// has it open. Never blocks or fails the save.
+		if (value === true && (_action === 'create' || _action === 'update')) {
+			await tellRequestersOfOpenedFeature(
+				scope.key,
+				scope.level === 'organization' ? (scope.organizationId ?? null) : null,
 			)
 		}
 

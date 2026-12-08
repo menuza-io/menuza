@@ -1,50 +1,37 @@
-import { and, ConfigFlag, db, desc, eq } from '@repo/database'
+import {
+	getRawFeatureFlag,
+	getStoredFeatureFlag,
+	isModuleOverride,
+} from './feature-flag-store.server.ts'
+import { isRegisteredModuleFlag } from './modules.ts'
+import { resolveModuleFlag } from './modules.server.ts'
 
-async function getFlag(
-	key: string,
-	level: 'system' | 'organization' | 'user',
-	organizationId?: string,
-	userId?: string,
-) {
-	const conditions = [
-		eq(ConfigFlag.key, key),
-		eq(ConfigFlag.level, level),
-		level === 'organization'
-			? eq(ConfigFlag.organizationId, organizationId!)
-			: undefined,
-		level === 'user' ? eq(ConfigFlag.userId, userId!) : undefined,
-	].filter(Boolean)
-	const [flag] = await db
-		.select({ value: ConfigFlag.value })
-		.from(ConfigFlag)
-		.where(and(...conditions))
-		// The unique index (key, level, organization id, user id; a NULL id
-		// counts as empty, migration 0027) allows one row per scope, but this
-		// query does not filter every id column (a user flag matches any
-		// organization id), so it can still match several rows. Pick the most
-		// recently changed one deterministically instead of whatever row SQLite
-		// returns first.
-		.orderBy(desc(ConfigFlag.updatedAt), desc(ConfigFlag.id))
-		.limit(1)
-	if (!flag) return null
+export { getRawFeatureFlag }
 
-	return flag.value
-}
-
+/**
+ * Reads a feature flag: the user row, else the organization row, else the
+ * system row.
+ *
+ * A flag that belongs to a module (`modules.ts`) is resolved through the
+ * module rules (#127) unless an Admin override is set (any user or
+ * organization row, or a system row that is `true`): the organization's own
+ * switch counts while its plan includes the module. Anything else returns what
+ * is stored, as it always did, and every other flag key is never touched.
+ */
 export async function getFeatureFlag(
 	key: string,
 	{ organizationId, userId }: { organizationId?: string; userId?: string },
 ) {
-	if (userId) {
-		const userFlag = await getFlag(key, 'user', organizationId, userId)
-		if (userFlag !== null) return userFlag
+	const stored = await getStoredFeatureFlag(key, { organizationId, userId })
+	if (!organizationId || !isRegisteredModuleFlag(key)) {
+		return stored?.value ?? null
 	}
-
-	if (organizationId) {
-		const orgFlag = await getFlag(key, 'organization', organizationId)
-		if (orgFlag !== null) return orgFlag
-	}
-
-	const systemFlag = await getFlag(key, 'system')
-	return systemFlag
+	if (isModuleOverride(stored)) return stored!.value
+	const resolved = await resolveModuleFlag(
+		key,
+		organizationId,
+		new Date(),
+		userId,
+	)
+	return resolved ?? stored?.value ?? null
 }

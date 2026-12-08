@@ -4,6 +4,7 @@
  */
 
 import { requireUserId } from '@repo/auth'
+import { parsePlanModules } from '@repo/common/modules'
 import {
 	and,
 	ConfigFlag,
@@ -28,6 +29,7 @@ import {
 	calculateManualTrialDaysRemaining,
 } from '@repo/payments'
 import { data, redirect } from 'react-router'
+import { recordOrganizationPlanModules } from '#app/utils/modules/plan-sync.server.ts'
 import {
 	BILLING_RETRY_RATE_LIMIT,
 	checkRateLimit,
@@ -442,12 +444,29 @@ export async function handleSubscriptionChange(subscription: {
 			// Stripe cancellation is external to the database transaction, so
 			// ordering it first could leave the organization with no recorded
 			// active subscription.
-			await updateOrganizationSubscription(organization.id, {
+			// The modules the new plan includes (#127). A module the plan no
+			// longer includes starts its 30-day read-only window; a replay of
+			// the same event writes the same modules and changes nothing. The
+			// subscription and its modules are one atomic write, so the two can
+			// never be seen apart.
+			const subscriptionData = {
 				stripeSubscriptionId: subscriptionId,
 				stripeProductId: productId || null,
 				planName: product?.name || null,
 				subscriptionStatus: status,
-			})
+			}
+			if (product) {
+				await recordOrganizationPlanModules({
+					organizationId: organization.id,
+					modules: parsePlanModules({
+						metadata: product.metadata ?? null,
+						name: product.name,
+					}),
+					alsoSet: { ...subscriptionData, updatedAt: new Date() },
+				})
+			} else {
+				await updateOrganizationSubscription(organization.id, subscriptionData)
+			}
 
 			// A new active subscription replaces the previous one. A failed
 			// cancel throws, so the webhook answers 500 and Stripe retries.
@@ -463,11 +482,22 @@ export async function handleSubscriptionChange(subscription: {
 	} else if (SUBSCRIPTION_ENDED_STATUSES.includes(status)) {
 		// Only update to null if this is the current subscription
 		if (organization.stripeSubscriptionId === subscriptionId) {
-			await updateOrganizationSubscription(organization.id, {
-				stripeSubscriptionId: null,
-				stripeProductId: null,
-				planName: null,
-				subscriptionStatus: status,
+			// The plan ended: every module it included starts its read-only
+			// window (#127). Data is kept. One atomic write clears the
+			// subscription, the cached modules and starts the windows, and only
+			// while this is still the organization's subscription: a failure
+			// leaves the old subscription id in place, so the webhook retries.
+			await recordOrganizationPlanModules({
+				organizationId: organization.id,
+				modules: [],
+				expect: { stripeSubscriptionId: subscriptionId },
+				alsoSet: {
+					stripeSubscriptionId: null,
+					stripeProductId: null,
+					planName: null,
+					subscriptionStatus: status,
+					updatedAt: new Date(),
+				},
 			})
 		}
 	} else if (organization.stripeSubscriptionId === subscriptionId) {
@@ -531,12 +561,25 @@ async function reconcileCustomerSubscriptions(
 	if (organization?.stripeSubscriptionId === kept.id) return
 	const products = await paymentProvider.getProducts()
 	const product = products.find((p) => p.id === kept.productId)
-	await updateOrganizationSubscription(organizationId, {
+	const subscriptionData = {
 		stripeSubscriptionId: kept.id,
 		stripeProductId: kept.productId || null,
 		planName: product?.name || null,
 		subscriptionStatus: kept.status,
-	})
+	}
+	// The kept subscription and its modules in one atomic write.
+	if (product) {
+		await recordOrganizationPlanModules({
+			organizationId,
+			modules: parsePlanModules({
+				metadata: product.metadata ?? null,
+				name: product.name,
+			}),
+			alsoSet: { ...subscriptionData, updatedAt: new Date() },
+		})
+	} else {
+		await updateOrganizationSubscription(organizationId, subscriptionData)
+	}
 }
 
 export async function handleTrialEnd(subscription: {

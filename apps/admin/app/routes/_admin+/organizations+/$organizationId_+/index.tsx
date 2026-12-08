@@ -13,6 +13,7 @@ import {
 } from '@repo/database'
 import { type LoaderFunctionArgs, useLoaderData } from 'react-router'
 import { AdminContactsCard } from '#app/components/admin-contacts-card.tsx'
+import { AdminModulesCard } from '#app/components/admin-modules-card.tsx'
 import { AdminOrganizationDetail } from '#app/components/admin-organization-detail.tsx'
 import { AdminOwnershipTransferCard } from '#app/components/admin-ownership-transfer-card.tsx'
 import { OrganizationTabs } from '#app/components/organization-tabs.tsx'
@@ -20,6 +21,7 @@ import {
 	listAssignments,
 	listTeamMembers,
 } from '#app/utils/assignments.server.ts'
+import { loadOrganizationModules } from '#app/utils/modules-overview.server.ts'
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
 	await requireUserWithRole(request, 'admin')
@@ -128,6 +130,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 				roleName: membership.organizationRole.name,
 				isAdmin: membership.organizationRoleId === 'org_role_admin',
 			})),
+		modules: await loadOrganizationModules(params.organizationId),
 		recentActivity: recentActivity.map((activity) => ({
 			...activity,
 			metadata: activity.metadata ? JSON.parse(activity.metadata) : null,
@@ -162,6 +165,7 @@ export default function AdminOrganizationDetailPage() {
 				organization={data.organization}
 				recentActivity={data.recentActivity}
 			/>
+			<AdminModulesCard view={data.modules} />
 			<AdminContactsCard
 				organizationId={data.organization.id}
 				open={data.contacts.open}

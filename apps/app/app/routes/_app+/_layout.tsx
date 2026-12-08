@@ -13,12 +13,17 @@ import { GlobalAIChat } from '#app/components/ai/global-ai-panel.tsx'
 import { PastDueBanner } from '#app/components/billing/past-due-banner.tsx'
 import { AppShellErrorScope } from '#app/components/error-boundary.tsx'
 import {
+	PreviewBanner,
+	type PreviewBannerItem,
+} from '#app/components/labs/preview-banner.tsx'
+import {
 	AgreementDialog,
 	type PendingAgreementView,
 } from '#app/components/legal/agreement-dialog.tsx'
 import { MarketingLayout } from '#app/components/marketing-layout.tsx'
 import { billingPastDueFor } from '#app/utils/billing/past-due.server.ts'
 import { agreementPromptFor } from '#app/utils/legal/agreements.server.ts'
+import { listActiveLabsPreviews } from '#app/utils/labs/labs.server.ts'
 import { getUserDefaultOrganization } from '#app/utils/organization/organizations.server.ts'
 import { getTrialStatus } from '#app/utils/payments.server.ts'
 
@@ -41,6 +46,7 @@ export async function loader({
 		orgSlug: string | null
 	} = { pending: [], blocking: false, canAccept: false, orgSlug: null }
 	let pastDueOrgSlug: string | null = null
+	let labsPreviews: PreviewBannerItem[] = []
 	try {
 		const slug = params.orgSlug
 		const target = slug
@@ -75,6 +81,12 @@ export async function loader({
 			if (pastDue) {
 				pastDueOrgSlug = pastDue.orgSlug
 			}
+			// Labs previews that are on for this member (#322): the badge and
+			// the feedback link show on the pages they say they appear on.
+			labsPreviews = await listActiveLabsPreviews({
+				organizationId: target.id,
+				userId,
+			})
 		}
 	} catch {
 		// Never block the shell if the agreement check fails unexpectedly.
@@ -123,6 +135,8 @@ export async function loader({
 		extensionId: ENV.EXTENSION_ID,
 		agreementPrompt,
 		pastDueOrgSlug,
+		labsPreviews,
+		labsOrgSlug: params.orgSlug ?? null,
 	}
 }
 
@@ -134,6 +148,8 @@ export default function MarketingLayoutRoute() {
 		extensionId,
 		agreementPrompt,
 		pastDueOrgSlug,
+		labsPreviews,
+		labsOrgSlug,
 	} = useLoaderData<{
 		isCollapsed: boolean
 		onboardingProgress: OnboardingProgressData | null
@@ -146,6 +162,8 @@ export default function MarketingLayoutRoute() {
 			orgSlug: string | null
 		}
 		pastDueOrgSlug: string | null
+		labsPreviews: PreviewBannerItem[]
+		labsOrgSlug: string | null
 	}>()
 
 	return (
@@ -158,6 +176,7 @@ export default function MarketingLayoutRoute() {
 				extensionId={extensionId}
 			>
 				{pastDueOrgSlug ? <PastDueBanner orgSlug={pastDueOrgSlug} /> : null}
+				<PreviewBanner previews={labsPreviews} orgSlug={labsOrgSlug} />
 				<AppShellErrorScope>
 					<Outlet />
 				</AppShellErrorScope>
