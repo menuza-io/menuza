@@ -15,10 +15,6 @@ import { sanitizeEmbedSectionConfig } from './embeds.server.ts'
  * schemes and markup is stripped (body keeps a safe HTML subset).
  */
 export const PAGE_TRANSFER_FORMAT = `${brand.slug}.pages`
-const ACCEPTED_PAGE_TRANSFER_FORMATS = new Set([
-	PAGE_TRANSFER_FORMAT,
-	'epic-startup.pages',
-])
 export const PAGE_TRANSFER_VERSION = 1
 export const PAGE_TRANSFER_MAX_BYTES = 5 * 1024 * 1024
 export const PAGE_TRANSFER_MAX_PAGES = 200
@@ -49,9 +45,10 @@ const ExportedPageSchema = z.object({
 })
 
 export const PageTransferSchema = z.object({
-	format: z
-		.string()
-		.refine((value) => ACCEPTED_PAGE_TRANSFER_FORMATS.has(value)),
+	format: z.union([
+		z.literal(PAGE_TRANSFER_FORMAT),
+		z.literal('epic-startup.pages'),
+	]),
 	version: z.literal(PAGE_TRANSFER_VERSION),
 	pages: z.array(ExportedPageSchema).min(1),
 })
@@ -137,15 +134,23 @@ function parseObject(raw: string): Record<string, unknown> | null {
  * "JavaScript tutorials" are untouched.
  */
 const SCRIPT_SCHEME = /^(javascript|vbscript):/i
+// Only match URI-shaped data/blob/file values (no space after the colon, and a
+// valid data/blob/file prefix) so ordinary prose like "Data: Q1, Q2 results" or
+// "File: /docs/readme" is preserved.
 const UNSAFE_URI_SCHEME =
-	/^(?:(?:javascript|vbscript):|data:[^,]*,|blob:(?:https?:|null\/)|file:\/)/i
+	/^(?:data:(?:[a-z0-9.+-]+\/[a-z0-9.+-]+(?:;[^,;]*)*|;base64)?,|blob:(?:https?:\/\/|null\/)|file:\/\/)/i
 
 export function hasScriptScheme(value: string) {
 	return SCRIPT_SCHEME.test(value.replace(/[\u0000- ]/g, ''))
 }
 
 function hasUnsafeUriScheme(value: string) {
-	return UNSAFE_URI_SCHEME.test(value.replace(/[\u0000- ]/g, ''))
+	if (hasScriptScheme(value)) return true
+	// Strip ASCII control chars (which browsers ignore inside URIs) and outer
+	// whitespace, but keep internal spaces so prose like "Data: Q1, Q2" does not
+	// collapse into a URI.
+	const normalized = value.replace(/[\u0000-\u001f\u007f]/g, '').trim()
+	return UNSAFE_URI_SCHEME.test(normalized)
 }
 
 const SAFE_URL_SCHEMES = new Set(['http', 'https', 'mailto', 'tel'])
@@ -158,8 +163,7 @@ export function safeUrl(value: string): string {
 	return SAFE_URL_SCHEMES.has(scheme[1]!.toLowerCase()) ? value : ''
 }
 
-const URL_KEY =
-	/(url|href|src|link|image|poster|video|audio|icon|avatar|logo|background|banner|thumbnail|photo)$/i
+const URL_KEY = /(url|href|src|link)$/i
 const TAG_LIKE = /<\/?[a-z!]/i
 
 function cleanText(key: string, value: string): string {
