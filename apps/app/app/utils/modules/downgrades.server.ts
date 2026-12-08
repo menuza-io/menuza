@@ -175,8 +175,11 @@ export async function runModuleDowngrades({
 		for (const [organizationId, rows] of byOrganization) {
 			const first = rows[0]!
 			const plan = effectivePlanFor(first, now)
-			// A live subscription whose plan was never synced says nothing yet.
-			if (plan.hasSubscription && first.planModules === null) continue
+			// A live subscription whose plan was never synced says nothing yet, and
+			// without the products its cached modules may be out of date.
+			if (plan.hasSubscription && (first.planModules === null || !products)) {
+				continue
+			}
 			const lost = new Set<ModuleKey>()
 			for (const row of rows) {
 				const info = moduleForFlag(row.module)
@@ -198,44 +201,65 @@ export async function runModuleDowngrades({
 	}
 
 	// 3. Switch off finished windows.
-	const due = await db
-		.select({
-			id: OrganizationModule.id,
-			organizationId: OrganizationModule.organizationId,
-			module: OrganizationModule.module,
-			readOnlyUntil: OrganizationModule.readOnlyUntil,
-			planName: Organization.planName,
-			planModules: Organization.planModules,
-			subscriptionStatus: Organization.subscriptionStatus,
-			stripeSubscriptionId: Organization.stripeSubscriptionId,
-			createdAt: Organization.createdAt,
-		})
-		.from(OrganizationModule)
-		.innerJoin(
-			Organization,
-			eq(Organization.id, OrganizationModule.organizationId),
-		)
-		.where(
-			and(
-				isNotNull(OrganizationModule.readOnlyUntil),
-				lte(OrganizationModule.readOnlyUntil, now),
-			),
-		)
-		.limit(pageSize * 10)
-	const finished = new Map<string, (typeof due)[number]>()
+	// Paged by id over every ended window, so rows skipped below (subscribed
+	// organizations while the products are unreadable) can never fill a batch
+	// and hold back the rows that are decided (a trial that ended).
+	type DueRow = {
+		id: string
+		organizationId: string
+		module: string
+		readOnlyUntil: Date | null
+		planName: string | null
+		planModules: string | null
+		subscriptionStatus: string | null
+		stripeSubscriptionId: string | null
+		createdAt: Date
+	}
+	const finished = new Map<string, DueRow>()
 	const stillIncluded: string[] = []
-	for (const row of due) {
-		const info = moduleForFlag(row.module)
-		const plan = effectivePlanFor(row, now)
-		// Without the products the cached modules of a subscribed organization
-		// may be out of date (a module restored since): decide nothing for it.
-		// A trial that ended has no subscription and is still processed.
-		if (!products && plan.hasSubscription) continue
-		if (info && plan.modules.includes(info.module.key)) {
-			stillIncluded.push(row.id)
-			continue
+	let afterDue = ''
+	for (;;) {
+		const due: DueRow[] = await db
+			.select({
+				id: OrganizationModule.id,
+				organizationId: OrganizationModule.organizationId,
+				module: OrganizationModule.module,
+				readOnlyUntil: OrganizationModule.readOnlyUntil,
+				planName: Organization.planName,
+				planModules: Organization.planModules,
+				subscriptionStatus: Organization.subscriptionStatus,
+				stripeSubscriptionId: Organization.stripeSubscriptionId,
+				createdAt: Organization.createdAt,
+			})
+			.from(OrganizationModule)
+			.innerJoin(
+				Organization,
+				eq(Organization.id, OrganizationModule.organizationId),
+			)
+			.where(
+				and(
+					gt(OrganizationModule.id, afterDue),
+					isNotNull(OrganizationModule.readOnlyUntil),
+					lte(OrganizationModule.readOnlyUntil, now),
+				),
+			)
+			.orderBy(asc(OrganizationModule.id))
+			.limit(pageSize)
+		if (due.length === 0) break
+		afterDue = due[due.length - 1]!.id
+		for (const row of due) {
+			const info = moduleForFlag(row.module)
+			const plan = effectivePlanFor(row, now)
+			// Without the products the cached modules of a subscribed organization
+			// may be out of date (a module restored since): decide nothing for it.
+			// A trial that ended has no subscription and is still processed.
+			if (!products && plan.hasSubscription) continue
+			if (info && plan.modules.includes(info.module.key)) {
+				stillIncluded.push(row.id)
+				continue
+			}
+			finished.set(row.id, row)
 		}
-		finished.set(row.id, row)
 	}
 	// Each write repeats the window predicate: an organization that switched the
 	// module back on after an upgrade between the read above and now cleared its

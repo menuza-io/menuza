@@ -477,4 +477,39 @@ describe('the daily module job (#127)', () => {
 			expect(o!.planModules).not.toBeNull()
 		}
 	})
+
+	it('starts no window for a subscribed organization while the products are unreadable', async () => {
+		const { org } = await subscribedOrg('prod_base')
+		await switchOn(org.id, 'loyalty.enabled')
+		await runModuleDowngrades({ products: null })
+		expect((await row(org.id, 'loyalty.enabled'))!.readOnlyUntil).toBeNull()
+	})
+
+	it('finishes an ended trial even when skipped subscribed rows fill the pages', async () => {
+		for (let i = 0; i < 3; i++) {
+			const { org } = await subscribedOrg('prod_base')
+			await db.insert(OrganizationModule).values({
+				organizationId: org.id,
+				module: 'loyalty.enabled',
+				enabled: true,
+				readOnlyUntil: new Date(Date.now() - DAY),
+			})
+		}
+		const owner = await createTestUser()
+		const trial = await createTestOrganization(owner.id, 'admin')
+		await db
+			.update(Organization)
+			.set({ createdAt: new Date(Date.now() - 400 * DAY) })
+			.where(eq(Organization.id, trial.id))
+		await db.insert(OrganizationModule).values({
+			organizationId: trial.id,
+			module: 'staffing.enabled',
+			enabled: true,
+			readOnlyUntil: new Date(Date.now() - DAY),
+		})
+		await runModuleDowngrades({ products: null, pageSize: 1 })
+		expect(await row(trial.id, 'staffing.enabled')).toMatchObject({
+			enabled: false,
+		})
+	})
 })
