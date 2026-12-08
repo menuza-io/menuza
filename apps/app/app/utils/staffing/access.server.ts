@@ -8,6 +8,7 @@ import {
 	type StaffingPermission,
 	STAFFING_PERMISSIONS,
 } from '@repo/staffing'
+import { requireModuleWritable } from '#app/utils/modules/guard.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	HIDDEN_STAFFING_NAV,
@@ -136,6 +137,7 @@ export async function requireStaffingAccess(
 	})
 	const organizationId = organization.id
 	await requireStaffingFeature(organizationId, requirement.feature)
+	await requireModuleWritable(request, organizationId, 'staffing')
 
 	const userId = await getUserId(request)
 	if (!userId) throw new Response('Unauthorized', { status: 401 })

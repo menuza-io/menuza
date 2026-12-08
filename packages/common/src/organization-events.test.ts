@@ -75,6 +75,11 @@ describe('organization event payloads', () => {
 			  "launch_step_completed": [
 			    "stepKey",
 			  ],
+			  "module_changed": [
+			    "module",
+			    "source",
+			    "state",
+			  ],
 			  "payment_account_connected": [
 			    "accountId",
 			    "chargesEnabled",

@@ -116,6 +116,8 @@ describe('StripeProvider', () => {
 						name: 'Base Plan',
 						description: 'Basic subscription',
 						default_price: 'price_123',
+						// The plan's modules ride in the product metadata (#127).
+						metadata: { modules: 'discounts,qr_ordering' },
 					},
 					{
 						id: 'prod_456',
@@ -136,12 +138,14 @@ describe('StripeProvider', () => {
 					name: 'Base Plan',
 					description: 'Basic subscription',
 					defaultPriceId: 'price_123',
+					metadata: { modules: 'discounts,qr_ordering' },
 				},
 				{
 					id: 'prod_456',
 					name: 'Plus Plan',
 					description: 'Premium subscription',
 					defaultPriceId: 'price_456',
+					metadata: {},
 				},
 			])
 

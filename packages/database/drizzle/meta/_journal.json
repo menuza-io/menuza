@@ -330,6 +330,13 @@
 			"when": 1796392435966,
 			"tag": "0046_operator_push_deliveries",
 			"breakpoints": true
+		},
+		{
+			"idx": 47,
+			"version": "6",
+			"when": 1796696644936,
+			"tag": "0047_plans_and_modules",
+			"breakpoints": true
 		}
 	]
 }

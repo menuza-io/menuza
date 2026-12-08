@@ -2,6 +2,7 @@ import { userHasOrganizationPermission } from '@repo/auth'
 import { data, useLoaderData, type LoaderFunctionArgs } from 'react-router'
 import { LoyaltyPage } from '#app/components/loyalty/loyalty-page.tsx'
 import { loyaltyEnabled } from '#app/utils/loyalty/access.server.ts'
+import { isModuleReadOnly } from '#app/utils/modules/guard.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	ORG_PERMISSIONS,
@@ -31,11 +32,14 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		organization.id,
 		ORG_PERMISSIONS.READ_SETTINGS_ANY,
 	)
-	const canUpdate = await userHasOrganizationPermission(
-		userId,
-		organization.id,
-		ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
-	)
+	// A plan that dropped Loyalty leaves it readable for 30 days (#127): the
+	// token then carries no write rights, so the region refuses changes too.
+	const canUpdate =
+		(await userHasOrganizationPermission(
+			userId,
+			organization.id,
+			ORG_PERMISSIONS.UPDATE_SETTINGS_ANY,
+		)) && !(await isModuleReadOnly(organization.id, 'loyalty'))
 	const { jwt, tenantApiUrl } = await getOperatorTenantClient(
 		request,
 		orgSlug,

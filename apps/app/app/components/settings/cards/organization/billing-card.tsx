@@ -1,4 +1,6 @@
 import { Trans, Plural } from '@lingui/macro'
+import { useLingui } from '@lingui/react'
+import { type ModuleKey, type PlanSlug } from '@repo/common/modules'
 import { brand } from '@repo/config/brand'
 import { type Organization } from '@repo/database/types'
 
@@ -21,6 +23,7 @@ import {
 } from '@repo/ui/item'
 import { useState, useEffect } from 'react'
 import { Form } from 'react-router'
+import { MODULE_COPY } from '#app/utils/modules/module-copy.ts'
 import { type getPlansAndPrices } from '#app/utils/payments.server.ts'
 
 // App has no /pricing, /contact or /support routes: an unknown first path
@@ -76,6 +79,10 @@ type BillingCardProps = {
 	plansAndPrices?: Awaited<ReturnType<typeof getPlansAndPrices>> | null
 	plansUnavailable?: boolean
 	isClosedBeta?: boolean
+	/** The modules each plan includes (#127), from the same data as the table. */
+	planModules?: Partial<Record<PlanSlug, readonly ModuleKey[]>> | null
+	/** A plan chosen by an Upgrade button elsewhere (`?plan=`): highlighted. */
+	selectedPlan?: PlanSlug | null
 }
 
 export function BillingCard({
@@ -84,6 +91,8 @@ export function BillingCard({
 	plansUnavailable,
 	isClosedBeta,
 	currentPriceId,
+	planModules,
+	selectedPlan,
 }: BillingCardProps & { currentPriceId?: string | null }) {
 	const [billingInterval, setBillingInterval] = useState<'monthly' | 'yearly'>(
 		'monthly',
@@ -266,6 +275,8 @@ export function BillingCard({
 							plansAndPrices?.prices.base?.[billingInterval]?.id
 						}
 						priceId={plansAndPrices?.prices.base?.[billingInterval]?.id}
+						modules={planModules?.base}
+						selected={selectedPlan === 'base'}
 					/>
 					<PricingPlan
 						title={PLANS.Plus.name}
@@ -277,6 +288,8 @@ export function BillingCard({
 							plansAndPrices?.prices.plus?.[billingInterval]?.id
 						}
 						priceId={plansAndPrices?.prices.plus?.[billingInterval]?.id}
+						modules={planModules?.plus}
+						selected={selectedPlan === 'plus'}
 					/>
 				</div>
 			) : (
@@ -364,7 +377,11 @@ function PricingPlan({
 	billingInterval,
 	currentPlan,
 	priceId,
+	modules,
+	selected,
 }: {
+	modules?: readonly ModuleKey[]
+	selected?: boolean
 	title: string
 	stripePrice?: {
 		id: string
@@ -454,7 +471,10 @@ function PricingPlan({
 	const annualPrice = additionalUserPrice.toFixed(2)
 
 	return (
-		<Card className={currentPlan ? 'ring-primary ring-2' : ''}>
+		<Card
+			className={currentPlan || selected ? 'ring-primary ring-2' : ''}
+			data-selected={selected ? 'true' : undefined}
+		>
 			<CardHeader>
 				<div className="flex items-baseline gap-2">
 					<CardTitle className="text-2xl font-bold">
@@ -487,6 +507,7 @@ function PricingPlan({
 						</li>
 					)}
 				</ul>
+				<PlanModulesList modules={modules} />
 
 				<Form method="post">
 					<input type="hidden" name="intent" value="upgrade" />
@@ -509,5 +530,32 @@ function PricingPlan({
 				</Form>
 			</CardContent>
 		</Card>
+	)
+}
+
+/** The modules a plan includes, named from the one registry (#127). */
+function PlanModulesList({ modules }: { modules?: readonly ModuleKey[] }) {
+	const { _ } = useLingui()
+	if (!modules) return null
+	return (
+		<div className="mb-4 text-sm" data-testid="plan-modules">
+			<p className="text-muted-foreground mb-1">
+				<Trans>Modules included</Trans>
+			</p>
+			{modules.length === 0 ? (
+				<p className="text-muted-foreground">
+					<Trans>No extra modules</Trans>
+				</p>
+			) : (
+				<ul className="flex flex-wrap gap-x-3 gap-y-1">
+					{modules.map((key) => (
+						<li key={key} className="flex items-center gap-1">
+							<Icon name="check" className="h-3.5 w-3.5" />
+							{_(MODULE_COPY[key].label)}
+						</li>
+					))}
+				</ul>
+			)}
+		</div>
 	)
 }

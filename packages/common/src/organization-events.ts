@@ -126,6 +126,16 @@ export const ORGANIZATION_EVENT_DEFINITIONS = {
 		label: 'Reminder sent',
 		payload: z.strictObject({ reminderKind: short }),
 	},
+	// Modules and plans (#127): a flag key, a state and a source. Never a person.
+	module_changed: {
+		group: 'plan',
+		label: 'Module changed',
+		payload: z.strictObject({
+			module: short,
+			state: z.enum(['on', 'off', 'read_only']),
+			source: short,
+		}),
+	},
 } as const
 
 export type OrganizationEventKind = keyof typeof ORGANIZATION_EVENT_DEFINITIONS

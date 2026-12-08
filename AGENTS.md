@@ -963,6 +963,35 @@ npm install <pkg> -w <workspace>             # Add a dependency, then review pac
   `utils/print/canva/` and `utils/print/artwork.server.ts`. Docs:
   `docs/print-shop-canva.md`.
 
+**Plans, modules, previews and Labs:**
+
+- Control plane only (`0047_plans_and_modules`), no tenant migration. Docs:
+  `docs/plans-and-modules.md`.
+- ONE module registry (`packages/common/src/modules.ts`: key, master flag,
+  boolean sub-features, default plans) for Staff, Loyalty rewards and Print
+  shop. `getFeatureFlag` resolves registered module flags: an Admin override
+  (any user or organization `ConfigFlag` row, or a system row that is `true`;
+  the seeded system `false` rows are NOT an override) wins, else
+  `OrganizationModule.enabled` while the plan includes the module. Never add a
+  second resolver or read module flags another way. Plans come from the product
+  metadata key `modules` (`parsePlanModules`), cached on
+  `Organization.planModules`; a product with no metadata and no known plan name
+  includes nothing. A module the plan drops is read only for 30 days (actions
+  answer 403 `module_read_only` through `requireModuleWritable`, called by each
+  module's access guard; staff tokens carry read grants only; the Loyalty page
+  mints a token without write rights), then the daily `module-downgrades` job
+  switches it off. Nothing is deleted. A new module flag must be registered,
+  with App copy in `utils/modules/module-copy.ts`.
+- Locks, the upgrade sheet and the comparison table read one model
+  (`computeModuleLocks`, `buildComparisonTable`). Branded previews are SVGs from
+  the logo, theme and name with sample dishes and names only
+  (`utils/modules/preview.ts`); never read a guest or the menu for a preview.
+- `FeatureDefinition` holds the `labs` and `announced` markers (no new flags).
+  Labs never offers payments, billing, data residency, secrets, accounts,
+  platform flags or modules (`isLabsEligibleFlag`, checked by Admin and the
+  App); an unannounced feature has no request page (404). Feature-ready and
+  Labs-withdrawn notices go through `sendPlanNotice` (`utils/plan-notices`).
+
 ## Known issues
 
 - **The pre-commit ESLint step checks nothing.** lint-staged runs from the repo

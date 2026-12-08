@@ -609,11 +609,13 @@ describe('Jobs-Cron Worker Endpoints', () => {
 				'https://app.example.com/resources/jobs/mcp-token-cleanup',
 				'https://app.example.com/resources/jobs/job-postings-expiry',
 				'https://app.example.com/resources/jobs/seat-reconcile',
+				'https://app.example.com/resources/jobs/module-downgrades',
 				'https://app.example.com/resources/jobs/search-console-sync',
 			])
 			// One failing job does not stop the others from running.
 			expect(results.map((result) => result.status)).toEqual([
 				'rejected',
+				'fulfilled',
 				'fulfilled',
 				'fulfilled',
 				'fulfilled',

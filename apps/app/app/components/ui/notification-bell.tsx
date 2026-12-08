@@ -42,6 +42,11 @@ import {
 	isFormResponseNotificationType,
 	plainMarkdown,
 } from '#app/utils/forms/form-alerts.ts'
+import { planNoticeBellCopy } from '#app/utils/plan-notices/bell.ts'
+import {
+	planNoticeKindFromNotificationType,
+	planNoticePath,
+} from '#app/utils/plan-notices/copy.ts'
 import {
 	PRINT_ALERT_COPY,
 	printAlertKindFromNotificationType,
@@ -163,6 +168,20 @@ function NotificationItem({
 			)
 		: null
 
+	// Plan notices (#323, #322): a feature that opened, a preview that ended.
+	const planKind = planNoticeKindFromNotificationType(notification.type)
+	const planAlert = planKind
+		? planNoticeBellCopy(
+				planKind,
+				{
+					title: typeof payload?.title === 'string' ? payload.title : undefined,
+					notice:
+						typeof payload?.notice === 'string' ? payload.notice : undefined,
+				},
+				_,
+			)
+		: null
+
 	const formKind = isFormResponseNotificationType(notification.type)
 	const safeFormName =
 		typeof payload?.formName === 'string' ? plainMarkdown(payload.formName) : ''
@@ -177,6 +196,7 @@ function NotificationItem({
 		: null
 
 	const subject =
+		planAlert?.subject ??
 		formAlert?.subject ??
 		domainAlert?.subject ??
 		ssoAlert?.subject ??
@@ -187,6 +207,7 @@ function NotificationItem({
 			? `**${payload?.commenterName || 'Someone'}** mentioned you`
 			: `**${payload?.commenterName || 'Someone'}** commented on your note`)
 	const body =
+		planAlert?.body ??
 		formAlert?.body ??
 		domainAlert?.body ??
 		ssoAlert?.body ??
@@ -200,7 +221,9 @@ function NotificationItem({
 		if (!notification.isRead) {
 			onMarkRead(notification.id)
 		}
-		if (
+		if (planKind && typeof payload?.orgSlug === 'string') {
+			void navigate(`/${payload.orgSlug}${planNoticePath(planKind) || ''}`)
+		} else if (
 			formKind &&
 			typeof payload?.orgSlug === 'string' &&
 			typeof payload?.formId === 'string'

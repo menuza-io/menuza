@@ -980,6 +980,179 @@ export const OrganizationEvent = sqliteTable(
 	],
 )
 
+/**
+ * A module the organization itself switched on or off (#127). Admin overrides
+ * stay in `ConfigFlag`; this is the organization's own switch, which only
+ * counts while the plan includes the module. `module` is a flag key of
+ * `@repo/common/modules` (a master or a boolean sub-feature).
+ * `readOnlyUntil` is set when the plan stops including an enabled module: it
+ * stays readable until then (30 days), then the daily job switches it off.
+ * Data is never deleted by any of this.
+ */
+export const OrganizationModule = sqliteTable(
+	'OrganizationModule',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		module: text().notNull(),
+		enabled: integer({ mode: 'boolean' }).default(false).notNull(),
+		enabledBy: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		enabledAt: integer({ mode: 'timestamp_ms' }),
+		readOnlyUntil: integer({ mode: 'timestamp_ms' }),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('OrganizationModule_organizationId_module_key').on(
+			table.organizationId,
+			table.module,
+		),
+		index('OrganizationModule_readOnlyUntil_idx').on(table.readOnlyUntil),
+	],
+)
+
+/**
+ * Markers on a feature flag (#322, #323): whether the flag is offered in Labs
+ * (and to whom) and whether an unavailable feature shows a "tell me when it is
+ * ready" page. A flag has no row until Admin marks it; unmarked flags are
+ * invisible to operators. Descriptions are product copy, never customer data.
+ */
+export const FeatureDefinition = sqliteTable('FeatureDefinition', {
+	/** The flag key. */
+	key: text().primaryKey().notNull(),
+	title: text().notNull(),
+	/** What it does, one sentence. */
+	description: text().default('').notNull(),
+	/** Labs: what is unfinished. */
+	unfinished: text().default('').notNull(),
+	labs: integer({ mode: 'boolean' }).default(false).notNull(),
+	/** `organization` (owner or admin switches it) or `member` (interface only). */
+	labsScope: text().default('organization').notNull(),
+	/** JSON arrays of plan slugs and data regions; null means everyone. */
+	labsPlans: text(),
+	labsRegions: text(),
+	feedbackUrl: text(),
+	/**
+	 * Where the preview appears in the App, relative to the organization (for
+	 * example `staff/schedule`): pages under it show the Preview badge and the
+	 * feedback link.
+	 */
+	labsPath: text(),
+	labsWithdrawnAt: integer({ mode: 'timestamp_ms' }),
+	labsWithdrawnNotice: text(),
+	announced: integer({ mode: 'boolean' }).default(false).notNull(),
+	/** Why it is not open: `region`, `rollout` or `plan`. */
+	announcedReason: text().default('rollout').notNull(),
+	/** JSON array of data regions the page shows in; null means every region. */
+	announcedRegions: text(),
+	/** Module key (`@repo/common/modules`) when the plan is the reason. */
+	moduleKey: text(),
+	/** The branded preview shown on the request page (`PREVIEW_KINDS`). */
+	previewKind: text(),
+	createdAt: integer({ mode: 'timestamp_ms' })
+		.$defaultFn(() => new Date())
+		.notNull(),
+	updatedAt: integer({ mode: 'timestamp_ms' })
+		.$defaultFn(() => new Date())
+		.$onUpdate(() => new Date())
+		.notNull(),
+})
+
+/**
+ * "Tell me when it's ready" (#323): one row per organization per feature. It
+ * grants nothing. Counts exclude organizations flagged `account.test`.
+ */
+export const FeatureRequest = sqliteTable(
+	'FeatureRequest',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		featureKey: text().notNull(),
+		userId: text().references(() => User.id, {
+			onDelete: 'set null',
+			onUpdate: 'cascade',
+		}),
+		notifiedAt: integer({ mode: 'timestamp_ms' }),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('FeatureRequest_organizationId_featureKey_key').on(
+			table.organizationId,
+			table.featureKey,
+		),
+		index('FeatureRequest_featureKey_idx').on(table.featureKey),
+	],
+)
+
+/**
+ * A Labs preview an organization (or one member, for interface-only previews)
+ * turned on (#322). The flag itself is mirrored into `ConfigFlag` so every
+ * reader keeps using `getFeatureFlag`; this row is who opted in, for the
+ * adoption view and the audit trail. `userId` null is organization wide.
+ */
+export const LabsOptIn = sqliteTable(
+	'LabsOptIn',
+	{
+		id: text()
+			.primaryKey()
+			.$defaultFn(() => createId())
+			.notNull(),
+		organizationId: text()
+			.notNull()
+			.references(() => Organization.id, {
+				onDelete: 'cascade',
+				onUpdate: 'cascade',
+			}),
+		userId: text().references(() => User.id, {
+			onDelete: 'cascade',
+			onUpdate: 'cascade',
+		}),
+		flagKey: text().notNull(),
+		enabled: integer({ mode: 'boolean' }).default(true).notNull(),
+		createdAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.notNull(),
+		updatedAt: integer({ mode: 'timestamp_ms' })
+			.$defaultFn(() => new Date())
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		uniqueIndex('LabsOptIn_scope_key').on(
+			table.organizationId,
+			table.flagKey,
+			sql`coalesce(${table.userId}, '')`,
+		),
+		index('LabsOptIn_flagKey_idx').on(table.flagKey),
+	],
+)
+
 /** Support's own note on an organization, which can be pinned to the Timeline. Admin only. */
 export const SupportNote = sqliteTable(
 	'SupportNote',
@@ -3163,6 +3336,15 @@ export const Organization = sqliteTable(
 		stripeProductId: text(),
 		stripeSubscriptionId: text(),
 		subscriptionStatus: text(),
+		/**
+		 * The modules the current plan includes (#127): a JSON array of module
+		 * keys (`@repo/common/modules`) read from the payment product's
+		 * `modules` metadata and refreshed by the Stripe webhook, the Apps page
+		 * and the daily module job. Null: never synced (the plan then includes no
+		 * paid module, and no read-only window starts from a guess).
+		 */
+		planModules: text(),
+		planModulesSyncedAt: integer({ mode: 'timestamp_ms' }),
 		size: text(),
 		// Set only after a DNS TXT proof (see verified-domain.server.ts in App),
 		// together with verifiedDomainProvedAt. Readers also require

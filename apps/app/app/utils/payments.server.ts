@@ -4,6 +4,7 @@
  */
 
 import { requireUserId } from '@repo/auth'
+import { parsePlanModules } from '@repo/common/modules'
 import {
 	and,
 	ConfigFlag,
@@ -28,6 +29,7 @@ import {
 	calculateManualTrialDaysRemaining,
 } from '@repo/payments'
 import { data, redirect } from 'react-router'
+import { recordOrganizationPlanModules } from '#app/utils/modules/plan-sync.server.ts'
 import {
 	BILLING_RETRY_RATE_LIMIT,
 	checkRateLimit,
@@ -449,6 +451,19 @@ export async function handleSubscriptionChange(subscription: {
 				subscriptionStatus: status,
 			})
 
+			// The modules the new plan includes (#127). A module the plan no
+			// longer includes starts its 30-day read-only window; a replay of
+			// the same event writes the same modules and changes nothing.
+			if (product) {
+				await recordOrganizationPlanModules({
+					organizationId: organization.id,
+					modules: parsePlanModules({
+						metadata: product.metadata ?? null,
+						name: product.name,
+					}),
+				})
+			}
+
 			// A new active subscription replaces the previous one. A failed
 			// cancel throws, so the webhook answers 500 and Stripe retries.
 			if (previousIsLive) {
@@ -468,6 +483,12 @@ export async function handleSubscriptionChange(subscription: {
 				stripeProductId: null,
 				planName: null,
 				subscriptionStatus: status,
+			})
+			// The plan ended: every module it included starts its read-only
+			// window (#127). Data is kept.
+			await recordOrganizationPlanModules({
+				organizationId: organization.id,
+				modules: [],
 			})
 		}
 	} else if (organization.stripeSubscriptionId === subscriptionId) {
@@ -537,6 +558,15 @@ async function reconcileCustomerSubscriptions(
 		planName: product?.name || null,
 		subscriptionStatus: kept.status,
 	})
+	if (product) {
+		await recordOrganizationPlanModules({
+			organizationId,
+			modules: parsePlanModules({
+				metadata: product.metadata ?? null,
+				name: product.name,
+			}),
+		})
+	}
 }
 
 export async function handleTrialEnd(subscription: {

@@ -49,6 +49,9 @@ export const JOB_ROUTES: Record<string, readonly string[]> = {
 		'/resources/jobs/mcp-token-cleanup',
 		'/resources/jobs/job-postings-expiry',
 		'/resources/jobs/seat-reconcile',
+		// Modules whose plan stopped including them go read only for 30 days and
+		// then off (#127).
+		'/resources/jobs/module-downgrades',
 		// Daily Search Console fetch.
 		'/resources/jobs/search-console-sync',
 	],

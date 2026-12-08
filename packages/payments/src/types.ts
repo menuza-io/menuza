@@ -13,6 +13,11 @@ export interface Product {
 	name: string
 	description: string | null
 	defaultPriceId?: string
+	/**
+	 * The provider's product metadata (Stripe `metadata`). The plan's modules
+	 * are the `modules` key (#127): a comma separated list or a JSON array.
+	 */
+	metadata?: Record<string, string>
 }
 
 export interface Price {

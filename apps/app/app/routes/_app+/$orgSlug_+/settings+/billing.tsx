@@ -1,7 +1,15 @@
+import { Trans } from '@lingui/macro'
 import { AuditAction, auditService } from '@repo/audit'
 import { requireUserId, userHasOrganizationPermission } from '@repo/auth'
+import {
+	buildComparisonTable,
+	isModuleKey,
+	isPlanSlug,
+	planSlugForName,
+} from '@repo/common/modules'
 import { db, eq, Organization } from '@repo/database'
 import { AnnotatedLayout, AnnotatedSection } from '@repo/ui/annotated-layout'
+import { Card, CardContent } from '@repo/ui/card'
 import {
 	type ActionFunctionArgs,
 	type LoaderFunctionArgs,
@@ -13,12 +21,14 @@ import {
 	PastDueCard,
 	type PastDueView,
 } from '#app/components/billing/past-due-card.tsx'
+import { PlanComparisonTable } from '#app/components/modules/plan-comparison-table.tsx'
 import { BillingCard } from '#app/components/settings/cards/organization/billing-card.tsx'
 import { InvoicesCard } from '#app/components/settings/cards/organization/invoices-card.tsx'
 
 import { loadOpenChangeRequest } from '#app/utils/billing/cancel-request.server.ts'
 import { isPastDueStatus } from '#app/utils/billing/past-due.ts'
 import { getLaunchStatus } from '#app/utils/env.server.ts'
+import { loadPlanModuleSets } from '#app/utils/modules/plans.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import {
 	requireUserWithOrganizationPermission,
@@ -76,6 +86,23 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		}
 	}
 
+	// What each plan includes (#127): the same data the Apps page and the
+	// upgrade sheet use. Only when the plans loaded, so no half table shows.
+	const planSets = plansAndPrices ? await loadPlanModuleSets() : null
+	const url = new URL(request.url)
+	const planParam = url.searchParams.get('plan')
+	const moduleParam = url.searchParams.get('module')
+	const moduleBilling = planSets
+		? {
+				comparison: buildComparisonTable(planSets),
+				planModules: Object.fromEntries(
+					planSets.map((plan) => [plan.slug, plan.modules]),
+				),
+				selectedPlan: isPlanSlug(planParam) ? planParam : null,
+				selectedModule: isModuleKey(moduleParam) ? moduleParam : null,
+			}
+		: null
+
 	let invoices: Awaited<ReturnType<typeof getOrganizationInvoices>> = []
 	let invoicesUnavailable = false
 	try {
@@ -132,6 +159,8 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 		invoices,
 		invoicesUnavailable,
 		currentPriceId,
+		moduleBilling,
+		currentSlug: planSlugForName(organization.planName),
 	}
 }
 
@@ -227,6 +256,8 @@ export default function BillingSettings() {
 		invoices,
 		invoicesUnavailable,
 		currentPriceId,
+		moduleBilling,
+		currentSlug,
 	} = useLoaderData<typeof loader>()
 
 	return (
@@ -242,8 +273,27 @@ export default function BillingSettings() {
 					plansAndPrices={plansAndPrices}
 					plansUnavailable={plansUnavailable}
 					currentPriceId={currentPriceId}
+					planModules={moduleBilling?.planModules ?? null}
+					selectedPlan={moduleBilling?.selectedPlan ?? null}
 				/>
 			</AnnotatedSection>
+
+			{moduleBilling ? (
+				<AnnotatedSection
+					id="billing-modules"
+					title={<Trans>Compare plans</Trans>}
+					description={<Trans>Every module against every plan.</Trans>}
+				>
+					<Card>
+						<CardContent className="p-0">
+							<PlanComparisonTable
+								table={moduleBilling.comparison}
+								currentSlug={currentSlug}
+							/>
+						</CardContent>
+					</Card>
+				</AnnotatedSection>
+			) : null}
 
 			{changeRequest ? (
 				<AnnotatedSection>

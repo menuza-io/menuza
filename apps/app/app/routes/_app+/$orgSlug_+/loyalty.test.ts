@@ -2,6 +2,7 @@ import type * as AuthModule from '@repo/auth'
 import { userHasOrganizationPermission } from '@repo/auth'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { loyaltyEnabled } from '#app/utils/loyalty/access.server.ts'
+import { isModuleReadOnly } from '#app/utils/modules/guard.server.ts'
 import { requireUserOrganization } from '#app/utils/organization/loader.server.ts'
 import { requireUserWithOrganizationPermission } from '#app/utils/organization/permissions.server.ts'
 import { getOperatorTenantClient } from '#app/utils/tenant-api.server.ts'
@@ -13,6 +14,9 @@ vi.mock('@repo/auth', async (importOriginal) => ({
 }))
 vi.mock('#app/utils/loyalty/access.server.ts', () => ({
 	loyaltyEnabled: vi.fn(),
+}))
+vi.mock('#app/utils/modules/guard.server.ts', () => ({
+	isModuleReadOnly: vi.fn(),
 }))
 vi.mock('#app/utils/organization/loader.server.ts', () => ({
 	requireUserOrganization: vi.fn(),
@@ -35,6 +39,7 @@ describe('loyalty loader', () => {
 			id: 'org-1',
 		} as never)
 		vi.mocked(loyaltyEnabled).mockResolvedValue(true)
+		vi.mocked(isModuleReadOnly).mockResolvedValue(false)
 		vi.mocked(requireUserWithOrganizationPermission).mockResolvedValue('user-1')
 		vi.mocked(getOperatorTenantClient).mockResolvedValue({
 			jwt: 'jwt',
@@ -86,6 +91,19 @@ describe('loyalty loader', () => {
 		const readOnly = await load()
 		expect(readOnly.data).toMatchObject({ canUpdate: false })
 		expect(getOperatorTenantClient).toHaveBeenLastCalledWith(
+			expect.any(Request),
+			'acme',
+			{ area: 'customers', canUpdate: false, claims: { loyalty: true } },
+		)
+	})
+
+	it('mints a token without write rights while the plan has dropped Loyalty (#127)', async () => {
+		vi.mocked(userHasOrganizationPermission).mockResolvedValue(true)
+		vi.mocked(isModuleReadOnly).mockResolvedValue(true)
+		const result = await load()
+		expect(isModuleReadOnly).toHaveBeenCalledWith('org-1', 'loyalty')
+		expect(result.data).toMatchObject({ canUpdate: false })
+		expect(getOperatorTenantClient).toHaveBeenCalledWith(
 			expect.any(Request),
 			'acme',
 			{ area: 'customers', canUpdate: false, claims: { loyalty: true } },

@@ -156,6 +156,12 @@ export function AdminSidebar({
 			icon: FlaskIcon,
 		},
 		{
+			title: _(msg`Previews and requests`),
+			url: '/features',
+			isActive: location.pathname === '/features',
+			icon: FlaskIcon,
+		},
+		{
 			title: _(msg`Print shop`),
 			url: '/print-shop',
 			isActive: location.pathname.startsWith('/print-shop'),
