@@ -135,10 +135,10 @@ function parseObject(raw: string): Record<string, unknown> | null {
  */
 const SCRIPT_SCHEME = /^(javascript|vbscript):/i
 // Only match URI-shaped data/blob/file values (no space after the colon, and a
-// valid data/blob/file prefix) so ordinary prose like "Data: Q1, Q2 results" or
-// "File: /docs/readme" is preserved.
+// valid RFC 2397 data / blob / file prefix) so ordinary prose like
+// "Data: Q1, Q2 results" or "File: /docs/guide" is preserved.
 const UNSAFE_URI_SCHEME =
-	/^(?:data:(?:[a-z0-9.+-]+\/[a-z0-9.+-]+(?:;[^,;]*)*|;base64)?,|blob:(?:https?:\/\/|null\/)|file:\/\/)/i
+	/^(?:data:(?:[a-z0-9.+-]+\/[a-z0-9.+-]+)?(?:;[a-z0-9.+-]+(?:=[^,;]*)?)*,|blob:(?:https?:\/\/|null\/)|file:\/)/i
 
 export function hasScriptScheme(value: string) {
 	return SCRIPT_SCHEME.test(value.replace(/[\u0000- ]/g, ''))
@@ -163,7 +163,7 @@ export function safeUrl(value: string): string {
 	return SAFE_URL_SCHEMES.has(scheme[1]!.toLowerCase()) ? value : ''
 }
 
-const URL_KEY = /(url|href|src|link)$/i
+const URL_KEY = /(url|href|src|link|videoPoster)$/i
 const TAG_LIKE = /<\/?[a-z!]/i
 
 function cleanText(key: string, value: string): string {
