@@ -15,6 +15,7 @@ vi.mock('#app/utils/payments.server.ts', () => ({
 	stripe: { webhooks: { constructEvent } },
 	handleSubscriptionChange: vi.fn(),
 	handleTrialEnd: vi.fn(),
+	linkCheckoutSubscription: vi.fn(),
 }))
 vi.mock('#app/utils/restaurant-orders/payment-webhooks.server.ts', () => ({
 	handleRestaurantOrderStripeSessionEvent: restaurantDispatch,

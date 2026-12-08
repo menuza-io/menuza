@@ -25,6 +25,7 @@ export const WEBSITE_ACTIVITY_ACTIONS = [
 	AuditAction.WEBSITE_DOMAIN_CHANGED,
 	AuditAction.WEBSITE_LEGAL_PAGES_GENERATED,
 	AuditAction.WEBSITE_LEGAL_PAGE_REGENERATED,
+	AuditAction.WEBSITE_PAGES_IMPORTED,
 ] as const
 
 export type WebsiteActivityMetadata = {

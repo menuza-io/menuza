@@ -1,5 +1,5 @@
 import { parseWithZod } from '@conform-to/zod/v4'
-import { Trans, t } from '@lingui/macro'
+import { Trans, plural, t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 import { AuditAction } from '@repo/audit'
 import { requireUserId } from '@repo/auth'
@@ -57,15 +57,17 @@ import {
 	TableRow,
 } from '@repo/ui/table'
 import { formatDistanceToNow } from 'date-fns'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
 	type ActionFunctionArgs,
 	type LoaderFunctionArgs,
 	Link,
 	useFetcher,
 	useLoaderData,
+	useParams,
 	useSearchParams,
 } from 'react-router'
+import { toast } from 'sonner'
 import { z } from 'zod'
 import { EmptyState } from '#app/components/empty-state.tsx'
 import { CreatePageDialog } from '#app/components/website/create-page-dialog.tsx'
@@ -87,6 +89,11 @@ import {
 } from '#app/utils/website/block-types.ts'
 import { HOME_PAGE_SLUG } from '#app/utils/website/home-page.ts'
 import { ensureSiteChrome } from '#app/utils/website/locked-chrome.server.ts'
+import {
+	type ImportablePage,
+	PAGE_TRANSFER_MAX_BYTES,
+	parsePageTransfer,
+} from '#app/utils/website/page-transfer.server.ts'
 import { publishWebsitePage } from '#app/utils/website/publish-page.server.ts'
 import {
 	automaticRedirectStatements,
@@ -115,6 +122,24 @@ const unpublishPageIntent = 'unpublish-page'
 const deletePageIntent = 'delete-page'
 /** Cancels a page's scheduled publish (#180). */
 const cancelScheduleIntent = 'cancel-schedule'
+const importPagesIntent = 'import-pages'
+const MULTIPART_OVERHEAD_BYTES = 64 * 1024
+
+/** A slug taken by a concurrent create, or a write lock held by one. */
+function isImportConflictError(error: unknown) {
+	let current: unknown = error
+	for (let depth = 0; current && depth < 4; depth++) {
+		const message = current instanceof Error ? current.message : String(current)
+		if (
+			/UNIQUE constraint failed|SQLITE_CONSTRAINT|SQLITE_BUSY|database is locked/i.test(
+				message,
+			)
+		)
+			return true
+		current = current instanceof Error ? current.cause : null
+	}
+	return false
+}
 
 // --- Schemas ---
 const CreatePageSchema = z.object({
@@ -265,6 +290,19 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 		ORG_PERMISSIONS.UPDATE_WEBSITE_ANY,
 	)
 
+	// Refuse an oversized upload before it is buffered. The file is checked
+	// again once read, for requests that arrive without a Content-Length.
+	const declaredLength = Number(request.headers.get('content-length') ?? 0)
+	if (
+		request.headers.get('content-type')?.startsWith('multipart/form-data') &&
+		declaredLength > PAGE_TRANSFER_MAX_BYTES + MULTIPART_OVERHEAD_BYTES
+	) {
+		return Response.json(
+			{ status: 'error' as const, error: 'too_large' },
+			{ status: 413 },
+		)
+	}
+
 	const formData = await request.formData()
 	const intent = formData.get('intent')
 
@@ -350,6 +388,120 @@ export async function action({ request, params, context }: ActionFunctionArgs) {
 			status: 'success' as const,
 			pageId: page.id,
 		})
+	}
+
+	if (intent === importPagesIntent) {
+		const file = formData.get('file')
+		if (!(file instanceof File) || file.size === 0) {
+			return Response.json(
+				{ status: 'error' as const, error: 'invalid' },
+				{ status: 400 },
+			)
+		}
+		if (file.size > PAGE_TRANSFER_MAX_BYTES) {
+			return Response.json(
+				{ status: 'error' as const, error: 'too_large' },
+				{ status: 413 },
+			)
+		}
+		const text = await file.text()
+		await ensureSiteChrome(organization.id)
+		// The file is parsed and sanitized before the transaction opens, so the
+		// write lock is held only for the reads and inserts. A slug taken in the
+		// meantime surfaces as a unique-constraint error below.
+		const existing = await db
+			.select({ slug: WebsitePage.slug })
+			.from(WebsitePage)
+			.where(eq(WebsitePage.organizationId, organization.id))
+		const parsed = parsePageTransfer(
+			text,
+			existing.map((row) => row.slug),
+		)
+		if (!parsed.ok) {
+			return Response.json(
+				{ status: 'error' as const, error: parsed.error },
+				{ status: 400 },
+			)
+		}
+		// Position and every insert share one transaction: the whole file lands
+		// or none of it does, and two imports cannot read the same last position.
+		let result: Awaited<ReturnType<typeof runImport>>
+		try {
+			result = await db.transaction(async (tx) => runImport(tx, parsed.pages))
+		} catch (error) {
+			if (isImportConflictError(error)) {
+				return Response.json(
+					{ status: 'error' as const, error: 'conflict' },
+					{ status: 409 },
+				)
+			}
+			throw error
+		}
+		await logWebsiteActivity({
+			action: AuditAction.WEBSITE_PAGES_IMPORTED,
+			organizationId: organization.id,
+			userId,
+			details: `Imported ${result.imported} pages as drafts`,
+			metadata: {
+				imported: result.imported,
+				skippedSections: result.skipped,
+				pageIds: result.pageIds,
+			},
+			request,
+		})
+		return Response.json({
+			status: 'success' as const,
+			imported: result.imported,
+			skipped: result.skipped,
+		})
+
+		async function runImport(
+			tx: Parameters<Parameters<typeof db.transaction>[0]>[0],
+			pages: ImportablePage[],
+		) {
+			const [last] = await tx
+				.select({ position: WebsitePage.position })
+				.from(WebsitePage)
+				.where(eq(WebsitePage.organizationId, organization.id))
+				.orderBy(desc(WebsitePage.position))
+				.limit(1)
+			let position = last?.position ?? 0
+			let skipped = 0
+			const pageIds: string[] = []
+			for (const page of pages) {
+				position += 1
+				skipped += page.skippedSections
+				const [created] = await tx
+					.insert(WebsitePage)
+					.values({
+						organizationId: organization.id,
+						title: page.title,
+						slug: page.slug,
+						status: 'draft',
+						isHomePage: false,
+						position,
+						createdById: userId,
+					})
+					.returning({ id: WebsitePage.id })
+				if (!created) throw new Error('Failed to import page')
+				pageIds.push(created.id)
+				if (page.sections.length > 0) {
+					await tx.insert(WebsitePageSection).values(
+						page.sections.map((section, index) => ({
+							pageId: created.id,
+							type: section.type,
+							position: index,
+							config: section.config,
+						})),
+					)
+				}
+			}
+			return {
+				imported: pages.length,
+				skipped,
+				pageIds,
+			}
+		}
 	}
 
 	if (
@@ -912,6 +1064,113 @@ function PageRow({
 }
 
 // --- Main Page Component ---
+function ImportExportButtons() {
+	const { _ } = useLingui()
+	const { orgSlug } = useParams()
+	const fetcher = useFetcher<{
+		status: string
+		error?: string
+		imported?: number
+		skipped?: number
+	}>()
+	const inputRef = useRef<HTMLInputElement>(null)
+	const handled = useRef<unknown>(null)
+	const submitted = useRef(false)
+	const [message, setMessage] = useState('')
+	const busy = fetcher.state !== 'idle'
+	useEffect(() => {
+		if (fetcher.state !== 'idle' || !submitted.current) return
+		const data = fetcher.data
+		if (data && handled.current === data) return
+		handled.current = data
+		submitted.current = false
+		if (data?.status === 'success') {
+			const imported = data.imported ?? 0
+			const skipped = data.skipped ?? 0
+			const text = _(
+				plural(imported, {
+					one: 'Imported # page as a draft.',
+					other: 'Imported # pages as drafts.',
+				}),
+			)
+			const skippedText =
+				skipped > 0
+					? ' ' +
+						_(
+							plural(skipped, {
+								one: '# section was skipped.',
+								other: '# sections were skipped.',
+							}),
+						)
+					: ''
+			setMessage(text + skippedText)
+			toast.success(text + skippedText)
+			return
+		}
+		const error = data?.error
+		const text = !data
+			? _(t`The import did not finish. Check your connection and try again.`)
+			: error === 'too_large'
+				? _(t`That file is too large.`)
+				: error === 'too_many_pages'
+					? _(t`That file has more pages than can be imported at once.`)
+					: error === 'too_many_sections'
+						? _(t`A page in that file has too many sections.`)
+						: error === 'section_too_large'
+							? _(t`A section in that file holds too much data.`)
+							: error === 'conflict'
+								? _(t`A page address was taken while importing. Try again.`)
+								: _(t`That is not a valid pages export.`)
+		setMessage(text)
+		toast.error(text)
+	}, [fetcher.state, fetcher.data, _])
+	return (
+		<>
+			<input
+				ref={inputRef}
+				type="file"
+				accept="application/json,.json"
+				className="hidden"
+				aria-label={_(t`Pages export file`)}
+				onChange={(event) => {
+					const file = event.target.files?.[0]
+					event.target.value = ''
+					if (!file) return
+					const form = new FormData()
+					form.set('intent', importPagesIntent)
+					form.set('file', file)
+					submitted.current = true
+					setMessage('')
+					void fetcher.submit(form, {
+						method: 'POST',
+						encType: 'multipart/form-data',
+					})
+				}}
+			/>
+			<Button
+				variant="outline"
+				className="shrink-0"
+				aria-disabled={busy}
+				onClick={() => {
+					if (!busy) inputRef.current?.click()
+				}}
+			>
+				{busy ? <Trans>Importing...</Trans> : <Trans>Import pages</Trans>}
+			</Button>
+			<Button
+				variant="outline"
+				className="shrink-0"
+				render={<a href={`/${orgSlug}/website/pages/export`} />}
+			>
+				<Trans>Export pages</Trans>
+			</Button>
+			<span role="status" aria-live="polite" className="sr-only">
+				{message}
+			</span>
+		</>
+	)
+}
+
 export default function WebsitePagesRoute() {
 	const { pages, search, timeZone } = useLoaderData<typeof loader>()
 	const [searchParams, setSearchParams] = useSearchParams()
@@ -945,7 +1204,7 @@ export default function WebsitePagesRoute() {
 				headingLevel="h2"
 				size="section"
 				actions={
-					<div className="flex flex-wrap gap-2">
+					<div className="flex flex-wrap items-center gap-2">
 						<Button variant="outline" render={<Link to="../generate" />}>
 							<Trans>Create my site with AI</Trans>
 						</Button>
@@ -955,6 +1214,7 @@ export default function WebsitePagesRoute() {
 						<Button variant="outline" render={<a href="../export" />}>
 							<Trans>Export</Trans>
 						</Button>
+						<ImportExportButtons />
 						<CreatePageDialog
 							open={createOpen}
 							onOpenChange={setCreateOpen}
