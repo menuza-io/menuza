@@ -62,6 +62,7 @@ export async function notifyFeatureRequesters(
 	// every run and never reach an open request behind them.
 	let after = ''
 	let scanned = 0
+	let firstError: unknown = null
 	while (result.notified < MAX_REQUESTS_PER_RUN && scanned < MAX_SCANNED) {
 		const requests = await db
 			.select({
@@ -141,10 +142,13 @@ export async function notifyFeatureRequesters(
 							eq(FeatureRequest.notifiedAt, now),
 						),
 					)
-				throw error
+				// Keep going: one organization that cannot be told must not hold
+				// back the open requests behind it. The run still fails at the end.
+				firstError ??= error
 			}
 		}
 	}
+	if (firstError !== null) throw firstError
 	return result
 }
 

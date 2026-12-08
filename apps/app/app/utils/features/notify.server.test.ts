@@ -12,6 +12,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createTestOrganization, createTestUser } from '#tests/test-utils.ts'
 import { notifyFeatureRequesters } from './notify.server.ts'
 
+const sendPlanNotice = vi.hoisted(() => vi.fn())
+
+vi.mock('#app/utils/plan-notices/notify.server.ts', async (importOriginal) => {
+	const actual =
+		await importOriginal<
+			typeof import('#app/utils/plan-notices/notify.server.ts')
+		>()
+	sendPlanNotice.mockImplementation(actual.sendPlanNotice)
+	return { ...actual, sendPlanNotice }
+})
+
 const KEY = 'ordering.catering_portal'
 
 const sendEmail = vi.fn(async () => ({ status: 'sent' }) as never)
@@ -126,6 +137,27 @@ describe('telling the organizations that asked (#323)', () => {
 		const after = await noticesFor(organization.id)
 		expect(after).toHaveLength(1)
 		expect(retry.notified + (request!.notifiedAt === null ? 0 : 1)).toBe(1)
+	})
+
+	it('one organization that cannot be told does not hold back the others', async () => {
+		const failing = await requester()
+		const ready = await requester()
+		await open(failing.organization.id)
+		await open(ready.organization.id)
+		// The first request in id order fails to send; the other must still be told.
+		const [first, second] = [failing, ready].sort((x, y) =>
+			x.organization.id.localeCompare(y.organization.id),
+		)
+		sendPlanNotice.mockRejectedValueOnce(new Error('db down'))
+		await expect(
+			notifyFeatureRequesters({ featureKey: KEY }, deps),
+		).rejects.toThrow('db down')
+		expect(await noticesFor(first!.organization.id)).toHaveLength(0)
+		expect(await noticesFor(second!.organization.id)).toHaveLength(1)
+		// The failed one was given back and is told on the next run.
+		const retry = await notifyFeatureRequesters({ featureKey: KEY }, deps)
+		expect(retry.notified).toBe(1)
+		expect(await noticesFor(first!.organization.id)).toHaveLength(1)
 	})
 
 	it('can be limited to one organization (the call after Admin turns it on for it)', async () => {
