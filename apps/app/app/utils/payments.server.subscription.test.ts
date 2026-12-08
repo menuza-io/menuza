@@ -220,6 +220,7 @@ describe('checkout.session.completed links a new subscription', () => {
 	})
 
 	it('ignores sessions that are not a platform subscription checkout', async () => {
+		consoleWarn.mockImplementation(() => {})
 		const organization = await newOrg()
 
 		await linkCheckoutSubscription(
@@ -232,6 +233,7 @@ describe('checkout.session.completed links a new subscription', () => {
 			session(organization.id, 4, { subscription: null }),
 		)
 
+		expect(consoleWarn).toHaveBeenCalledTimes(2)
 		expect(await customerOf(organization.id)).toBeNull()
 	})
 })

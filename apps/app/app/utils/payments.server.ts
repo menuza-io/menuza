@@ -351,7 +351,12 @@ export async function linkCheckoutSubscription(session: {
 			? session.subscription
 			: session.subscription?.id
 	const organizationId = session.metadata?.organizationId
-	if (!customerId || !subscriptionId || !organizationId) return
+	if (!customerId || !subscriptionId || !organizationId) {
+		console.warn(
+			`Checkout subscription was not linked: missing required fields (customer=${customerId ?? 'missing'}, subscription=${subscriptionId ?? 'missing'}, organization=${organizationId ?? 'missing'})`,
+		)
+		return
+	}
 
 	// Never replace a customer the organization already has.
 	await db
@@ -378,12 +383,7 @@ export async function linkCheckoutSubscription(session: {
 
 	// Applies the subscription as Stripe holds it now, with the same ordering
 	// and replay guards as the subscription events.
-	await handleSubscriptionChange({
-		id: subscriptionId,
-		status: '',
-		customer: customerId,
-		items: [],
-	})
+	await syncSubscriptionById({ subscriptionId, customerId })
 }
 
 export async function handleSubscriptionChange(subscription: {
@@ -394,9 +394,22 @@ export async function handleSubscriptionChange(subscription: {
 		price: { id: string; product: string }
 	}>
 }) {
-	const customerId = subscription.customer
-	const subscriptionId = subscription.id
+	await syncSubscriptionById({
+		subscriptionId: subscription.id,
+		customerId: subscription.customer,
+		fallbackProductId: subscription.items[0]?.price.product,
+	})
+}
 
+async function syncSubscriptionById({
+	subscriptionId,
+	customerId,
+	fallbackProductId,
+}: {
+	subscriptionId: string
+	customerId: string
+	fallbackProductId?: string
+}) {
 	const organization = await getOrganizationByStripeCustomerId(customerId)
 
 	if (!organization) {
@@ -415,7 +428,7 @@ export async function handleSubscriptionChange(subscription: {
 	const status = current.status
 
 	if (status === 'active' || status === 'trialing') {
-		const productId = current.productId || subscription.items[0]?.price.product
+		const productId = current.productId || fallbackProductId
 		const previousSubscriptionId = organization.stripeSubscriptionId
 
 		// Get the product before changing local subscription state. A provider
