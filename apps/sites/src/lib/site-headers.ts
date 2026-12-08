@@ -140,6 +140,32 @@ export function isCareersPage(pathname: string) {
 }
 
 /**
+ * The order confirmation page shows one order's live payment status, which
+ * changes when the payment webhook lands: it must never be cached.
+ */
+export function isShopOrderStatusPage(pathname: string) {
+	const segments = pathname.split('/').filter(Boolean)
+	const offset = /^[a-z]{2}(?:-[a-z]{2})?$/i.test(segments[0] ?? '') ? 1 : 0
+	return (
+		segments.length === offset + 2 &&
+		segments[offset] === 'shop' &&
+		segments[offset + 1] === 'success'
+	)
+}
+
+/**
+ * `robots.txt`, `sitemap.xml` and `llms.txt` are generated per site and set
+ * their own `Cache-Control`; they are not published HTML.
+ */
+export function isSeoFilePath(pathname: string) {
+	return (
+		pathname === '/robots.txt' ||
+		pathname === '/sitemap.xml' ||
+		pathname === '/llms.txt'
+	)
+}
+
+/**
  * The booking pages read live availability and the manage page is a
  * capability link, so neither is ever served from the HTML edge cache.
  * Handles locale-prefixed paths like `/ar/reserve/manage`.
@@ -190,6 +216,8 @@ export function shouldCachePublishedHtml(
 	if (isSitesGiftCardsRoute(url.pathname)) return false
 	// A short link counts every click and must never be answered from a cache.
 	if (isSitesShortLinkRoute(url.pathname)) return false
+	if (isShopOrderStatusPage(url.pathname)) return false
+	if (isSeoFilePath(url.pathname)) return false
 	return true
 }
 
