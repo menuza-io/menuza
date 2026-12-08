@@ -975,8 +975,7 @@ function ImportExportButtons() {
 			<Button
 				variant="outline"
 				className="shrink-0"
-				disabled={busy}
-				aria-busy={busy}
+				aria-disabled={busy}
 				onClick={() => {
 					if (!busy) inputRef.current?.click()
 				}}

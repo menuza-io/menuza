@@ -197,24 +197,32 @@ describe('page transfer', () => {
 			imageUrl: 'data:image/svg+xml;base64,PHN2Zz4=',
 			image: 'data:text/html,<script>alert(1)</script>',
 			poster: 'blob:https://evil.test/abc',
-			video: 'data:text/html,<b>x</b>',
-			icon: 'javascript:alert(1)',
+			video: 'DaTa:text/html,<b>x</b>',
+			icon: 'star:solid',
+			logo: 'Acme: Inc',
 			background: 'file:///etc/passwd',
-			extraData: 'data:text/html,<b>bad</b>',
+			extraData: 'data:,<b>bad</b>',
+			extraScript: 'java\nscript:alert(1)',
 			extraBlob: 'blob:https://evil.test/123',
 			note: 'Note: open daily',
-			summary: 'Data: Q1 results',
+			summary: 'Data: Q1, Q2 results',
+			fileNote: 'File: /docs/guide',
+			blobNote: 'Blob: https://example.com',
 		}) as Record<string, string>
 		expect(config.imageUrl).toBe('')
 		expect(config.image).toBe('')
 		expect(config.poster).toBe('')
 		expect(config.video).toBe('')
-		expect(config.icon).toBe('')
+		expect(config.icon).toBe('star:solid')
+		expect(config.logo).toBe('Acme: Inc')
 		expect(config.background).toBe('')
 		expect(config.extraData).toBe('')
+		expect(config.extraScript).toBe('')
 		expect(config.extraBlob).toBe('')
 		expect(config.note).toBe('Note: open daily')
-		expect(config.summary).toBe('Data: Q1 results')
+		expect(config.summary).toBe('Data: Q1, Q2 results')
+		expect(config.fileNote).toBe('File: /docs/guide')
+		expect(config.blobNote).toBe('Blob: https://example.com')
 	})
 
 	it('accepts legacy epic-startup.pages format on import', () => {
